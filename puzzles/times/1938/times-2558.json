@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "38 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 34 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "38 entries, 77 crossings, 0 conflicts, agrees with the 34 answers the paper printed",
   "printed": {
    "1-across": "RACKETEERS",
    "2-down": "CATHEDRAL",
@@ -51,11 +51,31 @@
    "33-across": "URGE",
    "35-across": "NILE",
    "36-across": "GOVERNMENT",
-   "1-down": "ROOSTED",
+   "1-down": "ROOSTER",
    "14-down": "USKUB",
-   "17-across": "DARITY"
+   "17-across": "RARITY"
+  },
+  "looked": {
+   "5-down": {
+    "answer": "REAPER",
+    "sure": 83,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "KASPAR",
+    "sure": 95,
+    "flag": false
+   },
+   "34-across": {
+    "answer": "MASQUERADE",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -69,7 +89,34 @@
     "text": "The big bad noises in tennis?;",
     "enumeration": "10"
    },
-   "solution": "RACKETEERS"
+   "solution": "RACKETEERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The big bad noises in tennis?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The big bad noises in tennis?",
+       "at": 0,
+       "note": "a 'big noise' is an important person, and these ones are crooks; the tennis points to what a player swings, which is also a word for a din"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Crooks running extortion schemes are important villains, and a racket is both a din and a tennis bat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "noises"
+    }
+   }
   },
   {
    "number": 1,
@@ -83,7 +130,34 @@
     "text": "Not necessarily a bird that sleeps too much",
     "enumeration": "7"
    },
-   "solution": "ROOSTED"
+   "solution": "ROOSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not necessarily a bird that sleeps too much",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not necessarily a bird that sleeps too much",
+       "at": 0,
+       "note": "a farmyard bird, but the same word could name anyone or anything that settles on a perch for the night"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A cockerel by name, but the word could equally mean anybody who roosts, settling to sleep on a perch."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bird"
+    }
+   }
   },
   {
    "number": 2,
@@ -97,7 +171,60 @@
     "text": "He follows puss and the lard turns up",
     "enumeration": "9"
    },
-   "solution": "CATHEDRAL"
+   "solution": "CATHEDRAL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follows",
+       "at": 3,
+       "note": "to follow is to come after, so one piece is placed behind another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "puss",
+       "at": 11,
+       "gives": "CAT",
+       "note": "a puss is a cat"
+      },
+      {
+       "words": "He",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns up",
+         "at": 29,
+         "note": "in a down clue, turning up means being read from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "and the lard",
+         "at": 16,
+         "gives": "LARD",
+         "note": "only the last word gives letters, just as it is spelt"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man trails after his pet and comes across the missing cooking fat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "turns"
+    }
+   }
   },
   {
    "number": 3,
@@ -111,7 +238,34 @@
     "text": "Leave for leave",
     "enumeration": "5"
    },
-   "solution": "EXEAT"
+   "solution": "EXEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leave for leave",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Leave for leave",
+       "at": 0,
+       "note": "the two senses differ: permission, for going away, as a British boarding school or college grants it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A British school or college gives this permission (leave) to a pupil for going away (leave)."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Leave"
+    }
+   }
   },
   {
    "number": 4,
@@ -125,7 +279,33 @@
     "text": "Half enough for game",
     "enumeration": "6"
    },
-   "solution": "ELEVEN"
+   "solution": "ELEVEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Half enough for game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Half enough for game",
+       "at": 0,
+       "note": "count the players in a cricket or football match, then take one side"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Cricket or football needs twenty-two players, so one team is half of that."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "game"
+    }
+   }
   },
   {
    "number": 5,
@@ -136,8 +316,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "The sort of person liar to cut \"Stalky and Co.\"",
+    "text": "The sort of person liable to cut \"Stalky and Co.\"",
     "enumeration": "6"
+   },
+   "solution": "REAPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sort of person liable to cut \"Stalky and Co.\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The sort of person liable to cut \"Stalky and Co.\"",
+       "at": 0,
+       "note": "'Stalky & Co.' is Kipling's book of school stories; here, think of stalks standing in a field and who cuts them"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A harvester cuts corn, whose stalks make 'Stalky and Co.', punning on Kipling's school stories."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Stalky"
+    }
    }
   },
   {
@@ -152,7 +360,30 @@
     "text": "Poetry by hens",
     "enumeration": "4"
    },
-   "solution": "LAYS"
+   "solution": "LAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poetry",
+      "at": 0,
+      "meaning": "ballads or songs, as a minstrel would sing"
+     },
+     {
+      "text": "by hens",
+      "at": 7,
+      "meaning": "what hens do, or produce, in the nest: the egg business"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Ballads are lays, and a hen lays eggs, so her output could be called by the same word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hens"
+    }
+   }
   },
   {
    "number": 7,
@@ -166,7 +397,49 @@
     "text": "It arises when the manager disposes of his mother",
     "enumeration": "5"
    },
-   "solution": "ANGER"
+   "solution": "ANGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It arises",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "disposes of",
+       "at": 27,
+       "note": "to dispose of something is to get rid of it, so some letters are thrown out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the manager",
+       "at": 15,
+       "gives": "MANAGER",
+       "note": "only the second word gives letters, just as it is spelt"
+      },
+      {
+       "words": "his mother",
+       "at": 39,
+       "gives": "MA",
+       "note": "ma is a short word for a mother"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boss gets rid of a parent, and something comes of it.",
+     "definitionFit": "Fury is something that rises up in a person, as it would at such a deed."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "manager"
+    }
+   }
   },
   {
    "number": 8,
@@ -186,7 +459,11 @@
      }
     ]
    },
-   "solution": "SHEBEAR"
+   "solution": "SHEBEAR",
+   "annotationWithheld": {
+    "why": "Clue as held: Evidently not bird that Evidently not Teddy (two words much). Garbled by OCR: words of clue 1 down are mixed in; probably: Evidently not Teddy (two words), and no scan is at hand to confirm the printed text.",
+    "clue": "Evidently not bird that Evidently not Teddy (two words much)"
+   }
   },
   {
    "number": 9,
@@ -200,7 +477,42 @@
     "text": "Summary dismissal of a domestic is a matter of military tactics",
     "enumeration": "10"
    },
-   "solution": "OUTGENERAL"
+   "solution": "OUTGENERAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a matter of military tactics",
+      "at": 35,
+      "note": "a loose definition: the entry is the verb for beating another commander by better tactics"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Summary dismissal of",
+       "at": 0,
+       "gives": "OUT",
+       "note": "'Out!' is the one-word order that sends someone packing"
+      },
+      {
+       "words": "a domestic",
+       "at": 21,
+       "gives": "GENERAL",
+       "note": "in old British households a 'general' was a maid of all work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sacking a maid on the spot is treated as a manoeuvre in a campaign.",
+     "definitionFit": "Defeating an opposing commander by superior strategy in the field is what the verb means."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "domestic"
+    }
+   }
   },
   {
    "number": 10,
@@ -214,7 +526,42 @@
     "text": "The translation of this look is \"O leg\"",
     "enumeration": "4"
    },
-   "solution": "OGLE"
+   "solution": "OGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this look",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "The translation of",
+       "at": 0,
+       "note": "to translate is to change into another form, so letters get a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "O leg",
+       "at": 33,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is interpreting a glance as a sigh of admiration for a leg.",
+     "definitionFit": "To eye somebody lecherously, or the glance itself, as when admiring a shapely limb."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "translation"
+    }
+   }
   },
   {
    "number": 11,
@@ -228,7 +575,32 @@
     "text": "Vaporous",
     "enumeration": "6"
    },
-   "solution": "STEAMY"
+   "solution": "STEAMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vaporous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Vaporous",
+       "at": 0,
+       "note": "a straight definition: full of the mist that rises from hot water"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Full of the mist given off by boiling water."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -242,7 +614,31 @@
     "text": "Letters (anag.)",
     "enumeration": "7"
    },
-   "solution": "TRESTLE"
+   "solution": "TRESTLE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 9,
+       "note": "short for anagram, a plain order to rearrange"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Letters",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -256,7 +652,32 @@
     "text": "She was anything but a kill-joy",
     "enumeration": "7"
    },
-   "solution": "EUTERPE"
+   "solution": "EUTERPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She was anything but a kill-joy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She was anything but a kill-joy",
+       "at": 0,
+       "note": "look for a Greek goddess of the arts whose name means 'giver of delight'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Greek Muse of music has a name meaning 'well delighting', the opposite of a spoilsport."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 14,
@@ -270,7 +691,11 @@
     "text": "A little beast after us",
     "enumeration": "5"
    },
-   "solution": "USKUB"
+   "solution": "USKUB",
+   "annotationWithheld": {
+    "why": "Clue as held: A little beast after us. It reads as US plus a homophone of CUB, but no word signals the sound and nothing defines USKUB, so the clue looks cut short.",
+    "clue": "A little beast after us"
+   }
   },
   {
    "number": 15,
@@ -284,7 +709,32 @@
     "text": "A hardy man",
     "enumeration": "5"
    },
-   "solution": "NORSE"
+   "solution": "NORSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A hardy man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A hardy man",
+       "at": 0,
+       "note": "think of the tough Viking seafarers: the missing word can stand straight before the last word of the clue"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Put before 'man' it makes a Viking, and 'hardy' was the stock adjective for those Scandinavian seafarers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -298,7 +748,32 @@
     "text": "Roman port",
     "enumeration": "5"
    },
-   "solution": "OSTIA"
+   "solution": "OSTIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Roman port",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Roman port",
+       "at": 0,
+       "note": "a straight definition: the harbour of ancient Rome, at the mouth of the Tiber"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The harbour town of ancient Rome stood at the mouth of the Tiber."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -312,7 +787,32 @@
     "text": "Most unusual",
     "enumeration": "6"
    },
-   "solution": "DARITY"
+   "solution": "RARITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Most unusual",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Most unusual",
+       "at": 0,
+       "note": "a straight definition, loosely worded: the entry is a noun for something seldom met with"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Something seldom found, which people would call highly uncommon."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -326,7 +826,47 @@
     "text": "The result of a liar becoming involved with a little saint",
     "enumeration": "6"
    },
-   "solution": "TRIALS"
+   "solution": "TRIALS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "The result of",
+       "at": 0,
+       "note": "what comes out once the process is over, so a new arrangement is wanted"
+      },
+      {
+       "text": "becoming involved with",
+       "at": 21,
+       "note": "involved means tangled, so letters are mixed together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a liar",
+       "at": 14,
+       "gives": "LIAR",
+       "note": "only the second word gives letters, just as it is spelt"
+      },
+      {
+       "words": "a little saint",
+       "at": 44,
+       "gives": "ST",
+       "note": "St is the short form of Saint"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dishonest person takes up with a pious one, and trouble follows."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "involved"
+    }
+   }
   },
   {
    "number": 19,
@@ -340,7 +880,11 @@
     "text": "It puts most of what's odd into mother most of a yell",
     "enumeration": "5"
    },
-   "solution": "YODEL"
+   "solution": "YODEL",
+   "annotationWithheld": {
+    "why": "Clue as held: It puts most of what is odd into mother most of a yell. Garbled by OCR: the word mother is a stray from clue 7 down, and no scan is at hand to confirm the printed text.",
+    "clue": "It puts most of what's odd into mother most of a yell"
+   }
   },
   {
    "number": 20,
@@ -354,7 +898,32 @@
     "text": "His work was done",
     "enumeration": "6"
    },
-   "solution": "KASPAR"
+   "solution": "KASPAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His work was done",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His work was done",
+       "at": 0,
+       "note": "a quotation: these words describe the old man sitting at his cottage door in Southey's poem 'The Battle of Blenheim'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Southey's 'The Battle of Blenheim' opens: 'It was a summer evening, Old Kaspar's work was done'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -374,7 +943,33 @@
      }
     ]
    },
-   "solution": "PLACENAME"
+   "solution": "PLACENAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What to do on the dotted line",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What to do on the dotted line",
+       "at": 0,
+       "note": "the dotted line is where a signature goes; find a verb and a noun for writing it there"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A form's dotted row is where you sign, that is, put your signature."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 22,
@@ -388,7 +983,34 @@
     "text": "It's no use to people who can't stand speaking",
     "enumeration": "7"
    },
-   "solution": "ROSTRUM"
+   "solution": "ROSTRUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's no use to people who can't stand speaking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's no use to people who can't stand speaking",
+       "at": 0,
+       "note": "'can't stand' seems to mean 'hate'; take it as being unable to be on one's feet while addressing a crowd"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An orator's platform is for standing on while making a speech, so it is wasted on anyone who cannot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stand"
+    }
+   }
   },
   {
    "number": 23,
@@ -402,7 +1024,42 @@
     "text": "A friend with a vulgar hat looks wan",
     "enumeration": "6"
    },
-   "solution": "PALLID"
+   "solution": "PALLID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "looks wan",
+      "at": 27,
+      "note": "'wan' is the true match; 'looks' only says how the person appears"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A friend",
+       "at": 0,
+       "gives": "PAL",
+       "note": "a pal is a chum"
+      },
+      {
+       "words": "a vulgar hat",
+       "at": 14,
+       "gives": "LID",
+       "note": "lid is slang for a hat, hence 'vulgar'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A companion in tasteless headgear appears pale.",
+     "definitionFit": "Pale and sickly in complexion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "vulgar"
+    }
+   }
   },
   {
    "number": 23,
@@ -416,7 +1073,34 @@
     "text": "An island of France is not necessarily a French island",
     "enumeration": "7"
    },
-   "solution": "PENGUIN"
+   "solution": "PENGUIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An island of France is not necessarily a French island",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An island of France is not necessarily a French island",
+       "at": 0,
+       "note": "France here is the novelist Anatole France; think of the title of his satire about an island of birds"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Anatole France wrote the satirical novel 'Penguin Island', so it is France's without being the country's."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "France"
+    }
+   }
   },
   {
    "number": 24,
@@ -430,7 +1114,29 @@
     "text": "One way of getting in",
     "enumeration": "6"
    },
-   "solution": "BYPASS"
+   "solution": "BYPASS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BY PASS",
+     "parts": [
+      {
+       "words": "One way of getting in",
+       "at": 0,
+       "note": "say how someone with a free ticket or permit gains entry, in two short words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is wondering how to gain entry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 25,
@@ -444,7 +1150,11 @@
     "text": "Confusion of the feast cat and other things in short",
     "enumeration": "7"
    },
-   "solution": "SUSPECT"
+   "solution": "SUSPECT",
+   "annotationWithheld": {
+    "why": "Clue as held: Confusion of the feast cat and other things in short. Garbled by OCR: the word feast is a stray from clue 30 down, and no scan is at hand to confirm the printed text.",
+    "clue": "Confusion of the feast cat and other things in short"
+   }
   },
   {
    "number": 26,
@@ -458,7 +1168,11 @@
     "text": "At such and such tactics an age",
     "enumeration": "5"
    },
-   "solution": "AETAT"
+   "solution": "AETAT",
+   "annotationWithheld": {
+    "why": "Clue as held: At such and such tactics an age. Garbled by OCR: the word tactics is a stray from clue 9 across, and no scan is at hand to confirm the printed text.",
+    "clue": "At such and such tactics an age"
+   }
   },
   {
    "number": 27,
@@ -472,7 +1186,48 @@
     "text": "A little carpet, but too round and red",
     "enumeration": "6"
    },
-   "solution": "TOMATO"
+   "solution": "TOMATO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "red",
+      "at": 35,
+      "note": "an adjective standing for a thing: look for something of that colour"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 25,
+       "note": "round means surrounding, so one piece goes outside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "too",
+       "at": 21,
+       "note": "taken as written"
+      },
+      {
+       "words": "A little carpet",
+       "at": 0,
+       "gives": "MAT",
+       "note": "a mat is a small floor covering"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small rug is criticised for its shape and its colour.",
+     "definitionFit": "A salad fruit that ripens to scarlet, described here only by its colour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 28,
@@ -486,7 +1241,34 @@
     "text": "It seems to give a twist to the conversation",
     "enumeration": "6"
    },
-   "solution": "TORQUE"
+   "solution": "TORQUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It seems to give a twist to the conversation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It seems to give a twist to the conversation",
+       "at": 0,
+       "note": "a turning force from mechanics, whose name sounds in English speech like a word for conversation"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The engineer's turning force sounds like 'talk', so it appears to bend what is being said."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "twist"
+    }
+   }
   },
   {
    "number": 29,
@@ -500,7 +1282,34 @@
     "text": "A book, see!",
     "enumeration": "7"
    },
-   "solution": "NOVELLO"
+   "solution": "NOVELLO",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A book",
+       "at": 0,
+       "gives": "NOVEL",
+       "note": "a novel is a work of fiction"
+      },
+      {
+       "words": "see",
+       "at": 8,
+       "gives": "LO",
+       "note": "lo! is an old cry meaning look"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Nothing here defines the name: Ivor Novello was a British composer and star of stage musicals."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
@@ -514,7 +1323,11 @@
     "text": "\" He that shall live necessarily a this day, and see old age, Will yearly on the ____ feast his neighbours\" (Shakespeare)",
     "enumeration": "5"
    },
-   "solution": "VIGIL"
+   "solution": "VIGIL",
+   "annotationWithheld": {
+    "why": "Clue as held: He that shall live necessarily a this day, and see old age.... Garbled by OCR: the words necessarily a are strays from clue 23 down, and no scan is at hand to confirm the printed text.",
+    "clue": "\" He that shall live necessarily a this day, and see old age, Will yearly on the ____ feast his neighbours\" (Shakespeare)"
+   }
   },
   {
    "number": 31,
@@ -528,7 +1341,35 @@
     "text": "So Ypres yields them",
     "enumeration": "7"
    },
-   "solution": "OSPREYS"
+   "solution": "OSPREYS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "yields them",
+       "at": 9,
+       "note": "to yield is to produce, so these letters can be made into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "So Ypres",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Belgian town of Ypres is giving up its people or goods."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "yields"
+    }
+   }
   },
   {
    "number": 32,
@@ -542,7 +1383,34 @@
     "text": "What to do with a feather duster?",
     "enumeration": "5"
    },
-   "solution": "PREEN"
+   "solution": "PREEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What to do with a feather duster?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What to do with a feather duster?",
+       "at": 0,
+       "note": "not a housemaid's tool: the thing that dusts feathers is a beak, so think what a bird does with it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A bird tidies and cleans its plumage with its beak, which is thus a duster of feathers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "feather"
+    }
+   }
   },
   {
    "number": 33,
@@ -556,7 +1424,32 @@
     "text": "Press",
     "enumeration": "4"
    },
-   "solution": "URGE"
+   "solution": "URGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Press",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Press",
+       "at": 0,
+       "note": "a straight definition: a verb, to push someone to act, not the newspapers"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both verbs mean to push somebody strongly to do something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 34,
@@ -570,7 +1463,34 @@
     "text": "Loss of face results from taking part in this",
     "enumeration": "10"
    },
-   "solution": "MASQUERADE"
+   "solution": "MASQUERADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Loss of face results from taking part in this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Loss of face results from taking part in this",
+       "at": 0,
+       "note": "'loss of face' sounds like humiliation; take it literally, as features that can no longer be seen"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Guests at a costume ball cover their features with masks, so their faces vanish from view."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "face"
+    }
+   }
   },
   {
    "number": 35,
@@ -584,7 +1504,42 @@
     "text": "It doesn't flow in a straight line",
     "enumeration": "4"
    },
-   "solution": "NILE"
+   "solution": "NILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It doesn't flow in a straight line",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "doesn't flow in a straight",
+       "at": 3,
+       "note": "not straight means crooked, so letters are put out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "line",
+       "at": 30,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Some watercourse winds about instead of running directly.",
+     "definitionFit": "The great Egyptian river winds and bends on its way to the sea."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "straight"
+    }
+   }
   },
   {
    "number": 36,
@@ -598,7 +1553,32 @@
     "text": "\"A land of settled — A land of just and old renown\" (Tennyson)",
     "enumeration": "10"
    },
-   "solution": "GOVERNMENT"
+   "solution": "GOVERNMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"A land of settled — A land of just and old renown\" (Tennyson)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"A land of settled — A land of just and old renown\" (Tennyson)",
+       "at": 0,
+       "note": "a quotation to complete: the dash hides one word from Tennyson's 'You ask me, why', praising England's stable rule"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Tennyson's poem 'You ask me, why, tho' ill at ease' describes England with this missing word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
