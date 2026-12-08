@@ -15,8 +15,58 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 20 answers the paper printed",
+  "printed": {
+   "1-across": "FATIMA",
+   "1-down": "FLYPAPER",
+   "3-down": "MUGS",
+   "4-across": "FLATRACE",
+   "5-down": "LOLLIPOP",
+   "6-down": "TIMESIGNAL",
+   "7-down": "AVAIL",
+   "8-down": "ENTRAP",
+   "9-down": "ARROW",
+   "10-across": "YOUNGER",
+   "11-across": "LAMBAST",
+   "12-across": "ACHE",
+   "13-across": "TONICSOLFA",
+   "15-across": "EXODUS",
+   "17-down": "NARRATION",
+   "18-down": "STROLLER",
+   "20-across": "INGRATE",
+   "23-down": "TRAPS",
+   "27-down": "SONG",
+   "29-across": "PROVISO"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "TOUCHDOWN",
+    "sure": 96,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "QUARTERDAY",
+    "sure": 96,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "FORGING",
+    "sure": 97,
+    "flag": false
+   },
+   "30-across": {
+    "answer": "FARMYARD",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -27,10 +77,67 @@
    },
    "length": 6,
    "clue": {
-    "text": "Dad having lost her, 2 get Mum to find her",
+    "text": "Dad having lost her, I get Mum to find her",
     "enumeration": "6"
    },
-   "solution": "FATIMA"
+   "solution": "FATIMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "her",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "having lost",
+         "at": 4,
+         "note": "to lose something is to be without it, so letters are taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dad",
+         "at": 0,
+         "gives": "FATHER",
+         "note": "Dad is a father"
+        },
+        {
+         "words": "her",
+         "at": 16,
+         "gives": "HER",
+         "note": "these three letters are the ones taken away, as written"
+        }
+       ]
+      },
+      {
+       "words": "I",
+       "at": 21,
+       "note": "taken as written"
+      },
+      {
+       "words": "Mum",
+       "at": 27,
+       "gives": "MA",
+       "note": "Ma is a familiar word for a mother"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A child parted from its sister by its father asks its mother to look for the girl.",
+     "walkthrough": "The two 'her's do different jobs: the first is only letters, removed by 'having lost', and the second is the woman whose name is wanted.",
+     "definitionFit": "The pronoun points to a female name, borne by the Prophet Muhammad's daughter and Bluebeard's last wife."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "her"
+    }
+   }
   },
   {
    "number": 1,
@@ -50,7 +157,34 @@
      }
     ]
    },
-   "solution": "FLYPAPER"
+   "solution": "FLYPAPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It brings insects to a sticky end",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It brings insects to a sticky end",
+       "at": 0,
+       "note": "a 'sticky end' is an unpleasant death, but here the stickiness is real: think of something coated with glue"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A 'sticky end' is British for a nasty death; the insects' end is literally sticky, as they die glued to a hanging strip.",
+     "definitionFit": "It is a strip coated with glue that traps and kills household insects."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sticky"
+    }
+   }
   },
   {
    "number": 2,
@@ -69,6 +203,29 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TOUCHDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Try",
+      "at": 0,
+      "meaning": "a rugby score, made by grounding the ball over the line"
+     },
+     {
+      "text": "to land",
+      "at": 4,
+      "meaning": "what an aircraft does at the end of its flight"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Try to' reads as 'attempt to', but 'Try' is the rugby score.",
+     "definitionFit": "Grounding the ball scores a try in rugby, and an aircraft does this when it reaches the runway."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Try"
+    }
    }
   },
   {
@@ -83,7 +240,30 @@
     "text": "They may be full of beer, the fools",
     "enumeration": "4"
    },
-   "solution": "MUGS"
+   "solution": "MUGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They may be full of beer",
+      "at": 0,
+      "meaning": "drinking vessels with handles"
+     },
+     {
+      "text": "the fools",
+      "at": 26,
+      "meaning": "people who are easily taken in"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The beer is in the vessels, not the drinkers; the second sense is British slang for gullible people.",
+     "definitionFit": "Beer is drunk from these vessels, and the same word is British slang for gullible people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "full"
+    }
+   }
   },
   {
    "number": 4,
@@ -103,7 +283,40 @@
      }
     ]
    },
-   "solution": "FLATRACE"
+   "solution": "FLATRACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Classic example",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "running wild",
+       "at": 29,
+       "note": "things running wild are out of control, so the letters fall into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "feral cat",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stray tom on the rampage is typical of its kind.",
+     "walkthrough": "'Classic' is a noun: the Classics are Britain's five top horse races, the Derby among them. 'Running wild' rearranges FERAL CAT.",
+     "definitionFit": "The Derby and the other English Classics are horse contests run without jumps, so a Classic is an example."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Classic"
+    }
+   }
   },
   {
    "number": 5,
@@ -117,7 +330,34 @@
     "text": "A sticky sweet",
     "enumeration": "8"
    },
-   "solution": "LOLLIPOP"
+   "solution": "LOLLIPOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sticky sweet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A sticky sweet",
+       "at": 0,
+       "note": "take 'sticky' as 'having a stick' rather than as 'gluey'; a sweet is the British word for a candy"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Sticky' suggests gooey; here it also means 'with a stick'. A 'sweet' is British for a piece of candy.",
+     "definitionFit": "It is a boiled candy mounted on a small stick."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sticky"
+    }
+   }
   },
   {
    "number": 6,
@@ -137,7 +377,40 @@
      }
     ]
    },
-   "solution": "TIMESIGNAL"
+   "solution": "TIMESIGNAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It tells us when",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "a fresh batch of",
+       "at": 17,
+       "note": "a fresh batch is a newly made lot, so the letters are made up anew"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mail gets in",
+       "at": 34
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An alert announces that the latest post has arrived.",
+     "walkthrough": "The definition stops at 'when', which asks for the hour; 'a fresh batch of' rearranges MAIL GETS IN.",
+     "definitionFit": "It is a broadcast such as the radio pips that lets listeners know the exact hour."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "when"
+    }
+   }
   },
   {
    "number": 7,
@@ -151,7 +424,45 @@
     "text": "Benefit a few and suffer for it",
     "enumeration": "5"
    },
-   "solution": "AVAIL"
+   "solution": "AVAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Benefit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 8
+      },
+      {
+       "words": "few",
+       "at": 10,
+       "gives": "V",
+       "note": "a few is loosely five, which is V in Roman numerals"
+      },
+      {
+       "words": "suffer for it",
+       "at": 18,
+       "gives": "AIL",
+       "note": "to ail is to suffer or be unwell"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Helping a handful of people brings the helper trouble.",
+     "walkthrough": "'Benefit' reads as a verb with 'a few' as its object, but it stands alone. 'Few' is loosely taken as five, the Roman V.",
+     "definitionFit": "To be of use or help to someone, as in 'it will do you no good'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Benefit"
+    }
+   }
   },
   {
    "number": 8,
@@ -165,7 +476,53 @@
     "text": "Take some up to quarters",
     "enumeration": "6"
    },
-   "solution": "ENTRAP"
+   "solution": "ENTRAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "quarters",
+       "at": 16,
+       "gives": "EN",
+       "note": "east and north are two of the quarters of the compass"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 10,
+         "note": "in a down entry, up means reading from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "some",
+         "at": 5,
+         "gives": "PART",
+         "note": "some of a thing is part of it"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A few people are to be shown upstairs to their lodgings.",
+     "walkthrough": "'Quarters' are compass points, not rooms, and they come first; 'up' turns PART to TRAP, as this is a down entry.",
+     "definitionFit": "To take an animal or a person by a snare is to capture them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quarters"
+    }
+   }
   },
   {
    "number": 9,
@@ -180,7 +537,45 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "ARROW"
+   "solution": "ARROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Guided missile",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "hasn't opened",
+       "at": 22,
+       "note": "a word that lacks its opening is without its first letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "school",
+       "at": 15,
+       "gives": "HARROW",
+       "note": "Harrow is a famous English boarding school"
+      },
+      {
+       "gives": "H"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A college for missile crews is still waiting to start lessons.",
+     "walkthrough": "'Guided missile' suggests a modern rocket, but this one is aimed by an archer; 'hasn't opened' removes the H from HARROW, the English public school.",
+     "definitionFit": "It is a shaft shot from a bow, steered in flight by its feathers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "missile"
+    }
+   }
   },
   {
    "number": 10,
@@ -194,7 +589,35 @@
     "text": "One would have to go back in time to get it",
     "enumeration": "7"
    },
-   "solution": "YOUNGER"
+   "solution": "YOUNGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One would have to go back in time to get it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One would have to go back in time to get it",
+       "at": 0,
+       "note": "'get' here means become, and the thing to become is a description of one's age that time only ever takes away"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An object of desire can be fetched only with a time machine.",
+     "walkthrough": "'Get it' sounds like fetching an object, but 'get' means 'become': nobody can get younger as time moves on.",
+     "definitionFit": "People only grow older, so becoming less aged would need time to run backwards."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "get"
+    }
+   }
   },
   {
    "number": 11,
@@ -208,7 +631,57 @@
     "text": "Beat a doctor in the final",
     "enumeration": "7"
    },
-   "solution": "LAMBAST"
+   "solution": "LAMBAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in means inside, so one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the final",
+       "at": 17,
+       "gives": "LAST",
+       "note": "the final one is the last one"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 5
+        },
+        {
+         "words": "doctor",
+         "at": 7,
+         "gives": "MB",
+         "note": "MB is Bachelor of Medicine, a British medical degree"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone defeats a medic in the deciding match of a tournament.",
+     "walkthrough": "'Beat' suggests winning a match, but here it means thrash; 'in' puts the doctor's letters inside the word for 'the final'.",
+     "definitionFit": "To thrash someone, with blows or with words, is the sense shared."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "final"
+    }
+   }
   },
   {
    "number": 12,
@@ -222,7 +695,39 @@
     "text": "A revolutionary pain",
     "enumeration": "4"
    },
-   "solution": "ACHE"
+   "solution": "ACHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pain",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "revolutionary",
+       "at": 2,
+       "gives": "CHE",
+       "note": "Che Guevara is the stock revolutionary of crosswords"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody suffers an agony unlike any known before.",
+     "walkthrough": "'Revolutionary' often signals a reversal, but here it is a noun, the guerrilla leader Guevara.",
+     "definitionFit": "Both are words for a dull, lasting hurt, as in the head or the tooth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "revolutionary"
+    }
+   }
   },
   {
    "number": 13,
@@ -246,7 +751,40 @@
      }
     ]
    },
-   "solution": "TONICSOLFA"
+   "solution": "TONICSOLFA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this scale",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could be",
+       "at": 15,
+       "note": "what something could be is another form it may take, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Solo, in fact",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece for a single performer might be written using a certain scale.",
+     "walkthrough": "'Could be' rearranges SOLO IN FACT, and a musical solo can indeed be sung on this scale, so the whole clue stays in tune.",
+     "definitionFit": "It is the system of naming the notes of a musical scale doh, ray, me and so on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Solo"
+    }
+   }
   },
   {
    "number": 14,
@@ -265,6 +803,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "QUARTERDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When to be lenient?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When to be lenient?",
+       "at": 0,
+       "note": "another word for mercy shown to an enemy also begins the name of a date on which rents fall due"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Quarter' is mercy, as in 'give no quarter'. In Britain a quarter day is one of four dates in the year when rents fall due.",
+     "definitionFit": "Quarter is mercy, so the date when British rents fall due sounds like a time for leniency."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lenient"
+    }
    }
   },
   {
@@ -279,7 +845,30 @@
     "text": "Book a flight",
     "enumeration": "6"
    },
-   "solution": "EXODUS"
+   "solution": "EXODUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Book",
+      "at": 0,
+      "meaning": "the second book of the Bible, after Genesis"
+     },
+     {
+      "text": "a flight",
+      "at": 5,
+      "meaning": "a mass departure, as of people fleeing"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue reads as an order to buy an air ticket; 'Book' is a noun from the Bible, and 'flight' is fleeing.",
+     "definitionFit": "It is the Old Testament book after Genesis, and also any mass departure such as the Israelites fleeing Egypt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Book"
+    }
+   }
   },
   {
    "number": 16,
@@ -292,6 +881,30 @@
    "clue": {
     "text": "Working in the smithy, but not making good money",
     "enumeration": "7"
+   },
+   "solution": "FORGING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Working in the smithy",
+      "at": 0,
+      "meaning": "shaping hot metal with a hammer, as a blacksmith does"
+     },
+     {
+      "text": "not making good money",
+      "at": 27,
+      "meaning": "producing counterfeit notes or coins, money that is no good"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Not making good money' sounds like poor wages, but the money itself is bad: it is counterfeit.",
+     "definitionFit": "A blacksmith shapes metal this way, and a counterfeiter turns out fake cash the same way."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "good"
+    }
    }
   },
   {
@@ -306,7 +919,51 @@
     "text": "Ran up a share account",
     "enumeration": "9"
    },
-   "solution": "NARRATION"
+   "solution": "NARRATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "account",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 4,
+         "note": "in a down entry, up means reading from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ran",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "a share",
+       "at": 7,
+       "gives": "RATION",
+       "note": "a ration is a fixed share, as of wartime food"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An investor built up debts with a stockbroker.",
+     "walkthrough": "'Ran up' looks like amassing a debt, but 'up' turns RAN to NAR; the account is a story, not a bank's.",
+     "definitionFit": "An account of events is the telling of a story."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "account"
+    }
+   }
   },
   {
    "number": 18,
@@ -320,7 +977,35 @@
     "text": "Is he in no hurry to act?",
     "enumeration": "8"
    },
-   "solution": "STROLLER"
+   "solution": "STROLLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is he in no hurry to act?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is he in no hurry to act?",
+       "at": 0,
+       "note": "to act is to perform on stage: think of a wandering player, whose name also suits someone walking at leisure"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody keeps putting off doing anything.",
+     "walkthrough": "'Act' means perform: a stroller was a travelling actor, or strolling player, and a person who strolls is in no hurry.",
+     "definitionFit": "A strolling player was a travelling actor, and anyone who strolls walks without haste."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "act"
+    }
+   }
   },
   {
    "number": 19,
@@ -333,6 +1018,48 @@
    "clue": {
     "text": "Partition between pigs and birds",
     "enumeration": "8"
+   },
+   "solution": "SWALLOWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "birds",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "between",
+       "at": 10,
+       "note": "between means with something on each side, so one part stands inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pigs",
+       "at": 18,
+       "gives": "SOWS",
+       "note": "sows are female pigs"
+      },
+      {
+       "words": "Partition",
+       "at": 0,
+       "gives": "WALL",
+       "note": "a partition is a dividing wall"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farmer keeps the swine and the poultry apart.",
+     "walkthrough": "The partition seems to divide pigs from birds, but 'between' sets it inside the pigs alone, and the birds are the result.",
+     "definitionFit": "They are fork-tailed summer visitors to Britain, a kind of bird."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "birds"
+    }
    }
   },
   {
@@ -347,7 +1074,35 @@
     "text": "He doesn't appreciate where the coal goes",
     "enumeration": "7"
    },
-   "solution": "INGRATE"
+   "solution": "INGRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He doesn't appreciate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN GRATE",
+     "parts": [
+      {
+       "words": "where the coal goes",
+       "at": 22,
+       "note": "coal for a fire is put inside the metal frame of the fireplace"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A householder has no idea where the fuel gets to.",
+     "walkthrough": "'Appreciate' seems to mean 'understand', but it means 'be thankful for'. Coal goes IN the GRATE of a fireplace.",
+     "definitionFit": "An ungrateful person shows no thanks for what others do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "appreciate"
+    }
+   }
   },
   {
    "number": 21,
@@ -360,6 +1115,42 @@
    "clue": {
     "text": "Noise in the distance from pigs",
     "enumeration": "6"
+   },
+   "solution": "FARROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pigs",
+      "at": 27,
+      "note": "a collective noun: one litter is several pigs"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in the distance",
+       "at": 6,
+       "gives": "FAR",
+       "note": "something in the distance is far off"
+      },
+      {
+       "words": "Noise",
+       "at": 0,
+       "gives": "ROW",
+       "note": "a row, rhyming with cow, is a din"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Grunts and squeals carry from a distant sty.",
+     "walkthrough": "The order is turned about: the distance comes first, then the noise.",
+     "definitionFit": "The word names a litter of piglets."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Noise"
+    }
    }
   },
   {
@@ -373,6 +1164,56 @@
    "clue": {
     "text": "A right squabble about the price-list",
     "enumeration": "6"
+   },
+   "solution": "TARIFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "price-list",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 17,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "squabble",
+       "at": 8,
+       "gives": "TIFF",
+       "note": "a tiff is a petty quarrel"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "right",
+         "at": 2,
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a tremendous argument over what things cost.",
+     "walkthrough": "'A right squabble' is British for 'a real argument', but the words split; 'about' wraps TIFF round A and R.",
+     "definitionFit": "A hotel or bar displays its charges in a table called this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -387,7 +1228,29 @@
     "text": "Luggage vehicles",
     "enumeration": "5"
    },
-   "solution": "TRAPS"
+   "solution": "TRAPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Luggage",
+      "at": 0,
+      "meaning": "an informal old word for one's personal belongings when travelling"
+     },
+     {
+      "text": "vehicles",
+      "at": 8,
+      "meaning": "light two-wheeled carriages pulled by a horse or pony"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue seems to mean baggage carts, but each word is a definition on its own; both senses are dated.",
+     "definitionFit": "It is an old informal word for personal baggage, and also for light two-wheeled carriages drawn by ponies."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Luggage"
+    }
+   }
   },
   {
    "number": 24,
@@ -406,6 +1269,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ABOVEBOARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "honest",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Too proud to",
+       "at": 0,
+       "gives": "ABOVE",
+       "note": "to be above doing something is to be too proud to do it"
+      },
+      {
+       "words": "take lodgers",
+       "at": 13,
+       "gives": "BOARD",
+       "note": "to house and feed paying guests, as a landlady does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A snobbish householder swears they would never let out a room.",
+     "walkthrough": "'Honest!' looks like an earnest exclamation, 'I mean it', but it is the definition.",
+     "definitionFit": "Dealings that are open and free from trickery are described this way, from card players keeping their hands over the table."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "honest"
+    }
    }
   },
   {
@@ -419,6 +1318,45 @@
    "clue": {
     "text": "Bid for a chest without a top",
     "enumeration": "5"
+   },
+   "solution": "OFFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without a top",
+       "at": 16,
+       "note": "lacking its top, a word in a down entry loses its first letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a chest",
+       "at": 8,
+       "gives": "COFFER",
+       "note": "a coffer is a strong chest for money"
+      },
+      {
+       "gives": "C"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody at an auction wants a trunk with no lid.",
+     "walkthrough": "'Without a top' removes the first letter, C, from COFFER.",
+     "definitionFit": "A sum that a would-be buyer proposes, as at an auction."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "top"
+    }
    }
   },
   {
@@ -433,6 +1371,51 @@
     "text": "Never-ending trouble for a bird",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "RAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bird",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "ending",
+         "at": 6,
+         "note": "the ending of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Never",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "trouble",
+       "at": 13,
+       "gives": "AIL",
+       "note": "to ail someone is to trouble them, as in 'what ails you?'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poor bird has one problem after another for ever.",
+     "walkthrough": "'Never-ending' suggests trimming the word for trouble, but split at the hyphen it is the ending of 'Never'.",
+     "definitionFit": "It is the name of a family of wading birds that includes the corncrake and coot."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Never"
+    }
    }
   },
   {
@@ -447,7 +1430,30 @@
     "text": "Cheap price, though requiring a lot of notes",
     "enumeration": "4"
    },
-   "solution": "SONG"
+   "solution": "SONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cheap price",
+      "at": 0,
+      "meaning": "a bargain goes for this, in the idiom"
+     },
+     {
+      "text": "requiring a lot of notes",
+      "at": 20,
+      "meaning": "something musical, needing many notes to be sung"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Notes' looks like banknotes, which a cheap price would not need; they are musical notes.",
+     "definitionFit": "Something sold very cheaply goes 'for' this, and a piece for the voice is made of many notes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "notes"
+    }
+   }
   },
   {
    "number": 28,
@@ -460,6 +1466,41 @@
    "clue": {
     "text": "He has no faith in Castro",
     "enumeration": "7"
+   },
+   "solution": "INFIDEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He has no faith",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 16,
+       "gives": "IN",
+       "note": "taken as written"
+      },
+      {
+       "words": "Castro",
+       "at": 19,
+       "gives": "FIDEL",
+       "note": "the first name of Castro, the Cuban leader"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody does not trust the Cuban leader.",
+     "walkthrough": "'In' reads as belonging to 'faith in', but it starts the wordplay and the definition stops before it.",
+     "definitionFit": "It means an unbeliever, literally one who lacks religious faith."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -474,7 +1515,33 @@
     "text": "It may qualify as part of an agreement",
     "enumeration": "7"
    },
-   "solution": "PROVISO"
+   "solution": "PROVISO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may qualify as part of an agreement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It may qualify as part of an agreement",
+       "at": 0,
+       "note": "'qualify' here means limit or add a condition to, not 'be good enough to count as'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Qualify as' sounds like being accepted as something; break it after 'qualify', which means 'limit', and the rest says where the limiting clause is found.",
+     "definitionFit": "It is a clause in a contract that sets a condition, so it qualifies the rest of the deal."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "qualify"
+    }
+   }
   },
   {
    "number": 30,
@@ -487,6 +1554,35 @@
    "clue": {
     "text": "Where one may see bellows-makers?",
     "enumeration": "8"
+   },
+   "solution": "FARMYARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where one may see bellows-makers?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where one may see bellows-makers?",
+       "at": 0,
+       "note": "these bellows are loud cries, not devices for blowing a fire, so ask which animals make them and where they are kept"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Craftsmen are at work building devices to fan a fire.",
+     "walkthrough": "The bellows are not for blowing on a fire: they are the roars of bulls and cows, the makers of the noise.",
+     "definitionFit": "Cattle bellow, and this is where a visitor would meet them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bellows-makers"
+    }
    }
   },
   {
@@ -500,6 +1596,55 @@
    "clue": {
     "text": "A note sent out by representatives",
     "enumeration": "6"
+   },
+   "solution": "AGENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "representatives",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "note",
+       "at": 2,
+       "gives": "G",
+       "note": "G is one of the notes of the musical scale"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 12,
+         "note": "out can mean not in the right place, so the letters are disordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sent",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Delegates have circulated a short letter.",
+     "walkthrough": "'Sent out' reads as 'dispatched', but 'out' rearranges SENT to ENTS.",
+     "definitionFit": "People who act on behalf of others, such as a firm's sales staff, are called this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   }
  ]
