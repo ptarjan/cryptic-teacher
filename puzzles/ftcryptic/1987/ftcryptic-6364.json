@@ -15,8 +15,62 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
+  "printed": {
+   "1-across": "ENGAGED",
+   "1-down": "EXPOSER",
+   "2-down": "GERMANDER",
+   "3-down": "GRETA",
+   "4-down": "DEBATABLE",
+   "5-down": "CADGE",
+   "6-down": "STILETTOS",
+   "7-down": "OATHS",
+   "9-across": "PERSE",
+   "10-across": "BADMINTON",
+   "11-across": "SEABATTLE",
+   "12-across": "EASEL",
+   "13-across": "REDAN",
+   "15-across": "BREATHING",
+   "16-down": "EASYTERMS",
+   "17-down": "INTHEOPEN",
+   "18-across": "STRANGERS",
+   "18-down": "STEPPES",
+   "19-across": "SATYR",
+   "20-down": "RETREAT",
+   "21-across": "EXTRA",
+   "22-down": "TROUT",
+   "23-across": "EXTROVERT",
+   "23-down": "ENTER",
+   "24-down": "ONSET",
+   "25-across": "PROTESTER",
+   "26-across": "SUPPE",
+   "27-across": "SETTLER",
+   "28-across": "SATINET"
+  },
+  "looked": {
+   "5-across": {
+    "answer": "CASTOFF",
+    "sure": 96,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "FINELEG",
+    "sure": 95,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "NONPAREIL",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +84,29 @@
     "text": "Booked as promised",
     "enumeration": "7"
    },
-   "solution": "ENGAGED"
+   "solution": "ENGAGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Booked",
+      "at": 0,
+      "meaning": "reserved or hired in advance, as a band or speaker is"
+     },
+     {
+      "text": "promised",
+      "at": 10,
+      "meaning": "pledged to be married"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'as' simply joins the two senses: one is about a reservation, the other about a betrothal.",
+     "definitionFit": "A performer hired in advance is booked, and a fiancé or fiancée is promised to someone in marriage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "promised"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +120,40 @@
     "text": "One who reveals secrets of former model",
     "enumeration": "7"
    },
-   "solution": "EXPOSER"
+   "solution": "EXPOSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who reveals secrets",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "former",
+       "at": 27,
+       "gives": "EX",
+       "note": "an ex is a former partner"
+      },
+      {
+       "words": "model",
+       "at": 34,
+       "gives": "POSER",
+       "note": "a model poses for an artist, so is a poser"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone spills the beans about a woman who used to work in fashion.",
+     "definitionFit": "To bring hidden things into the open is to expose them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "model"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +167,54 @@
     "text": "Teuton embarrassed about Herb",
     "enumeration": "9"
    },
-   "solution": "GERMANDER"
+   "solution": "GERMANDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Herb",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Teuton",
+       "at": 0,
+       "gives": "GERMAN",
+       "note": "a Teuton is a German"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 19,
+         "note": "about means turned round, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "embarrassed",
+         "at": 7,
+         "gives": "RED",
+         "note": "an embarrassed person blushes, so is red"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A German is ashamed of a man called Herb.",
+     "walkthrough": "The capital makes 'Herb' look like a man's name. 'about' turns RED into DER.",
+     "definitionFit": "It is a plant of the mint family, long used in folk medicine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Herb"
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +228,54 @@
     "text": "Girl brought up by later generation",
     "enumeration": "5"
    },
-   "solution": "GRETA"
+   "solution": "GRETA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "brought up",
+       "at": 5,
+       "note": "in a down clue, brought up means lifted, so letters are read from the bottom upwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "by",
+         "at": 16,
+         "note": "the clue word that says the letters sit inside the next words"
+        }
+       ],
+       "parts": [
+        {
+         "words": "later generation",
+         "at": 19,
+         "gives": "ATERG",
+         "note": "the letters run across the end of one word into the next"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A child is raised by people younger than usual.",
+     "walkthrough": "'brought up' suggests raising a child; in a down clue it reads ATERG, found in 'later generation', upwards.",
+     "definitionFit": "It is a female first name, as in the film star Garbo."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "brought"
+    }
+   }
   },
   {
    "number": 4,
@@ -86,7 +289,48 @@
     "text": "Having society girl aboard is liable to be disputed",
     "enumeration": "9"
    },
-   "solution": "DEBATABLE"
+   "solution": "DEBATABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "liable to be disputed",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Having",
+       "at": 0,
+       "note": "having means owning or being joined with, so the pieces stand together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "society girl",
+       "at": 7,
+       "gives": "DEB",
+       "note": "a deb, or debutante, is a girl making her first appearance in high society"
+      },
+      {
+       "words": "aboard",
+       "at": 20,
+       "gives": "ATABLE",
+       "note": "split as 'a board', it means a table"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Taking an upper-class young woman on the ship could cause an argument.",
+     "walkthrough": "'aboard' must be split into 'a board', giving A TABLE.",
+     "definitionFit": "A matter people may well argue over is open to question."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "aboard"
+    }
+   }
   },
   {
    "number": 5,
@@ -105,6 +349,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CASTOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put out to sea",
+      "at": 0,
+      "meaning": "of a ship, to let go its mooring ropes and leave"
+     },
+     {
+      "text": "when stage was clear?",
+      "at": 15,
+      "meaning": "at such a time all the actors have left the boards"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half reads the two words separately: the actors in a play, and not on stage.",
+     "definitionFit": "A ship leaving its moorings does this; and if the actors are not on stage, the company is away from it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stage"
+    }
    }
   },
   {
@@ -119,7 +387,53 @@
     "text": "One who is no gentleman for example about sponge",
     "enumeration": "5"
    },
-   "solution": "CADGE"
+   "solution": "CADGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sponge",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One who is no gentleman",
+       "at": 0,
+       "gives": "CAD",
+       "note": "a cad is a man who behaves dishonourably"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 36,
+         "note": "about means turned round, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "for example",
+         "at": 24,
+         "gives": "EG",
+         "note": "e.g. is short for the Latin for 'for example'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boor is rude on the subject of a cake.",
+     "walkthrough": "'sponge' is a verb here, not a cake. 'about' turns EG into GE.",
+     "definitionFit": "Both mean to get things from other people by begging, without paying."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sponge"
+    }
+   }
   },
   {
    "number": 6,
@@ -133,7 +447,29 @@
     "text": "Support-weapons !",
     "enumeration": "9"
    },
-   "solution": "STILETTOS"
+   "solution": "STILETTOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Support",
+      "at": 0,
+      "meaning": "high, thin heels that hold up a shoe and its wearer; singular in the clue because they act together"
+     },
+     {
+      "text": "weapons",
+      "at": 8,
+      "meaning": "small daggers with slender blades"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The hyphen suggests weapons that back up troops, but it divides the two definitions: shoe heels and daggers.",
+     "definitionFit": "Thin high heels hold their wearer up, and they are named after slender Italian daggers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Support"
+    }
+   }
   },
   {
    "number": 7,
@@ -144,10 +480,67 @@
    },
    "length": 5,
    "clue": {
-    "text": "Curses on finding hornet's'6 head in cereal",
+    "text": "Curses on finding hornet's head in cereal",
     "enumeration": "5"
    },
-   "solution": "OATHS"
+   "solution": "OATHS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Curses",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "on finding",
+       "at": 7,
+       "note": "a thing is found within something else, so one piece contains another"
+      },
+      {
+       "text": "in",
+       "at": 32,
+       "note": "in means one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cereal",
+       "at": 35,
+       "gives": "OATS",
+       "note": "oats are a cereal crop"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 27,
+         "note": "the head of a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hornet's",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone swears on discovering part of an insect in their breakfast.",
+     "walkthrough": "'on finding' and 'in' both put H, the 'head' of hornet's, inside OATS. 'Curses' is a noun, not a verb.",
+     "definitionFit": "Both are words for swearing, the kind uttered in anger."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Curses"
+    }
+   }
   },
   {
    "number": 8,
@@ -166,6 +559,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FINELEG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may be responsible for girl's appeal",
+      "at": 0,
+      "meaning": "a shapely limb might attract admirers"
+     },
+     {
+      "text": "on cricket field",
+      "at": 40,
+      "meaning": "a fielding position, behind the batsman and near the boundary"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'appeal' suggests the fielders' shout for a batsman to be out; here it is attractiveness. The fielding position is behind the batsman, near the boundary.",
+     "definitionFit": "A shapely limb may be attractive, and a cricket fielder stands behind the batsman in this position."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "appeal"
+    }
    }
   },
   {
@@ -180,7 +597,40 @@
     "text": "Peers arrayed in dark blue",
     "enumeration": "5"
    },
-   "solution": "PERSE"
+   "solution": "PERSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dark blue",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arrayed",
+       "at": 6,
+       "note": "arrayed means set out in an arrangement, so letters take up a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Peers",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Members of the House of Lords are dressed in navy robes.",
+     "walkthrough": "'arrayed' looks like 'dressed', but it signals the anagram of PEERS.",
+     "definitionFit": "An old colour word, once used for bluish-grey and later for a very deep blue or purplish black."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "arrayed"
+    }
+   }
   },
   {
    "number": 10,
@@ -194,7 +644,59 @@
     "text": "Staff embracing mind-blowing game",
     "enumeration": "9"
    },
-   "solution": "BADMINTON"
+   "solution": "BADMINTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "game",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embracing",
+       "at": 6,
+       "note": "embracing means wrapping round, so one piece goes outside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Staff",
+       "at": 0,
+       "gives": "BATON",
+       "note": "a staff is a stick, such as a conductor's or drum major's baton"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "blowing",
+         "at": 21,
+         "note": "blowing something up or about scatters it, so letters are thrown into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mind",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Employees take enthusiastically to an astonishing game.",
+     "walkthrough": "'mind-blowing' splits at the hyphen: 'blowing' makes DMIN, the anagram of MIND, and 'embracing' puts BATON round it.",
+     "definitionFit": "It is a sport played with rackets and a shuttlecock."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Staff"
+    }
+   }
   },
   {
    "number": 11,
@@ -214,7 +716,48 @@
      }
     ]
    },
-   "solution": "SEABATTLE"
+   "solution": "SEABATTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Naval engagement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 28,
+       "note": "in means one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "American town",
+       "at": 31,
+       "gives": "SEATTLE",
+       "note": "Seattle is a city in Washington state"
+      },
+      {
+       "words": "sailor",
+       "at": 21,
+       "gives": "AB",
+       "note": "AB is short for able-bodied seaman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor in a US port gets a posting, or perhaps a fiancée, from the navy.",
+     "walkthrough": "'in' puts AB inside SEATTLE; 'engagement' is a fight, not a betrothal.",
+     "definitionFit": "An engagement is a fight between armed forces, and a naval one is fought by ships."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "engagement"
+    }
+   }
   },
   {
    "number": 12,
@@ -228,7 +771,40 @@
     "text": "Undertake a selfless part in support",
     "enumeration": "5"
    },
-   "solution": "EASEL"
+   "solution": "EASEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "support",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "part in",
+       "at": 21,
+       "note": "a part is a portion, so only a run of the letters is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Undertake a selfless",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone agrees to play an unselfish role in backing others.",
+     "walkthrough": "'part' reads as a role, but it says to take a portion of 'Undertake a selfless'.",
+     "definitionFit": "It is the stand that holds up a painter's canvas."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
+   }
   },
   {
    "number": 13,
@@ -242,7 +818,48 @@
     "text": "Managed to include journalist in defence work",
     "enumeration": "5"
    },
-   "solution": "REDAN"
+   "solution": "REDAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "defence work",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to include",
+       "at": 8,
+       "note": "including something means holding it within, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Managed",
+       "at": 0,
+       "gives": "RAN",
+       "note": "to have managed a business is to have run it: ran"
+      },
+      {
+       "words": "journalist",
+       "at": 19,
+       "gives": "ED",
+       "note": "ed is short for editor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone succeeded in getting a reporter involved in military matters.",
+     "walkthrough": "'to include' puts ED inside RAN. 'work' here is a fortification, as in 'earthworks'.",
+     "definitionFit": "In fortification, it is a V-shaped earthwork pointing towards the enemy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "work"
+    }
+   }
   },
   {
    "number": 14,
@@ -255,6 +872,29 @@
    "clue": {
     "text": "Type that is without equal",
     "enumeration": "9"
+   },
+   "solution": "NONPAREIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Type",
+      "at": 0,
+      "meaning": "an old name for a small size of printers' letters, about six points"
+     },
+     {
+      "text": "without equal",
+      "at": 13,
+      "meaning": "unrivalled or unmatched"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Type' looks like 'sort', but it is printers' type; 'that is' joins the two definitions.",
+     "definitionFit": "Printers used the name for six-point letters; in French it means having no equal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Type"
+    }
    }
   },
   {
@@ -269,7 +909,34 @@
     "text": "It is inspiring to be alive",
     "enumeration": "9"
    },
-   "solution": "BREATHING"
+   "solution": "BREATHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is inspiring to be alive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is inspiring to be alive",
+       "at": 0,
+       "note": "to inspire is, literally, to draw air into the lungs, which the living must keep doing"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'inspiring' looks like 'uplifting', but here it has its literal sense of inhaling.",
+     "definitionFit": "Inspiring is literally taking in air, and anyone alive must do it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "inspiring"
+    }
+   }
   },
   {
    "number": 16,
@@ -289,7 +956,41 @@
      }
     ]
    },
-   "solution": "EASYTERNS"
+   "solution": "EASYTERMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in HP contract perhaps",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Simple",
+       "at": 0,
+       "gives": "EASY",
+       "note": "simple means easy"
+      },
+      {
+       "words": "expressions",
+       "at": 7,
+       "gives": "TERMS",
+       "note": "expressions are words or phrases, that is terms"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A credit agreement may be written in plain English.",
+     "walkthrough": "HP is hire purchase, the British name for buying goods by instalments. The paper's printed EASYTERNS has an N for the M.",
+     "definitionFit": "Hire purchase lets a buyer pay in small instalments, and its contracts offer this kind of deal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "expressions"
+    }
+   }
   },
   {
    "number": 17,
@@ -313,7 +1014,29 @@
      }
     ]
    },
-   "solution": "INTHEOPEN"
+   "solution": "INTHEOPEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's no secret",
+      "at": 0,
+      "meaning": "publicly known, with nothing concealed"
+     },
+     {
+      "text": "where many golfers would like to be",
+      "at": 15,
+      "meaning": "among the players at the British golf championship"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The golf half turns on the Open, Britain's major golf championship.",
+     "definitionFit": "Something publicly known is not concealed, and golfers dream of playing in Britain's major championship."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 18,
@@ -327,7 +1050,41 @@
     "text": "Way guides see foreigners",
     "enumeration": "9"
    },
-   "solution": "STRANGERS"
+   "solution": "STRANGERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "foreigners",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Way",
+       "at": 0,
+       "gives": "ST",
+       "note": "a way is a street, abbreviated St"
+      },
+      {
+       "words": "guides",
+       "at": 4,
+       "gives": "RANGERS",
+       "note": "Rangers are the senior members of the Girl Guides, Britain's Girl Scouts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People showing the route catch sight of visitors from abroad.",
+     "walkthrough": "'guides' is not a verb: Rangers are the senior section of Britain's Girl Guides.",
+     "definitionFit": "People from another country are unknown newcomers in this one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "guides"
+    }
+   }
   },
   {
    "number": 18,
@@ -341,7 +1098,43 @@
     "text": "Footfalls heard on plains",
     "enumeration": "7"
    },
-   "solution": "STEPPES"
+   "solution": "STEPPES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plains",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "STEPPES",
+     "indicators": [
+      {
+       "text": "heard",
+       "at": 10,
+       "note": "heard means a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Footfalls",
+       "at": 0,
+       "gives": "STEPS",
+       "note": "footfalls are steps, the sounds of feet landing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is walking audibly across open country.",
+     "walkthrough": "'heard' fits the picture so well that it hardly looks like the homophone signal; 'on' only joins.",
+     "definitionFit": "They are the vast treeless grasslands of Russia and central Asia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heard"
+    }
+   }
   },
   {
    "number": 19,
@@ -355,7 +1148,42 @@
     "text": "Lecherous person who was a tyrant to some extent",
     "enumeration": "5"
    },
-   "solution": "SATYR"
+   "solution": "SATYR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lecherous person",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "to some extent",
+       "at": 34,
+       "note": "to some extent means only partly, so just a run of the letters is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "who was a tyrant",
+       "at": 17,
+       "gives": "SATYR",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lustful man also had something of the despot about him.",
+     "walkthrough": "The sentence reads as one description, but 'to some extent' asks for only part of 'who was a tyrant'.",
+     "definitionFit": "The lustful half-goat woodland gods of Greek myth gave their name to any lecher."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "extent"
+    }
+   }
   },
   {
    "number": 20,
@@ -369,7 +1197,29 @@
     "text": "Place for religious meditation in retirement",
     "enumeration": "7"
    },
-   "solution": "RETREAT"
+   "solution": "RETREAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Place for religious meditation",
+      "at": 0,
+      "meaning": "a quiet house where people go to pray"
+     },
+     {
+      "text": "retirement",
+      "at": 34,
+      "meaning": "withdrawal, or going back from a position"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'retirement' is withdrawal, not the end of a career.",
+     "definitionFit": "People withdraw to such a house to pray, and withdrawing is itself a retirement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "retirement"
+    }
+   }
   },
   {
    "number": 21,
@@ -383,7 +1233,29 @@
     "text": "Run scored by one in the crowd?",
     "enumeration": "5"
    },
-   "solution": "EXTRA"
+   "solution": "EXTRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Run scored",
+      "at": 0,
+      "meaning": "in cricket, a run that does not come off the bat"
+     },
+     {
+      "text": "one in the crowd?",
+      "at": 14,
+      "meaning": "a person hired to fill out the background of a film scene"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The surface has a spectator scoring at cricket; the crowd is really one in a film scene.",
+     "definitionFit": "In cricket it is a run not made off the bat, such as a bye; in films it is a background actor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crowd"
+    }
+   }
   },
   {
    "number": 22,
@@ -397,7 +1269,48 @@
     "text": "Everybody in France claiming right to fish",
     "enumeration": "5"
    },
-   "solution": "TROUT"
+   "solution": "TROUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fish",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "claiming",
+       "at": 20,
+       "note": "claiming means taking for oneself, so one piece takes another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Everybody in France",
+       "at": 0,
+       "gives": "TOUT",
+       "note": "tout is the French for all, as in 'tout le monde', everybody"
+      },
+      {
+       "words": "right",
+       "at": 29,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The whole French nation insists it may cast a line.",
+     "walkthrough": "'claiming' puts R inside TOUT. 'fish' looks like a verb but is a noun.",
+     "definitionFit": "It is a freshwater species prized by anglers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "fish"
+    }
+   }
   },
   {
    "number": 23,
@@ -411,7 +1324,58 @@
     "text": "Garbled text about man's best friend being outgoing",
     "enumeration": "9"
    },
-   "solution": "EXTROVERT"
+   "solution": "EXTROVERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "outgoing",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 13,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Garbled",
+         "at": 0,
+         "note": "garbled means jumbled, so letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "text",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "man's best friend",
+       "at": 19,
+       "gives": "ROVER",
+       "note": "man's best friend is a dog, and Rover is a traditional dog's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A muddled piece of writing describes someone's closest pal as sociable.",
+     "walkthrough": "'Garbled' turns TEXT into EXTT, and 'about' puts that around ROVER.",
+     "definitionFit": "Both describe a sociable person whose attention turns towards other people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 23,
@@ -425,7 +1389,40 @@
     "text": "Record transaction in forbidden territory",
     "enumeration": "5"
    },
-   "solution": "ENTER"
+   "solution": "ENTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Record transaction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in says to look within the words for a run of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "forbidden territory",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A deal is logged in a place nobody may go.",
+     "walkthrough": "'Record' is a verb; 'in' points inside 'forbidden territory'.",
+     "definitionFit": "A bookkeeper writing a deal into the ledger does this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Record"
+    }
+   }
   },
   {
    "number": 24,
@@ -439,7 +1436,36 @@
     "text": "In a position to act in violent attack?",
     "enumeration": "5"
    },
-   "solution": "ONSET"
+   "solution": "ONSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "violent attack?",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "ON SET",
+     "parts": [
+      {
+       "words": "In a position to act",
+       "at": 0,
+       "note": "an actor ready for filming is at the place where the scene is shot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is ready to respond during a vicious assault.",
+     "walkthrough": "'act' means perform: an actor in place for filming is ON SET.",
+     "definitionFit": "An old sense of the word is an assault, as when armies set on each other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "act"
+    }
+   }
   },
   {
    "number": 25,
@@ -453,7 +1479,41 @@
     "text": "He may well march on behalf of inspector",
     "enumeration": "9"
    },
-   "solution": "PROTESTER"
+   "solution": "PROTESTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He may well march",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "on behalf of",
+       "at": 18,
+       "gives": "PRO",
+       "note": "pro is Latin for 'on behalf of'"
+      },
+      {
+       "words": "inspector",
+       "at": 31,
+       "gives": "TESTER",
+       "note": "an inspector examines things, so is a tester"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man might parade for the sake of some official.",
+     "walkthrough": "'march' suggests soldiers, but this marcher carries a placard.",
+     "definitionFit": "Someone demonstrating against something often joins a march."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "march"
+    }
+   }
   },
   {
    "number": 26,
@@ -467,7 +1527,54 @@
     "text": "Instruction to keep extremely quiet about girl composer",
     "enumeration": "5"
    },
-   "solution": "SUPPE"
+   "solution": "SUPPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "composer",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Instruction to keep",
+       "at": 0,
+       "note": "to keep is to hold, so one piece is told to hold another"
+      },
+      {
+       "text": "about",
+       "at": 36,
+       "note": "about means around, so one piece goes outside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "girl",
+       "at": 42,
+       "gives": "SUE",
+       "note": "Sue is a girl's name"
+      },
+      {
+       "words": "extremely quiet",
+       "at": 20,
+       "gives": "PP",
+       "note": "pp, pianissimo, is the musical instruction for very quiet"
+      }
+     ]
+    },
+    "spelling": "SUPPÉ",
+    "explanation": {
+     "surface": "Somebody is told to say nothing about a young woman who writes music.",
+     "walkthrough": "'Instruction to keep' and 'about' both put SUE round PP.",
+     "definitionFit": "Franz von Suppé wrote operettas, including Light Cavalry and Poet and Peasant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "keep"
+    }
+   }
   },
   {
    "number": 27,
@@ -481,7 +1588,28 @@
     "text": "He comes up with cash for pioneer",
     "enumeration": "7"
    },
-   "solution": "SETTLER"
+   "solution": "SETTLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He comes up with cash",
+      "at": 0,
+      "meaning": "a person who pays what is owed"
+     },
+     {
+      "text": "pioneer",
+      "at": 26,
+      "meaning": "one of the first people to make a home in new country"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The surface has a man funding a pioneer; he is really paying a bill.",
+     "definitionFit": "Someone who pays a bill settles it, and a pioneer makes a home in a new land."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -495,7 +1623,40 @@
     "text": "Cloth of state in preparation",
     "enumeration": "7"
    },
-   "solution": "SATINET"
+   "solution": "SATINET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cloth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "preparation",
+       "at": 18,
+       "note": "preparation means making something ready, so letters are worked into a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "state in",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ceremonial fabric is being made ready.",
+     "walkthrough": "'in' is part of the anagram's letters, STATE IN, and 'preparation' is the signal.",
+     "definitionFit": "It is a thin fabric with a glossy finish, or a cotton imitation of one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "state"
+    }
+   }
   }
  ]
 }
