@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed; printed-crossing fills: 1-across",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "28 entries, 52 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "2-down": "RECEDE",
    "3-down": "METALS",
@@ -48,6 +48,9 @@
    "27-across": "VENDETTA"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +64,11 @@
     "text": "Not much of a game, doubt address less, to those who built lar food",
     "enumeration": "8"
    },
-   "solution": "PYRAMIDS"
+   "solution": "PYRAMIDS",
+   "annotationWithheld": {
+    "why": "Held as 'Not much of a game, doubt address less, to those who built lar food': scraps of a neighbouring column are mixed in and the end of the clue (probably 'built them') is missing; no scan to restore it.",
+    "clue": "Not much of a game, doubt address less, to those who built lar food"
+   }
   },
   {
    "number": 1,
@@ -74,6 +81,43 @@
    "clue": {
     "text": "Three points under a friend",
     "enumeration": "6"
+   },
+   "solution": "PALTRY",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "under",
+       "at": 13,
+       "note": "in a down clue, under says that one piece is written below the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a friend",
+       "at": 19,
+       "gives": "PAL",
+       "note": "a pal is an informal word for a friend"
+      },
+      {
+       "words": "Three points",
+       "at": 0,
+       "gives": "TRY",
+       "note": "in rugby, a try was worth three points when this clue was set in 1940"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is trailing a friend by three points in a match.",
+     "walkthrough": "The wordplay is the whole clue: nothing in it defines the answer. A try, touching the ball down in rugby, now earns five points."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "points"
+    }
    }
   },
   {
@@ -88,7 +132,32 @@
     "text": "Shrink back",
     "enumeration": "6"
    },
-   "solution": "RECEDE"
+   "solution": "RECEDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shrink back",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shrink back",
+       "at": 0,
+       "note": "a plain description with no letter play: to draw away into the distance, as a tide or a hairline does"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "What withdraws or ebbs away, such as floodwater, is shrinking back."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -102,7 +171,51 @@
     "text": "Salt? After me; it's spilt",
     "enumeration": "6"
    },
-   "solution": "METALS"
+   "solution": "METALS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 6,
+       "note": "one thing after another comes second, so this sets the order of the pieces"
+      }
+     ],
+     "parts": [
+      {
+       "words": "me",
+       "at": 12
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "it's spilt",
+         "at": 16,
+         "note": "something spilt is scattered about, so the letters fall in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Salt",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At table, someone asks for the condiment and learns that it has been knocked over.",
+     "walkthrough": "'After' puts TALS, the anagram of SALT signalled by 'it's spilt', behind ME. Nothing in the clue defines the answer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "After"
+    }
+   }
   },
   {
    "number": 4,
@@ -116,7 +229,30 @@
     "text": "On he drives (anag.)",
     "enumeration": "10"
    },
-   "solution": "DEVONSHIRE"
+   "solution": "DEVONSHIRE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 14,
+       "note": "short for anagram, telling you outright to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "On he drives",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -130,7 +266,51 @@
     "text": "With another wheel, so to speak, this would be a duck of a bicycle",
     "enumeration": "6"
    },
-   "solution": "SCOTER"
+   "solution": "SCOTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With another wheel, so to speak, this would be a duck of a bicycle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "With another",
+       "at": 0,
+       "note": "if it needs one more to be complete, then it is one short as it stands"
+      }
+     ],
+     "parts": [
+      {
+       "words": "this would be a duck of a bicycle",
+       "at": 33,
+       "gives": "SCOOTER",
+       "note": "a scooter is a small two-wheeled vehicle, a darling of a bike"
+      },
+      {
+       "words": "wheel, so to speak",
+       "at": 13,
+       "gives": "O",
+       "note": "the letter O is round like a wheel"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "An odd machine would become a darling little bike if only it had one more wheel.",
+     "walkthrough": "'With another' wheel says one O is missing from SCOOTER. 'Duck' is affectionate British slang for a darling, but it also names the kind of bird wanted.",
+     "definitionFit": "A scoter is a black sea bird of the duck family, and one more round letter turns its name into a two-wheeler."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "duck"
+    }
+   }
   },
   {
    "number": 6,
@@ -144,7 +324,34 @@
     "text": "These staffs are taken in hand",
     "enumeration": "8"
    },
-   "solution": "CROZIERS"
+   "solution": "CROZIERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These staffs are taken in hand",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "These staffs are taken in hand",
+       "at": 0,
+       "note": "it sounds like workforces being disciplined, but these are sticks, held by bishops"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A bishop carries a hooked pastoral staff, so the staffs are literally held in the hand."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "staffs"
+    }
+   }
   },
   {
    "number": 7,
@@ -158,7 +365,48 @@
     "text": "This fruit has a rind with a cap on it",
     "enumeration": "8"
    },
-   "solution": "TAMARIND"
+   "solution": "TAMARIND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on it",
+       "at": 33,
+       "note": "in a down clue, what is on something is written above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a cap",
+       "at": 27,
+       "gives": "TAM",
+       "note": "a tam, short for tam-o'-shanter, is a round Scottish cap"
+      },
+      {
+       "words": "a rind",
+       "at": 15,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A description of an odd fruit whose peel wears some headgear.",
+     "definitionFit": "The tamarind is a tropical tree whose sour pods are eaten as fruit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "cap"
+    }
+   }
   },
   {
    "number": 8,
@@ -172,7 +420,32 @@
     "text": "Deserter",
     "enumeration": "8"
    },
-   "solution": "RENEGADE"
+   "solution": "RENEGADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deserter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Deserter",
+       "at": 0,
+       "note": "a plain description with no letter play: a turncoat who abandons a cause or faith"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone who turns traitor and abandons their side has deserted it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -186,7 +459,34 @@
     "text": "This will explain in case you want to know where",
     "enumeration": "8"
    },
-   "solution": "LOCATIVE"
+   "solution": "LOCATIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This will explain in case you want to know where",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This will explain in case you want to know where",
+       "at": 0,
+       "note": "'case' is the grammar term: the one whose noun endings tell you the place"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In languages such as Latin, the locative is the noun form expressing place, the 'where' of a sentence."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "case"
+    }
+   }
   },
   {
    "number": 10,
@@ -200,7 +500,36 @@
     "text": "British painter who might have been useful in the night nursery",
     "enumeration": "6"
    },
-   "solution": "COTMAN"
+   "solution": "COTMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "British painter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "COT MAN",
+     "parts": [
+      {
+       "words": "who might have been useful in the night nursery",
+       "at": 16,
+       "note": "in the room where small children sleep, a fellow to look after their beds would be handy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist might have had a second career looking after sleeping children.",
+     "definitionFit": "John Sell Cotman (1782-1842) was an English landscape artist of the Norwich School."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "nursery"
+    }
+   }
   },
   {
    "number": 11,
@@ -214,7 +543,36 @@
     "text": "Do Lent over again?",
     "enumeration": "8"
    },
-   "solution": "REDOLENT"
+   "solution": "REDOLENT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "over again",
+       "at": 8,
+       "gives": "RE",
+       "note": "the prefix re- means over again"
+      },
+      {
+       "words": "Do Lent",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Must someone go through the forty days of fasting before Easter a second time?",
+     "walkthrough": "The wordplay is the whole clue: nothing in it defines the answer, which means strongly smelling or suggestive."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Lent"
+    }
+   }
   },
   {
    "number": 12,
@@ -228,7 +586,11 @@
     "text": "Give the girl a turn with a piece of pie in Edinburgh tend to",
     "enumeration": "6"
    },
-   "solution": "OILRIG"
+   "solution": "OILRIG",
+   "annotationWithheld": {
+    "why": "Held as 'Give the girl a turn with a piece of pie in Edinburgh tend to': words from a neighbouring column are mixed in. GIRL turned gives LRIG, but nothing held gives the OI; no scan to restore it.",
+    "clue": "Give the girl a turn with a piece of pie in Edinburgh tend to"
+   }
   },
   {
    "number": 13,
@@ -242,7 +604,34 @@
     "text": "If asked for your address it's no good offering this",
     "enumeration": "10"
    },
-   "solution": "APOSTROPHE"
+   "solution": "APOSTROPHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If asked for your address it's no good offering this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If asked for your address it's no good offering this",
+       "at": 0,
+       "note": "'address' is a speech, not a street: the kind a speaker breaks off to make to an absent person or a thing"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In rhetoric, an apostrophe is an exclamatory speech to someone absent: an address, but useless to a postman."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "address"
+    }
+   }
   },
   {
    "number": 14,
@@ -256,7 +645,34 @@
     "text": "Carefully looked after, but the chap isn't excluded, all the same",
     "enumeration": "10"
    },
-   "solution": "CHAPERONED"
+   "solution": "CHAPERONED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Carefully looked after, but the chap isn't excluded, all the same",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Carefully looked after, but the chap isn't excluded, all the same",
+       "at": 0,
+       "note": "a young lady so guarded should have no young man near her, yet the letters of 'chap' are there at the start"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A girl escorted by an older companion was guarded from men, though the word itself lets a 'chap' in."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "chap"
+    }
+   }
   },
   {
    "number": 15,
@@ -270,7 +686,32 @@
     "text": "Right of presentation to a benefice",
     "enumeration": "8"
    },
-   "solution": "ADVOWSON"
+   "solution": "ADVOWSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Right of presentation to a benefice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Right of presentation to a benefice",
+       "at": 0,
+       "note": "a plain description with no letter play: in English church law, the power to name the next priest of a parish"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In English church law, an advowson is a patron's power to nominate a clergyman to a vacant living."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -284,7 +725,34 @@
     "text": "What may follow a call to arms",
     "enumeration": "8"
    },
-   "solution": "EMBRACES"
+   "solution": "EMBRACES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What may follow a call to arms",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What may follow a call to arms",
+       "at": 0,
+       "note": "the arms are limbs, not weapons, so the call invites someone to come and be held"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Called to someone's arms, a lover gets hugs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "arms"
+    }
+   }
   },
   {
    "number": 17,
@@ -298,7 +766,30 @@
     "text": "Sergeant (anag.)",
     "enumeration": "8"
    },
-   "solution": "ESTRANGE"
+   "solution": "ESTRANGE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 10,
+       "note": "short for anagram, telling you outright to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sergeant",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -318,7 +809,36 @@
      }
     ]
    },
-   "solution": "DAMASKROSE"
+   "solution": "DAMASKROSE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A material",
+       "at": 0,
+       "gives": "DAMASK",
+       "note": "damask is a rich fabric with a woven pattern"
+      },
+      {
+       "words": "flower",
+       "at": 11,
+       "gives": "ROSE",
+       "note": "a rose is a garden flower"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A blossom that is real and solid, or perhaps made out of cloth.",
+     "walkthrough": "The wordplay is the whole clue: a fabric, then a bloom, together naming a fragrant garden variety."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "material"
+    }
+   }
   },
   {
    "number": 19,
@@ -332,7 +852,32 @@
     "text": "A lot of writing",
     "enumeration": "6"
    },
-   "solution": "SCREED"
+   "solution": "SCREED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A lot of writing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A lot of writing",
+       "at": 0,
+       "note": "a plain description with no letter play: a long and tedious letter or tirade"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A long, wearisome letter or essay is a great quantity of written words."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -346,7 +891,42 @@
     "text": "51 in 100",
     "enumeration": "6"
    },
-   "solution": "CLIENT"
+   "solution": "CLIENT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 3,
+       "note": "one thing in another is placed within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "100",
+       "at": 6,
+       "gives": "CENT",
+       "note": "cent is French for a hundred"
+      },
+      {
+       "words": "51",
+       "at": 0,
+       "gives": "LI",
+       "note": "LI is fifty-one in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bare majority, just over half, in a statistic.",
+     "walkthrough": "'in' puts LI inside CENT. Nothing in the clue defines the answer, and the two numbers are written in different ways: one French, one Roman."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -360,7 +940,32 @@
     "text": "It occurs forty-four times in a ballad of Tennyson's",
     "enumeration": "6"
    },
-   "solution": "ORIANA"
+   "solution": "ORIANA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It occurs forty-four times in a ballad of Tennyson's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It occurs forty-four times in a ballad of Tennyson's",
+       "at": 0,
+       "note": "a literary reference: the Victorian poet repeats a dead woman's name as a refrain"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Tennyson's poem 'The Ballad of Oriana' repeats the lost beloved's name as a refrain throughout."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -374,7 +979,34 @@
     "text": "A collection of clockwork sky-signs",
     "enumeration": "6"
    },
-   "solution": "ORRERY"
+   "solution": "ORRERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A collection of clockwork sky-signs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A collection of clockwork sky-signs",
+       "at": 0,
+       "note": "sky-signs were illuminated rooftop adverts, but here they are planets, in a model driven by gears"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An orrery is a mechanical model showing planets and moons moving round the sun."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sky-signs"
+    }
+   }
   },
   {
    "number": 23,
@@ -388,7 +1020,34 @@
     "text": "This flag doesn't",
     "enumeration": "8"
    },
-   "solution": "TRICOLOR"
+   "solution": "TRICOLOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This flag doesn't",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This flag doesn't",
+       "at": 0,
+       "note": "'flag' is a noun and then, understood, a verb: a banner of three stripes that never droops or tires"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A national banner in three bands, such as that of France, flies proudly rather than drooping."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flag"
+    }
+   }
   },
   {
    "number": 24,
@@ -402,7 +1061,30 @@
     "text": "Supporting time — very short",
     "enumeration": "6"
    },
-   "solution": "SECOND"
+   "solution": "SECOND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Supporting",
+      "at": 0,
+      "meaning": "in a backing role, as an assistant to a boxer or duellist is"
+     },
+     {
+      "text": "time — very short",
+      "at": 11,
+      "meaning": "a sixtieth part of a minute"
+     }
+    ],
+    "explanation": {
+     "surface": "There is hardly any time left for backing someone.",
+     "definitionFit": "A boxer's second is there in support, and a second of time is over in a tick."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "time"
+    }
+   }
   },
   {
    "number": 25,
@@ -416,7 +1098,32 @@
     "text": "This doesn't last long",
     "enumeration": "8"
    },
-   "solution": "EPHEMERA"
+   "solution": "EPHEMERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This doesn't last long",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This doesn't last long",
+       "at": 0,
+       "note": "a plain description with no letter play: a mayfly, or anything gone within a day"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The word comes from Greek for 'lasting a day', and names the mayfly and other short-lived things."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -430,7 +1137,41 @@
     "text": "Saint in need",
     "enumeration": "6"
    },
-   "solution": "NESTED"
+   "solution": "NESTED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "one thing in another is placed within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "need",
+       "at": 9,
+       "note": "taken as written"
+      },
+      {
+       "words": "Saint",
+       "at": 0,
+       "gives": "ST"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holy person has fallen on hard times.",
+     "walkthrough": "'in' puts ST inside NEED. Nothing in the clue defines the answer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "need"
+    }
+   }
   },
   {
    "number": 27,
@@ -444,7 +1185,34 @@
     "text": "The affair of people who can't \"make it up\"",
     "enumeration": "8"
    },
-   "solution": "VENDETTA"
+   "solution": "VENDETTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The affair of people who can't \"make it up\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The affair of people who can't \"make it up\"",
+       "at": 0,
+       "note": "to make it up is to be reconciled, not to invent; these people carry on a quarrel for ever"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A blood feud lasts because the families in it will never be reconciled."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "affair"
+    }
+   }
   }
  ]
 }
