@@ -34,7 +34,12 @@ that the words were distances from usual, which made mixed the biggest group
 PAPERS. Some papers are better than others, but a paper's usual puzzle may start
 above or below another's here (LEVEL) only on evidence from the same people
 reading both, with a 95% interval under 0.35 either way, holding in both halves
-of those people. Nothing has met that yet, so all start level. Tried: setters
+of those people. One pair has met it: the same people commenting on the Times and
+the Quick on Times for the Times (every other month, 2023-11 to 2026-11, 165 of
+them often on both) praise the Quick 0.29 less (-0.62 to 0.00; -0.37 and -0.18 in
+the halves; -0.17 with comment length held), so the Quick starts that much lower.
+Their Sunday Times was too thin (0.82 more, give or take 0.6). The rest start
+level. Tried: setters
 who set for two papers under two names (the Toughie against the Guardian, -0.36
 give or take 0.75: too wide), Big Dave's reviewers (they star the daily too, but
 it has no hearts), and people commenting on two papers on fifteensquared
@@ -93,7 +98,7 @@ CUTS = (0.9, 2 / 3, 1 / 3)
 #: How much Toughies really differ, and how much one reviewer's stars vary by chance, as variances (above).
 STARS_REAL, STARS_NOISE = 0.33, 0.31
 #: {series: how far its usual puzzle is above or below the usual of all}, in the one unit (PAPERS, above).
-LEVEL = {}
+LEVEL = {"timesquick": -0.29}
 #: How much more or less the same people praise another paper than the Guardian daily, commenting on
 #: both on fifteensquared, with its 95% interval, in the one unit. Measured 2026-12-08, 2024-26.
 SAME_PEOPLE = {"independent": (0.52, -0.04, 1.08), "quiptic": (-0.76, -1.21, -0.36), "everyman": (-1.19, -1.73, -0.68)}
