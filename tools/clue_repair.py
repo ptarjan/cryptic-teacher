@@ -31,6 +31,7 @@ every change it makes is anchored by text both readings share:
      right before the clue's first words, when it is one of those ways.
 """
 import bisect
+import difflib
 import re
 import clue_text
 
@@ -510,6 +511,32 @@ def edge_run_in(mine, other):
     if mine[-n:] == other:
         return "end"
     return None
+
+
+#: Words of one clue found in another as two or more separate runs (shares_blocks): each run's fewest words, and the
+#: fewest words all the runs hold together. A neighbouring column's line laid between a clue's own words leaves the
+#: neighbour's clue in the clue as pieces ("Broadcasts may foregather in this but not eggs, district of Europe" holds
+#: "foregather in this" and "district of Europe" of "London lawbreakers used to foregather in this district of Europe"),
+#: which no five-word run finds. Each run must hold a word of four letters or more that is no common word.
+BLOCK_WORDS = 3
+BLOCKS_SHARED = 6
+_COMMON = frozenset("""that this with from have what when were been will would there their they them then than
+ into over about which your upon some such only also does done made make like more most much very each both""".split())
+
+
+def shares_blocks(mine, other):
+    """Whether the word list `mine` (a clue's lower-cased words) holds two or more runs of at least BLOCK_WORDS words
+    of the word list `other`, in the same order, BLOCKS_SHARED words or more together, each run with a plain word
+    of four letters or more (the clue's own phrase, "in the", "to be", is no sign of a neighbour). False for equal
+    word lists (a repeated or linked clue)."""
+    if mine == other:
+        return False
+    grams = lambda t: {tuple(t[i:i + BLOCK_WORDS]) for i in range(len(t) - BLOCK_WORDS + 1)}
+    if not grams(mine) & grams(other):
+        return False
+    runs = [b for b in difflib.SequenceMatcher(None, mine, other, autojunk=False).get_matching_blocks()
+            if b.size >= BLOCK_WORDS and any(len(w) >= 4 and w not in _COMMON for w in mine[b.a:b.a + b.size])]
+    return len(runs) >= 2 and sum(b.size for b in runs) >= BLOCKS_SHARED
 
 
 def lead_speck(text, is_word, uses):

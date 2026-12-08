@@ -27692,8 +27692,17 @@ def speck_mended(text, enum, cells, printed=()):
     return mended
 
 
+def interleaved_lights(puzzle):
+    """{entry id: why} of the clues of a filed puzzle that hold a neighbouring column's words (interleaved_clues: another
+    light's clue as a run or in pieces, a clue number inside the text): the clue is unread, not a clue."""
+    texts = {entry_id(e): (e.get("clue") or {}).get("text") for e in puzzle.get("entries") or ()
+             if isinstance(e.get("clue"), dict)}
+    return interleaved_clues({k: t for k, t in texts.items() if t})
+
+
 def faults(puzzle):
-    """{entry id: why} of each clue of a filed puzzle ocr_clues.fault refuses."""
+    """{entry id: why} of each clue of a filed puzzle ocr_clues.fault refuses, or that holds a neighbouring column's words
+    (interleaved_lights)."""
     def lid(e):
         return f"{e.get('number')}-{e.get('direction')}"
     length = {lid(e): e.get("length") for e in puzzle["entries"]}
@@ -27705,6 +27714,8 @@ def faults(puzzle):
             or count_spliced(clue.get("text"), clue.get("enumeration"))
         if why:
             out[lid(e)] = why
+    for k, why in interleaved_lights(puzzle).items():
+        out.setdefault(k, why)
     return out
 
 
@@ -41044,12 +41055,14 @@ def improves(puzzle, path, tool=TOOL):
         return False
     if quick_held(puzzle, old, tool):
         return True
+    spliced = set(interleaved_lights(old))
     def have(p, field):
         return {entry_id(e) for e in p["entries"]
-                if field == "clue" and ((e.get("clue") or {}).get("text") or "").strip()
+                if field == "clue" and ((e.get("clue") or {}).get("text") or "").strip() and entry_id(e) not in (spliced if p is old else ())
                 or field == "solution" and e.get("solution")}
     # Nothing the file has may go blank: only a reading that keeps every
-    # clue and answer and adds some replaces it.
+    # clue and answer and adds some replaces it. A held clue laid with a neighbour's words (interleaved_lights) is
+    # no clue the file has: the reread that blanks it (it never lays one) may replace the file.
     if not all(have(old, f) <= have(puzzle, f) for f in ("clue", "solution")):
         return False
     return filled(puzzle) != filled(old)
@@ -41191,6 +41204,7 @@ def mend_held(puzzle, path, tool=TOOL):
     # write was refused whole and its answers with it (10-25: 17 Times grids).
     collapsed = punctuation.unmend_refused(old, before, {**collapse_held_spaces(old), **punctuation.mend_puzzle(old)})
     stray = strayed(old, spaces=False)
+    spliced = set(interleaved_lights(old))
     lost = shared | stray | set(faults(old))
     # A reading that improves() the file replaces it, its words and all.
     fixed = {} if not puzzle["entries"] or improves(puzzle, path, tool) else corrected_clues(puzzle, old, skip=lost)
@@ -41202,7 +41216,7 @@ def mend_held(puzzle, path, tool=TOOL):
     blank = enumeration.clue("", missing=True)
 
     def fallback(lid):
-        return blank if lid in shared | stray or ocr_clues.bled((was[lid] or {}).get("text")) else was[lid]
+        return blank if lid in shared | stray | spliced or ocr_clues.bled((was[lid] or {}).get("text")) else was[lid]
     for e in old["entries"]:
         if entry_id(e) in lost:
             e["clue"] = now.get(entry_id(e)) or fallback(entry_id(e))
@@ -41919,6 +41933,10 @@ INTERLEAVED_RUN = 5
 #: A clue number set in the middle of a clue's text: glued to the capitalised word it opens ("24To have", "6'Match"), or an
 #: across/down clue mark ("23A boat") not following a word that refers to a light ("see 23A", "with 9D").
 _EMBEDDED_NUMBER = re.compile(r"(?<=[A-Za-z,;:.?!)\"'])\s*\b\d{1,2}(?:['’]?(?=[A-Z][a-z]+)|[AD](?=\s+[a-z]))")
+#: A line-end hyphen, then the next column's clue number and its words: "Chan- 26It would be out of ...", "argy- 14R
+#: argument", "dis- 23 A Turner depic". A compound's hyphen has no space after it, and a number so placed names no
+#: light ("Across", "Down" after it is a reference).
+_HYPHEN_NUMBER = re.compile(r"[A-Za-z]-\s+\d{1,2}(?=[A-Za-z]|\s+[A-Za-z])(?!\s*(?:across|down|ac|dn)\b)", re.I)
 _REFERS = re.compile(r"(?:\b(?:see|with|and|or|to|of|from|like|by|in|for|plus|than|the|on|at|as|cf|also|in|is|are|"
                      r"across|down|ac|dn)|[&,;])\s*$", re.I)
 
@@ -41964,10 +41982,17 @@ def interleaved_clues(texts):
             if o != k and (edge := clue_repair.edge_run_in(toks[k], toks[o])):
                 out[k] = f"{'opens' if edge == 'start' else 'ends'} on the whole of {o}'s clue"
                 break
+            if o != k and toks[o] != toks[k] and clue_repair.shares_blocks(toks[k], toks[o]) and not shared_ends(toks[k], toks[o]):
+                out[k] = f"holds {o}'s clue in pieces (a neighbouring column's line between its words)"
+                break
         else:
             m = _STRAY_MARK.search(text or "") or _COUNT_THEN_WORDS.search(text or "") or _COUNT_WITH_WORDS.search(text or "")
             if m:
                 out[k] = f"holds a column's line past its count or a stray mark: {text[max(0, m.start() - 8):m.end() + 8].strip()!r}"
+                continue
+            m = _HYPHEN_NUMBER.search(text or "")
+            if m:
+                out[k] = f"holds a clue number after a line-end hyphen: {text[max(0, m.start() - 8):m.end() + 8].strip()!r}"
                 continue
             for m in _EMBEDDED_NUMBER.finditer(text or ""):
                 if m.start() and not _REFERS.search(text[:m.start()]) and not (text[:m.start()].strip() == ""):
