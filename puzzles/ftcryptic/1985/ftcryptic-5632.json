@@ -15,8 +15,57 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
+  "printed": {
+   "1-down": "SEABOARD",
+   "2-down": "CARPENTER",
+   "4-across": "IMAGINES",
+   "5-down": "MADEIRA",
+   "7-down": "NIGHT",
+   "8-down": "SENTRY",
+   "9-down": "MEDDLE",
+   "11-across": "ORGAN",
+   "12-across": "OPEN",
+   "15-across": "RATRACE",
+   "16-across": "AUGUST",
+   "17-down": "SOLITAIRE",
+   "18-down": "ASBESTOS",
+   "19-across": "ARCHER",
+   "20-down": "RESERVE",
+   "21-across": "CHABLIS",
+   "21-down": "CREASE",
+   "22-down": "SAVAGE",
+   "23-across": "ASTONISHED",
+   "25-across": "STYE",
+   "27-across": "ALERT",
+   "28-across": "RESTRAINT",
+   "29-across": "ENDANGER",
+   "30-across": "DETERS"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "SECOND",
+    "sure": 96,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "ARROWHEAD",
+    "sure": 96,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "TWEED",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +78,29 @@
    "clue": {
     "text": "A short time back",
     "enumeration": "6"
+   },
+   "solution": "SECOND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A short time",
+      "at": 0,
+      "meaning": "the sixtieth part of a minute, or loosely a moment"
+     },
+     {
+      "text": "back",
+      "at": 13,
+      "meaning": "to support, as one does a motion in a debate"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Back' looks like it goes with 'a short time' to mean 'recently'; split the phrase and it is a verb, to support.",
+     "definitionFit": "It is a sixtieth of a minute, and to support a proposal formally is to do this to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -43,7 +115,11 @@
     "text": "The main directors?",
     "enumeration": "8"
    },
-   "solution": "SEABOARD"
+   "solution": "SEABOARD",
+   "annotationWithheld": {
+    "why": "The main directors? (SEABOARD): 'The main' gives SEA and 'directors' gives BOARD, using every word; no word defines a coastline, and the whole clue does not describe one.",
+    "clue": "The main directors?"
+   }
   },
   {
    "number": 2,
@@ -57,7 +133,54 @@
     "text": "Tradesman setting vehicle parking record",
     "enumeration": "9"
    },
-   "solution": "CARPENTER"
+   "solution": "CARPENTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tradesman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "setting",
+       "at": 10,
+       "note": "setting means placing, so the pieces are placed one beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vehicle",
+       "at": 18,
+       "gives": "CAR",
+       "note": "a car is a vehicle"
+      },
+      {
+       "words": "parking",
+       "at": 26,
+       "gives": "P",
+       "note": "P is the road-sign abbreviation for parking"
+      },
+      {
+       "words": "record",
+       "at": 34,
+       "gives": "ENTER",
+       "note": "to record something in a ledger is to enter it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A workman is establishing a new best for leaving a van somewhere.",
+     "walkthrough": "'Record' looks like a best performance but is a verb, to write down.",
+     "definitionFit": "One who works in wood is an example of a skilled tradesman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "record"
+    }
+   }
   },
   {
    "number": 3,
@@ -70,6 +193,53 @@
    "clue": {
     "text": "Information from all quarters",
     "enumeration": "4"
+   },
+   "solution": "NEWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Information",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "all quarters",
+       "at": 17,
+       "gives": "N",
+       "note": "the quarters are the compass points, of which N is north"
+      },
+      {
+       "words": "all quarters",
+       "at": 17,
+       "gives": "E",
+       "note": "E is east, another of the compass quarters"
+      },
+      {
+       "words": "all quarters",
+       "at": 17,
+       "gives": "W",
+       "note": "W is west, another of the compass quarters"
+      },
+      {
+       "words": "all quarters",
+       "at": 17,
+       "gives": "S",
+       "note": "S is south, the remaining compass quarter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Reports are coming in from everywhere.",
+     "walkthrough": "'Quarters' are the four points of the compass, and 'all' of them are needed.",
+     "definitionFit": "Fresh reports of events are information, as in 'have you any about your brother?'"
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quarters"
+    }
    }
   },
   {
@@ -84,7 +254,29 @@
     "text": "Dreams of perfect insects",
     "enumeration": "8"
    },
-   "solution": "IMAGINES"
+   "solution": "IMAGINES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dreams of",
+      "at": 0,
+      "meaning": "pictures in the mind, as a daydreamer does"
+     },
+     {
+      "text": "perfect insects",
+      "at": 10,
+      "meaning": "in zoology a perfect insect is a fully developed adult"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The break falls after 'of'. An imago is an insect in its final adult stage, and zoologists call that stage 'perfect'.",
+     "definitionFit": "To dream of something is to picture it; the same letters are the plural of imago, an adult insect."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "perfect"
+    }
+   }
   },
   {
    "number": 5,
@@ -98,7 +290,47 @@
     "text": "Island forced to join a revolutionary organisation",
     "enumeration": "7"
    },
-   "solution": "MADEIRA"
+   "solution": "MADEIRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Island",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to join",
+       "at": 14,
+       "note": "joining means linking up, so one piece is attached to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "forced",
+       "at": 7,
+       "gives": "MADE",
+       "note": "forced to do something means made to do it"
+      },
+      {
+       "words": "a revolutionary organisation",
+       "at": 22,
+       "gives": "IRA",
+       "note": "the IRA is the Irish Republican Army"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An island's people are compelled to sign up with rebels.",
+     "definitionFit": "It is a Portuguese island in the Atlantic, known for its wine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "join"
+    }
+   }
   },
   {
    "number": 6,
@@ -117,6 +349,48 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GROWINGLAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An adolescent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 34,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "quite happy",
+       "at": 22,
+       "gives": "GLAD",
+       "note": "glad means happy or pleased"
+      },
+      {
+       "words": "disagreeing",
+       "at": 40,
+       "gives": "ROWING",
+       "note": "rowing, rhyming with 'ploughing', is quarrelling"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A teenager seems to enjoy arguing.",
+     "walkthrough": "'About' looks like 'concerning' but means 'around'. ROWING is the quarrelling kind, not the kind done with oars.",
+     "definitionFit": "A teenage boy is still getting taller, so the phrase suits an adolescent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -131,7 +405,39 @@
     "text": "Strange thing, darkness !",
     "enumeration": "5"
    },
-   "solution": "NIGHT"
+   "solution": "NIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "darkness",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Strange",
+       "at": 0,
+       "note": "strange means odd or out of its usual form, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "thing",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone muses on how odd the dark is.",
+     "definitionFit": "The hours without sunlight are the time of darkness, as in 'under cover of' either."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Strange"
+    }
+   }
   },
   {
    "number": 8,
@@ -145,7 +451,48 @@
     "text": "Guard not allowed to stay on the railway.",
     "enumeration": "6"
    },
-   "solution": "SENTRY"
+   "solution": "SENTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Guard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 26,
+       "note": "on can mean attached to, so one piece is joined to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "not allowed to stay",
+       "at": 6,
+       "gives": "SENT",
+       "note": "someone not allowed to stay is sent away"
+      },
+      {
+       "words": "the railway",
+       "at": 29,
+       "gives": "RY",
+       "note": "RY is the abbreviation for railway"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A train guard has been dismissed from the railway.",
+     "walkthrough": "The guard is not the man in charge of a British train, as the railway suggests, but a soldier on watch.",
+     "definitionFit": "A soldier posted to keep watch is a kind of guard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Guard"
+    }
+   }
   },
   {
    "number": 9,
@@ -159,7 +506,43 @@
     "text": "Interfere with sound decoration",
     "enumeration": "6"
    },
-   "solution": "MEDDLE"
+   "solution": "MEDDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Interfere",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "MEDDLE",
+     "indicators": [
+      {
+       "text": "sound",
+       "at": 15,
+       "note": "sound tells you to go by the ear, not by the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "decoration",
+       "at": 21,
+       "gives": "MEDAL",
+       "note": "a medal is a decoration given to a soldier"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to tamper with a solid piece of ornament.",
+     "walkthrough": "'Sound' looks like an adjective, 'solid'; 'decoration' is the military sort.",
+     "definitionFit": "Both are to poke one's nose into other people's business."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 10,
@@ -172,6 +555,34 @@
    "clue": {
     "text": "A useful tip for 19 across",
     "enumeration": "9"
+   },
+   "solution": "ARROWHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A useful tip for 19 across",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A useful tip for 19 across",
+       "at": 0,
+       "note": "the tip is not advice or a gratuity but the sharp end of something that person shoots"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A 'useful tip' sounds like a piece of advice; here it is a literal point. Solve 19 across first to see whose equipment it belongs to.",
+     "definitionFit": "The pointed end of the missile shot from a bow is a literal tip, without which the bowman could do little harm."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tip"
+    }
    }
   },
   {
@@ -186,7 +597,29 @@
     "text": "Means to get a musical instrument",
     "enumeration": "5"
    },
-   "solution": "ORGAN"
+   "solution": "ORGAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Means",
+      "at": 0,
+      "meaning": "an agency or medium through which something is done"
+     },
+     {
+      "text": "musical instrument",
+      "at": 15,
+      "meaning": "the one with pipes, found in churches"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Means' looks like part of 'means to get', but it is a noun: a medium or agency.",
+     "definitionFit": "A body or medium through which something is done is so called, and so is the church's pipe-and-keyboard instrument."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Means"
+    }
+   }
   },
   {
    "number": 12,
@@ -200,7 +633,41 @@
     "text": "Start work in French",
     "enumeration": "4"
    },
-   "solution": "OPEN"
+   "solution": "OPEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Start",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "work",
+       "at": 6,
+       "gives": "OP",
+       "note": "OP is short for opus, a musical work"
+      },
+      {
+       "words": "in French",
+       "at": 11,
+       "gives": "EN",
+       "note": "the French word for 'in' is EN"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to begin doing a job in the French language.",
+     "walkthrough": "'In French' asks for the French word meaning 'in'.",
+     "definitionFit": "To start a meeting or a campaign is to get it under way, as when a chairman declares proceedings begun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 13,
@@ -213,6 +680,39 @@
    "clue": {
     "text": "Control is tried, man having gone berserk",
     "enumeration": "10"
+   },
+   "solution": "ADMINISTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Control",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "having gone berserk",
+       "at": 22,
+       "note": "to go berserk is to run wild, so letters are thrown into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is tried, man",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Attempts are made to restrain a man who has lost his mind.",
+     "definitionFit": "Both are to manage or run something, such as an estate or a department."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tried"
+    }
    }
   },
   {
@@ -226,6 +726,40 @@
    "clue": {
     "text": "The seat of government was nothing out of the ordinary",
     "enumeration": "10"
+   },
+   "solution": "WASHINGTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The seat of government",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out of the ordinary",
+       "at": 35,
+       "note": "out of the ordinary means not in the usual state, so letters leave their normal order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "was nothing",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor was unimpressed by the capital's official buildings.",
+     "walkthrough": "The surface runs 'nothing out of the ordinary' together; break it after 'nothing'.",
+     "definitionFit": "The American capital is where the President and Congress sit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ordinary"
+    }
    }
   },
   {
@@ -246,7 +780,41 @@
      }
     ]
    },
-   "solution": "RATRACE"
+   "solution": "RATRACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "competitive activity",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Desert",
+       "at": 0,
+       "gives": "RAT",
+       "note": "to desert one's side is to rat on it"
+      },
+      {
+       "words": "people's",
+       "at": 7,
+       "gives": "RACE",
+       "note": "a people is a race, an ethnic group"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sport is played by the inhabitants of some arid land.",
+     "walkthrough": "'Desert' looks like the sandy place but is a verb, to abandon one's side.",
+     "definitionFit": "It is the endless struggle to get ahead of others in working life."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Desert"
+    }
+   }
   },
   {
    "number": 16,
@@ -260,7 +828,29 @@
     "text": "More than four weeks ? That's grand !",
     "enumeration": "6"
    },
-   "solution": "AUGUST"
+   "solution": "AUGUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More than four weeks",
+      "at": 0,
+      "meaning": "a stretch of 31 days, three days over the four weeks' 28"
+     },
+     {
+      "text": "grand",
+      "at": 30,
+      "meaning": "majestic, inspiring respect"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'That's grand!' sounds like delight at a long holiday; 'grand' means majestic, with the stress on the second syllable.",
+     "definitionFit": "The month has 31 days, over four weeks; as an adjective the word means majestic or imposing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "grand"
+    }
+   }
   },
   {
    "number": 17,
@@ -274,7 +864,33 @@
     "text": "Stone alone will answer here",
     "enumeration": "9"
    },
-   "solution": "SOLITAIRE"
+   "solution": "SOLITAIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stone alone will answer here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stone alone will answer here",
+       "at": 0,
+       "note": "the stone is a gem, and it is alone because it is set in its ring with no others"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue asks for a stone that is 'alone': a jewel mounted by itself.",
+     "definitionFit": "A diamond or other gem set singly in a ring is a stone alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "alone"
+    }
+   }
   },
   {
    "number": 18,
@@ -288,7 +904,60 @@
     "text": "Fool around — first round is not to be fired",
     "enumeration": "8"
    },
-   "solution": "ASBESTOS"
+   "solution": "ASBESTOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not to be fired",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 5,
+       "note": "around means on both sides, so one piece encloses the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fool",
+       "at": 0,
+       "gives": "ASS",
+       "note": "an ass is a fool"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "first",
+         "at": 14,
+         "gives": "BEST",
+         "note": "the first in a contest is the best"
+        },
+        {
+         "words": "round",
+         "at": 20,
+         "gives": "O",
+         "note": "O is a round letter"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to lark about and not shoot the opening bullet.",
+     "walkthrough": "'Round' and 'fired' suggest guns, but the round is a circle and 'fired' means set alight.",
+     "definitionFit": "This fireproof mineral cannot be set alight, so it is not to be 'fired'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fired"
+    }
+   }
   },
   {
    "number": 19,
@@ -302,7 +971,34 @@
     "text": "A bowed old soldier",
     "enumeration": "6"
    },
-   "solution": "ARCHER"
+   "solution": "ARCHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bowed old soldier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A bowed old soldier",
+       "at": 0,
+       "note": "bowed here is not stooped with age but equipped with a bow, and the soldier is of a former era"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It seems to show a bent veteran; say 'bowed' to rhyme with 'road' and the soldier is armed with a weapon of long ago.",
+     "definitionFit": "A medieval fighting man carried a bow, so he was 'bowed' in the sense of being supplied with one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bowed"
+    }
+   }
   },
   {
    "number": 20,
@@ -316,7 +1012,41 @@
     "text": "Book on the subject of benefit",
     "enumeration": "7"
    },
-   "solution": "RESERVE"
+   "solution": "RESERVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Book",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "on the subject of",
+       "at": 5,
+       "gives": "RE",
+       "note": "RE means concerning, as at the head of a business letter"
+      },
+      {
+       "words": "benefit",
+       "at": 23,
+       "gives": "SERVE",
+       "note": "to benefit someone is to serve them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Here is a volume about welfare payments.",
+     "walkthrough": "'Book' and 'benefit' both look like nouns, a volume and a payment; both are verbs.",
+     "definitionFit": "To book a table or a seat is to have it kept for you."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Book"
+    }
+   }
   },
   {
    "number": 21,
@@ -330,7 +1060,40 @@
     "text": "Burgundy and a little Scotch — a blissful combination",
     "enumeration": "7"
    },
-   "solution": "CHABLIS"
+   "solution": "CHABLIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Burgundy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "a little",
+       "at": 13,
+       "note": "a little of something is only a portion, so take just a run of the letters that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Scotch — a blissful combination",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinker finds that wine with a drop of whisky makes a heavenly mixture.",
+     "walkthrough": "'Combination' tempts you to mix letters; 'a little' is the real signal, and the run crosses the dash.",
+     "definitionFit": "This dry white wine comes from the northern part of the French region, so it is an example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "combination"
+    }
+   }
   },
   {
    "number": 21,
@@ -344,7 +1107,41 @@
     "text": "Given credit, and still fold",
     "enumeration": "6"
    },
-   "solution": "CREASE"
+   "solution": "CREASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fold",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Given credit",
+       "at": 0,
+       "gives": "CR",
+       "note": "CR is the bookkeeping abbreviation for credit"
+      },
+      {
+       "words": "still",
+       "at": 18,
+       "gives": "EASE",
+       "note": "to still a pain or a fear is to ease it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A business was lent money yet went bust all the same.",
+     "walkthrough": "'Still' looks like 'nevertheless' but is a verb, to calm; 'fold' is not to go bankrupt.",
+     "definitionFit": "Both are a line made by doubling over paper or cloth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "still"
+    }
+   }
   },
   {
    "number": 22,
@@ -355,10 +1152,59 @@
    },
    "length": 6,
    "clue": {
-    "text": "The prudent man keeps a few in the wild state",
+    "text": "The prudent man keeps a five in the wild state",
     "enumeration": "6"
    },
-   "solution": "SAVAGE"
+   "solution": "SAVAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the wild state",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "keeps",
+       "at": 16,
+       "note": "to keep something is to hold it, so one piece holds another within"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The prudent man",
+       "at": 0,
+       "gives": "SAGE",
+       "note": "a sage is a wise, prudent man"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 22
+        },
+        {
+         "words": "five",
+         "at": 24,
+         "gives": "V",
+         "note": "V is the Roman numeral for five"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cautious fellow hangs on to a fiver out in the wilderness.",
+     "definitionFit": "Both describe something untamed or uncivilised."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "keeps"
+    }
+   }
   },
   {
    "number": 23,
@@ -372,7 +1218,39 @@
     "text": "Surprised a shed is not to be built",
     "enumeration": "10"
    },
-   "solution": "ASTONISHED"
+   "solution": "ASTONISHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Surprised",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to be built",
+       "at": 24,
+       "note": "building means putting parts together, so letters are assembled into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a shed is not",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is taken aback that a garden hut will not go up.",
+     "definitionFit": "Both mean amazed or taken aback by something unexpected."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shed"
+    }
+   }
   },
   {
    "number": 24,
@@ -385,6 +1263,29 @@
    "clue": {
     "text": "Running water — that's material",
     "enumeration": "5"
+   },
+   "solution": "TWEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Running water",
+      "at": 0,
+      "meaning": "a river, here the one along part of the border between Scotland and England"
+     },
+     {
+      "text": "material",
+      "at": 23,
+      "meaning": "cloth, here a rough woollen one used for jackets"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Running water' suggests a tap, but it is a river, one on the border of Scotland and England; 'material' is cloth.",
+     "definitionFit": "It is a river of the Scottish border, and also a rough woollen cloth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "material"
+    }
    }
   },
   {
@@ -399,7 +1300,41 @@
     "text": "Pen a note making complaint",
     "enumeration": "4"
    },
-   "solution": "STYE"
+   "solution": "STYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "complaint",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Pen",
+       "at": 0,
+       "gives": "STY",
+       "note": "a pen for pigs is a sty"
+      },
+      {
+       "words": "a note",
+       "at": 4,
+       "gives": "E",
+       "note": "E is one of the notes of the musical scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to write a letter protesting about something.",
+     "walkthrough": "'Pen' reads as a verb, to write, and 'complaint' as a grumble; they are an enclosure and an ailment.",
+     "definitionFit": "It is a medical complaint, an inflamed swelling on the eyelid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "complaint"
+    }
+   }
   },
   {
    "number": 26,
@@ -412,6 +1347,41 @@
    "clue": {
     "text": "Gold and iron fish",
     "enumeration": "4"
+   },
+   "solution": "ORFE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fish",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Gold",
+       "at": 0,
+       "gives": "OR",
+       "note": "OR is gold in heraldry"
+      },
+      {
+       "words": "iron",
+       "at": 9,
+       "gives": "FE",
+       "note": "FE is the chemical symbol for iron"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Here are some metal models of sea creatures.",
+     "walkthrough": "Gold is the heraldic word while iron is the chemical symbol.",
+     "definitionFit": "It is a golden-yellow freshwater species kept in ornamental ponds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Gold"
+    }
    }
   },
   {
@@ -426,7 +1396,55 @@
     "text": "Drink the last of the beer and stout, being wide-awake",
     "enumeration": "5"
    },
-   "solution": "ALERT"
+   "solution": "ALERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wide-awake",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Drink",
+       "at": 0,
+       "gives": "ALE",
+       "note": "ale is a drink, a kind of beer"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "the last of the",
+         "at": 6,
+         "note": "the last of a word is its final letter, and this serves for each word named"
+        }
+       ],
+       "parts": [
+        {
+         "words": "beer",
+         "at": 22
+        },
+        {
+         "words": "stout",
+         "at": 31
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinker, not at all sleepy, is urged to finish off the pub's remaining beer.",
+     "walkthrough": "'The last of the' covers both drinks that follow it, taking the final letter of each.",
+     "definitionFit": "Both describe someone watchful and fully attentive."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Drink"
+    }
+   }
   },
   {
    "number": 28,
@@ -440,7 +1458,47 @@
     "text": "Support outside transport control",
     "enumeration": "9"
    },
-   "solution": "RESTRAINT"
+   "solution": "RESTRAINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "control",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 8,
+       "note": "being outside something means going round it, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Support",
+       "at": 0,
+       "gives": "REST",
+       "note": "a rest is a support, as for a billiard cue or an arm"
+      },
+      {
+       "words": "transport",
+       "at": 16,
+       "gives": "TRAIN",
+       "note": "a train is a form of transport"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to back the regulation of traffic from elsewhere.",
+     "definitionFit": "Both are nouns for holding back, as in keeping spending or temper in check."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Support"
+    }
+   }
   },
   {
    "number": 29,
@@ -454,7 +1512,40 @@
     "text": "Risk the consequence — irritation",
     "enumeration": "8"
    },
-   "solution": "ENDANGER"
+   "solution": "ENDANGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Risk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the consequence",
+       "at": 5,
+       "gives": "END",
+       "note": "the consequence of something is its end, the final result"
+      },
+      {
+       "words": "irritation",
+       "at": 23,
+       "gives": "ANGER",
+       "note": "irritation is anger, though usually a mild form of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is dared to do something that will annoy people.",
+     "definitionFit": "To risk one's life is to put it in peril; both are verbs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Risk"
+    }
+   }
   },
   {
    "number": 30,
@@ -468,7 +1559,58 @@
     "text": "Finding many trees affected is discouraging",
     "enumeration": "6"
    },
-   "solution": "DETERS"
+   "solution": "DETERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "is discouraging",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Finding",
+       "at": 0,
+       "note": "to find something is to come upon it, so one piece arrives next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "many",
+       "at": 8,
+       "gives": "D",
+       "note": "D is the Roman numeral for 500, a large number"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "affected",
+         "at": 19,
+         "note": "something affected has been altered, so letters change their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "trees",
+         "at": 13
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A forester is dismayed to discover how much of the wood is diseased.",
+     "walkthrough": "'Many' stands for a large Roman numeral, D for 500; 'affected' turns TREES into ETERS.",
+     "definitionFit": "What is discouraging people from acting is putting them off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "affected"
+    }
+   }
   }
  ]
 }
