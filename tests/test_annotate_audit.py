@@ -272,7 +272,7 @@ with tempfile.TemporaryDirectory() as d:
 # loads to the same numbers, unpacking only the transcripts a run touches.
 import copy, pathlib, pickle, zlib
 big = "x" * 50000
-ann = '{"1-across": {"a": 1}, "2-down": {"a": 1}, "3-down": {"a": 1}}'
+ann = '{\n"1-across": {"a": 1},\n"2-down": {"a": 1},\n"3-down": {"a": 1}\n}'
 tu = lambda t, i, blocks=(): rec(t, "assistant", message={"id": i, "model": "claude-opus-4-5", "usage": {
     "input_tokens": 10, "output_tokens": 5, "service_tier": "standard", "junk": big}, "content": list(blocks)})
 with tempfile.TemporaryDirectory() as d:
