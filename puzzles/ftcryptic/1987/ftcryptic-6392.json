@@ -15,8 +15,41 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
+  "printed": {
+   "1-across": "REPRESENTATIVE",
+   "2-down": "ENCLOSURE",
+   "3-down": "RADIO",
+   "4-down": "SECRETIVE",
+   "5-down": "NURSE",
+   "6-down": "ARCHITECT",
+   "7-down": "INAPT",
+   "11-across": "CORNCRAKE",
+   "12-across": "PROMOTE",
+   "13-across": "EPISTLE",
+   "14-across": "ROUND",
+   "15-down": "DEPOSITOR",
+   "16-across": "IMPLEMENT",
+   "17-down": "PASTORALE",
+   "18-down": "ENTERTAIN",
+   "19-across": "SLEEPLESS",
+   "20-across": "TITAN",
+   "21-down": "NODDED",
+   "22-across": "RIPOSTE",
+   "23-down": "PINUP",
+   "24-down": "ELLEN",
+   "25-across": "OFFERED",
+   "27-across": "PANATELLA",
+   "28-across": "USAGE",
+   "29-across": "SUPERINTENDENT"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +63,30 @@
     "text": "Typical door-knocker ?",
     "enumeration": "14"
    },
-   "solution": "REPRESENTATIVE"
+   "solution": "REPRESENTATIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Typical",
+      "at": 0,
+      "meaning": "serving as a fair example of the whole group"
+     },
+     {
+      "text": "door-knocker",
+      "at": 8,
+      "meaning": "a travelling seller who calls at people's houses"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The door-knocker is not the metal fitting but a person: the sales agent who goes from house to house.",
+     "definitionFit": "A typical sample stands for its whole class, and a company's travelling salesperson knocks on doors."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "door-knocker"
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +100,29 @@
     "text": "Pen something to go in envelope",
     "enumeration": "9"
    },
-   "solution": "ENCLOSURE"
+   "solution": "ENCLOSURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pen",
+      "at": 0,
+      "meaning": "a fenced space for animals"
+     },
+     {
+      "text": "something to go in envelope",
+      "at": 4,
+      "meaning": "an extra item posted along with a letter"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "With an envelope nearby, 'Pen' looks like a writing tool, or an order to write; it is where sheep are kept.",
+     "definitionFit": "A pen is a fenced-in area, and papers sent along with a letter are enclosed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pen"
+    }
+   }
   },
   {
    "number": 3,
@@ -58,7 +136,59 @@
     "text": "Broadcasting artist to perform around one",
     "enumeration": "5"
    },
-   "solution": "RADIO"
+   "solution": "RADIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Broadcasting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "artist",
+       "at": 13,
+       "gives": "RA",
+       "note": "an RA is a Royal Academician, a member of Britain's Royal Academy of Arts"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "around",
+         "at": 31,
+         "note": "around means surrounding, so one piece encloses another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to perform",
+         "at": 20,
+         "gives": "DO",
+         "note": "to perform a task is to do it"
+        },
+        {
+         "words": "one",
+         "at": 38,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A performer on air is due to play at about one o'clock.",
+     "walkthrough": "'around one' sounds like a time of day, but 'around' wraps the verb about the numeral.",
+     "definitionFit": "As a medium or career, it is sound transmission over the airwaves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "around"
+    }
+   }
   },
   {
    "number": 4,
@@ -72,7 +202,48 @@
     "text": "Hide about four, being sly",
     "enumeration": "9"
    },
-   "solution": "SECRETIVE"
+   "solution": "SECRETIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sly",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 5,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hide",
+       "at": 0,
+       "gives": "SECRETE",
+       "note": "to secrete something is to hide it"
+      },
+      {
+       "words": "four",
+       "at": 11,
+       "gives": "IV",
+       "note": "IV is four in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone crafty plans to go into hiding at around four o'clock.",
+     "walkthrough": "'about four' sounds like a time of day, but 'about' wraps the verb round the Roman numeral.",
+     "definitionFit": "Sly people act furtively and keep their doings from others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 5,
@@ -86,7 +257,62 @@
     "text": "Runs round top European harbour",
     "enumeration": "5"
    },
-   "solution": "NURSE"
+   "solution": "NURSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "harbour",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "round",
+         "at": 5,
+         "note": "round suggests turning things about, so letters change places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Runs",
+         "at": 0,
+         "note": "the letters to be rearranged"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "top",
+         "at": 11,
+         "note": "the top of a word in a down entry is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "European",
+         "at": 15
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody jogs along the waterfront of a leading continental port.",
+     "walkthrough": "'harbour' is a verb here, not a port. 'round' signals the anagram making NURS, and 'top' picks the initial.",
+     "definitionFit": "You can do either to a grudge or a hope: keep it alive in the mind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "harbour"
+    }
+   }
   },
   {
    "number": 6,
@@ -100,7 +326,57 @@
     "text": "Designer of curious chart, etc., I assumed",
     "enumeration": "9"
    },
-   "solution": "ARCHITECT"
+   "solution": "ARCHITECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Designer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "assumed",
+       "at": 35,
+       "note": "assumed means taken on or adopted, so a piece is taken in"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "curious",
+         "at": 12,
+         "note": "curious means odd, so letters fall in a strange order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "chart, etc.",
+         "at": 20,
+         "note": "the letters to be rearranged"
+        }
+       ]
+      },
+      {
+       "words": "I",
+       "at": 33
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker supposes they know who drew a strange map and other things.",
+     "walkthrough": "'I assumed' sounds like a guess, but 'assumed' has I taken into ARCHTECT, the anagram of CHART ETC signalled by 'curious'.",
+     "definitionFit": "This person draws up the plans for buildings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "assumed"
+    }
+   }
   },
   {
    "number": 7,
@@ -114,7 +390,46 @@
     "text": "Not fitting the rest inside it",
     "enumeration": "5"
    },
-   "solution": "INAPT"
+   "solution": "INAPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not fitting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 21,
+       "note": "inside says one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it",
+       "at": 28
+      },
+      {
+       "words": "the rest",
+       "at": 12,
+       "gives": "NAP",
+       "note": "a rest can be a nap, a short sleep"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is no room to squeeze the remaining things into a container.",
+     "walkthrough": "'the rest' looks like 'the remainder' but is a short sleep; 'inside' puts it within IT.",
+     "definitionFit": "A remark that does not fit the occasion is unsuitable."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rest"
+    }
+   }
   },
   {
    "number": 8,
@@ -127,6 +442,62 @@
    "clue": {
     "text": "Egghead lent me revolutionary heater",
     "enumeration": "7"
+   },
+   "solution": "ELEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "heater",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 3,
+         "note": "the head of the word 'egg' is its first letter, E"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Egg",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "revolutionary",
+         "at": 16,
+         "note": "a revolution upsets the old order, so letters are overturned"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lent me",
+         "at": 8,
+         "note": "the letters to be rearranged"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boffin let the speaker borrow a ground-breaking new radiator.",
+     "walkthrough": "'Egghead' splits into 'egg' and 'head', giving an initial; 'revolutionary' signals the anagram making LEMENT.",
+     "definitionFit": "It is the wire part that gets hot in an electric kettle or fire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Egghead"
+    }
    }
   },
   {
@@ -140,6 +511,53 @@
    "clue": {
     "text": "Stay with mounted soldiers when fit",
     "enumeration": "6"
+   },
+   "solution": "PROPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fit",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Stay",
+       "at": 0,
+       "gives": "PROP",
+       "note": "a stay is a support, a prop"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "mounted",
+         "at": 10,
+         "note": "mounted means going up, so in a down entry something is read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "soldiers",
+         "at": 18,
+         "gives": "RE",
+         "note": "RE is the Royal Engineers, a British army corps"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Remain with the cavalry once you are in good health.",
+     "walkthrough": "'mounted' suggests cavalry but turns RE into ER in this down entry; 'Stay' is a noun, a support.",
+     "definitionFit": "Both mean suitable or seemly, as in behaviour right for an occasion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mounted"
+    }
    }
   },
   {
@@ -153,6 +571,48 @@
    "clue": {
     "text": "Rushed Bill inside, blushing",
     "enumeration": "5"
+   },
+   "solution": "RACED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rushed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 12,
+       "note": "inside says one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "blushing",
+       "at": 20,
+       "gives": "RED",
+       "note": "a blushing face is red"
+      },
+      {
+       "words": "Bill",
+       "at": 7,
+       "gives": "AC",
+       "note": "a bill is an account, abbreviated AC"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bill has hurried indoors with his cheeks glowing.",
+     "walkthrough": "Bill looks like a man's name because of its capital, but it is an invoice; 'inside' puts it within the colour.",
+     "definitionFit": "Both verbs mean went at great speed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bill"
+    }
    }
   },
   {
@@ -167,7 +627,41 @@
     "text": "Reckon car damaged rail",
     "enumeration": "9"
    },
-   "solution": "CORNCRAKE"
+   "solution": "CORNCRAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rail",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "damaged",
+       "at": 11,
+       "note": "something damaged is knocked out of shape, so letters are disordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Reckon car",
+       "at": 0,
+       "note": "the letters to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone supposes that a car has hit and harmed a fence or track.",
+     "walkthrough": "The rail is a bird, not a bar or a train line: rails are a family of shy ground-living birds. 'damaged' is the anagram signal.",
+     "definitionFit": "It is a bird of the rail family, known for its rasping call from meadows."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rail"
+    }
+   }
   },
   {
    "number": 12,
@@ -181,7 +675,52 @@
     "text": "Push piano to more dances",
     "enumeration": "7"
    },
-   "solution": "PROMOTE"
+   "solution": "PROMOTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Push",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "piano",
+       "at": 5,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, meaning softly"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "dances",
+         "at": 19,
+         "note": "dances suggests lively movement, so letters jig about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to more",
+         "at": 11,
+         "note": "the letters to be rearranged"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A call to shove the piano along to further dancing events.",
+     "walkthrough": "'dances' looks like a noun after 'more', but it is a verb and the anagram signal, making ROMOTE from 'to more'.",
+     "definitionFit": "To push a product is to advertise and publicise it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dances"
+    }
+   }
   },
   {
    "number": 13,
@@ -195,7 +734,58 @@
     "text": "Letter from sweetheart left in ski slope",
     "enumeration": "7"
    },
-   "solution": "EPISTLE"
+   "solution": "EPISTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Letter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "sweetheart",
+       "at": 12,
+       "gives": "E",
+       "note": "the heart of the word 'sweet' is its middle letter, E"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 28,
+         "note": "in says that one piece goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ski slope",
+         "at": 31,
+         "gives": "PISTE",
+         "note": "a piste is a prepared ski run"
+        },
+        {
+         "words": "left",
+         "at": 23,
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lover's note has been abandoned on the mountainside.",
+     "walkthrough": "'Sweetheart' must be split into 'sweet' and 'heart', giving a middle letter; 'in' puts L inside the ski run.",
+     "definitionFit": "It is a formal word for a written message sent to someone, as St Paul's in the Bible."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sweetheart"
+    }
+   }
   },
   {
    "number": 14,
@@ -209,7 +799,29 @@
     "text": "Plump for a cycle",
     "enumeration": "5"
    },
-   "solution": "ROUND"
+   "solution": "ROUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plump",
+      "at": 0,
+      "meaning": "chubby, well filled out in shape"
+     },
+     {
+      "text": "a cycle",
+      "at": 10,
+      "meaning": "one complete turn of a repeating series"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Plump for' wants to be read together as 'choose', but Plump is an adjective and 'for' only joins the two meanings.",
+     "definitionFit": "A plump figure is full and curved, and a cycle is one circuit or series, as of talks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Plump"
+    }
+   }
   },
   {
    "number": 15,
@@ -223,7 +835,59 @@
     "text": "Bank customer is to drop new key in",
     "enumeration": "9"
    },
-   "solution": "DEPOSITOR"
+   "solution": "DEPOSITOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bank customer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 33,
+       "note": "in says that one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 25,
+         "note": "new suggests a fresh version, so letters take a fresh order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "is to drop",
+         "at": 14,
+         "note": "the letters to be rearranged"
+        }
+       ]
+      },
+      {
+       "words": "key",
+       "at": 29,
+       "gives": "E",
+       "note": "E is a musical key"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An account holder must hand in a replacement key at the branch.",
+     "walkthrough": "The key is musical. 'in' puts it inside DPOSITOR, the anagram of IS TO DROP signalled by 'new'.",
+     "definitionFit": "Someone who pays money into an account is a client of the bank."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "key"
+    }
+   }
   },
   {
    "number": 16,
@@ -237,7 +901,59 @@
     "text": "Agent sees politician in ten-mile jam",
     "enumeration": "9"
    },
-   "solution": "IMPLEMENT"
+   "solution": "IMPLEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Agent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in says that one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "jam",
+         "at": 34,
+         "note": "a jam is a tangle or mess, so letters are muddled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ten-mile",
+         "at": 25,
+         "note": "the letters to be rearranged"
+        }
+       ]
+      },
+      {
+       "words": "politician",
+       "at": 11,
+       "gives": "MP",
+       "note": "an MP is a member of parliament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spy spots a minister stuck in a huge traffic queue.",
+     "walkthrough": "'in' puts the politician inside ILEMENT, the anagram of TEN-MILE signalled by 'jam'. The agent is a thing that does a job, not a person.",
+     "definitionFit": "Either can be the means or instrument by which something is done."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Agent"
+    }
+   }
   },
   {
    "number": 17,
@@ -251,7 +967,59 @@
     "text": "Tapes smashing vocal during musical play",
     "enumeration": "9"
    },
-   "solution": "PASTORALE"
+   "solution": "PASTORALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "musical play",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "during",
+       "at": 21,
+       "note": "during means in the course of, so one piece comes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "smashing",
+         "at": 6,
+         "note": "smashing breaks things up, so letters end up in pieces"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tapes",
+         "at": 0,
+         "note": "the letters to be rearranged"
+        }
+       ]
+      },
+      {
+       "words": "vocal",
+       "at": 15,
+       "gives": "ORAL",
+       "note": "oral means vocal, by mouth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone records a wonderful song in the middle of a stage show.",
+     "walkthrough": "'smashing' looks like 'wonderful' but signals the anagram turning TAPES into PASTE; 'during' puts the vocal piece inside.",
+     "definitionFit": "It can be an opera or stage piece on a rural theme, set to music."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "smashing"
+    }
+   }
   },
   {
    "number": 18,
@@ -265,7 +1033,59 @@
     "text": "Record with which Tina contrived to amuse",
     "enumeration": "9"
    },
-   "solution": "ENTERTAIN"
+   "solution": "ENTERTAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "amuse",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with which",
+       "at": 7,
+       "note": "with which says that one piece accompanies another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Record",
+       "at": 0,
+       "gives": "ENTER",
+       "note": "to record an item in a book or ledger is to enter it"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "contrived",
+         "at": 23,
+         "note": "contrived means artfully worked, so letters are worked into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tina",
+         "at": 18,
+         "note": "the letters to be rearranged"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tina managed to give people fun by playing them a disc.",
+     "walkthrough": "'Record' is a verb, not a disc. 'contrived' signals the anagram turning TINA into TAIN, and 'with which' joins the two.",
+     "definitionFit": "To keep an audience happily occupied is to do both."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Record"
+    }
+   }
   },
   {
    "number": 19,
@@ -279,7 +1099,41 @@
     "text": "Always alert, sees spell going wrong",
     "enumeration": "9"
    },
-   "solution": "SLEEPLESS"
+   "solution": "SLEEPLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Always alert",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "going wrong",
+       "at": 25,
+       "note": "things going wrong fall out of order, so letters do too"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sees spell",
+       "at": 14,
+       "note": "the letters to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A watchful person notices that a piece of magic is misfiring.",
+     "walkthrough": "'going wrong' is the anagram signal; 'sees' looks like a link but is part of the letters.",
+     "definitionFit": "Someone who never nods off is continually awake and vigilant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spell"
+    }
+   }
   },
   {
    "number": 19,
@@ -292,6 +1146,48 @@
    "clue": {
     "text": "Bands ready to go into the streets",
     "enumeration": "7"
+   },
+   "solution": "STRIPES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bands",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to go into",
+       "at": 12,
+       "note": "to go into is to enter, so one piece enters another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the streets",
+       "at": 23,
+       "gives": "STS",
+       "note": "St is short for street, so streets are STS"
+      },
+      {
+       "words": "ready",
+       "at": 6,
+       "gives": "RIPE",
+       "note": "fruit that is ready to eat is ripe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Musicians are all set to parade through the town.",
+     "walkthrough": "The bands look like marching musicians but are strips of colour; 'to go into' is the container signal.",
+     "definitionFit": "Both are long strips of contrasting colour, as on a zebra."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bands"
+    }
    }
   },
   {
@@ -306,7 +1202,48 @@
     "text": "A giant thing in bronze",
     "enumeration": "5"
    },
-   "solution": "TITAN"
+   "solution": "TITAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A giant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in says that one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bronze",
+       "at": 17,
+       "gives": "TAN",
+       "note": "to bronze in the sun is to tan"
+      },
+      {
+       "words": "thing",
+       "at": 8,
+       "gives": "IT",
+       "note": "a thing is referred to as 'it'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A colossal metal statue.",
+     "walkthrough": "The bronze is a suntan colour, not statue metal; 'in' puts the thing inside it.",
+     "definitionFit": "One of the huge elder gods of Greek myth, hence anyone of enormous size or stature."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bronze"
+    }
+   }
   },
   {
    "number": 21,
@@ -320,7 +1257,48 @@
     "text": "Was drowsy man not even included ?",
     "enumeration": "6"
    },
-   "solution": "NODDED"
+   "solution": "NODDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Was drowsy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "included",
+       "at": 24,
+       "note": "included means contained, so one piece is held by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "man",
+       "at": 11,
+       "gives": "NED",
+       "note": "Ned is a man's name"
+      },
+      {
+       "words": "not even",
+       "at": 15,
+       "gives": "ODD",
+       "note": "a number that is not even is odd"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Did the sleepy fellow not so much as get a place in the group?",
+     "walkthrough": "'not even' looks like 'not so much as' but is about numbers; 'included' puts it inside the man.",
+     "definitionFit": "A sleepy person's head droops forward, as when dozing off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "even"
+    }
+   }
   },
   {
    "number": 22,
@@ -334,7 +1312,64 @@
     "text": "Swift reply to engineers packing one job in",
     "enumeration": "7"
    },
-   "solution": "RIPOSTE"
+   "solution": "RIPOSTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swift reply",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "packing",
+       "at": 25,
+       "note": "packing is putting things into a container, so one piece holds others"
+      },
+      {
+       "text": "in",
+       "at": 41,
+       "note": "in completes the phrase, showing that something is held within"
+      }
+     ],
+     "parts": [
+      {
+       "words": "engineers",
+       "at": 15,
+       "gives": "RE",
+       "note": "RE is the Royal Engineers, a British army corps"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 33,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "job",
+         "at": 37,
+         "gives": "POST",
+         "note": "a job is a post, a position of employment"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quick answer is sent to some technicians who are resigning.",
+     "walkthrough": "'packing one job in' suggests quitting, but 'packing' and 'in' show the engineers holding the other pieces.",
+     "definitionFit": "It is a quick, sharp comeback, originally a fencer's return thrust."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "packing"
+    }
+   }
   },
   {
    "number": 23,
@@ -354,7 +1389,48 @@
      }
     ]
    },
-   "solution": "PINUP"
+   "solution": "PINUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pictured pretty girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "the word says that one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dog's",
+       "at": 24,
+       "gives": "PUP",
+       "note": "a pup is a young dog"
+      },
+      {
+       "words": "home",
+       "at": 30,
+       "gives": "IN",
+       "note": "someone at home is in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A photograph shows an attractive young woman inside a kennel.",
+     "walkthrough": "'dog's home' looks like a kennel, but the two words are separate pieces, and 'in' puts one within the other.",
+     "definitionFit": "It is a photo of a glamorous woman, or its subject, put on a wall."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "home"
+    }
+   }
   },
   {
    "number": 24,
@@ -368,7 +1444,41 @@
     "text": "The Spanish boy and girl",
     "enumeration": "5"
    },
-   "solution": "ELLEN"
+   "solution": "ELLEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "girl",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The Spanish",
+       "at": 0,
+       "gives": "EL",
+       "note": "'el' is Spanish for 'the'"
+      },
+      {
+       "words": "boy",
+       "at": 12,
+       "gives": "LEN",
+       "note": "Len is a boy's name, short for Leonard"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young couple from Spain.",
+     "walkthrough": "'The Spanish' is not a description of the couple: it asks for the Spanish word meaning 'the'.",
+     "definitionFit": "It is a female first name, a form of Helen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spanish"
+    }
+   }
   },
   {
    "number": 25,
@@ -382,7 +1492,59 @@
     "text": "Ring man about iron on sale",
     "enumeration": "7"
    },
-   "solution": "OFFERED"
+   "solution": "OFFERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on sale",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ring",
+       "at": 0,
+       "gives": "O",
+       "note": "the letter O is shaped like a ring"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 9,
+         "note": "about means around, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "man",
+         "at": 5,
+         "gives": "FRED",
+         "note": "Fred is a man's name"
+        },
+        {
+         "words": "iron",
+         "at": 15,
+         "gives": "FE",
+         "note": "Fe is the chemical symbol for iron"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Telephone the fellow to ask after a discounted pressing iron.",
+     "walkthrough": "'Ring' looks like a phone call but is the round letter; 'about' wraps the man round the metal.",
+     "definitionFit": "Goods put on sale are held out to buyers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ring"
+    }
+   }
   },
   {
    "number": 26,
@@ -395,6 +1557,48 @@
    "clue": {
     "text": "Supplied store with nothing in",
     "enumeration": "5"
+   },
+   "solution": "FOUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Supplied",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 28,
+       "note": "in says that one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "store",
+       "at": 9,
+       "gives": "FUND",
+       "note": "a fund is a store or stock, as of money or knowledge"
+      },
+      {
+       "words": "nothing",
+       "at": 20,
+       "gives": "O",
+       "note": "O looks like zero, nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody delivered goods to a shop whose shelves were bare.",
+     "walkthrough": "The store is not a shop but a stock of something; 'in' puts the zero inside it.",
+     "definitionFit": "To come up with the money someone needs is to have provided it; 'all found' means with everything provided."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "store"
+    }
    }
   },
   {
@@ -409,7 +1613,60 @@
     "text": "Spanish food turned brown in smoke",
     "enumeration": "9"
    },
-   "solution": "PANATELLA"
+   "solution": "PANATELLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "smoke",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in says that one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Spanish food",
+       "at": 0,
+       "gives": "PAELLA",
+       "note": "paella is a Spanish rice dish"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned",
+         "at": 13,
+         "note": "turned means switched round, so something is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "brown",
+         "at": 20,
+         "gives": "TAN",
+         "note": "tan is a shade of brown"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dish of tapas has been browned over a smoky fire.",
+     "walkthrough": "'turned brown' suggests cooking, but 'turned' is the reversal signal and 'in' the container. The smoke is not from the kitchen: it is something you light.",
+     "definitionFit": "A long slender cigar is a smoke, in the informal sense of a thing smoked."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "smoke"
+    }
+   }
   },
   {
    "number": 28,
@@ -423,7 +1680,48 @@
     "text": "Silver in need of treatment",
     "enumeration": "5"
    },
-   "solution": "USAGE"
+   "solution": "USAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "treatment",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in says that one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "need",
+       "at": 10,
+       "gives": "USE",
+       "note": "to have no need of something is to have no use for it"
+      },
+      {
+       "words": "Silver",
+       "at": 0,
+       "gives": "AG",
+       "note": "Ag is the chemical symbol for silver"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tarnished silverware wants a clean.",
+     "walkthrough": "'in need of' reads as one phrase, but 'in' is the container signal and 'of' only joins.",
+     "definitionFit": "Both can mean the way something is handled, as in rough handling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "need"
+    }
+   }
   },
   {
    "number": 29,
@@ -437,7 +1735,59 @@
     "text": "Could make us repent accepting mean overseer!",
     "enumeration": "14"
    },
-   "solution": "SUPERINTENDENT"
+   "solution": "SUPERINTENDENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "overseer",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "accepting",
+       "at": 21,
+       "note": "accepting means taking in, so one piece receives another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Could make",
+         "at": 0,
+         "note": "could make says the letters can be formed into something else"
+        }
+       ],
+       "parts": [
+        {
+         "words": "us repent",
+         "at": 11,
+         "note": "the letters to be rearranged"
+        }
+       ]
+      },
+      {
+       "words": "mean",
+       "at": 31,
+       "gives": "INTEND",
+       "note": "to mean to do something is to intend it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nasty boss might leave us sorry that we ever agreed to work for them.",
+     "walkthrough": "'mean' looks like 'unkind' but is a verb. 'accepting' puts it inside SUPERENT, the anagram of US REPENT signalled by 'Could make'.",
+     "definitionFit": "It is the title of a person who supervises work or staff."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mean"
+    }
+   }
   }
  ]
 }
