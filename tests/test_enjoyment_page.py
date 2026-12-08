@@ -19,7 +19,8 @@ import solver_pick
 got = {}
 tpl = B.ENJOYMENT_TEMPLATE.read_text(encoding="utf-8")
 prose = re.sub(r"<!--.*?-->", "", tpl, flags=re.S)
-prose = re.sub(r'"[^"<>]*"', "", prose)             # attributes and quoted namings ("9d")
+prose = re.sub(r"<[^>]*>", "", prose)               # tags: an h2 is not a figure
+prose = re.sub(r'"[^"]*"', "", prose)               # quoted namings ("9d, 24a")
 got["NO_FIGURES"] = not re.search(r"\d", re.sub(r"\{\{\w+\}\}", "", prose))
 
 idx = {"puzzles": [{"series": "toughie", "joy": j, "difficulty": {"band": "Tough"}} for j in ("loved", "loved", "mixed")]}

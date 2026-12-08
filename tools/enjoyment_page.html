@@ -22,15 +22,16 @@ have a heart. The badges look like this:</p>
 <p class="legend">{{joy_badges}}</p>
 <p>The badge comes only from what solvers wrote about that puzzle. We tried
 working it out from the clues and that failed, so a puzzle too few people wrote
-about has no heart. Much of what commenters write is not about the puzzle
-itself, so a puzzle is rated only when at least {{min_trust}} of what its
-comments say is about it, and a few comments are never enough to make one
+about has no heart. With few comments, how many of them praise a puzzle is
+mostly luck. So for the two comment-based ratings below, a puzzle is rated only
+when at least {{min_trust}} of how much its commenters praise it is down to the
+puzzle rather than chance, which takes plenty of comments. The result is also
+pulled back toward the paper's usual, so a few comments can never make a puzzle
 loved.</p>
 <ul>
   <li><strong>Times puzzles:</strong> how many of the people commenting on
       <a href="https://timesforthetimes.co.uk/">Times for the Times</a> praised
-      the puzzle, compared with the puzzles printed around it. A handful of
-      comments says little, so a puzzle needs plenty.</li>
+      the puzzle, compared with the puzzles printed around it.</li>
   <li><strong>Guardian puzzles:</strong> the same, from the people commenting
       on <a href="https://fifteensquared.net/">fifteensquared</a>, counting
       each person once. Only the Guardian's daily cryptic has enough comments,
@@ -42,11 +43,10 @@ loved.</p>
       Telegraph puzzles too, but nearly all of them get about the same, so
       those stars say little.</li>
 </ul>
-{{enjoyment}}
-
 <h3 id="enjoyment-papers">Which papers</h3>
 {{paper_chart}}
 <p class="takeaway">{{paper_takeaway}}</p>
+{{enjoyment}}
 
 <h3 id="enjoyment-difficulty">Do harder puzzles please more?</h3>
 <p>Each bar is one difficulty band, with the puzzles that have both a
@@ -56,8 +56,8 @@ them.</p>
 <p class="takeaway">{{band_takeaway}}</p>
 
 <h3 id="enjoyment-setters">Setters</h3>
-<p>Setters with at least {{min_setter}} rated puzzles, the ones most often
-loved or liked first. A setter's name is as the paper prints it.</p>
+<p>The setters most often loved or liked, among those with at least
+{{min_setter}} rated puzzles.</p>
 {{setter_chart}}
 <p class="takeaway">{{setter_takeaway}}</p>
 
@@ -82,7 +82,7 @@ saying what it means:</p>
   <li>Its wordplay has no wasted words. We count what the wordplay spends on
       things the clue's own words do not earn: filler between the pieces,
       letters picked off a word, a one-letter abbreviation, a crowd of pieces.
-      Nothing wasted scores 0, and a clue needs {{nice_tight}} or less. A
+      Nothing wasted scores zero, and a clue needs {{nice_tight}} or less. A
       double definition or a cryptic definition has no pieces to waste.</li>
 </ul>
 {{nice_example}}

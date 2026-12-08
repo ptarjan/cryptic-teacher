@@ -1498,11 +1498,12 @@ def enjoyment_counts(idx):
     series = sorted({s for s, _ in counts}, key=lambda s: (-sum(counts[s, b] for b in enjoyment.BANDS), s))
     if not series:
         return ""
-    return ('<div class="table-scroll"><table><tr><th>Puzzles here now</th>'
+    return ('<details class="table-fallback"><summary>The same counts as a table</summary>'
+            '<div class="table-scroll"><table><tr><th>Puzzles here now</th>'
             + "".join(f"<th>{joy_badge(b)}</th>" for b in enjoyment.BANDS) + "</tr>"
             + "".join(f"<tr><td>{esc(series_name(s))}</td>"
                       + "".join(f"<td>{counts[s, b]:,}</td>" for b in enjoyment.BANDS) + "</tr>" for s in series)
-            + "</table></div>")
+            + "</table></div></details>")
 
 
 def svg(w, h, body, label):
