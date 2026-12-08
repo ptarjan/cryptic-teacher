@@ -15,8 +15,46 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "32 entries, 62 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "COCKAIGNE",
+    "sure": 97,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "SCENE",
+    "sure": 93,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "OILDRUM",
+    "sure": 96,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "HELSTON",
+    "sure": 95,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "SANDYACHT",
+    "sure": 95,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "SLOTH",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -27,8 +65,31 @@
    },
    "length": 9,
    "clue": {
-    "text": "Kigar's number heard in a land of luxury",
+    "text": "Elgar's number heard in a land of luxury",
     "enumeration": "9"
+   },
+   "solution": "COCKAIGNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Elgar's number heard",
+      "at": 0,
+      "meaning": "a number is a piece of music, and this one is a 1901 concert overture by Edward Elgar"
+     },
+     {
+      "text": "a land of luxury",
+      "at": 24,
+      "meaning": "the imaginary country of idleness and plenty in medieval legend"
+     }
+    ],
+    "explanation": {
+     "surface": "A piece by Elgar is played somewhere opulent.",
+     "definitionFit": "Elgar's 1901 overture about London borrowed the name of the mythical country where everyone lives in idle plenty."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -42,6 +103,43 @@
    "clue": {
     "text": "In what italian vessel are men moved about on board?",
     "enumeration": "5"
+   },
+   "solution": "CHESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "men moved about on board",
+      "at": 27,
+      "note": "the men are playing pieces, and the board is the one they stand on"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "what italian",
+       "at": 3,
+       "gives": "CHE",
+       "note": "che is the Italian word for what"
+      },
+      {
+       "words": "vessel",
+       "at": 16,
+       "gives": "SS",
+       "note": "SS, for steamship, is put before a ship's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks which ship from Italy has its crew shifted around.",
+     "definitionFit": "Pieces are called men, and this game consists of shifting them around squares."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "board"
+    }
    }
   },
   {
@@ -53,8 +151,49 @@
    },
    "length": 9,
    "clue": {
-    "text": "Copper's to telephone about N this sort of sentence",
+    "text": "Copper's to telephone about this sort of sentence",
     "enumeration": "9"
+   },
+   "solution": "CUSTODIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this sort of sentence",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Copper's",
+       "at": 0,
+       "gives": "CUS",
+       "note": "Cu is the chemical symbol for copper, and the possessive adds its S"
+      },
+      {
+       "words": "to",
+       "at": 9,
+       "gives": "TO",
+       "note": "taken as written"
+      },
+      {
+       "words": "telephone about",
+       "at": 12,
+       "gives": "DIAL",
+       "note": "to telephone is to dial"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A police officer must ring up to discuss a punishment.",
+     "definitionFit": "A sentence of this sort is served in prison."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Copper's"
+    }
    }
   },
   {
@@ -68,6 +207,39 @@
    "clue": {
     "text": "Pervasive mood affecting her at Epsom?",
     "enumeration": "10"
+   },
+   "solution": "ATMOSPHERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pervasive mood",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "affecting",
+       "at": 15,
+       "note": "to affect something is to change it, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "her at Epsom",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A feeling in the air gets to a woman at the races.",
+     "definitionFit": "The general feeling that fills a place or an occasion is one."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -81,6 +253,11 @@
    "clue": {
     "text": "In guests it's concealed bad swellings",
     "enumeration": "7"
+   },
+   "solution": "GOITRES",
+   "annotationWithheld": {
+    "why": "Held as \"In guests it's concealed bad swellings\": 'guests' looks misread by OCR. IT inside GORES, GOERS or OGRES would give GOITRES, but the printed word cannot be determined.",
+    "clue": "In guests it's concealed bad swellings"
    }
   },
   {
@@ -94,6 +271,53 @@
    "clue": {
     "text": "Stretch of river in which vessels, are moored",
     "enumeration": "7"
+   },
+   "solution": "EXPANSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stretch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in which",
+       "at": 17,
+       "note": "one piece is to be found within another"
+      },
+      {
+       "text": "are moored",
+       "at": 35,
+       "note": "moored things are fixed in position, here within something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "river",
+       "at": 11,
+       "gives": "EXE",
+       "note": "the Exe is a river in Devon, in south-west England"
+      },
+      {
+       "words": "vessels",
+       "at": 26,
+       "gives": "PANS",
+       "note": "pans are cooking vessels"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Boats are tied up along a reach of water.",
+     "definitionFit": "A wide open area of land or water can be called either."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "vessels"
+    }
    }
   },
   {
@@ -107,6 +331,40 @@
    "clue": {
     "text": "Starchy food for Dad's Army",
     "enumeration": "5"
+   },
+   "solution": "PASTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Starchy food",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Dad's",
+       "at": 17,
+       "gives": "PAS",
+       "note": "Dad is PA, and the possessive adds its S"
+      },
+      {
+       "words": "Army",
+       "at": 23,
+       "gives": "TA",
+       "note": "TA is the Territorial Army, Britain's former name for its volunteer reserve"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stodge is served to the bumbling Home Guard platoon of the BBC sitcom Dad's Army.",
+     "definitionFit": "Spaghetti, macaroni and the like are made of wheat flour, so they are mostly carbohydrate."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -120,6 +378,11 @@
    "clue": {
     "text": "Small strike In sympathy over \"in procedure",
     "enumeration": "4"
+   },
+   "solution": "PATH",
+   "annotationWithheld": {
+    "why": "Held as 'Small strike In sympathy over \"in procedure': garbled by OCR around 'over \"in'. PATH is hidden in 'sympathy' and PAT is a small strike, but the words around 'over' that complete the wordplay are missing.",
+    "clue": "Small strike In sympathy over \"in procedure"
    }
   },
   {
@@ -133,6 +396,29 @@
    "clue": {
     "text": "Play-acting in angry episode",
     "enumeration": "5"
+   },
+   "solution": "SCENE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Play-acting",
+      "at": 0,
+      "meaning": "a stretch of drama performed on stage"
+     },
+     {
+      "text": "angry episode",
+      "at": 15,
+      "meaning": "an embarrassing public display of temper"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone only pretends during a furious incident.",
+     "definitionFit": "It is a piece of acted drama, and also what a person makes by losing their temper in public."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -146,6 +432,41 @@
    "clue": {
     "text": "Car transfers from aircraft",
     "enumeration": "9"
+   },
+   "solution": "AUTOGIROS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "aircraft",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Car",
+       "at": 0,
+       "gives": "AUTO",
+       "note": "an auto is a car"
+      },
+      {
+       "words": "transfers",
+       "at": 4,
+       "gives": "GIROS",
+       "note": "giros are transfers of money between bank accounts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Passengers are driven away from their plane.",
+     "definitionFit": "These early rotor-bladed flying machines were forerunners of the helicopter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "transfers"
+    }
    }
   },
   {
@@ -159,6 +480,56 @@
    "clue": {
     "text": "Racecourse record — several won't finish",
     "enumeration": "5"
+   },
+   "solution": "EPSOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Racecourse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "record",
+       "at": 11,
+       "gives": "EP",
+       "note": "an EP is an extended-play record"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "won't finish",
+         "at": 28,
+         "note": "something that won't finish stops early, so the final letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "several",
+         "at": 20,
+         "gives": "SOME",
+         "note": "several means some"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Racing history is made as a number of horses fail to complete the course.",
+     "definitionFit": "The Derby is run at this Surrey track, south of London."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "record"
+    }
    }
   },
   {
@@ -170,7 +541,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Hospital case resigned after butting",
+    "text": "Hospital case resigned after batting",
     "enumeration": "2-7",
     "separators": [
      {
@@ -178,6 +549,48 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "INPATIENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hospital case",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 23,
+       "note": "what stands before this word is placed behind what follows it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "batting",
+       "at": 29,
+       "gives": "IN",
+       "note": "in cricket the side that is batting is said to be in"
+      },
+      {
+       "words": "resigned",
+       "at": 14,
+       "gives": "PATIENT",
+       "note": "resigned in the sense of calmly enduring"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An injured cricketer quits once their innings is over.",
+     "definitionFit": "Someone who stays on a ward overnight while being treated is a case for the hospital."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "resigned"
+    }
    }
   },
   {
@@ -191,6 +604,41 @@
    "clue": {
     "text": "You want court, say, to tie up minimum amount of money",
     "enumeration": "10"
+   },
+   "solution": "SHOESTRING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "minimum amount of money",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "You want court, say",
+       "at": 0,
+       "gives": "SHOE",
+       "note": "a court is a low-cut kind of shoe, so it is one example of what you want"
+      },
+      {
+       "words": "to tie up",
+       "at": 21,
+       "gives": "STRING",
+       "note": "to string something up is to tie it up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody wants a lawsuit to lock away a tiny sum.",
+     "definitionFit": "A business run on a very tight budget is proverbially run on one of these."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "court"
+    }
    }
   },
   {
@@ -202,8 +650,52 @@
    },
    "length": 4,
    "clue": {
-    "text": "Composer using a half timber rand?",
+    "text": "Composer using a half timber grand?",
     "enumeration": "4"
+   },
+   "solution": "BERG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Composer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "a half",
+         "at": 15,
+         "note": "only one half of a word is wanted, here its second"
+        }
+       ],
+       "parts": [
+        {
+         "words": "timber",
+         "at": 22
+        }
+       ]
+      },
+      {
+       "words": "grand",
+       "at": 29,
+       "gives": "G",
+       "note": "G is short for a grand, a thousand pounds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician writes at a piano that is only partly wooden.",
+     "definitionFit": "Alban, the Austrian who wrote the opera Wozzeck, was a pupil of Schoenberg."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -223,6 +715,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FIRSTTHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very early in the morning",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Leading",
+       "at": 0,
+       "gives": "FIRST",
+       "note": "the leading runner is the first"
+      },
+      {
+       "words": "article",
+       "at": 8,
+       "gives": "THING",
+       "note": "an article is a thing, an object"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper editorial appears at dawn.",
+     "definitionFit": "A job done at the start of the day, before anything else, is done then."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
    }
   },
   {
@@ -236,6 +763,50 @@
    "clue": {
     "text": "Ruins opening of Blackpool's illuminations",
     "enumeration": "7"
+   },
+   "solution": "BLIGHTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ruins",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "opening of",
+         "at": 6,
+         "note": "the opening of a word is the letter it starts with"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Blackpool's",
+         "at": 17
+        }
+       ]
+      },
+      {
+       "words": "illuminations",
+       "at": 29,
+       "gives": "LIGHTS",
+       "note": "illuminations are lights, like the display at the English seaside resort"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something spoils the first night of the seaside resort's famous light display.",
+     "definitionFit": "As verbs both mean spoils or wrecks, as disease does a crop."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -249,6 +820,41 @@
    "clue": {
     "text": "Reserve trunks — they hold volumes",
     "enumeration": "9"
+   },
+   "solution": "BOOKCASES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "they hold volumes",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Reserve",
+       "at": 0,
+       "gives": "BOOK",
+       "note": "to reserve a table is to book it"
+      },
+      {
+       "words": "trunks",
+       "at": 8,
+       "gives": "CASES",
+       "note": "trunks are cases for luggage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Spare luggage has a large capacity.",
+     "definitionFit": "Volumes are things to read, kept on the shelves of this furniture."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "volumes"
+    }
    }
   },
   {
@@ -260,8 +866,53 @@
    },
    "length": 7,
    "clue": {
-    "text": "One who turns out to be Kingland's first winner",
+    "text": "One who turns out to be England's first winner",
     "enumeration": "7"
+   },
+   "solution": "EVICTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who turns out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first",
+         "at": 34,
+         "note": "this asks for the letter that comes at the front"
+        }
+       ],
+       "parts": [
+        {
+         "words": "England's",
+         "at": 24
+        }
+       ]
+      },
+      {
+       "words": "winner",
+       "at": 40,
+       "gives": "VICTOR",
+       "note": "a winner is a victor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A competitor proves to be the country's earliest champion.",
+     "definitionFit": "To turn out a tenant is to throw them from their home, so the landlord doing so fits."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "turns"
+    }
    }
   },
   {
@@ -275,6 +926,41 @@
    "clue": {
     "text": "Ditch-insect biting?",
     "enumeration": "9"
+   },
+   "solution": "TRENCHANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "biting",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ditch",
+       "at": 0,
+       "gives": "TRENCH",
+       "note": "a ditch is a trench"
+      },
+      {
+       "words": "insect",
+       "at": 6,
+       "gives": "ANT",
+       "note": "an ant is an insect"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bug that lives in a ditch is nipping someone.",
+     "definitionFit": "A biting comment is sharp and cutting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "biting"
+    }
    }
   },
   {
@@ -288,6 +974,35 @@
    "clue": {
     "text": "A crude container with a band of steel",
     "enumeration": "7"
+   },
+   "solution": "OILDRUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A crude container with a band of steel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A crude container with a band of steel",
+       "at": 0,
+       "note": "crude is petroleum, and a Caribbean steel band makes its instruments from these containers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A roughly made box is bound with a metal strip.",
+     "definitionFit": "Petroleum is carried in these metal barrels, which steel bands turn into tuned percussion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "crude"
+    }
    }
   },
   {
@@ -301,6 +1016,54 @@
    "clue": {
     "text": "Skirt caught by sailor in saloon not fully licensed",
     "enumeration": "7"
+   },
+   "solution": "MINICAB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "saloon not fully licensed",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 13,
+       "note": "by means next to, so the pieces sit side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Skirt",
+       "at": 0,
+       "gives": "MINI",
+       "note": "a mini is a short skirt"
+      },
+      {
+       "words": "caught",
+       "at": 6,
+       "gives": "C",
+       "note": "C is the cricket abbreviation for caught"
+      },
+      {
+       "words": "sailor",
+       "at": 16,
+       "gives": "AB",
+       "note": "AB is an able-bodied seaman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman grabs someone's clothing in a dodgy bar.",
+     "definitionFit": "A British car for hire that, unlike a black taxi, may not pick up passengers in the street."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "saloon"
+    }
    }
   },
   {
@@ -314,6 +1077,52 @@
    "clue": {
     "text": "She serves food hot and tosses salad?",
     "enumeration": "7"
+   },
+   "solution": "HOSTESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She serves food",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "hot",
+       "at": 16,
+       "gives": "H",
+       "note": "H is short for hot, as on a tap"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "salad",
+         "at": 31,
+         "note": "a salad is a mixed-up dish, so letters are to be mixed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tosses",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A waitress brings cooked dishes and mixes the greens.",
+     "walkthrough": "'tosses' looks like the anagram signal, but it is the fodder, and 'salad' does the mixing, making OSTESS.",
+     "definitionFit": "A woman giving a dinner party feeds her guests."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "tosses"
+    }
    }
   },
   {
@@ -327,6 +1136,35 @@
    "clue": {
     "text": "Where Cornish people dance in the air?",
     "enumeration": "7"
+   },
+   "solution": "HELSTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where Cornish people dance in the air?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where Cornish people dance in the air?",
+       "at": 0,
+       "note": "the air is both the open streets and a tune: a town in Cornwall, in south-west England, has an annual dance made famous by a song"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People in Cornwall seem to caper in mid-air.",
+     "definitionFit": "This town's Furry Dance goes through its streets each May, and the song The Floral Dance describes it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "air"
+    }
    }
   },
   {
@@ -340,6 +1178,40 @@
    "clue": {
     "text": "Apathetic, being a hundred years of age",
     "enumeration": "4"
+   },
+   "solution": "COLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Apathetic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a hundred",
+       "at": 17,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred"
+      },
+      {
+       "words": "years of age",
+       "at": 27,
+       "gives": "OLD",
+       "note": "a child five years of age is five years old"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone reaching their century no longer cares about anything.",
+     "definitionFit": "A person showing no warmth or enthusiasm may be described either way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -353,6 +1225,42 @@
    "clue": {
     "text": "Slow time is fast time, nothing more?",
     "enumeration": "5"
+   },
+   "solution": "LENTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slow time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fast time",
+       "at": 13,
+       "gives": "LENT",
+       "note": "Lent is the Christian season of fasting before Easter"
+      },
+      {
+       "words": "nothing more",
+       "at": 24,
+       "gives": "O",
+       "note": "O is the figure nought, nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Slow and quick turn out to be just the same.",
+     "definitionFit": "On a musical score this Italian word calls for a slow tempo."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fast"
+    }
    }
   },
   {
@@ -366,6 +1274,41 @@
    "clue": {
     "text": "Searching, I call at any resort",
     "enumeration": "10"
+   },
+   "solution": "ANALYTICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Searching",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "resort",
+       "at": 25,
+       "note": "read as re-sort, to put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I call at any",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller on a quest stops at every holiday spot.",
+     "walkthrough": "'resort' is read as re-sort, so 'I call at any' is rearranged.",
+     "definitionFit": "A searching mind examines things closely and breaks them down."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "resort"
+    }
    }
   },
   {
@@ -377,8 +1320,44 @@
    },
    "length": 5,
    "clue": {
-    "text": "Nealed with cement, yet plundered we hear",
+    "text": "Sealed with cement, yet plundered we hear",
     "enumeration": "5"
+   },
+   "solution": "LUTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sealed with cement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "LUTED",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 34,
+       "note": "a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "plundered",
+       "at": 24,
+       "gives": "LOOTED",
+       "note": "plundered means looted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vault was closed up with mortar but robbed all the same.",
+     "definitionFit": "Lute is a clay or cement used to make joints airtight."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -392,6 +1371,39 @@
    "clue": {
     "text": "The legend of Amy Thoroughgood",
     "enumeration": "4"
+   },
+   "solution": "MYTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The legend",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 11,
+       "note": "of means belonging to, so the letters are part of what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Amy Thoroughgood",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tales are told about a woman with a very virtuous surname.",
+     "definitionFit": "A traditional tale of gods or heroes may be called either."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -411,6 +1423,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SANDYACHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Land-craft driven by the Air Force, we hear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Land-craft driven by the Air Force, we hear",
+       "at": 0,
+       "note": "the air force is not the RAF but the force of moving air: the wind drives this vehicle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour says the RAF is using some ground vehicle.",
+     "definitionFit": "This wheeled vehicle with a sail is blown along a beach by the wind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Force"
+    }
    }
   },
   {
@@ -424,6 +1465,47 @@
    "clue": {
     "text": "Card-game in Italian is awkward",
     "enumeration": "5"
+   },
+   "solution": "INAPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "awkward",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Italian",
+       "at": 13,
+       "gives": "IT",
+       "note": "IT is short for Italian, as in gin and it"
+      },
+      {
+       "words": "Card-game",
+       "at": 0,
+       "gives": "NAP",
+       "note": "nap, short for Napoleon, is a card game of taking tricks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Playing cards in a foreign language is tricky.",
+     "definitionFit": "An awkward remark is unsuitable or clumsy for the occasion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -437,6 +1519,31 @@
    "clue": {
     "text": "One hangs about, showing reluctance to work",
     "enumeration": "5"
+   },
+   "solution": "SLOTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One hangs about",
+      "at": 0,
+      "meaning": "a slow South American animal that hangs upside down from branches"
+     },
+     {
+      "text": "reluctance to work",
+      "at": 25,
+      "meaning": "laziness, one of the seven deadly sins"
+     }
+    ],
+    "explanation": {
+     "surface": "An idler loiters instead of getting on with the job.",
+     "definitionFit": "The animal dangles from branches, and the deadly sin is laziness."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hangs"
+    }
    }
   },
   {
@@ -450,6 +1557,39 @@
    "clue": {
     "text": "Thing Bede developed, being ignorant",
     "enumeration": "9"
+   },
+   "solution": "BENIGHTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ignorant",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "developed",
+       "at": 11,
+       "note": "what is developed is changed into a new form, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Thing Bede",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The early English historian came up with something out of sheer lack of knowledge.",
+     "definitionFit": "Being in intellectual or moral darkness is a lack of knowledge."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   }
  ]
