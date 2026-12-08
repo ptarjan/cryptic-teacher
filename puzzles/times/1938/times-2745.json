@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 20 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "30 entries, 52 crossings, 0 conflicts, agrees with the 20 answers the paper printed",
   "printed": {
    "1-across": "COOLINGHISHEELS",
    "2-down": "ODORANT",
@@ -40,8 +40,48 @@
    "21-across": "WRITTEN",
    "23-across": "DEAL",
    "24-across": "ENTRY"
+  },
+  "looked": {
+   "12-across": {
+    "answer": "RACE",
+    "sure": 85,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "LUPIN",
+    "sure": 95,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "MANHOOD",
+    "sure": 85,
+    "flag": false
+   },
+   "26-down": {
+    "answer": "ANNA",
+    "sure": 96,
+    "flag": false
+   },
+   "27-down": {
+    "answer": "SPOT",
+    "sure": 96,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "TAKINGONESPICK",
+    "sure": 98,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "BEERANDSKITTLES",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +105,34 @@
      }
     ]
    },
-   "solution": "COOLINGHISHEELS"
+   "solution": "COOLINGHISHEELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What he may be doing having gone hot foot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What he may be doing having gone hot foot",
+       "at": 0,
+       "note": "someone who rushed along 'hot foot' arrives early and is left waiting, as if to bring the temperature of those feet down"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The idiom means being kept waiting, and taken literally it is the natural remedy for hot feet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hot"
+    }
+   }
   },
   {
    "number": 2,
@@ -79,7 +146,11 @@
     "text": "Please use violent language, though it may affect one's the",
     "enumeration": "7"
    },
-   "solution": "ODORANT"
+   "solution": "ODORANT",
+   "annotationWithheld": {
+    "why": "Held as 'Please use violent language, though it may affect one's the': the last word or words are lost (a stray 'the' stands there), so the definition is incomplete.",
+    "clue": "Please use violent language, though it may affect one's the"
+   }
   },
   {
    "number": 3,
@@ -93,7 +164,35 @@
     "text": "Double life",
     "enumeration": "4"
    },
-   "solution": "ISIS"
+   "solution": "ISIS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "repeat",
+     "indicators": [
+      {
+       "text": "Double",
+       "at": 0,
+       "note": "double tells you to write the same thing out two times over"
+      }
+     ],
+     "parts": [
+      {
+       "words": "life",
+       "at": 7,
+       "gives": "IS",
+       "note": "to have life is to exist, and one who exists simply IS"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no separate definition: the doubled verb spells the Egyptian goddess, also the name of the Thames at Oxford."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -107,7 +206,34 @@
     "text": "Perhaps they do not rely upon their buffoonery to hold the audience speechless",
     "enumeration": "7"
    },
-   "solution": "GAGGERS"
+   "solution": "GAGGERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perhaps they do not rely upon their buffoonery to hold the audience speechless",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Perhaps they do not rely upon their buffoonery to hold the audience speechless",
+       "at": 0,
+       "note": "comedians who crack jokes, or else people who stop others talking by stuffing something in their mouths"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A gag is both a comic's joke and a cloth tied over the mouth, so these people could silence a crowd either way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "speechless"
+    }
+   }
   },
   {
    "number": 5,
@@ -121,7 +247,32 @@
     "text": "\" When hang by the wall, And Dick, the shepherd, blows his nail\" (Shakespeare)",
     "enumeration": "7"
    },
-   "solution": "ICICLES"
+   "solution": "ICICLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When hang by the wall, And Dick, the shepherd, blows his nail\" (Shakespeare)",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When hang by the wall, And Dick, the shepherd, blows his nail\" (Shakespeare)",
+       "at": 2,
+       "note": "a quotation with one word left out after 'When': something frozen that dangles in winter, from the song that ends Love's Labour's Lost"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Shakespeare's winter song opens with these frozen spikes dangling by the wall while the shepherd warms his fingers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -135,7 +286,41 @@
     "text": "Easily closed shacks",
     "enumeration": "4"
    },
-   "solution": "HUTS"
+   "solution": "HUTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shacks",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Easily",
+       "at": 0,
+       "note": "easily suggests something that moves freely, so the letters can shift into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "closed",
+       "at": 7,
+       "gives": "SHUT",
+       "note": "a closed door is SHUT"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Flimsy cabins whose doors swing to without any trouble.",
+     "definitionFit": "Both words name small, roughly built cabins."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -149,7 +334,11 @@
     "text": "Antony has got the audience what he asked for! speechless",
     "enumeration": "7"
    },
-   "solution": "EARMARK"
+   "solution": "EARMARK",
+   "annotationWithheld": {
+    "why": "Held as 'Antony has got the audience what he asked for! speechless': 'the audience' and 'speechless' are strays from 4 down; likely 'Antony has got what he asked for!', no scan to confirm.",
+    "clue": "Antony has got the audience what he asked for! speechless"
+   }
   },
   {
    "number": 8,
@@ -169,7 +358,11 @@
      }
     ]
    },
-   "solution": "MOVINGPICTURES"
+   "solution": "MOVINGPICTURES",
+   "annotationWithheld": {
+    "why": "Held as 'One of the gallery director's jobs (two memory rooted words)': 'memory rooted' strayed in from 21 across; no scan to confirm the clue.",
+    "clue": "One of the gallery director's jobs (two memory rooted words)"
+   }
   },
   {
    "number": 9,
@@ -193,7 +386,34 @@
    "group": [
     "9-down",
     "13-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To the manufacturer this does not usually mean what he spends on hats",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "To the manufacturer this does not usually mean what he spends on hats",
+       "at": 0,
+       "note": "a business term for running costs such as rent and lighting, which taken literally could be money laid out on things worn up top"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A firm's general running costs go by this name, though taken literally it could describe the money spent on headgear."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hats"
+    }
+   }
   },
   {
    "number": 10,
@@ -207,7 +427,34 @@
     "text": "It should satisfy calf love",
     "enumeration": "4"
    },
-   "solution": "VEAL"
+   "solution": "VEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It should satisfy calf love",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It should satisfy calf love",
+       "at": 0,
+       "note": "calf love is a youthful crush, but here it is a fondness for eating the young animal"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The meat of a young cow is what anyone who loves eating calf would want."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "love"
+    }
+   }
   },
   {
    "number": 11,
@@ -221,7 +468,11 @@
     "text": "Large instrument shakespeare usually, but only the right place for 45 inches in a small a",
     "enumeration": "5"
    },
-   "solution": "CELLO"
+   "solution": "CELLO",
+   "annotationWithheld": {
+    "why": "Held as 'Large instrument shakespeare usually, but only the right place for 45 inches in a small a': words of other clues are mixed in and the end, giving the CO round ELL (45 inches), is lost.",
+    "clue": "Large instrument shakespeare usually, but only the right place for 45 inches in a small a"
+   }
   },
   {
    "number": 12,
@@ -234,6 +485,34 @@
    "clue": {
     "text": "Fast people?",
     "enumeration": "4"
+   },
+   "solution": "RACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fast people?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fast people?",
+       "at": 0,
+       "note": "a nation or ethnic group whose name is also a contest of speed"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The word means a people with common descent, and it is also a speed contest, which suggests that they are quick."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Fast"
+    }
    }
   },
   {
@@ -261,7 +540,34 @@
     "text": "A case of not being sure of one's own strength?",
     "enumeration": "5"
    },
-   "solution": "MIGHT"
+   "solution": "MIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A case of not being sure of one's own strength?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A case of not being sure of one's own strength?",
+       "at": 0,
+       "note": "one word means power, and as a verb it also shows that something is merely possible"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "As a noun it is power; as a verb it expresses doubt, like 'perhaps will'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "case"
+    }
+   }
   },
   {
    "number": 15,
@@ -275,7 +581,34 @@
     "text": "The flower of crime",
     "enumeration": "5"
    },
-   "solution": "LUPIN"
+   "solution": "LUPIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The flower of crime",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The flower of crime",
+       "at": 0,
+       "note": "a garden plant with tall spikes shares its name with Arsène, the gentleman thief of French stories"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a garden plant and also the surname of Arsène, Maurice Leblanc's fictional gentleman burglar."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flower"
+    }
+   }
   },
   {
    "number": 16,
@@ -289,7 +622,11 @@
     "text": "One who does might be welcome cheap in the Isle of Man",
     "enumeration": "7"
    },
-   "solution": "RETAILS"
+   "solution": "RETAILS",
+   "annotationWithheld": {
+    "why": "Held as 'One who does might be welcome cheap in the Isle of Man': 'cheap' is a stray from 25 across; no scan to confirm the clue.",
+    "clue": "One who does might be welcome cheap in the Isle of Man"
+   }
   },
   {
    "number": 17,
@@ -309,7 +646,30 @@
      }
     ]
    },
-   "solution": "STUCKUP"
+   "solution": "STUCKUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conceited",
+      "at": 0,
+      "meaning": "someone conceited is haughty and thinks they are better than others"
+     },
+     {
+      "text": "victim of a highway robbery",
+      "at": 10,
+      "meaning": "the state a traveller is in when held at gunpoint by a highwayman, as in the order to raise one's hands"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A haughty person is called this, and so is a traveller whom armed robbers have held to ransom."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "victim"
+    }
+   }
   },
   {
    "number": 18,
@@ -329,7 +689,41 @@
      }
     ]
    },
-   "solution": "EASTHAM"
+   "solution": "EASTHAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "oriental bacon",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in the form of",
+       "at": 9,
+       "note": "to take the form of something is to be reshaped, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Has meat",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's dinner includes rashers imported from Asia.",
+     "walkthrough": "The answer is a district of London; the clue's ending takes its two words literally instead of naming the place.",
+     "definitionFit": "Read as two words rather than as a London district, it would be cured pork from the Orient."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 19,
@@ -343,7 +737,34 @@
     "text": "Characteristic of John Bright?",
     "enumeration": "7"
    },
-   "solution": "SPARKLE"
+   "solution": "SPARKLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Characteristic of John Bright?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Characteristic of John Bright?",
+       "at": 0,
+       "note": "John Bright was a Victorian statesman and orator, but take his surname as an adjective for something that glitters"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Anything bright glitters, so a man of that surname should do so too."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bright"
+    }
+   }
   },
   {
    "number": 20,
@@ -356,6 +777,33 @@
    "clue": {
     "text": "Spinster's desiderata",
     "enumeration": "7"
+   },
+   "solution": "MANHOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spinster's desiderata",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Spinster's desiderata",
+       "at": 0,
+       "note": "desiderata are things wanted, and the old joke is that an unmarried woman wants a husband: here, males taken as a body"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The word can mean males collectively, the supposed wish of a woman without a husband."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -370,7 +818,32 @@
     "text": "\" Pluck from the memory a rooted sorrow, Raze out the troubles of the brain\" (Shakespeare)",
     "enumeration": "7"
    },
-   "solution": "WRITTEN"
+   "solution": "WRITTEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pluck from the memory a rooted sorrow, Raze out the troubles of the brain\" (Shakespeare)",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pluck from the memory a rooted sorrow, Raze out the troubles of the brain\" (Shakespeare)",
+       "at": 2,
+       "note": "a quotation from Macbeth with one word left out before 'troubles': they are set down as if with a pen"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Macbeth asks the doctor to erase troubles that are inscribed on the brain, and this is the missing adjective."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -383,6 +856,40 @@
    "clue": {
     "text": "Perkin's signal for battle?",
     "enumeration": "7"
+   },
+   "solution": "WARBECK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perkin's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "battle",
+       "at": 20,
+       "gives": "WAR",
+       "note": "battle is fighting, or WAR"
+      },
+      {
+       "words": "signal",
+       "at": 9,
+       "gives": "BECK",
+       "note": "a nod or gesture used to summon someone is a BECK, as in 'beck and call'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Perkin gives the sign for the fighting to begin.",
+     "definitionFit": "Perkin was the first name of this pretender to Henry VII's throne, so his surname completes it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -396,6 +903,11 @@
    "clue": {
     "text": "The up-to date view sure of one's own of the coal pit",
     "enumeration": "7"
+   },
+   "solution": "TOPICAL",
+   "annotationWithheld": {
+    "why": "Held as 'The up-to date view sure of one's own of the coal pit': 'sure of one's own' is a stray from 14 down; likely an anagram of 'coal pit', no scan to confirm.",
+    "clue": "The up-to date view sure of one's own of the coal pit"
    }
   },
   {
@@ -407,10 +919,37 @@
    },
    "length": 4,
    "clue": {
-    "text": "The right place fora trade rally",
+    "text": "The right place for a trade rally",
     "enumeration": "4"
    },
-   "solution": "DEAL"
+   "solution": "DEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The right place for a trade rally",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The right place for a trade rally",
+       "at": 0,
+       "note": "a seaside town in Kent, in south-east England, whose name also means to do business"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a coastal town in Kent, and as a verb it means to buy and sell, so traders should gather there."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "place"
+    }
+   }
   },
   {
    "number": 24,
@@ -424,7 +963,33 @@
     "text": "Half of the bookkeeper's task",
     "enumeration": "5"
    },
-   "solution": "ENTRY"
+   "solution": "ENTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Half of the bookkeeper's task",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Half of the bookkeeper's task",
+       "at": 0,
+       "note": "in the double system of accounts every transaction is recorded two times, so this is just one of the pair"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Accounts are kept by the double system, where each sum is recorded as a debit and a credit, so one record is half."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Half"
+    }
+   }
   },
   {
    "number": 25,
@@ -437,6 +1002,11 @@
    "clue": {
     "text": "No swindlers in the might be welcome cheap seats",
     "enumeration": "4"
+   },
+   "solution": "APSE",
+   "annotationWithheld": {
+    "why": "Held as 'No swindlers in the might be welcome cheap seats': 'might be welcome' is a stray from 16 across; likely CHEAP SEATS less CHEATS, no scan to confirm.",
+    "clue": "No swindlers in the might be welcome cheap seats"
    }
   },
   {
@@ -450,6 +1020,34 @@
    "clue": {
     "text": "Her face value is not very great",
     "enumeration": "4"
+   },
+   "solution": "ANNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Her face value is not very great",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Her face value is not very great",
+       "at": 0,
+       "note": "a woman's name that is also an old Indian coin, worth only a sixteenth of a rupee"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The woman shares her name with a former Indian coin worth one sixteenth of a rupee."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "face"
+    }
    }
   },
   {
@@ -463,6 +1061,34 @@
    "clue": {
     "text": "What to pick out at billiards?",
     "enumeration": "4"
+   },
+   "solution": "SPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What to pick out at billiards?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What to pick out at billiards?",
+       "at": 0,
+       "note": "to pick something out is to notice it, and the same word names a mark on the billiard table and one of the white balls"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "As a verb it means notice; on a billiard table it is a marked point, or the white ball with a dot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pick"
+    }
    }
   },
   {
@@ -486,6 +1112,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TAKINGONESPICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Choice",
+      "at": 0,
+      "meaning": "the act of selecting whichever one you like best"
+     },
+     {
+      "text": "preparation for navvying",
+      "at": 7,
+      "meaning": "a navvy is a labourer who digs roads and railways, and sets off by collecting the pointed tool"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Selecting freely is described by this idiom; literally, a labourer about to dig collects a pointed tool."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Choice"
+    }
    }
   },
   {
@@ -509,6 +1159,32 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BEERANDSKITTLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No serious business is all this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No serious business is all this",
+       "at": 0,
+       "note": "the proverb says that life isn't all drinking and pub games, so nor is anything that matters"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The saying 'life isn't all' this uses a drink and a bowling game to stand for pure enjoyment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   }
  ]
