@@ -16,8 +16,51 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "30 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "3-down": {
+    "answer": "MARINER",
+    "sure": 92,
+    "flag": false
+   },
+   "5-across": {
+    "answer": "PASSED",
+    "sure": 88,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "STOUT",
+    "sure": 97,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "DISORDER",
+    "sure": 97,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "NECKLINE",
+    "sure": 98,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "ISSUE",
+    "sure": 97,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "SLEEPINGDRAUGHT",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +73,67 @@
    "clue": {
     "text": "Cheque, hear we? None'll get half in bar!",
     "enumeration": "8"
+   },
+   "solution": "BOHEMIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cheque, hear we?",
+      "at": 0,
+      "note": "the first word is to be heard, not read: it sounds like 'Czech', a nationality"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "get",
+       "at": 25,
+       "note": "to get something in is to bring it indoors, so this helps signal a container"
+      },
+      {
+       "text": "in",
+       "at": 34,
+       "note": "in says that some letters sit within others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bar",
+       "at": 37,
+       "gives": "BAN",
+       "note": "to bar something is to ban it"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "None'll",
+         "at": 17,
+         "gives": "O",
+         "note": "none is zero, written as the letter O"
+        },
+        {
+         "words": "half",
+         "at": 29,
+         "gives": "HEMI",
+         "note": "hemi- is the prefix meaning half, as in hemisphere"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone grumbles that nobody will be able to cash a cheque for even half its value in the pub.",
+     "walkthrough": "The definition has its own trick: 'hear we' says to listen to 'Cheque', giving 'Czech'. Then 'get' and 'in' put O and HEMI inside BAN.",
+     "definitionFit": "'Cheque' sounds like Czech, and Bohemia is the western region of the Czech Republic."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Cheque"
+    }
    }
   },
   {
@@ -43,6 +147,44 @@
    "clue": {
     "text": "Old shield, mostly ornamental piece",
     "enumeration": "6"
+   },
+   "solution": "BUCKLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ornamental piece",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "mostly",
+       "at": 12,
+       "note": "mostly means not completely, so a final letter is left off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Old shield",
+       "at": 0,
+       "gives": "BUCKLER",
+       "note": "a buckler was a small round shield"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An antique shield is more for decoration than for battle.",
+     "definitionFit": "It is a fastening for a belt or shoe, often worn as decoration."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -54,8 +196,51 @@
    },
    "length": 9,
    "clue": {
-    "text": "Cops restrictive measures for S workers holding strike",
+    "text": "Cops restrictive measures for workers holding strike",
     "enumeration": "9"
+   },
+   "solution": "HANDCUFFS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cops restrictive measures",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 38,
+       "note": "holding means keeping within one's grasp, so one part contains another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "workers",
+       "at": 30,
+       "gives": "HANDS",
+       "note": "hands are manual workers, as in 'factory hands'"
+      },
+      {
+       "words": "strike",
+       "at": 46,
+       "gives": "CUFF",
+       "note": "to cuff someone is to hit them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Police clamp down on employees taking industrial action.",
+     "walkthrough": "'Strike' suggests a walkout, but it is a blow.",
+     "definitionFit": "Police officers put them on a suspect's wrists to limit movement."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "strike"
+    }
    }
   },
   {
@@ -69,6 +254,33 @@
    "clue": {
     "text": "What's the rating?",
     "enumeration": "7"
+   },
+   "solution": "MARINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What's the rating?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What's the rating?",
+       "at": 0,
+       "note": "not a score or a valuation: a rating is a non-commissioned member of the navy"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The question seems to want a mark out of ten, but in the navy a rating is a person.",
+     "definitionFit": "A naval rating is a sailor."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -80,8 +292,43 @@
    },
    "length": 5,
    "clue": {
-    "text": "Half forestall a bit of silly be N haviour",
+    "text": "Half forestall a bit of silly behaviour",
     "enumeration": "5"
+   },
+   "solution": "ANTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bit of silly behaviour",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "Half",
+       "at": 0,
+       "note": "half means fifty per cent, so only part of a word is kept"
+      }
+     ],
+     "parts": [
+      {
+       "words": "forestall",
+       "at": 5,
+       "gives": "ANTICIPATE",
+       "note": "to anticipate something is to act ahead of it and so prevent it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody partly heads off some tomfoolery.",
+     "definitionFit": "It is a prank or caper, more often met in the plural."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -95,6 +342,28 @@
    "clue": {
     "text": "Slipped by, outran another",
     "enumeration": "6"
+   },
+   "solution": "PASSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slipped by",
+      "at": 0,
+      "meaning": "went by, as time does"
+     },
+     {
+      "text": "outran another",
+      "at": 12,
+      "meaning": "overtook a rival in a race"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Time that slipped by has gone, and a runner who outran another has overtaken them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -108,6 +377,45 @@
    "clue": {
     "text": "Suits-topless sets",
     "enumeration": "7"
+   },
+   "solution": "ACTIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suits",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "topless",
+       "at": 6,
+       "note": "topless means lacking the top, so in a down clue the first letter is lost"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sets",
+       "at": 14,
+       "gives": "FACTIONS",
+       "note": "factions are sets or groups of people within a larger body"
+      },
+      {
+       "gives": "F"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Outfits for sunbathing come without an upper half.",
+     "definitionFit": "In law, suits are cases brought to court."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Suits"
+    }
    }
   },
   {
@@ -121,6 +429,30 @@
    "clue": {
     "text": "Drink with plenty of body?",
     "enumeration": "5"
+   },
+   "solution": "STOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drink",
+      "at": 0,
+      "meaning": "a strong dark beer"
+     },
+     {
+      "text": "with plenty of body?",
+      "at": 6,
+      "meaning": "fat, having a large figure"
+     }
+    ],
+    "explanation": {
+     "surface": "A full-flavoured wine or beer.",
+     "definitionFit": "It is a dark beer like Guinness, and an adjective for someone of bulky build."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "body"
+    }
    }
   },
   {
@@ -134,6 +466,30 @@
    "clue": {
     "text": "Bedlam evoking complaint",
     "enumeration": "8"
+   },
+   "solution": "DISORDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bedlam",
+      "at": 0,
+      "meaning": "chaos and uproar"
+     },
+     {
+      "text": "complaint",
+      "at": 15,
+      "meaning": "an illness or ailment"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Complaint' suggests a grumble about the noise, but it is a medical one.",
+     "definitionFit": "It means chaos, and also an illness, as in a blood or eating condition."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "complaint"
+    }
    }
   },
   {
@@ -147,6 +503,53 @@
    "clue": {
     "text": "Little chap made fantastic score in the Open?",
     "enumeration": "8"
+   },
+   "solution": "ALFRESCO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the Open?",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Little chap",
+       "at": 0,
+       "gives": "ALF",
+       "note": "Alf is the short form of the name Alfred"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "made fantastic",
+         "at": 12,
+         "note": "made fantastic means turned into something strange, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "score",
+         "at": 27,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A short golfer had a superb round at the British Open championship.",
+     "walkthrough": "The capital in 'Open' points to the golf tournament, but it means the open air. RESCO is the anagram of SCORE, from 'made fantastic'.",
+     "definitionFit": "From Italian 'in the fresh', it means outdoors, as at a picnic."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Open"
+    }
    }
   },
   {
@@ -160,6 +563,47 @@
    "clue": {
     "text": "Nice going out with Anglican sort, for a change",
     "enumeration": "15"
+   },
+   "solution": "CONGRATULATIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nice going",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for a change",
+       "at": 35,
+       "note": "a change is an alteration, so the letters are to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "out",
+       "at": 11,
+       "note": "taken as written"
+      },
+      {
+       "words": "Anglican sort",
+       "at": 20,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dating a churchgoing type makes a pleasant change.",
+     "walkthrough": "'Going out with' looks like one phrase, but the definition stops after 'going'. 'Out' and 'sort' both look like anagram signals, yet both are part of the letters that 'for a change' rearranges.",
+     "definitionFit": "Both are exclamations of praise to someone who has just done well."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "going"
+    }
    }
   },
   {
@@ -173,6 +617,42 @@
    "clue": {
     "text": "Of few words, the Parisienne? Like ice!",
     "enumeration": "7"
+   },
+   "solution": "LACONIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Of few words",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the Parisienne",
+       "at": 14,
+       "gives": "LA",
+       "note": "la is the French feminine word for 'the'"
+      },
+      {
+       "words": "Like ice",
+       "at": 30,
+       "gives": "CONIC",
+       "note": "an ice is an ice cream in British usage, and its cornet is shaped like a cone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman from Paris says little and seems frosty.",
+     "walkthrough": "'Like ice' suggests coldness, but it is about the shape of an ice-cream cornet.",
+     "definitionFit": "Someone who speaks tersely uses few words, as the Spartans of Laconia were said to."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ice"
+    }
    }
   },
   {
@@ -186,6 +666,48 @@
    "clue": {
     "text": "Bird — duck-in list",
     "enumeration": "7"
+   },
+   "solution": "ROOSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in says that something is placed within other letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "list",
+       "at": 15,
+       "gives": "ROSTER",
+       "note": "a roster is a list of names or duties"
+      },
+      {
+       "words": "duck",
+       "at": 7,
+       "gives": "O",
+       "note": "a duck is a batter's score of nought in cricket, which looks like the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A waterfowl appears on a birdwatcher's list.",
+     "definitionFit": "It is a cockerel, the male of the domestic fowl."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "duck"
+    }
    }
   },
   {
@@ -199,6 +721,58 @@
    "clue": {
     "text": "A very loud pig's audible insults",
     "enumeration": "8"
+   },
+   "solution": "AFFRONTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "insults",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "very loud",
+       "at": 2,
+       "gives": "FF",
+       "note": "ff is the musical marking for fortissimo, very loud"
+      },
+      {
+       "op": "homophone",
+       "spelt": "RONTS",
+       "indicators": [
+        {
+         "text": "audible",
+         "at": 18,
+         "note": "audible means able to be heard, so go by sound rather than spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pig's",
+         "at": 12,
+         "gives": "RUNTS",
+         "note": "a runt is the smallest pig of a litter; with its 's it is 'runt's'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A noisy pig can be heard grunting abuse.",
+     "walkthrough": "'Audible' applies only to RUNTS, which is heard as RONTS.",
+     "definitionFit": "As nouns or verbs, both are about giving deliberate offence to someone."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -212,6 +786,35 @@
    "clue": {
     "text": "One to take a plunge, perhaps",
     "enumeration": "8"
+   },
+   "solution": "NECKLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One to take a plunge, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One to take a plunge, perhaps",
+       "at": 0,
+       "note": "not a diver or someone about to marry: here the thing that dips low is part of a garment"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The picture is of a diver or a reckless risk-taker, but on a revealing dress something else can plunge.",
+     "definitionFit": "The top edge of a low-cut dress is described as plunging."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "plunge"
+    }
    }
   },
   {
@@ -225,6 +828,40 @@
    "clue": {
     "text": "Seconds to sharpen -then was brilliant",
     "enumeration": "5"
+   },
+   "solution": "SHONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "was brilliant",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Seconds",
+       "at": 0,
+       "gives": "S"
+      },
+      {
+       "words": "to sharpen",
+       "at": 8,
+       "gives": "HONE",
+       "note": "to hone a blade is to sharpen it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody needed only moments to warm up before performing superbly.",
+     "definitionFit": "Literally gave out bright light, or figuratively excelled."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Seconds"
+    }
    }
   },
   {
@@ -238,6 +875,49 @@
    "clue": {
     "text": "Error long apparent in patent",
     "enumeration": "9"
+   },
+   "solution": "OVERSIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Error",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "apparent in",
+       "at": 11,
+       "note": "apparent in means visible within, so one part lies inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "patent",
+       "at": 23,
+       "gives": "OVERT",
+       "note": "patent means obvious or overt"
+      },
+      {
+       "words": "long",
+       "at": 6,
+       "gives": "SIGH",
+       "note": "to sigh for something is to long for it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mistake has been noticeable for ages in an inventor's document.",
+     "walkthrough": "'Long' looks like an adverb of time, but it is the verb to yearn.",
+     "definitionFit": "It is a mistake made by failing to notice something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "long"
+    }
    }
   },
   {
@@ -251,6 +931,46 @@
    "clue": {
     "text": "Reviews excluding southern sports items",
     "enumeration": "8"
+   },
+   "solution": "DISCUSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sports items",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "excluding",
+       "at": 8,
+       "note": "excluding means leaving out, so something is removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Reviews",
+       "at": 0,
+       "gives": "DISCUSSES",
+       "note": "discusses means talks over or reviews"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper's round-up leaves out sporting stories from the south.",
+     "walkthrough": "'Sports items' looks like newspaper stories, but these are pieces of equipment.",
+     "definitionFit": "They are the heavy discs thrown in athletics."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "items"
+    }
    }
   },
   {
@@ -264,6 +984,31 @@
    "clue": {
     "text": "A subject that'll make you brood",
     "enumeration": "5"
+   },
+   "solution": "ISSUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A subject",
+      "at": 0,
+      "meaning": "a topic or matter for discussion"
+     },
+     {
+      "text": "brood",
+      "at": 27,
+      "meaning": "a noun here: children or offspring"
+     }
+    ],
+    "explanation": {
+     "surface": "A topic to leave you moping.",
+     "walkthrough": "'Brood' reads as a verb meaning to worry, but it is the noun for offspring.",
+     "definitionFit": "A topic under debate, and also the legal word for a person's children."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "brood"
+    }
    }
   },
   {
@@ -277,6 +1022,42 @@
    "clue": {
     "text": "Former Liberal's a case!",
     "enumeration": "7"
+   },
+   "solution": "EXAMPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a case!",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Former",
+       "at": 0,
+       "gives": "EX",
+       "note": "an ex is a former partner, and ex- means former"
+      },
+      {
+       "words": "Liberal's",
+       "at": 7,
+       "gives": "AMPLE",
+       "note": "liberal in the sense of plentiful: ample"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who used to belong to a political party is quite a character.",
+     "walkthrough": "The capital in 'Liberal' suggests the British political party, but it is the ordinary adjective.",
+     "definitionFit": "A typical instance, as in 'a case in point'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Liberal's"
+    }
    }
   },
   {
@@ -290,6 +1071,47 @@
    "clue": {
     "text": "Note time put into needlework",
     "enumeration": "8"
+   },
+   "solution": "CROTCHET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Note",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put into",
+       "at": 10,
+       "note": "put into means placed within, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "needlework",
+       "at": 19,
+       "gives": "CROCHET",
+       "note": "crochet is craft work done in yarn with a hooked needle"
+      },
+      {
+       "words": "time",
+       "at": 5,
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Observe the hours somebody spends on their sewing.",
+     "definitionFit": "In music it is the British name for a quarter note, one beat long."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Note"
+    }
    }
   },
   {
@@ -303,6 +1125,48 @@
    "clue": {
     "text": "Small dwelling with bird-house quotation enclosed",
     "enumeration": "7"
+   },
+   "solution": "COTTAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Small dwelling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "enclosed",
+       "at": 41,
+       "note": "enclosed means shut in, so one part is surrounded by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bird-house",
+       "at": 20,
+       "gives": "COTE",
+       "note": "a cote is a shelter for birds, as in dovecote"
+      },
+      {
+       "words": "quotation",
+       "at": 31,
+       "gives": "TAG",
+       "note": "a tag is a stock quotation, especially a Latin one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A little home comes with a nesting box and a builder's estimate attached.",
+     "definitionFit": "It is a modest house, typically in the country."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "quotation"
+    }
    }
   },
   {
@@ -316,6 +1180,73 @@
    "clue": {
     "text": "Shrub let out gum resin, it's said, at the top—…",
     "enumeration": "6"
+   },
+   "solution": "MYRTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shrub",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at the top",
+       "at": 36,
+       "note": "at the top puts a part first, since this is a down clue"
+      }
+     ],
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "MYR",
+       "indicators": [
+        {
+         "text": "it's said",
+         "at": 25,
+         "note": "it's said means spoken, so go by the sound and not the spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gum resin",
+         "at": 14,
+         "gives": "MYRRH",
+         "note": "myrrh is the fragrant gum resin brought by the Magi"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 10,
+         "note": "out can mean astray or dislocated, so letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "let",
+         "at": 6,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plant oozed sticky stuff from its crown.",
+     "walkthrough": "'At the top' sets MYR (MYRRH as 'it's said') above TLE, the anagram of LET from 'out'.",
+     "definitionFit": "It is an evergreen bush with fragrant white flowers."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "let"
+    }
    }
   },
   {
@@ -329,6 +1260,49 @@
    "clue": {
     "text": "Bother following short cut",
     "enumeration": "7"
+   },
+   "solution": "CURTAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cut",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 7,
+       "note": "following means coming after, so the order of the parts is settled by it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "short",
+       "at": 17,
+       "gives": "CURT",
+       "note": "a curt reply is a short one"
+      },
+      {
+       "words": "Bother",
+       "at": 0,
+       "gives": "AIL",
+       "note": "to ail someone is to trouble them, as in 'what ails you?'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There was trouble after a brief wound or haircut.",
+     "walkthrough": "'Short cut' wants to be read together, but the two words split: 'short' gives letters and 'cut' is the definition.",
+     "definitionFit": "To shorten or reduce something, as when a visit is ended early."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "cut"
+    }
    }
   },
   {
@@ -342,6 +1316,44 @@
    "clue": {
     "text": "… discharge from cell, reportedly",
     "enumeration": "5"
+   },
+   "solution": "RHEUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "discharge",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "RHEUM",
+     "indicators": [
+      {
+       "text": "reportedly",
+       "at": 23,
+       "note": "reportedly means a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cell",
+       "at": 17,
+       "gives": "ROOM",
+       "note": "a cell is a small room, as in a prison or monastery"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that a prisoner has been released.",
+     "walkthrough": "The dots only link this clue to its neighbour.",
+     "definitionFit": "It is watery mucus running from the nose or eyes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "discharge"
+    }
    }
   },
   {
@@ -355,6 +1367,60 @@
    "clue": {
     "text": "Content, for instance, somehow fits in",
     "enumeration": "7"
+   },
+   "solution": "SATISFY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Content",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 36,
+       "note": "in says that some letters go within others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "for instance",
+       "at": 9,
+       "gives": "SAY",
+       "note": "say is used to introduce an example"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "somehow",
+         "at": 23,
+         "note": "somehow means in one way or another, so the letters can be reordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fits",
+         "at": 31,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone happy, for example, manages to belong.",
+     "walkthrough": "'Content' is a verb here. 'In' puts TISF (the anagram of FITS, from 'somehow') inside SAY.",
+     "definitionFit": "As a verb, to please someone enough that they want no more."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Content"
+    }
    }
   },
   {
@@ -368,6 +1434,48 @@
    "clue": {
     "text": "Duke in Irishman's saloon",
     "enumeration": "5"
+   },
+   "solution": "SEDAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "saloon",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in says that something is placed within other letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Irishman's",
+       "at": 8,
+       "gives": "SEAN",
+       "note": "Sean is a typical Irish man's name"
+      },
+      {
+       "words": "Duke",
+       "at": 0,
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nobleman drinks at a Dublin pub.",
+     "walkthrough": "The saloon is not a bar but a car: it is the British name for an enclosed car with a separate boot.",
+     "definitionFit": "It is the American name for the car the British call a saloon."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "saloon"
+    }
    }
   },
   {
@@ -387,6 +1495,33 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SLEEPINGDRAUGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nightcap?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Nightcap?",
+       "at": 0,
+       "note": "not headgear nor a tot of whisky, but something medicinal swallowed at bedtime"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A nightcap is either a hat worn in bed or a last drink; the question mark asks for a drink that really brings on the night's rest.",
+     "definitionFit": "A nightcap is a drink before bed, and this is a potion taken to bring on slumber."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -400,6 +1535,47 @@
    "clue": {
     "text": "Silly smile from fool before Her Majesty",
     "enumeration": "6"
+   },
+   "solution": "SIMPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Silly smile",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 22,
+       "note": "before gives the order, one part standing ahead of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fool",
+       "at": 17,
+       "gives": "SIMP",
+       "note": "simp is short for simpleton, a foolish person"
+      },
+      {
+       "words": "Her Majesty",
+       "at": 29,
+       "gives": "ER",
+       "note": "ER stood for Elizabeth Regina, Queen when the puzzle appeared"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An idiot grins when presented to the Queen.",
+     "definitionFit": "It is a coy, affected grin."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -413,6 +1589,41 @@
    "clue": {
     "text": "Pull the rug from under a Gallic bench",
     "enumeration": "8"
+   },
+   "solution": "UNSETTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pull the rug from under",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a Gallic",
+       "at": 24,
+       "gives": "UN",
+       "note": "un is French for 'a'"
+      },
+      {
+       "words": "bench",
+       "at": 33,
+       "gives": "SETTLE",
+       "note": "a settle is a long wooden bench with a high back"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody yanks the carpet out from beneath a French seat.",
+     "definitionFit": "Figuratively, to disturb someone by taking away their feeling of security."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rug"
+    }
    }
   }
  ]
