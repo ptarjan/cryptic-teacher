@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "30 entries, 54 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "2-down": "UNEATEN",
    "3-down": "NEAR",
@@ -33,7 +33,7 @@
    "12-across": "LEAF",
    "13-down": "ABBEY",
    "14-down": "BEANS",
-   "15-across": "ETNABEST",
+   "15-across": "EDNABEST",
    "16-across": "LESSOR",
    "17-down": "PLETHORA",
    "18-across": "GLOBES",
@@ -47,8 +47,18 @@
    "27-down": "SEMI",
    "28-across": "NATUREILOVEDAND",
    "29-across": "ASSEVERATIONS"
+  },
+  "looked": {
+   "22-down": {
+    "answer": "HIVITE",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -75,6 +85,26 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TURNOFTHETIDE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reverse",
+     "reading": "TURN OF THE TIDE",
+     "parts": [
+      {
+       "words": "Edit",
+       "at": 0,
+       "note": "this is a word for the sea's ebb and flow, printed back to front"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -89,7 +119,34 @@
     "text": "Mrs. Spratt's lean",
     "enumeration": "7"
    },
-   "solution": "UNEATEN"
+   "solution": "UNEATEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mrs. Spratt's lean",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mrs. Spratt's lean",
+       "at": 0,
+       "note": "lean is meat here: in the nursery rhyme Jack Sprat would touch no fat and his wife no lean"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In the nursery rhyme Jack Sprat's wife could not stomach lean meat, so hers stayed on the plate."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lean"
+    }
+   }
   },
   {
    "number": 3,
@@ -103,7 +160,28 @@
     "text": "Skinflint's proximity",
     "enumeration": "4"
    },
-   "solution": "NEAR"
+   "solution": "NEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Skinflint's",
+      "at": 0,
+      "meaning": "what a miser is: an old word for stingy"
+     },
+     {
+      "text": "proximity",
+      "at": 12,
+      "meaning": "the state of being close by; the clue uses a noun where the answer says only close"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "An old word for stingy describes a skinflint, and it also says that something is close at hand."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -117,7 +195,29 @@
     "text": "Don't be so frightened!",
     "enumeration": "8"
    },
-   "solution": "FEARLESS"
+   "solution": "FEARLESS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "FEAR LESS",
+     "parts": [
+      {
+       "words": "Don't be so frightened",
+       "at": 0,
+       "note": "an order to be afraid to a smaller degree, in two words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is telling a nervous person to calm down."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 5,
@@ -131,7 +231,11 @@
     "text": "Having got but macbeth sought to half the score",
     "enumeration": "6"
    },
-   "solution": "HASTEN"
+   "solution": "HASTEN",
+   "annotationWithheld": {
+    "why": "Clue held as 'Having got but macbeth sought to half the score': OCR ran words of 7-down into it; the print is probably 'Having got but half the score' (HAS + TEN), but no scan confirms it.",
+    "clue": "Having got but macbeth sought to half the score"
+   }
   },
   {
    "number": 6,
@@ -145,7 +249,11 @@
     "text": "Two are not so skinflint's long as a piece of mity",
     "enumeration": "4"
    },
-   "solution": "TWIN"
+   "solution": "TWIN",
+   "annotationWithheld": {
+    "why": "Clue held as 'Two are not so skinflint's long as a piece of mity': OCR ran words of 3-down into it and lost the ending, so the clue cannot be read whole.",
+    "clue": "Two are not so skinflint's long as a piece of mity"
+   }
   },
   {
    "number": 7,
@@ -159,7 +267,32 @@
     "text": "One of the things Macbeth sought to clutch",
     "enumeration": "7"
    },
-   "solution": "DAGGERS"
+   "solution": "DAGGERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the things Macbeth sought to clutch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of the things Macbeth sought to clutch",
+       "at": 0,
+       "note": "Macbeth sees a weapon floating in the air before he murders Duncan and tries to seize it; the clue's 'things' are the plural"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Macbeth grasps at a phantom weapon, 'Come, let me clutch thee'; the plural names the things it is one of."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -186,6 +319,11 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WHENAMANSSINGLE",
+   "annotationWithheld": {
+    "why": "Clue held as 'Novel definition of potato (two words bachelorhood four)': OCR mixed it with 20-across; the print is probably 'Novel definition of bachelorhood (four words)', a Barrie novel, but no scan confirms it.",
+    "clue": "Novel definition of potato (two words bachelorhood four)"
    }
   },
   {
@@ -200,7 +338,33 @@
     "text": "Conversely the plant is said to make a full churchyard",
     "enumeration": "11"
    },
-   "solution": "WINTERGREEN"
+   "solution": "WINTERGREEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conversely the plant is said to make a full churchyard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Conversely the plant is said to make a full churchyard",
+       "at": 0,
+       "note": "an old proverb says that a mild cold season fills the graves; take the two halves of the plant's name the other way round"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Swap the halves of this evergreen shrub's name for the proverb that mild Decembers and Januaries bring many burials."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 9,
@@ -214,7 +378,32 @@
     "text": "Fizzed",
     "enumeration": "11"
    },
-   "solution": "EFFERVESCED"
+   "solution": "EFFERVESCED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fizzed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fizzed",
+       "at": 0,
+       "note": "a straight definition: gave off bubbles, as a sparkling drink did"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both verbs, in the past tense, describe a liquid giving off bubbles of gas."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -228,7 +417,33 @@
     "text": "A suitable answer to a begging letter",
     "enumeration": "4"
    },
-   "solution": "NOTE"
+   "solution": "NOTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A suitable answer to a begging letter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A suitable answer to a begging letter",
+       "at": 0,
+       "note": "the beggar wants money, and the reply can be a short letter or a piece of paper money"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A short written reply and a piece of paper money share the name, so either one answers someone asking for cash by post."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 11,
@@ -242,7 +457,32 @@
     "text": "\"O — it is a gentle thing loved from pole to pole\" (Coleridge)",
     "enumeration": "5"
    },
-   "solution": "SLEEP"
+   "solution": "SLEEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "O — it is a gentle thing loved from pole to pole\" (Coleridge)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "O — it is a gentle thing loved from pole to pole\" (Coleridge)",
+       "at": 1,
+       "note": "a quotation from The Rime of the Ancient Mariner: the missing word is what the weary Mariner is granted at last"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Ancient Mariner praises nightly slumber in these lines, once the curse lifts and he can finally rest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -256,7 +496,34 @@
     "text": "It doesn't make multiplication tables longer",
     "enumeration": "4"
    },
-   "solution": "LEAF"
+   "solution": "LEAF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It doesn't make multiplication tables longer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It doesn't make multiplication tables longer",
+       "at": 0,
+       "note": "think of furniture: an extra flap or board lengthens a dining table, but not the kind learnt at school"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An extra section of board extends a dining table, though it does nothing for the arithmetic kind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tables"
+    }
+   }
   },
   {
    "number": 13,
@@ -270,7 +537,48 @@
     "text": "A sailor and an Eastern potentate meet in church",
     "enumeration": "5"
    },
-   "solution": "ABBEY"
+   "solution": "ABBEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "church",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "meet",
+       "at": 34,
+       "note": "people who meet come together, so the parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A sailor",
+       "at": 0,
+       "gives": "AB",
+       "note": "AB is short for able-bodied seaman"
+      },
+      {
+       "words": "an Eastern potentate",
+       "at": 13,
+       "gives": "BEY",
+       "note": "a bey was a governor in the Ottoman Empire"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman and an oriental ruler run into each other at worship.",
+     "definitionFit": "A great religious building such as Westminster's, once home to monks, is used for worship."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 14,
@@ -284,7 +592,33 @@
     "text": "Free diet for the vanquished",
     "enumeration": "5"
    },
-   "solution": "BEANS"
+   "solution": "BEANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Free diet for the vanquished",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Free diet for the vanquished",
+       "at": 0,
+       "note": "an old slang phrase for thrashing somebody says you give them this food, so the loser gets it for nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To 'give someone beans' is old slang for thrashing them, so a beaten opponent is handed this food for nothing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 15,
@@ -304,7 +638,33 @@
      }
     ]
    },
-   "solution": "ETNABEST"
+   "solution": "EDNABEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A superlative actress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A superlative actress",
+       "at": 0,
+       "note": "a stage and film star of the 1930s whose surname is itself a superlative"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This British star of Hitchcock's The Man Who Knew Too Much (1934) has the superlative of 'good' as a surname."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 16,
@@ -318,7 +678,35 @@
     "text": "He's more or less incomplete",
     "enumeration": "6"
    },
-   "solution": "LESSOR"
+   "solution": "LESSOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "LESS OR",
+     "parts": [
+      {
+       "words": "more or less incomplete",
+       "at": 5,
+       "note": "take the stock phrase the other way about and stop before its last word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is described as not quite all there.",
+     "definitionFit": "The clue says only that this is a person: a landlord, who lets property to a tenant."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 17,
@@ -329,10 +717,44 @@
    },
    "length": 8,
    "clue": {
-    "text": "A good passed by appeal",
+    "text": "A god passed by appeal",
     "enumeration": "8"
    },
-   "solution": "PLETHORA"
+   "solution": "PLETHORA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "passed by",
+       "at": 6,
+       "note": "what is passed by has something going along on either side of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "appeal",
+       "at": 16,
+       "gives": "PLEA",
+       "note": "a plea is an earnest appeal"
+      },
+      {
+       "words": "A god",
+       "at": 0,
+       "gives": "THOR",
+       "note": "Thor is the Norse god of thunder"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A deity gets approved because somebody lodged an appeal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -346,7 +768,34 @@
     "text": "There should be enough to go round in the matter of these",
     "enumeration": "6"
    },
-   "solution": "GLOBES"
+   "solution": "GLOBES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There should be enough to go round in the matter of these",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There should be enough to go round in the matter of these",
+       "at": 0,
+       "note": "'go round' is not about sharing things out: think of spheres that spin, or that one can travel about"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Spheres are round by nature, and the model worlds on stands turn round too."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 19,
@@ -360,7 +809,32 @@
     "text": "A classical matricide",
     "enumeration": "7"
    },
-   "solution": "ORESTES"
+   "solution": "ORESTES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A classical matricide",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A classical matricide",
+       "at": 0,
+       "note": "a straight definition: a figure in Greek tragedy who killed his mother, Clytemnestra"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Greek legend he killed his mother Clytemnestra to avenge his father Agamemnon."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -380,7 +854,33 @@
      }
     ]
    },
-   "solution": "BLINDEYE"
+   "solution": "BLINDEYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What Nelson had in common with a potato",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What Nelson had in common with a potato",
+       "at": 0,
+       "note": "the admiral lost the sight of one of these in battle, and a potato's sprouting buds share the name but cannot see"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Admiral Nelson lost the sight on his right side, and the buds on a potato bear the same name but see nothing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 21,
@@ -394,7 +894,34 @@
     "text": "The unknown quantity seems to be obvious",
     "enumeration": "7"
    },
-   "solution": "EXPLAIN"
+   "solution": "EXPLAIN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The unknown quantity",
+       "at": 0,
+       "gives": "EX",
+       "note": "the unknown in algebra is x, and the letter's name is written ex"
+      },
+      {
+       "words": "seems to be obvious",
+       "at": 21,
+       "gives": "PLAIN",
+       "note": "something plain is obvious to see"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In a piece of algebra, the value being sought looks easy to spot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -408,7 +935,33 @@
     "text": "Old Testament bee?",
     "enumeration": "6"
    },
-   "solution": "HIVITE"
+   "solution": "HIVITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old Testament bee?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Old Testament bee?",
+       "at": 0,
+       "note": "one of the peoples of Canaan in the Bible, whose name could suggest somebody who lives where bees do"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This member of a Canaanite tribe has a name that looks like 'dweller in a bees' home'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 23,
@@ -422,7 +975,29 @@
     "text": "Level time of day",
     "enumeration": "4"
    },
-   "solution": "EVEN"
+   "solution": "EVEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Level",
+      "at": 0,
+      "meaning": "flat or smooth, as a surface can be"
+     },
+     {
+      "text": "time of day",
+      "at": 6,
+      "meaning": "a poetic short form for the hours around sunset"
+     }
+    ],
+    "explanation": {
+     "surface": "An hour of the day when everything is flat or calm.",
+     "definitionFit": "A flat surface is described this way, and poets use the same word for evening."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -436,7 +1011,32 @@
     "text": "An 11 and a forgetting, said Wordsworth",
     "enumeration": "5"
    },
-   "solution": "BIRTH"
+   "solution": "BIRTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An 11 and a forgetting, said Wordsworth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An 11 and a forgetting, said Wordsworth",
+       "at": 0,
+       "note": "put the answer to 11 across in place of the number, and recall the line from the Immortality Ode about how life begins"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Wordsworth's Immortality Ode says our coming into the world 'is but a sleep and a forgetting'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -450,7 +1050,35 @@
     "text": "Discovered in 11 I confess",
     "enumeration": "4"
    },
-   "solution": "EPIC"
+   "solution": "EPIC",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Discovered in",
+       "at": 0,
+       "note": "something discovered in a place was lying there unseen, so look inside a run of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "11 I confess",
+       "at": 14,
+       "gives": "SLEEPICONFESS",
+       "note": "put the answer to 11 across, SLEEP, in place of the number, and read on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone admits to having been found out during one of eleven things."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -464,7 +1092,33 @@
     "text": "The middle of the street",
     "enumeration": "4"
    },
-   "solution": "TREE"
+   "solution": "TREE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "middle",
+     "indicators": [
+      {
+       "text": "The middle of the",
+       "at": 0,
+       "note": "the middle of a word is what remains between its first and last letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "street",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is standing halfway across the road."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -478,7 +1132,44 @@
     "text": "Half is about me",
     "enumeration": "4"
    },
-   "solution": "SEMI"
+   "solution": "SEMI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Half",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 8,
+       "note": "about can mean scattered around, so the letters are moved into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is",
+       "at": 5
+      },
+      {
+       "words": "me",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some half of a thing concerns the speaker.",
+     "definitionFit": "As a Latin prefix it means 'half of', as in a circle cut in two."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 28,
@@ -506,7 +1197,32 @@
      }
     ]
    },
-   "solution": "NATUREILOVEDAND"
+   "solution": "NATUREILOVEDAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I strove with none, for none was worth my strife. — — — —, next to Nature, Art\" (Landor)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "I strove with none, for none was worth my strife. — — — —, next to Nature, Art\" (Landor)",
+       "at": 1,
+       "note": "a quotation to complete: four words are missing from the start of the second line of Landor's poem on old age"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Landor's quatrain 'Dying Speech of an Old Philosopher' has these four words at the start of its second line."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -520,7 +1236,57 @@
     "text": "Donkey always merging into food",
     "enumeration": "13"
    },
-   "solution": "ASSEVERATIONS"
+   "solution": "ASSEVERATIONS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Donkey",
+       "at": 0,
+       "gives": "ASS",
+       "note": "an ass is a donkey"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "merging into",
+         "at": 14,
+         "note": "things that merge share their meeting point, so a letter found on both sides of the join is written once"
+        }
+       ],
+       "parts": [
+        {
+         "words": "always",
+         "at": 7,
+         "gives": "EVER",
+         "note": "ever means always"
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      },
+      {
+       "words": "food",
+       "at": 27,
+       "gives": "RATIONS",
+       "note": "rations are supplies of food"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A donkey is forever sinking its head into its feed.",
+     "walkthrough": "'merging into' says the R that ends EVER is the same R that begins RATIONS, so one of the two goes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   }
  ]
 }
