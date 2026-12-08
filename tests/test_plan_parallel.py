@@ -17,6 +17,8 @@ import file_archive_org_puzzles as fa
 import fix_reasons
 import plan_parallel
 
+STAMP = "2026-12-01T00:00:00+00:00"  # a module global, as a fix reason's cutoff is
+
 
 class Batch(unittest.TestCase):
     def test_answers_come_back_by_key_whatever_the_order_they_ran_in(self):
@@ -156,7 +158,7 @@ class Cutoffs(unittest.TestCase):
             return True
 
         def rebound(row):
-            row = other(row)
+            row = dict(row)
             if not fa.scan_queue.read_before(row, fa.scan_queue.when(STAMP)):
                 return False
             return True
@@ -166,8 +168,6 @@ class Cutoffs(unittest.TestCase):
                 return True
             return False
 
-        for fn in (guarded, anded, asked_first, rebound, returns_true):
-            fn.__globals__["STAMP"] = "2026-12-01T00:00:00+00:00"
         self.assertEqual(fix_reasons._guard_stamp(guarded), "2026-12-01T00:00:00+00:00")
         self.assertEqual(fix_reasons._guard_stamp(anded), "2026-12-01T00:00:00+00:00")
         self.assertIsNone(fix_reasons._guard_stamp(asked_first))  # a statement before the guard may return True
