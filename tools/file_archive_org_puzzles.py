@@ -20019,10 +20019,13 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
     # asks, spooled in this same pass), and the read, deferred, runs again once the drainer has
     # answered, to judge this window by its answers and try the next only if it is poor.
     waiting = vlm.unanswered()
+    # PREAMBLE_CARRY: every (verdict, puzzle) read in this call: the page's printed note is the first any of them found.
+    seen = []
     # A poor window with another to try is not picked for (_read_page's "_deferred"): the
     # best window is read again with its picks once chosen.
     if first is not None:
         v, p = _read_page(d, found, hit, solutions, vlm_for, first, None, defer=True)
+        seen.append((v, p))
         base_read_done()
         v.pop("_laid", None)
         if vlm.unanswered() != waiting:
@@ -20032,6 +20035,7 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
             v["cropFrom"] = "gutter"
             return v, p
     verdict, puzzle = _read_page(d, found, hit, solutions, vlm_for, None, alts, defer=None)
+    seen.append((verdict, puzzle))
     base_read_done()
     # LATE_HEADING: a page that reads whole (not weak) never uses its alts, so the hunts they hold are made only for a weak one.
     if not weak(verdict) or vlm.unanswered() != waiting:
@@ -20039,6 +20043,7 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
     if not (alts_any(alts) or hang_blank(verdict, d, hit)) or not weak(verdict) or vlm.unanswered() != waiting:
         verdict.pop("_laid", None)
         verdict.pop("_deferred", None)
+        carry_preamble(verdict, puzzle, seen)
         return verdict, puzzle
     best = (crop_window.score(verdict, puzzle), verdict, puzzle)
     bestalt = None
@@ -20086,6 +20091,7 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
         # the last window shown: its picks are not deferred to a window that will not come (so the hunts behind it are not made for it)
         more = not (vlm_for is not False and VLM_WINDOWS and judged + 1 >= VLM_WINDOWS) and alts_after(alts, i, first)
         v, p = _read_page(d, found, hit, solutions, vlm_for, alt, None, **({"lent": lent} if lent else {}), defer=more)
+        seen.append((v, p))
         if vlm.unanswered() != waiting:
             break  # this window's asks are spooled: the read defers; the windows after it wait
         judged += 1
@@ -20148,7 +20154,21 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
         best[1]["_alt"] = bestalt
     if gone:
         best[1]["_dead"] = gone
+    carry_preamble(best[1], best[2], seen)
     return best[1], best[2]
+
+
+def carry_preamble(verdict, puzzle, seen):
+    """PREAMBLE_CARRY: a winning window that read no printed note (puzzle["preamble"]) takes the first one another window read
+    in the same call found (ftcryptic-7325: the gutter window began 67 px above ACROSS and lost the note the default window saw),
+    on the puzzle and its verdict both. A note the winner read stands."""
+    if puzzle is None or puzzle.get("preamble"):
+        return
+    for v, p in seen:
+        if p is not None and p is not puzzle and p.get("preamble"):
+            puzzle["preamble"] = p["preamble"]
+            verdict["preamble"] = (v or {}).get("preamble") or p["preamble"]
+            return
 
 
 def lend_laid(laid, blank, lent, uncounted=False):
@@ -40363,6 +40383,13 @@ def decide(verdict, puzzle, series, puzzles, held, commit, path=filer_path, befo
         if moved is not None:
             verdict["gridMended"] = moved[1]
             commit(held_at, moved[0], verdict)
+    if held_path.exists() and not verdict.get("answersOnly") and puzzle.get("preamble"):
+        # PREAMBLE_FILL: a note this reading printed reaches a held file of this tool's, on the same grid, that has none
+        # (improves() does not look at preambles, so a reread with the clues unchanged was skipped as held). A held note stays.
+        filled_in = preamble_filled(puzzle, held_path)
+        if filled_in is not None:
+            verdict["preambleFilled"] = True
+            commit(held_at, filled_in, verdict)
     mended = mend_held(puzzle, held_path) if held_path.exists() else None
     # A reading drops no held answer it gives none for, but by a named rule (held_drops): its misread and
     # uncrossed filters left out reads, not the held answers (10-22..25: 312 Times files lost 986 held
@@ -40907,6 +40934,17 @@ def grid_mended(puzzle, path, tool=TOOL):
     old["entries"] = entries
     sync_printed(old, changed)
     return old, sorted(moved)
+
+
+def preamble_filled(puzzle, path, tool=TOOL):
+    """The file at `path` with `puzzle`'s preamble, or None: the file is `tool`'s, on the same grid as `puzzle`, and holds no
+    preamble (one it holds, printed or filed by hand, is never replaced)."""
+    old = json.loads(path.read_text())
+    if (old.get("source") or {}).get("acquiredBy") != tool or old.get("preamble") or not puzzle.get("preamble") \
+            or trove_solution_ocr.puzzle_grid(old) != trove_solution_ocr.puzzle_grid(puzzle):
+        return None
+    old["preamble"] = puzzle["preamble"]
+    return old
 
 
 def improves(puzzle, path, tool=TOOL):
