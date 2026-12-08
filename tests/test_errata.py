@@ -174,6 +174,10 @@ kept_note = {"id": "x", "preamble": count_note,
              "entries": [{"number": 12, "direction": "across", "clue": {"text": "Some clue", "enumeration": "4"}}]}
 check("and applying it changes nothing and leaves the preamble", errata.apply(kept_note) == set()
       and kept_note["preamble"] == count_note, kept_note["preamble"])
+jigsaw = ("Clues marked * have been wrongly numbered; their solutions should be entered where there is another "
+          "marked clue in that section of the diagram where provision has been made for them (see 12 and 25 across).")
+check("a setter's wrongly-numbered-clues instruction is no erratum", errata.find(jigsaw) == [] and not errata.CORRECTED.search(jigsaw))
+check("a paper's wrongly numbered slip still is", bool(errata.CORRECTED.search("Clue 5 was wrongly numbered in the paper.")))
 if fails:
     raise SystemExit(fails)
 print("all errata checks passed")

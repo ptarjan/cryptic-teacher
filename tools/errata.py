@@ -97,7 +97,9 @@ CORRECTED = re.compile(
     r"|\bchanged solution\b|\bwas missing\b|\bpublished in error\b|\bshould have been\b"
     r"|\bgave the number of letters\b|\bto correct an error\b|\boriginally failed\b"
     # "All clues to six-letter words are wrongly numbered" is the setter's instruction, not the paper's slip.
-    r"|(?<!\bare )\bwrongly (?:listed|numbered)\b"
+    # "Clues marked * have been wrongly numbered; their solutions should be entered where ..." (FT 6,997) is the
+    # setter's misplaced-clue instruction too: it goes on to say where the solutions go.
+    r"|(?<!\bare )\bwrongly (?:listed|numbered)\b(?!\s*[;,:]?\s*their (?:solutions|answers)\b)"
     r"|\bAs originally published, the clue\b",
     re.I)
 
