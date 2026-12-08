@@ -15,8 +15,46 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 23 answers the paper printed",
+  "printed": {
+   "1-across": "KNICKERBOCKERS",
+   "2-down": "NARRATION",
+   "4-down": "EXTEMPORE",
+   "6-down": "CHAFFINCH",
+   "7-down": "EXILE",
+   "8-down": "SCEPTRE",
+   "9-down": "SEPTET",
+   "11-across": "TENTATIVE",
+   "12-across": "TRANSOM",
+   "13-across": "REFLECT",
+   "15-down": "DAILYHELP",
+   "16-across": "ORDINANCE",
+   "17-down": "DISBURDEN",
+   "18-down": "NOTHINGON",
+   "19-across": "SENTINELS",
+   "20-across": "HATCH",
+   "21-down": "HEDGES",
+   "22-across": "RELAYED",
+   "24-down": "DITTO",
+   "25-across": "UNTRIED",
+   "26-down": "THERM",
+   "27-across": "PRESENTED",
+   "29-across": "DISAPPOINTMENT"
+  },
+  "looked": {
+   "19-down": {
+    "answer": "SCRAPED",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +68,59 @@
     "text": "Garment making critics bicker internally?",
     "enumeration": "14"
    },
-   "solution": "KNICKERBOCKERS"
+   "solution": "KNICKERBOCKERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Garment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "internally",
+       "at": 30,
+       "note": "something held internally sits inside, so one piece is put within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "critics",
+       "at": 15,
+       "gives": "KNOCKERS",
+       "note": "people who knock things are knockers, or fault-finders"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "making",
+         "at": 8,
+         "note": "making suggests building something new from the letters supplied"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bicker",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of clothing has set the fashion critics quarrelling among themselves.",
+     "walkthrough": "'making' turns BICKER into ICKERB, and 'internally' places that inside KNOCKERS. The anagram signal is a light one.",
+     "definitionFit": "They are baggy trousers gathered in at the knee, so an item of clothing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "critics"
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +134,60 @@
     "text": "Hurried up to get share of story",
     "enumeration": "9"
    },
-   "solution": "NARRATION"
+   "solution": "NARRATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "story",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to get",
+       "at": 11,
+       "note": "to get means to acquire, so another piece is added on"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 8,
+         "note": "in a down entry, up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Hurried",
+         "at": 0,
+         "gives": "RAN",
+         "note": "hurried on foot means ran"
+        }
+       ]
+      },
+      {
+       "words": "share",
+       "at": 18,
+       "gives": "RATION",
+       "note": "a fixed share of food is a ration"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A journalist rushed over to have part of a news scoop.",
+     "walkthrough": "'up' turns RAN into NAR, and 'to get' adds RATION.",
+     "definitionFit": "It is an account of events as told by somebody."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 3,
@@ -57,6 +200,43 @@
    "clue": {
     "text": "Ships' companies wanted for certain kind of voyage we hear",
     "enumeration": "5"
+   },
+   "solution": "CREWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ships' companies wanted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CREWS",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 51,
+       "note": "we hear means a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "certain kind of voyage",
+       "at": 28,
+       "gives": "CRUISE",
+       "note": "a cruise is a voyage taken for pleasure"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Word has it that sailors are being recruited for a particular trip.",
+     "walkthrough": "'we hear' reads as rumour, but it signals a sound-alike: the voyage is a CRUISE.",
+     "definitionFit": "A ship's company is everyone who works aboard, the people wanted before it can sail."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "companies"
+    }
    }
   },
   {
@@ -71,7 +251,47 @@
     "text": "It describes Impromptu performance from old-time soldier",
     "enumeration": "9"
    },
-   "solution": "EXTEMPORE"
+   "solution": "EXTEMPORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It describes Impromptu performance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "old",
+       "at": 40,
+       "gives": "EX",
+       "note": "ex- means former, as in an old flame"
+      },
+      {
+       "words": "time",
+       "at": 44,
+       "gives": "TEMPO",
+       "note": "tempo is the time, or speed, of a piece of music"
+      },
+      {
+       "words": "soldier",
+       "at": 49,
+       "gives": "RE",
+       "note": "RE stands for the Royal Engineers, a British Army corps"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A veteran puts on an unrehearsed show.",
+     "walkthrough": "'old-time' splits at its hyphen into two pieces. RE is the Royal Engineers, a corps of the British Army.",
+     "definitionFit": "The word is used of a speech or show given without preparation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "time"
+    }
+   }
   },
   {
    "number": 5,
@@ -82,8 +302,55 @@
    },
    "length": 5,
    "clue": {
-    "text": "Getting upset about superior person's bowler",
+    "text": "Getting upset about superior person's howler",
     "enumeration": "5"
+   },
+   "solution": "BONER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "howler",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Getting upset",
+       "at": 0,
+       "note": "in a down entry, something upset is turned over, so it reads from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "about",
+         "at": 14,
+         "gives": "RE",
+         "note": "re means about, or concerning"
+        },
+        {
+         "words": "superior person's",
+         "at": 20,
+         "gives": "NOB",
+         "note": "a nob is British slang for somebody wealthy or upper-class"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is distressed by a blunder made by one of their betters.",
+     "walkthrough": "'Getting upset' turns the whole run RENOB over. A nob is British slang for a toff.",
+     "definitionFit": "Both are slang for a glaring, stupid mistake."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -98,7 +365,48 @@
     "text": "Bird finding husks of corn on island",
     "enumeration": "9"
    },
-   "solution": "CHAFFINCH"
+   "solution": "CHAFFINCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 27,
+       "note": "on sets one piece above the next in a down entry"
+      }
+     ],
+     "parts": [
+      {
+       "words": "husks of corn",
+       "at": 13,
+       "gives": "CHAFF",
+       "note": "chaff is the husks separated from grain by threshing"
+      },
+      {
+       "words": "island",
+       "at": 30,
+       "gives": "INCH",
+       "note": "inch is a Scots word for a small island"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hungry bird comes across grain on an island.",
+     "walkthrough": "INCH is a Scottish word for an island, seen in names such as Inchcolm. In a down entry, 'on' puts CHAFF above it.",
+     "definitionFit": "It is a common European songbird, the male having a pink breast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
+   }
   },
   {
    "number": 7,
@@ -112,7 +420,41 @@
     "text": "Banish to former French island",
     "enumeration": "5"
    },
-   "solution": "EXILE"
+   "solution": "EXILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Banish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "former",
+       "at": 10,
+       "gives": "EX",
+       "note": "ex- means former"
+      },
+      {
+       "words": "French island",
+       "at": 17,
+       "gives": "ILE",
+       "note": "île is the French word for island"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is sent away to an island that France once ruled, as Napoleon might have been.",
+     "walkthrough": "'former French island' reads as one place, but 'former' is a separate piece.",
+     "definitionFit": "To expel a person from their own country."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "former"
+    }
+   }
   },
   {
    "number": 8,
@@ -126,7 +468,40 @@
     "text": "Undue respect for emblem of authority",
     "enumeration": "7"
    },
-   "solution": "SCEPTRE"
+   "solution": "SCEPTRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "emblem of authority",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Undue",
+       "at": 0,
+       "note": "undue means improper, so the letters are not in their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "respect",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody bows too low before a badge of office.",
+     "walkthrough": "'Undue' rearranges RESPECT.",
+     "definitionFit": "It is the ornamental rod that a monarch carries as a sign of power."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Undue"
+    }
+   }
   },
   {
    "number": 9,
@@ -140,7 +515,59 @@
     "text": "Oriental exercises in group composition",
     "enumeration": "6"
    },
-   "solution": "SEPTET"
+   "solution": "SEPTET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "composition",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in says that some letters go inside others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "group",
+       "at": 22,
+       "gives": "SET",
+       "note": "a set is a group of things that belong together"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Oriental",
+         "at": 0,
+         "gives": "E",
+         "note": "oriental means eastern, abbreviated E"
+        },
+        {
+         "words": "exercises",
+         "at": 9,
+         "gives": "PT",
+         "note": "PT is physical training"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Martial arts are being practised in a class.",
+     "walkthrough": "'group composition' looks like one phrase; 'in' puts E and PT inside only the group.",
+     "definitionFit": "It is a piece of music written for seven players."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "composition"
+    }
+   }
   },
   {
    "number": 10,
@@ -153,6 +580,47 @@
    "clue": {
     "text": "Point on lake exciting fear",
     "enumeration": "5"
+   },
+   "solution": "EERIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "exciting fear",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 6,
+       "note": "on sets one piece against the next, side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Point",
+       "at": 0,
+       "gives": "E",
+       "note": "a point of the compass, here east"
+      },
+      {
+       "words": "lake",
+       "at": 9,
+       "gives": "ERIE",
+       "note": "Erie is one of the Great Lakes of North America"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A headland on a lake is a frightening place to be.",
+     "definitionFit": "Something spooky or uncanny makes people afraid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Point"
+    }
    }
   },
   {
@@ -167,7 +635,66 @@
     "text": "Four dined out at temporary home made as an experiment",
     "enumeration": "9"
    },
-   "solution": "TENTATIVE"
+   "solution": "TENTATIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "made as an experiment",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 15,
+       "note": "at means beside, so the pieces stand next to each other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "temporary home",
+       "at": 18,
+       "gives": "TENT",
+       "note": "a tent is where campers live for a while"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 11,
+         "note": "out says one piece goes on the outside of another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dined",
+         "at": 5,
+         "gives": "ATE",
+         "note": "dined means ate"
+        },
+        {
+         "words": "Four",
+         "at": 0,
+         "gives": "IV",
+         "note": "IV is four in Roman numerals"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Four people tried having a meal at somebody's makeshift dwelling.",
+     "walkthrough": "'dined out' looks like a restaurant trip, but 'out' puts ATE around IV, and 'at' sets the result beside TENT.",
+     "definitionFit": "A provisional step is taken as a trial, to see what happens."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 12,
@@ -181,7 +708,63 @@
     "text": "Managed in most unusual way to fit cross-piece",
     "enumeration": "7"
    },
-   "solution": "TRANSOM"
+   "solution": "TRANSOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cross-piece",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in says that one piece goes inside another"
+      },
+      {
+       "text": "to fit",
+       "at": 28,
+       "note": "to fit means to be set into a space, so one piece is slotted into another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unusual way",
+         "at": 16,
+         "note": "an unusual way means the letters come in a different order from normal"
+        }
+       ],
+       "parts": [
+        {
+         "words": "most",
+         "at": 11
+        }
+       ]
+      },
+      {
+       "words": "Managed",
+       "at": 0,
+       "gives": "RAN",
+       "note": "managed a business means ran it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A carpenter found an odd method of installing a beam.",
+     "walkthrough": "'unusual way' makes MOST into TSOM, and 'in' and 'to fit' set RAN inside it.",
+     "definitionFit": "It is a horizontal bar across a window or the top of a door."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Managed"
+    }
+   }
   },
   {
    "number": 13,
@@ -195,7 +778,28 @@
     "text": "Consider how to project image",
     "enumeration": "7"
    },
-   "solution": "REFLECT"
+   "solution": "REFLECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Consider",
+      "at": 0,
+      "meaning": "to think something over carefully"
+     },
+     {
+      "text": "how to project image",
+      "at": 9,
+      "meaning": "what a mirror does in throwing back a picture; 'how to' makes the phrase name the action"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To ponder is to turn something over in the mind; a mirror sends back a picture of whatever faces it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "image"
+    }
+   }
   },
   {
    "number": 14,
@@ -208,6 +812,46 @@
    "clue": {
     "text": "Bound to hold right to be tested",
     "enumeration": "5"
+   },
+   "solution": "TRIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tested",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to hold",
+       "at": 6,
+       "note": "to hold means to contain, so one piece has another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bound",
+       "at": 0,
+       "gives": "TIED",
+       "note": "bound with rope means tied"
+      },
+      {
+       "words": "right",
+       "at": 14,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is obliged to keep a legal right which will face a challenge.",
+     "definitionFit": "A method that has been put to the proof, as in 'a trusted remedy'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bound"
+    }
    }
   },
   {
@@ -228,7 +872,41 @@
      }
     ]
    },
-   "solution": "DAILYHELP"
+   "solution": "DAILYHELP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "charwoman",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Regular",
+       "at": 0,
+       "gives": "DAILY",
+       "note": "something that comes round every day is regular"
+      },
+      {
+       "words": "assistance",
+       "at": 8,
+       "gives": "HELP",
+       "note": "assistance is aid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody depends on a cleaner who often lends a hand.",
+     "walkthrough": "A charwoman is a dated British word for a cleaner paid by the day.",
+     "definitionFit": "It is a British term for a cleaner who comes to a house each day."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Regular"
+    }
+   }
   },
   {
    "number": 16,
@@ -242,7 +920,48 @@
     "text": "Regulation one about munitions",
     "enumeration": "9"
    },
-   "solution": "ORDINANCE"
+   "solution": "ORDINANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Regulation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 15,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "munitions",
+       "at": 21,
+       "gives": "ORDNANCE",
+       "note": "ordnance is military weapons and ammunition"
+      },
+      {
+       "words": "one",
+       "at": 11,
+       "gives": "I",
+       "note": "I is one in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a rule, a single one, concerning weapons.",
+     "walkthrough": "The two words differ by a single letter: 'about' wraps the military supplies around the I.",
+     "definitionFit": "It is a rule or decree made by an authority, such as a city council."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 17,
@@ -256,7 +975,11 @@
     "text": "Nude birds free?",
     "enumeration": "9"
    },
-   "solution": "DISBURDEN"
+   "solution": "DISBURDEN",
+   "annotationWithheld": {
+    "why": "'Nude birds free?': an anagram of NUDE BIRDS, but 'free' is the only other word and has to be both the definition and the anagram indicator.",
+    "clue": "Nude birds free?"
+   }
   },
   {
    "number": 18,
@@ -276,7 +999,29 @@
      }
     ]
    },
-   "solution": "NOTHINGON"
+   "solution": "NOTHINGON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nude",
+      "at": 0,
+      "meaning": "wearing no clothes at all"
+     },
+     {
+      "text": "with time to spare apparently",
+      "at": 5,
+      "meaning": "having an empty diary, so free of any engagements"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A naked person wears no clothes; a person with a free diary has no plans."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spare"
+    }
+   }
   },
   {
    "number": 19,
@@ -290,7 +1035,40 @@
     "text": "Linens set out by guards",
     "enumeration": "9"
    },
-   "solution": "SENTINELS"
+   "solution": "SENTINELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "guards",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 11,
+       "note": "out can mean out of place, so the letters are put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Linens set",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Soldiers on duty have laid out the bed sheets.",
+     "walkthrough": "'out' rearranges LINENS SET.",
+     "definitionFit": "They are soldiers posted to keep watch."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 19,
@@ -303,6 +1081,28 @@
    "clue": {
     "text": "Played the fiddle and just got by",
     "enumeration": "7"
+   },
+   "solution": "SCRAPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Played the fiddle",
+      "at": 0,
+      "meaning": "drew a bow across violin strings, usually badly"
+     },
+     {
+      "text": "just got by",
+      "at": 22,
+      "meaning": "barely managed, as with a pass mark in an exam"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A bad violinist rasps the bow on the strings; a student who barely passed only narrowly got through."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fiddle"
+    }
    }
   },
   {
@@ -317,7 +1117,47 @@
     "text": "Headgear church had to originate",
     "enumeration": "5"
    },
-   "solution": "HATCH"
+   "solution": "HATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to originate",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "had",
+       "at": 16,
+       "note": "had means possessed, so the two pieces go together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Headgear",
+       "at": 0,
+       "gives": "HAT",
+       "note": "a hat is worn on the head"
+      },
+      {
+       "words": "church",
+       "at": 9,
+       "gives": "CH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Church was obliged to invent a new style of mitre.",
+     "walkthrough": "'had to' reads as 'was obliged to', but the 'to' belongs with the definition.",
+     "definitionFit": "To think up a plot or scheme is to bring it into being."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "had"
+    }
+   }
   },
   {
    "number": 21,
@@ -331,7 +1171,28 @@
     "text": "Bets on the other side's fences",
     "enumeration": "6"
    },
-   "solution": "HEDGES"
+   "solution": "HEDGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bets on the other side",
+      "at": 0,
+      "meaning": "covers a wager by backing the opposite result too"
+     },
+     {
+      "text": "fences",
+      "at": 25,
+      "meaning": "barriers around a garden or field; also, dodges a question"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A gambler who backs both results limits the possible loss; rows of bushes mark a boundary."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fences"
+    }
+   }
   },
   {
    "number": 22,
@@ -345,7 +1206,48 @@
     "text": "Passed on message in short poem about grass",
     "enumeration": "7"
    },
-   "solution": "RELAYED"
+   "solution": "RELAYED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Passed on message",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 32,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "grass",
+       "at": 38,
+       "gives": "REED",
+       "note": "a reed is a tall grass that grows in water"
+      },
+      {
+       "words": "short poem",
+       "at": 21,
+       "gives": "LAY",
+       "note": "a lay is a short narrative poem meant to be sung"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody sent word by means of a few verses on the subject of the lawn.",
+     "walkthrough": "'about' suggests the poem's subject, but it puts the grass around the poem.",
+     "definitionFit": "News handed along from one person to another has been sent on like a baton."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 23,
@@ -358,6 +1260,40 @@
    "clue": {
     "text": "Loamy deposit on soles perhaps",
     "enumeration": "5"
+   },
+   "solution": "LOESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Loamy deposit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 23,
+       "note": "perhaps suggests one possibility among several, so the letters may be arranged otherwise"
+      }
+     ],
+     "parts": [
+      {
+       "words": "soles",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has mud on the bottom of their shoes.",
+     "walkthrough": "'perhaps' rearranges SOLES.",
+     "definitionFit": "It is a fine, fertile soil laid down by the wind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "soles"
+    }
    }
   },
   {
@@ -372,7 +1308,42 @@
     "text": "Some hold it together just the same",
     "enumeration": "5"
    },
-   "solution": "DITTO"
+   "solution": "DITTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "just the same",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "Some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hold it together",
+       "at": 5,
+       "gives": "DITTO",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A few people manage to stay calm in spite of everything.",
+     "walkthrough": "'Some' reads as 'some people', but it means part of the words after it.",
+     "definitionFit": "It is said, or written as two small marks, to avoid repeating what came before."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Some"
+    }
+   }
   },
   {
    "number": 25,
@@ -386,7 +1357,41 @@
     "text": "Not brought to justice though, world body made attempt",
     "enumeration": "7"
    },
-   "solution": "UNTRIED"
+   "solution": "UNTRIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not brought to justice though",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "world body",
+       "at": 31,
+       "gives": "UN",
+       "note": "the UN is the United Nations"
+      },
+      {
+       "words": "made attempt",
+       "at": 42,
+       "gives": "TRIED",
+       "note": "made an attempt means had a go"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A suspect escaped court despite the efforts of the United Nations.",
+     "walkthrough": "'though' belongs to the surface's contrast and adds no letters.",
+     "definitionFit": "Someone who has not yet faced a court has had no verdict."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "attempt"
+    }
+   }
   },
   {
    "number": 26,
@@ -400,7 +1405,49 @@
     "text": "Article on marines' hot bath",
     "enumeration": "5"
    },
-   "solution": "THERM"
+   "solution": "THERM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hot bath",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 8,
+       "note": "on sets one piece above the next in a down entry"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Article",
+       "at": 0,
+       "gives": "THE",
+       "note": "the is the definite article"
+      },
+      {
+       "words": "marines'",
+       "at": 11,
+       "gives": "RM",
+       "note": "RM stands for the Royal Marines, Britain's sea-going soldiers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper feature covers the steaming tub enjoyed by some troops.",
+     "walkthrough": "RM is the Royal Marines, part of Britain's Royal Navy. In a down entry, 'on' puts THE above it.",
+     "definitionFit": "An old sense, from the Greek for heat, as in the public baths of the Romans."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Article"
+    }
+   }
   },
   {
    "number": 27,
@@ -414,7 +1461,47 @@
     "text": "Introduced by editor of the moment",
     "enumeration": "9"
    },
-   "solution": "PRESENTED"
+   "solution": "PRESENTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Introduced",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 11,
+       "note": "by means next to, so one piece stands beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "of the moment",
+       "at": 21,
+       "gives": "PRESENT",
+       "note": "something of the moment exists now"
+      },
+      {
+       "words": "editor",
+       "at": 14,
+       "gives": "ED"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The most fashionable newspaper boss of the day makes the introductions.",
+     "walkthrough": "'editor of the moment' reads as one person; it is two pieces, which 'by' sets side by side.",
+     "definitionFit": "A host who brought on the next act made it known to the audience."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "moment"
+    }
+   }
   },
   {
    "number": 28,
@@ -427,6 +1514,40 @@
    "clue": {
     "text": "Take a gleeful shot at bird",
     "enumeration": "5"
+   },
+   "solution": "EAGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bird",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "shot at",
+       "at": 15,
+       "note": "a camera shot captures only part of a scene, so only part of the wording is kept"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Take a gleeful",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hunter is invited to fire happily at something flying by.",
+     "walkthrough": "The gun is the false trail: 'shot at' marks a part captured from the words before it. It is a loose signal.",
+     "definitionFit": "It is a large bird of prey with a hooked beak."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shot"
+    }
    }
   },
   {
@@ -441,7 +1562,41 @@
     "text": "Underworld engagement leading to frustrated hopes",
     "enumeration": "14"
    },
-   "solution": "DISAPPOINTMENT"
+   "solution": "DISAPPOINTMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "frustrated hopes",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Underworld",
+       "at": 0,
+       "gives": "DIS",
+       "note": "Dis is a Roman name for the god of the dead and his realm"
+      },
+      {
+       "words": "engagement",
+       "at": 11,
+       "gives": "APPOINTMENT",
+       "note": "an engagement in a diary is a meeting arranged for a set time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A betrothal among gangsters ends in heartbreak.",
+     "walkthrough": "'Underworld' suggests gangsters, but it is Dis, the Roman land of the dead.",
+     "definitionFit": "It is the let-down felt when what one wished for does not happen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Underworld"
+    }
+   }
   }
  ]
 }
