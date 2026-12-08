@@ -14,7 +14,17 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 tmp=$(mktemp -d)
-trap 'pkill -KILL -f "$tmp/" 2>/dev/null || true; rm -rf "$tmp"' EXIT
+# A unit still dying, or a git it started (whose command line may not name $tmp), can
+# write into the tree while rm walks it: try again, and never fail the test over it.
+cleanup() {
+  for _ in 1 2 3 4 5; do
+    pkill -KILL -f "$tmp/" 2>/dev/null || true
+    rm -rf "$tmp" 2>/dev/null && return 0
+    sleep 0.5
+  done
+  return 0
+}
+trap cleanup EXIT
 export UNIT_QUEUE_STATE="$tmp/state" UNIT_QUEUE_PATH="$tmp/q" CT_MAIN_CHECKOUT="$tmp/main"
 export UNIT_QUEUE_ALERT="$tmp/q/alert.sh"
 mkdir -p "$tmp/q" "$tmp/main"
@@ -174,7 +184,7 @@ q running slots u1 && fail "running: a unit that ended was said to run"
 eval "$(sed -n '/^burn_has_in_flight() {/,/^}/p' tools/daily_update.sh)"
 declare -F burn_has_in_flight >/dev/null || fail "tools/daily_update.sh no longer defines burn_has_in_flight()"
 bid="uqtest-$$"
-trap 'rm -f /tmp/ct-prereset-$bid.*; pkill -KILL -f "$tmp/" 2>/dev/null || true; rm -rf "$tmp"' EXIT
+trap 'rm -f /tmp/ct-prereset-$bid.*; cleanup' EXIT
 burn_has_in_flight "$bid" && fail "burn_has_in_flight: a puzzle the burn never ran was said to be in flight"
 : >"/tmp/ct-prereset-$bid.txt"
 burn_has_in_flight "$bid" || fail "burn_has_in_flight: a run with a log and no status was said not to be in flight"
