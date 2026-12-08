@@ -167,6 +167,7 @@ CANDIDATES = [
     # --- Guardian, Herald, Scotsman, Irish, Independent, FT, Observer ---
     "heraldcrosswordb0000calu",
     "guardiancrosswor0000perk",
+    "guardiancrosswor0000unse",
     "scotsmancrosswor0000unse_i4i5",
     "crosairecrosswor0000croz",
     "penguinbookofind0000unse_y8k9",
