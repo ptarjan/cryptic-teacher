@@ -416,41 +416,41 @@ button:disabled:hover { border-color: var(--line); }
   border: none; padding: 0; pointer-events: none;
 }
 
-/* Difficulty. Outlined rather than filled so it reads as a note about the
-   puzzle and doesn't compete with the hint badges next to it, which say
-   something about what this site offers. Warm as it gets harder. */
-.badge.diff {
-  background: none; border: 1px solid currentColor; opacity: .85;
-  min-width: 5.4em; text-align: center;
+/* The rating labels: difficulty (gentle, moderate, tough, brutal) and enjoyment (loved,
+   liked, average, mixed). ONE component for both, drawn by ratingBadge() in app-picker.js
+   and rating_badge() in tools/build_seo_pages.py, so the two cannot drift: an outlined
+   pill, one size, one font, one case, centred. Each label has ONE colour, set here as a
+   variable that the badge, the charts' bars and their keys all read. Outlined rather than
+   filled so it reads as a note about the puzzle and doesn't compete with the hint badges
+   beside it. Difficulty is warm as it gets harder; enjoyment is pink for praise, and
+   slate (average) and brown (mixed) for the rest. */
+:root {
+  --diff-gentle: #2f7d52; --diff-moderate: #7a6a1f; --diff-tough: #a3541b; --diff-brutal: #a33025;
+  --joy-loved: #a3205f; --joy-liked: #c4488a; --joy-average: #5f6b7a; --joy-mixed: #8a6a2f;
 }
-/* In the picker a tap on it opens /difficulty/ rather than the puzzle. */
-#picker-list .badge.diff { cursor: help; }
-.badge.diff-gentle,   .chart .diff-gentle   { color: #2f7d52; }
-.badge.diff-moderate, .chart .diff-moderate { color: #7a6a1f; }
-.badge.diff-tough,    .chart .diff-tough    { color: #a3541b; }
-.badge.diff-brutal,   .chart .diff-brutal   { color: #a33025; }
 @media (prefers-color-scheme: dark) {
-  .badge.diff-gentle,   .chart .diff-gentle   { color: #6fc48f; }
-  .badge.diff-moderate, .chart .diff-moderate { color: #ccb455; }
-  .badge.diff-tough,    .chart .diff-tough    { color: #e39055; }
-  .badge.diff-brutal,   .chart .diff-brutal   { color: #e8756a; }
+  :root {
+    --diff-gentle: #6fc48f; --diff-moderate: #ccb455; --diff-tough: #e39055; --diff-brutal: #e8756a;
+    --joy-loved: #ff8ec4; --joy-liked: #cf79a6; --joy-average: #9aa7b8; --joy-mixed: #c9a46a;
+  }
 }
-
-/* Enjoyment. The heart says which rating this is: "mixed" alone could be
-   anything. Pinker the more they liked it; average and mixed, which are not
-   praise, have no heart and the plain muted outline. */
-.badge.joy { background: none; border: 1px solid currentColor; opacity: .85; color: #b0286f; }
-.badge.joy::before { content: "\2665\FE0E\00A0"; }
-.badge.joy-liked { color: #8d5f76; }
-.badge.joy-average, .badge.joy-mixed { color: var(--muted); }
-.badge.joy-average::before, .badge.joy-mixed::before { content: none; }
-/* In the picker a tap on it opens /difficulty/#enjoyment. */
-#picker-list .badge.joy { cursor: help; }
-@media (prefers-color-scheme: dark) {
-  .badge.joy { color: #f08abf; }
-  .badge.joy-liked { color: #c49bb0; }
-  .badge.joy-average, .badge.joy-mixed { color: var(--muted); }
+.badge.diff, .badge.joy {
+  background: none; border: 1px solid currentColor; opacity: .9;
+  min-width: 5.4em; text-align: center; text-decoration: none;
 }
+.badge.diff-gentle   { color: var(--diff-gentle); }
+.badge.diff-moderate { color: var(--diff-moderate); }
+.badge.diff-tough    { color: var(--diff-tough); }
+.badge.diff-brutal   { color: var(--diff-brutal); }
+.badge.joy-loved     { color: var(--joy-loved); }
+.badge.joy-liked     { color: var(--joy-liked); }
+.badge.joy-average   { color: var(--joy-average); }
+.badge.joy-mixed     { color: var(--joy-mixed); }
+/* The heart says which rating this is: "mixed" alone could be anything. Only praise has one. */
+.badge.joy-loved::before, .badge.joy-liked::before { content: "\2665\FE0E\00A0"; }
+/* In the picker a tap on one opens the page that explains it, not the puzzle. */
+#picker-list .badge.diff, #picker-list .badge.joy { cursor: help; }
+a.badge.diff, a.badge.joy { cursor: pointer; }
 
 /* The filter menus under the search box, two by two. Native selects, because
    the phone's own picker is the one that fits twenty papers, and the bar is as
@@ -1607,19 +1607,22 @@ mark.link {
 .hbars .hn { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .hbars .hbar { display: flex; height: 16px; background: var(--line); border-radius: 2px; overflow: hidden; }
 .hbars .seg { display: block; height: 100%; }
-.hbars .hkey { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 10px; font-size: .8rem; color: var(--muted); }
-.hbars .hkey .seg { display: inline-block; width: 10px; height: 10px; margin-right: 5px; }
-.hbars .seg.joy-loved { background: #b0286f; }
-.hbars .seg.joy-liked { background: #d79ab9; }
-.hbars .seg.joy-average { background: #b9b4a8; }
-.hbars .seg.joy-mixed { background: #7c776c; }
+.hbars .hkey { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-top: 10px; font-size: .8rem; color: var(--muted); align-items: center; }
+.hbars .hl .badge { vertical-align: middle; }
+/* Bars read the very variables the badges do. */
+.hbars .seg.joy-loved { background: var(--joy-loved); }
+.hbars .seg.joy-liked { background: var(--joy-liked); }
+.hbars .seg.joy-average { background: var(--joy-average); }
+.hbars .seg.joy-mixed { background: var(--joy-mixed); }
+.hbars .seg.diff-gentle { background: var(--diff-gentle); }
+.hbars .seg.diff-moderate { background: var(--diff-moderate); }
+.hbars .seg.diff-tough { background: var(--diff-tough); }
+.hbars .seg.diff-brutal { background: var(--diff-brutal); }
 .hbars .seg.bar { background: var(--accent); }
-@media (prefers-color-scheme: dark) {
-  .hbars .seg.joy-loved { background: #f08abf; }
-  .hbars .seg.joy-liked { background: #a8607f; }
-  .hbars .seg.joy-average { background: #6b675e; }
-  .hbars .seg.joy-mixed { background: #a39e92; }
-}
+.chart .diff-gentle { color: var(--diff-gentle); }
+.chart .diff-moderate { color: var(--diff-moderate); }
+.chart .diff-tough { color: var(--diff-tough); }
+.chart .diff-brutal { color: var(--diff-brutal); }
 @media (max-width: 520px) {
   .hbars .hgrid { grid-template-columns: minmax(0, 1fr) max-content; gap: 0 10px; }
   .hbars .hl { grid-column: 1 / -1; margin-top: 8px; }

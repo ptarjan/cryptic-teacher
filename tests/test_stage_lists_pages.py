@@ -23,6 +23,12 @@ for d in pages:
         bad.append(f"{rel} is not in stage_site.PUBLISH")
     if f"/{rel}" not in ignored:
         bad.append(f"/{rel} is not in .gitignore")
+# The label pages, /difficulty/<band>/ and /enjoyment/<word>/, one level down.
+for sample in ("difficulty/gentle/index.html", "enjoyment/loved/index.html"):
+    if not any(fnmatch.fnmatch(sample, g) for g in stage_site.PUBLISH):
+        bad.append(f"{sample} is not in stage_site.PUBLISH")
+    if f"/{sample.split('/')[0]}/*/index.html" not in ignored:
+        bad.append(f"/{sample.split('/')[0]}/*/index.html is not in .gitignore")
 if len(pages) < 6:
     bad.append(f"found only {pages}: the pattern no longer matches how pages are yielded")
 for b in bad:

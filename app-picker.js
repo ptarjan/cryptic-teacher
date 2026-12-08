@@ -18,14 +18,17 @@
     const snitch = nitch ? ` ${d.band} puzzles in this series typically score SNITCH ${nitch.q1}–${nitch.q3}.` : "";
     return bandPill(d.band, d.band.toLowerCase() + pct + ". Based on " + basis
       + ", compared with the other puzzles on this site." + snitch
-      + " Tap the badge for how difficulty is rated.");
+      + " Tap the badge for the puzzles with this rating.");
   }
-  // A difficulty band, the one way the app draws one: build_seo_pages.py
-  // diff_badge() draws the same pill on the archive pages.
-  function bandPill(band, title) {
-    const b = esc(String(band).toLowerCase());
-    return `<span class="badge diff diff-${b}"${title ? ` title="${esc(title)}"` : ""}>${b}</span>`;
+  // A rating label, the ONE way the app draws one: a difficulty band (kind "diff") or an
+  // enjoyment word ("joy"). build_seo_pages.py rating_badge() draws the same pill on the
+  // archive pages; style.css gives each label its one colour. It is a span here because
+  // it sits inside the picker's row button; a tap on it opens the page for that label.
+  function ratingBadge(kind, word, title) {
+    const w = esc(String(word).toLowerCase());
+    return `<span class="badge ${kind} ${kind}-${w}"${title ? ` title="${esc(title)}"` : ""}>${w}</span>`;
   }
+  const bandPill = (band, title) => ratingBadge("diff", band, title);
 
   // How much solvers enjoyed it, in their own words (tools/enjoyment.py): the
   // index's `joy`, which only a puzzle they said enough about has. Nothing is
@@ -34,7 +37,7 @@
   const JOY = { loved: "much more than most", liked: "more than most", average: "about as much as most", mixed: "less than most" };
   function joyBadge(p) {
     if (!JOY[p.joy]) return "";
-    return `<span class="badge joy joy-${p.joy}" title="Solvers enjoyed this ${JOY[p.joy]} puzzles from its paper, going by what they said about it online. Tap the badge for how enjoyment is rated.">${p.joy}</span>`;
+    return ratingBadge("joy", p.joy, `Solvers enjoyed this ${JOY[p.joy]} puzzles from its paper, going by what they said about it online. Tap the badge for the puzzles with this rating.`);
   }
 
   // What is unusual about a puzzle (pangram, barred grid, special rules…), as
@@ -695,12 +698,9 @@
     // The row is one button, so a rating badge cannot be an <a> inside it; a
     // tap on the badge goes to the page explaining it instead.
     btn.onclick = (ev) => {
-      if (ev && ev.target && ev.target.closest && ev.target.closest(".badge.diff")) {
-        location.href = DIFFICULTY_PAGE;
-        return;
-      }
-      if (ev && ev.target && ev.target.closest && ev.target.closest(".badge.joy")) {
-        location.href = "enjoyment/";
+      const rating = ev && ev.target && ev.target.closest && ev.target.closest(".badge.diff, .badge.joy");
+      if (rating) {
+        location.href = (/\bjoy\b/.test(rating.className) ? "enjoyment/" : DIFFICULTY_PAGE) + String(rating.textContent).trim().toLowerCase() + "/";
         return;
       }
       if (held === false) {

@@ -98,9 +98,9 @@ result("HUBLINK", all(B.hub_link() in pg and "All papers" not in pg for pg in (t
 import pathlib, series as S
 src = pathlib.Path(B.__file__).read_text()
 app = __import__("app_src").read(pathlib.Path(B.__file__).parent.parent)
-result("ONEWAY", src.count('class="badge diff') == 1 and src.count('class="badge series"') == 1
+result("ONEWAY", src.count("def rating_badge(") == 1 and src.count('class="badge series"') == 1
       and src.count("harder than ") == 1
-      and B.harder_than("${d.percentile}") in app and app.count('class="badge diff') == 1)
+      and B.harder_than("${d.percentile}") in app and app.count("function ratingBadge(") == 1)
 chips = dict(re.findall(r'^\s{4}(\w+): \["([^"]*)"', app.split("const SERIES_BADGE = {", 1)[1]
                         .split("\n  };", 1)[0], re.M))
 # Clue counts beside words (/learn/, /indicators/, /abbreviations/) come from

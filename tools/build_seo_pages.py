@@ -942,17 +942,37 @@ def puzzle_page(puz, meta, prev_p, next_p):
 
 # ------------------------------------------------------------------ hub page
 
-def diff_badge(band):
-    """A difficulty band, the one way every page shows it: the lowercase pill
-    the app's difficultyBadge() draws."""
-    b = esc(band.lower())
-    return f'<span class="badge diff diff-{b}">{b}</span>'
+LABEL_KINDS = {"diff": "difficulty", "joy": "enjoyment"}
 
 
-def joy_badge(word):
-    """How much solvers enjoyed a puzzle (tools/enjoyment.py), as the app's
-    joyBadge() draws it. Nothing for a puzzle with no rating."""
-    return f'<span class="badge joy joy-{esc(word)}">{esc(word)}</span>' if word else ""
+def label_url(kind, word):
+    """The page for one label: /difficulty/gentle/, /enjoyment/loved/."""
+    return f"{BASE}/{LABEL_KINDS[kind]}/{esc(word.lower())}/"
+
+
+def rating_badge(kind, word, link=True):
+    """A difficulty band (kind "diff") or an enjoyment word ("joy"), the ONE way
+    any page draws one: the outlined pill the app's ratingBadge() draws, its
+    colour fixed per label by style.css, linking to the page for that label.
+    `link=False` where the badge already sits inside a link or a button. Nothing
+    for no label. Every use goes through here (tests/test_rating_badges.py)."""
+    if not word:
+        return ""
+    w = esc(word.lower())
+    cls = f"badge {kind} {kind}-{w}"
+    if link:
+        return f'<a class="{cls}" href="{label_url(kind, word)}">{w}</a>'
+    return f'<span class="{cls}">{w}</span>'
+
+
+def diff_badge(band, link=True):
+    """A difficulty band as a rating_badge()."""
+    return rating_badge("diff", band, link)
+
+
+def joy_badge(word, link=True):
+    """How much solvers enjoyed a puzzle (tools/enjoyment.py) as a rating_badge()."""
+    return rating_badge("joy", word, link)
 
 
 def harder_than(pct):
@@ -985,7 +1005,7 @@ def hub_row(p, note=None):
     # Times", series.date_numbered()), as pickerRow in app.js does.
     title = (series_meta.date_numbered()[p.get("series")] if number_day(p)
              else display_number(p))
-    badge = (diff_badge(d["band"]) if d.get("band") else "") + joy_badge(p.get("joy"))
+    badge = (diff_badge(d["band"], False) if d.get("band") else "") + joy_badge(p.get("joy"), False)
     # The app's hintsBadge() in the same words: ours, a blog's (the index's
     # `blog`, see has_blog_hints), or none.
     hints = ('<span class="badge full">full hints</span>' if p.get("annotated")
@@ -1530,7 +1550,8 @@ def weights_chart(order, labels):
 
 
 def bands_chart(idx):
-    """One stacked bar: how the badged puzzles split across the bands now."""
+    """One stacked bar: how the badged puzzles split across the bands now, with
+    each band's badge and share beneath."""
     counts = {}
     for p in idx["puzzles"]:
         b = (p.get("difficulty") or {}).get("band")
@@ -1539,17 +1560,12 @@ def bands_chart(idx):
     total = sum(counts.values())
     if not total:
         return ""
-    width, x, body = 520, 0.0, []
-    for _, band in difficulty.BANDS:
-        n = counts.get(band, 0)
-        w = width * n / total
-        if w:
-            body.append(f'<rect class="band diff-{esc(band.lower())}" x="{x:.1f}" y="0" '
-                        f'width="{w:.1f}" height="26"/>'
-                        f'<text x="{x + w / 2:.1f}" y="44" text-anchor="middle">'
-                        f'{esc(band.lower())} {round(100 * n / total)}%</text>')
-        x += w
-    return svg(width, 52, "".join(body), f"How the {total:,} badged puzzles split across the bands")
+    bands = [band for _, band in difficulty.BANDS if counts.get(band)]
+    bar = "".join(f'<span class="seg diff-{esc(b.lower())}" style="width:{100 * counts[b] / total:.2f}%"></span>'
+                  for b in bands)
+    key = "".join(f"<span>{diff_badge(b)} {round(100 * counts[b] / total)}%</span>" for b in bands)
+    return (f'<figure class="chart hbars" role="group" aria-label="How the {total:,} badged puzzles split '
+            f'across the bands"><div class="hbar">{bar}</div><div class="hkey">{key}</div></figure>')
 
 
 def scatter(idx):
@@ -1692,7 +1708,7 @@ def difficulty_page(idx):
 ENJOYMENT_TEMPLATE = ROOT / "tools" / "enjoyment_page.html"
 
 
-def hbars(rows, label):
+def hbars(rows, label):  # a row's label is HTML: pass esc()'d text or a badge
     """Horizontal bars as HTML (style.css .hbars): text stays its size, a label
     shows in full, and on a phone it sits above its bar. Each row is (label,
     [(css class, fraction of the bar)], note): a stacked bar for the parts of a
@@ -1703,13 +1719,13 @@ def hbars(rows, label):
     for text, segs, note in rows:
         bar = "".join(f'<span class="seg {esc(cls)}" style="width:{100 * frac:.2f}%"></span>'
                       for cls, frac in segs if frac > 0)
-        out.append(f'<div class="hrow"><span class="hl">{esc(text)}</span>'
+        out.append(f'<div class="hrow"><span class="hl">{text}</span>'
                    f'<span class="hbar">{bar}</span><span class="hn">{esc(note)}</span></div>')
     return (f'<figure class="chart hbars" role="group" aria-label="{esc(label)}">'
             f'<div class="hgrid">{"".join(out)}</div></figure>')
 
 
-def joy_rows(items, name=lambda k: str(k)):
+def joy_rows(items, name=lambda k: esc(str(k))):
     """hbars rows for [(key, Counter(joy))]: the four words stacked, whole bar = every rated puzzle."""
     rows = []
     for k, c in items:
@@ -1720,9 +1736,12 @@ def joy_rows(items, name=lambda k: str(k)):
 
 def joy_key():
     """The one colour key for every chart that stacks the four enjoyment words."""
-    return ('<div class="hbars"><div class="hkey">'
-            + "".join(f'<span><span class="seg joy-{w}"></span>{w}</span>' for w in enjoyment.BANDS)
-            + "</div></div>")
+    return '<div class="hbars"><div class="hkey">' + "".join(joy_badge(w) for w in enjoyment.BANDS) + "</div></div>"
+
+
+def paper_link(series):
+    """A paper's name, linking to its page in the archive."""
+    return f'<a href="{BASE}{series_path(series)}">{esc(series_name(series))}</a>'
 
 
 def share_rows(items):
@@ -1735,6 +1754,19 @@ def share_rows(items):
 #: earns both marks. The build reads it from the file and refuses to show it if
 #: it no longer earns them, so the example cannot go stale.
 EXAMPLE_CLUE = ("times-29716", "27-across")
+
+
+def spaced(answer, enumeration):
+    """An answer printed as the enumeration says: TAXIRANK (4,4) as TAXI RANK. A hyphen
+    or a one-word enumeration is left as it is."""
+    sizes = [int(n) for n in re.findall(r"\d+", str(enumeration or ""))]
+    if len(sizes) < 2 or sum(sizes) != len(answer) or "," not in str(enumeration) or "-" in str(enumeration):
+        return answer
+    out, at = [], 0
+    for n in sizes:
+        out.append(answer[at:at + n])
+        at += n
+    return " ".join(out)
 
 
 def nice_example():
@@ -1758,7 +1790,8 @@ def nice_example():
     return (f"<p>A real clue that earns both marks, from a Times puzzle:</p>"
             f'<div class="mini"><p class="clue">{esc(e["clue"]["text"])} '
             f'({esc(str(e["clue"].get("enumeration") or ""))})</p>'
-            f"<p>Answer: <strong>{esc(e['solution'])}</strong>, from {esc(puz['name'])}.</p>"
+            f"<p>Answer: <strong>{esc(spaced(e['solution'], e['clue'].get('enumeration')))}</strong>, "
+            f"from {esc(puz['name'])}.</p>"
             f"<p>It is a cryptic definition: the whole clue is the definition, with no separate wordplay. "
             f"Here, {esc(note)}.</p></div>")
 
@@ -1799,10 +1832,10 @@ def enjoyment_page(idx, facts=()):
         "joy_badges": " ".join(joy_badge(w) for w in enjoyment.BANDS),
         "min_trust": f"{round(100 * enjoyment.MIN_TRUST)}%",
         "enjoyment": enjoyment_counts(idx),
-        "paper_chart": hbars(joy_rows(papers_sorted, series_name),
+        "paper_chart": hbars(joy_rows(papers_sorted, paper_link),
                              "How each paper's rated puzzles split into loved, liked, average and mixed"),
         "paper_takeaway": esc(stats.paper_takeaway(papers, series_name)),
-        "band_chart": hbars(joy_rows(band_items, str.lower),
+        "band_chart": hbars(joy_rows(band_items, diff_badge),
                             "How the rated puzzles of each difficulty band split into loved, liked, average and mixed"),
         "band_takeaway": esc(stats.band_takeaway(bands, order)),
         "setter_chart": hbars(joy_rows(setters),
@@ -1812,7 +1845,7 @@ def enjoyment_page(idx, facts=()):
         "nice_tight": f"{nice_clue.TIGHT:g}",
         "nice_example": nice_example(),
         "nice_named_takeaway": esc(stats.named_takeaway(split)),
-        "nice_paper_chart": hbars(share_rows([(series_name(s), n, c) for s, n, c in nice_sorted]),
+        "nice_paper_chart": hbars(share_rows([(paper_link(s), n, c) for s, n, c in nice_sorted]),
                                   "The share of each paper's explained clues that carry the Nice clue mark"),
         "nice_paper_takeaway": esc(stats.nice_paper_takeaway(nice_papers, series_name)),
         "pick_blogs": listed(list(solver_pick.BLOGS.values())),
@@ -1845,6 +1878,56 @@ def enjoyment_page(idx, facts=()):
             "</main>"]
     return head(title, desc, canonical, ld(page_ld) + ld(breadcrumb_ld(crumbs))) \
         + "\n".join(body) + "\n" + FOOTER
+
+
+# ------------------------------------------------------------- label pages
+
+LABEL_CAP = 20   # puzzles a label page lists per paper, newest first
+
+
+def label_page(kind, word, idx):
+    """/difficulty/<band>/ or /enjoyment/<word>/: what the label means, in one
+    line linking to the page that explains the rating, then its puzzles
+    grouped by paper, newest first, LABEL_CAP to a paper."""
+    word = word.lower()
+    mine = [p for p in idx["puzzles"]
+            if ((p.get("difficulty") or {}).get("band") or "").lower() == word] if kind == "diff" \
+        else [p for p in idx["puzzles"] if p.get("joy") == word]
+    if kind == "diff":
+        means = f"puzzles our rating puts at {word}, compared with the other puzzles on this site"
+        why = f'<a href="{BASE}/difficulty/">How difficulty is rated</a>'
+    else:
+        means = f"puzzles solvers enjoyed {enjoyment_stats.JOY_MEANING[word]} puzzles from their paper"
+        why = f'<a href="{BASE}/enjoyment/">How enjoyment is rated</a>'
+    by = collections.defaultdict(list)
+    for p in mine:
+        by[p["series"]].append(p)
+    body = []
+    for series in sorted(by, key=lambda s: (-len(by[s]), s)):
+        ps = sorted(by[series], key=lambda p: str(p.get("date") or p.get("year") or ""), reverse=True)
+        items = "".join(f'<li><a href="{solve_url(p["id"])}">{esc(named(p))}</a></li>' for p in ps[:LABEL_CAP])
+        more = f" (newest {LABEL_CAP} of {len(ps):,})" if len(ps) > LABEL_CAP else f" ({len(ps):,})"
+        body.append(f'<h2><a href="{BASE}{series_path(series)}">{esc(series_name(series))}</a>{more}</h2>'
+                    f'<ul class="s-index">{items}</ul>')
+    title = f"{word.capitalize()} cryptic crosswords"
+    desc = f"{len(mine):,} {means}."
+    canonical = f"{BASE}/{LABEL_KINDS[kind]}/{word}/"
+    crumbs = [("Cryptic Teacher", "/"), (LABEL_KINDS[kind].capitalize(), f"/{LABEL_KINDS[kind]}/"), (word, "")]
+    page_ld = {"@context": "https://schema.org", "@type": "CollectionPage", "headline": title,
+               "url": canonical, "description": desc, "isAccessibleForFree": True}
+    return head(title, desc, canonical, ld(page_ld) + ld(breadcrumb_ld(crumbs))) \
+        + "\n".join([masthead(crumbs), '<main class="static-main tutorial-static">',
+                     f"<h1>{rating_badge(kind, word, False)} puzzles</h1>",
+                     f"<p>{len(mine):,} {means}. {why}.</p>", *body,
+                     f'<p class="s-cta"><a class="cta" href="{BASE}/">Pick a puzzle &rarr;</a></p>', "</main>"]) \
+        + "\n" + FOOTER
+
+
+def label_pages(idx):
+    """Every label page, as (path, text)."""
+    for kind, words in (("diff", [b.lower() for _, b in difficulty.BANDS]), ("joy", list(enjoyment.BANDS))):
+        for word in words:
+            yield ROOT / LABEL_KINDS[kind] / word / "index.html", label_page(kind, word, idx)
 
 
 # -------------------------------------------------------------- progress page
@@ -2866,6 +2949,8 @@ def sitemap_urls(idx, pages=()):
               (f"{BASE}/indicators/", "weekly", "0.8", None),
               (f"{BASE}/difficulty/", "weekly", "0.6", None),
               (f"{BASE}/enjoyment/", "weekly", "0.6", None),
+              *[(f"{BASE}/{LABEL_KINDS[k]}/{w}/", "weekly", "0.5", None)
+                for k, ws in (("diff", [b.lower() for _, b in difficulty.BANDS]), ("joy", enjoyment.BANDS)) for w in ws],
               (f"{BASE}/showcase/", "weekly", "0.7", None),
               (f"{BASE}/progress/", "daily", "0.5", None)]
     recent += [(u, "weekly", "0.6", None) for u in pages]
@@ -3630,6 +3715,7 @@ def outputs(check=False, first=False, limit=None, first_ids=frozenset()):
         # Relative, like the puzzle pages: thousands of example links.
         yield ROOT / "indicators" / "index.html", relative_links(indicators_page(found), "../")
         yield ROOT / "difficulty" / "index.html", difficulty_page(idx)
+        yield from label_pages(idx)
         yield ROOT / "enjoyment" / "index.html", enjoyment_page(idx, [f for f in facts if f["id"] in meta])
         yield ROOT / "progress" / "index.html", progress_page(idx)
         secs = showcase.sections(f for f in facts if f["id"] in meta)

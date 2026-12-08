@@ -44,6 +44,6 @@ check(rows().length === 1 && of(average) !== "", "choosing Average lists only th
 // A filter saved before the bands changed is still a word the menu offers.
 choose("");
 check(rows().length > 2, "choosing nothing lists the rest again");
-check(/closest\("\.badge\.joy"\)\) \{\s*location\.href = "enjoyment\/";/.test(require("../tools/app_src").read(__dirname + "/..")),
-  "a tap on the heart badge opens /enjoyment/, not the difficulty page");
+check(/closest\("\.badge\.diff, \.badge\.joy"\)[\s\S]*"enjoyment\/" : DIFFICULTY_PAGE\) \+/.test(require("../tools/app_src").read(__dirname + "/..")),
+  "a tap on a rating badge opens the page for that label, under /enjoyment/ or /difficulty/");
 process.exit(failures ? 1 : 0);

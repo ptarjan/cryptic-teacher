@@ -27,6 +27,9 @@ TIE = 0.03
 #: What the app's popups say (app-teach.js NICE_CLUE and PICK_CLUE); the page
 #: shows the marks as they look there, and tests/test_enjoyment.py holds the
 #: two to one wording.
+#: What each enjoyment word says, as the picker's tooltip and the label pages put it.
+JOY_MEANING = {"loved": "much more than most", "liked": "more than most",
+               "average": "about as much as most", "mixed": "less than most"}
 NICE_SENTENCE = "A joke or pun, a witty definition and no wasted words"
 PICK_SENTENCE = "Singled out by two or more solvers commenting on the puzzle"
 
