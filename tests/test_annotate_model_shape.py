@@ -36,6 +36,7 @@ def check(name, ok, detail=""):
 
 # A frozen copy (tools/fixtures), so the corpus can move on under it.
 p = fp.read_puzzle_file(Path("fixtures/quiptic-619.json"))
+annotation.drop_retired_flags(p)     # the frozen copy still carries answerInScene, as a file written now does not
 by = {f"{e['number']}-{e['direction']}": e for e in p["entries"]}
 model, same, tried = {}, 0, 0
 for eid, e in by.items():
