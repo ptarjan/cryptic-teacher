@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-18",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 16 answers the paper printed; printed-crossing fills: 10-across",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 16 answers the paper printed",
   "printed": {
    "2-down": "CURRENTACCOUNTS",
    "7-down": "STANDINGCOUNSEL",
@@ -36,8 +36,67 @@
    "25-across": "MINISTERIALISTS",
    "26-across": "NESTOR",
    "27-across": "KNOWSLEY"
+  },
+  "reopened": {
+   "5-across": "FROSTS",
+   "14-across": "STUDY"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "ARCLAMPS",
+    "sure": 93,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "ATHOMEDAYS",
+    "sure": 95,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "PALING",
+    "sure": 96,
+    "flag": false
+   },
+   "5-across": {
+    "answer": "CRISIS",
+    "sure": 35,
+    "flag": true
+   },
+   "6-down": {
+    "answer": "ROWS",
+    "sure": 97,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "BARTHOLOMEWFAIR",
+    "sure": 96,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "OPENMINDED",
+    "sure": 96,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "STUDY",
+    "sure": 45,
+    "flag": true
+   },
+   "17-down": {
+    "answer": "CITYMEN",
+    "sure": 80,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "LUCKYDIP",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -50,6 +109,34 @@
    "clue": {
     "text": "Lights on a curve",
     "enumeration": "8"
+   },
+   "solution": "ARCLAMPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lights on a curve",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lights on a curve",
+       "at": 0,
+       "note": "a curve is part of a circle's edge, and its short name also belongs to a brilliant electric glow"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Arc lamps are bright electric lights, and an arc is a curve."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "curve"
+    }
    }
   },
   {
@@ -63,6 +150,42 @@
    "clue": {
     "text": "On bail in this country",
     "enumeration": "6"
+   },
+   "solution": "ALBION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this country",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "the letters are to be found arranged in another form, a very light signal to rework them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "On bail",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A suspect is free until trial and still within the nation's borders.",
+     "walkthrough": "'in' is the only signal for the anagram of ON BAIL. A London paper's 'this country' is Britain.",
+     "definitionFit": "Albion is an ancient and poetic name for Britain, the home of the newspaper."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bail"
+    }
    }
   },
   {
@@ -83,7 +206,36 @@
      }
     ]
    },
-   "solution": "CURRENTACCOUNTS"
+   "solution": "CURRENTACCOUNTS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Electricity",
+       "at": 0,
+       "gives": "CURRENT",
+       "note": "current is the flow of electricity along a wire"
+      },
+      {
+       "words": "bills",
+       "at": 12,
+       "gives": "ACCOUNTS",
+       "note": "bills sent to customers are accounts to be paid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The power company's demands for payment have landed on the doormat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Electricity"
+    }
+   }
   },
   {
    "number": 3,
@@ -106,6 +258,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ATHOMEDAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "On these one is not likely to find people out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "On these one is not likely to find people out",
+       "at": 0,
+       "note": "'find people out' is not to expose them but to call and discover them absent: in polite society hosts set dates for receiving callers"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "On her at-home days a society hostess stayed in to receive visitors."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "find"
+    }
    }
   },
   {
@@ -119,6 +299,29 @@
    "clue": {
     "text": "Whitening fence",
     "enumeration": "6"
+   },
+   "solution": "PALING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whitening",
+      "at": 0,
+      "meaning": "losing colour, as a frightened face does"
+     },
+     {
+      "text": "fence",
+      "at": 10,
+      "meaning": "a barrier of pointed wooden stakes"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To go white is to pale, and a row of pales or stakes makes a fence."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Whitening"
+    }
    }
   },
   {
@@ -145,6 +348,30 @@
    "clue": {
     "text": "Chester is famous for such disturbances",
     "enumeration": "4"
+   },
+   "solution": "ROWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chester is famous for such",
+      "at": 0,
+      "meaning": "this English city is known for its medieval covered galleries of shops, one storey above the street"
+     },
+     {
+      "text": "disturbances",
+      "at": 27,
+      "meaning": "noisy quarrels"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The Rows are Chester's old galleried shopping walks, and noisy quarrels are rows too."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "disturbances"
+    }
    }
   },
   {
@@ -165,7 +392,34 @@
      }
     ]
    },
-   "solution": "STANDINGCOUNSEL"
+   "solution": "STANDINGCOUNSEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An upright lawyer, at any rate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An upright lawyer, at any rate",
+       "at": 0,
+       "note": "'upright' is not honest but on one's feet: a barrister with a permanent appointment"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Standing counsel is a barrister retained permanently by a client, and anyone on their feet is upright."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "upright"
+    }
+   }
   },
   {
    "number": 8,
@@ -179,7 +433,34 @@
     "text": "Not one of a long-enduring race",
     "enumeration": "8"
    },
-   "solution": "SPRINTER"
+   "solution": "SPRINTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not one of a long-enduring race",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not one of a long-enduring race",
+       "at": 0,
+       "note": "'race' is not a people but a contest on the track: this athlete's event is over in seconds"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A sprinter runs short, fast events rather than lengthy ones."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "race"
+    }
+   }
   },
   {
    "number": 9,
@@ -193,7 +474,59 @@
     "text": "Men disturbed in a continent by forgetfulness",
     "enumeration": "7"
    },
-   "solution": "AMNESIA"
+   "solution": "AMNESIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "forgetfulness",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "one piece sits within another, as a thing lies in a place"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a continent",
+       "at": 17,
+       "gives": "ASIA",
+       "note": "Asia is the largest continent"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disturbed",
+         "at": 4,
+         "note": "things disturbed are put out of order, so letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Men",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Across a whole continent, people are troubled by their failing memories.",
+     "definitionFit": "Amnesia is loss of memory."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Men"
+    }
+   }
   },
   {
    "number": 10,
@@ -213,7 +546,34 @@
      }
     ]
    },
-   "solution": "BARTHOLOMEWFAIR"
+   "solution": "BARTHOLOMEWFAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old City festival -for hospital nurses",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Old City festival -for hospital nurses",
+       "at": 0,
+       "note": "a yearly event once held in the City of London; its saint also gives his name to a famous London hospital, known for short as Barts"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Bartholomew Fair was held at Smithfield in London until 1855, beside St Bartholomew's Hospital, so its nurses might claim it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hospital"
+    }
+   }
   },
   {
    "number": 11,
@@ -226,6 +586,33 @@
    "clue": {
     "text": "Without prejudice",
     "enumeration": "10"
+   },
+   "solution": "OPENMINDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Without prejudice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Without prejudice",
+       "at": 0,
+       "note": "a legal phrase put on letters, here taken plainly: free of bias and ready to hear new ideas"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone open-minded has no bias and will listen to any view."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "prejudice"
+    }
    }
   },
   {
@@ -240,7 +627,34 @@
     "text": "This port is nothing but a",
     "enumeration": "4"
    },
-   "solution": "ADEN"
+   "solution": "ADEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This port is nothing but a",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This port is nothing but a",
+       "at": 0,
+       "note": "the sentence runs on into 14 across; the port's name is the article followed by a word for a private room"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Aden is a seaport in Yemen, and its name splits into 'a den'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "nothing"
+    }
+   }
   },
   {
    "number": 13,
@@ -254,7 +668,34 @@
     "text": "A companionable dramatist",
     "enumeration": "10"
    },
-   "solution": "PLAYFELLOW"
+   "solution": "PLAYFELLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A companionable dramatist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A companionable dramatist",
+       "at": 0,
+       "note": "a chum from childhood games, whose name could also describe a man who writes for the stage"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A playfellow is a childhood companion, and a fellow who writes plays is a dramatist."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dramatist"
+    }
+   }
   },
   {
    "number": 14,
@@ -281,7 +722,32 @@
     "text": "\"We do it wrong, being so majestical, To offer it the show of ____\" (Shakespeare)",
     "enumeration": "8"
    },
-   "solution": "VIOLENCE"
+   "solution": "VIOLENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"We do it wrong, being so majestical, To offer it the show of ____\" (Shakespeare)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "We do it wrong, being so majestical, To offer it the show of ____\" (Shakespeare",
+       "at": 1,
+       "note": "a quotation to complete, from the first scene of Hamlet: the guards have just struck at the Ghost with their weapons"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Marcellus says this in Hamlet after he and the others strike at the Ghost."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -295,7 +761,33 @@
     "text": "17 on the bench",
     "enumeration": "8"
    },
-   "solution": "ALDERMEN"
+   "solution": "ALDERMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "17 on the bench",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "17 on the bench",
+       "at": 0,
+       "note": "17 is not a number of people but the entry at 17 down: senior members of a town's council, who also sat as magistrates"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Senior councillors of an English city or borough sat as magistrates, on the bench."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "17"
+    }
+   }
   },
   {
    "number": 17,
@@ -314,6 +806,32 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CITYMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Townsfolk, obviously",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Townsfolk, obviously",
+       "at": 0,
+       "note": "people of a large town, said outright; the phrase usually means London's bankers and brokers"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Men of a city live in a large town, though the phrase usually means London financiers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -333,6 +851,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LUCKYDIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sideshow at the bazaar",
+      "at": 0,
+      "meaning": "a tub of bran or sawdust at a British charity sale, where you pay to pull out a wrapped prize"
+     },
+     {
+      "text": "desired by the pearl diver",
+      "at": 26,
+      "meaning": "what someone who plunges into the sea for oysters hopes to have"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A lucky dip is a tub of wrapped prizes at a fete, and a fortunate plunge is what a pearl diver wants."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "desired"
+    }
    }
   },
   {
@@ -347,7 +889,34 @@
     "text": "Not a trying judge",
     "enumeration": "5"
    },
-   "solution": "LYNCH"
+   "solution": "LYNCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a trying judge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a trying judge",
+       "at": 0,
+       "note": "'trying' is not tiresome but holding a trial: this so-called judge is the American whose name stands for hanging people without one"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Judge Lynch is the personification of mob law, which punishes without any trial."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "trying"
+    }
+   }
   },
   {
    "number": 20,
@@ -361,7 +930,32 @@
     "text": "\"There's not the smallest orb Which thou behold'st, But in his like an angel sings \"(Shakespeare)",
     "enumeration": "6"
    },
-   "solution": "MOTION"
+   "solution": "MOTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"There's not the smallest orb Which thou behold'st, But in his like an angel sings \"(Shakespeare)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There's not the smallest orb Which thou behold'st, But in his like an angel sings \"(Shakespeare",
+       "at": 1,
+       "note": "a quotation from The Merchant of Venice with a word missing after 'his': what the stars are doing as they make their music"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Lorenzo tells Jessica that each star makes music as it moves, in The Merchant of Venice."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -375,7 +969,29 @@
     "text": "Island wear",
     "enumeration": "6"
    },
-   "solution": "JERSEY"
+   "solution": "JERSEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Island",
+      "at": 0,
+      "meaning": "the largest of the Channel group, off the coast of France"
+     },
+     {
+      "text": "wear",
+      "at": 7,
+      "meaning": "a noun here: a knitted top, called a sweater in America"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Jersey is the largest of the Channel Islands, and a jersey is a knitted garment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "wear"
+    }
+   }
   },
   {
    "number": 22,
@@ -387,6 +1003,42 @@
    "length": 4,
    "clue": {
     "text": "An old country which is back in fashion"
+   },
+   "solution": "EDOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An old country",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "which is back in",
+       "at": 15,
+       "note": "something that is back has turned round, so the letters run the other way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fashion",
+       "at": 32,
+       "gives": "MODE",
+       "note": "mode is the current style in clothes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A long-established nation has become popular again.",
+     "definitionFit": "Edom was an ancient kingdom south of the Dead Sea, named in the Bible."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fashion"
+    }
    }
   },
   {
@@ -401,7 +1053,34 @@
     "text": "It is the opposite of a right angle, in a manner of speaking",
     "enumeration": "10"
    },
-   "solution": "HYPOTENUSE"
+   "solution": "HYPOTENUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is the opposite of a right angle, in a manner of speaking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is the opposite of a right angle, in a manner of speaking",
+       "at": 0,
+       "note": "'opposite' is not contrary but facing: think of a triangle and the line across from its square corner"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The hypotenuse is the side of a triangle that faces its right angle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "opposite"
+    }
+   }
   },
   {
    "number": 24,
@@ -415,7 +1094,41 @@
     "text": "Go slow? The Great Western isn't in it!",
     "enumeration": "4"
    },
-   "solution": "OSLO"
+   "solution": "OSLO",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "isn't in it",
+       "at": 27,
+       "note": "what is not in something has been taken out of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Go slow",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "The Great Western",
+       "at": 9,
+       "gives": "GW",
+       "note": "GW stands for Great Western, the British railway company"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is there a work-to-rule on the railways? One company is having no part of it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Go"
+    }
+   }
   },
   {
    "number": 25,
@@ -429,7 +1142,34 @@
     "text": "They expect to face some opposition",
     "enumeration": "15"
    },
-   "solution": "MINISTERIALISTS"
+   "solution": "MINISTERIALISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They expect to face some opposition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They expect to face some opposition",
+       "at": 0,
+       "note": "'opposition' is the rival party in Parliament: these people sit on the benches across from it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Ministerialists support the government in power, so they sit facing the Opposition in the Commons."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "opposition"
+    }
+   }
   },
   {
    "number": 26,
@@ -443,7 +1183,33 @@
     "text": "He's a name for good sense",
     "enumeration": "6"
    },
-   "solution": "NESTOR"
+   "solution": "NESTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's a name for good sense",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He's a name for good sense",
+       "at": 0,
+       "note": "to have a name for something is to be known for it: think of the wise old Greek king at Troy"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Nestor was the aged king of Pylos in Homer, whose name now means any wise old counsellor."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "name"
+    }
+   }
   },
   {
    "number": 27,
@@ -457,7 +1223,34 @@
     "text": "Home for the Derby, as it were",
     "enumeration": "8"
    },
-   "solution": "KNOWSLEY"
+   "solution": "KNOWSLEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Home for the Derby, as it were",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Home for the Derby, as it were",
+       "at": 0,
+       "note": "not the horse race at Epsom but the earl it is named after: where is his family's house?"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Knowsley Hall, near Liverpool, is the seat of the Earls of Derby."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Derby"
+    }
+   }
   }
  ]
 }
