@@ -15,8 +15,64 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "29 entries, 52 crossings, 0 conflicts, agrees with the 6 answers the paper printed",
+  "printed": {
+   "1-across": "CHANCE",
+   "1-down": "CHASE",
+   "8-across": "PASTERN",
+   "21-down": "BASIN",
+   "23-across": "ADVERSE",
+   "25-across": "ASSENT"
+  },
+  "looked": {
+   "5-down": {
+    "answer": "APRON",
+    "sure": 96,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "REFRAIN",
+    "sure": 98,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "DRIFTER",
+    "sure": 98,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "LIVEONAIR",
+    "sure": 97,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "RETAINER",
+    "sure": 97,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "ADDRESS",
+    "sure": 97,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "USED",
+    "sure": 98,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "ERECT",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +86,29 @@
     "text": "Risk fortune",
     "enumeration": "6"
    },
-   "solution": "CHANCE"
+   "solution": "CHANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Risk",
+      "at": 0,
+      "meaning": "as a verb, to hazard or gamble on something"
+     },
+     {
+      "text": "fortune",
+      "at": 5,
+      "meaning": "luck, the way things happen to fall out"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Risk' looks like an adjective or verb acting on 'fortune', but the two words stand side by side as separate meanings.",
+     "definitionFit": "To risk something is to hazard it, and fortune is luck, good or bad."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fortune"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +122,42 @@
     "text": "Watch a sea-lion take part in hunt",
     "enumeration": "5"
    },
-   "solution": "CHASE"
+   "solution": "CHASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hunt",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "take part in",
+       "at": 17,
+       "note": "to take only a part means using some of the letters in a stretch of words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Watch a sea-lion",
+       "at": 0,
+       "gives": "CHASE",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At sea, you observe a marine mammal joining the pursuit of prey.",
+     "walkthrough": "'take part in' says to take just a part of 'Watch a sea-lion', where the surface has the animal joining in.",
+     "definitionFit": "To hunt an animal is to pursue it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
+   }
   },
   {
    "number": 2,
@@ -57,6 +170,71 @@
    "clue": {
     "text": "Stare fixedly at \"First Class\" on back of precious stone",
     "enumeration": "7"
+   },
+   "solution": "ASTERIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "precious stone",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 14,
+       "note": "at sets one part next to another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "fixedly",
+         "at": 6,
+         "note": "taken from fix in the sense of arrange, so letters are put in a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Stare",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "on back",
+         "at": 31,
+         "note": "on its back means turned over, so the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "First Class",
+         "at": 18,
+         "gives": "AI",
+         "note": "A1 means first class, with the figure one written as I"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A jeweller gazes at a quality mark on the rear of a gem.",
+     "walkthrough": "'fixedly' rearranges STARE into ASTER; 'at' sets it beside AI (A1), which 'on back' turns into IA.",
+     "definitionFit": "It is a gem, such as a star sapphire, that shows a star-shaped gleam when cut."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fixedly"
+    }
    }
   },
   {
@@ -70,6 +248,43 @@
    "clue": {
     "text": "A blooming automobile race!",
     "enumeration": "9"
+   },
+   "solution": "CARNATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A blooming",
+      "at": 0,
+      "note": "the clue words point to a plant in flower, although the answer is a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "automobile",
+       "at": 11,
+       "gives": "CAR",
+       "note": "a car is an automobile"
+      },
+      {
+       "words": "race",
+       "at": 22,
+       "gives": "NATION",
+       "note": "a race of people is a nation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is fed up with yet another motor-sport event.",
+     "walkthrough": "'blooming' is a mild British swear word on the surface, but here it means flowering; 'race' is a people rather than a contest.",
+     "definitionFit": "It is a garden flower, often worn as a buttonhole, so it blooms."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "blooming"
+    }
    }
   },
   {
@@ -83,6 +298,53 @@
    "clue": {
     "text": "When to turn and catch tyrant",
     "enumeration": "6"
+   },
+   "solution": "SATRAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tyrant",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to turn",
+         "at": 5,
+         "note": "turning round means the letters are read the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "When",
+         "at": 0,
+         "gives": "AS",
+         "note": "when and as both mean at the time that"
+        }
+       ]
+      },
+      {
+       "words": "catch",
+       "at": 17,
+       "gives": "TRAP",
+       "note": "to catch something is to trap it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice on the right moment to spin round and seize a dictator.",
+     "walkthrough": "'to turn' makes AS into SA. The question word 'When' is simply a synonym, not a request for a time.",
+     "definitionFit": "It was a Persian provincial governor, and the word came to mean any despotic ruler."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "When"
+    }
    }
   },
   {
@@ -96,6 +358,29 @@
    "clue": {
     "text": "Protective clothing for the stage",
     "enumeration": "5"
+   },
+   "solution": "APRON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Protective clothing",
+      "at": 0,
+      "meaning": "a garment a cook wears to keep clean"
+     },
+     {
+      "text": "the stage",
+      "at": 24,
+      "meaning": "the part of a theatre platform in front of the curtain"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue suggests safety gear for actors; 'for' only joins the two meanings.",
+     "definitionFit": "A cook ties one on to keep clean, and in a theatre it is the area projecting in front of the curtain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stage"
+    }
    }
   },
   {
@@ -109,6 +394,29 @@
    "clue": {
     "text": "Forbear to accept burden",
     "enumeration": "7"
+   },
+   "solution": "REFRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Forbear to accept",
+      "at": 0,
+      "meaning": "to hold back from doing or taking something"
+     },
+     {
+      "text": "burden",
+      "at": 18,
+      "meaning": "the chorus of a song, repeated after each verse"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'burden' looks like a load someone declines to carry; it is an old word for a song's chorus.",
+     "definitionFit": "To forbear is to hold oneself back, and a song's burden is its repeated chorus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "burden"
+    }
    }
   },
   {
@@ -122,6 +430,60 @@
    "clue": {
     "text": "Girl turning up without gift for head of state",
     "enumeration": "9"
+   },
+   "solution": "PRESIDENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "head of state",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 16,
+       "note": "without in its old sense of outside, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gift",
+       "at": 24,
+       "gives": "PRESENT",
+       "note": "a gift is a present"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning up",
+         "at": 5,
+         "note": "in a down clue, turning up means the letters are read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Girl",
+         "at": 0,
+         "gives": "DI",
+         "note": "Di is short for Diana"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman arrives empty-handed to meet a national leader.",
+     "walkthrough": "'turning up' sounds like arriving, but in a down clue it means read upwards. 'without' is the old opposite of 'within', so it means outside, not lacking.",
+     "definitionFit": "It is the title of the leader of a republic such as France or the United States."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -136,7 +498,41 @@
     "text": "Part of horse's foot soft at the back",
     "enumeration": "7"
    },
-   "solution": "PASTERN"
+   "solution": "PASTERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of horse's foot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "soft",
+       "at": 21,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, meaning soft"
+      },
+      {
+       "words": "at the back",
+       "at": 26,
+       "gives": "ASTERN",
+       "note": "astern is the nautical word for at or towards the rear"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A horse's hoof has a tender spot at its rear.",
+     "walkthrough": "The whole clue reads as a description of one tender hoof, but 'soft' begins the wordplay.",
+     "definitionFit": "It is the section of a horse's leg between the fetlock joint and the hoof."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "soft"
+    }
+   }
   },
   {
    "number": 9,
@@ -149,6 +545,29 @@
    "clue": {
     "text": "He is aimless in fishing-boat",
     "enumeration": "7"
+   },
+   "solution": "DRIFTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He is aimless",
+      "at": 0,
+      "meaning": "someone who wanders through life with no fixed purpose"
+     },
+     {
+      "text": "fishing-boat",
+      "at": 17,
+      "meaning": "a vessel whose nets float along with the tide"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue pictures an idle man sitting in a boat; 'in' only joins the two meanings.",
+     "definitionFit": "An aimless person wanders without purpose, and a boat of this name fishes with nets carried by the tide."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -162,6 +581,56 @@
    "clue": {
     "text": "Foreshadow a silent tear perhaps",
     "enumeration": "9"
+   },
+   "solution": "ADUMBRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foreshadow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 11
+      },
+      {
+       "words": "silent",
+       "at": 13,
+       "gives": "DUMB",
+       "note": "someone dumb does not speak"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 25,
+         "note": "perhaps suggests one possibility among several, so the letters may take another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tear",
+         "at": 20,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hints that quiet weeping may be on the way.",
+     "walkthrough": "'perhaps' rearranges TEAR into RATE.",
+     "definitionFit": "It comes from the Latin for shadow, and means to give a faint indication of what is coming."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "perhaps"
+    }
    }
   },
   {
@@ -181,6 +650,52 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "BEARGARDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "turbulent assembly",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Put up with",
+       "at": 0,
+       "gives": "BEAR",
+       "note": "to put up with something is to bear it"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "awful",
+         "at": 12,
+         "note": "something awful is in a bad state, so letters are put out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "danger",
+         "at": 18,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone endures terrible peril in the middle of a riotous crowd.",
+     "walkthrough": "'awful' rearranges DANGER into GARDEN.",
+     "definitionFit": "Originally a place for bear-baiting, it now means any rowdy, disorderly gathering."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "awful"
+    }
    }
   },
   {
@@ -194,6 +709,42 @@
    "clue": {
     "text": "Keen for singer to return",
     "enumeration": "4"
+   },
+   "solution": "AVID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Keen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "to return",
+       "at": 16,
+       "note": "to return is to come back, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "singer",
+       "at": 9,
+       "gives": "DIVA",
+       "note": "a diva is a celebrated female singer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fan is eager for a performer to come back on stage.",
+     "walkthrough": "'to return' turns DIVA round, where the surface suggests a comeback.",
+     "definitionFit": "Both words describe someone eager or enthusiastic."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
    }
   },
   {
@@ -207,6 +758,48 @@
    "clue": {
     "text": "Outer covering one put on animal",
     "enumeration": "5"
+   },
+   "solution": "COATI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "animal",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "put on",
+       "at": 19,
+       "note": "to put on is to add, so one part is attached to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Outer covering",
+       "at": 0,
+       "gives": "COAT",
+       "note": "a coat is an outer layer, of cloth, fur or paint"
+      },
+      {
+       "words": "one",
+       "at": 15,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone dresses a pet in a jacket.",
+     "walkthrough": "'put on' sounds like dressing the animal, but it only adds the second piece to the first.",
+     "definitionFit": "It is a long-snouted American mammal related to the raccoon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "put"
+    }
    }
   },
   {
@@ -220,6 +813,42 @@
    "clue": {
     "text": "Dry places unsuitable for this timepiece",
     "enumeration": "9"
+   },
+   "solution": "CLEPSYDRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this timepiece",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unsuitable",
+       "at": 11,
+       "note": "something unsuitable is not right as it stands, so the letters must be changed about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dry places",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A certain clock should not be kept in arid regions.",
+     "walkthrough": "'unsuitable' rearranges DRY PLACES. The surface is true as well: this clock needs water to run.",
+     "definitionFit": "It is an ancient clock that measured time by the flow of water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "unsuitable"
+    }
    }
   },
   {
@@ -233,6 +862,66 @@
    "clue": {
     "text": "Feign illness when beginner gets one in crib",
     "enumeration": "8"
+   },
+   "solution": "MALINGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feign illness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 37,
+       "note": "in places some letters within others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "crib",
+       "at": 40,
+       "gives": "MANGER",
+       "note": "a crib is a manger, as in a nativity scene"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "gets",
+         "at": 28,
+         "note": "getting something means having it added alongside"
+        }
+       ],
+       "parts": [
+        {
+         "words": "beginner",
+         "at": 19,
+         "gives": "L",
+         "note": "L is for learner, as on the plates of British learner drivers"
+        },
+        {
+         "words": "one",
+         "at": 33,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A novice cheat pretends to be sick on being given something to copy from.",
+     "walkthrough": "'gets' joins L and I, and 'in' puts LI inside MANGER. British learner drivers display an L-plate, hence L for 'beginner'.",
+     "definitionFit": "It means to pretend to be unwell, usually to escape work or duty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crib"
+    }
    }
   },
   {
@@ -256,6 +945,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LIVEONAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eat hardly anything",
+      "at": 0,
+      "meaning": "to survive on next to no food"
+     },
+     {
+      "text": "actually broadcasting",
+      "at": 26,
+      "meaning": "going out to listeners at this very moment, not recorded"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue pictures a presenter skipping meals during a show. The first word changes both its sound and its sense between the two meanings.",
+     "definitionFit": "Someone who hardly eats seems to subsist on nothing, and an unrecorded radio programme goes out as it happens."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "broadcasting"
+    }
    }
   },
   {
@@ -269,6 +982,29 @@
    "clue": {
     "text": "He hangs on to family servant",
     "enumeration": "8"
+   },
+   "solution": "RETAINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He hangs on to",
+      "at": 0,
+      "meaning": "one who keeps hold of what he has"
+     },
+     {
+      "text": "family servant",
+      "at": 15,
+      "meaning": "a domestic who has long been attached to a household"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue reads as one sentence about a man clinging to his butler; it divides after 'to'.",
+     "definitionFit": "Someone who hangs on keeps or holds, and an old family servant is traditionally known by this word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hangs"
+    }
    }
   },
   {
@@ -282,6 +1018,29 @@
    "clue": {
     "text": "Adroitness in speech",
     "enumeration": "7"
+   },
+   "solution": "ADDRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Adroitness",
+      "at": 0,
+      "meaning": "skill or tact, in a rather dated sense"
+     },
+     {
+      "text": "speech",
+      "at": 14,
+      "meaning": "a formal talk given to an audience"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The surface suggests eloquence, but 'in' only joins the two meanings.",
+     "definitionFit": "An older sense of the word is skill or dexterity, and it is also a formal talk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -295,6 +1054,41 @@
    "clue": {
     "text": "Farewell to model attendant",
     "enumeration": "5"
+   },
+   "solution": "VALET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "attendant",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Farewell",
+       "at": 0,
+       "gives": "VALE",
+       "note": "vale is Latin for goodbye"
+      },
+      {
+       "words": "model",
+       "at": 12,
+       "gives": "T",
+       "note": "T is the famous early Ford car, the Model T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Goodbye to someone who waits on fashion models.",
+     "walkthrough": "'model' seems to describe the attendant, but it is the Ford Model T, giving a single letter.",
+     "definitionFit": "He is a gentleman's personal manservant, so one who attends him."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "model"
+    }
    }
   },
   {
@@ -308,6 +1102,52 @@
    "clue": {
     "text": "Certain to lie unfortunately at convenient opportunity",
     "enumeration": "7"
+   },
+   "solution": "LEISURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "convenient opportunity",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unfortunately",
+         "at": 15,
+         "note": "unfortunately means things have gone badly, so letters have got out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lie",
+         "at": 11,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "Certain",
+       "at": 0,
+       "gives": "SURE",
+       "note": "to be certain is to be sure"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is bound to tell a falsehood as soon as it suits them.",
+     "walkthrough": "'unfortunately' rearranges LIE into LEI, which goes ahead of SURE.",
+     "definitionFit": "Doing something at your own free time means doing it when it suits you."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Certain"
+    }
    }
   },
   {
@@ -321,6 +1161,29 @@
    "clue": {
     "text": "Accustomed to being employed",
     "enumeration": "4"
+   },
+   "solution": "USED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Accustomed",
+      "at": 0,
+      "meaning": "familiar with something through habit"
+     },
+     {
+      "text": "employed",
+      "at": 20,
+      "meaning": "put to work or made use of"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The surface is about having a steady job; 'employed' applies to things as well as to staff.",
+     "definitionFit": "To be accustomed to a thing is to be familiar with it, and a tool that is employed is put to work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "employed"
+    }
    }
   },
   {
@@ -340,6 +1203,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BATHOLIVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "biscuit",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "City",
+       "at": 0,
+       "gives": "BATH",
+       "note": "Bath is a city in Somerset, in the west of England"
+      },
+      {
+       "words": "show",
+       "at": 5,
+       "gives": "OLIVER",
+       "note": "Oliver! is Lionel Bart's stage musical"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An urban entertainment is the most outrageous anyone has seen.",
+     "walkthrough": "'takes the biscuit' is the British idiom for being the most outrageous, but a literal biscuit is wanted.",
+     "definitionFit": "It is a plain English cracker, named after the spa doctor who invented it and eaten with cheese."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "biscuit"
+    }
    }
   },
   {
@@ -354,7 +1253,11 @@
     "text": "When is a bowl part of another container reversed?",
     "enumeration": "5"
    },
-   "solution": "JASON"
+   "solution": "BASIN",
+   "annotationWithheld": {
+    "why": "'When is a bowl part of another container reversed?' The bowl is BASIN, with AS ('When') inside BIN ('container'), but nothing in that parse is turned round, so 'reversed' has no job; no sound reading accounts for it.",
+    "clue": "When is a bowl part of another container reversed?"
+   }
   },
   {
    "number": 22,
@@ -367,6 +1270,29 @@
    "clue": {
     "text": "Upright set up",
     "enumeration": "5"
+   },
+   "solution": "ERECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Upright",
+      "at": 0,
+      "meaning": "standing straight, vertical"
+     },
+     {
+      "text": "set up",
+      "at": 8,
+      "meaning": "to build or put in place, as with a tent"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'set up' has to be read as a verb in the present tense, to build.",
+     "definitionFit": "Upright means vertical, and to set up a tent or a statue is to raise it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    }
    }
   },
   {
@@ -381,7 +1307,41 @@
     "text": "Not in favour of modern poetry",
     "enumeration": "7"
    },
-   "solution": "ADVERSE"
+   "solution": "ADVERSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not in favour of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "modern",
+       "at": 17,
+       "gives": "AD",
+       "note": "AD marks the years of the present era, as opposed to BC"
+      },
+      {
+       "words": "poetry",
+       "at": 24,
+       "gives": "VERSE",
+       "note": "verse is another word for poetry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reader dislikes contemporary poems.",
+     "walkthrough": "'modern' is a loose pointer to AD, the era we live in.",
+     "definitionFit": "It describes something hostile or opposed, such as a critical report."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "modern"
+    }
+   }
   },
   {
    "number": 24,
@@ -394,6 +1354,41 @@
    "clue": {
     "text": "Pipe made of alum, etc",
     "enumeration": "7"
+   },
+   "solution": "CALUMET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pipe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "made of",
+       "at": 5,
+       "note": "made of means constructed out of, so the letters are raw material to build with"
+      }
+     ],
+     "parts": [
+      {
+       "words": "alum, etc",
+       "at": 13,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tube is manufactured from a chemical compound and other substances.",
+     "walkthrough": "'made of' rebuilds ALUM ETC, and the pipe is for smoking rather than plumbing.",
+     "definitionFit": "It is the ceremonial peace pipe smoked by Native Americans."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pipe"
+    }
    }
   },
   {
@@ -408,7 +1403,60 @@
     "text": "Girl grasps the point and returns agreement",
     "enumeration": "6"
    },
-   "solution": "ASSENT"
+   "solution": "ASSENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "agreement",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returns",
+       "at": 26,
+       "note": "what returns comes back, so the whole run is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "grasps",
+         "at": 5,
+         "note": "to grasp is to hold, so one part closes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Girl",
+         "at": 0,
+         "gives": "TESSA",
+         "note": "Tessa is a girl's name"
+        },
+        {
+         "words": "the point",
+         "at": 12,
+         "gives": "N",
+         "note": "N is north, a point of the compass"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman understands what is meant and sends back the signed contract.",
+     "walkthrough": "'the point' is a compass direction, not a meaning understood. 'grasps' comes first, giving TNESSA, and 'returns' then turns all of it round.",
+     "definitionFit": "It means consent or approval, as in the royal kind given to laws."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 26,
@@ -421,6 +1469,59 @@
    "clue": {
     "text": "Book hurriedly read before burning",
     "enumeration": "6"
+   },
+   "solution": "ARDENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "burning",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 20,
+       "note": "before fixes the order, one part coming ahead of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "hurriedly",
+         "at": 5,
+         "note": "doing something in a rush leaves things in a muddle, so letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "read",
+         "at": 15,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "Book",
+       "at": 0,
+       "gives": "NT",
+       "note": "NT is the New Testament, part of the Bible"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone races through a volume before it is thrown on the fire.",
+     "walkthrough": "'before' settles the order: although 'Book' opens the clue it comes last, after what 'hurriedly' muddles.",
+     "definitionFit": "It comes from the Latin for blazing, and describes fiery passion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "burning"
+    }
    }
   }
  ]
