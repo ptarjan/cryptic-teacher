@@ -15,8 +15,62 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 9 answers the paper printed",
+  "printed": {
+   "1-across": "JEJUNE",
+   "2-down": "JOURNEYER",
+   "3-down": "NOUS",
+   "8-down": "DETEST",
+   "10-across": "TRUCULENT",
+   "11-across": "AUDIT",
+   "19-across": "PROTEM",
+   "20-down": "MESSAGE",
+   "29-across": "SPECKLED"
+  },
+  "looked": {
+   "6-down": {
+    "answer": "BRASSBANDS",
+    "sure": 97,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "IONS",
+    "sure": 83,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "STATISTICS",
+    "sure": 98,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "BOTTLENECK",
+    "sure": 98,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "TRAVELLER",
+    "sure": 90,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "SPORTS",
+    "sure": 96,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "BEAR",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +84,41 @@
     "text": "I, French girl, naive",
     "enumeration": "6"
    },
-   "solution": "JEJUNE"
+   "solution": "JEJUNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "naive",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I, French",
+       "at": 0,
+       "gives": "JE",
+       "note": "the French pronoun for 'I' is je"
+      },
+      {
+       "words": "girl",
+       "at": 10,
+       "gives": "JUNE",
+       "note": "June is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young Frenchwoman introduces herself as an innocent.",
+     "walkthrough": "The comma splits nothing important: 'I, French' is one piece, the French pronoun, and the girl is simply a name.",
+     "definitionFit": "Both can describe someone simple, childish and lacking maturity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 1,
@@ -43,6 +131,52 @@
    "clue": {
     "text": "Flier is, not in trouble? Go overboard!",
     "enumeration": "8"
+   },
+   "solution": "JETTISON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go overboard",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Flier",
+       "at": 0,
+       "gives": "JET",
+       "note": "a jet is a thing that flies"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "in trouble",
+         "at": 14,
+         "note": "something in trouble is in a disturbed state, so its letters are upset"
+        }
+       ],
+       "parts": [
+        {
+         "words": "is, not",
+         "at": 6,
+         "note": "taken as written, as letters to be rearranged"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The pilot is fine, apparently, and is urged to go wild.",
+     "walkthrough": "'Go overboard' suggests excess, but it is literal: over the ship's side. 'In trouble' rearranges IS NOT to give TISON.",
+     "definitionFit": "Cargo is thrown over a ship's side to lighten it, so it goes overboard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "overboard"
+    }
    }
   },
   {
@@ -57,7 +191,69 @@
     "text": "Day abroad, never round beginning of year, for him?",
     "enumeration": "9"
    },
-   "solution": "JOURNEYER"
+   "solution": "JOURNEYER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "him",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Day abroad",
+       "at": 0,
+       "gives": "JOUR",
+       "note": "jour is the French word for day"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "round",
+         "at": 18,
+         "note": "round means surrounding, so one piece encloses another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "never",
+         "at": 12,
+         "gives": "NEER",
+         "note": "ne'er is the poetic short form of never"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "beginning of",
+           "at": 24,
+           "note": "the beginning of a word is its opening letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "year",
+           "at": 37
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some man never takes his foreign day trip around New Year.",
+     "walkthrough": "'Round' wraps NE'ER about Y, the 'beginning of' year. 'Him' is vague on its own, and the trip abroad in the clue tells you what sort of person he is.",
+     "definitionFit": "A person spending a day abroad is someone making a trip, so 'him' is a traveller."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "abroad"
+    }
+   }
   },
   {
    "number": 3,
@@ -71,7 +267,29 @@
     "text": "When abroad we show commonsense",
     "enumeration": "4"
    },
-   "solution": "NOUS"
+   "solution": "NOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When abroad we",
+      "at": 0,
+      "meaning": "the French pronoun for 'we'"
+     },
+     {
+      "text": "commonsense",
+      "at": 20,
+      "meaning": "practical intelligence or gumption"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'We' is not the people showing good sense; it is a word to be put into French. 'Show' joins the two meanings.",
+     "definitionFit": "It is French for 'we', and in British English it is also practical good sense, from a Greek word for mind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "we"
+    }
+   }
   },
   {
    "number": 4,
@@ -84,6 +302,49 @@
    "clue": {
     "text": "Climbed on, lost student, sloped off!",
     "enumeration": "8"
+   },
+   "solution": "CAMBERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sloped off",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "lost",
+       "at": 12,
+       "note": "what is lost has gone missing, so something is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Climbed on",
+       "at": 0,
+       "gives": "CLAMBERED",
+       "note": "clambered means climbed on, with hands and feet"
+      },
+      {
+       "words": "student",
+       "at": 17,
+       "gives": "L",
+       "note": "L is for learner, as on a learner driver's plates"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone climbs up, loses a pupil and slinks away.",
+     "walkthrough": "'Sloped off' reads as sneaking away, but the slope is a physical one, such as a road surface tilted to shed water. 'Lost' takes L out of CLAMBERED.",
+     "definitionFit": "A road built with a camber slopes away from its middle towards the edges."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sloped"
+    }
    }
   },
   {
@@ -108,10 +369,39 @@
      }
     ]
    },
+   "solution": "ASTITCH",
    "group": [
     "5-down",
     "21-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Saver of one over the eight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Saver of one over the eight",
+       "at": 0,
+       "note": "one more than eight is a number, and a proverb about prompt mending says what saves that many"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It seems to be about someone who rescues a drunk.",
+     "walkthrough": "'One over the eight' is British slang for drunk, but here it is plain arithmetic: nine. The proverb says what saves nine.",
+     "definitionFit": "The proverb says that prompt sewing saves nine, which is one more than eight."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 6,
@@ -122,7 +412,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Could be -bracelets or music makers",
+    "text": "Could be bracelets or music makers",
     "enumeration": "5,5",
     "separators": [
      {
@@ -130,6 +420,28 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BRASSBANDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Could be bracelets",
+      "at": 0,
+      "meaning": "rings of cheap yellow metal worn on the wrist"
+     },
+     {
+      "text": "music makers",
+      "at": 22,
+      "meaning": "groups playing cornets, trombones and tubas"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first half takes the answer literally, as metal strips round the wrist; the second is the usual sense, players of cornets and tubas.",
+     "definitionFit": "Bracelets may be circles of copper-zinc alloy, and the musicians are ensembles of cornets and trombones."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -143,6 +455,53 @@
    "clue": {
     "text": "Half salad ingredients I will get out from the centre",
     "enumeration": "5"
+   },
+   "solution": "RADII",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "will get out from the centre",
+      "at": 25,
+      "note": "a description of what these lines do, standing for the lines themselves"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Half",
+         "at": 0,
+         "note": "half of a word means keeping only the first part of its letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "salad ingredients",
+         "at": 5,
+         "gives": "RADISHES",
+         "note": "radishes are ingredients in a salad"
+        }
+       ]
+      },
+      {
+       "words": "I",
+       "at": 23,
+       "gives": "I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook promises to scoop half the filling from the middle of a salad.",
+     "walkthrough": "'I will' looks like one phrase, but the I is a letter and 'will' starts the definition. 'Half' keeps RADI from RADISHES.",
+     "definitionFit": "These straight lines run outwards from the middle of a circle to its edge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "will"
+    }
    }
   },
   {
@@ -157,7 +516,41 @@
     "text": "Don't like tested variety",
     "enumeration": "6"
    },
-   "solution": "DETENT"
+   "solution": "DETEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Don't like",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "variety",
+       "at": 18,
+       "note": "a variety is a different form of something, so the letters take another form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tested",
+       "at": 11,
+       "note": "taken as written, as letters to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is not keen on the sort they tried out.",
+     "walkthrough": "'Variety' sounds like a product sampled, but it calls for a new form of TESTED.",
+     "definitionFit": "To hate something is a strong form of not liking it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "variety"
+    }
+   }
   },
   {
    "number": 9,
@@ -181,10 +574,33 @@
      }
     ]
    },
+   "solution": "GETTHE",
    "group": [
     "9-down",
     "20-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Receive wire",
+      "at": 0,
+      "meaning": "to be sent a telegram, once called a wire"
+     },
+     {
+      "text": "Under, stand",
+      "at": 14,
+      "meaning": "run the two words together: to grasp what is meant"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "A wire is a telegram. The comma in 'Under, stand' splits a single word to make it look like an instruction about standing below something.",
+     "definitionFit": "Literally it is to receive a telegram, and as an idiom it is to understand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wire"
+    }
+   }
   },
   {
    "number": 10,
@@ -198,7 +614,44 @@
     "text": "We hear the vehicle you let for hire is difficult",
     "enumeration": "9"
    },
-   "solution": "TRUCULENT"
+   "solution": "TRUCULENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "difficult",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "TRUCULENT",
+     "indicators": [
+      {
+       "text": "We hear",
+       "at": 0,
+       "note": "what we hear is taken by its sound, not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the vehicle you let for hire",
+       "at": 8,
+       "gives": "TRUCKYOULENT",
+       "note": "a vehicle you let out is a 'truck you lent'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Word has it that your rental van is hard to handle.",
+     "walkthrough": "'We hear' sounds like gossip but signals a homophone: a whole phrase, 'truck you lent', run together.",
+     "definitionFit": "A person who is defiant and quarrelsome is hard to deal with."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hear"
+    }
+   }
   },
   {
    "number": 11,
@@ -212,7 +665,48 @@
     "text": "Account with 12 for trial performances",
     "enumeration": "5"
    },
-   "solution": "AUDIT"
+   "solution": "AUDIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Account",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 8,
+       "note": "the thing wanted needs this companion to be complete, so the companion comes off the whole"
+      }
+     ],
+     "parts": [
+      {
+       "words": "trial performances",
+       "at": 20,
+       "gives": "AUDITIONS",
+       "note": "auditions are trial performances for a part"
+      },
+      {
+       "words": "12",
+       "at": 13,
+       "gives": "IONS",
+       "note": "12 points to the solution at 12 across, IONS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bill, shared with a dozen others, for some try-outs.",
+     "walkthrough": "The clue runs as a sum: the answer 'with' 12 across makes AUDITIONS, so taking IONS away leaves the answer.",
+     "definitionFit": "An official examination of the books gives a reckoning of a firm's finances."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "with"
+    }
+   }
   },
   {
    "number": 12,
@@ -223,8 +717,36 @@
    },
    "length": 4,
    "clue": {
-    "text": "They migrate (see 1)",
+    "text": "They migrate (see 11)",
     "enumeration": "4"
+   },
+   "solution": "IONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They migrate (see 11)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They migrate (see 11)",
+       "at": 0,
+       "note": "these travellers are electrically charged particles drifting towards an electrode, not birds; 11 across says what they add to it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It seems to be about birds flying off for the winter.",
+     "walkthrough": "'Migrate' suggests birds, but in electrolysis it is charged particles that travel. 11 across confirms it, since these letters extend that answer.",
+     "definitionFit": "In an electric field, charged particles drift towards the oppositely charged electrode."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "migrate"
+    }
    }
   },
   {
@@ -238,6 +760,30 @@
    "clue": {
     "text": "Branch of maths lies here?",
     "enumeration": "10"
+   },
+   "solution": "STATISTICS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Branch of maths",
+      "at": 0,
+      "meaning": "the part of mathematics that collects and analyses data"
+     },
+     {
+      "text": "lies here",
+      "at": 16,
+      "meaning": "an old saying ranks three kinds of untruth: 'lies, damned lies and' this"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Lies' looks like a verb of position, but it means untruths: the quip credited to Disraeli and Mark Twain puts this subject beyond even damned lies.",
+     "definitionFit": "The science of numerical data is a mathematical field, and by the old saying it is where the worst untruths are found."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lies"
+    }
    }
   },
   {
@@ -249,8 +795,32 @@
    },
    "length": 10,
    "clue": {
-    "text": "Top of ' container. Could make jam",
+    "text": "Top of container. Could make jam",
     "enumeration": "10"
+   },
+   "solution": "BOTTLENECK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Top of container",
+      "at": 0,
+      "meaning": "the narrow upper part of a glass vessel"
+     },
+     {
+      "text": "Could make jam",
+      "at": 18,
+      "meaning": "a description of a narrow stretch of road, which can hold up the traffic"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The container suggests a jar for fruit preserve, but the jam is a traffic jam, caused where a road narrows.",
+     "definitionFit": "It is the thin upper part of a glass vessel, and a narrowing of the road that causes traffic queues."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "jam"
+    }
    }
   },
   {
@@ -264,6 +834,57 @@
    "clue": {
     "text": "Oxen to yoke initially in a way accented finally",
     "enumeration": "7"
+   },
+   "solution": "OXYTONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "accented finally",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in a way",
+       "at": 23,
+       "note": "in a way means in some manner or other, so the letters take a different arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Oxen to",
+       "at": 0,
+       "note": "taken as written, as letters to be rearranged"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 13,
+         "note": "initially means at the start, so only an opening letter is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "yoke",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with a peculiar accent talks of harnessing cattle to the plough.",
+     "walkthrough": "'Initially' takes the Y of yoke, and 'in a way' rearranges OXEN TO with it. 'Finally' belongs to the definition, a term from Greek grammar.",
+     "definitionFit": "In Greek grammar this describes a word with an acute accent on its last syllable."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "finally"
+    }
    }
   },
   {
@@ -277,6 +898,47 @@
    "clue": {
     "text": "H.R.H. at English get-together by fireside",
     "enumeration": "6"
+   },
+   "solution": "HEARTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fireside",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "get-together",
+       "at": 18,
+       "note": "letters that get together mingle into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "H.R.H. at",
+       "at": 0,
+       "gives": "HRHAT",
+       "note": "taken as written, as letters to be rearranged"
+      },
+      {
+       "words": "English",
+       "at": 10,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A royal joins a cosy English party round the fire.",
+     "walkthrough": "The royal 'H.R.H.' is nobody at all, only letters: 'get-together' mixes HRHAT with E.",
+     "definitionFit": "The floor or area around a fireplace stands for the place where a family gathers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "get-together"
+    }
    }
   },
   {
@@ -290,6 +952,33 @@
    "clue": {
     "text": "A 2",
     "enumeration": "9"
+   },
+   "solution": "TRAVELLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A 2",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A 2",
+       "at": 0,
+       "note": "2 points to the solution at 2 down, and the clue wants another word for such a person"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A2 looks like the road from London to Dover, but the 2 is a cross-reference to 2 down, JOURNEYER.",
+     "definitionFit": "2 down is JOURNEYER, a synonym for someone going from place to place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "2"
+    }
    }
   },
   {
@@ -303,6 +992,41 @@
    "clue": {
     "text": "Bars prams — too unwieldy",
     "enumeration": "8"
+   },
+   "solution": "TAPROOMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bars",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unwieldy",
+       "at": 17,
+       "note": "unwieldy things are awkward to control, so the letters will not stay in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "prams — too",
+       "at": 5,
+       "note": "taken as written, as letters to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A place refuses entry to baby carriages because they are so bulky.",
+     "walkthrough": "'Bars' looks like a verb, forbids, but it is a noun: places to drink. 'Unwieldy' rearranges PRAMS TOO; a pram is a British baby carriage.",
+     "definitionFit": "They are rooms in pubs or inns where drinks are served."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bars"
+    }
    }
   },
   {
@@ -314,7 +1038,7 @@
    },
    "length": 6,
    "clue": {
-    "text": "For the time being sort of memory in Mrs- T?",
+    "text": "For the time being sort of memory in Mrs T?",
     "enumeration": "3,3",
     "separators": [
      {
@@ -323,7 +1047,48 @@
      }
     ]
    },
-   "solution": "PROTEM"
+   "solution": "PROTEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For the time being",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 34,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mrs T",
+       "at": 37,
+       "gives": "PM",
+       "note": "Mrs T is Margaret Thatcher, the British prime minister in 1985, hence PM"
+      },
+      {
+       "words": "sort of memory",
+       "at": 19,
+       "gives": "ROTE",
+       "note": "rote is memory by mechanical repetition"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Margaret Thatcher has, for now, some kind of recollection.",
+     "walkthrough": "Mrs T was the press's nickname for Margaret Thatcher, Britain's prime minister when this puzzle appeared. 'In' puts ROTE between P and M.",
+     "definitionFit": "The phrase is short for the Latin 'pro tempore', meaning temporarily."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mrs"
+    }
+   }
   },
   {
    "number": 20,
@@ -349,6 +1114,40 @@
    "clue": {
     "text": "Kind of club — a state",
     "enumeration": "7"
+   },
+   "solution": "INDIANA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "state",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Kind of club",
+       "at": 0,
+       "gives": "INDIAN",
+       "note": "an Indian club is a bottle-shaped club swung in gymnastics"
+      },
+      {
+       "words": "a",
+       "at": 15,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A certain sort of club is in quite a mess.",
+     "walkthrough": "'Club' looks like a society, but an Indian club is the bottle-shaped weight that gymnasts and jugglers swing.",
+     "definitionFit": "It is one of the fifty in the USA, with Indianapolis as its capital."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "club"
+    }
    }
   },
   {
@@ -367,7 +1166,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "INTIME"
   },
   {
    "number": 22,
@@ -380,6 +1180,29 @@
    "clue": {
     "text": "Wears favour at athletic meeting?",
     "enumeration": "6"
+   },
+   "solution": "SPORTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wears favour",
+      "at": 0,
+      "meaning": "displays something on the clothing, such as a ribbon or rosette"
+     },
+     {
+      "text": "athletic meeting",
+      "at": 16,
+      "meaning": "a day of races and jumps, as held at a school"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "A favour is a ribbon or rosette worn to show support. 'Wears' is the verb, and the second meaning is a school's day of races.",
+     "definitionFit": "To wear a ribbon proudly is one sense, and the other is a British term for an athletics meeting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "favour"
+    }
    }
   },
   {
@@ -393,6 +1216,59 @@
    "clue": {
     "text": "Disposition of string of pearls — Poles in sympathy",
     "enumeration": "10"
+   },
+   "solution": "PROPENSITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disposition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 40,
+       "note": "in places some letters within another word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sympathy",
+       "at": 43,
+       "gives": "PITY",
+       "note": "pity is sympathy for another's suffering"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "string of pearls",
+         "at": 15,
+         "gives": "ROPE",
+         "note": "a long string of pearls is called a rope"
+        },
+        {
+         "words": "Poles",
+         "at": 34,
+         "gives": "NS",
+         "note": "N and S stand for the north and south poles"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A necklace is being disposed of, and people from Poland feel sorry.",
+     "walkthrough": "'Disposition' reads as getting rid of jewels but means a leaning, and the Poles are the ends of the Earth. 'In' puts ROPE and NS inside PITY.",
+     "definitionFit": "Both words name a natural inclination or tendency to behave in some way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Poles"
+    }
    }
   },
   {
@@ -406,6 +1282,60 @@
    "clue": {
     "text": "Fat bees flying around below zero",
     "enumeration": "5"
+   },
+   "solution": "OBESE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "below",
+       "at": 23,
+       "note": "in a down entry, below tells you which piece comes lower in the grid"
+      }
+     ],
+     "parts": [
+      {
+       "words": "zero",
+       "at": 29,
+       "gives": "O",
+       "note": "O looks like the figure zero"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "flying around",
+         "at": 9,
+         "note": "things flying around keep changing place, so the letters move about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bees",
+         "at": 4,
+         "note": "taken as written, as letters to be rearranged"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Plump insects buzz about in freezing weather.",
+     "walkthrough": "'Below zero' is not a temperature: in this down answer the anagram of BEES, signalled by 'flying around', sits beneath O.",
+     "definitionFit": "Both describe someone very overweight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "below"
+    }
    }
   },
   {
@@ -419,6 +1349,29 @@
    "clue": {
     "text": "Animal to carry burden?",
     "enumeration": "4"
+   },
+   "solution": "BEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Animal",
+      "at": 0,
+      "meaning": "a large shaggy mammal such as a grizzly"
+     },
+     {
+      "text": "to carry burden",
+      "at": 7,
+      "meaning": "to support a load or weight"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The whole suggests a donkey or a mule, but the two halves are separate meanings: a beast that carries nothing, and the verb.",
+     "definitionFit": "One sense is the big furry mammal, the other is the verb for supporting a weight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "burden"
+    }
    }
   },
   {
@@ -432,6 +1385,43 @@
    "clue": {
     "text": "Cutter contributes additionally in sound",
     "enumeration": "4"
+   },
+   "solution": "ADZE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cutter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ADZE",
+     "indicators": [
+      {
+       "text": "in sound",
+       "at": 32,
+       "note": "in sound means judged by the ear and not by the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "contributes additionally",
+       "at": 7,
+       "gives": "ADDS",
+       "note": "someone who contributes something extra adds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small ship makes a further contribution in a sea channel.",
+     "walkthrough": "'Cutter' and 'sound' paint a boat in a strait, but the cutter is a tool and 'in sound' makes ADDS a homophone.",
+     "definitionFit": "It is a tool with an arched blade, used for cutting and shaping wood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
    }
   },
   {
@@ -445,6 +1435,40 @@
    "clue": {
     "text": "Female bird hidden in tree venue",
     "enumeration": "5"
+   },
+   "solution": "REEVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Female bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "hidden in",
+       "at": 12,
+       "note": "hidden in says the letters lie unbroken inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tree venue",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mother bird keeps out of sight among the branches.",
+     "walkthrough": "The clue says outright that the bird is 'hidden in' the last two words. It is an uncommon bird name: the male of the species is the ruff.",
+     "definitionFit": "It is the hen of the ruff, a wading sandpiper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hidden"
+    }
    }
   },
   {
@@ -458,6 +1482,42 @@
    "clue": {
     "text": "What's being well-protected lad or mail order?",
     "enumeration": "9"
+   },
+   "solution": "ARMADILLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What's being well-protected",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "order",
+       "at": 40,
+       "note": "to order things is to put them in a particular arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lad or mail",
+       "at": 28,
+       "note": "taken as written, as letters to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Which is under guard, the boy or the postal purchase?",
+     "walkthrough": "'Mail order' wants to stay together, but 'order' tells you to rearrange LAD OR MAIL. 'Being' is a noun, a living creature.",
+     "definitionFit": "The creature wears a shell of bony plates, so it is a being with built-in armour."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "being"
+    }
    }
   },
   {
@@ -472,7 +1532,49 @@
     "text": "What bird can do in drag its plumage could be",
     "enumeration": "8"
    },
-   "solution": "SPECKLED"
+   "solution": "SPECKLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "its plumage could be",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drag",
+       "at": 20,
+       "gives": "SLED",
+       "note": "a drag is a heavy sled for hauling loads"
+      },
+      {
+       "words": "What bird can do",
+       "at": 0,
+       "gives": "PECK",
+       "note": "a bird can peck with its beak"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird dresses up in the other sex's finery.",
+     "walkthrough": "'Drag' suggests cross-dressing, but a drag is also a rough sledge. 'In' puts PECK inside SLED, and 'its' refers back to the bird.",
+     "definitionFit": "Many birds, such as thrushes, have feathers marked with small spots."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "drag"
+    }
+   }
   },
   {
    "number": 30,
@@ -485,6 +1587,42 @@
    "clue": {
     "text": "Some would err, I suppose, in plant",
     "enumeration": "6"
+   },
+   "solution": "DERRIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plant",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "Some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "would err, I suppose",
+       "at": 5,
+       "gives": "DERRIS",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A few people would probably make mistakes at the factory.",
+     "walkthrough": "The definition is 'plant' alone, a noun, so 'in' is only a link. The plant is vegetable, not a factory.",
+     "definitionFit": "It is a tropical climbing shrub whose roots yield an insecticide."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plant"
+    }
    }
   }
  ]
