@@ -38,6 +38,10 @@ const before = ls.slice(0, ls.indexOf("// The \"Nice clue\" mark"));
 check(!/nice/i.test(before.replace(/\/\/[^\n]*/g, "")), "no earlier rung (definition, indicators, type, blocks) mentions it");
 check(!/score|rating|rated|★/i.test(ls.slice(ls.indexOf("const nice ="), ls.indexOf("const wtBody"))), "it is not called a score or a rating");
 
+// Each popup says where the rule is written down, on the enjoyment page.
+check(/Nice clue<\/summary>\$\{esc\(NICE_CLUE\)\} <a href="enjoyment\/#nice-clue"/.test(ls), "the Nice clue popup links to its section of /enjoyment/");
+check(/Solvers' pick<\/summary>\$\{esc\(PICK_CLUE\)\} <a href="enjoyment\/#solvers-pick"/.test(ls), "the Solvers' pick popup links to its section");
+
 const css = fs.readFileSync(__dirname + "/../style.css", "utf8");
 const rule = css.slice(css.indexOf(".nice-clue {"), css.indexOf("/* ---------- the lesson"));
 check(rule.length > 0 && /var\(--muted\)/.test(rule) && /var\(--line\)/.test(rule), "its style uses the page's colour variables");

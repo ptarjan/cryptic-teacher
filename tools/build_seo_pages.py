@@ -1498,11 +1498,11 @@ def enjoyment_counts(idx):
     series = sorted({s for s, _ in counts}, key=lambda s: (-sum(counts[s, b] for b in enjoyment.BANDS), s))
     if not series:
         return ""
-    return ("<table><tr><th>Puzzles here now</th>"
+    return ('<div class="table-scroll"><table><tr><th>Puzzles here now</th>'
             + "".join(f"<th>{joy_badge(b)}</th>" for b in enjoyment.BANDS) + "</tr>"
             + "".join(f"<tr><td>{esc(series_name(s))}</td>"
                       + "".join(f"<td>{counts[s, b]:,}</td>" for b in enjoyment.BANDS) + "</tr>" for s in series)
-            + "</table>")
+            + "</table></div>")
 
 
 def svg(w, h, body, label):
@@ -1689,7 +1689,7 @@ def difficulty_page(idx):
 # ------------------------------------------------------------ enjoyment page
 
 ENJOYMENT_TEMPLATE = ROOT / "tools" / "enjoyment_page.html"
-CHART_LABEL = 18   # letters of a row's label a chart shows before it cuts the rest
+CHART_LABEL = 22  # letters of a row's label a chart shows before it cuts the rest
 
 
 def hbars(rows, label, key=()):
@@ -1698,7 +1698,7 @@ def hbars(rows, label, key=()):
     for the parts of a whole, a single part for a share. Nothing for no rows."""
     if not rows:
         return ""
-    row_h, left, bar, width = 24, 118, 170, 360
+    row_h, left, bar, width = 24, 128, 160, 360
     body = []
     for i, (text, segs, note) in enumerate(rows):
         y, x = i * row_h, float(left)
@@ -1718,7 +1718,7 @@ def hbars(rows, label, key=()):
             body.append(f'<rect class="seg {esc(cls)}" x="{left + i * 62}" y="{y}" width="10" height="10"/>'
                         f'<text x="{left + i * 62 + 14}" y="{y + 9}">{esc(word)}</text>')
         height = y + 16
-    return svg(width, height, "".join(body), label)
+    return svg(width, height, "".join(body), label).replace('class="chart"', 'class="chart hbars"', 1)
 
 
 def joy_rows(items, name=lambda k: str(k)):
@@ -1737,6 +1737,38 @@ def share_rows(items):
     """hbars rows for [(label, count, of)]: one bar each, the longest share filling the bar."""
     top = max((n / c for _, n, c in items if c), default=0) or 1
     return [(name, [("bar", n / c / top)], f"{enjoyment_stats.pct(n / c)} of {c:,}") for name, n, c in items if c]
+
+
+#: The clue /enjoyment/ shows as a worked example: a filed puzzle's clue that
+#: earns both marks. The build reads it from the file and refuses to show it if
+#: it no longer earns them, so the example cannot go stale.
+EXAMPLE_CLUE = ("times-29716", "27-across")
+
+
+def nice_example():
+    """The example clue with its explanation, or "" where its puzzle is not held."""
+    path = puzzle_paths.find(EXAMPLE_CLUE[0])
+    if path is None:
+        return ""
+    puz = read_puzzle_view(path)
+    for e in puz["entries"]:
+        ann = e.get("annotation")
+        if f"{e['number']}-{e['direction']}" == EXAMPLE_CLUE[1] and isinstance(ann, dict):
+            break
+    else:
+        raise SystemExit(f"{EXAMPLE_CLUE} is not in {path.name}")
+    if not nice_clue.is_nice(ann) or EXAMPLE_CLUE[1] not in solver_pick.picks(puz["id"]):
+        raise SystemExit(f"{EXAMPLE_CLUE} no longer earns both marks: pick another example for /enjoyment/")
+    parts = (ann.get("wordplay") or {}).get("parts") or []
+    note = parts[0].get("note") if (ann.get("wordplay") or {}).get("op") == "cryptic" and parts else None
+    if not note:
+        raise SystemExit(f"{EXAMPLE_CLUE} has no cryptic-definition note to explain it with")
+    return (f"<p>A real clue that earns both marks, from a Times puzzle:</p>"
+            f'<div class="mini"><p class="clue">{esc(e["clue"]["text"])} '
+            f'({esc(str(e["clue"].get("enumeration") or ""))})</p>'
+            f"<p>Answer: <strong>{esc(e['solution'])}</strong>, from {esc(puz['name'])}.</p>"
+            f"<p>It is a cryptic definition: the whole clue is the definition, with no separate wordplay. "
+            f"Here, {esc(note)}.</p></div>")
 
 
 def enjoyment_page(idx, facts=()):
@@ -1788,6 +1820,7 @@ def enjoyment_page(idx, facts=()):
         "setter_takeaway": esc(stats.setter_takeaway(setters)),
         "marks_demo": marks,
         "nice_tight": f"{nice_clue.TIGHT:g}",
+        "nice_example": nice_example(),
         "nice_named_chart": hbars(share_rows([("named by solvers", split[1], split[0]),
                                               ("not named", split[3], split[2])]) if named_ok else [],
                                   "The share of clues with the Nice clue mark, among the clues solvers named "

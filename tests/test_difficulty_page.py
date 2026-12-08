@@ -41,7 +41,6 @@ try:
     got["NITCH"] = "80&ndash;110" in page
     # The enjoyment section moved to /enjoyment/; the old anchor stays and links there.
     got["UNRATED"] = 'id="enjoyment"' in page and "/enjoyment/" in page and "badge joy" not in page
-    got["RATED"] = True
 
     C.OUT.write_text(json.dumps({**check, "weights": {**D.WEIGHTS, "checking": 9}}))
     page = B.difficulty_page(idx)
@@ -59,7 +58,7 @@ finally:
     shutil.rmtree(tmp, ignore_errors=True)
 
 fail = False
-for key in ("LIVE", "FILLED", "EVERY", "NITCH", "UNRATED", "RATED", "STALE", "MISSING"):
+for key in ("LIVE", "FILLED", "EVERY", "NITCH", "UNRATED", "STALE", "MISSING"):
     if got.get(key) is not True:
         print(f"FAIL: expected '{key} True'")
         fail = True

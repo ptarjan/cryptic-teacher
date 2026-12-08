@@ -28,6 +28,8 @@ got["FILLED"] = "{{" not in page and 'id="nice-clue"' in page and 'id="solvers-p
 got["TIGHT"] = f"needs {nice_clue.TIGHT:g} or less" in page.replace("\n", " ") or f"{nice_clue.TIGHT:g} or less" in page
 got["MIN_NAMES"] = f"A clue named by\n{solver_pick.MIN_NAMES} different" in page or f"{solver_pick.MIN_NAMES} different commenters" in page.replace("\n", " ")
 
+got["UNRATED"] = "badge joy joy-" in page and "<td>" not in B.enjoyment_page({"puzzles": []}, [])
+got["RATED"] = "<td>2</td><td>0</td><td>0</td><td>1</td>" in page
 nice_clue.TIGHT = 0.25
 solver_pick.MIN_NAMES = 3
 changed = B.enjoyment_page(idx, [])
