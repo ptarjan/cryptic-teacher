@@ -1679,6 +1679,8 @@ a.gloss { color: inherit; text-decoration: underline dotted var(--accent); text-
    padding) so the footer wraps the same everywhere. */
 body:not(.static-page) .seo-nav, body:not(.static-page) footer { max-width: 728px; }
 footer { margin-top: 34px; border-top: 1px solid var(--line); font-size: .8rem; }
+/* Under the crawl links, which have their own rule, a second one read as a second footer. */
+.seo-nav + footer { margin-top: 0; border-top: 0; }
 
 /* Tablets sat in the desktop two-column layout and it never fitted. The left
    column's basis is 640px, but at 768-1024px it shrinks to ~430-600px while the

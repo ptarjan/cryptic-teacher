@@ -3153,13 +3153,13 @@ def homepage_latest(idx, today):
 
 
 def homepage_nav(idx, today=None):
-    """The links that give a crawler somewhere to go from the homepage: the
-    learn pages, the archive, every series page and each paper's newest puzzle
-    (homepage_latest). No older puzzle is linked by name, since a handful
+    """The links that give a crawler somewhere to go from the homepage:
+    every series page and each paper's newest puzzle (homepage_latest), then the
+    site footer, which alone links the learn pages and the archive: naming them
+    twice read as two footers. No older puzzle is linked by name, since a handful
     picked out of the archive reads as random; those are reached through the
     series pages and the sitemaps.
     """
-    solved = [p for p in idx["puzzles"] if p.get("hasSolutions")]
     lines, others = homepage_latest(idx, today or london_today())
     latest = ("" if not lines else
               '\n  <h2>Latest puzzles</h2>\n  <ul class="seo-latest">\n    '
@@ -3171,14 +3171,7 @@ def homepage_nav(idx, today=None):
   <h2>Answers and explanations</h2>
   <p>These are real crosswords from the {papers(idx)}, by the papers' own setters,
      not made-up practice clues. Every puzzle has a page with all its answers, and
-     many explain every clue: its definition, its wordplay and how they fit.
-     New to cryptics? Start with <a href="{BASE}/learn/">how cryptic clues work</a>,
-     the <a href="{BASE}/abbreviations/">common abbreviations</a> and
-     <a href="{BASE}/indicators/">indicators</a>, read
-     <a href="{BASE}/difficulty/">how difficulty is rated</a>,
-     <a href="{BASE}/enjoyment/">how enjoyment is rated</a>, see
-     <a href="{BASE}/showcase/">puzzles with something unusual about them</a>, or browse
-     <a href="{BASE}/puzzles/">all {len(solved):,} puzzles</a>.</p>{latest}{more}
+     many explain every clue: its definition, its wordplay and how they fit.</p>{latest}{more}
 </section>
 
 {FOOTER_BLOCK}
