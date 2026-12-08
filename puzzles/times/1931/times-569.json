@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-15",
-  "check": "36 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 22 answers the paper printed; printed-crossing fills: 18-down, 8-down",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "36 entries, 74 crossings, 0 conflicts, agrees with the 22 answers the paper printed",
   "printed": {
    "4-down": "INTENTS",
    "6-across": "CLAN",
@@ -42,8 +42,53 @@
    "32-across": "TERMAGANT",
    "33-across": "DOWN",
    "34-across": "ASCENDANCY"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "FIFTYFIFTY",
+    "sure": 97,
+    "flag": false
+   },
+   "1-down": {
+    "answer": "FOPS",
+    "sure": 98,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "YASHMAK",
+    "sure": 98,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "NETHERMOST",
+    "sure": 90,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "PENMAN",
+    "sure": 92,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "OPENHANDED",
+    "sure": 97,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "ROTTENROW",
+    "sure": 98,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "ANEMONE",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -57,6 +102,35 @@
     "text": "There is no question of third party risks in an agreement of this sort.",
     "enumeration": "10",
     "countFrom": "grid"
+   },
+   "solution": "FIFTYFIFTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There is no question of third party risks in an agreement of this sort",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There is no question of third party risks in an agreement of this sort",
+       "at": 0,
+       "note": "'third party' is taken as a share: if two people split something equally, no third person comes into it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An insurance policy that excludes injury to other people.",
+     "walkthrough": "Third-party risk is a motor insurance term, but here the third party is simply a third person, for whom an equal split leaves nothing.",
+     "definitionFit": "Such a deal shares everything equally between two people, with no room for another."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "party"
+    }
    }
   },
   {
@@ -71,6 +145,32 @@
     "text": "Dandies.",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "FOPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dandies",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dandies",
+       "at": 0,
+       "note": "a straight definition: men too fond of their clothes and appearance"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition with no wordplay.",
+     "definitionFit": "Both are vain men who fuss over fine clothes."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -85,6 +185,11 @@
     "text": "Dandies Used by the dentist on a, police-sergeant.",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "FORCE",
+   "annotationWithheld": {
+    "why": "Held as 'Dandies Used by the dentist on a, police-sergeant': the 1-down clue 'Dandies' is run into it; the print is probably 'Used by the dentist on a police-sergeant' (add PS).",
+    "clue": "Dandies Used by the dentist on a, police-sergeant."
    }
   },
   {
@@ -99,6 +204,35 @@
     "text": "Users of it get up to the eyes in it.",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "YASHMAK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Users of it get up to the eyes in it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Users of it get up to the eyes in it",
+       "at": 0,
+       "note": "'up to the eyes' is meant physically: the wearer's face is covered as far as the eyes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People who are overwhelmed by something they use.",
+     "walkthrough": "'Up to the eyes' normally means deeply busy or in debt; here the cloth really does reach the eyes.",
+     "definitionFit": "It is the veil worn by some Muslim women, covering the face below the eyes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "eyes"
+    }
    }
   },
   {
@@ -114,7 +248,36 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "INTENTS"
+   "solution": "INTENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The aims",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN TENTS",
+     "parts": [
+      {
+       "words": "of the Arabs are shown by their mode of living",
+       "at": 9,
+       "note": "desert Arabs traditionally live under canvas; say where, in two words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "How a people lives reveals what it wants.",
+     "walkthrough": "Cut the answer after its second letter and it says how the nomadic Bedouin are housed.",
+     "definitionFit": "Both words mean purposes, what somebody means to do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "shown"
+    }
+   }
   },
   {
    "number": 5,
@@ -128,6 +291,11 @@
     "text": "Just the material expects to find for our Tess.",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "TUSSORE",
+   "annotationWithheld": {
+    "why": "Held as 'Just the material expects to find for our Tess': 'expects to find' is run in from 15-down; the print is probably 'Just the material for our Tess' (anagram of our Tess).",
+    "clue": "Just the material expects to find for our Tess."
    }
   },
   {
@@ -143,7 +311,42 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "CLAN"
+   "solution": "CLAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the family",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Mixed",
+       "at": 0,
+       "note": "mixed means stirred together, so the letters change their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bit of a county",
+       "at": 6,
+       "gives": "LANC",
+       "note": "LANC is the opening part of Lancashire, a county in north-west England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A varied patch of countryside set aside for a household.",
+     "walkthrough": "The county is never named: take only the start of Lancashire, LANC, and 'Mixed' rearranges it.",
+     "definitionFit": "In Scotland especially, it is a group of kin sharing a surname and a chief."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "county"
+    }
+   }
   },
   {
    "number": 7,
@@ -158,7 +361,32 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "LIBERATOR"
+   "solution": "LIBERATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Name associated with a well-known financial fraud",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Name associated with a well-known financial fraud",
+       "at": 0,
+       "note": "a British building society of this name collapsed in 1892, ruining thousands; its founder Jabez Balfour was jailed"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Pure general knowledge for 1931: the building society run by the MP Jabez Balfour, whose crash in 1892 was a notorious Victorian scandal.",
+     "definitionFit": "Jabez Balfour's building society of that title crashed in 1892 through his swindling."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -173,7 +401,33 @@
     "enumeration": "10",
     "countFrom": "grid"
    },
-   "solution": "NETHERMOST"
+   "solution": "NETHERMOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As far as possible",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "As far as possible",
+       "at": 0,
+       "note": "the distance is measured downwards: at the very bottom"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue does not say in which direction; it is downwards.",
+     "definitionFit": "It means lowest, at the furthest point below."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "far"
+    }
+   }
   },
   {
    "number": 9,
@@ -188,7 +442,42 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "DROVER"
+   "solution": "DROVER",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 22,
+       "note": "about means around, so one piece goes round the outside of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The doctor is shortly",
+       "at": 0,
+       "gives": "DR",
+       "note": "shortly means in short form, and Dr is the abbreviation of doctor"
+      },
+      {
+       "words": "to wander",
+       "at": 28,
+       "gives": "ROVE",
+       "note": "to wander is to rove"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A physician is soon to set off rambling.",
+     "walkthrough": "'shortly about to' reads as 'soon going to', but 'shortly' abbreviates the doctor and 'about' wraps DR round ROVE. Nothing defines the answer, a driver of cattle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 10,
@@ -199,9 +488,43 @@
    },
    "length": 9,
    "clue": {
-    "text": "A spare 'tie for hangers-on.",
+    "text": "A spare 'tis for hangers-on.",
     "enumeration": "9",
     "countFrom": "grid"
+   },
+   "solution": "PARASITES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hangers-on",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for",
+       "at": 13,
+       "note": "one thing offered for another is exchanged, so the letters are traded into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A spare 'tis",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something extra is kept for people who cling to others.",
+     "walkthrough": "An old-style clue with barely any signal: 'for' offers A SPARE 'TIS in exchange, its letters rearranged.",
+     "definitionFit": "Both words describe people or creatures who live off somebody else."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spare"
+    }
    }
   },
   {
@@ -217,7 +540,35 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "ROBOT"
+   "solution": "ROBOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He cannot help being of a mechanical turn of mind",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He cannot help being of a mechanical turn of mind",
+       "at": 0,
+       "note": "someone with a mechanical mind is usually good with machines; this one's mind is itself machinery"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man with an irresistible interest in engines and gadgets.",
+     "walkthrough": "'Mechanical turn of mind' suggests a keen engineer, but he is made of machinery and has no choice.",
+     "definitionFit": "An automaton is a machine, so its thinking can only be mechanical."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mechanical"
+    }
+   }
   },
   {
    "number": 12,
@@ -231,6 +582,35 @@
     "text": "Loss of this ship should be serious for, the underwriters.",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "PENMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Loss of this ship should be serious for, the underwriters",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Loss of this ship should be serious for, the underwriters",
+       "at": 0,
+       "note": "put the letters of 'ship' after the word wanted and you get skill in handwriting, which those who write would miss"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vessel has sunk, and its insurers must pay.",
+     "walkthrough": "No vessel is involved: 'ship' is the ending of a longer word for handwriting skill, and 'underwriters' are people who write.",
+     "definitionFit": "A person who writes by hand, whose skill takes the ending 'ship'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ship"
+    }
    }
   },
   {
@@ -246,7 +626,35 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "OBVERSE"
+   "solution": "OBVERSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The \"King's Head\" is situated on this side",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The \"King's Head\" is situated on this side",
+       "at": 0,
+       "note": "the monarch's portrait on a coin, not a pub of that name on one side of the road"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Directions to a pub on one side of the street.",
+     "walkthrough": "The King's Head is a common British pub name, but here it is the monarch's head on a coin.",
+     "definitionFit": "It is the heads face of a coin, which carries the monarch's portrait."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "side"
+    }
+   }
   },
   {
    "number": 14,
@@ -261,7 +669,32 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "BORIS"
+   "solution": "BORIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slavonic name",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Slavonic name",
+       "at": 0,
+       "note": "a straight definition: a man's first name common in Russia and Bulgaria"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition with no wordplay.",
+     "definitionFit": "It is a man's name common in Russia and Bulgaria, as with Tsar Godunov."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -272,9 +705,38 @@
    },
    "length": 10,
    "clue": {
-    "text": "How the palmist expects to find clients. 1",
+    "text": "How the palmist expects to find clients.",
     "enumeration": "10",
     "countFrom": "grid"
+   },
+   "solution": "OPENHANDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How the palmist expects to find clients",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How the palmist expects to find clients",
+       "at": 0,
+       "note": "a fortune teller wants customers who are generous, and who hold out a palm to be read"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fortune teller's method of drumming up trade.",
+     "walkthrough": "Two senses at once: the palmist needs palms unclenched to read them, and hopes the clients pay generously.",
+     "definitionFit": "It means generous, and literally describes a person showing a palm to be read."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "How"
+    }
    }
   },
   {
@@ -289,6 +751,42 @@
     "text": "The pain that might have been the other.",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "THROE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The pain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "that might have been",
+       "at": 9,
+       "note": "what might have been is a different possible version, so the letters can fall another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the other",
+       "at": 30,
+       "gives": "OTHER",
+       "note": "only the second of these words supplies letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone compares the ache they have with another they escaped.",
+     "walkthrough": "'that might have been' rearranges OTHER; the 'the' before it is padding.",
+     "definitionFit": "It is a violent spasm or pang, as in childbirth or death."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "other"
+    }
    }
   },
   {
@@ -304,7 +802,32 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "PERUKES"
+   "solution": "PERUKES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wigs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wigs",
+       "at": 0,
+       "note": "a straight definition: false hair of the kind men wore in the seventeenth and eighteenth centuries"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition with no wordplay.",
+     "definitionFit": "The word is an old one for the false hair men wore in the 1600s and 1700s."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -324,7 +847,35 @@
      }
     ]
    },
-   "solution": "ROTTENROW"
+   "solution": "ROTTENROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seen, and perhaps heard, in Hyde Park",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Seen, and perhaps heard, in Hyde Park",
+       "at": 0,
+       "note": "a riding track you can see in the London park; as ordinary words its name also means a horrible noise, as from the soapbox speakers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sight, and maybe a sound, met with in a London park.",
+     "walkthrough": "It is a horse-riding track in London's Hyde Park. Read as ordinary words it is a dreadful din, such as the orators at Speakers' Corner might make.",
+     "definitionFit": "It is the park's famous bridle track, whose name also describes an awful noise."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "heard"
+    }
+   }
   },
   {
    "number": 19,
@@ -339,7 +890,43 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "ELLEN"
+   "solution": "ELLEN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "seems to have got rid of",
+       "at": 28,
+       "note": "to get rid of something is to lose it, so some letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The Shakespearian character",
+       "at": 0,
+       "gives": "FLUELLEN",
+       "note": "Fluellen is the Welsh captain in Henry V"
+      },
+      {
+       "words": "the 'flu",
+       "at": 53,
+       "gives": "FLU",
+       "note": "flu supplies its own letters; the is not used"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in a Shakespeare play has recovered from influenza.",
+     "walkthrough": "'seems to have got rid of' cures Fluellen, the Welsh captain in Henry V, of his FLU. Nothing defines the woman's name that is left."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "'flu"
+    }
+   }
   },
   {
    "number": 20,
@@ -354,7 +941,32 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "ERRATUM"
+   "solution": "ERRATUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A printer's error, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A printer's error, perhaps",
+       "at": 0,
+       "note": "a straight definition: a mistake found in a book after it has gone to press"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition with no wordplay; 'perhaps' because the author may be at fault instead.",
+     "definitionFit": "It is Latin for a mistake in a published text, often listed on a slip."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -369,7 +981,29 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "NETBALL"
+   "solution": "NETBALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A game",
+      "at": 0,
+      "meaning": "a team sport like basketball, played mostly by women and girls in Britain"
+     },
+     {
+      "text": "a feature in another",
+      "at": 10,
+      "meaning": "in tennis, a stroke that strikes the barrier across the court"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The 'another' is another game, tennis.",
+     "definitionFit": "It is a team sport, and as two words a tennis stroke that hits the mesh."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "feature"
+    }
+   }
   },
   {
    "number": 22,
@@ -383,6 +1017,53 @@
     "text": "Homes in which sailors take naturally to poetry.",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "ABODES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Homes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in which",
+       "at": 6,
+       "note": "in says that one piece has another inside it"
+      },
+      {
+       "text": "take naturally to",
+       "at": 23,
+       "note": "to take something is to hold it, so one piece holds another inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sailors",
+       "at": 15,
+       "gives": "ABS",
+       "note": "an AB is an able-bodied seaman, so several are ABs"
+      },
+      {
+       "words": "poetry",
+       "at": 41,
+       "gives": "ODE",
+       "note": "an ode is a poem, often in praise of something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Houses where seamen turn happily to writing verse.",
+     "walkthrough": "'in which' and 'take naturally to' both say the sailors, ABS, hold the ODE inside them.",
+     "definitionFit": "Both are the places where people live, their dwellings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "take"
+    }
    }
   },
   {
@@ -398,7 +1079,32 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "LAERTES"
+   "solution": "LAERTES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ophelia's brother",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ophelia's brother",
+       "at": 0,
+       "note": "general knowledge: the son of Polonius in Hamlet"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition from Shakespeare's Hamlet.",
+     "definitionFit": "He is the son of Polonius in Hamlet, who fights the fatal duel."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -413,7 +1119,11 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "ASPIRES"
+   "solution": "ASPIRES",
+   "annotationWithheld": {
+    "why": "Held as 'I repass', a bare anagram of the answer with no indicator: the '(anag.)' label seen on 34-across looks to have been cut off in the feed.",
+    "clue": "I repass"
+   }
   },
   {
    "number": 24,
@@ -424,11 +1134,52 @@
    },
    "length": 7,
    "clue": {
-    "text": "God dess of the moon consumed about, lesser luminant",
+    "text": "Goddess of the moon consumed about lesser luminant",
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "ASTARTE"
+   "solution": "ASTARTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Goddess of the moon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 29,
+       "note": "about means around, so one piece goes round the outside of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "consumed",
+       "at": 20,
+       "gives": "ATE",
+       "note": "consumed means ate"
+      },
+      {
+       "words": "lesser luminant",
+       "at": 35,
+       "gives": "STAR",
+       "note": "a star looks like a smaller light in the sky than the moon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A moon deity swallows up a smaller heavenly light.",
+     "walkthrough": "'about' puts ATE round STAR, a light in the sky lesser than the moon to our eyes.",
+     "definitionFit": "She was a Phoenician deity of love and fertility, linked by later writers with the moon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "consumed"
+    }
+   }
   },
   {
    "number": 25,
@@ -443,7 +1194,42 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "PIEBALD"
+   "solution": "PIEBALD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The colour of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "dish",
+       "at": 25,
+       "gives": "PIE",
+       "note": "a pie is a baked dish"
+      },
+      {
+       "words": "a hairless",
+       "at": 14,
+       "gives": "BALD",
+       "note": "hairless means bald; the a is not used"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bald piece of crockery or cookery has a certain hue.",
+     "walkthrough": "The pieces come in the opposite order to the clue: the dish first, then the hairless word.",
+     "definitionFit": "It describes the coat of an animal, such as a horse, with black and white patches."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "dish"
+    }
+   }
   },
   {
    "number": 26,
@@ -458,7 +1244,44 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "BEARS"
+   "solution": "BEARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "grizzly thus",
+      "at": 16,
+      "note": "grizzly names one kind of the animal; the answer is several"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "looks",
+       "at": 10,
+       "note": "how something looks can differ from how it is, so the letters appear in a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The sword",
+       "at": 0,
+       "gives": "SABRE",
+       "note": "a sabre is a cavalry sword with a curved blade"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A weapon has a gruesome look about it.",
+     "walkthrough": "The sword must be found first: SABRE, which 'looks' rearranges. 'Grizzly' puns on 'grisly', what a bloody sword would be.",
+     "definitionFit": "A grizzly is one of these large furry animals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "grizzly"
+    }
+   }
   },
   {
    "number": 27,
@@ -469,9 +1292,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "Grown in the sea bed, perhaps. 2",
+    "text": "Grown in the sea bed, perhaps.",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "ANEMONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grown in the sea bed, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Grown in the sea bed, perhaps",
+       "at": 0,
+       "note": "'bed' is both the ocean floor and a garden plot: one name serves a sea creature and a garden flower"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something that sprouts at the bottom of the ocean.",
+     "walkthrough": "'Bed' also suggests a flower bed: the plant grows in gardens, and the 'sea' kind lives on rocks under water.",
+     "definitionFit": "It is a garden flower, and with 'sea' before it a flower-like marine animal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bed"
+    }
    }
   },
   {
@@ -487,7 +1338,11 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "TRENCH"
+   "solution": "TRENCH",
+   "annotationWithheld": {
+    "why": "Held as 'An emmet would should be serious make it sharp, for, the under- 31': words of the 12-across clue are run into it; the print is probably 'An emmet would make it sharp' (add ANT).",
+    "clue": "An emmet would should be serious make it sharp, for, the under- 31"
+   }
   },
   {
    "number": 29,
@@ -502,7 +1357,35 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "CHAIN"
+   "solution": "CHAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Watch this for Albert",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Watch this for Albert",
+       "at": 0,
+       "note": "'Watch' is a noun: an albert is what a gentleman fastens to his pocket watch, named after Queen Victoria's husband"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A request to keep an eye on something for a man called Albert.",
+     "walkthrough": "'Watch' looks like a verb, but put it before the answer: a watch fastening of linked metal is called an albert, after Queen Victoria's husband.",
+     "definitionFit": "An albert is the linked metal strip that secures a pocket watch to a waistcoat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Watch"
+    }
+   }
   },
   {
    "number": 30,
@@ -517,7 +1400,27 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "STAY"
+   "solution": "STAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wait",
+      "at": 0,
+      "meaning": "to remain where you are, not leaving yet"
+     },
+     {
+      "text": "support",
+      "at": 9,
+      "meaning": "a prop or rope that holds something up, such as a ship's mast"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It means to remain, and also a prop or a rope bracing a mast."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 31,
@@ -532,7 +1435,32 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "DIRGE"
+   "solution": "DIRGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lament",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lament",
+       "at": 0,
+       "note": "a straight definition, as a noun: a mournful song for the dead"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition; 'Lament' could be a verb, but it is the noun.",
+     "definitionFit": "Each is a mournful song, especially one sung at a funeral."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 32,
@@ -547,7 +1475,32 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "TERMAGANT"
+   "solution": "TERMAGANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anything but a perfect lady",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Anything but a perfect lady",
+       "at": 0,
+       "note": "the reverse of ladylike: a woman who is loud, overbearing and quarrelsome"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain description with no wordplay.",
+     "definitionFit": "She is a shrew, a bullying and quarrelsome woman, the opposite of ladylike."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 33,
@@ -562,7 +1515,33 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "DOWN"
+   "solution": "DOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Often its opposite in the plural",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Often its opposite in the plural",
+       "at": 0,
+       "note": "this direction, given a final S, names high grassy hills, which you have to climb"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The paradox is English geography: the Downs are the chalk hills of southern England, so in the plural the word means somewhere up.",
+     "definitionFit": "With an S it names hills, which are high ground rather than low."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 34,
@@ -577,7 +1556,32 @@
     "enumeration": "10",
     "countFrom": "grid"
    },
-   "solution": "ASCENDANCY"
+   "solution": "ASCENDANCY",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 12,
+       "note": "short for anagram, telling you outright to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Candy canes",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is nothing but the letters to be rearranged, with a label saying so."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
