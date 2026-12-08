@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-down": "SCRATCH",
    "2-down": "ASCRIBE",
@@ -48,8 +48,28 @@
    "29-across": "FANATIC",
    "30-across": "DOMINIE",
    "31-across": "CLIENTS"
+  },
+  "looked": {
+   "5-across": {
+    "answer": "SHOWMEN",
+    "sure": 93,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "HEADLINE",
+    "sure": 91,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "STINTED",
+    "sure": 82,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +83,31 @@
     "text": "A slight injury is no handicap, apparently",
     "enumeration": "7"
    },
-   "solution": "SCRATCH"
+   "solution": "SCRATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A slight injury",
+      "at": 0,
+      "meaning": "a small mark on the skin, such as a cat's claw leaves"
+     },
+     {
+      "text": "no handicap, apparently",
+      "at": 19,
+      "meaning": "a golfer good enough to play level with the course is given no strokes"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone with a minor wound seems to be getting along perfectly well.",
+     "definitionFit": "A cat's claw leaves a minor skin wound; a golfer of zero handicap is described by the same word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "handicap"
+    }
+   }
   },
   {
    "number": 2,
@@ -77,7 +121,11 @@
     "text": "Impute to one who gratified by writes",
     "enumeration": "7"
    },
-   "solution": "ASCRIBE"
+   "solution": "ASCRIBE",
+   "annotationWithheld": {
+    "why": "Held as 'Impute to one who gratified by writes': 'gratified by' has strayed in from 7 down. Probably 'Impute to one who writes' (A SCRIBE), but there is no scan to confirm it.",
+    "clue": "Impute to one who gratified by writes"
+   }
   },
   {
    "number": 3,
@@ -97,7 +145,33 @@
      }
     ]
    },
-   "solution": "FIRSTRATE"
+   "solution": "FIRSTRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In other words, capital",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In other words, capital",
+       "at": 0,
+       "note": "capital is the old exclamation of approval, meaning excellent, not a city or a sum of money"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Excellent, of the highest quality: the old-fashioned cry 'Capital!' praises something as top class."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 4,
@@ -111,7 +185,32 @@
     "text": "Glove material",
     "enumeration": "6"
    },
-   "solution": "VELVET"
+   "solution": "VELVET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Glove material",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Glove material",
+       "at": 0,
+       "note": "the proverbial iron hand is concealed in a glove of this soft cloth"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A soft fabric with a pile; a firm ruler is said to wear a glove of it over an iron hand."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -124,6 +223,34 @@
    "clue": {
     "text": "They are, at any rate, fair-minded people",
     "enumeration": "7"
+   },
+   "solution": "SHOWMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are, at any rate, fair-minded people",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are, at any rate, fair-minded people",
+       "at": 0,
+       "note": "the fair is the travelling kind with stalls and rides, and these people have it on their minds"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "People who run fairground attractions have their minds on the fair, whatever their sense of justice."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fair-minded"
+    }
    }
   },
   {
@@ -137,6 +264,34 @@
    "clue": {
     "text": "Is this a matter for palmist or phrenologist?",
     "enumeration": "8"
+   },
+   "solution": "HEADLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is this a matter for palmist or phrenologist?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is this a matter for palmist or phrenologist?",
+       "at": 0,
+       "note": "a palmist reads creases in the hand and a phrenologist reads bumps on the skull; the term mixes both trades, but newspapers use it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Palmists study a crease of this name across the hand, while its first half is the phrenologist's territory; newspapers print it large."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "matter"
+    }
    }
   },
   {
@@ -151,7 +306,34 @@
     "text": "In the case of Mother Hubbard's dog the first wasn't gratified by the second",
     "enumeration": "8"
    },
-   "solution": "WISHBONE"
+   "solution": "WISHBONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In the case of Mother Hubbard's dog the first wasn't gratified by the second",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In the case of Mother Hubbard's dog the first wasn't gratified by the second",
+       "at": 0,
+       "note": "in the nursery rhyme the cupboard was bare, so the dog's desire (the first part) went without the treat it wanted (the second part)"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Nursery-rhyme dog's desire makes the first half and the treat missing from the bare cupboard the second; together they name part of a fowl."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "case"
+    }
+   }
   },
   {
    "number": 8,
@@ -164,6 +346,41 @@
    "clue": {
     "text": "Witty, perhaps, but it makes me a prig",
     "enumeration": "7"
+   },
+   "solution": "EPIGRAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Witty, perhaps",
+      "at": 0,
+      "note": "the adjective describes the saying to be named"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "it makes",
+       "at": 20,
+       "note": "to make something is to fashion it from raw material, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "me a prig",
+       "at": 29,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone fears that being amusing turns them into a smug bore.",
+     "definitionFit": "A short clever saying is typically full of wit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -178,7 +395,11 @@
     "text": "Who is in Spain? A Celt is",
     "enumeration": "7"
    },
-   "solution": "CASTILE"
+   "solution": "CASTILE",
+   "annotationWithheld": {
+    "why": "'Who is in Spain? A Celt is': CASTILE is an anagram of A CELT IS, but every other word is the definition, so no clue word is left to signal the anagram.",
+    "clue": "Who is in Spain? A Celt is"
+   }
   },
   {
    "number": 10,
@@ -192,7 +413,59 @@
     "text": "Saw, returning, a ship laden with drink",
     "enumeration": "7"
    },
-   "solution": "WASSAIL"
+   "solution": "WASSAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drink",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "laden with",
+       "at": 23,
+       "note": "laden with means carrying a load, so one piece bears the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returning",
+         "at": 5,
+         "note": "to return is to come back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Saw",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "a ship",
+       "at": 16,
+       "gives": "SAIL",
+       "note": "a vessel at sea is traditionally called a sail, as in the lookout's cry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "On the way home someone spotted a vessel full of liquor.",
+     "definitionFit": "Old word for spiced ale drunk at Christmas toasts, or for drinking those toasts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Saw"
+    }
+   }
   },
   {
    "number": 11,
@@ -206,7 +479,32 @@
     "text": "Rubbing",
     "enumeration": "8"
    },
-   "solution": "ABRASIVE"
+   "solution": "ABRASIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rubbing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Rubbing",
+       "at": 0,
+       "note": "used as an adjective, for something that scrapes or wears away a surface"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Sandpaper is so described because it works by friction, wearing a surface away."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -220,7 +518,40 @@
     "text": "Freedom from disease",
     "enumeration": "4"
    },
-   "solution": "EASE"
+   "solution": "EASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Freedom",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 8,
+       "note": "from means taken out of, so the letters are lifted from the text that follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "disease",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Enjoying perfect health.",
+     "definitionFit": "Being free of pain, effort or worry is comfort."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "disease"
+    }
+   }
   },
   {
    "number": 13,
@@ -240,7 +571,34 @@
      }
     ]
    },
-   "solution": "EARLYBIRD"
+   "solution": "EARLYBIRD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Proverbially vermian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Proverbially vermian",
+       "at": 0,
+       "note": "vermian means to do with worms, and a proverb says who catches one"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In the saying, the one up first in the morning catches the worm."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "vermian"
+    }
+   }
   },
   {
    "number": 14,
@@ -254,7 +612,41 @@
     "text": "Where one may get crab teas",
     "enumeration": "8"
    },
-   "solution": "CABARETS"
+   "solution": "CABARETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where one may get crab teas",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may get",
+       "at": 10,
+       "note": "may get suggests a possible result, so these letters can be turned into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "crab teas",
+       "at": 18,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A place that serves seafood in the afternoon.",
+     "definitionFit": "Restaurants with entertainment, where a customer could be served food such as seafood."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -274,7 +666,11 @@
      }
     ]
    },
-   "solution": "NONAME"
+   "solution": "NONAME",
+   "annotationWithheld": {
+    "why": "Held as 'Novel anonymity (masterly fashion two words)': 'masterly fashion' has strayed in from 30 across. Probably 'Novel anonymity (two words)', a double definition, but there is no scan to confirm it.",
+    "clue": "Novel anonymity (masterly fashion two words)"
+   }
   },
   {
    "number": 16,
@@ -288,7 +684,34 @@
     "text": "Not the doctrines of 18s",
     "enumeration": "9"
    },
-   "solution": "ORGANISMS"
+   "solution": "ORGANISMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the doctrines of 18s",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the doctrines of 18s",
+       "at": 0,
+       "note": "doctrines often end in -ism, so this looks like a set of beliefs held by the church musicians at 18 down, but it is really living things"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Living things, whose name looks like a musical instrument followed by a word for doctrines."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "doctrines"
+    }
+   }
   },
   {
    "number": 17,
@@ -302,7 +725,42 @@
     "text": "Steer little ones back",
     "enumeration": "4"
    },
-   "solution": "STOT"
+   "solution": "STOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Steer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 18,
+       "note": "back means in the opposite direction, so what it points at is read from its end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "little ones",
+       "at": 6,
+       "gives": "TOTS",
+       "note": "small children are tots"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Guiding young children home again.",
+     "definitionFit": "Scots and northern English dialect word for a young ox."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Steer"
+    }
+   }
   },
   {
    "number": 17,
@@ -316,7 +774,34 @@
     "text": "Where to travel on a cattle-boat",
     "enumeration": "8"
    },
-   "solution": "STEERAGE"
+   "solution": "STEERAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where to travel on a cattle-boat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where to travel on a cattle-boat",
+       "at": 0,
+       "note": "a steer is a bullock, so the cheapest part of a passenger ship sounds made for cattle"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Cheapest passenger accommodation on a ship, its name beginning with a word for a bullock."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cattle-boat"
+    }
+   }
   },
   {
    "number": 18,
@@ -330,7 +815,34 @@
     "text": "He knows just when to stop",
     "enumeration": "8"
    },
-   "solution": "ORGANIST"
+   "solution": "ORGANIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He knows just when to stop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He knows just when to stop",
+       "at": 0,
+       "note": "a stop is also a knob that brings in a set of pipes on a church instrument"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Church musician, who must judge when to pull out each stop, the knob controlling a set of pipes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stop"
+    }
+   }
   },
   {
    "number": 19,
@@ -341,10 +853,45 @@
    },
    "length": 4,
    "clue": {
-    "text": "He really has no rate",
+    "text": "He really has no mate",
     "enumeration": "4"
    },
-   "solution": "HERE"
+   "solution": "HERE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "has no",
+       "at": 10,
+       "note": "to have none of something is to lack it, so some letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "He really",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "mate",
+       "at": 17,
+       "gives": "ALLY",
+       "note": "a friend or supporter is an ally"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lonely man is entirely without friends.",
+     "walkthrough": "There is no definition: 'has no' removes ALLY from HE REALLY."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "mate"
+    }
+   }
   },
   {
    "number": 20,
@@ -358,7 +905,11 @@
     "text": "Comparatively un Who is in Spain? able to run?",
     "enumeration": "6"
    },
-   "solution": "CANTER"
+   "solution": "CANTER",
+   "annotationWithheld": {
+    "why": "Held as 'Comparatively un Who is in Spain? able to run?': 'Who is in Spain?' has strayed in from 9 across. Probably 'Comparatively unable to run?' (CAN'T + ER), but there is no scan to confirm it.",
+    "clue": "Comparatively un Who is in Spain? able to run?"
+   }
   },
   {
    "number": 21,
@@ -372,7 +923,37 @@
     "text": "Hers doesn't seem to be a minor complaint",
     "enumeration": "7"
    },
-   "solution": "ABIGAIL"
+   "solution": "ABIGAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hers",
+      "at": 0,
+      "note": "the name belonging to a certain woman"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "A BIG AIL",
+     "parts": [
+      {
+       "words": "doesn't seem to be a minor complaint",
+       "at": 5,
+       "note": "if the trouble is not minor it is large, and a complaint here is an illness"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman appears to be seriously ill.",
+     "definitionFit": "A woman's name, borne by a wife of King David in the Bible."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "complaint"
+    }
+   }
   },
   {
    "number": 22,
@@ -386,7 +967,30 @@
     "text": "Where to bring up the most backward people?",
     "enumeration": "4"
    },
-   "solution": "REAR"
+   "solution": "REAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where to bring up",
+      "at": 0,
+      "meaning": "to raise a child, or the part of a procession one brings up"
+     },
+     {
+      "text": "the most backward people?",
+      "at": 18,
+      "meaning": "backward by position: those furthest behind in a column"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To raise children is to bring them up; the people furthest behind in a column form its tail."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "backward"
+    }
+   }
   },
   {
    "number": 23,
@@ -400,7 +1004,46 @@
     "text": "I am among the biggest people at the pictures",
     "enumeration": "7"
    },
-   "solution": "TITIANS"
+   "solution": "TITIANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pictures",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "am among",
+       "at": 2,
+       "note": "to be among others is to be in their midst, so one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the biggest people",
+       "at": 11,
+       "gives": "TITANS",
+       "note": "the giants of Greek myth were the Titans"
+      },
+      {
+       "words": "I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A very tall person goes to the cinema.",
+     "definitionFit": "Paintings by the Venetian master are called by the artist's name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pictures"
+    }
+   }
   },
   {
    "number": 24,
@@ -414,7 +1057,32 @@
     "text": "Went short",
     "enumeration": "7"
    },
-   "solution": "STINTED"
+   "solution": "STINTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Went short",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Went short",
+       "at": 0,
+       "note": "lived on too little, being sparing with supplies"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Was frugal, making do with a meagre allowance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -428,7 +1096,34 @@
     "text": "He didn't necessarily find literature a trial",
     "enumeration": "8"
    },
-   "solution": "ESSAYIST"
+   "solution": "ESSAYIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He didn't necessarily find literature a trial",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He didn't necessarily find literature a trial",
+       "at": 0,
+       "note": "a trial is an attempt, the original sense of the short prose form such writers produced"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Writer of short prose pieces, whose name comes from the French for a trial or attempt."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "trial"
+    }
+   }
   },
   {
    "number": 26,
@@ -442,7 +1137,11 @@
     "text": "Resolute, but yet plaint sad, perhaps",
     "enumeration": "6"
    },
-   "solution": "STEADY"
+   "solution": "STEADY",
+   "annotationWithheld": {
+    "why": "Held as 'Resolute, but yet plaint sad, perhaps': 'plaint' has strayed in from 21 down. Probably 'Resolute, but yet sad, perhaps' (anagram of YET SAD), but there is no scan to confirm it.",
+    "clue": "Resolute, but yet plaint sad, perhaps"
+   }
   },
   {
    "number": 27,
@@ -462,7 +1161,34 @@
      }
     ]
    },
-   "solution": "NINECARAT"
+   "solution": "NINECARAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gold standard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gold standard",
+       "at": 0,
+       "note": "not the monetary system but a measure of how pure the metal is"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A legal grade of purity for jewellery, in which 375 parts per thousand are the precious metal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "standard"
+    }
+   }
   },
   {
    "number": 28,
@@ -476,7 +1202,34 @@
     "text": "Second sight?",
     "enumeration": "8"
    },
-   "solution": "REVISION"
+   "solution": "REVISION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Second sight?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Second sight?",
+       "at": 0,
+       "note": "not clairvoyance, but taking another look at something"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Looking over something again: the prefix means again and the rest means sight."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Second"
+    }
+   }
   },
   {
    "number": 29,
@@ -490,7 +1243,11 @@
     "text": "In fact, a keen follower",
     "enumeration": "7"
    },
-   "solution": "FANATIC"
+   "solution": "FANATIC",
+   "annotationWithheld": {
+    "why": "'In fact, a keen follower': FANATIC is an anagram of IN FACT A, defined by 'keen follower', but no clue word is left to signal the anagram.",
+    "clue": "In fact, a keen follower"
+   }
   },
   {
    "number": 30,
@@ -504,7 +1261,43 @@
     "text": "I do mine in masterly fashion",
     "enumeration": "7"
    },
-   "solution": "DOMINIE"
+   "solution": "DOMINIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I do mine in masterly fashion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in masterly fashion",
+       "at": 10,
+       "note": "to fashion is to shape, so the letters are worked into a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I do mine",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone boasts of doing their own job with great skill.",
+     "definitionFit": "Scots word for a schoolteacher, whose work is naturally done in the manner of a master."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "masterly"
+    }
+   }
   },
   {
    "number": 31,
@@ -518,7 +1311,34 @@
     "text": "Not true-hearted customers",
     "enumeration": "7"
    },
-   "solution": "CLIENTS"
+   "solution": "CLIENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not true-hearted customers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not true-hearted customers",
+       "at": 0,
+       "note": "people who buy a service; the middle of the word for them is an untruth, so it has something not true at its heart"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Customers of a professional, and the word has LIE, something not true, at its heart."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "true-hearted"
+    }
+   }
   }
  ]
 }
