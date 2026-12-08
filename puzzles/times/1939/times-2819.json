@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-06",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 22 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "32 entries, 54 crossings, 0 conflicts, agrees with the 22 answers the paper printed",
   "printed": {
    "1-across": "MOLASSES",
    "1-down": "MICA",
@@ -45,8 +45,48 @@
   },
   "hand": {
    "13-across": "2026-12-08"
+  },
+  "looked": {
+   "4-down": {
+    "answer": "ELISHA",
+    "sure": 96,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "COLUMBIA",
+    "sure": 96,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "ARCHER",
+    "sure": 95,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "ELIJAH",
+    "sure": 96,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "MARQUETRY",
+    "sure": 96,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "ABACUS",
+    "sure": 97,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "PUNTPOLE",
+    "sure": 90,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,7 +100,11 @@
     "text": "Sweet girl in some",
     "enumeration": "8"
    },
-   "solution": "MOLASSES"
+   "solution": "MOLASSES",
+   "annotationWithheld": {
+    "why": "Held as 'Sweet girl in some': LASS goes in an anagram of SOME, but the anagram indicator is missing (the column OCR seems to have moved 'disorder' into 20 across).",
+    "clue": "Sweet girl in some"
+   }
   },
   {
    "number": 1,
@@ -74,7 +118,11 @@
     "text": "The mineral, not They are cornered the prophet",
     "enumeration": "4"
    },
-   "solution": "MICA"
+   "solution": "MICA",
+   "annotationWithheld": {
+    "why": "Held as 'The mineral, not They are cornered the prophet': the words 'They are cornered' have strayed in from 6 down.",
+    "clue": "The mineral, not They are cornered the prophet"
+   }
   },
   {
    "number": 2,
@@ -88,7 +136,32 @@
     "text": "Soothe",
     "enumeration": "4"
    },
-   "solution": "LULL"
+   "solution": "LULL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soothe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Soothe",
+       "at": 0,
+       "note": "a plain definition: to calm or quieten, as a parent does with a fretful baby"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A baby calmed by a soft song is sent towards sleep, so both verbs mean to quieten gently."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -102,7 +175,49 @@
     "text": "What Friday left, and where he left it, in Asia",
     "enumeration": "9"
    },
-   "solution": "SAMARKAND"
+   "solution": "SAMARKAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Asia",
+      "at": 40,
+      "note": "the definition only says where the place is"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "where",
+       "at": 22,
+       "note": "where gives a location, so one thing is found lying inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "he left it",
+       "at": 28,
+       "gives": "SAND",
+       "note": "the footprint Robinson Crusoe found was on the beach, in the sand"
+      },
+      {
+       "words": "What Friday left",
+       "at": 0,
+       "gives": "AMARK",
+       "note": "Friday's footprint in Robinson Crusoe is a mark, with its article"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Crusoe's companion Friday abandons some possession on an Asian shore.",
+     "definitionFit": "The ancient Silk Road city lies in Uzbekistan, in the middle of the continent."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 4,
@@ -115,6 +230,32 @@
    "clue": {
     "text": "Successor of 16 across",
     "enumeration": "6"
+   },
+   "solution": "ELISHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Successor of 16 across",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Successor of 16 across",
+       "at": 0,
+       "note": "the two lights name Old Testament prophets, and this one took up the other's mantle"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In the Second Book of Kings this prophet inherits the mantle of the one carried to heaven in a whirlwind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -129,7 +270,32 @@
     "text": "Cleft in three",
     "enumeration": "6"
    },
-   "solution": "TRIFID"
+   "solution": "TRIFID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cleft in three",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cleft in three",
+       "at": 0,
+       "note": "a plain definition: split part of the way down into a trio of lobes, as some leaves are"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Botanists use this Latin-based adjective for a leaf split into a trio of lobes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -142,6 +308,11 @@
    "clue": {
     "text": "They are cornered before they can soothe come into action",
     "enumeration": "5"
+   },
+   "solution": "ROOKS",
+   "annotationWithheld": {
+    "why": "Held as 'They are cornered before they can soothe come into action': 'soothe' has strayed in from 2 down, so the clue as held is garbled.",
+    "clue": "They are cornered before they can soothe come into action"
    }
   },
   {
@@ -156,7 +327,31 @@
     "text": "Alf get sole (anag.)",
     "enumeration": "10"
    },
-   "solution": "FLAGEOLETS"
+   "solution": "FLAGEOLETS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 14,
+       "note": "the standard abbreviation telling the solver to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Alf get sole",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -170,7 +365,11 @@
     "text": "It takes effect in it, in Asia",
     "enumeration": "10"
    },
-   "solution": "DECLENSION"
+   "solution": "DECLENSION",
+   "annotationWithheld": {
+    "why": "Held as 'It takes effect in it, in Asia': the end is lost and 'it, in Asia' belongs to 3 down; the missing words (perhaps about grammatical cases) cannot be recovered.",
+    "clue": "It takes effect in it, in Asia"
+   }
   },
   {
    "number": 9,
@@ -183,6 +382,33 @@
    "clue": {
     "text": "A land to hail",
     "enumeration": "8"
+   },
+   "solution": "COLUMBIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A land to hail",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A land to hail",
+       "at": 0,
+       "note": "hail is the first word of an old American patriotic song, followed by the country's poetic name"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "'Hail, Columbia' is an American patriotic song, its second word a poetic name for the United States."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hail"
+    }
    }
   },
   {
@@ -197,7 +423,48 @@
     "text": "It's this that makes 1 down so confused",
     "enumeration": "6"
    },
-   "solution": "MOSAIC"
+   "solution": "MOSAIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's this that makes 1 down so confused",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "confused",
+       "at": 31,
+       "note": "confused means muddled, so the letters it points at are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "1 down",
+       "at": 21,
+       "gives": "MICA",
+       "note": "the solution at 1 down, a mineral that splits into thin sheets"
+      },
+      {
+       "words": "so",
+       "at": 28,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Some unnamed thing is baffling whoever or whatever is at 1 down.",
+     "definitionFit": "'This' is the word itself, the jumble that results; a pattern of small mixed pieces suits the muddle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "so"
+    }
+   }
   },
   {
    "number": 11,
@@ -210,6 +477,11 @@
    "clue": {
     "text": "Dr. Spooner said he had a dutiful across",
     "enumeration": "5"
+   },
+   "solution": "BREAM",
+   "annotationWithheld": {
+    "why": "Held as 'Dr. Spooner said he had a dutiful across': 'across' has strayed in from 4 down and the word it replaced is missing.",
+    "clue": "Dr. Spooner said he had a dutiful across"
    }
   },
   {
@@ -223,6 +495,34 @@
    "clue": {
     "text": "His occupation is not without its drawbacks",
     "enumeration": "6"
+   },
+   "solution": "ARCHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His occupation is not without its drawbacks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His occupation is not without its drawbacks",
+       "at": 0,
+       "note": "take drawbacks as the physical act of drawing something back, here a string"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A bowman has to draw back the string for every arrow he shoots."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drawbacks"
+    }
    }
   },
   {
@@ -237,7 +537,44 @@
     "text": "One of the controlled materials, it would seem",
     "enumeration": "5"
    },
-   "solution": "SUEDE"
+   "solution": "SUEDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the controlled materials, it would seem",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SUEDE",
+     "indicators": [
+      {
+       "text": "it would seem",
+       "at": 33,
+       "note": "only an apparent likeness is claimed, so a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "controlled",
+       "at": 11,
+       "gives": "SWAYED",
+       "note": "to control people's opinions is to sway them, so controlled is swayed"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Some fabric appears to be rationed or restricted by the government.",
+     "definitionFit": "The soft napped leather is a material for shoes and gloves."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "controlled"
+    }
+   }
   },
   {
    "number": 14,
@@ -251,7 +588,34 @@
     "text": "Miss Austen exerts her influence",
     "enumeration": "10"
    },
-   "solution": "PERSUASION"
+   "solution": "PERSUASION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Miss Austen exerts her influence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Miss Austen exerts her influence",
+       "at": 0,
+       "note": "the novelist's work and the act of talking someone round share one word"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Jane Austen's last completed novel has this title, and influencing people by argument is what the word means."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "influence"
+    }
+   }
   },
   {
    "number": 15,
@@ -265,7 +629,31 @@
     "text": "I drive Evan (anag.)",
     "enumeration": "10"
    },
-   "solution": "VIVANDIERE"
+   "solution": "VIVANDIERE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 14,
+       "note": "the standard abbreviation telling the solver to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I drive Evan",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -279,7 +667,32 @@
     "text": "Predecessor of 4 down",
     "enumeration": "6"
    },
-   "solution": "ELIJAH"
+   "solution": "ELIJAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Predecessor of 4 down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Predecessor of 4 down",
+       "at": 0,
+       "note": "the two lights name Old Testament prophets, and this one came first"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The prophet taken up in a chariot of fire passed his mantle to his disciple."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -293,7 +706,26 @@
     "text": "Don Quixote did",
     "enumeration": "8"
    },
-   "solution": "SAWMILLS"
+   "solution": "SAWMILLS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SAW MILLS",
+     "parts": [
+      {
+       "words": "Don Quixote did",
+       "at": 0,
+       "note": "Cervantes's knight caught sight of windmills, which he took for giants"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 18,
@@ -304,8 +736,36 @@
    },
    "length": 9,
    "clue": {
-    "text": "Not, as one might suppose, a matter of buying and sell",
+    "text": "Not, as one might suppose, a matter of buying and selling",
     "enumeration": "9"
+   },
+   "solution": "MARQUETRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not, as one might suppose, a matter of buying and selling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not, as one might suppose, a matter of buying and selling",
+       "at": 0,
+       "note": "the word sounds as if it were to do with markets, but it is a woodworking craft"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The word sounds like market trade, yet it means decorative inlay of wood veneers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "buying"
+    }
    }
   },
   {
@@ -320,7 +780,11 @@
     "text": "No ace in the her influence",
     "enumeration": "5"
    },
-   "solution": "OCEAN"
+   "solution": "OCEAN",
+   "annotationWithheld": {
+    "why": "Held as 'No ace in the her influence': an anagram of NO ACE, but 'her influence' has strayed in from 14 down and the definition and indicator are missing.",
+    "clue": "No ace in the her influence"
+   }
   },
   {
    "number": 20,
@@ -334,7 +798,11 @@
     "text": "Fruit containing disorder two fish",
     "enumeration": "8"
    },
-   "solution": "SHADDOCK"
+   "solution": "SHADDOCK",
+   "annotationWithheld": {
+    "why": "Held as 'Fruit containing disorder two fish': 'disorder' has strayed in, apparently from 1 across, and the two fish (SHAD and HADDOCK) overlap.",
+    "clue": "Fruit containing disorder two fish"
+   }
   },
   {
    "number": 21,
@@ -348,7 +816,32 @@
     "text": "One is asked periodically to bear it in mind",
     "enumeration": "6"
    },
-   "solution": "GROTTO"
+   "solution": "GROTTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One is asked periodically to bear it in mind",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One is asked periodically to bear it in mind",
+       "at": 0,
+       "note": "recalls the yearly cry of London children, who built little oyster-shell shrines and begged passers-by for pennies"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "'Please remember the grotto' was the cry of London children begging each year beside their oyster-shell shrines."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 22,
@@ -362,7 +855,34 @@
     "text": "Smiles",
     "enumeration": "6"
    },
-   "solution": "SAMUEL"
+   "solution": "SAMUEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Smiles",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Smiles",
+       "at": 0,
+       "note": "a surname, that of the Victorian author of Self-Help"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Victorian who wrote Self-Help had this first name before his cheerful surname."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Smiles"
+    }
+   }
   },
   {
    "number": 23,
@@ -376,7 +896,33 @@
     "text": "Long range",
     "enumeration": "5"
    },
-   "solution": "ANDES"
+   "solution": "ANDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Long range",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Long range",
+       "at": 0,
+       "note": "not the reach of a gun but a very extended chain of mountains"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The South American mountains form the longest chain on land."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "range"
+    }
+   }
   },
   {
    "number": 24,
@@ -390,7 +936,11 @@
     "text": "One of Charon's suitably",
     "enumeration": "5"
    },
-   "solution": "SCULL"
+   "solution": "SCULL",
+   "annotationWithheld": {
+    "why": "Held as 'One of Charon's suitably': the noun after Charon's is missing and 'suitably' has no job, so the clue is garbled.",
+    "clue": "One of Charon's suitably"
+   }
   },
   {
    "number": 25,
@@ -401,8 +951,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "Something one has fused to reckon with",
+    "text": "Something one has used to reckon with",
     "enumeration": "6"
+   },
+   "solution": "ABACUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something one has used to reckon with",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Something one has used to reckon with",
+       "at": 0,
+       "note": "reckon in the sense of doing sums, so this is an aid to counting"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The frame of sliding beads is an ancient aid to arithmetic."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "reckon"
+    }
    }
   },
   {
@@ -417,7 +994,11 @@
     "text": "Took punishment",
     "enumeration": "4"
    },
-   "solution": "TOKO"
+   "solution": "TOKO",
+   "annotationWithheld": {
+    "why": "Held as 'Took punishment': TOKO is slang for punishment and an anagram of 'Took', but nothing signals the anagram unless 'punishment' is both indicator and definition.",
+    "clue": "Took punishment"
+   }
   },
   {
    "number": 27,
@@ -430,6 +1011,11 @@
    "clue": {
     "text": "Extremes of 15 down",
     "enumeration": "4"
+   },
+   "solution": "VERE",
+   "annotationWithheld": {
+    "why": "Held as 'Extremes of 15 down': VERE is V plus ERE from the ends of VIVANDIERE, but the clue does not say how many letters and has no definition; the answer is not confirmed.",
+    "clue": "Extremes of 15 down"
    }
   },
   {
@@ -444,7 +1030,11 @@
     "text": "Not in the best of not",
     "enumeration": "6"
    },
-   "solution": "IREFUL"
+   "solution": "IREFUL",
+   "annotationWithheld": {
+    "why": "Held as 'Not in the best of not': the last word is wrong (the sense needs something like 'tempers') and the printed word cannot be recovered.",
+    "clue": "Not in the best of not"
+   }
   },
   {
    "number": 29,
@@ -457,6 +1047,34 @@
    "clue": {
     "text": "Push and go is what this calls for",
     "enumeration": "8"
+   },
+   "solution": "PUNTPOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Push and go is what this calls for",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Push and go is what this calls for",
+       "at": 0,
+       "note": "not energy of character but a literal shove against a river bed to move a flat boat"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A boatman shoves it against the river bed and the flat-bottomed boat moves off."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Push"
+    }
    }
   },
   {
@@ -471,7 +1089,11 @@
     "text": "Should be con it would seem constant up to a point",
     "enumeration": "6"
    },
-   "solution": "NEEDLE"
+   "solution": "NEEDLE",
+   "annotationWithheld": {
+    "why": "Held as 'Should be con it would seem constant up to a point': two lines are run together, with 'it would seem' strayed in from 13 across.",
+    "clue": "Should be con it would seem constant up to a point"
+   }
   },
   {
    "number": 31,
@@ -485,7 +1107,41 @@
     "text": "Earth in ampler measure for an arm",
     "enumeration": "8"
    },
-   "solution": "CLAYMORE"
+   "solution": "CLAYMORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an arm",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Earth",
+       "at": 0,
+       "gives": "CLAY",
+       "note": "heavy sticky earth is clay"
+      },
+      {
+       "words": "ampler measure",
+       "at": 9,
+       "gives": "MORE",
+       "note": "an ampler measure is a larger amount, more"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bigger helping of soil is prescribed for somebody's limb.",
+     "definitionFit": "The Scottish Highlander's great two-edged sword is a weapon, the other sense of the word."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "arm"
+    }
+   }
   }
  ]
 }
