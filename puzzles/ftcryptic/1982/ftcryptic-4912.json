@@ -15,8 +15,59 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "29 entries, 52 crossings, 0 conflicts, agrees with the 16 answers the paper printed",
+  "printed": {
+   "1-across": "STITCH",
+   "1-down": "SHARP",
+   "2-down": "INSTILL",
+   "3-down": "CHARLOTTE",
+   "4-across": "BARROW",
+   "5-down": "ABOIL",
+   "6-down": "REPULSE",
+   "8-across": "MARSHAL",
+   "9-across": "COMPORT",
+   "10-down": "EVOCATION",
+   "11-across": "SPLITLEVEL",
+   "12-across": "LAWN",
+   "13-across": "PILOT",
+   "14-across": "COCKEYED",
+   "22-down": "NASTY",
+   "26-across": "CHEERY"
+  },
+  "looked": {
+   "13-down": {
+    "answer": "PROMENADE",
+    "sure": 98,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "NOVEL",
+    "sure": 99,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "BELT",
+    "sure": 95,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "SHORTENING",
+    "sure": 99,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "SLING",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +81,30 @@
     "text": "What surgeons do after operating for pain",
     "enumeration": "6"
    },
-   "solution": "STITCH"
+   "solution": "STITCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What surgeons do after operating",
+      "at": 0,
+      "meaning": "they close the wound by sewing it up with thread"
+     },
+     {
+      "text": "pain",
+      "at": 37,
+      "meaning": "a sudden sharp ache in the side, as a runner gets"
+     }
+    ],
+    "explanation": {
+     "surface": "Doctors treat a patient's pain once the operation is over.",
+     "walkthrough": "'for' only joins the two meanings: the sewing-up, and the pain runners get in the side.",
+     "definitionFit": "Surgeons sew up the wound when they finish, and a runner's sudden side-ache goes by the same name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pain"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +118,30 @@
     "text": "Cutting a little too high",
     "enumeration": "5"
    },
-   "solution": "SHARP"
+   "solution": "SHARP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cutting",
+      "at": 0,
+      "meaning": "with a keen edge, like a razor"
+     },
+     {
+      "text": "a little too high",
+      "at": 8,
+      "meaning": "in music, slightly above the right pitch"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone trims something at slightly the wrong height.",
+     "walkthrough": "'high' is about musical pitch, not height.",
+     "definitionFit": "A keen blade is so described, and so is a singer slightly above the right pitch."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "high"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +155,41 @@
     "text": "Drop in at home as before",
     "enumeration": "7"
    },
-   "solution": "INSTILL"
+   "solution": "INSTILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drop in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "at home",
+       "at": 8,
+       "gives": "IN",
+       "note": "someone who is in is at home"
+      },
+      {
+       "words": "as before",
+       "at": 16,
+       "gives": "STILL",
+       "note": "still means now as before"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An invitation to call at the house, as you used to.",
+     "walkthrough": "'Drop in' suggests a casual visit, but it means to put in drop by drop.",
+     "definitionFit": "Its Latin root means putting in drop by drop, as with medicine for the eyes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Drop"
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +203,54 @@
     "text": "Fruit tart to scorch; many take note",
     "enumeration": "9"
    },
-   "solution": "CHARLOTTE"
+   "solution": "CHARLOTTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruit tart",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "take",
+       "at": 27,
+       "note": "to take something is to have it added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to scorch",
+       "at": 11,
+       "gives": "CHAR",
+       "note": "to char is to scorch or blacken with heat"
+      },
+      {
+       "words": "many",
+       "at": 22,
+       "gives": "LOT",
+       "note": "a lot is a large number"
+      },
+      {
+       "words": "note",
+       "at": 32,
+       "gives": "TE",
+       "note": "te is the seventh note of the sol-fa scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dessert is about to be burnt, and plenty of people notice.",
+     "walkthrough": "'take note' looks like one phrase, but 'take' adds on the musical note TE.",
+     "definitionFit": "The pudding is stewed apple or other fruit baked in a case of bread or sponge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 4,
@@ -86,7 +264,41 @@
     "text": "To preclude a brawl could be grave",
     "enumeration": "6"
    },
-   "solution": "BARROW"
+   "solution": "BARROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "grave",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "To preclude",
+       "at": 0,
+       "gives": "BAR",
+       "note": "to bar something is to preclude or rule it out"
+      },
+      {
+       "words": "a brawl",
+       "at": 12,
+       "gives": "ROW",
+       "note": "a row is a noisy quarrel or brawl"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stopping a fight from breaking out might be a serious matter.",
+     "walkthrough": "'grave' reads as 'serious', but it is a burial place.",
+     "definitionFit": "An ancient burial mound is heaped up over the dead."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "grave"
+    }
+   }
   },
   {
    "number": 5,
@@ -100,7 +312,47 @@
     "text": "Sailor with fuel could be cooking",
     "enumeration": "5"
    },
-   "solution": "ABOIL"
+   "solution": "ABOIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cooking",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 7,
+       "note": "one part is joined to the next, side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sailor",
+       "at": 0,
+       "gives": "AB",
+       "note": "AB is the abbreviation for able-bodied seaman"
+      },
+      {
+       "words": "fuel",
+       "at": 12,
+       "gives": "OIL",
+       "note": "oil is a fuel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman who has something to burn might be making dinner.",
+     "walkthrough": "AB, an able-bodied seaman, is a Royal Navy rank.",
+     "definitionFit": "A pot bubbling away on the stove is in this state."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -114,7 +366,41 @@
     "text": "Check concerning the heartbeat",
     "enumeration": "7"
    },
-   "solution": "REPULSE"
+   "solution": "REPULSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Check",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "concerning",
+       "at": 6,
+       "gives": "RE",
+       "note": "re means concerning or about"
+      },
+      {
+       "words": "the heartbeat",
+       "at": 17,
+       "gives": "PULSE",
+       "note": "the pulse is the beat of the heart felt at the wrist"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doctor makes an examination of a patient's heart.",
+     "walkthrough": "'Check' looks like a medical test, but it means to halt an advance.",
+     "definitionFit": "To drive back an attacking force is to halt it in its tracks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Check"
+    }
+   }
   },
   {
    "number": 7,
@@ -133,6 +419,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WORMWHEEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Power transmitter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a grovelling creature",
+       "at": 22,
+       "gives": "WORM",
+       "note": "a worm crawls on the ground, and is also a name for an abject person"
+      },
+      {
+       "words": "to turn",
+       "at": 44,
+       "gives": "WHEEL",
+       "note": "to wheel is to turn round"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some device lets a servile animal rotate.",
+     "walkthrough": "The worm turning is proverbial, but here the two halves are simply put side by side.",
+     "definitionFit": "This toothed gear meshes with a screw-threaded shaft and passes on its drive."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "transmitter"
+    }
    }
   },
   {
@@ -147,7 +468,43 @@
     "text": "Arrange in order that sounds warlike",
     "enumeration": "7"
    },
-   "solution": "MARSHAL"
+   "solution": "MARSHAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arrange in order",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "MARSHAL",
+     "indicators": [
+      {
+       "text": "sounds",
+       "at": 22,
+       "note": "what matters is how a word is heard, not how it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "warlike",
+       "at": 29,
+       "gives": "MARTIAL",
+       "note": "martial means warlike or to do with war"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Give a command to line up, one with a belligerent ring to it.",
+     "walkthrough": "'order that sounds warlike' suggests a military command, but 'in order' belongs with 'Arrange'.",
+     "definitionFit": "To set troops, facts or thoughts in proper array, as one does one's arguments."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 9,
@@ -161,7 +518,30 @@
     "text": "Agree with manner of activity",
     "enumeration": "7"
    },
-   "solution": "COMPORT"
+   "solution": "COMPORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Agree",
+      "at": 0,
+      "meaning": "to be in accord, usually followed by 'with'"
+     },
+     {
+      "text": "manner of activity",
+      "at": 11,
+      "meaning": "an old noun for the way someone behaves"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone approves of the way a thing is being done.",
+     "walkthrough": "'with' seems to follow 'Agree', but it joins two meanings. The noun is archaic; the verb, for behaving oneself, is the familiar relative.",
+     "definitionFit": "As a verb it means to accord or suit; as an old noun it means bearing or behaviour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "with"
+    }
+   }
   },
   {
    "number": 10,
@@ -175,7 +555,48 @@
     "text": "A calling for work from the east",
     "enumeration": "9"
    },
-   "solution": "EVOCATION"
+   "solution": "EVOCATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A calling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 19,
+       "note": "this part comes out of another, which therefore stands at the start"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the east",
+       "at": 24,
+       "gives": "E",
+       "note": "E is the abbreviation for east"
+      },
+      {
+       "words": "work",
+       "at": 14,
+       "gives": "VOCATION",
+       "note": "a vocation is one's work or career"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone feels summoned to a job in the Orient.",
+     "walkthrough": "'calling' hints at a vocation, which is really 'work'; the definition is a summoning up.",
+     "definitionFit": "Summoning up a spirit or a memory, from the Latin for calling out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "calling"
+    }
+   }
   },
   {
    "number": 11,
@@ -195,7 +616,41 @@
      }
     ]
    },
-   "solution": "SPLITLEVEL"
+   "solution": "SPLITLEVEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a type of house",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Break",
+       "at": 0,
+       "gives": "SPLIT",
+       "note": "to split something is to break it apart"
+      },
+      {
+       "words": "even",
+       "at": 6,
+       "gives": "LEVEL",
+       "note": "level means even or flat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone manages to make neither profit nor loss on a property.",
+     "walkthrough": "'Break even' is the money phrase, but the two words must be taken separately.",
+     "definitionFit": "Such a home has floors at staggered heights, joined by short flights of stairs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "even"
+    }
+   }
   },
   {
    "number": 12,
@@ -209,7 +664,29 @@
     "text": "Fabric seen in many gardens",
     "enumeration": "4"
    },
-   "solution": "LAWN"
+   "solution": "LAWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fabric",
+      "at": 0,
+      "meaning": "a fine linen or cotton cloth, used for bishops' sleeves"
+     },
+     {
+      "text": "seen in many gardens",
+      "at": 7,
+      "meaning": "a stretch of mown grass"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The fabric is fine linen or cotton, a less familiar sense than the mown grass.",
+     "definitionFit": "The same word names a fine linen cloth and the mown grass outside a house."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fabric"
+    }
+   }
   },
   {
    "number": 13,
@@ -223,7 +700,46 @@
     "text": "Type of light I put In bed",
     "enumeration": "5"
    },
-   "solution": "PILOT"
+   "solution": "PILOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Type of light",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put In",
+       "at": 16,
+       "note": "one part is placed within another, so it sits inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bed",
+       "at": 23,
+       "gives": "PLOT",
+       "note": "a bed in a garden is a plot of ground"
+      },
+      {
+       "words": "I",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone fits a particular lamp at their bedside.",
+     "walkthrough": "The bed is in a garden, not a bedroom; 'put In' places I inside it.",
+     "definitionFit": "The small flame kept burning in a gas boiler to ignite the main jets."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bed"
+    }
+   }
   },
   {
    "number": 13,
@@ -236,6 +752,33 @@
    "clue": {
     "text": "Walk on the sea-front",
     "enumeration": "9"
+   },
+   "solution": "PROMENADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Walk on the sea-front",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Walk on the sea-front",
+       "at": 0,
+       "note": "'Walk' can be a noun, the paved path beside a beach, or a verb, to stroll along it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Walk' may be the path or the stroll taken along it: the same word does for both.",
+     "definitionFit": "British seaside resorts have this paved path along the beach, and to stroll there is the same word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Walk"
+    }
    }
   },
   {
@@ -250,7 +793,36 @@
     "text": "Looking like a bird awry",
     "enumeration": "8"
    },
-   "solution": "COCKEYED"
+   "solution": "COCKEYED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "awry",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "COCK EYED",
+     "parts": [
+      {
+       "words": "Looking like a bird",
+       "at": 0,
+       "note": "describes someone with the eyes of a rooster, so looking as it looks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone appears a bit like a bird, and not quite right.",
+     "walkthrough": "'Looking' seems to mean 'appearing', but it is about having a bird's eyes to look with.",
+     "definitionFit": "Something crooked or askew, like a hat set at a slant, is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Looking"
+    }
+   }
   },
   {
    "number": 15,
@@ -269,6 +841,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "CANETRASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it used to be sugar",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Beat",
+       "at": 0,
+       "gives": "CANE",
+       "note": "to cane is to beat with a stick"
+      },
+      {
+       "words": "rubbish",
+       "at": 5,
+       "gives": "TRASH",
+       "note": "trash is rubbish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to pound some waste that was once sweet.",
+     "walkthrough": "'Beat' looks like an order to pound the rubbish, but it stands for CANE.",
+     "definitionFit": "The leaves and crushed stalks left over once the sweet juice has been extracted, often burnt as fuel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Beat"
+    }
    }
   },
   {
@@ -288,6 +895,56 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "LOVENEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a trysting place",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Left",
+       "at": 0,
+       "gives": "L"
+      },
+      {
+       "words": "cooker",
+       "at": 5,
+       "gives": "OVEN",
+       "note": "an oven cooks food"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wrongly",
+         "at": 16,
+         "note": "done in the wrong way, so the letters are out of their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "set",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone abandoned a badly adjusted stove where lovers meet.",
+     "walkthrough": "'Left' looks like a verb but is just L; 'wrongly' rearranges SET into EST.",
+     "definitionFit": "Lovers use such a hideaway for their secret meetings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Left"
+    }
    }
   },
   {
@@ -301,6 +958,41 @@
    "clue": {
     "text": "Withdraw additional little weight",
     "enumeration": "7"
+   },
+   "solution": "EXTRACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Withdraw",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "additional",
+       "at": 9,
+       "gives": "EXTRA",
+       "note": "extra means additional"
+      },
+      {
+       "words": "little weight",
+       "at": 20,
+       "gives": "CT",
+       "note": "ct is the abbreviation for carat, a small weight used for gems"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes away a small weight that was added.",
+     "walkthrough": "'little weight' is the carat, about a fifth of a gram, shortened to CT.",
+     "definitionFit": "To pull something out, as a dentist does a tooth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "weight"
+    }
    }
   },
   {
@@ -314,6 +1006,29 @@
    "clue": {
     "text": "An original book",
     "enumeration": "5"
+   },
+   "solution": "NOVEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "original",
+      "at": 3,
+      "meaning": "new and fresh, unlike anything before"
+     },
+     {
+      "text": "book",
+      "at": 12,
+      "meaning": "a long work of fiction"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'original' seems to describe the book, but each word defines the answer separately.",
+     "definitionFit": "An idea that is fresh and new is so described, and so is a long work of fiction."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "original"
+    }
    }
   },
   {
@@ -327,6 +1042,48 @@
    "clue": {
     "text": "Painting vehicle on top of ditch",
     "enumeration": "7"
+   },
+   "solution": "VANDYKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Painting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on top of",
+       "at": 17,
+       "note": "in a down entry, one part stands above the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vehicle",
+       "at": 9,
+       "gives": "VAN",
+       "note": "a van is a vehicle"
+      },
+      {
+       "words": "ditch",
+       "at": 27,
+       "gives": "DYKE",
+       "note": "a dyke can be a ditch as well as a bank"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artwork shows a car perched above a trench.",
+     "walkthrough": "'on top of' works literally because this is a down clue. 'Painting' is a work named after its artist, not the act.",
+     "definitionFit": "A picture by the Flemish master of Charles I's court is known by the artist's name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Painting"
+    }
    }
   },
   {
@@ -340,6 +1097,29 @@
    "clue": {
     "text": "Thrash a supporter",
     "enumeration": "4"
+   },
+   "solution": "BELT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thrash",
+      "at": 0,
+      "meaning": "to hit hard, as with a strap"
+     },
+     {
+      "text": "a supporter",
+      "at": 7,
+      "meaning": "a strap that holds up trousers"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The supporter is no football fan: it holds up trousers.",
+     "definitionFit": "To hit someone hard, or the strap round the waist that keeps trousers up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "supporter"
+    }
    }
   },
   {
@@ -353,6 +1133,30 @@
    "clue": {
     "text": "Fat, but is reducing",
     "enumeration": "10"
+   },
+   "solution": "SHORTENING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fat",
+      "at": 0,
+      "meaning": "a noun: lard or butter used to make pastry crumbly"
+     },
+     {
+      "text": "reducing",
+      "at": 12,
+      "meaning": "cutting down in length"
+     }
+    ],
+    "explanation": {
+     "surface": "An overweight person is managing to slim.",
+     "walkthrough": "'Fat' describes a dieter on the surface, but it is a noun: the lard that goes into pastry.",
+     "definitionFit": "Cooks rub this lard or butter into pastry; taking up a hem makes a skirt less long."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fat"
+    }
    }
   },
   {
@@ -366,6 +1170,31 @@
    "clue": {
     "text": "Arm supporter with old missile projector",
     "enumeration": "5"
+   },
+   "solution": "SLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arm supporter",
+      "at": 0,
+      "meaning": "a bandage hung from the neck for a broken limb"
+     },
+     {
+      "text": "old missile projector",
+      "at": 19,
+      "meaning": "the strap David used to hurl a stone at Goliath"
+     }
+    ],
+    "explanation": {
+     "surface": "Give a follower an antique weapon to fight with.",
+     "walkthrough": "'Arm' looks like a verb, to equip with weapons, but it is the broken limb.",
+     "definitionFit": "A broken limb rests in this bandage, and David felled Goliath with a stone from another kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Arm"
+    }
    }
   },
   {
@@ -380,7 +1209,48 @@
     "text": "Unpleasant, in point of fact, around the street",
     "enumeration": "5"
    },
-   "solution": "PASTY"
+   "solution": "NASTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unpleasant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 30,
+       "note": "one part goes on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in point of fact",
+       "at": 12,
+       "gives": "NAY",
+       "note": "nay can mean 'indeed, or rather', as in 'large, nay, huge'"
+      },
+      {
+       "words": "the street",
+       "at": 37,
+       "gives": "ST",
+       "note": "ST is the abbreviation for street"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is, to be honest, not very nice in the neighbourhood.",
+     "walkthrough": "'in point of fact' is the old sense of NAY that strengthens a statement rather than denying it; 'around' is the container.",
+     "definitionFit": "A horrid smell or a spiteful remark is described by either word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "around"
+    }
+   }
   },
   {
    "number": 23,
@@ -393,6 +1263,47 @@
    "clue": {
     "text": "Knight-errant or boy in agony",
     "enumeration": "7"
+   },
+   "solution": "PALADIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Knight-errant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "one part is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "agony",
+       "at": 24,
+       "gives": "PAIN",
+       "note": "pain is suffering or agony"
+      },
+      {
+       "words": "boy",
+       "at": 17,
+       "gives": "LAD",
+       "note": "a lad is a boy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is it a wandering knight, or a youngster in torment?",
+     "walkthrough": "'or' offers a false choice: it only joins the definition to the wordplay. 'in' is the container.",
+     "definitionFit": "Charlemagne's twelve peers were the first of these; the word came to cover any wandering champion."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -406,6 +1317,57 @@
    "clue": {
     "text": "Company split by bad plays and dance",
     "enumeration": "7"
+   },
+   "solution": "CALYPSO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dance",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "split by",
+       "at": 8,
+       "note": "something divided has another thing between its parts"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Company",
+       "at": 0,
+       "gives": "CO"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "bad",
+         "at": 17,
+         "note": "in a poor state, so the letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "plays",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A theatre troupe falls out over poor drama and ballet.",
+     "walkthrough": "The theatre setting is a disguise: 'plays' is raw letters that 'bad' turns into ALYPS, and 'split by' is the container.",
+     "definitionFit": "The Trinidadian song, with its syncopated rhythm, is also danced to."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Company"
+    }
    }
   },
   {
@@ -419,6 +1381,48 @@
    "clue": {
     "text": "Article in storey could be fodder",
     "enumeration": "6"
+   },
+   "solution": "EATAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fodder",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "one part is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "storey",
+       "at": 11,
+       "gives": "ETAGE",
+       "note": "étage is French for a floor of a building"
+      },
+      {
+       "words": "Article",
+       "at": 0,
+       "gives": "A",
+       "note": "A is the indefinite article"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something lying on one floor of a building might be animal feed.",
+     "walkthrough": "The storey is French, though nothing in the clue says so; 'in' puts A inside ETAGE.",
+     "definitionFit": "A dialect word for grass that livestock graze, especially the growth after hay is cut."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Article"
+    }
    }
   },
   {
@@ -433,7 +1437,47 @@
     "text": "Church with weird following is in good spirits",
     "enumeration": "6"
    },
-   "solution": "CHEERY"
+   "solution": "CHEERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in good spirits",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 18,
+       "note": "something that follows comes after, so this part goes second"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Church",
+       "at": 0,
+       "gives": "CH"
+      },
+      {
+       "words": "weird",
+       "at": 12,
+       "gives": "EERY",
+       "note": "eery, a variant of eerie, means weird"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A congregation of oddballs is having a happy time.",
+     "walkthrough": "'following' looks like a noun, a band of devotees, but it only gives the order of the parts. 'Eery' is the less common spelling.",
+     "definitionFit": "Someone happy and full of bright humour is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "following"
+    }
+   }
   }
  ]
 }
