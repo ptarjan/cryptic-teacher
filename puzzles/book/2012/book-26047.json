@@ -26,6 +26,10 @@
   "date": "2026-10-11",
   "check": "28 entries, 56 crossings, 0 conflicts",
   "officialKey": "never",
+  "reopened": {
+   "14-down": "LEFTHANDED",
+   "25-across": "MICROSCOPE"
+  },
   "looked": {
    "2-down": {
     "answer": "AVER",
@@ -50,7 +54,8 @@
    "14-down": {
     "answer": "LEFTHANDER",
     "sure": 88,
-    "flag": true
+    "flag": true,
+    "now": "LEFTHANDER"
    },
    "16-across": {
     "answer": "GATE",
@@ -75,7 +80,8 @@
    "25-across": {
     "answer": "MICROSCOPY",
     "sure": 95,
-    "flag": true
+    "flag": true,
+    "now": "MICROSCOPY"
    },
    "27-down": {
     "answer": "CHOP",
@@ -831,24 +837,51 @@
      }
     ]
    },
-   "solution": "LEFTHANDED",
+   "solution": "LEFTHANDER",
    "annotation": {
     "definitions": [
      {
-      "text": "Sinister",
-      "at": 0,
-      "meaning": "first meaning: sinister is Latin for left, the heraldic term for the left side"
-     },
-     {
-      "text": "chap deserted the wife and shacked up?",
-      "at": 9,
-      "meaning": "second meaning: a ... marriage is an irregular or morganatic union, and the man has left the wife for it"
+      "text": "Sinister chap",
+      "at": 0
      }
     ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "deserted",
+       "at": 14,
+       "gives": "LEFT",
+       "note": "to have deserted someone is to have walked out, so left"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "shacked up",
+         "at": 36,
+         "note": "to be shacked up is to be housed, so one piece is given lodging by another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the wife",
+         "at": 23,
+         "gives": "HER",
+         "note": "a man speaking of the wife may simply say her"
+        },
+        {
+         "words": "and",
+         "at": 32
+        }
+       ]
+      }
+     ]
+    },
     "explanation": {
-     "surface": "A shady man walked out on his wife to live with someone else.",
-     "walkthrough": "'Sinister' reads as menacing, but here it is its Latin root, left. The second half plays on 'left' (deserted) and 'handed' (given in marriage) for an informal union.",
-     "definitionFit": "Sinister originally meant on the left side, so it is an old synonym for left-handed; a left-handed marriage is an irregular one."
+     "surface": "A nasty piece of work walks out on his spouse and moves in with someone else.",
+     "walkthrough": "'Sinister' looks like a judgement on the man's morals, but it has its Latin sense. 'Shacked up' is the container signal.",
+     "definitionFit": "Sinister is Latin for 'on the left', so the man favours that side when he writes or bowls."
     },
     "features": {
      "answerInScene": false,
@@ -1355,27 +1388,59 @@
     "text": "Seeing Little and Large in road, credit impersonation",
     "enumeration": "10"
    },
-   "solution": "MICROSCOPE",
+   "solution": "MICROSCOPY",
    "annotation": {
     "definitions": [
      {
-      "text": "Seeing Little and Large",
+      "text": "Seeing Little",
       "at": 0
      }
     ],
     "wordplay": {
-     "op": "cryptic",
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "in says that one piece sits within the others"
+      }
+     ],
      "parts": [
       {
-       "words": "Seeing Little and Large in road, credit impersonation",
-       "note": "surface reading: the British comedy double act of Syd Little and Eddie Large; setter's reading: an instrument that lets you see something little as if it were large; the rest of the clue as printed; its wordplay has not been worked out"
+       "op": "charade",
+       "parts": [
+        {
+         "words": "road",
+         "at": 27,
+         "gives": "MI",
+         "note": "the M1 is the motorway from London to Leeds, its figure 1 read as the letter I"
+        },
+        {
+         "words": "credit",
+         "at": 33,
+         "gives": "CR",
+         "note": "CR is the bookkeeping abbreviation for credit"
+        },
+        {
+         "words": "impersonation",
+         "at": 40,
+         "gives": "COPY",
+         "note": "an impersonation is a copy of somebody else"
+        }
+       ]
+      },
+      {
+       "words": "Large",
+       "at": 18,
+       "gives": "OS",
+       "note": "OS is the clothing-label abbreviation for outsize, very large"
       }
      ]
     },
     "explanation": {
-     "surface": "A fan spots the comedy duo Little and Large on the road doing their impression act.",
-     "walkthrough": "Little and Large were a British TV comedy double act of the 1970s and 80s. The rest of the clue reads as wordplay that has not been fully worked out.",
-     "definitionFit": "A microscope magnifies tiny objects, so the viewer sees little things enlarged."
+     "surface": "Someone spots the comedy duo Little and Large in the street and admires an impression.",
+     "walkthrough": "Syd Little and Eddie Large were a British television double act, Large being the impressionist. The clue splits them: Little ends the definition and Large starts the wordplay.",
+     "definitionFit": "It is the practice of viewing tiny things, the little ones, through magnifying lenses."
     },
     "features": {
      "answerInScene": false,
