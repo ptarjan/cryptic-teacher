@@ -1227,49 +1227,68 @@
      "op": "charade",
      "indicators": [
       {
-       "text": "blocked by",
-       "note": "being blocked by something means it stands in front, so a leads the road"
+       "text": "on",
+       "at": 12,
+       "note": "in an across clue, a piece on another is joined to its end"
       }
      ],
      "parts": [
       {
-       "words": "a",
-       "note": "taken as written"
-      },
-      {
-       "words": "A",
-       "note": "taken as written"
-      },
-      {
-       "words": "road",
-       "gives": "RD",
-       "note": "RD is the abbreviation for road"
+       "op": "container",
+       "indicators": [
+        {
+         "text": "blocked by",
+         "at": 22,
+         "note": "something blocked has an obstacle lodged within it, so one part sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "A",
+           "at": 15
+          },
+          {
+           "words": "road",
+           "at": 17,
+           "gives": "RD"
+          }
+         ]
+        },
+        {
+         "words": "a",
+         "at": 33
+        }
+       ]
       },
       {
        "op": "reversal",
        "indicators": [
         {
          "text": "to port",
-         "note": "port is the left side of a ship, so in an across clue the word runs leftwards"
+         "at": 4,
+         "note": "port is the left side of a ship, so letters run leftwards"
         }
        ],
        "parts": [
         {
          "words": "Run",
+         "at": 0,
          "gives": "FLOW",
-         "note": "to run like water is to flow"
+         "note": "to flow is to run, as a liquid does"
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "Heading left along an A road and finding the way obstructed by a strange animal.",
-     "walkthrough": "'On' puts the reversed run after the road. An A road is a British main road.",
-     "definitionFit": "The aardwolf is a hyena-like African mammal that feeds on termites, resembling a small striped dog."
+     "surface": "A jog to the harbour meets an animal standing in the way.",
+     "definitionFit": "An African relative of the hyena that looks like a small striped canine and eats termites."
     },
     "features": {
-     "answerInScene": true,
+     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "port"
     }
