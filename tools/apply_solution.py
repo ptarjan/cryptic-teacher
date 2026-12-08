@@ -783,6 +783,25 @@ def print_view(pid):
     print((here.parent / made).read_text(encoding="utf-8"), end="", flush=True)
 
 
+def read_fill(text):
+    """A fill file's entries: a JSON object, or one `1-across|ANSWER|definition` line each. The
+    lines are what runs kept building with an inline `python3 -c` dict comprehension, which the
+    shell guard refuses as brace expansion (82 sessions, 12-07 window)."""
+    try:
+        return json.loads(text)
+    except ValueError:
+        pass
+    fill = {}
+    for n, line in enumerate(text.splitlines(), 1):
+        if not line.strip():
+            continue
+        parts = line.split("|", 2)
+        if len(parts) != 3 or not parts[0].strip():
+            raise SystemExit(f"--fill line {n} is neither JSON nor `1-across|ANSWER|definition`: {line[:60]!r}")
+        fill[parts[0].strip()] = {"answer": parts[1].strip(), "definition": parts[2].strip()}
+    return fill
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -805,7 +824,10 @@ def main():
                     help="for a run that annotates next: --no-reindex, then print the copy it annotates")
     args = ap.parse_args()
 
-    fill = json.loads(Path(args.fill).read_text(encoding="utf-8"))
+    raw_fill = Path(args.fill).read_text(encoding="utf-8")
+    fill = read_fill(raw_fill)
+    if isinstance(fill, dict) and not raw_fill.lstrip().startswith("{"):
+        Path(args.fill).write_text(json.dumps(fill, indent=0, ensure_ascii=False), encoding="utf-8")  # one format on disk
     if not isinstance(fill, dict):
         raise SystemExit('--fill must be a JSON object of entry id -> '
                          '{"answer": ..., "definition": ...}')

@@ -451,6 +451,9 @@ def write_view(path):
         view["source"] = {"retrievedFrom": puzzle["source"]["retrievedFrom"]}
     # A run that started on the whole puzzle stays on it; one that started on
     # the missing clues keeps that list.
+    allowed = [f for f in style_profile.CLUE_FLAGS if style_profile.of(puzzle).allows_flag(f)]
+    if allowed:
+        view["flagsAllowed"] = allowed      # annotate_prompt.md: no key, no wordplayOnly
     started = current_view(path)
     only = None if started is not None and "annotateOnly" not in started else \
         to_write(puzzle, (started or {}).get("annotateOnly"))
@@ -1468,6 +1471,34 @@ def mend_wordplay_only(path, pending):
     return changed
 
 
+FEATURE_KEYS = ("features", "explanation", "misdirectedWord", "joke", "answerInScene", "aptDefinition",
+                "surface", "walkthrough", "definitionFit")
+
+
+def mend_flag_features(pending):
+    """Give `"features": {}` to a clue written in the model's shape that carries `wordplayOnly` or
+    `definedByPreamble` and none of the explanation or feature keys; the entry ids changed. The
+    prompt says such a clue has no `definitionFit` to write, so the run writes only the flag, `wp`
+    and `notes`, and no `explanation` means no `features` block: "N clue(s) missing features" was
+    576 of 580 clues in 424 first checks (12-07 window). `{}` is "no flag set", which
+    annotation.from_model completes with answerInScene and aptDefinition false, as it does for any
+    written clue."""
+    try:
+        ann = json.loads(pending.read_text(encoding="utf-8"))
+    except (ValueError, OSError):
+        return []
+    changed = []
+    for eid, a in (ann.items() if isinstance(ann, dict) else ()):
+        if (isinstance(a, dict) and annotation.is_model(a) and a.get("wp")
+                and (a.get("wordplayOnly") is True or a.get("definedByPreamble") is True)
+                and not any(k in a for k in FEATURE_KEYS)):
+            a["features"] = {}
+            changed.append(eid)
+    if changed:
+        write_pending(pending, ann)
+    return changed
+
+
 def mend_refused_flag(path, pending):
     """Drop a per-clue flag (style_profile.CLUE_FLAGS) the puzzle's style profile refuses ("wordplayOnly
     is not allowed for <source>") from each clue written in the model's shape that also has a `def`;
@@ -1970,6 +2001,10 @@ def main(argv):
         if wpo:
             print(f"clues with no `def` whose wordplay covers every clue word, flagged "
                   f"wordplayOnly in {pending.name}: {', '.join(wpo)}\n")
+        ff = mend_flag_features(pending)
+        if ff:
+            print(f"flagged clues with no features block, given an empty one (no flag set) in "
+                  f"{pending.name}: {', '.join(ff)}\n")
         rf = mend_refused_flag(path, pending)
         if rf:
             print(f"clues with a `def` and a flag this source's style profile refuses, the flag "

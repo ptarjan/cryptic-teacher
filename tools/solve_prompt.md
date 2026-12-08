@@ -15,10 +15,12 @@ no search script of your own or multiprocessing.
 
 ## Output
 
-With the Write tool (not a heredoc), write JSON to your task's path mapping
-each entry id to its answer and definition, verbatim from the clue:
+With the Write tool (no heredoc, no `python3 -c`), write to your task's path one line per
+entry, its answer and definition verbatim from the clue:
 
-    {"1-across": {"answer": "POPULAR FRONT", "definition": "Left-wing alliance"}, ...}
+    1-across|POPULAR FRONT|Left-wing alliance
+
+(JSON, `{"1-across": {"answer": ..., "definition": ...}}`, also works.)
 
 In a misplaced-definition special the definition is the clue word defining its own
 entry, wherever it stands.

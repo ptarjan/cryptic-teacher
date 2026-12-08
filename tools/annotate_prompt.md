@@ -168,7 +168,9 @@ A note keyed by a word `wp` does not write (a joining "with", "by", "company") i
   puzzle's `preambleGrants` (what its preamble allows, and to which clues) says `noDefinition`. A puzzle
   file with no `preamble` still takes the flag for such a clue (never a made-up `def`): the
   check then says the puzzle is held for its preamble; end the run, do not search or withdraw.
-- **Wordplay only** (old Times clues such as "Charles X" = CHAS + TEN): no defining word at
+- **Wordplay only** (old Times clues such as "Charles X" = CHAS + TEN), only when your puzzle file
+  has `"flagsAllowed": ["wordplayOnly"]`; any other puzzle's clue always has a defining word at
+  one end, so find it and never set the flag (278 first checks refused it). No defining word at
   all, the wordplay alone giving the answer: no `def`, set `"wordplayOnly": true`. Refused if you
   give a `def` or any clue word is not a leaf or indicator (no link words); else find the `def`.
   Without the flag a clue with no `def` fails ("missing annotation field 'definitions'"). Such a clue
