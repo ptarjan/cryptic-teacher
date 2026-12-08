@@ -16,8 +16,46 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "29 entries, 54 crossings, 0 conflicts",
+  "looked": {
+   "5-down": {
+    "answer": "PUTONESFOOTDOWN",
+    "sure": 98,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "DISCOUNT",
+    "sure": 99,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "HIGHNOON",
+    "sure": 99,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "SANDFLEA",
+    "sure": 95,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "TELLTALE",
+    "sure": 97,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "IVORYTOWER",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +68,70 @@
    "clue": {
     "text": "Approves penny off initially standard rate",
     "enumeration": "6"
+   },
+   "solution": "ASSESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rate",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "off",
+         "at": 15,
+         "note": "something that is off has been taken away, so letters are removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Approves",
+         "at": 0,
+         "gives": "PASSES",
+         "note": "to approve a bill or a candidate is to pass it, so approves means passes"
+        },
+        {
+         "words": "penny",
+         "at": 9,
+         "gives": "P",
+         "note": "P is the abbreviation for a penny in British money"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 19,
+         "note": "initially means at the start, so only an opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "standard",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone agrees to a tax cut of a penny on the basic rate.",
+     "walkthrough": "'Standard rate' is the British basic band of tax, but the phrase splits: 'off' removes the penny, 'initially' picks from 'standard', and 'rate' is a verb.",
+     "definitionFit": "To rate something is to judge its value or quality, as an examiner does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rate"
+    }
    }
   },
   {
@@ -43,6 +145,57 @@
    "clue": {
     "text": "Almost overwhelm one Indian mystic",
     "enumeration": "5"
+   },
+   "solution": "SWAMI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indian mystic",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Almost",
+         "at": 0,
+         "note": "almost means not quite complete, so a final letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "overwhelm",
+         "at": 7,
+         "gives": "SWAMP",
+         "note": "to swamp someone, with work say, is to overwhelm them"
+        },
+        {
+         "gives": "P"
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 17,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holy man from India nearly gets crushed.",
+     "walkthrough": "'One Indian mystic' reads as a unit, but 'one' belongs to the wordplay; 'Almost' drops the P from SWAMP.",
+     "definitionFit": "It is the title of a Hindu religious teacher."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
    }
   },
   {
@@ -56,6 +209,39 @@
    "clue": {
     "text": "Creature chewed up the mar row",
     "enumeration": "9"
+   },
+   "solution": "EARTHWORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Creature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "chewed up",
+       "at": 9,
+       "note": "something chewed up is mangled, so the letters are broken up and rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the mar row",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An animal has eaten a vegetable in the garden.",
+     "definitionFit": "It is a burrowing animal of the soil."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -69,6 +255,54 @@
    "clue": {
     "text": "Part dry rot is shown up",
     "enumeration": "6"
+   },
+   "solution": "SECTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "dry",
+       "at": 5,
+       "gives": "SEC",
+       "note": "sec is the French word for dry, used of wine"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "is shown up",
+         "at": 13,
+         "note": "in a down clue, up means written from bottom to top, so letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rot",
+         "at": 9,
+         "gives": "ROT",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some fungal decay in a house's timbers has been exposed.",
+     "walkthrough": "'Dry rot' looks like one thing, but the pair splits: 'dry' is the wine-label word, and 'is shown up' acts on 'rot' alone.",
+     "definitionFit": "A division of a circle, an economy or a city is a portion of the whole."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dry"
+    }
    }
   },
   {
@@ -82,6 +316,11 @@
    "clue": {
     "text": "Treatment that should im.",
     "enumeration": "8"
+   },
+   "solution": "PEDICURE",
+   "annotationWithheld": {
+    "why": "The clue as held, 'Treatment that should im.', is cut short: the words after 'im' (perhaps 'improve ...') are missing, and they carry the cryptic half.",
+    "clue": "Treatment that should im."
    }
   },
   {
@@ -93,7 +332,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "Act decisively on the rend",
+    "text": "Act decisively on the road",
     "enumeration": "3,4,4,4",
     "separators": [
      {
@@ -109,6 +348,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PUTONESFOOTDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Act decisively on the road",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Act decisively on the road",
+       "at": 0,
+       "note": "being firm with someone, and what a driver does to the accelerator pedal to go faster"
+      }
+     ]
+    },
+    "spelling": "PUT ONE'S FOOT DOWN",
+    "explanation": {
+     "definitionFit": "The idiom means to be firm, and in Britain a driver who does it presses the accelerator."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -122,6 +389,29 @@
    "clue": {
     "text": "Take no notice of rebate",
     "enumeration": "8"
+   },
+   "solution": "DISCOUNT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take no notice of",
+      "at": 0,
+      "meaning": "to disregard something, such as a rumour, as not worth considering"
+     },
+     {
+      "text": "rebate",
+      "at": 18,
+      "meaning": "a reduction in the price to be paid"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone ignores the money they are offered back.",
+     "definitionFit": "Disregarding a theory and reducing a price share this word, verb for the first and noun for the second."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -135,6 +425,49 @@
    "clue": {
     "text": "Beg key for entering jail",
     "enumeration": "5"
+   },
+   "solution": "CADGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beg",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "for entering",
+       "at": 8,
+       "note": "entering means going inside, so one piece goes into another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "jail",
+       "at": 21,
+       "gives": "CAGE",
+       "note": "a cage is a place of confinement, or slang for a prison"
+      },
+      {
+       "words": "key",
+       "at": 4,
+       "gives": "D",
+       "note": "D is one of the keys in music"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone pleads for the means to unlock a prison.",
+     "walkthrough": "The 'key' opens no door: it is a musical key, and 'for entering' puts it inside CAGE.",
+     "definitionFit": "To scrounge something, such as a cigarette, is to ask for it as a gift."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "key"
+    }
    }
   },
   {
@@ -148,6 +481,41 @@
    "clue": {
     "text": "Puritan revolution he leads",
     "enumeration": "9"
+   },
+   "solution": "ROUNDHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Puritan",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "revolution",
+       "at": 8,
+       "gives": "ROUND",
+       "note": "a round is a circuit or complete turn"
+      },
+      {
+       "words": "he leads",
+       "at": 19,
+       "gives": "HEAD",
+       "note": "the person who leads is the head, the one in charge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strict Protestant is at the front of an uprising.",
+     "definitionFit": "Parliament's supporters in the English Civil War, many of them Puritans, got this nickname from their cropped hair."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "revolution"
+    }
    }
   },
   {
@@ -161,6 +529,39 @@
    "clue": {
     "text": "Makes brace fit as ordered",
     "enumeration": "10"
+   },
+   "solution": "FABRICATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Makes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "ordered",
+       "at": 19,
+       "note": "to order things is to arrange them, so the letters are put in a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "brace fit as",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A craftsman adjusts a brace so that it fits to the customer's instructions.",
+     "definitionFit": "To construct or manufacture something, such as a metal part, is to fabricate it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -174,6 +575,49 @@
    "clue": {
     "text": "Smudge first letter in name",
     "enumeration": "4"
+   },
+   "solution": "DAUB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Smudge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "one piece is placed within another, as a thing sits in a box"
+      }
+     ],
+     "parts": [
+      {
+       "words": "name",
+       "at": 23,
+       "gives": "DUB",
+       "note": "to dub someone is to give them a name or nickname"
+      },
+      {
+       "words": "first letter",
+       "at": 7,
+       "gives": "A",
+       "note": "A is the first letter of the alphabet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The opening letter of a written name has been blotted.",
+     "walkthrough": "'First letter in name' suggests N, but the first letter is the alphabet's, and 'in' puts it inside a verb meaning to name.",
+     "definitionFit": "A smear of paint or mud roughly applied is both of these, as noun or verb."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "name"
+    }
    }
   },
   {
@@ -193,6 +637,29 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HIGHNOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Western",
+      "at": 0,
+      "meaning": "a cowboy film, here the 1952 one starring Gary Cooper"
+     },
+     {
+      "text": "time",
+      "at": 8,
+      "meaning": "the middle of the day, twelve o'clock exactly"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The 1952 Gary Cooper film is a classic Western, and the same phrase names midday."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Western"
+    }
    }
   },
   {
@@ -206,6 +673,40 @@
    "clue": {
     "text": "Carry things too far during celebration",
     "enumeration": "6"
+   },
+   "solution": "OVERDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Carry things too far",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "during",
+       "at": 21,
+       "gives": "OVER",
+       "note": "over can mean during, as in over the weekend"
+      },
+      {
+       "words": "celebration",
+       "at": 28,
+       "gives": "DO",
+       "note": "a do is an informal British word for a party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Party guests let their behaviour get out of hand.",
+     "definitionFit": "Going to excess, as with exercise or flattery, is carrying it further than is sensible."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -219,6 +720,61 @@
    "clue": {
     "text": "Runs into lout returning for game",
     "enumeration": "4"
+   },
+   "solution": "FARO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "game",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 5,
+       "note": "into shows that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returning",
+         "at": 15,
+         "note": "returning means coming back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lout",
+         "at": 10,
+         "gives": "OAF",
+         "note": "an oaf is a clumsy, uncouth person"
+        }
+       ]
+      },
+      {
+       "words": "Runs",
+       "at": 0,
+       "gives": "R",
+       "note": "R is the cricket abbreviation for runs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone on the way to a match bumps into a hooligan coming back for it.",
+     "walkthrough": "'Runs' reads as a verb but is the cricket abbreviation; 'returning' turns OAF to FAO, and 'into' puts the R inside.",
+     "definitionFit": "A gambling card game in which players bet on the order cards are dealt, once popular in the Wild West."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Runs"
+    }
    }
   },
   {
@@ -242,6 +798,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ALLATONCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unexpectedly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 25,
+       "note": "out can mean dislocated or wrong, so the letters are out of their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "clean a lot",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone suddenly decides to clear away a great deal of stuff.",
+     "walkthrough": "'Unexpectedly' wants to be the anagram signal; it is the definition, and 'out' does the mixing.",
+     "definitionFit": "Something that happens suddenly, without warning, comes like this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Unexpectedly"
+    }
    }
   },
   {
@@ -261,6 +852,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SANDFLEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grain hopper?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Grain hopper?",
+       "at": 0,
+       "note": "not a funnel for cereal: think of tiny grains on a beach, and of a small creature that jumps among them"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a tiny jumping creature of the beach, so it hops among the grains."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hopper"
+    }
    }
   },
   {
@@ -274,6 +893,40 @@
    "clue": {
     "text": "View debts as not serious",
     "enumeration": "9"
+   },
+   "solution": "FACETIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not serious",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "View",
+       "at": 0,
+       "gives": "FACET",
+       "note": "a facet is one aspect or view of a subject"
+      },
+      {
+       "words": "debts",
+       "at": 5,
+       "gives": "IOUS",
+       "note": "IOUs are written promises to pay money, so they stand for debts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes a relaxed attitude to the money they owe.",
+     "definitionFit": "Such a remark is flippant, joking when it should be grave."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -287,6 +940,48 @@
    "clue": {
     "text": "Divine with the addition of a sweet herb",
     "enumeration": "8"
+   },
+   "solution": "ANGELICA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sweet herb",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with the addition of",
+       "at": 7,
+       "note": "an addition is something put on the end, so another piece follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Divine",
+       "at": 0,
+       "gives": "ANGELIC",
+       "note": "angelic means heavenly or divinely good"
+      },
+      {
+       "words": "a",
+       "at": 28,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dish becomes heavenly once a fragrant plant is added.",
+     "walkthrough": "'A' looks like part of the herb's description, but it is the letter that 'with the addition of' supplies.",
+     "definitionFit": "Its stems are candied to decorate cakes, hence sweet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "a"
+    }
    }
   },
   {
@@ -300,6 +995,42 @@
    "clue": {
     "text": "Bird is brightly coloured duck",
     "enumeration": "8"
+   },
+   "solution": "FLAMINGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "brightly coloured",
+       "at": 8,
+       "gives": "FLAMING",
+       "note": "flaming describes vivid, fiery colours, as in flaming red"
+      },
+      {
+       "words": "duck",
+       "at": 26,
+       "gives": "O",
+       "note": "a duck is a score of nought in cricket, written as O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A birdwatcher identifies a duck with vivid plumage.",
+     "walkthrough": "The 'duck' is no bird: it is a batsman's score of nothing in cricket.",
+     "definitionFit": "It is a long-legged pink wading bird."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "duck"
+    }
    }
   },
   {
@@ -313,6 +1044,54 @@
    "clue": {
     "text": "Note fuss over musical ending",
     "enumeration": "4"
+   },
+   "solution": "CODA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "musical ending",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Note",
+       "at": 0,
+       "gives": "C",
+       "note": "C is one of the notes of the musical scale"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "over",
+         "at": 10,
+         "note": "over can mean turned over, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fuss",
+         "at": 5,
+         "gives": "ADO",
+         "note": "ado means fuss or bother, as in Much Ado About Nothing"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Observe the bother caused by how a stage show finishes.",
+     "walkthrough": "'Note' looks like an instruction to observe, but it is a musical one; 'over' acts on the fuss alone.",
+     "definitionFit": "It is the concluding passage of a piece of music."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Note"
+    }
    }
   },
   {
@@ -324,8 +1103,44 @@
    },
    "length": 6,
    "clue": {
-    "text": "Quiet film noter",
+    "text": "Quiet film actor",
     "enumeration": "6"
+   },
+   "solution": "PLAYER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "actor",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Quiet",
+       "at": 0,
+       "gives": "P",
+       "note": "P stands for piano, the musical instruction to play softly"
+      },
+      {
+       "words": "film",
+       "at": 6,
+       "gives": "LAYER",
+       "note": "a film of oil or dust is a thin layer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A star of silent cinema.",
+     "walkthrough": "'Film' wants to be the cinema; it is a thin coating.",
+     "definitionFit": "It is an old word for a stage performer, as in Shakespeare."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "film"
+    }
    }
   },
   {
@@ -339,6 +1154,48 @@
    "clue": {
     "text": "Sure to be second on board",
     "enumeration": "6"
+   },
+   "solution": "STABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 18,
+       "note": "on shows that one piece is set next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "second",
+       "at": 11,
+       "gives": "S",
+       "note": "S is the abbreviation for a second of time"
+      },
+      {
+       "words": "board",
+       "at": 21,
+       "gives": "TABLE",
+       "note": "a board is a table, as in bed and board or the festive board"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is certain to be the next person to get on the ship.",
+     "definitionFit": "Something firmly fixed and dependable, such as a sure footing, is steady."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "board"
+    }
    }
   },
   {
@@ -352,6 +1209,49 @@
    "clue": {
     "text": "The French will break strike to complain",
     "enumeration": "5"
+   },
+   "solution": "BLEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "complain",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "will break",
+       "at": 11,
+       "note": "to break something is to split it open, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "strike",
+       "at": 22,
+       "gives": "BAT",
+       "note": "to bat is to hit a ball, or strike it"
+      },
+      {
+       "words": "The French",
+       "at": 0,
+       "gives": "LE",
+       "note": "le is a French word for the"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People in France end their industrial action in order to grumble.",
+     "walkthrough": "The 'strike' looks like a walkout, but it is a hit with a ball in play, and 'will break' splits it.",
+     "definitionFit": "To moan in a feeble, whining way is to sound like a sheep."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "strike"
+    }
    }
   },
   {
@@ -365,6 +1265,28 @@
    "clue": {
     "text": "Revealing lie",
     "enumeration": "8"
+   },
+   "solution": "TELLTALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Revealing",
+      "at": 0,
+      "meaning": "giving something away, as a guilty sign does"
+     },
+     {
+      "text": "lie",
+      "at": 10,
+      "meaning": "to make up a story; read it as a verb, in two words"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A revealing sign gives the secret away, and split in two the same letters say to spin a false story."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -378,6 +1300,44 @@
    "clue": {
     "text": "City in which Charlie gets lost",
     "enumeration": "5"
+   },
+   "solution": "LIEGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "City",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in which",
+       "at": 5,
+       "note": "in points inside the words of the clue, where a run of letters is to be found"
+      },
+      {
+       "text": "lost",
+       "at": 27,
+       "note": "something lost has to be looked for, so the letters lie concealed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Charlie gets",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Charlie cannot find the way around a strange town.",
+     "definitionFit": "It is a large city in eastern Belgium."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -391,6 +1351,42 @@
    "clue": {
     "text": "Said to be against advance payment",
     "enumeration": "4"
+   },
+   "solution": "ANTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "advance payment",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ANTE",
+     "indicators": [
+      {
+       "text": "Said to be",
+       "at": 0,
+       "note": "said means spoken, so a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "against",
+       "at": 11,
+       "gives": "ANTI",
+       "note": "anti means opposed to, or against"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone reportedly disapproves of paying up front.",
+     "definitionFit": "It is the stake a poker player puts in before the cards are dealt."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -410,6 +1406,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "IVORYTOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Place that is out of this world",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Place that is out of this world",
+       "at": 0,
+       "note": "not in space: a retreat from the practical everyday world, where academics are said to live"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somewhere is so wonderful it hardly seems to be on Earth.",
+     "definitionFit": "It is a figurative retreat shut off from the realities of everyday life."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "world"
+    }
    }
   },
   {
@@ -423,6 +1447,40 @@
    "clue": {
     "text": "Soldiers work hard to gain control",
     "enumeration": "8"
+   },
+   "solution": "RESTRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "control",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Soldiers",
+       "at": 0,
+       "gives": "RE",
+       "note": "RE stands for the Royal Engineers, a corps of the British Army"
+      },
+      {
+       "words": "work hard to gain",
+       "at": 9,
+       "gives": "STRAIN",
+       "note": "to strain for something is to make a great effort to get it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Troops struggle to take command of a place.",
+     "definitionFit": "To hold someone or something back is to keep it in check."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -436,6 +1494,42 @@
    "clue": {
     "text": "Spots hesitation when getting piece of meat",
     "enumeration": "6"
+   },
+   "solution": "RASHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "piece of meat",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Spots",
+       "at": 0,
+       "gives": "RASH",
+       "note": "a rash is an outbreak of spots on the skin"
+      },
+      {
+       "words": "hesitation",
+       "at": 6,
+       "gives": "ER",
+       "note": "er is the sound of someone hesitating"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone notices a diner pausing before accepting a cut of meat.",
+     "walkthrough": "'Spots' reads as a verb meaning notices, but these are the spots on the skin.",
+     "definitionFit": "It is a thin slice of bacon."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Spots"
+    }
    }
   }
  ]
