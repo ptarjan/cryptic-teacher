@@ -223,8 +223,13 @@ def reopen(puzzle, ids, ran=None, force=False):
             del by_id[light]["solution"]
             # A hedged hint for the word being sent back explains nothing.
             by_id[light].pop("annotation", None)
-    return provenance.with_solution_detail(
-        puzzle, {**provenance.solution_detail(puzzle), "reopened": log})
+    detail = {**provenance.solution_detail(puzzle), "reopened": log}
+    # A model's partial solve holds its blank lights out of the solve queue
+    # (provenance.model_partial), and partial must list every blank: the next
+    # solve tries them all and lists afresh the ones it is refused for.
+    if "model" in detail:
+        detail.pop("partial", None)
+    return provenance.with_solution_detail(puzzle, detail)
 
 
 def main(argv):

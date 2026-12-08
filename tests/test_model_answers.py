@@ -150,6 +150,11 @@ bare = copy.deepcopy(again)
 for x in bare["entries"]:
     x.pop("annotation", None)
 check("the reopened grid passes provenance", not provenance.check(bare))
+# telegraph-14230: a model's partial list held only the light it left blank before the reopen.
+part = copy.deepcopy(ran)
+part["solutions"]["partial"] = [p_eid]
+check("reopening a model's partial solve drops its list, so every blank light is solved again",
+      "partial" not in R.reopen(part, [eid])["solutions"])
 refilled = copy.deepcopy(again)
 next(x for x in refilled["entries"] if entry_id(x) == eid)["solution"] = right
 check("an entry is reopened once only", R.reopenable(refilled) == [])
