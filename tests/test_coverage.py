@@ -248,8 +248,23 @@ assert cov.number_runs("nation", {258, 3503}, D(2026, 10, 12), weekly) == [(1, 3
 monthly = lambda s, n: {20000: D(2000, 1, 1), 270: D(2024, 2, 1), 290: D(2025, 10, 1)}.get(n)
 assert cov.number_runs("timesclub", {20000, 20279, 270, 290}, D(2026, 10, 1), monthly) == \
     [(20000, 20279), (270, 302)], "a renumbered series: the old run ends, the new one runs"
-assert cov.number_runs("metro", {9516}, D(2026, 10, 11), weekly) == [(9516, 10072)], \
-    "a day count: from the oldest puzzle any source holds (firstIssue) to today's, not from No 1"
+assert cov.number_runs("metro", {9516, 9520, 9521}, D(2026, 10, 11), weekly) == [(9516, 9516), (9520, 9520), (9521, 9521)], \
+    "no archive: the puzzles held are the ones known to exist, not every day since the first"
+led = cov.Ledger("metro", "numbers")
+led.exists = {n for a, b in cov.number_runs("metro", {9516, 9520}, D(2026, 10, 11), weekly) for n in range(a, b + 1)}
+led.filed = {9516, 9520}
+assert led.result()["missing"] == 0
+# The Nation's 1948-49 scans are two years of a weekly, not a running series carried on to today.
+runs = cov.number_runs("nationmag", {268, 336}, D(2026, 12, 8), weekly)
+assert runs == [(244, 348)] and 348 - 244 + 1 < 120, runs
+# A puzzle filed under another series (Canberra's reprint of a Times) is counted by that series.
+led = cov.Ledger("canberra", "x")
+led.filed = {"canberra-1", "canberra-2"}
+led.exists = {"canberra-3"}
+led.reprinted = {"canberra-2", "canberra-9"}
+assert led.result()["reprinted"] == 1
+import progress as _P
+assert _P.own({"exist": 10, "filed": 4, "reprinted": 3}) == [7, 1] and _P.own({"exist": 10, "filed": 4}) == [10, 4]
 # A printed daily's own numbering caps its print dates: Nos 10 and 13 on the
 # 1st and the 6th leave two puzzles for four missing days, so the two with
 # the least evidence (no source, then no crossword found) are not counted.

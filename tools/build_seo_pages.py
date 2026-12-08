@@ -2049,6 +2049,10 @@ STAGES = (("hinted", "Hinted"), ("solved", "Need hints"), ("filed", "Need answer
           ("queued", "Scans to read"), ("known", "Still to find"))
 CHART_DAYS = 45   # days of history /progress/ charts
 PACE_DAYS = 7     # the days a pace, and so every date, is measured over
+# Scans to read is dated only while the last RECENT_DAYS also shrank it: reading
+# runs in bursts (the reader is shared with other work), and a week's pace
+# averaged over a burst, or over a lull, dates the whole queue wrongly.
+RECENT_DAYS = 3
 
 
 def short_day(iso):
@@ -2078,7 +2082,10 @@ def waits(days, today):
             if any(c[progress.QUEUED] is not None for c in row.values())]
     out = [0]
     for i, n in enumerate(at_stages(progress.nested_totals(days[today]))[1:], 1):
-        fell = -(progress.rate([(d, c[i]) for d, c in hist], PACE_DAYS) or 0)
+        points = [(d, c[i]) for d, c in hist]
+        fell = -(progress.rate(points, PACE_DAYS) or 0)
+        if STAGES[i][0] == "queued" and -(progress.rate(points, RECENT_DAYS) or 0) < 1:
+            fell = 0   # not being read now: last week's pace says nothing
         out.append(0 if n <= 0 else n / fell if fell >= 1 else None)
     return out
 
@@ -2217,7 +2224,7 @@ def progress_page(idx, today=None, now=None):
             f"<h2>All {known:,} puzzles we know of</h2>",
             f'<div class="hbars">{stage_bar(counts)}</div>', stage_table(counts, wait, today),
             "<h2>By paper</h2>", paper_bars(days[today], set(listings(idx))),
-            f'<p class="muted small-note">As of {as_of}. Dates assume the last week\u2019s pace.</p>',
+            f'<p class="muted small-note">As of {as_of}. Dates assume the last week\u2019s pace; scans to read have one only while they are being read.</p>',
             f'<p class="s-cta"><a class="cta" href="{BASE}/">Pick a puzzle &rarr;</a></p>',
             "</main>"]
     return head(title, desc, canonical, ld(page_ld) + ld(breadcrumb_ld(crumbs))) \

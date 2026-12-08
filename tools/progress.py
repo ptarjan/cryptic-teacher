@@ -127,14 +127,23 @@ def index_counts(puzzles):
     return file_counts((p["series"], p.get("hasSolutions"), p.get("annotated")) for p in puzzles)
 
 
+def own(row):
+    """[known, acquired] of one series' saved ledger row, less the puzzles it
+    lists as filed under another series (the ledger's `reprinted`: a Canberra
+    Times puzzle that is the Times' own, a book's that is a Guardian's). The
+    series that holds the file counts it, so counting it here too would show
+    it as a puzzle still to find."""
+    gone = row.get("reprinted", 0)
+    return [row["exist"] - gone, row["filed"] - gone]
+
+
 def day_row(files, ledger, backlog=None):
     """One day's {series: [count per PHASES]}: files is file_counts(), ledger
     is a saved coverage ledger or None, backlog edition_backlog.counts()'s
     {series: [downloaded, queued]} or None."""
     led = (ledger or {}).get("series", {})
     backlog = backlog or {}
-    return {s: [led[s]["exist"] if s in led else None,
-                led[s]["filed"] if s in led else None,
+    return {s: [*(own(led[s]) if s in led else [None, None]),
                 *files.get(s, [0, 0, 0]),
                 *backlog.get(s, [None, None])]
             for s in sorted(files.keys() | led.keys() | backlog.keys())}

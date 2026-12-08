@@ -205,6 +205,15 @@ assert f"{want[1] + want[2]:,} of the {sum(want[:3]):,} puzzles on the site stil
 fall = {f"2026-10-0{i}": {"times": [200, None, 100, 50 + i * 10, 50, 150, 10 + i]} for i in (1, 2)}
 assert B.waits(fall, "2026-10-02") == [0, None, 3.0, None, 88.0], B.waits(fall, "2026-10-02")
 assert "{" not in html.split("<main", 1)[1].split("</main>")[0], "an unfilled placeholder"
+# Scans to read has a date only while the last RECENT_DAYS shrank it: a week's fall
+# followed by days that grew (the reader on other work) is "no date yet", while a
+# queue still falling is dated.
+def queue_days(sizes):
+    return {f"2026-12-0{i + 1}": {"times": [500, None, 100, 100 - n, 50, 300, n]} for i, n in enumerate(sizes)}
+stalled = queue_days([80, 70, 60, 50, 55, 60])
+assert B.waits(stalled, "2026-12-06")[3] is None, B.waits(stalled, "2026-12-06")
+reading = queue_days([80, 70, 60, 50, 40, 30])
+assert B.waits(reading, "2026-12-06")[3] == 3.0, B.waits(reading, "2026-12-06")
 
 # The live overlay (Paul 10-12: "The progress page should update more
 # regularly"): a deploy hours after tonight's row was recorded shows its own

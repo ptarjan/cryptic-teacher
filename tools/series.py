@@ -68,6 +68,10 @@ import re
 #   ledger counts it as existing up to here and no further (tools/coverage.py
 #   number_runs). A series without it is still running, so the ledger counts
 #   it up to the number today's paper is due to carry.
+# noArchive — the paper keeps no archive and every source has been swept, so
+#   only the puzzles we hold are known to exist: the ledger counts those and no
+#   unobtainable back catalogue (number_runs). Metro: its 481 earlier days
+#   are settled as unobtainable (memory cryptic-metro-archive-ceiling).
 # issuesPerWeek / knownIssue — the series prints this many numbers a week, and
 #   [number, "YYYY-MM-DD"] is the newest one we know the date of beyond our
 #   files (a blog's). The ledger counts forward from the later of that and the
@@ -152,6 +156,7 @@ SERIES = {
         # Wayback capture, 3 Apr 2025. No archive of Metro's printed puzzles
         # is known, so the ledger counts from here, not from 1999.
         "firstIssue": 9516,
+        "noArchive": True,
         # Until 2026-10-11 these were numberIsDate, ids metro-YYYYMMDD.
         "dateIdsUntil": "2026-10-11",
     },
@@ -193,6 +198,12 @@ SERIES = {
         "publisher": "The Nation",
         "bylined": True,
         "badge": "nation",
+        # The scans' weekly count: No 244 is 3 Jan 1948 (tools/nation_scans.py
+        # ANCHOR), and a weekly from there ends with 1949's last issue, No 348.
+        # Without these the ledger counted a running series, 1 to a No 4,133
+        # carried on weekly to today.
+        "firstIssue": 244,
+        "lastIssue": 348,
         "nameNote": "1948\u201349",
     },
     "globeandmail": {

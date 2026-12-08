@@ -241,6 +241,9 @@ class Ledger:
     def __init__(self, name, unit):
         self.name, self.unit = name, unit
         self.exists, self.filed = set(), set()
+        # The filed keys that are another series' puzzle filed there (reprinted_ids): they are
+        # in this ledger's exist and filed, and counted again by the series that holds them.
+        self.reprinted = set()
         self.claims = {}
         self.notes = []
 
@@ -264,7 +267,8 @@ class Ledger:
                          "sample": sorted(map(str, keys))[:3]})
         rows.sort(key=lambda r: (not r["actionable"], -r["puzzles"]))
         return {"unit": self.unit, "exist": len(self.exists), "filed": len(self.filed),
-                "missing": len(self.exists) - len(self.filed), "buckets": rows, "notes": self.notes}
+                "missing": len(self.exists) - len(self.filed),
+                "reprinted": len(self.reprinted & self.filed), "buckets": rows, "notes": self.notes}
 
 
 def jsonl(path):
@@ -650,6 +654,8 @@ def build(today=None):
         led = Ledger(s, "numbers")
         led.exists = {n for a, b in number_runs(s, held, today) for n in range(a, b + 1)}
         led.filed = held & led.exists
+        if series_meta.carries_reprints(s):
+            led.reprinted = {series_meta.parse_id(i)[1] for i in reprinted_ids(s)}
         for n, blog, cause in listed:
             if n in led.exists:
                 led.claim(n, blog, cause)
@@ -712,6 +718,8 @@ def number_runs(series, held, today, dated=number_date):
     (renumberedBelow) ended its old run at its highest held number there, and
     its newer run, from renumberedFrom, is the running one."""
     m = series_meta.meta(series)
+    if m.get("noArchive"):
+        return [(n, n) for n in sorted(held)]
     if m.get("numberIsDayCount"):
         return [(m.get("firstIssue", 1), max(series_meta.day_count_number(series, today), max(held, default=0)))]
     first = series_meta.first_number(series)
@@ -769,6 +777,7 @@ def trove():
     # A reprint filed as the London Times or Guardian puzzle it is counts too.
     led.filed = ({p.stem for p in (ROOT / "puzzles" / "canberra").glob("*/canberra-*.json")}
                  | reprinted_ids("canberra"))
+    led.reprinted = set(reprinted_ids("canberra"))
     read = set()
     dates = trove_dates()
     zones = file_trove_puzzles.zones_of(TROVE)
@@ -812,6 +821,8 @@ def books():
         est = {}
     reads = book_queue.reads()
     filed = collections.defaultdict(set)
+    led.reprinted = {f"{n // 1000}:{n % 1000}" for n in
+                     (series_meta.parse_id(i)[1] for i in reprinted_ids("book"))}
     for n in held_numbers("book"):
         filed[n // 1000].add(n % 1000)
     unmeasured, no_id = [], []

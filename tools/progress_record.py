@@ -314,7 +314,7 @@ def write_counts(today):
         return 75
     queue = guard_queue(backlog() or {}, progress.load(), today)
     led =ledger.get("series", {})
-    series = {s: [led[s]["exist"] if s in led else None, led[s]["filed"] if s in led else None,
+    series = {s: [*(progress.own(led[s]) if s in led else [None, None]),
                   *queue.get(s, [None, None])] for s in sorted(led.keys() | queue.keys())}
     COUNTS.write_text(json.dumps({"at": today, "series": series}, sort_keys=True, separators=(",", ":")) + "\n")
     print(f"{len(series)} series' counts for {today} saved")
