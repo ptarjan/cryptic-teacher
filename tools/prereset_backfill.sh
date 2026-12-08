@@ -485,7 +485,7 @@ PRERESET_LOG="${PRERESET_LOG:-}"
 PRERESET_LOG="${PRERESET_LOG/#\~/$HOME}"  # the plugin's env is not ~-expanded
 if [ -n "${HOUSEHOLD_ROOM:-}" ] && [ -x "$TRACK_JOB" ]; then
   "$TRACK_JOB" ${PRERESET_LOG:+--log "$PRERESET_LOG"} "$HOUSEHOLD_ROOM" "$$" "Hint burn" \
-    "grep -E '^(committed|rejected|--- (pool|paused))' '$RUN_LOG' | tail -1 | sed -e 's/^--- //' -e 's/ ---\$//' -e 's/, next .*//'" >/dev/null 2>&1 \
+    "python3 '$REPO/tools/burn_log.py' --progress '$RUN_LOG'" >/dev/null 2>&1 \
     || echo "track-job.sh failed (rc=$?); the burn runs without a status lane"
 fi
 

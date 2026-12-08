@@ -251,6 +251,11 @@ check(len(sent_h), 2, "real withdrawals still wake after holds (two classes: the
 wd = B.Log()
 sent_w = []
 wd.notify = sent_w.append
+check(B.card_progress(["committed Annotate ftcryptic-8696\n",
+                       "--- pool of 4: 3 in flight (2 running), 7481 queued, next a b ---\n"]),
+      {"done": 1, "total": 7485, "note": "2 at once"}, "card progress")
+
+
 def wdr(pid, t, why="1-down has no clean parse"):
     return wd.feed(f"  [{pid}] the run withdrew its own work, so nothing it wrote ships — {why}", T + t)
 wdr("sundaytimes-3479", 0, "held printed answer ABC is wrong")

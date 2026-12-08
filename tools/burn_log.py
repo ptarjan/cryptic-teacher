@@ -910,7 +910,30 @@ def replay(path, start=0, end=None, repo=None):
     return 0
 
 
+def card_progress(lines):
+    """The job card's progress, from this run's full output: the puzzles it committed, of those plus
+    what is still in flight or queued, and what it is doing now (the card cuts the note at 80)."""
+    done = left = 0
+    note = ""
+    for line in lines:
+        if line.startswith("committed "):
+            done += puzzles_in(line[len("committed "):].strip())
+        elif m := re.match(r"--- pool of \d+: (\d+) in flight \((\d+) running\), (\d+) queued", line):
+            left = int(m.group(1)) + int(m.group(3))
+            note = f"{m.group(2)} at once" if m.group(2) != "0" else ""
+        elif m := re.match(r"--- (paused: .*?)(?:; .*)? ---$", line.rstrip()):
+            note = m.group(1)[:80]
+    out = {"done": done, "total": done + left}
+    if note:
+        out["note"] = note
+    return out
+
+
 def main(argv):
+    if argv[1] == "--progress":
+        with open(argv[2], errors="replace") as f:
+            print(json.dumps(card_progress(f)))
+        return 0
     if argv[1] == "--replay":
         return replay(argv[2], int(argv[3]) if len(argv) > 3 else 0, int(argv[4]) if len(argv) > 4 else None,
                       argv[5] if len(argv) > 5 else None)
