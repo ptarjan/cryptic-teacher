@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-30",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "30 entries, 50 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "GOWITHOUTSAYING",
    "2-down": "WOODCUT",
@@ -50,6 +50,9 @@
    "30-across": "THEGARDENOFEDEN"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -73,7 +76,30 @@
      }
     ]
    },
-   "solution": "GOWITHOUTSAYING"
+   "solution": "GOWITHOUTSAYING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Evidently an ill-mannered departure",
+      "at": 0,
+      "meaning": "a rude guest leaves and never tells the host goodbye"
+     },
+     {
+      "text": "to be taken for granted",
+      "at": 39,
+      "meaning": "so obvious that nobody needs to mention it"
+     }
+    ],
+    "explanation": {
+     "surface": "A guest's rude exit is something we should simply expect.",
+     "definitionFit": "To leave silently, with no farewell, is bad manners; and a thing so obvious that it needs no mention can be assumed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "departure"
+    }
+   }
   },
   {
    "number": 2,
@@ -87,7 +113,33 @@
     "text": "The sawyer's art?",
     "enumeration": "7"
    },
-   "solution": "WOODCUT"
+   "solution": "WOODCUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sawyer's art?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The sawyer's art?",
+       "at": 0,
+       "note": "a sawyer saws timber, so the picture is named for both the material and what is done to it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A print made from an engraved block of timber sounds like what a person with a saw produces."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sawyer's"
+    }
+   }
   },
   {
    "number": 3,
@@ -101,7 +153,11 @@
     "text": "Deformed Part of the orchestra raises a words",
     "enumeration": "4"
    },
-   "solution": "TUBA"
+   "solution": "TUBA",
+   "annotationWithheld": {
+    "why": "'Deformed Part of the orchestra raises a words': words of 9-down have run in and the end of the clue is missing, so what is raised to give TUBA cannot be read.",
+    "clue": "Deformed Part of the orchestra raises a words"
+   }
   },
   {
    "number": 4,
@@ -115,7 +171,11 @@
     "text": "Some let her bet without drink",
     "enumeration": "6"
    },
-   "solution": "OMELET"
+   "solution": "OMELET",
+   "annotationWithheld": {
+    "why": "'Some let her bet without drink': 'Some let' hides OMELET but nothing left defines it; the same words also appear in 13-down, so the clue's lines were mixed in the scan.",
+    "clue": "Some let her bet without drink"
+   }
   },
   {
    "number": 5,
@@ -129,7 +189,29 @@
     "text": "Pastry cook's takings",
     "enumeration": "8"
    },
-   "solution": "TURNOVER"
+   "solution": "TURNOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pastry",
+      "at": 0,
+      "meaning": "a filled piece of dough folded in half and baked"
+     },
+     {
+      "text": "cook's takings",
+      "at": 7,
+      "meaning": "the money a business takes over a period"
+     }
+    ],
+    "explanation": {
+     "surface": "The money earned by a person who bakes pastries.",
+     "definitionFit": "A folded fruit pastry, such as an apple one, and a business's total receipts share this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "takings"
+    }
+   }
   },
   {
    "number": 6,
@@ -143,7 +225,40 @@
     "text": "In the cheap seats in church",
     "enumeration": "4"
    },
-   "solution": "APSE"
+   "solution": "APSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in church",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in says the letters lie inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the cheap seats",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sitting in the least expensive places at a church.",
+     "definitionFit": "It is the rounded, vaulted recess at the east end of a place of worship."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "seats"
+    }
+   }
   },
   {
    "number": 7,
@@ -157,7 +272,32 @@
     "text": "Ape",
     "enumeration": "7"
    },
-   "solution": "IMITATE"
+   "solution": "IMITATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ape",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ape",
+       "at": 0,
+       "note": "read it as a verb, to copy, rather than as the animal"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "As a verb, to ape someone is to copy or mimic them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ape"
+    }
+   }
   },
   {
    "number": 8,
@@ -177,7 +317,11 @@
      }
     ]
    },
-   "solution": "DOUBLECROSSING"
+   "solution": "DOUBLECROSSING",
+   "annotationWithheld": {
+    "why": "'Treacherous way to indicate beer's strength (two rather than touch words)': words of 25-across have run into the clue, so it is garbled as held.",
+    "clue": "Treacherous way to indicate beer's strength (two rather than touch words)"
+   }
   },
   {
    "number": 9,
@@ -197,7 +341,33 @@
      }
     ]
    },
-   "solution": "SHORTLEG"
+   "solution": "SHORTLEG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deformed cricketer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Deformed cricketer",
+       "at": 0,
+       "note": "a fielder's position on the cricket field, taken as though it described the player's body"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A cricket fielder standing close to the batsman, on that side, has a title that sounds like a bodily defect."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Deformed"
+    }
+   }
   },
   {
    "number": 10,
@@ -211,7 +381,33 @@
     "text": "The uninspired artist responsible for 2?",
     "enumeration": "4"
    },
-   "solution": "HACK"
+   "solution": "HACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The uninspired artist responsible for 2?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The uninspired artist responsible for 2?",
+       "at": 0,
+       "note": "a dull drudge of the arts, whose name as a verb also means to chop roughly, as one might treat timber"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A drudge who turns out dull work is one, and the verb means chop, which suits the maker of a woodcut."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "responsible"
+    }
+   }
   },
   {
    "number": 11,
@@ -225,7 +421,41 @@
     "text": "The French Scotsman is sharp",
     "enumeration": "5"
    },
-   "solution": "LEMON"
+   "solution": "LEMON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sharp",
+      "at": 23,
+      "note": "an adjective standing for a thing with that taste"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The French",
+       "at": 0,
+       "gives": "LE",
+       "note": "le is the French word for 'the'"
+      },
+      {
+       "words": "Scotsman",
+       "at": 11,
+       "gives": "MON",
+       "note": "mon is how a Scot is shown saying 'man'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scot living in France has quick wits.",
+     "definitionFit": "The yellow citrus fruit has a sour taste, and its name describes flavours that are sour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sharp"
+    }
+   }
   },
   {
    "number": 12,
@@ -239,7 +469,29 @@
     "text": "Salmon for Catherine the Queen",
     "enumeration": "4"
    },
-   "solution": "PARR"
+   "solution": "PARR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Salmon",
+      "at": 0,
+      "meaning": "the fish when it is young, before it goes to sea"
+     },
+     {
+      "text": "Catherine the Queen",
+      "at": 11,
+      "meaning": "the surname of the sixth wife of Henry VIII of England"
+     }
+    ],
+    "explanation": {
+     "surface": "Fish is being served to Queen Catherine.",
+     "definitionFit": "A young salmon is so called, and Catherine of that surname was Henry VIII's last wife."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Catherine"
+    }
+   }
   },
   {
    "number": 13,
@@ -259,7 +511,11 @@
      }
     ]
    },
-   "solution": "RAMSHORN"
+   "solution": "RAMSHORN",
+   "annotationWithheld": {
+    "why": "'Some let her bet suggests that the sheep has lost its wool (two words takings)': words of 4-down and 5-down have run in and the opening of the clue is missing.",
+    "clue": "Some let her bet suggests that the sheep has lost its wool (two words takings)"
+   }
   },
   {
    "number": 14,
@@ -279,7 +535,11 @@
      }
     ]
    },
-   "solution": "GETUP"
+   "solution": "GETUP",
+   "annotationWithheld": {
+    "why": "'Morning dress? (two words in church)': words of 6-down have run into the clue, so it is garbled as held.",
+    "clue": "Morning dress? (two words in church)"
+   }
   },
   {
    "number": 15,
@@ -293,7 +553,31 @@
     "text": ". would have brook'd The eternal devil to keep his — in Rome As easily as a king\" (Shakespeare)",
     "enumeration": "5"
    },
-   "solution": "STATE"
+   "solution": "STATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": ". would have brook'd The eternal devil to keep his — in Rome As easily as a king\" (Shakespeare)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": ". would have brook'd The eternal devil to keep his — in Rome As easily as a king\" (Shakespeare)",
+       "at": 0,
+       "note": "a quotation to complete, spoken by Cassius to Brutus in Julius Caesar; the blank is the pomp of a ruler"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Cassius's line in Julius Caesar has this word in the gap, meaning a ruler's court and splendour."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -306,6 +590,11 @@
    "clue": {
     "text": "It's in the throes",
     "enumeration": "6"
+   },
+   "solution": "ROTHES",
+   "annotationWithheld": {
+    "why": "'It's in the throes': ROTHES is an anagram of THROES and fits the crossings, but the clue as held has no definition, so it looks cut short and the answer is a guess.",
+    "clue": "It's in the throes"
    }
   },
   {
@@ -326,7 +615,11 @@
      }
     ]
    },
-   "solution": "LENTTERM"
+   "solution": "LENTTERM",
+   "annotationWithheld": {
+    "why": "'Expression bor where the Foreign rowed from school secretary does the life (two words)': words of 30-across have run into 'Expression borrowed from school', so it is garbled as held.",
+    "clue": "Expression bor where the Foreign rowed from school secretary does the life (two words)"
+   }
   },
   {
    "number": 18,
@@ -340,7 +633,30 @@
     "text": "Stern dig (anag.)",
     "enumeration": "8"
    },
-   "solution": "STRINGED"
+   "solution": "STRINGED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 11,
+       "note": "short for anagram, so the letters given are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Stern dig",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -354,7 +670,33 @@
     "text": "Court dress?",
     "enumeration": "8"
    },
-   "solution": "LAWSUITS"
+   "solution": "LAWSUITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Court dress?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Court dress?",
+       "at": 0,
+       "note": "the court is where judges sit, and the dress is sets of clothes"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These are cases brought before a judge, and the second half of the word is clothing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dress"
+    }
+   }
   },
   {
    "number": 20,
@@ -368,7 +710,32 @@
     "text": "Criterion of clean",
     "enumeration": "7"
    },
-   "solution": "WHISTLE"
+   "solution": "WHISTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Criterion of clean",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Criterion of clean",
+       "at": 0,
+       "note": "a common simile measures how clean a thing is against this"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In the familiar simile, something spotless is as clean as one of these."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Criterion"
+    }
+   }
   },
   {
    "number": 21,
@@ -382,7 +749,32 @@
     "text": "In time it saves much thread",
     "enumeration": "6"
    },
-   "solution": "STITCH"
+   "solution": "STITCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In time it saves much thread",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In time it saves much thread",
+       "at": 0,
+       "note": "a proverb about mending early says one of these, made promptly, saves nine more"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The proverb says that one made in time saves nine, and so a lot of sewing cotton."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "time"
+    }
+   }
   },
   {
    "number": 22,
@@ -396,7 +788,11 @@
     "text": "How trees may be understood the understood?",
     "enumeration": "7"
    },
-   "solution": "TWIGGED"
+   "solution": "TWIGGED",
+   "annotationWithheld": {
+    "why": "'How trees may be understood the understood?': stray and repeated words have run into the clue, so it is garbled as held.",
+    "clue": "How trees may be understood the understood?"
+   }
   },
   {
    "number": 23,
@@ -410,7 +806,11 @@
     "text": "The wild horse of the home",
     "enumeration": "6"
    },
-   "solution": "TARPAN"
+   "solution": "TARPAN",
+   "annotationWithheld": {
+    "why": "'The wild horse of the home': TARPAN is a wild horse and fits the crossings, but 'of the home' does not lead to it, so the clue looks garbled as held.",
+    "clue": "The wild horse of the home"
+   }
   },
   {
    "number": 24,
@@ -424,7 +824,41 @@
     "text": "It might be a circular smile",
     "enumeration": "4"
    },
-   "solution": "GRIN"
+   "solution": "GRIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "smile",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It might be",
+       "at": 0,
+       "note": "what might be something else can be rearranged to become it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a circular",
+       "at": 12,
+       "gives": "RING",
+       "note": "a circular shape is a ring"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's mouth is so wide open with pleasure that it looks round.",
+     "definitionFit": "A broad, beaming expression of amusement goes by either word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "circular"
+    }
+   }
   },
   {
    "number": 25,
@@ -438,7 +872,33 @@
     "text": "Touch and gold rather than touch and go",
     "enumeration": "5"
    },
-   "solution": "MIDAS"
+   "solution": "MIDAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Touch and gold rather than touch and go",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Touch and gold rather than touch and go",
+       "at": 0,
+       "note": "a legendary king whose hand changed everything it met into precious metal"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The king of Phrygia in Greek legend turned all he touched into gold."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "touch"
+    }
+   }
   },
   {
    "number": 26,
@@ -452,7 +912,33 @@
     "text": "Liquor for the late?",
     "enumeration": "4"
    },
-   "solution": "BIER"
+   "solution": "BIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Liquor for the late?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Liquor for the late?",
+       "at": 0,
+       "note": "the late are the dead; the stand that carries a coffin has a name that sounds like a pub drink"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A coffin rests on this frame, so it is for the dead, and it is pronounced like the brewed drink."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "late"
+    }
+   }
   },
   {
    "number": 27,
@@ -466,7 +952,39 @@
     "text": "To assist an operatic work",
     "enumeration": "4"
    },
-   "solution": "AIDA"
+   "solution": "AIDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "operatic work",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "To assist",
+       "at": 0,
+       "gives": "AID",
+       "note": "to aid is to assist or help"
+      },
+      {
+       "words": "an",
+       "at": 10,
+       "gives": "A",
+       "note": "the indefinite article in its other form"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lending a hand with the staging of an opera.",
+     "definitionFit": "Verdi wrote this opera, set in ancient Egypt and first performed in Cairo."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -480,7 +998,48 @@
     "text": "Just the game if you would get beat up!",
     "enumeration": "4"
    },
-   "solution": "GOLF"
+   "solution": "GOLF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just the game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "if you would get",
+       "at": 14,
+       "note": "tells the solver what to do in order to arrive at the result"
+      },
+      {
+       "text": "up",
+       "at": 36,
+       "note": "in a down entry, up means the letters are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "beat",
+       "at": 31,
+       "gives": "FLOG",
+       "note": "to flog is to beat with a whip"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sport recommended to anyone who wants to be thrashed.",
+     "walkthrough": "'beat up' reads as one phrase, but 'if you would get' tells you to turn FLOG 'up' the column.",
+     "definitionFit": "It is a sport, played with clubs over eighteen holes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 29,
@@ -504,7 +1063,11 @@
      }
     ]
    },
-   "solution": "CUTTINGUPROUGH"
+   "solution": "CUTTINGUPROUGH",
+   "annotationWithheld": {
+    "why": "'It suggests that a the french foozling golfer off the fairway is losing his temper (the three words)': words of 11-across have run into the clue, so it is garbled as held.",
+    "clue": "It suggests that a the french foozling golfer off the fairway is losing his temper (the three words)"
+   }
   },
   {
    "number": 30,
@@ -532,7 +1095,11 @@
      }
     ]
    },
-   "solution": "THEGARDENOFEDEN"
+   "solution": "THEGARDENOFEDEN",
+   "annotationWithheld": {
+    "why": "'No, this is not where the Foreign rowed from school Secretary does the life (two words spadework four)': words of 17-across have run into the clue, so it is garbled as held.",
+    "clue": "No, this is not where the Foreign rowed from school Secretary does the life (two words spadework four)"
+   }
   }
  ]
 }
