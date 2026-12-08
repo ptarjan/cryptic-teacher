@@ -15,8 +15,64 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 21 answers the paper printed",
+  "printed": {
+   "1-across": "CHEESE",
+   "1-down": "CLOISTER",
+   "2-down": "EXTERNAL",
+   "3-down": "SIREN",
+   "4-across": "SCOLDING",
+   "5-down": "CHARD",
+   "6-down": "LUBRICANT",
+   "9-across": "OTTERS",
+   "11-down": "FLORAL",
+   "12-across": "STRANGLED",
+   "14-across": "ELAND",
+   "15-down": "DRYSALTER",
+   "16-across": "RASCAL",
+   "17-down": "SAWYER",
+   "20-across": "BYELAW",
+   "22-down": "CARBOY",
+   "23-down": "YELLOW",
+   "24-across": "ARENA",
+   "25-down": "SINCE",
+   "27-across": "BELLTENT",
+   "29-across": "YEWTREES"
+  },
+  "looked": {
+   "10-across": {
+    "answer": "HAMBONES",
+    "sure": 86,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "TROOPING",
+    "sure": 92,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "WHATNEXT",
+    "sure": 85,
+    "flag": false
+   },
+   "26-down": {
+    "answer": "MARIA",
+    "sure": 95,
+    "flag": false
+   },
+   "30-across": {
+    "answer": "MAGGOT",
+    "sure": 90,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,7 +85,10 @@
    "clue": {
     "text": "See 30"
    },
-   "solution": "CHEESE"
+   "solution": "CHEESE",
+   "annotation": {
+    "seeClue": "30-across"
+   }
   },
   {
    "number": 1,
@@ -43,7 +102,32 @@
     "text": "Associated in literature with the hearth",
     "enumeration": "8"
    },
-   "solution": "CLOISTER"
+   "solution": "CLOISTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Associated in literature with the hearth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Associated in literature with the hearth",
+       "at": 0,
+       "note": "recall the title of Charles Reade's 1861 historical novel, which pairs a monastic place with the hearth"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Charles Reade's novel is called The Cloister and the Hearth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -57,7 +141,40 @@
     "text": "Lear next when outside",
     "enumeration": "8"
    },
-   "solution": "EXTERNAL"
+   "solution": "EXTERNAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "outside",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "when",
+       "at": 10,
+       "note": "when hints at a change of state: the letters become something else once reordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lear next",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It will be King Lear's turn as soon as he is out of doors.",
+     "definitionFit": "What is on the outer surface of something is outside it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "outside"
+    }
+   }
   },
   {
    "number": 3,
@@ -71,7 +188,32 @@
     "text": "\"A—That lures, to flay alive, the young beginner\" (Byron)",
     "enumeration": "5"
    },
-   "solution": "SIREN"
+   "solution": "SIREN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"A—That lures, to flay alive, the young beginner\" (Byron)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"A—That lures, to flay alive, the young beginner\" (Byron)",
+       "at": 0,
+       "note": "a line of Byron with a word missing: think of a dangerous female from Greek myth who tempts sailors"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Greek legend she tempts sailors to their doom by singing, so she suits Byron's line about luring the young."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -85,7 +227,41 @@
     "text": "Sing about a chill",
     "enumeration": "8"
    },
-   "solution": "SCOLDING"
+   "solution": "SCOLDING",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 5,
+       "note": "about means around, so one part wraps round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sing",
+       "at": 0
+      },
+      {
+       "words": "a chill",
+       "at": 11,
+       "gives": "COLD",
+       "note": "a chill is a cold, the minor illness"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone bursts into song on the subject of catching cold.",
+     "walkthrough": "There is no definition here: old Times clues sometimes give the wordplay alone. 'about' puts the illness inside SING."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 5,
@@ -99,7 +275,11 @@
     "text": "The right place to get book of",
     "enumeration": "5"
    },
-   "solution": "CHARD"
+   "solution": "CHARD",
+   "annotationWithheld": {
+    "why": "'The right place to get book of' (5) breaks off after 'of', where a number or word is missing, and the words left give no wordplay or definition for CHARD.",
+    "clue": "The right place to get book of"
+   }
   },
   {
    "number": 6,
@@ -113,7 +293,30 @@
     "text": "Club train (anag.)",
     "enumeration": "9"
    },
-   "solution": "LUBRICANT"
+   "solution": "LUBRICANT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "anag. is short for anagram, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Club train",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -126,6 +329,31 @@
    "clue": {
     "text": "Telegraphic statement of having had a meal at a hostelry",
     "enumeration": "6"
+   },
+   "solution": "INNATE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "INN ATE",
+     "parts": [
+      {
+       "words": "Telegraphic statement of having had a meal at a hostelry",
+       "at": 0,
+       "note": "a telegram drops every word it can, so say in two short words where you were and that you had dinner"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller wires home to report dining at a pub.",
+     "walkthrough": "There is no definition. Telegrams were charged by the word, so the message is cut to its bones."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Telegraphic"
+    }
    }
   },
   {
@@ -139,6 +367,46 @@
    "clue": {
     "text": "Ask and obtain externally",
     "enumeration": "6"
+   },
+   "solution": "GASKET",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 4,
+       "note": "and joins the two parts of the wordplay together"
+      },
+      {
+       "text": "externally",
+       "at": 15,
+       "note": "externally means on the outside, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "obtain",
+       "at": 8,
+       "gives": "GET",
+       "note": "to obtain something is to get it"
+      },
+      {
+       "words": "Ask",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Make a request and acquire something from elsewhere.",
+     "walkthrough": "There is no definition. 'externally' puts GET on the outside of ASK, making the name of an engine seal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Ask"
+    }
    }
   },
   {
@@ -153,7 +421,55 @@
     "text": "The girl is confused about an abstainer",
     "enumeration": "6"
    },
-   "solution": "OTTERS"
+   "solution": "OTTERS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 21,
+       "note": "about means around, so one part wraps round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is confused",
+         "at": 9,
+         "note": "something confused is muddled, so letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The girl",
+         "at": 0,
+         "gives": "ROSE",
+         "note": "Rose is a girl's name"
+        }
+       ]
+      },
+      {
+       "words": "an abstainer",
+       "at": 27,
+       "gives": "TT",
+       "note": "TT is short for teetotal, describing someone who drinks no alcohol"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman cannot make sense of somebody who will not drink.",
+     "walkthrough": "There is no definition: 'is confused' gives OERS, which 'about' wraps round the teetotaller. 'about' looks like the topic of her confusion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 10,
@@ -166,6 +482,34 @@
    "clue": {
     "text": "They get frills",
     "enumeration": "8"
+   },
+   "solution": "HAMBONES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They get frills",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They get frills",
+       "at": 0,
+       "note": "the frills are the paper ruffs a cook slips over the end of a joint before serving it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Cooks dress the knuckle end of a joint of pork with a paper frill."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "frills"
+    }
    }
   },
   {
@@ -180,7 +524,34 @@
     "text": "A dance from the west",
     "enumeration": "6"
    },
-   "solution": "FLORAL"
+   "solution": "FLORAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A dance from the west",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A dance from the west",
+       "at": 0,
+       "note": "the west is England's West Country: think of the spring street dance at Helston in Cornwall, made famous by a song"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People perform steps brought from a western land.",
+     "definitionFit": "The Floral Dance, known from Katie Moss's song, is danced at Helston in Cornwall, in the far west of England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "west"
+    }
+   }
   },
   {
    "number": 12,
@@ -194,7 +565,53 @@
     "text": "A broken leg in a London street",
     "enumeration": "9"
    },
-   "solution": "STRANGLED"
+   "solution": "STRANGLED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in says that one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a London street",
+       "at": 16,
+       "gives": "STRAND",
+       "note": "the Strand is a well-known street in central London"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "A broken",
+         "at": 0,
+         "note": "something broken is in pieces, so its letters are put together in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "leg",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has suffered a nasty fracture on a road in the capital.",
+     "walkthrough": "There is no definition: old Times clues sometimes give wordplay alone. 'A broken' makes GLE, which 'in' puts in the street."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "broken"
+    }
+   }
   },
   {
    "number": 13,
@@ -207,6 +624,41 @@
    "clue": {
     "text": "Whistle without a Wilde character",
     "enumeration": "5"
+   },
+   "solution": "ISTLE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 8,
+       "note": "without means lacking, so some letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Whistle",
+       "at": 0
+      },
+      {
+       "words": "a Wilde character",
+       "at": 16,
+       "gives": "WH",
+       "note": "Oscar Wilde wrote a story called The Portrait of Mr. W. H."
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone whistles with nobody from Oscar Wilde's plays for company.",
+     "walkthrough": "There is no definition: 'without' removes Mr W. H. from WHISTLE, leaving the name of a Mexican plant fibre."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "character"
+    }
    }
   },
   {
@@ -221,7 +673,41 @@
     "text": "No good out of England",
     "enumeration": "5"
    },
-   "solution": "ELAND"
+   "solution": "ELAND",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "out of",
+       "at": 8,
+       "note": "out of says that some letters leave a longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "England",
+       "at": 15
+      },
+      {
+       "words": "No good",
+       "at": 0,
+       "gives": "NG",
+       "note": "a common abbreviation for something useless or unfit, written as its two initials"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some person or thing is useless once away from English soil.",
+     "walkthrough": "There is no definition: 'out of' takes NG from ENGLAND, leaving the name of an African antelope."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "good"
+    }
+   }
   },
   {
    "number": 15,
@@ -235,7 +721,50 @@
     "text": "Not a very interesting book of 28 perhaps",
     "enumeration": "9"
    },
-   "solution": "DRYSALTER"
+   "solution": "DRYSALTER",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Not a very interesting",
+       "at": 0,
+       "gives": "DRY",
+       "note": "dry can mean dull, as of a lecture"
+      },
+      {
+       "op": "homophone",
+       "spelt": "SALTER",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 34,
+         "note": "perhaps warns that the word is only loosely given: take its sound and not its spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "book of 28",
+         "at": 23,
+         "gives": "PSALTER",
+         "note": "a psalter is a book of psalms, songs of worship; 28 stands for the answer at 28 across"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a dull volume of a particular kind.",
+     "walkthrough": "There is no definition. 'perhaps' excuses the silent P, which is not entered; the whole names an old dealer in chemicals and dyes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "interesting"
+    }
+   }
   },
   {
    "number": 16,
@@ -249,7 +778,34 @@
     "text": "One ran round a rock",
     "enumeration": "6"
    },
-   "solution": "RASCAL"
+   "solution": "RASCAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One ran round a rock",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One ran round a rock",
+       "at": 0,
+       "note": "recall the tongue-twister full of Rs, in which a ragged somebody runs round the rugged rocks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody jogs in a circle about a boulder.",
+     "definitionFit": "The tongue-twister says 'Round the rugged rocks the ragged rascal ran'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "One"
+    }
+   }
   },
   {
    "number": 17,
@@ -263,7 +819,50 @@
     "text": "A vulgarian observed you",
     "enumeration": "6"
    },
-   "solution": "SAWYER"
+   "solution": "SAWYER",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "observed",
+       "at": 12,
+       "gives": "SAW",
+       "note": "to have observed something is to have seen it; the past tense is saw"
+      },
+      {
+       "op": "homophone",
+       "spelt": "YER",
+       "indicators": [
+        {
+         "text": "A vulgarian",
+         "at": 0,
+         "note": "a vulgarian speaks in a rough accent, so a word is taken the way such a person says it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "you",
+         "at": 21,
+         "gives": "YOU",
+         "note": "the plain word you, as printed"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some coarse person was watching you.",
+     "walkthrough": "There is no definition. 'A vulgarian' does not do the observing; it tells you how 'you' is pronounced."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "vulgarian"
+    }
+   }
   },
   {
    "number": 18,
@@ -276,6 +875,34 @@
    "clue": {
     "text": "A colourful evolution",
     "enumeration": "8"
+   },
+   "solution": "TROOPING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A colourful evolution",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A colourful evolution",
+       "at": 0,
+       "note": "an evolution can be a drill movement by soldiers, and the colour is the regimental flag paraded before the King or Queen"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Trooping the Colour is the British ceremony in which a regiment's flag is paraded; an evolution is a military manoeuvre."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "evolution"
+    }
    }
   },
   {
@@ -295,6 +922,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WHATNEXT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The answer to this question might be 20, but it's 22",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The answer to this question might be 20, but it's 22",
+       "at": 0,
+       "note": "the numbers are clue numbers: this is down clue 19, and the list of downs jumps from it to 22"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is correcting a guess at a sum.",
+     "definitionFit": "After 19 one expects 20, but the following down clue in this puzzle is 22."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "answer"
+    }
    }
   },
   {
@@ -306,10 +962,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "Itdealswith extras",
+    "text": "It deals with extras",
     "enumeration": "6"
    },
-   "solution": "BYELAW"
+   "solution": "BYELAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It deals with extras",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It deals with extras",
+       "at": 0,
+       "note": "in cricket, extras are runs not scored off the bat, and one kind lends its name to a rule made by a local council"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A bye is one of cricket's extras, so a law about byes would deal with them; the real thing is a local rule."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "extras"
+    }
+   }
   },
   {
    "number": 21,
@@ -322,6 +1005,39 @@
    "clue": {
     "text": "For illumination in chalet or chapel",
     "enumeration": "5"
+   },
+   "solution": "TORCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For illumination",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in says the letters wanted lie inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "chalet or chapel",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something gives light in a holiday cabin or a place of worship.",
+     "definitionFit": "A hand-held lamp or flaming brand is used to give light."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -336,7 +1052,37 @@
     "text": "Brittle young chauffeur",
     "enumeration": "6"
    },
-   "solution": "CARBOY"
+   "solution": "CARBOY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brittle",
+      "at": 0,
+      "note": "an adjective standing for a thing: a big glass bottle that breaks easily"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "CAR BOY",
+     "parts": [
+      {
+       "words": "young chauffeur",
+       "at": 8,
+       "note": "a chauffeur drives a motor vehicle, and a young one is a lad"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A youthful driver is of a fragile temperament.",
+     "definitionFit": "The thing is a large glass bottle for acids, so it is fragile and packed in a basket."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Brittle"
+    }
+   }
   },
   {
    "number": 23,
@@ -350,7 +1096,34 @@
     "text": "A sensational colour",
     "enumeration": "6"
    },
-   "solution": "YELLOW"
+   "solution": "YELLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sensational colour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A sensational colour",
+       "at": 0,
+       "note": "sensational as of newspapers: the colour by which the lurid popular press is known"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The yellow press is the name for sensationalist newspapers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sensational"
+    }
+   }
   },
   {
    "number": 24,
@@ -364,7 +1137,34 @@
     "text": "Are not Scotch",
     "enumeration": "5"
    },
-   "solution": "ARENA"
+   "solution": "ARENA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Are",
+       "at": 0
+      },
+      {
+       "words": "not Scotch",
+       "at": 4,
+       "gives": "NA",
+       "note": "na is the Scots form of not, as in canna for cannot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people or things do not come from Scotland.",
+     "walkthrough": "There is no definition. 'not Scotch' looks like a denial, but it asks for the word 'not' as a Scot says it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Scotch"
+    }
+   }
   },
   {
    "number": 25,
@@ -377,6 +1177,54 @@
    "clue": {
     "text": "Broken beam in ermine",
     "enumeration": "9"
+   },
+   "solution": "STEAMBOAT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in says that one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ermine",
+       "at": 15,
+       "gives": "STOAT",
+       "note": "ermine is the stoat, or its white winter fur"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Broken",
+         "at": 0,
+         "note": "something broken is in pieces, so its letters are put together in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "beam",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A snapped timber is wrapped up in white fur.",
+     "walkthrough": "There is no definition: old Times clues sometimes give wordplay alone. 'Broken' makes EAMB, which 'in' puts inside the animal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Broken"
+    }
    }
   },
   {
@@ -391,7 +1239,45 @@
     "text": "Sincerely. but don't rely on it",
     "enumeration": "5"
    },
-   "solution": "SINCE"
+   "solution": "SINCE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "but don't",
+       "at": 11,
+       "note": "but don't is a refusal, so some letters are left out"
+      },
+      {
+       "text": "on it",
+       "at": 26,
+       "note": "on it completes the refusal: the letters left out were standing at the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sincerely",
+       "at": 0
+      },
+      {
+       "words": "rely",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone claims to be in earnest, yet should not be trusted.",
+     "walkthrough": "There is no definition. 'but don't' and 'on it' together tell you to take SINCERELY without RELY."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rely"
+    }
+   }
   },
   {
    "number": 26,
@@ -404,6 +1290,34 @@
    "clue": {
     "text": "She goes black",
     "enumeration": "5"
+   },
+   "solution": "MARIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She goes black",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She goes black",
+       "at": 0,
+       "note": "a woman's name follows 'Black' in the nickname of a police van, which goes along the road"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A Black Maria is a police van for carrying prisoners, so she travels in that colour."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "goes"
+    }
    }
   },
   {
@@ -418,7 +1332,34 @@
     "text": "For the campanologist?",
     "enumeration": "8"
    },
-   "solution": "BELLTENT"
+   "solution": "BELLTENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For the campanologist?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "For the campanologist?",
+       "at": 0,
+       "note": "a campanologist rings church chimes, but the word also begins with 'camp', so think of sleeping under canvas"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A bell-ringer who goes camping would naturally sleep in this round, cone-shaped canvas shelter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "campanologist"
+    }
+   }
   },
   {
    "number": 28,
@@ -431,6 +1372,11 @@
    "clue": {
     "text": "Half of it is indirectly obtained by Air Raid Precautions",
     "enumeration": "6"
+   },
+   "solution": "PRAISE",
+   "annotationWithheld": {
+    "why": "'Half of it is indirectly obtained by Air Raid Precautions' (6), PRAISE is a cold solve: A.R.P. rearranged gives PRA, the first half, but nothing in the clue gives the other half or defines the answer.",
+    "clue": "Half of it is indirectly obtained by Air Raid Precautions"
    }
   },
   {
@@ -445,7 +1391,33 @@
     "text": "\"Beneath these rugged elms, that shade Where heaves the turf in many a mould 'ring heap\" (Gray)",
     "enumeration": "8"
    },
-   "solution": "YEWTREES"
+   "solution": "YEWTREES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Beneath these rugged elms, that shade Where heaves the turf in many a mould 'ring heap\" (Gray)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Beneath these rugged elms, that shade Where heaves the turf in many a mould 'ring heap\" (Gray)",
+       "at": 0,
+       "note": "a line of Gray's Elegy Written in a Country Churchyard with a word missing before 'shade': what else is planted among graves?"
+      }
+     ]
+    },
+    "spelling": "YEWTREE'S",
+    "explanation": {
+     "definitionFit": "Gray's Elegy reads 'that yew-tree's shade', and the quotation leaves that word out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
@@ -456,8 +1428,32 @@
    },
    "length": 6,
    "clue": {
-    "text": "Just fancy. and possibly out of across",
+    "text": "Just fancy, and possibly out of 1 across",
     "enumeration": "6"
+   },
+   "solution": "MAGGOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just fancy",
+      "at": 0,
+      "meaning": "fancy as a noun: an odd whim or notion that takes hold of someone"
+     },
+     {
+      "text": "possibly out of 1 across",
+      "at": 16,
+      "meaning": "a small grub that may crawl out of the food at 1 across"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The word is an old one for a whimsical fancy, and also names the fly larva found in bad cheese."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fancy"
+    }
    }
   }
  ]
