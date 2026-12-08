@@ -181,8 +181,8 @@ tot = P.nested_totals(dict(enumerate(cases)))
 assert all(a >= b for a, b in zip(tot, tot[1:])), tot
 assert tot == [sum(P.nested(c)[i] for c in cases) for i in range(5)]
 
-assert B.at_pace(0, 5) == "done" and B.at_pace(10, 0) == "not moving"
-assert B.at_pace(100, 10) == "10 days" and B.at_pace(3650, 1) == "10 years"
+assert [B.done_by(w, "2026-12-08") for w in (None, 0, .2, 5, 120)] == \
+    ["no date yet", "done", "9 Dec", "13 Dec", "Apr 2027"]
 
 P.HISTORY = path
 
@@ -196,11 +196,11 @@ assert cur == {"paper": "The Times", "year": 1935, "left": 2, "back": True}, cur
 assert R.fetching([]) is None
 assert R.fetching([("TLSH", _d(1992, 1, 3)), ("TLSH", _d(1992, 1, 10))])["back"] is False
 P.FETCHING = Path(tempfile.mkdtemp()) / "fetching.json"
-assert P.load_fetching() == {} and B.fetching_note(P.load_fetching()) == ""
+assert P.load_fetching() == {} and B.fetching_note(P.load_fetching(), "2026-10-19") == ""
 P.save_fetching({"at": "2026-10-18", **cur})
-assert B.fetching_note(P.load_fetching()) == (
+assert B.fetching_note(P.load_fetching(), "2026-10-19") == (
     '<p class="muted small-note">Fetching: Gale (The Times), working back through 1935 '
-    '(2 pages left in that bucket), as of the 18 Oct night count.</p>'), B.fetching_note(P.load_fetching())
+    '(2 pages left in that bucket), as of the 18 Oct night count.</p>'), B.fetching_note(P.load_fetching(), "2026-10-19")
 idx = {"puzzles": [{"series": "times", "hasSolutions": True, "annotated": True}] * 4
                   + [{"series": "times", "hasSolutions": False, "annotated": False}]}
 def ided(idx):

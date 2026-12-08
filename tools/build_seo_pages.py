@@ -2070,20 +2070,6 @@ def nice_step(top, ticks=4):
     return next(m * mag for m in (1, 2, 5, 10) if m * mag >= raw)
 
 
-def at_pace(remaining, per_day):
-    """How long `remaining` takes at `per_day`, in words."""
-    if remaining <= 0:
-        return "done"
-    if not per_day or per_day <= 0:
-        return "not moving"
-    days = remaining / per_day
-    if days < 60:
-        return f"{max(1, round(days))} days"
-    if days < 730:
-        return f"{round(days / 30.4)} months"
-    return f"{days / 365.25:.0f} years"
-
-
 def funnel_chart(stages):
     """One bar a stage of progress.nested_totals() (known, downloaded, filed,
     solved, hinted), each inside the one above it, as a share of the puzzles
@@ -2377,10 +2363,11 @@ def queue_table(row, recorded):
             + "".join(rows) + "</table>")
 
 
-def fetching_note(cur):
+def fetching_note(cur, today):
     """The line under the queues table saying where the Gale downloader is, from
-    the nightly record (progress.load_fetching()); "" when none."""
-    if not cur or not cur.get("year"):
+    the nightly record (progress.load_fetching()); "" when none, or it is over 3 days old."""
+    if not cur or not cur.get("year") or \
+            (datetime.fromisoformat(today) - datetime.fromisoformat(cur["at"])).days > 3:
         return ""
     n = cur["left"]
     return (f'<p class="muted small-note">Fetching: Gale ({esc(cur["paper"])}), working '
@@ -2390,18 +2377,72 @@ def fetching_note(cur):
 
 
 def pace_cells(pts, today):
-    """(7-day cell, 30-day cell, 7-day pace or None) for a funnel_series().
+    """(7-day cell, 30-day cell) for a funnel_series().
     A window longer than the history held shows its real span in days; the
     30-day cell is blank rather than repeat the 7-day one when under 7 days
     are held."""
     per7, per30 = progress.rate(pts, 7), progress.rate(pts, 30)
     if per7 is None:
-        return "&mdash;", "&mdash;", None
+        return "&mdash;", "&mdash;"
     held = (datetime.fromisoformat(today) - datetime.fromisoformat(pts[0][0])).days
     c7 = f"{round(per7):,}" + ("" if held >= 7 else f" ({held} days)")
     c30 = ("&mdash;" if held < 7 or per30 is None else
            f"{round(per30):,}" + ("" if held >= 30 else f" ({held} days)"))
-    return c7, c30, per7
+    return c7, c30
+
+
+def left_counts(row):
+    """The puzzles of a day's `row` not hinted yet, by the next thing each
+    needs, in LEFT_LABEL's order. Every known puzzle not hinted is in exactly
+    one, so they add up to it."""
+    known, downloaded, filed, solved, hinted = progress.nested_totals(row)
+    return [solved - hinted, filed - solved, downloaded - filed, known - downloaded]
+
+
+# The last holds both puzzles never downloaded and scans that gave no puzzle:
+# either way a (better) copy has to be found.
+LEFT_LABEL = ("Have answers, need hints", "Need answers, then hints", "Scans to read",
+              "Need finding: no copy, or an unreadable scan")
+
+
+def done_by(wait, today):
+    """The day `wait` days after today: a date within 60 days, a month within
+    ten years. wait is None for a queue that is not shrinking."""
+    if wait is None or wait > 3650:
+        return "no date yet"
+    if wait <= 0:
+        return "done"
+    when = datetime.fromisoformat(today) + timedelta(days=max(1, round(wait)))
+    return when.strftime("%-d %b" if wait < 60 else "%b %Y")
+
+
+def left_table(days, today):
+    """What is left to do and when: left_counts() now, how fast each fell a
+    day over the last week net of what joined it, and the day that reaches
+    nothing. A total is done when the last of its parts is. The nights that
+    did not count the scans are left out, as funnel_series() leaves them out."""
+    hist = [(d, left_counts(row)) for d, row in days.items()
+            if any(c[progress.QUEUED] is not None for c in row.values())]
+    if not hist:
+        return ""
+    now = left_counts(days[today])
+    fell = [-(progress.rate([(d, c[i]) for d, c in hist], 7) or 0) for i in range(len(now))]
+    need = [0 if n <= 0 else n / f if f >= 1 else None for n, f in zip(now, fell)]
+
+    def line(label, parts, tag="td"):
+        waits = [need[i] for i in parts]
+        pace = max(round(sum(fell[i] for i in parts)), 0)
+        return (f"<tr><{tag}>{label}</{tag}><{tag}>{sum(now[i] for i in parts):,}</{tag}>"
+                f"<{tag}>{pace:,}</{tag}>"
+                f"<{tag}>{done_by(None if None in waits else max(waits), today)}</{tag}></tr>")
+    rows = [line(LEFT_LABEL[i], [i]) for i in (0, 1)]
+    rows.append(line("All we have, hinted", [0, 1], "th"))
+    rows += [line(LEFT_LABEL[i], [i]) for i in (2, 3)]
+    rows.append(line("Every puzzle known", range(len(now)), "th"))
+    return ('<table class="left-table progress-table"><tr><th>Work</th><th>Puzzles left</th>'
+            "<th>Fewer a day</th><th>Done by</th></tr>" + "".join(rows) + "</table>"
+            '<p class="muted small-note">Each puzzle is counted once, at the next thing it needs. '
+            "Dates assume last week\u2019s pace, after new arrivals.</p>")
 
 
 def progress_page(idx, today=None, now=None):
@@ -2424,16 +2465,14 @@ def progress_page(idx, today=None, now=None):
     queued = progress.totals(days[today])[progress.QUEUED]
     rows = []
     for st, n in enumerate(stages):
-        c7 = c30 = forecast = ""
+        c7 = c30 = ""
         if st in PACED:
-            c7, c30, per7 = pace_cells(progress.funnel_series(days, st), today)
-            if st != S_KNOWN:
-                forecast = at_pace(known - n, per7) if per7 is not None else "&mdash;"
+            c7, c30 = pace_cells(progress.funnel_series(days, st), today)
         rows.append(f'<tr><td><span class="key-dot ph-{FUNNEL_CLASS[st]}"></span>{FUNNEL_LABEL[st]}</td>'
                     f"<td>{n:,}</td><td>{pct(n, known)}</td><td>{c7}</td>"
-                    f'<td class="wide">{c30}</td><td>{forecast}</td></tr>')
+                    f'<td class="wide">{c30}</td></tr>')
     table = ('<table class="progress-table"><tr><th>Stage</th><th>Puzzles</th><th>Of known</th>'
-             '<th>7-day pace</th><th class="wide">30-day pace</th><th>All known in</th></tr>'
+             '<th>7-day pace</th><th class="wide">30-day pace</th></tr>'
              + "".join(rows) + "</table>")
     recent = cumulative_chart(days, recorded=recorded)
     title = "Progress: every puzzle, downloaded, solved and hinted"
@@ -2446,8 +2485,9 @@ def progress_page(idx, today=None, now=None):
                "url": canonical, "description": desc, "isAccessibleForFree": True}
     body = [masthead(crumbs), '<main class="static-main tutorial-static">', f"<h1>{title}</h1>",
             f'<p class="muted">As of {as_of}.'
-            + (f" {queued:,} scans downloaded, not read yet." if queued is not None else "")
             + "</p>",
+            "<h2>What\u2019s left</h2>", left_table(days, today),
+            "<h2>How far we\u2019ve got</h2>",
             funnel_chart(stages), table,
             '<p class="muted small-note">Each bar sits inside the one above. Downloaded is filed '
             "plus scans not read. Filed, solved and hinted are recounted every time the site "
@@ -2461,7 +2501,7 @@ def progress_page(idx, today=None, now=None):
                "In and out are signed by what they do to the queue, so they add up to its change: "
                "a series whose filed count fell (puzzles moved to another series) shows a plus for out.</p>",
                queue_table(days[today], recorded),
-               fetching_note(progress.load_fetching())) if queued is not None else ()),
+               fetching_note(progress.load_fetching(), today)) if queued is not None else ()),
             "<h2>Running totals</h2>", recent,
             "<h2>A day at a time</h2>",
             *(rate_chart(days, st) for st in (S_FILED, S_HINTED)),
