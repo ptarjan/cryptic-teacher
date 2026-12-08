@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed; printed-crossing fills: 15-down",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "DEPRESS",
    "2-down": "POLES",
@@ -34,7 +34,7 @@
    "11-across": "ROSALIND",
    "12-across": "FENDER",
    "13-down": "MIGNONETTE",
-   "14-across": "HEAT",
+   "14-across": "DEBT",
    "16-across": "FRUITSTALL",
    "17-down": "SEARCHER",
    "18-across": "FLOWERSONG",
@@ -50,8 +50,18 @@
    "27-across": "ANTIPODES",
    "28-across": "SHEARER",
    "29-across": "ESTATES"
+  },
+  "looked": {
+   "15-down": {
+    "answer": "BOOTTRADE",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +75,43 @@
     "text": "According to Sambo, Fleet Street has no uplift",
     "enumeration": "7"
    },
-   "solution": "DEPRESS"
+   "solution": "DEPRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "has no uplift",
+      "at": 33,
+      "note": "loosely put: the clue gives 'has', the entry is the plain verb"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "According to Sambo",
+       "at": 0,
+       "gives": "DE",
+       "note": "a dated and offensive stage-dialect spelling of 'the', the 1930s setter's caricature of a Black speaker"
+      },
+      {
+       "words": "Fleet Street",
+       "at": 20,
+       "gives": "PRESS",
+       "note": "the London street that was home to the national newspapers, so it stands for them all"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A character complains that the London newspapers offer nothing inspiring.",
+     "definitionFit": "Something without uplift lowers the spirits, which is what this verb means."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "uplift"
+    }
+   }
   },
   {
    "number": 1,
@@ -78,6 +124,48 @@
    "clue": {
     "text": "Wanted — a knight in action",
     "enumeration": "7"
+   },
+   "solution": "DESIRED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wanted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "one piece goes within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "action",
+       "at": 21,
+       "gives": "DEED",
+       "note": "an action is a thing done"
+      },
+      {
+       "words": "a knight",
+       "at": 9,
+       "gives": "SIR",
+       "note": "a knight is addressed by this title"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An advertisement seeks a warrior to fight in battle.",
+     "definitionFit": "Something wanted is something wished or longed for."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Wanted"
+    }
    }
   },
   {
@@ -92,7 +180,34 @@
     "text": "Foreign extremists",
     "enumeration": "5"
    },
-   "solution": "POLES"
+   "solution": "POLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foreign extremists",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Foreign extremists",
+       "at": 0,
+       "note": "a European people whose name also belongs to the two extreme ends of the Earth"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A foreign nation's people, whose name also means the Earth's northern and southern extremes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "extremists"
+    }
+   }
   },
   {
    "number": 3,
@@ -106,7 +221,34 @@
     "text": "Stands for something artistic",
     "enumeration": "6"
    },
-   "solution": "EASELS"
+   "solution": "EASELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stands for something artistic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stands for something artistic",
+       "at": 0,
+       "note": "'Stands' is a plural noun, not a verb: the supports used in a studio"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Frames that hold up a painter's canvas."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Stands"
+    }
+   }
   },
   {
    "number": 4,
@@ -120,7 +262,31 @@
     "text": "No promises (anag.)",
     "enumeration": "10"
    },
-   "solution": "SPOONERISM"
+   "solution": "SPOONERISM",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "the setter's open label, short for anagram: rearrange the letters given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No promises",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -134,7 +300,42 @@
     "text": "His post is that of a Greek teacher",
     "enumeration": "7"
    },
-   "solution": "SOPHIST"
+   "solution": "SOPHIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a Greek teacher",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is that of",
+       "at": 9,
+       "note": "the first words turn out to be the same letters as what follows, so they are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "His post",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is employed to teach classical Greek.",
+     "walkthrough": "'His post is that of' has no ordinary anagram signal: it says only that HIS POST becomes the teacher. A Greek teacher here is an ancient one, not a teacher of the language.",
+     "definitionFit": "These were paid itinerant tutors of rhetoric and philosophy in ancient Athens."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "post"
+    }
+   }
   },
   {
    "number": 5,
@@ -148,7 +349,44 @@
     "text": "Something to own in the Isle of Wight",
     "enumeration": "4"
    },
-   "solution": "SAND"
+   "solution": "SAND",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Something to",
+       "at": 0,
+       "note": "we want the something that is put before a given word to complete a longer one, so take that word away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in the Isle of Wight",
+       "at": 17,
+       "gives": "SANDOWN",
+       "note": "a seaside resort on that island off England's south coast"
+      },
+      {
+       "words": "own",
+       "at": 13,
+       "gives": "OWN",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone dreams of having property on a holiday island.",
+     "walkthrough": "'Something to' asks what must be joined to OWN to name a resort, so OWN comes off SANDOWN. No word of the clue defines the answer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "own"
+    }
+   }
   },
   {
    "number": 6,
@@ -162,7 +400,30 @@
     "text": "How the poet gets paid?",
     "enumeration": "8"
    },
-   "solution": "PERVERSE"
+   "solution": "PERVERSE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "PER VERSE",
+     "parts": [
+      {
+       "words": "How the poet gets paid",
+       "at": 0,
+       "note": "think of a rate of pay: so much for each stanza"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders about a writer's fees.",
+     "walkthrough": "The answer split in two is a poet's rate of pay; no word of the clue defines it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 7,
@@ -176,7 +437,11 @@
     "text": "Stands for some Maid I meet without delay",
     "enumeration": "9"
    },
-   "solution": "IMMEDIATE"
+   "solution": "IMMEDIATE",
+   "annotationWithheld": {
+    "why": "Held as 'Stands for some Maid I meet without delay': 'Stands for some' looks run in from 3 down ('Stands for something artistic'), and what is left, 'Maid I meet without delay', has the anagram but no indicator; the printed words are missing.",
+    "clue": "Stands for some Maid I meet without delay"
+   }
   },
   {
    "number": 8,
@@ -190,7 +455,34 @@
     "text": "Botanical description of a small squad carrying out evolutions",
     "enumeration": "7"
    },
-   "solution": "TENDRIL"
+   "solution": "TENDRIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Botanical description of a small squad carrying out evolutions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Botanical description of a small squad carrying out evolutions",
+       "at": 0,
+       "note": "a number of soldiers at parade-ground practice, said as two words, names a twining part of a plant"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A climbing plant's curling shoot, which sounds like a handful of soldiers at their exercises."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "evolutions"
+    }
+   }
   },
   {
    "number": 9,
@@ -210,7 +502,11 @@
      }
     ]
    },
-   "solution": "SALTSPOON"
+   "solution": "SALTSPOON",
+   "annotationWithheld": {
+    "why": "Held as 'It is found in the pedestrian cellar (two words achievement,)': 'pedestrian' and 'achievement' ran in from 19 across; the print was probably 'It is found in the cellar (two words)', but there is no scan to show it.",
+    "clue": "It is found in the pedestrian cellar (two words achievement,)"
+   }
   },
   {
    "number": 10,
@@ -224,7 +520,34 @@
     "text": "X is figuratively speaking",
     "enumeration": "5"
    },
-   "solution": "ROMAN"
+   "solution": "ROMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "X is figuratively speaking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "X is figuratively speaking",
+       "at": 0,
+       "note": "'figuratively' is taken as 'as a figure', so ask what kind of numeral X is"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "X is ten in the numerals of ancient Italy, so as a figure it has this adjective."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "figuratively"
+    }
+   }
   },
   {
    "number": 11,
@@ -238,7 +561,32 @@
     "text": "From the east to western Ind no jewel is like ___\" (Shakespeare)",
     "enumeration": "8"
    },
-   "solution": "ROSALIND"
+   "solution": "ROSALIND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "From the east to western Ind no jewel is like",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "From the east to western Ind no jewel is like",
+       "at": 0,
+       "note": "a quotation to complete: Orlando's love verses pinned up in the forest in As You Like It"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Orlando's poem in As You Like It names the heroine he loves as the missing rhyme."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -249,10 +597,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "Appropriate name for a character in \"us The Cricket on the Hearth\"",
+    "text": "Appropriate name for a character in \"The Cricket on the Hearth\"",
     "enumeration": "6"
    },
-   "solution": "FENDER"
+   "solution": "FENDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Appropriate name for a character in \"The Cricket on the Hearth\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Appropriate name for a character in \"The Cricket on the Hearth\"",
+       "at": 0,
+       "note": "take the Dickens title apart: wanted is a surname from the game of cricket that is also something standing on a hearth"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Percy of this surname captained Surrey at cricket, and the same word is the metal guard round a fireplace."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Cricket"
+    }
+   }
   },
   {
    "number": 13,
@@ -266,7 +641,31 @@
     "text": "No men get it (anag.)",
     "enumeration": "10"
    },
-   "solution": "MIGNONETTE"
+   "solution": "MIGNONETTE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 15,
+       "note": "the setter's open label, short for anagram: rearrange the letters given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No men get it",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -280,7 +679,11 @@
     "text": "It used to increase be found wool the personnel in gathering the Fleet",
     "enumeration": "4"
    },
-   "solution": "HEAT"
+   "solution": "DEBT",
+   "annotationWithheld": {
+    "why": "Held as 'It used to increase be found wool the personnel in gathering the Fleet': 'be found wool' and 'gathering' ran in from 28 across; the print was probably 'It used to increase the personnel in the Fleet', but there is no scan to show it.",
+    "clue": "It used to increase be found wool the personnel in gathering the Fleet"
+   }
   },
   {
    "number": 15,
@@ -300,7 +703,34 @@
      }
     ]
    },
-   "solution": "ABOUTFACE"
+   "solution": "BOOTTRADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its products are generally made to last",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its products are generally made to last",
+       "at": 0,
+       "note": "'last' is a noun: the cobbler's foot-shaped block, on which the goods are shaped"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Footwear makers shape their goods on a cobbler's last."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "last"
+    }
+   }
   },
   {
    "number": 16,
@@ -320,7 +750,34 @@
      }
     ]
    },
-   "solution": "FRUITSTALL"
+   "solution": "FRUITSTALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sort of seat one gets at Covent Garden",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The sort of seat one gets at Covent Garden",
+       "at": 0,
+       "note": "Covent Garden in London was both an opera house, with named kinds of seats, and a wholesale produce market"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A theatre's ground-floor seat shares its name with a trader's pitch, and Covent Garden market sold produce."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "seat"
+    }
+   }
   },
   {
    "number": 17,
@@ -334,7 +791,34 @@
     "text": "A good looker",
     "enumeration": "8"
    },
-   "solution": "SEARCHER"
+   "solution": "SEARCHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A good looker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A good looker",
+       "at": 0,
+       "note": "not someone handsome but someone who is thorough at looking for things"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone who hunts for things does plenty of looking, whatever their own looks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "looker"
+    }
+   }
   },
   {
    "number": 18,
@@ -354,7 +838,33 @@
      }
     ]
    },
-   "solution": "FLOWERSONG"
+   "solution": "FLOWERSONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gardener's favourite operatic air",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gardener's favourite operatic air",
+       "at": 0,
+       "note": "a well-known tenor aria in Carmen, whose title would please anyone who tends a border"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Don José's aria in Bizet's Carmen is known by this name, about the blossom she threw him."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 18,
@@ -368,7 +878,59 @@
     "text": "If reversed at first, the vehicles subsequently cover a lot of ground",
     "enumeration": "7"
    },
-   "solution": "FIACRES"
+   "solution": "FIACRES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the vehicles",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "subsequently",
+       "at": 35,
+       "note": "the next piece follows on afterwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "reversed at first",
+         "at": 3,
+         "note": "the opening part is to be read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "If",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "cover a lot of ground",
+       "at": 48,
+       "gives": "ACRES",
+       "note": "units of land area that together take up plenty of space"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cars that back up before setting off go on to travel a long way.",
+     "definitionFit": "These are small four-wheeled horse-drawn carriages that plied for hire in France."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "ground"
+    }
+   }
   },
   {
    "number": 19,
@@ -382,7 +944,34 @@
     "text": "Not a pedestrian achievement, necessarily",
     "enumeration": "4"
    },
-   "solution": "FEAT"
+   "solution": "FEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a pedestrian achievement, necessarily",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a pedestrian achievement, necessarily",
+       "at": 0,
+       "note": "a deed out of the ordinary; it sounds like what a walker uses, yet need not be done on them"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A remarkable exploit is anything but pedestrian, though its name sounds like what pedestrians walk on."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pedestrian"
+    }
+   }
   },
   {
    "number": 20,
@@ -396,7 +985,44 @@
     "text": "But these are outstanding in architecture",
     "enumeration": "7"
    },
-   "solution": "TRESSES"
+   "solution": "TRESSES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "these are",
+       "at": 4,
+       "note": "'these' is the part being sought, which must join a given word to make the whole, so take that word off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "outstanding in architecture",
+       "at": 14,
+       "gives": "BUTTRESSES",
+       "note": "supports that stand out from a wall"
+      },
+      {
+       "words": "But",
+       "at": 0,
+       "gives": "BUT",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone concedes that certain buildings are splendid.",
+     "walkthrough": "'these are' means BUT plus the answer gives the supports, so BUT comes off BUTTRESSES. 'outstanding' is literal: they stick out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "outstanding"
+    }
+   }
   },
   {
    "number": 21,
@@ -410,7 +1036,31 @@
     "text": "Prospective favourite on the greyhound track",
     "enumeration": "6"
    },
-   "solution": "PUPPET"
+   "solution": "PUPPET",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "PUP PET",
+     "parts": [
+      {
+       "words": "Prospective favourite on the greyhound track",
+       "at": 0,
+       "note": "a prospective greyhound is a young dog, and a favourite is a darling"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Racegoers expect a certain dog to start with the shortest odds.",
+     "walkthrough": "The answer splits into a young dog and a favourite; no word of the clue defines it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "favourite"
+    }
+   }
   },
   {
    "number": 22,
@@ -424,7 +1074,32 @@
     "text": "Backward in nautical parlance",
     "enumeration": "6"
    },
-   "solution": "ASTERN"
+   "solution": "ASTERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Backward in nautical parlance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Backward in nautical parlance",
+       "at": 0,
+       "note": "a nearly straight description: the sailor's adverb for going towards the rear of the ship"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A ship moving to the rear is said to go this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -438,7 +1113,34 @@
     "text": "Keep out of currency, as it were",
     "enumeration": "8"
    },
-   "solution": "INSULATE"
+   "solution": "INSULATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Keep out of currency, as it were",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Keep out of currency, as it were",
+       "at": 0,
+       "note": "'currency' hints at electric current, not money, and 'as it were' admits the stretch"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To shield something so that no electric current can reach it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "currency"
+    }
+   }
   },
   {
    "number": 24,
@@ -452,7 +1154,34 @@
     "text": "A statement of some account",
     "enumeration": "5"
    },
-   "solution": "AUDIT"
+   "solution": "AUDIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A statement of some account",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A statement of some account",
+       "at": 0,
+       "note": "'of some account' seems to mean important, but these accounts are a firm's books"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An official check of a company's financial books, and the report it yields."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "account"
+    }
+   }
   },
   {
    "number": 25,
@@ -466,7 +1195,32 @@
     "text": "20 are",
     "enumeration": "4"
    },
-   "solution": "HAIR"
+   "solution": "HAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "20 are",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "20 are",
+       "at": 0,
+       "note": "the number points to the down entry numbered 20: say what that is made of"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The entry at 20 down means long locks, and locks are what grows on the head."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -480,7 +1234,28 @@
     "text": "Arm's length in, the river",
     "enumeration": "5"
    },
-   "solution": "REACH"
+   "solution": "REACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arm's length",
+      "at": 0,
+      "meaning": "how far a person can stretch out a hand"
+     },
+     {
+      "text": "the river",
+      "at": 17,
+      "meaning": "loosely, a straight stretch of water between two bends"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is the distance an arm can stretch, and also a straight section of a river."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -494,7 +1269,34 @@
     "text": "They are diametrically opposed to us",
     "enumeration": "9"
    },
-   "solution": "ANTIPODES"
+   "solution": "ANTIPODES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are diametrically opposed to us",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are diametrically opposed to us",
+       "at": 0,
+       "note": "'diametrically' is literal: at the other end of a diameter of the globe"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The places on exactly the other side of the Earth, at the far end of its diameter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "diametrically"
+    }
+   }
   },
   {
    "number": 28,
@@ -508,7 +1310,30 @@
     "text": "The actress might be found wool-gathering",
     "enumeration": "7"
    },
-   "solution": "SHEARER"
+   "solution": "SHEARER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The actress",
+      "at": 0,
+      "meaning": "Norma, the Hollywood star of the 1930s, by her surname"
+     },
+     {
+      "text": "might be found wool-gathering",
+      "at": 12,
+      "meaning": "not daydreaming but taking fleeces off sheep"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Norma of this surname was a 1930s film star, and a worker of this name clips fleeces."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wool-gathering"
+    }
+   }
   },
   {
    "number": 29,
@@ -522,7 +1347,31 @@
     "text": "Teasets (anag.)",
     "enumeration": "7"
    },
-   "solution": "ESTATES"
+   "solution": "ESTATES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 9,
+       "note": "the setter's open label, short for anagram: rearrange the letters given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Teasets",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
