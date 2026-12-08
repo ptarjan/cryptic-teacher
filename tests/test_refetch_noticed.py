@@ -52,7 +52,23 @@ mm.record_edition(a)
 mm.record(mm.GALE_EDITIONS, g, edition="GaleTimes1999UKEnglish/1999-01-02", files=mm.edition_files(g), at=old, sources=[1])
 before = mm.edition_rows()["GaleTimes1999UKEnglish/1999-01-02"]["files"]
 
+# Editions laid out by another host before the first call (no manifest row, their item dirs' mtimes standing
+# by the time the mtimes are noted: 12-08, 1,766 Gale Sunday Times and 943 TLS dirs were so) are found once by
+# the sweep, a recorded edition left to the moved-dir check.
+u1 = lay("GaleTimes1999UKEnglish", "1999-01-09", "uuuu", old)
+u2 = lay("SomeItem", "1999-01-09", "uuuu", old)
+os.utime(root / "GaleTimes1999UKEnglish", (old, old))
+os.utime(root / "SomeItem", (old, old))
+recorded = mm.path(mm.GALE_EDITIONS).read_text()
 check("first call only notes mtimes", [], mm.notice_refetched())
+check("sweep finds the unrecorded editions of unmoved items",
+      ["GaleTimes1999UKEnglish/1999-01-09", "SomeItem/1999-01-09"], sorted(mm.notice_refetched()))
+swept_rows = mm.edition_rows()
+check("swept edition has its files hash", mm.edition_files(u1), swept_rows["GaleTimes1999UKEnglish/1999-01-09"]["files"])
+check("swept Gale edition carries its sources", [{"file": "uuuu"}],
+      mm.latest(mm.GALE_EDITIONS, "edition")["GaleTimes1999UKEnglish/1999-01-09"]["sources"])
+check("swept edition's row is dated by its dir", True, abs(swept_rows["SomeItem/1999-01-09"]["at"] - old) < 5)
+check("recorded edition not recorded again", 1, recorded.count("GaleTimes1999UKEnglish/1999-01-02"))
 check("nothing changed", [], mm.notice_refetched())
 
 # The Mac's re-fetch: a fresh dir renamed over the old one.

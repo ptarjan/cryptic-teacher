@@ -172,6 +172,9 @@ def edition_files(d):
 #: Where notice_refetched keeps each item (paper-year) dir's modification
 #: time as it last looked, {item: st_mtime_ns}; beside the manifests.
 EDITION_DIRS_SEEN = "edition-dirs-seen.json"
+#: The key in EDITION_DIRS_SEEN listing the item dirs notice_refetched has swept once for editions no manifest
+#: row names, whatever their item's mtime.
+SWEPT = "@swept"
 #: Most edition dirs notice_refetched hashes (one listing and stat per file
 #: each, ~0.1 s cold on CIFS) in one call; the rest wait for the next plan.
 NOTICE_CAP = 300
@@ -212,22 +215,33 @@ def notice_refetched(root=None, cap=NOTICE_CAP):
     held = None
     found = []
     left = cap
+    swept = set(seen.get(SWEPT) or ())
     for item in sorted(now):
-        if seen.get(item) == now[item]:
+        # An item dir whose mtime stands is skipped, unless its editions were never swept for ones no manifest
+        # row names (SWEPT): those laid out before the first call noted the mtimes (12-08: 1,766 Gale Sunday
+        # Times and 943 TLS dirs sat on the disk, in no manifest and so in no plan, with no read).
+        sweeping = seen.get(item) == now[item] and item not in swept
+        if seen.get(item) == now[item] and not sweeping:
             continue
         held = edition_rows() if held is None else held
         with os.scandir(root / item) as it:
-            eds = [(e.name, e.stat().st_mtime) for e in it if e.is_dir()]
+            eds = [(e.name, None if sweeping else e.stat().st_mtime) for e in it if e.is_dir()]
+        capped = False
         for ed, mtime in sorted(eds):
             row = held.get(f"{item}/{ed}")
+            if sweeping and row is not None:
+                continue  # swept for unrecorded editions only: a recorded one is the moved-dir check's
             if row is not None and row.get("at") is not None and mtime <= row["at"] + 1:
                 continue
             if left <= 0:
+                capped = True
                 break
             d = root / item / ed
             try:
                 if not (d / "pages.json").exists():
                     continue
+                if mtime is None:
+                    mtime = d.stat().st_mtime
                 left -= 1
                 files = edition_files(d)
                 if row is not None and row.get("files") == files:
@@ -244,6 +258,9 @@ def notice_refetched(root=None, cap=NOTICE_CAP):
             found.append(f"{item}/{ed}")
         if left <= 0:
             now[item] = seen.get(item, 0)  # looked at again next call
+        if sweeping and not capped:
+            swept.add(item)
+    now[SWEPT] = sorted(swept & now.keys())
     _save_seen(seen_path, now)
     return found
 
