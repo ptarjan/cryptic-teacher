@@ -690,6 +690,7 @@ import mem_gate
 import ocr_remote
 import plan_fast
 import plan_fork
+import plan_parallel
 import plan_saved
 import refetch_purge
 import scan_queue
