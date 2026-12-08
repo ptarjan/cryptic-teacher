@@ -149,6 +149,31 @@ legacy_queue_resolve() {
   GIT_INDEX_FILE=$idx git write-tree
 }
 
+# queue_shard_resolve <conflicted tree> <onto> <commit> <path>...: the conflicted tree with each conflicted
+# repair-queue shard that one side deleted taken as <onto> has it. A shard goes with its last row, so a commit
+# that empties one another push adds rows to (or the reverse) is a modify/delete conflict no merge driver sees
+# (12-08 telegraph-06). <onto>'s side for the reason above. Prints the tree, then the settled paths, one per
+# line; fails when there are none.
+queue_shard_resolve() {
+  local ctree="$1" onto="$2" commit="$3" p entry idx hits=()
+  shift 3
+  for p in "$@"; do
+    case "$p" in tools/data/shape_reannotate/*.json) ;; *) continue ;; esac
+    [ -n "$(git ls-tree "$onto" -- "$p")" ] && [ -n "$(git ls-tree "$commit" -- "$p")" ] && continue
+    hits+=("$p")
+  done
+  [ "${#hits[@]}" -gt 0 ] || return 1
+  idx="$(mktemp -d)/index"
+  GIT_INDEX_FILE=$idx git read-tree "$ctree" || return 1
+  for p in "${hits[@]}"; do
+    entry=$(git ls-tree "$onto" -- "$p" | awk '{print $1 "," $3}')
+    if [ -n "$entry" ]; then GIT_INDEX_FILE=$idx git update-index --add --cacheinfo "$entry,$p" || return 1
+    else GIT_INDEX_FILE=$idx git update-index --force-remove -- "$p" || return 1; fi
+  done
+  GIT_INDEX_FILE=$idx git write-tree || return 1
+  printf '%s\n' "${hits[@]}"
+}
+
 # conflict_paths <merge-tree output>: its conflicted paths, one per line.
 conflict_paths() {
   printf '%s\n' "$1" | sed -n '2,/^$/p' | grep $'\t' | cut -f2 | sort -u
@@ -336,7 +361,7 @@ blog_resolve() {
 # one list of resolvers for a commit whose replay onto <onto> conflicts, used
 # for a lone commit (main loop) and for each commit of a waiting batch
 # (onto_for), so a batched commit is settled as a lone one is. In order: the
-# legacy queue's removal, resolve_promotion_conflict.py, reapply_annotation.py,
+# legacy queue's removal, a queue shard one side emptied, resolve_promotion_conflict.py, reapply_annotation.py,
 # blog_resolve. Succeeds with the settled tree in SETTLED_TREE; fails with what
 # the legacy step left in REST_CTREE and REST_PATHS (for partial_replay). Not
 # to be run in a subshell, which would lose those.
@@ -351,6 +376,12 @@ settle_conflict() {
     echo "push_puzzle_commit: kept origin/master's removal of $LEGACY_QUEUE in $(git log -1 --format=%s "$commit")" >&2
     REST_CTREE=$settled
     mapfile -t REST_PATHS < <(printf '%s\n' "${REST_PATHS[@]}" | grep -vx "$LEGACY_QUEUE")
+  fi
+  # A queue shard one side emptied (deleted) and the other changed: origin's side.
+  if settled=$(queue_shard_resolve "$REST_CTREE" "$onto" "$commit" "${REST_PATHS[@]}"); then
+    echo "push_puzzle_commit: kept origin/master's side of $(sed 1d <<<"$settled" | tr '\n' ' ')in $(git log -1 --format=%s "$commit")" >&2
+    REST_CTREE=$(head -1 <<<"$settled")
+    mapfile -t REST_PATHS < <(printf '%s\n' "${REST_PATHS[@]}" | grep -vxF "$(sed 1d <<<"$settled")")
   fi
   # A commit from before a ledger was sharded (source_answer_wrong, 12-07) editing its one file, which
   # origin removed: its rows are folded into the shards, none are lost (tools/legacy_table.py).

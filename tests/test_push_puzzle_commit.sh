@@ -352,5 +352,23 @@ git show origin/master:tools/data/source_clue_wrong/cc-00.json | grep origin-row
 git show origin/master:tools/data/source_clue_wrong/cc-00.json | grep burn-row >/dev/null &&
   { echo "FAIL: the replayed source_clue_wrong row reached origin"; rc=1; }
 
+# A repair-queue shard this commit empties (deletes) while origin adds a row (12-08): the puzzle is
+# published, and origin's shard stands.
+mkdir -p tools/data/shape_reannotate
+shard=tools/data/shape_reannotate/qq-00.json
+git checkout -q --detach origin/master
+mkdir -p puzzles/qq "$(dirname "$shard")"
+printf '[\n{"id": "qq-1#1a", "reason": "x"}\n]\n' >"$shard"
+g add "$shard" && g commit -qm "Queue qq-1" -- "$shard" && "$push" 2>/dev/null
+g -C "$tmp/other" pull -q --rebase origin master 2>/dev/null
+printf '[\n{"id": "qq-1#1a", "reason": "x"},\n{"id": "qq-2#3d", "reason": "y"}\n]\n' >"$tmp/other/$shard"
+g -C "$tmp/other" commit -qam "Requeue qq-2" && g -C "$tmp/other" push -q origin HEAD:master
+rm "$shard"; echo '{"id": "qq-9"}' >puzzles/qq/qq-9.json
+g add -A puzzles/qq "$shard" && g commit -qm "Annotate qq-9" -- puzzles/qq "$shard"
+"$push" 2>"$tmp/shard.err" || { echo "FAIL: a queue shard emptied here and changed on origin was refused (rc $?):"; cat "$tmp/shard.err"; rc=1; }
+git fetch -q origin master
+git cat-file -e origin/master:puzzles/qq/qq-9.json 2>/dev/null || { echo "FAIL: the emptied shard held back its puzzle"; cat "$tmp/shard.err"; rc=1; }
+git show "origin/master:$shard" 2>/dev/null | grep 'qq-2#3d' >/dev/null || { echo "FAIL: origin's new queue row was lost"; rc=1; }
+
 [ "$rc" = 0 ] && echo "PASS"
 exit "$rc"
