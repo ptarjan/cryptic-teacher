@@ -65,6 +65,7 @@ function sameRow(want, got, label) {
   assert.strictEqual(got.v, want.v.slice(0, 5), label + ": v");
   delete want.v; delete got.v;
   delete want.pageView; // build-only (tools/index_idx.py BUILD_ONLY): the idx leaves it out
+  delete want.famHits;
 
   const wd = want.difficulty, gd = got.difficulty;
   if (wd && gd) {

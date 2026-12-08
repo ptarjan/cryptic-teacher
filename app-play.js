@@ -943,8 +943,8 @@
   // A family's `n` is how many annotated clues in puzzles/ it is a correct
   // answer for — grading accepts every family a compound type uses, so that is
   // the count a solver's odds actually run on. It orders the chips, not the
-  // families; tools/smoke_test.js recounts the corpus and fails if a share has
-  // drifted.
+  // families; the index sums it from the rows (clue_types.with_counts) and the
+  // smoke test recounts the corpus and fails if a share has drifted.
   const TYPES = Object.fromEntries(INDEX.clueTypes.types.map((t) => [t.name, t]));
   const FAMILIES = INDEX.clueTypes.families;
 

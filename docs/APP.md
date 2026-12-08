@@ -300,7 +300,10 @@ device is never handed back by another.
   the progressive index (`puzzles/idx/`).
 
   The type rung offers a button only for a family that is at least 0.5% of
-  the family counts (computed from `n`: seven of nine). A rarer family
+  the family counts (computed from `n`: seven of nine). `n` is not in the
+  JSON: `fetch_puzzle.py` writes it into the index's `clueTypes` on every
+  index write, summing each row's `famHits` (annotated clues per family,
+  `clue_types.family_hits`), so it moves with the corpus. A rarer family
   (Rebus, Reverse clue) names a `picker` family in the JSON and is answered
   by that button; its hint, walkthrough and explanation still name the real
   type.

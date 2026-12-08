@@ -34,7 +34,7 @@ HANDLED = {"id", "number", "series", "name", "setter", "date", "year", "file", "
 # Row keys only the build (and the sync worker, off index.json) reads: the page
 # cache's hash of a puzzle's view, and the day a puzzle was first annotated. Not
 # in the compact rows the browser downloads.
-BUILD_ONLY = {"pageView", "annotatedOn"}
+BUILD_ONLY = {"pageView", "annotatedOn", "famHits"}
 # What the static head leaves to the live one, because they change per filing
 # or per rating.
 LIVE_KEYS = {"latest", "build", "snitchRanges"}

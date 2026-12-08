@@ -39,7 +39,10 @@ const patBoxes = () => (patHTML().match(/class="pat-box [^"]*"/g) || []);
 }
 
 // --- every clue type belongs to exactly one family (tools/data/clue_types.json) ---
-const CLUE_TYPES = JSON.parse(fs.readFileSync(path.join(ROOT, "tools/data/clue_types.json"), "utf8"));
+// The file holds no family counts: the index derives each family's `n` from the
+// corpus's rows (fetch_puzzle.write_index), so CLUE_TYPES is the index's copy.
+const CLUE_TYPES_FILE = JSON.parse(fs.readFileSync(path.join(ROOT, "tools/data/clue_types.json"), "utf8"));
+const CLUE_TYPES = global.CRYPTIC_INDEX.clueTypes;
 const TYPE_FAMILY = Object.fromEntries(CLUE_TYPES.types.map((t) => [t.name, t.family]));
 {
   const famNames = CLUE_TYPES.families.map((f) => f.name);
@@ -50,18 +53,19 @@ const TYPE_FAMILY = Object.fromEntries(CLUE_TYPES.types.map((t) => [t.name, t.fa
     `family '${f}' claims at least one clue type`));
   assert(new Set(CLUE_TYPES.types.map((t) => t.name)).size === CLUE_TYPES.types.length,
     "every clue type is named once");
-  assert(JSON.stringify(global.CRYPTIC_INDEX.clueTypes) === JSON.stringify(CLUE_TYPES),
+  const noCounts = { ...CLUE_TYPES, families: CLUE_TYPES.families.map(({ n, ...f }) => f) };
+  assert(JSON.stringify(noCounts) === JSON.stringify(CLUE_TYPES_FILE),
     "the index (head-static, composed by fake_dom) carries clue_types.json as it stands — run python3 tools/fetch_puzzle.py --reindex");
 }
 
 // --- the chips are offered commonest first, and `n` still says how common ---
 // A share of the whole corpus, so one slice reads all of it and the others skip it.
 if (SLICE.i === 0) {
-  // The order is computed from `n`, so the only thing that can rot is `n`
-  // itself: annotate a few hundred more clues and a hand-typed count from an
-  // older corpus quietly stops being the reason the chips sit where they do.
-  // Shares rather than raw counts, because the corpus only grows and a count
-  // that grew with it is not wrong.
+  // The order is computed from `n`, which the index sums from the rows
+  // (tools/clue_types.py with_counts), not a count kept by hand. This reads
+  // the files again by another route (the shim form, the index's `style`), so a
+  // row that counts wrongly shows here. Shares rather than raw counts, because
+  // the rows may be a few puzzles behind the files.
   const fams = CLUE_TYPES.families;
   assert(fams.length === 9 && fams.every((f) => f.n > 0)
     && fams.filter((f) => f.picker).every((f) => fams.some((g) => g.name === f.picker && !g.picker)),
@@ -73,7 +77,7 @@ if (SLICE.i === 0) {
   if (FULL) {
   const seen = {};
   // A puzzle that is not a cryptic (index style "straight") is left out, as
-  // tools/clue_types.py --recount leaves it out: its definitions are not a cryptic's.
+  // tools/clue_types.py family_hits leaves it out: its definitions are not a cryptic's.
   const straightIds = new Set((global.CRYPTIC_INDEX.puzzles || []).filter((p) => p.style === "straight").map((p) => p.id));
   pp.puzzleFiles()
     .filter((f) => !straightIds.has(path.basename(f, ".json")))
@@ -93,8 +97,8 @@ if (SLICE.i === 0) {
   fams.forEach((f) => {
     const want = (seen[f.name] || 0) / countedTotal, got = f.n / declaredTotal;
     assert(Math.abs(want - got) <= 0.03,
-      `clue_types.json says ${f.label} is ${(got * 100).toFixed(1)}% of family hits; the corpus `
-      + `now says ${(want * 100).toFixed(1)}% (${seen[f.name] || 0}) — run python3 tools/clue_types.py --recount, then python3 tools/fetch_puzzle.py --reindex`);
+      `the index says ${f.label} is ${(got * 100).toFixed(1)}% of family hits; the corpus `
+      + `now says ${(want * 100).toFixed(1)}% (${seen[f.name] || 0}) — the index is stale (python3 tools/fetch_puzzle.py --reindex) or tools/clue_types.py family_hits counts differently`);
   });
   }
 }

@@ -19,7 +19,7 @@ FAMILIES = DATA["families"]
 SELECT_WORDS = ("first", "last", "middle", "outer", "alternate", "regular", "prime")
 
 # Shown when a type matches no family.
-FALLBACK_FAMILY = {"name": None, "label": "Wordplay", "n": 0,
+FALLBACK_FAMILY = {"name": None, "label": "Wordplay",
                    "blurb": "The clue has a definition at one end and wordplay at the other."}
 
 
@@ -47,34 +47,35 @@ def valid_select(v):
     return v in SELECT_WORDS or (isinstance(v, int) and not isinstance(v, bool) and 2 <= v <= 20)
 
 
-def recount():
-    """Rewrite each family's `n` from the corpus: per annotated entry, one hit
-    for every family its types use (the share tools/smoke_test.js checks).
-    A puzzle that is not a cryptic (tools/puzzle_style.py) is left out: its
-    definitions are not a cryptic's."""
-    import annotation
+def family_hits(puzzle):
+    """{family name: annotated entries using it} for one puzzle view: per
+    annotated entry, one hit for every family its types use. A puzzle that is
+    not a cryptic (tools/puzzle_style.py) has none: its definitions are not a
+    cryptic's. fetch_puzzle.index_row carries this on the row, and the index
+    writer sums the rows into each family's `n` (with_counts): the file holds
+    no count, so there is none to go stale."""
     import puzzle_style
-    from puzzle_paths import puzzle_files
+    hits = {}
+    if puzzle_style.is_straight(puzzle):
+        return hits
+    for e in puzzle.get("entries") or ():
+        types = (e.get("annotation") or {}).get("type")
+        if isinstance(types, list):
+            for fam in {TYPES[t]["family"] for t in types if t in TYPES}:
+                hits[fam] = hits.get(fam, 0) + 1
+    return hits
+
+
+def with_counts(rows):
+    """The clue types as the index carries them: DATA with each family's `n`
+    the sum of the rows' `famHits`."""
     seen = {f["name"]: 0 for f in FAMILIES}
-    for path in puzzle_files():
-        puzzle = annotation.view_puzzle(json.loads(path.read_text(encoding="utf-8")))  # the file stores no `type`
-        if puzzle_style.is_straight(puzzle):
-            continue
-        for e in puzzle.get("entries") or ():
-            types = (e.get("annotation") or {}).get("type")
-            if isinstance(types, list):
-                for fam in {TYPES[t]["family"] for t in types if t in TYPES}:
-                    seen[fam] += 1
-    for f in DATA["families"]:
-        f["n"] = seen[f["name"]]
-    PATH.write_text(json.dumps(DATA, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(", ".join(f"{f['name']} {f['n']}" for f in DATA["families"]))
+    for row in rows:
+        for fam, k in (row.get("famHits") or {}).items():
+            seen[fam] += k
+    return {**DATA, "families": [{**f, "n": seen[f["name"]]} for f in FAMILIES]}
 
 
 if __name__ == "__main__":
-    import sys
-    if sys.argv[1:] == ["--recount"]:
-        recount()
-    else:
-        for f in FAMILIES:
-            print(f"{f['label']}: {', '.join(t for t in NAMES if TYPES[t]['family'] == f['name'])}")
+    for f in FAMILIES:
+        print(f"{f['label']}: {', '.join(t for t in NAMES if TYPES[t]['family'] == f['name'])}")

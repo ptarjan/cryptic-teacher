@@ -3512,6 +3512,10 @@ def index_row(path):
         # this instead of the solver's code, so a solver commit re-renders the
         # pages whose view it changed. Build-only: index_idx leaves it out.
         "pageView": view_hash(browser),
+        # Annotated clues per clue family (tools/clue_types.py family_hits),
+        # written only where there are any. Build-only: write_index sums the
+        # rows into each family's `n` in the index's clueTypes.
+        **({"famHits": hits} if (hits := clue_types.family_hits(p)) else {}),
         # content hash → app.js appends it as ?v= so browsers never serve a
         # stale puzzle after a re-annotation (see docs/APP.md, cache busting)
         "v": hashlib.md5(text.encode("utf-8")).hexdigest()[:8],
@@ -3869,7 +3873,7 @@ def reindex():
              # files spell, with its /setters/<slug>/: app-picker.js links the
              # name under the puzzle's title from it.
              "setterPages": setters.table(puzzles),
-             "clueTypes": clue_types.DATA, "tags": puzzle_tags.TAGS,
+             "tags": puzzle_tags.TAGS,
              "snitchRanges": snitch, "puzzles": puzzles, "reprints": reprints,
              "unlisted": unlisted}
     if not only:
@@ -4396,7 +4400,12 @@ def log_rebuild(mode, outcome):
 
 
 def write_index(index):
-    """index.json and puzzles/idx/ from the index dict."""
+    """index.json and puzzles/idx/ from the index dict. The clue types are put
+    in here, whichever way the rows were made (a full reindex, the deploy's
+    index brought up to date, a few rows swapped in): each family's `n` is
+    the sum of the rows' `famHits`, never a count kept in a file. A scoped
+    index (CT_REINDEX_IDS) counts only its own puzzles."""
+    index["clueTypes"] = clue_types.with_counts(index["puzzles"] + index["unlisted"])
     compact = json.dumps(index, ensure_ascii=False, separators=COMPACT)
     (puzzle_paths.PUZZLE_DIR / "index.json").write_text(compact + "\n", encoding="utf-8")
     # The progressive index beside it (tools/index_idx.py): build output too.
