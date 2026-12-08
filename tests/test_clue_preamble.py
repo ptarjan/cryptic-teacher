@@ -124,5 +124,48 @@ col7 = [[H7, (3794, 3826, 2535, 2860, "*1 Swallowing some meat raw"), (3912, 394
 check("star before the number", cp.starred({"en5": col7, "ch": col7}) == {(1, "across"), (11, "across")}, cp.starred({"en5": col7, "ch": col7}))
 check("one reader's star is no vote", cp.starred({"en5": col7}) == set(), cp.starred({"en5": col7}))
 
+# 8. a note printed between the title row and the grid, the ACROSS heading standing a grid's height under it (FT No 6,646, 3 June
+#    1988, Gale HS2306139723): nothing stands directly over the heading, so the note is the one run of lines up the window that
+#    reads as a sentence and stands flush with the clue block. The window's right edge cuts through the next column's print.
+def page8(lines):
+    """The three readers' words of a window with `lines` ((x0, y0, x1, y1, text)) over the grid, and its clue block."""
+    clues = [(234, 3650 + 34 * i, 700, 3678 + 34 * i, f"{i + 1} Sailor held in river (5)") for i in range(6)]
+    crumbs = [(965, 2940, 985, 2962, "Co"), (965, 3010, 985, 3032, "Hig"), (964, 3100, 985, 3124, "SP")]
+    head = (234, 3607, 420, 3636, "ACROSS")
+    words = lines + crumbs + [head] + clues
+    tess = []
+    for (x0, y0, x1, y1, t) in words:
+        ws = t.split()
+        step = (x1 - x0) / len(ws)
+        tess += [(int(x0 + i * step), y0 + 2, int(x0 + (i + 1) * step - 6), y1 - 2, w) for i, w in enumerate(ws)]
+    col = [[(3607, 3636, 234, 420, "ACROSS")]]
+    return {"en5": (words, col), "ch": (words, col), "times": (tess, col)}
+WIN8 = [(0, 986, 986, 2837)]
+BYLINE8 = (486, 2837, 960, 2859, "SET BY CINEPHILE")
+NOTE8 = [(234, 2866, 960, 2894, "In each solution the first and last letters are the same: these are to be"),
+         (235, 2896, 713, 2924, "disregarded in the subsidiary part of each clue.")]
+want8 = "In each solution the first and last letters are the same: these are to be disregarded in the subsidiary part of each clue."
+got8 = cp.preamble(page8([BYLINE8] + NOTE8), WIN8)
+check("note under the byline, grid between it and the heading", got8 == want8, got8)
+got8 = cp.preamble(page8([BYLINE8]), WIN8)
+check("no note under the byline, none filed", got8 is None, got8)
+# news text up the window: two runs that read as sentences (a second article's), so neither is the setter's
+NEWS8 = [(234, 3000, 960, 3028, "Commodity prices fell sharply on the London metal exchange yesterday as dealers"),
+         (235, 3030, 800, 3058, "took profits after a week of steady gains in the market.")]
+got8 = cp.preamble(page8([BYLINE8] + NOTE8 + NEWS8), WIN8)
+check("two sentences up the window: news, not a note", got8 is None, got8)
+got8 = cp.preamble(page8([(w[0] + 300, *w[1:]) for w in NEWS8]), WIN8)
+check("news text not flush with the clues is no note", got8 is None, got8)
+# a line that runs on into the next column's clue ("25 I, giving place to ...") is the page's text, not the setter's
+MIX8 = [(234, 2866, 960, 2894, "B has the same meaning 25 I, giving place to a president"),
+        (235, 2896, 713, 2924, "throughout and must accept veto on")]
+got8 = cp.preamble(page8([BYLINE8] + MIX8), WIN8)
+check("a line holding a clue's opening is no note", got8 is None, got8)
+# a centred last line (off the run's left edge) is the note's rest: no part of it is filed
+CENTRED8 = [(234, 2866, 960, 2894, 'Each across solution could be preceded by "sea"; a part of its clue'),
+            (414, 2896, 763, 2924, "may refer to the marine version.")]
+got8 = cp.preamble(page8([BYLINE8] + CENTRED8), WIN8)
+check("a note with a centred last line is not filed in part", got8 is None, got8)
+
 print("FAILED" if fails else "all passed")
 sys.exit(1 if fails else 0)

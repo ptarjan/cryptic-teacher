@@ -146,6 +146,9 @@ def full_width(boxes, heading, window, med):
 #: next print column the crop cut through ("Co", "Hig" down the 1988-06-03 window's edge), no word of the window's.
 CRUMB = 2.0
 #: A byline ("Set by Cinephile"): no instruction, and no part of one.
+#: A clue's opening number inside a line (" 25 I, giving place to"): the line runs on into the next print column, whose clue is level
+#: with it; "1 across" and "3 Down" are a note's own references.
+MID_CLUE = re.compile(r"\s\d{1,2}\s*(?!(?i:across|down)\b)[A-Z]")
 BYLINE = re.compile(r"\bset\s+by\b|^\W*by\s+[A-Z]", re.IGNORECASE)
 
 
@@ -155,7 +158,7 @@ def top_over(boxes, heading, window, med):
     neighbouring column its right edge cut, are cut into runs by the rows that are not an instruction's (a title, a byline, a
     prize notice, an address, a clue's number or count, a different size, or no letters) and by a gap over a line or a left
     edge a line off the run's; the note is the one run that reads as a sentence. None (no lines) where a clue opens over the heading
-    (a second list stands there, and its lines run on), or where two runs read as sentences (news text, not the setter's)."""
+    (a second list stands there, and its lines run on), or where two runs read as sentences (news text, not the setter's) or a run follows the note closely (its rest, perhaps)."""
     wx0, wx1 = window
     keep = [w for w in boxes if wx0 - 5 <= w[0] < wx1 and w[3] > w[1]
             and not (w[2] >= wx1 - 0.5 * med and w[2] - w[0] < CRUMB * med)]
@@ -167,7 +170,7 @@ def top_over(boxes, heading, window, med):
         text = w[4].strip()
         if (not PRE_SIZE[0] * med <= w[3] - w[1] <= PRE_SIZE[1] * med
                 or gp.TITLE.search(text) or BYLINE.search(text) or gp.NOTICE_START.search(text) or gp.FORM.match(text)
-                or ADDRESS.search(text) or CLUE_LINE.search(text) or not re.search(r"[A-Za-z]{2}", text)):
+                or ADDRESS.search(text) or CLUE_LINE.search(text) or MID_CLUE.search(text) or not re.search(r"[A-Za-z]{2}", text)):
             runs.append(run)
             run = []
             continue
@@ -182,7 +185,14 @@ def top_over(boxes, heading, window, med):
         return []
     notes = [r for r in runs if r and abs(r[0][0] - left) <= WIDE_LEFT * med
              and sentence(gp.joined([(w[1], w[1], w[4].strip()) for w in r]))]
-    return [(w[1], w[4].strip()) for w in notes[0]] if len(notes) == 1 else []
+    if len(notes) != 1:
+        return []
+    # A line of another run right under the note's last one (a centred last line, off the run's left edge) may be the note's own
+    # rest: no part of a note is taken.
+    last = notes[0][-1]
+    if any(r and r is not notes[0] and last[1] < r[0][1] <= last[3] + WIDE_GAP * med for r in runs):
+        return []
+    return [(w[1], w[4].strip()) for w in notes[0]]
 
 
 def stack_over(words, heading, window):
