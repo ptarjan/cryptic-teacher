@@ -121,16 +121,81 @@ def fetch_item(item, root, want, need_txt_hit=None):
     return doc
 
 
+#: An issue worth its word positions and page images: its text names a crossword puzzle.
+NATION_HIT = r"crossword\s+puzzle"
+NATION_ISSUE = re.compile(r"sim_nation_(\d{4}-\d\d-\d\d)_")
+LISTING_ROWS = 1000
+
+
+def issue_date(item):
+    """The ISO date an issue's identifier names ("sim_nation_1949-12-10_169_24_0"), or None."""
+    m = NATION_ISSUE.match(item or "")
+    return m.group(1) if m else None
+
+
+def best_per_date(docs):
+    """{date: doc} of issue docs ({"item", "pages", optional "date"}), one a date: some dates have two items (a
+    "_0" copy of the same issue). The one with most crossword leaves wins; a tie goes to the plain identifier."""
+    best = {}
+    for doc in docs:
+        day = doc.get("date") or issue_date(doc.get("item"))
+        if not day:
+            continue
+        had = best.get(day)
+        if had is None or (len(doc.get("pages") or ()), -len(doc["item"])) > (len(had.get("pages") or ()), -len(had["item"])):
+            best[day] = {**doc, "date": day}
+    return best
+
+
+#: One JSON line a fetched issue, kept beside index.json (which only a whole `scan_fetch.py nation` run writes) by
+#: the queue's fetch source, tools/fetch_nation_scans.py: {"item", "date", "public", "pages", "leaves"}.
+LEDGER = "issues.jsonl"
+
+
+def ledger_rows(root):
+    """The fetch ledger's rows (a torn last line is skipped), [] when there is none."""
+    rows = []
+    try:
+        with open(os.path.join(root, LEDGER), encoding="utf8") as f:
+            for line in f:
+                try:
+                    row = json.loads(line)
+                except ValueError:
+                    continue
+                if isinstance(row, dict) and row.get("item"):
+                    rows.append(row)
+    except FileNotFoundError:
+        pass
+    return rows
+
+
+def append_row(root, row):
+    """Add `row` to the fetch ledger: one write of one line."""
+    fd = os.open(os.path.join(root, LEDGER), os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o644)
+    try:
+        os.write(fd, (json.dumps(row) + "\n").encode("utf8"))
+    finally:
+        os.close(fd)
+
+
 def nation_ids():
+    """Every dated issue's identifier in collection pub_nation, sorted. The search is paged: one unpaged call
+    returns a capped number of rows and the collection holds more, so everything after 1949 was never listed."""
     q = urllib.parse.quote("collection:pub_nation")
-    r = json.loads(get(f"https://archive.org/advancedsearch.php?q={q}&fl[]=identifier&rows=2000&output=json"))
-    return sorted(x["identifier"] for x in r["response"]["docs"]
-                  if re.match(r"sim_nation_\d{4}-\d\d-\d\d_", x["identifier"]))
+    ids, page = set(), 1
+    while True:
+        r = json.loads(get(f"https://archive.org/advancedsearch.php?q={q}&fl[]=identifier&sort[]=identifier+asc"
+                           f"&rows={LISTING_ROWS}&page={page}&output=json"))
+        docs = r["response"]["docs"]
+        ids |= {x["identifier"] for x in docs if issue_date(x["identifier"])}
+        if len(docs) < LISTING_ROWS:
+            return sorted(ids)
+        page += 1
 
 
 def main(which):
     if which == "nation":
-        root, ids, want, hit = str(downloads.NATION_SCANS), nation_ids(), want_nation, r"crossword\s+puzzle"
+        root, ids, want, hit = str(downloads.NATION_SCANS), nation_ids(), want_nation, NATION_HIT
     else:
         root, ids, want, hit = str(downloads.AZED_SCANS), AZED_ITEMS, want_azed, r"\bazed\b"
     os.makedirs(root, exist_ok=True)

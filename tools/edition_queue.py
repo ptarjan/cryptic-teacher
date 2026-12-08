@@ -339,7 +339,8 @@ def media_deferral(unit, e):
 #: loads only that module and its MODULES (what its fetch_unit reaches), not
 #: the queue's filers: it is network work, started 30-70 times a minute.
 FETCH_UNITS = {"archive.org": ("fetch_archive_org_editions", lambda m, u: m.fetch_unit(m.downloads.ARCHIVE_ORG, u)),
-               "trove": ("fetch_trove", lambda m, u: m.fetch_unit(u))}
+               "trove": ("fetch_trove", lambda m, u: m.fetch_unit(u)),
+               "nation": ("fetch_nation_scans", lambda m, u: m.fetch_unit(u))}
 
 
 def load_fetcher(source):
@@ -650,6 +651,7 @@ import cryptic_epoch
 import dir_cache
 import edition_commit
 import fetch_archive_org_editions as fetch_ao
+import fetch_nation_scans
 import fetch_trove
 import fix_reasons
 import file_archive_org_puzzles as fa
@@ -939,6 +941,9 @@ FETCHERS = {
     # Trove is asked at most once a second across every unit (fetch_trove
     # pace()); three at once overlap one's request with the others' waits.
     "trove": {"plan": lambda: fetch_trove.plan(), "workers": 3, "seconds": 900},
+    # The Nation's page scans (archive.org pub_nation) and the reading of their crosswords: one at a time, one
+    # request every few seconds, the reading in a niced child. Fetch units come after every scan and read in the queue.
+    "nation": {"plan": lambda: fetch_nation_scans.plan(), "workers": 1, "seconds": 1800},
 }
 FETCH_OUTAGES = fetch_ao.FAILURES_IN_A_ROW
 #: How often (seconds) a run makes each fetch source's plan again, from when

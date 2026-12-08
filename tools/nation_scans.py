@@ -3,6 +3,9 @@
 
     python3 tools/nation_scans.py check 1948-01-03        # read one issue's puzzle, print the verdict, file nothing
     python3 tools/nation_scans.py file [--from DATE]      # file every issue's puzzle that reads whole (4 at a time)
+    python3 tools/nation_scans.py file-one DATE           # one issue: what the queue's "nation" fetch source runs
+                                                          # (tools/fetch_nation_scans.py fetches the scans of every
+                                                          # pub_nation issue, 1865-2011, and calls this for each)
 
 scan_fetch.py nation keeps one folder per issue (djvu.xml.gz, leaf_NNNN.jpg, pages.json) and index.json, whose
 per-issue `pages` are the leaves that name a crossword puzzle (the contents page and the puzzle's own).
@@ -399,10 +402,13 @@ _ALL = {}
 
 
 def all_issues():
-    """{date: meta} of every issue index.json lists (parsed once)."""
+    """{date: meta} of every issue index.json (the first pass) and the queue's fetch ledger list, one a date
+    (scan_fetch.best_per_date: a "_0" copy of an issue is not a second one); parsed once."""
     if not _ALL:
+        import scan_fetch
         got = json.loads((downloads.NATION_SCANS / "index.json").read_text())
-        _ALL.update({m["date"]: m for m in got.values() if m.get("date")})
+        docs = [m for m in got.values() if m.get("date")] + scan_fetch.ledger_rows(downloads.NATION_SCANS)
+        _ALL.update(scan_fetch.best_per_date(docs))
     return _ALL
 
 
@@ -516,13 +522,14 @@ def column_words(img, box, which, key):
 # ---------------------------------------------------------------- building
 
 def held_dates():
-    """{date: id} of the Nation puzzles up to 1949 the corpus holds (thenation.com's reprints)."""
-    root = Path(__file__).resolve().parent.parent / "puzzles" / HELD_SERIES
+    """{date: id} of the Nation puzzles the corpus holds, of any year: thenation.com's (HELD_SERIES) and the scans' own."""
     out = {}
-    for path in sorted(root.glob("19[0-4]*/*.json")):
-        p = json.loads(path.read_text())
-        if p.get("date"):
-            out[p["date"]] = p["id"]
+    for series in (HELD_SERIES, SERIES):
+        root = Path(__file__).resolve().parent.parent / "puzzles" / series
+        for path in sorted(root.glob("*/*.json")):
+            p = json.loads(path.read_text())
+            if p.get("date"):
+                out[p["date"]] = p["id"]
     return out
 
 
@@ -568,10 +575,20 @@ def refusal(day, why):
 
 
 def main(argv):
-    if len(argv) < 2 or argv[1] not in ("check", "file"):
+    if len(argv) < 2 or argv[1] not in ("check", "file", "file-one"):
         print(__doc__)
         return 2
     held = held_dates()
+    if argv[1] == "file-one":
+        # The queue's filing unit (tools/fetch_nation_scans.py): exit 0 filed, 1 refused (the reason is the last line), 3 held.
+        day = argv[2]
+        if day in held:
+            print(f"{day}: held already as {held[day]}")
+            return 3
+        _, puzzle, answered, why = _safe(day)
+        ok, line = store(day, puzzle, answered, why)
+        print(line, flush=True)
+        return 0 if ok else 1
     if argv[1] == "check":
         day = argv[2]
         d, puzzle, answered, why = process(day)
@@ -583,32 +600,35 @@ def main(argv):
         return 0
     start = argv[argv.index("--from") + 1] if "--from" in argv else ""
     days = [d for d in sorted(items()) if d >= start and d not in held]
-    from fetch_puzzle import puzzle_path, write_puzzle_file
-    import puzzle_paths
     filed = answered_n = 0
     refused = {}
     with multiprocessing.Pool(4) as pool:
         for day, puzzle, answered, why in pool.imap(_safe, days):
-            if puzzle is None:
-                refused[day] = why
-                print(refusal(day, why), flush=True)
-                continue
-            was = puzzle_paths.find(puzzle["id"])
-            if was is not None and json.loads(Path(was).read_text()).get("date") != day:
-                refused[day] = f"number {puzzle['number']} is held for another date"
-                print(refusal(day, refused[day]), flush=True)
-                continue
-            try:
-                write_puzzle_file(puzzle_path(SERIES, puzzle["number"]), puzzle, generator=TOOL)
-            except Exception as e:  # a refused write is that puzzle's reason, not the run's end
-                refused[day] = f"the write was refused: {e}"
-                print(refusal(day, refused[day]), flush=True)
+            ok, line = store(day, puzzle, answered, why)
+            print(line, flush=True)
+            if not ok:
+                refused[day] = line
                 continue
             filed += 1
             answered_n += bool(answered)
-            print(day, "filed", puzzle["id"], "answered" if answered else "unanswered", f"({why})", flush=True)
     print(f"whole {filed}, answered {answered_n}, refused {len(refused)}")
     return 0
+
+
+def store(day, puzzle, answered, why):
+    """(filed, the line to print) of one read issue: its puzzle written, or the reason it was not."""
+    from fetch_puzzle import puzzle_path, write_puzzle_file
+    import puzzle_paths
+    if puzzle is None:
+        return False, refusal(day, why)
+    was = puzzle_paths.find(puzzle["id"])
+    if was is not None and json.loads(Path(was).read_text()).get("date") != day:
+        return False, refusal(day, f"number {puzzle['number']} is held for another date")
+    try:
+        write_puzzle_file(puzzle_path(SERIES, puzzle["number"]), puzzle, generator=TOOL)
+    except Exception as e:  # a refused write is that puzzle's reason, not the run's end
+        return False, refusal(day, f"the write was refused: {e}")
+    return True, f"{day} filed {puzzle['id']} {'answered' if answered else 'unanswered'} ({why})"
 
 
 def _safe(day):
