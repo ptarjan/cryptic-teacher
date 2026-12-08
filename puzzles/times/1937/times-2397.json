@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 24 answers the paper printed; printed-crossing fills: 17-across, 7-down",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "28 entries, 60 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "1-across": "COMEBACK",
    "1-down": "CLOTHO",
@@ -44,8 +44,18 @@
    "24-across": "EXPRESSDELIVERY",
    "25-across": "DIREST",
    "26-across": "SLUGGARD"
+  },
+  "looked": {
+   "19-across": {
+    "answer": "BOBBED",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,7 +69,11 @@
     "text": "The ex-champion's",
     "enumeration": "8"
    },
-   "solution": "COMEBACK"
+   "solution": "COMEBACK",
+   "annotationWithheld": {
+    "why": "Held as \"The ex-champion's\": the clue stops at a possessive, so the noun it leads to is missing and no scan shows the rest.",
+    "clue": "The ex-champion's"
+   }
   },
   {
    "number": 1,
@@ -73,7 +87,11 @@
     "text": "This is material,",
     "enumeration": "6"
    },
-   "solution": "CLOTHO"
+   "solution": "CLOTHO",
+   "annotationWithheld": {
+    "why": "Held as \"This is material,\": it stops at a comma after giving CLOTH, so the words for the O and the Fate are missing.",
+    "clue": "This is material,"
+   }
   },
   {
    "number": 2,
@@ -87,7 +105,34 @@
     "text": "Let ma make it",
     "enumeration": "5"
    },
-   "solution": "METAL"
+   "solution": "METAL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "make it",
+       "at": 7,
+       "note": "making something means building it afresh from the material supplied, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Let ma",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A child is told to leave the job to mother."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ma"
+    }
+   }
   },
   {
    "number": 3,
@@ -107,7 +152,33 @@
      }
     ]
    },
-   "solution": "BREECHESPOCKETS"
+   "solution": "BREECHESPOCKETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One gets small change out of these, as a rule",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One gets small change out of these, as a rule",
+       "at": 0,
+       "note": "small change means coins, and the question is where a man's clothing usually keeps them"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A man in old-fashioned trousers kept his coins there, so that is where he would reach for pennies."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
+   }
   },
   {
    "number": 4,
@@ -121,7 +192,34 @@
     "text": "Literally signs of affection",
     "enumeration": "7"
    },
-   "solution": "CROSSES"
+   "solution": "CROSSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Literally signs of affection",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Literally signs of affection",
+       "at": 0,
+       "note": "literally means in letters: think of the marks that stand for kisses at the foot of a note"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Each X written at the end of a letter stands for a kiss."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Literally"
+    }
+   }
   },
   {
    "number": 5,
@@ -135,7 +233,33 @@
     "text": "Not 1 across yet",
     "enumeration": "6"
    },
-   "solution": "ABSENT"
+   "solution": "ABSENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not 1 across yet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not 1 across yet",
+       "at": 0,
+       "note": "split the other entry into two words, a verb for returning, and ask how to describe someone who has not done so"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone who has not returned is still away."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "across"
+    }
+   }
   },
   {
    "number": 6,
@@ -155,7 +279,34 @@
      }
     ]
    },
-   "solution": "BODYLINEBOWLING"
+   "solution": "BODYLINEBOWLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its purpose, they said, was to give a man a chance of having a hit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its purpose, they said, was to give a man a chance of having a hit",
+       "at": 0,
+       "note": "the hit may be one a cricketer receives on his person rather than one he makes with his bat"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "England's cricketers used this tactic in Australia in 1932-33, aiming fast balls at the batsman; critics said it was meant to hurt him."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hit"
+    }
+   }
   },
   {
    "number": 7,
@@ -175,7 +326,11 @@
      }
     ]
    },
-   "solution": "EXITVALUE"
+   "solution": "EPICVERSE",
+   "annotationWithheld": {
+    "why": "Held as \"Is spice ever made change out of readable? (two these, as rule words)\": words of 3-down are mixed in. Probably \"Is spice ever made readable? (two words)\", an anagram of SPICE EVER, but no scan confirms it.",
+    "clue": "Is spice ever made change out of readable? (two these, as rule words)"
+   }
   },
   {
    "number": 8,
@@ -189,7 +344,30 @@
     "text": "Tea rites (anag.)",
     "enumeration": "8"
    },
-   "solution": "TREATISE"
+   "solution": "TREATISE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 11,
+       "note": "the printed label is short for anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tea rites",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -203,7 +381,11 @@
     "text": "In short, the end affection 25",
     "enumeration": "6"
    },
-   "solution": "STREET"
+   "solution": "STREET",
+   "annotationWithheld": {
+    "why": "Held as \"In short, the end affection 25\": 'affection' has strayed from 4-down. Probably \"In short, the end of 25\" (ST, the end of DIREST, is short for street), but no scan confirms it.",
+    "clue": "In short, the end affection 25"
+   }
   },
   {
    "number": 10,
@@ -231,7 +413,34 @@
      }
     ]
    },
-   "solution": "ONTHEDOTTEDLINE"
+   "solution": "ONTHEDOTTEDLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Name-place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Name-place",
+       "at": 0,
+       "note": "turn the two parts round: it is the place on a form where a person puts a name"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A form or contract marks with a row of dots the spot where you sign."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Name-place"
+    }
+   }
   },
   {
    "number": 11,
@@ -245,7 +454,30 @@
     "text": "Fleas chat (anag.)",
     "enumeration": "9"
    },
-   "solution": "HALFCASTE"
+   "solution": "HALFCASTE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "the printed label is short for anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fleas chat",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -259,7 +491,11 @@
     "text": "Old Scout leader words",
     "enumeration": "5"
    },
-   "solution": "LOVAT"
+   "solution": "LOVAT",
+   "annotationWithheld": {
+    "why": "Held as \"Old Scout leader words\": 'words' has strayed in from a neighbouring clue's word count, and no scan shows what the clue's own text was.",
+    "clue": "Old Scout leader words"
+   }
   },
   {
    "number": 13,
@@ -273,7 +509,11 @@
     "text": "Our forefathers, wood according to, Gregory the Great",
     "enumeration": "6"
    },
-   "solution": "ANGELS"
+   "solution": "ANGELS",
+   "annotationWithheld": {
+    "why": "Held as \"Our forefathers, wood according to, Gregory the Great\": 'wood' has strayed in from another clue (24-across, Larwood), and no scan confirms the wording.",
+    "clue": "Our forefathers, wood according to, Gregory the Great"
+   }
   },
   {
    "number": 14,
@@ -287,7 +527,34 @@
     "text": "Captain Cuttle must have used a lot of 'it",
     "enumeration": "9"
    },
-   "solution": "NOTEPAPER"
+   "solution": "NOTEPAPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Captain Cuttle must have used a lot of 'it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Captain Cuttle must have used a lot of 'it",
+       "at": 0,
+       "note": "the captain in Dickens's Dombey and Son always advises 'When found, make a note of'; ask what he would write upon"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Dickens's captain was forever telling people to jot things down, which calls for plenty of stationery."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Captain"
+    }
+   }
   },
   {
    "number": 15,
@@ -300,6 +567,54 @@
    "clue": {
     "text": "The river's about to run back",
     "enumeration": "7"
+   },
+   "solution": "TENURES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 12,
+       "note": "about can mean around, so one part goes on the outside of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The river's",
+       "at": 0,
+       "gives": "TEES",
+       "note": "the Tees is a river in the north-east of England"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 25,
+         "note": "back means in the opposite direction, so what it points at is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to run",
+         "at": 18,
+         "gives": "RUN",
+         "note": "the verb itself, taken as written without its 'to'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tidal river is on the point of flowing the other way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -314,7 +629,11 @@
     "text": "He looks after the",
     "enumeration": "8"
    },
-   "solution": "GOATHERD"
+   "solution": "GOATHERD",
+   "annotationWithheld": {
+    "why": "Held as \"He looks after the\": the last word is missing. It is probably 'butter', which has strayed into 20-down, but no scan confirms it.",
+    "clue": "He looks after the"
+   }
   },
   {
    "number": 17,
@@ -328,7 +647,48 @@
     "text": "It gives work at the end of a month",
     "enumeration": "7"
    },
-   "solution": "OCTOPUS"
+   "solution": "OCTOPUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at the end of",
+       "at": 14,
+       "note": "being at the end of something means following it, so one part comes after the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a month",
+       "at": 28,
+       "gives": "OCT",
+       "note": "Oct is the usual short form of October"
+      },
+      {
+       "words": "work",
+       "at": 9,
+       "gives": "OPUS",
+       "note": "an opus is a work, especially a musical one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A job that only comes up when the month is nearly over.",
+     "definitionFit": "The pronoun only points at the thing to be found, a sea creature with eight arms; the wordplay does the rest."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "work"
+    }
+   }
   },
   {
    "number": 18,
@@ -342,7 +702,11 @@
     "text": "One of the last acts",
     "enumeration": "6"
    },
-   "solution": "SCHISM"
+   "solution": "SCHISM",
+   "annotationWithheld": {
+    "why": "Held as \"One of the last acts\": nothing in it defines or builds SCHISM, so the clue seems to be cut short, and no scan shows the rest.",
+    "clue": "One of the last acts"
+   }
   },
   {
    "number": 19,
@@ -355,6 +719,34 @@
    "clue": {
     "text": "Not long locked",
     "enumeration": "6"
+   },
+   "solution": "BOBBED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not long locked",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not long locked",
+       "at": 0,
+       "note": "locks can be hair, so the person described wears it short"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A woman with her hair cut short in the 1920s style has locks that are not long."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "locked"
+    }
    }
   },
   {
@@ -369,7 +761,11 @@
     "text": "In fiction a woman must have used a of action",
     "enumeration": "7"
    },
-   "solution": "BARDELL"
+   "solution": "BARDELL",
+   "annotationWithheld": {
+    "why": "Held as \"In fiction a woman must have used a of action\": words of 14-down are mixed in. Probably \"In fiction a woman of action\" (Mrs Bardell sues Mr Pickwick), but no scan confirms it.",
+    "clue": "In fiction a woman must have used a of action"
+   }
   },
   {
    "number": 20,
@@ -383,7 +779,11 @@
     "text": "Ate about one fish butter",
     "enumeration": "6"
    },
-   "solution": "FRAYED"
+   "solution": "FRAYED",
+   "annotationWithheld": {
+    "why": "Held as \"Ate about one fish butter\": FED about RAY, but 'butter' has no job and has probably strayed from 16-down; no scan confirms it.",
+    "clue": "Ate about one fish butter"
+   }
   },
   {
    "number": 21,
@@ -397,7 +797,32 @@
     "text": "Something to talk about",
     "enumeration": "5"
    },
-   "solution": "TOPIC"
+   "solution": "TOPIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something to talk about",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Something to talk about",
+       "at": 0,
+       "note": "this is a plain description of a subject for conversation"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the subject of a conversation or discussion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -417,7 +842,34 @@
      }
     ]
    },
-   "solution": "HARDWATER"
+   "solution": "HARDWATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ice, as the novice skater knows",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ice, as the novice skater knows",
+       "at": 0,
+       "note": "a beginner on skates falls over often and learns how the frozen surface feels"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Ice is frozen and solid, as a falling skater finds; the same phrase normally describes a mineral-rich tap supply."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "knows"
+    }
+   }
   },
   {
    "number": 23,
@@ -431,7 +883,40 @@
     "text": "Literally the Territorial Army",
     "enumeration": "5"
    },
-   "solution": "THETA"
+   "solution": "THETA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Literally",
+      "at": 0,
+      "note": "an adverb standing for a noun: read it as 'in the form of a letter'"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the",
+       "at": 10
+      },
+      {
+       "words": "Territorial Army",
+       "at": 14,
+       "gives": "TA",
+       "note": "TA is the short form of the Territorial Army, Britain's volunteer reserve"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone insists that they mean Britain's part-time soldiers and nothing else.",
+     "definitionFit": "It is a letter of the Greek alphabet, so the adverb is taken as 'by way of a letter'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Literally"
+    }
+   }
   },
   {
    "number": 24,
@@ -451,7 +936,34 @@
      }
     ]
    },
-   "solution": "EXPRESSDELIVERY"
+   "solution": "EXPRESSDELIVERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A post for Larwood",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A post for Larwood",
+       "at": 0,
+       "note": "Harold Larwood was a very fast English bowler of the 1930s; the post is the mail, sent in a way that suits him"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a speedy postal service, and a fast bowler such as Larwood also sends the ball down at top speed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "post"
+    }
+   }
   },
   {
    "number": 25,
@@ -465,7 +977,31 @@
     "text": "Out of stride",
     "enumeration": "6"
    },
-   "solution": "DIREST"
+   "solution": "DIREST",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Out of",
+       "at": 0,
+       "note": "out of suggests that something new is made from the material given, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stride",
+       "at": 7
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "stride"
+    }
+   }
   },
   {
    "number": 26,
@@ -479,7 +1015,11 @@
     "text": "The ant was to give him an object-to run back",
     "enumeration": "8"
    },
-   "solution": "SLUGGARD"
+   "solution": "SLUGGARD",
+   "annotationWithheld": {
+    "why": "Held as \"The ant was to give him an object-to run back\": the end of 15-across has replaced the rest of 'object-' (probably 'lesson'), and no scan confirms it.",
+    "clue": "The ant was to give him an object-to run back"
+   }
   }
  ]
 }
