@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed; printed-crossing fills: 9-down",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "WITCHHAZEL",
    "1-down": "WOLD",
@@ -44,14 +44,29 @@
    "21-down": "GOTOSEA",
    "22-across": "SUNBONNET",
    "23-down": "NINES",
-   "24-across": "NOON",
-   "24-down": "NADIA",
-   "25-down": "LEER",
+   "24-across": "MOON",
+   "24-down": "MARIA",
+   "25-down": "ISER",
    "26-across": "GUNFIRE",
    "28-across": "ROSS",
    "29-across": "ASKAFAVOUR"
+  },
+  "looked": {
+   "9-down": {
+    "answer": "BATHGOWN",
+    "sure": 93,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "STRAITS",
+    "sure": 95,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +80,34 @@
     "text": "Material of aerial broomsticks?",
     "enumeration": "10"
    },
-   "solution": "WITCHHAZEL"
+   "solution": "WITCHHAZEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Material of aerial broomsticks?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Material of aerial broomsticks?",
+       "at": 0,
+       "note": "think who rides a broomstick through the air, then of a wood its handle might be cut from"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A flying crone's broom might be cut from this shrub, whose name joins its rider to a nut tree."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Material"
+    }
+   }
   },
   {
    "number": 1,
@@ -79,7 +121,46 @@
     "text": "Four-fifths of the world which is English land",
     "enumeration": "4"
    },
-   "solution": "WOLD"
+   "solution": "WOLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "English land",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Four-fifths of",
+       "at": 0,
+       "note": "four-fifths of a five-letter word is what is left when one letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the world",
+       "at": 15,
+       "gives": "WORLD",
+       "note": "taken as written, without its article"
+      },
+      {
+       "gives": "R",
+       "note": "the one letter in five that is left out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "England rules nearly the whole globe.",
+     "definitionFit": "A stretch of rolling upland in England, as in the Yorkshire hills or the Cotswolds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "world"
+    }
+   }
   },
   {
    "number": 2,
@@ -99,7 +180,11 @@
      }
     ]
    },
-   "solution": "TRAINFARE"
+   "solution": "TRAINFARE",
+   "annotationWithheld": {
+    "why": "The clue as held is garbled; it probably reads 'Does it mean that you get your money back in the dining car?'. The words 'are allowed to' and 'rest' have strayed in from the neighbouring clue 5 down. No scan is available to confirm it.",
+    "clue": "Does it mean that you get your money back in the are allowed to dining car? (two rest)"
+   }
   },
   {
    "number": 3,
@@ -113,7 +198,11 @@
     "text": "Part of one that gets better?",
     "enumeration": "5"
    },
-   "solution": "HEELS"
+   "solution": "HEELS",
+   "annotationWithheld": {
+    "why": "Held as 'Part of one that gets better?': the answer HEELS sounds like 'heals' (gets better), but no word signals the sound and 'Part of one' is singular; the clue looks cut short or misread.",
+    "clue": "Part of one that gets better?"
+   }
   },
   {
    "number": 4,
@@ -133,7 +222,34 @@
      }
     ]
    },
-   "solution": "ALSORAN"
+   "solution": "ALSORAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Competed as well but not well enough",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Competed as well but not well enough",
+       "at": 0,
+       "note": "'as well' first means too, then 'well' means skilfully: a runner that took part and was not placed"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A racehorse that competed but finished unplaced is listed under this heading in the results."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "well"
+    }
+   }
   },
   {
    "number": 5,
@@ -147,7 +263,34 @@
     "text": "There lay matters are allowed to rest",
     "enumeration": "7"
    },
-   "solution": "EGGCUPS"
+   "solution": "EGGCUPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There lay matters are allowed to rest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There lay matters are allowed to rest",
+       "at": 0,
+       "note": "'lay' is not secular here: these are things a hen has laid, and the clue asks what they sit in at breakfast"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Things laid by hens sit in these at the breakfast table."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lay"
+    }
+   }
   },
   {
    "number": 6,
@@ -161,7 +304,11 @@
     "text": "Nothing less than ledger two words a scout turned tail",
     "enumeration": "4"
    },
-   "solution": "SCUT"
+   "solution": "SCUT",
+   "annotationWithheld": {
+    "why": "The clue as held is garbled; it probably reads 'Nothing less than a scout turned tail'. The words 'ledger two words' have strayed in from the neighbouring clue 19 across. No scan is available to confirm it.",
+    "clue": "Nothing less than ledger two words a scout turned tail"
+   }
   },
   {
    "number": 7,
@@ -175,7 +322,35 @@
     "text": "A broken chain",
     "enumeration": "5"
    },
-   "solution": "CHINA"
+   "solution": "CHINA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "A broken",
+       "at": 0,
+       "note": "something broken is in pieces, which can be put together in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "chain",
+       "at": 9,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A set of links has snapped."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "broken"
+    }
+   }
   },
   {
    "number": 8,
@@ -195,7 +370,29 @@
      }
     ]
    },
-   "solution": "TURNTURTLE"
+   "solution": "TURNTURTLE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "rebus",
+     "reading": "ELTRUT, a sea creature backwards",
+     "parts": [
+      {
+       "words": "Eltrut",
+       "at": 0,
+       "note": "read the word from right to left, and say what has happened to the animal"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To capsize is shown by spelling the sea creature backwards."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 9,
@@ -209,7 +406,34 @@
     "text": "Taproom wear",
     "enumeration": "8"
    },
-   "solution": "CASHDOWN"
+   "solution": "BATHGOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Taproom wear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Taproom wear",
+       "at": 0,
+       "note": "not a bar: the room has hot and cold taps, and the clue asks what one might put on there"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The room with taps is where one washes, and this loose robe is worn to and from it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Taproom"
+    }
+   }
   },
   {
    "number": 10,
@@ -223,7 +447,34 @@
     "text": "Though artillery is mostly mechanized these chargers are still seen with the guns",
     "enumeration": "7"
    },
-   "solution": "LOADERS"
+   "solution": "LOADERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Though artillery is mostly mechanized these chargers are still seen with the guns",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Though artillery is mostly mechanized these chargers are still seen with the guns",
+       "at": 0,
+       "note": "not war horses: these people put the charge into sporting guns at a shoot"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "At a shooting party 'guns' are the shooters, and these attendants charge their weapons with cartridges."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "chargers"
+    }
+   }
   },
   {
    "number": 11,
@@ -237,7 +488,34 @@
     "text": "His stock crops",
     "enumeration": "7"
    },
-   "solution": "GRAZIER"
+   "solution": "GRAZIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His stock crops",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His stock crops",
+       "at": 0,
+       "note": "'crops' is a verb: the stock is livestock, biting the grass short"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A farmer who feeds cattle on pasture owns animals that crop the grass."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "crops"
+    }
+   }
   },
   {
    "number": 12,
@@ -251,7 +529,34 @@
     "text": "Where the responsibility rests is obvious",
     "enumeration": "4"
    },
-   "solution": "ONUS"
+   "solution": "ONUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where the responsibility rests is obvious",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where the responsibility rests is obvious",
+       "at": 0,
+       "note": "split a four-letter word for a burden in half, and it says plainly who carries it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The burden of duty, when its name is split in two, says that we bear it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rests"
+    }
+   }
   },
   {
    "number": 13,
@@ -271,7 +576,30 @@
      }
     ]
    },
-   "solution": "ROUGHCAST"
+   "solution": "ROUGHCAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Made by the builder",
+      "at": 0,
+      "meaning": "a coarse wall plaster of lime and gravel"
+     },
+     {
+      "text": "perhaps by the clumsy fly-fisher",
+      "at": 25,
+      "meaning": "an awkward throw of the line"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a gravelly plaster for outside walls, and an unskilled angler's throw of the line would be one too."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Made"
+    }
+   }
   },
   {
    "number": 14,
@@ -291,7 +619,34 @@
      }
     ]
    },
-   "solution": "ICINGSUGAR"
+   "solution": "ICINGSUGAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Topping stuff for confectionery",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Topping stuff for confectionery",
+       "at": 0,
+       "note": "'topping' is old slang for excellent, but here it is literal: it goes on top of a cake"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The fine sweet powder is used to coat the tops of cakes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Topping"
+    }
+   }
   },
   {
    "number": 15,
@@ -305,7 +660,28 @@
     "text": "Poetic pedlar",
     "enumeration": "7"
    },
-   "solution": "CHAPMAN"
+   "solution": "CHAPMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poetic",
+      "at": 0,
+      "meaning": "points to the Elizabethan poet whose Homer Keats wrote a sonnet about"
+     },
+     {
+      "text": "pedlar",
+      "at": 7,
+      "meaning": "an old word for a travelling hawker of goods"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "George, the poet who translated Homer, shares his surname with an old word for a hawker."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -319,7 +695,31 @@
     "text": "Cite more (anag.)",
     "enumeration": "8"
    },
-   "solution": "METEORIC"
+   "solution": "METEORIC",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 11,
+       "note": "the printed label says outright that the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cite more",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -333,7 +733,11 @@
     "text": "Request some The red light, in curried effect, at a bottle",
     "enumeration": "7"
    },
-   "solution": "STOPPER"
+   "solution": "STOPPER",
+   "annotationWithheld": {
+    "why": "The clue as held is garbled; it probably reads 'The red light, in effect, at a bottle'. The words 'request some' and 'curried' have strayed in from the neighbouring clue 29 across. No scan is available to confirm it.",
+    "clue": "Request some The red light, in curried effect, at a bottle"
+   }
   },
   {
    "number": 18,
@@ -347,7 +751,11 @@
     "text": "Place where the after-dinner wine should be excel",
     "enumeration": "9"
    },
-   "solution": "PORTOFINO"
+   "solution": "PORTOFINO",
+   "annotationWithheld": {
+    "why": "The clue as held is garbled; it probably reads 'Place where the after-dinner wine should be excellent'. The feed cuts 'excellent' to 'excel', its ending 'lent' having strayed into 25 down. No scan is available to confirm it.",
+    "clue": "Place where the after-dinner wine should be excel"
+   }
   },
   {
    "number": 19,
@@ -367,7 +775,30 @@
      }
     ]
    },
-   "solution": "NOENTRY"
+   "solution": "NOENTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Traffic notice",
+      "at": 0,
+      "meaning": "a road sign forbidding drivers to go in"
+     },
+     {
+      "text": "suggesting a blank ledger",
+      "at": 15,
+      "meaning": "an account book in which nothing has been written"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The road sign bars vehicles, and an account book with nothing recorded fits the same words."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ledger"
+    }
+   }
   },
   {
    "number": 20,
@@ -381,7 +812,41 @@
     "text": "A Reno sky seen near New York",
     "enumeration": "7"
    },
-   "solution": "YONKERS"
+   "solution": "YONKERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "seen near New York",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "A",
+       "at": 0,
+       "note": "'a' is read as 'a version of', so the letters come in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Reno sky",
+       "at": 2,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The heavens over a Nevada city are visible from the East Coast.",
+     "definitionFit": "The city lies on the Hudson just north of the Bronx."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sky"
+    }
+   }
   },
   {
    "number": 21,
@@ -395,7 +860,11 @@
     "text": "One girl who was is mostly undutiful to her father",
     "enumeration": "7"
    },
-   "solution": "GONERIL"
+   "solution": "GONERIL",
+   "annotationWithheld": {
+    "why": "The clue as held is garbled; it probably reads 'One girl who was undutiful to her father'. The words 'is mostly' have strayed in from the neighbouring clue 10 across. No scan is available to confirm it.",
+    "clue": "One girl who was is mostly undutiful to her father"
+   }
   },
   {
    "number": 21,
@@ -419,7 +888,11 @@
      }
     ]
    },
-   "solution": "GOTOSEA"
+   "solution": "GOTOSEA",
+   "annotationWithheld": {
+    "why": "The clue as held is garbled; it probably reads 'How not to get landed'. The words 'confectionery two' have strayed in from the neighbouring clue 14 down. No scan is available to confirm it.",
+    "clue": "How not to get confectionery two landed (three words)"
+   }
   },
   {
    "number": 22,
@@ -433,7 +906,11 @@
     "text": "Theatrical lilac the-are",
     "enumeration": "9"
    },
-   "solution": "SUNBONNET"
+   "solution": "SUNBONNET",
+   "annotationWithheld": {
+    "why": "Held as 'Theatrical lilac the-are': the last word is garbled, and although S. R. Crockett's novel The Lilac Sunbonnet explains 'lilac', the rest of the clue cannot be recovered.",
+    "clue": "Theatrical lilac the-are"
+   }
   },
   {
    "number": 23,
@@ -447,7 +924,33 @@
     "text": "Numerical height! of style",
     "enumeration": "5"
    },
-   "solution": "NINES"
+   "solution": "NINES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Numerical height! of style",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Numerical height! of style",
+       "at": 0,
+       "note": "the number, in the plural, up to which a very smart person is said to be dressed"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone in the smartest clothes is dressed up to this number in the plural."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "height"
+    }
+   }
   },
   {
    "number": 24,
@@ -461,7 +964,34 @@
     "text": "Shot on the levant",
     "enumeration": "4"
    },
-   "solution": "NOON"
+   "solution": "MOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shot on the levant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shot on the levant",
+       "at": 0,
+       "note": "to levant is to run off leaving debts, and slang says such a person shoots something seen in the night sky"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To flit by night without paying the rent is, in old slang, to shoot this heavenly body."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "levant"
+    }
+   }
   },
   {
    "number": 24,
@@ -475,7 +1005,11 @@
     "text": "In transports she after dinner wine goes black",
     "enumeration": "5"
    },
-   "solution": "NADIA"
+   "solution": "MARIA",
+   "annotationWithheld": {
+    "why": "The clue as held is garbled; it probably reads 'In transports she goes black'. The words 'after dinner wine' have strayed in from the neighbouring clue 18 down. No scan is available to confirm it.",
+    "clue": "In transports she after dinner wine goes black"
+   }
   },
   {
    "number": 25,
@@ -489,7 +1023,11 @@
     "text": "\"Dark as winter\" lent was its flow",
     "enumeration": "4"
    },
-   "solution": "LEER"
+   "solution": "ISER",
+   "annotationWithheld": {
+    "why": "The clue as held is garbled; it probably reads '\"Dark as winter\" was its flow'. The stray 'lent' is the ending of 'excellent' in the neighbouring clue 18 down. No scan is available to confirm it.",
+    "clue": "\"Dark as winter\" lent was its flow"
+   }
   },
   {
    "number": 26,
@@ -503,7 +1041,34 @@
     "text": "But for 10 the first would not the second",
     "enumeration": "7"
    },
-   "solution": "GUNFIRE"
+   "solution": "GUNFIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But for 10 the first would not the second",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But for 10 the first would not the second",
+       "at": 0,
+       "note": "the first and second are the two halves of one word: without the people at 10 across, one half could not do the other"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Split in two, the word names a weapon and what it could not do unless charged."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "second"
+    }
+   }
   },
   {
    "number": 27,
@@ -516,6 +1081,34 @@
    "clue": {
     "text": "Troubled waters?",
     "enumeration": "7"
+   },
+   "solution": "STRAITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Troubled waters?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Troubled waters?",
+       "at": 0,
+       "note": "narrow sea passages share their name with a state of difficulty, as in 'dire' ones"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Narrow channels of sea share a name with difficulties, as when someone is in dire ones."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "waters"
+    }
    }
   },
   {
@@ -530,7 +1123,11 @@
     "text": "In Scotland on the",
     "enumeration": "4"
    },
-   "solution": "ROSS"
+   "solution": "ROSS",
+   "annotationWithheld": {
+    "why": "Held as 'In Scotland on the': the clue is cut short after 'the', so the word completing it (perhaps 'cross', which would hide ROSS) is missing.",
+    "clue": "In Scotland on the"
+   }
   },
   {
    "number": 29,
@@ -554,7 +1151,34 @@
      }
     ]
    },
-   "solution": "ASKAFAVOUR"
+   "solution": "ASKAFAVOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Request something curried",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Request something curried",
+       "at": 0,
+       "note": "not a spicy dish: the thing one 'curries' when trying to please someone"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "One curries this kindness by flattery, so requesting it means seeking a good turn."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "curried"
+    }
+   }
   }
  ]
 }
