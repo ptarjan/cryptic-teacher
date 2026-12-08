@@ -15,8 +15,86 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "32 entries, 64 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "SWALLOWDIVE",
+    "sure": 98,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "WELT",
+    "sure": 93,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "DIMPLED",
+    "sure": 96,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "VEAL",
+    "sure": 97,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "APPLICATION",
+    "sure": 96,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "LEAN",
+    "sure": 98,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "BEARD",
+    "sure": 96,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "CURE",
+    "sure": 93,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "WRIT",
+    "sure": 93,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "SMART",
+    "sure": 99,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "TRAILER",
+    "sure": 90,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "OWNS",
+    "sure": 97,
+    "flag": false
+   },
+   "26-down": {
+    "answer": "DEAN",
+    "sure": 98,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "TEETOTALLER",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -35,6 +113,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SWALLOWDIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Maybe a drinking den",
+      "at": 0,
+      "meaning": "a fanciful name for a seedy bar: one word for gulping a drink, one for a disreputable joint"
+     },
+     {
+      "text": "enjoyed by those taking the plunge",
+      "at": 21,
+      "meaning": "a graceful way of entering the water, arms spread wide, that plungers at a pool enjoy"
+     }
+    ],
+    "explanation": {
+     "surface": "Bold types like to risk a visit to a seedy bar.",
+     "definitionFit": "A seedy bar for gulping drinks could fancifully bear this name; it is also a graceful headfirst entry into a pool."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "plunge"
+    }
    }
   },
   {
@@ -48,6 +151,31 @@
    "clue": {
     "text": "Sole attachment for belt!",
     "enumeration": "4"
+   },
+   "solution": "WELT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sole attachment",
+      "at": 0,
+      "meaning": "the strip of leather joining a shoe's upper to its sole"
+     },
+     {
+      "text": "belt!",
+      "at": 20,
+      "meaning": "to thrash, or the blow itself"
+     }
+    ],
+    "explanation": {
+     "surface": "Only one thing is fixed to a belt.",
+     "definitionFit": "The leather strip that fixes a shoe's upper to its sole is this, and so is a heavy blow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Sole"
+    }
    }
   },
   {
@@ -61,6 +189,58 @@
    "clue": {
     "text": "Permanent metal in refined slag",
     "enumeration": "7"
+   },
+   "solution": "LASTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Permanent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in places one part between the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "refined",
+         "at": 19,
+         "note": "something refined has been processed, so letters are worked into a new form"
+        }
+       ],
+       "parts": [
+        {
+         "words": "slag",
+         "at": 27
+        }
+       ]
+      },
+      {
+       "words": "metal",
+       "at": 10,
+       "gives": "TIN",
+       "note": "tin is a metal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Processed waste from a smelter always contains some metal.",
+     "walkthrough": "'in' puts TIN inside LASG, the anagram of SLAG signalled by 'refined'.",
+     "definitionFit": "Something that endures and does not wear out is permanent."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -74,6 +254,39 @@
    "clue": {
     "text": "Chou gives a painful yell",
     "enumeration": "4"
+   },
+   "solution": "OUCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a painful yell",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "gives",
+       "at": 5,
+       "note": "gives here means yields, so the letters turn out another word when reordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Chou",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody called Chou cries out in pain.",
+     "definitionFit": "It is the exclamation people make when suddenly hurt."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -87,6 +300,34 @@
    "clue": {
     "text": "Any cheek which is reveals little depression",
     "enumeration": "7"
+   },
+   "solution": "DIMPLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Any cheek which is reveals little depression",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Any cheek which is reveals little depression",
+       "at": 0,
+       "note": "depression means a small hollow, so this describes the cheek that has one when its owner smiles"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A face with a small hollow in the flesh, often seen in a smile, has cheeks like this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "depression"
+    }
    }
   },
   {
@@ -100,6 +341,34 @@
    "clue": {
     "text": "Not necessarily leg, but certainly part of the calf",
     "enumeration": "4"
+   },
+   "solution": "VEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not necessarily leg, but certainly part of the calf",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not necessarily leg, but certainly part of the calf",
+       "at": 0,
+       "note": "the calf is the young animal, not the back of the shin, and any joint of it may reach the butcher"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Meat from a young cow may be a leg joint or another cut."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "calf"
+    }
    }
   },
   {
@@ -113,6 +382,30 @@
    "clue": {
     "text": "Diligence is a painful part of patient dressing",
     "enumeration": "11"
+   },
+   "solution": "APPLICATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Diligence",
+      "at": 0,
+      "meaning": "sustained hard work, sticking to a task"
+     },
+     {
+      "text": "a painful part of patient dressing",
+      "at": 13,
+      "meaning": "putting a bandage or ointment on a patient's wound, which may hurt"
+     }
+    ],
+    "explanation": {
+     "surface": "Getting dressed slowly and carefully is hard work.",
+     "definitionFit": "Hard-working effort at a task is this; so is the putting on of ointment or a bandage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "dressing"
+    }
    }
   },
   {
@@ -132,6 +425,49 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CLOSECOMBAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a personal fight of it",
+      "at": 64
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 13,
+       "note": "about here means around, so one part is placed on either side of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Could be Tom",
+       "at": 0,
+       "gives": "CAT",
+       "note": "a tom is a male cat"
+      },
+      {
+       "words": "to suffer the fate of a scalped cock",
+       "at": 19,
+       "gives": "LOSECOMB",
+       "note": "a scalped cockerel would lose its comb, the red crest on its head"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tom is on the point of being scalped like a cockerel, and turns it into a personal brawl.",
+     "definitionFit": "Fighting hand to hand, within reach of the enemy, makes a battle a personal matter."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -145,6 +481,48 @@
    "clue": {
     "text": "An opinion expressed about the role train passengers find themselves in",
     "enumeration": "11"
+   },
+   "solution": "COMPARTMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "train passengers find themselves in",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 21,
+       "note": "about here means around, so one part goes either side of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "An opinion expressed",
+       "at": 0,
+       "gives": "COMMENT",
+       "note": "a comment is a spoken or written opinion"
+      },
+      {
+       "words": "the role",
+       "at": 27,
+       "gives": "PART",
+       "note": "a part is an actor's role"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody remarks on what rail travellers are expected to do.",
+     "definitionFit": "Older railway carriages were divided into separate sections where people sat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -158,6 +536,52 @@
    "clue": {
     "text": "Stormy petrel to put in a grave device providing the type of transmitted message",
     "enumeration": "11"
+   },
+   "solution": "TELEPRINTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "device providing the type of transmitted message",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Stormy",
+         "at": 0,
+         "note": "stormy means wild and turbulent, so letters are tossed about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "petrel",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "words": "to put in a grave",
+       "at": 14,
+       "gives": "INTER",
+       "note": "to inter is to bury"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seabird must be buried in something that says what sort of message was sent.",
+     "walkthrough": "'Stormy petrel' is a real seabird's name, but 'Stormy' rearranges PETREL into TELEPR.",
+     "definitionFit": "This machine typed out messages sent along telegraph lines, so 'type' means printed characters."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "type"
+    }
    }
   },
   {
@@ -171,6 +595,48 @@
    "clue": {
     "text": "What to do with spare capital, over the river at Caernarvon?",
     "enumeration": "11"
+   },
+   "solution": "INVESTITURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at Caernarvon?",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 31,
+       "note": "in a down clue, over means that one part stands above another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "What to do with spare capital",
+       "at": 0,
+       "gives": "INVESTIT",
+       "note": "the advice for spare money: invest it"
+      },
+      {
+       "words": "the river",
+       "at": 36,
+       "gives": "URE",
+       "note": "the Ure is a river in Yorkshire, England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody wonders how to use spare money across the water in a Welsh town.",
+     "definitionFit": "The Prince of Wales was ceremonially installed at Caernarvon Castle in Wales in July 1969."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
    }
   },
   {
@@ -184,6 +650,47 @@
    "clue": {
     "text": "Plan, one taken from the pilot",
     "enumeration": "4"
+   },
+   "solution": "PLOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plan",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "taken from",
+       "at": 10,
+       "note": "what is taken from something is removed, so a part is lost"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the pilot",
+       "at": 21,
+       "gives": "PILOT",
+       "note": "the word pilot, taken as written"
+      },
+      {
+       "words": "one",
+       "at": 6,
+       "gives": "I",
+       "note": "I is the Roman numeral one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has taken one of the pilot's flight plans.",
+     "definitionFit": "A secret scheme, such as conspirators devise, is a kind of plan; as verbs both can mean to map out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -197,6 +704,29 @@
    "clue": {
     "text": "Spare list",
     "enumeration": "4"
+   },
+   "solution": "LEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spare",
+      "at": 0,
+      "meaning": "thin, without excess flesh, as in a spare figure"
+     },
+     {
+      "text": "list",
+      "at": 6,
+      "meaning": "to tilt to one side, as a ship does"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A spare person is thin and without fat; a ship that lists is tilting over."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "list"
+    }
    }
   },
   {
@@ -210,6 +740,35 @@
    "clue": {
     "text": "What the waves on the beach do in Northern Europe",
     "enumeration": "7"
+   },
+   "solution": "LAPLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Northern Europe",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "LAP LAND",
+     "parts": [
+      {
+       "words": "What the waves on the beach do",
+       "at": 0,
+       "note": "the waves wash gently against the shore, said in two short words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller wonders how the sea behaves on Scandinavian shores.",
+     "definitionFit": "The Sami homeland lies in the Arctic far north of Norway, Sweden, Finland and Russia."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -223,6 +782,59 @@
    "clue": {
     "text": "Head off the armada and scatter — stage one",
     "enumeration": "5"
+   },
+   "solution": "DRAMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stage one",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "scatter",
+       "at": 24,
+       "note": "to scatter is to throw about, so letters end up in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Head off",
+         "at": 0,
+         "note": "with the head off, a word loses its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the armada",
+         "at": 9,
+         "gives": "ARMADA",
+         "note": "the word armada, taken as written"
+        },
+        {
+         "gives": "A",
+         "note": "the first letter, which is cut off"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Phase one of the battle plan is to intercept the Spanish fleet and disperse it.",
+     "walkthrough": "'Head off' looks like 'intercept' but removes the first A, leaving RMADA for 'scatter' to rearrange.",
+     "definitionFit": "A play is a work for the theatre, so it is one for the stage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "stage"
+    }
    }
   },
   {
@@ -236,6 +848,44 @@
    "clue": {
     "text": "Be fifty-one the day before, have no doubt",
     "enumeration": "7"
+   },
+   "solution": "BELIEVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "have no doubt",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Be",
+       "at": 0
+      },
+      {
+       "words": "fifty-one",
+       "at": 3,
+       "gives": "LI",
+       "note": "LI is 51 in Roman numerals"
+      },
+      {
+       "words": "the day before",
+       "at": 13,
+       "gives": "EVE",
+       "note": "an eve is the day before an event"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody will certainly still be fifty-one on the eve of a birthday.",
+     "definitionFit": "Being fully convinced that something is true means accepting it without doubt."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -249,6 +899,35 @@
    "clue": {
     "text": "What only an oyster is left with after a close shave!",
     "enumeration": "5"
+   },
+   "solution": "BEARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What only an oyster is left with after a close shave!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What only an oyster is left with after a close shave!",
+       "at": 0,
+       "note": "a shave takes away a person's whiskers, but a shellfish has gills known by the same name, which no razor removes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An oyster is the only creature to survive a narrow escape with something.",
+     "definitionFit": "The gills of an oyster are so called, and unlike facial hair they cannot be shaved off."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "shave"
+    }
    }
   },
   {
@@ -262,6 +941,39 @@
    "clue": {
     "text": "Characteristic in a degree distasteful",
     "enumeration": "5"
+   },
+   "solution": "GREED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Characteristic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in says that the thing wanted lies within the words it points to"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a degree distasteful",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A personal trait is somewhat unpleasant.",
+     "definitionFit": "Wanting more than your share is a trait of character, one of the seven deadly sins."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -275,6 +987,30 @@
    "clue": {
     "text": "Priest recommended by the doctor",
     "enumeration": "4"
+   },
+   "solution": "CURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Priest",
+      "at": 0,
+      "meaning": "a parish clergyman in France"
+     },
+     {
+      "text": "recommended by the doctor",
+      "at": 7,
+      "meaning": "a remedy that a physician might suggest"
+     }
+    ],
+    "explanation": {
+     "surface": "A doctor suggests a clergyman to a patient.",
+     "definitionFit": "With an accent it is a French parish clergyman; without one it is a remedy the doctor suggests."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Priest"
+    }
    }
   },
   {
@@ -288,6 +1024,31 @@
    "clue": {
     "text": "Once written it may be issued in case",
     "enumeration": "4"
+   },
+   "solution": "WRIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Once written",
+      "at": 0,
+      "meaning": "once means formerly: an archaic past participle of the verb for putting pen to paper"
+     },
+     {
+      "text": "it may be issued in case",
+      "at": 13,
+      "meaning": "a formal court order, the case being one at law"
+     }
+    ],
+    "explanation": {
+     "surface": "A document, when finished, might be handed out as a precaution.",
+     "definitionFit": "The old past participle of 'write' is also a formal court order issued in a legal case."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "case"
+    }
    }
   },
   {
@@ -301,6 +1062,30 @@
    "clue": {
     "text": "Clever enough to sting",
     "enumeration": "5"
+   },
+   "solution": "SMART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clever enough",
+      "at": 0,
+      "meaning": "bright, quick of mind"
+     },
+     {
+      "text": "to sting",
+      "at": 14,
+      "meaning": "to feel a sharp pain, as a wound does when antiseptic is put on it"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody's wit is sharp enough to hurt.",
+     "definitionFit": "A bright person is this; a wound does this when it hurts sharply."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sting"
+    }
    }
   },
   {
@@ -320,6 +1105,39 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SLEPTIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what household servants did",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "the origin of",
+       "at": 10,
+       "note": "an origin is the source, so the letters are the raw material from which something is made"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Let's pin",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We should work out how the domestic staff's actions began.",
+     "definitionFit": "Live-in domestic staff spent their nights under their employer's roof."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -333,6 +1151,34 @@
    "clue": {
     "text": "Articulate sleuth?",
     "enumeration": "7"
+   },
+   "solution": "TRAILER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Articulate sleuth?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Articulate sleuth?",
+       "at": 0,
+       "note": "articulate means jointed, as a lorry (truck) is with its towed rear part, and a sleuth follows a track"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A sleuth follows a suspect's tracks; an articulated lorry, or jointed truck, tows a vehicle of the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Articulate"
+    }
    }
   },
   {
@@ -346,6 +1192,47 @@
    "clue": {
     "text": "Gambling game with a grave ring to the French",
     "enumeration": "7"
+   },
+   "solution": "TOMBOLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gambling game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a grave",
+       "at": 19,
+       "gives": "TOMB",
+       "note": "a tomb is a burial place"
+      },
+      {
+       "words": "ring",
+       "at": 27,
+       "gives": "O",
+       "note": "O is drawn as a ring"
+      },
+      {
+       "words": "the French",
+       "at": 35,
+       "gives": "LA",
+       "note": "LA is a French word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A game of chance sounds ominous to people in France.",
+     "definitionFit": "Tickets are drawn from a revolving drum for prizes, a form of lottery popular at British fêtes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "grave"
+    }
    }
   },
   {
@@ -359,6 +1246,60 @@
    "clue": {
     "text": "It may assist in body recovery when anger explodes in delirium tremens",
     "enumeration": "7"
+   },
+   "solution": "DRAGNET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may assist in body recovery",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 51,
+       "pick": 2,
+       "note": "in places one part between the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "delirium tremens",
+       "at": 54,
+       "gives": "DT",
+       "note": "DT is short for delirium tremens, shaking brought on by alcohol withdrawal"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "explodes",
+         "at": 42,
+         "note": "something that explodes is blown apart, so letters fly into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "anger",
+         "at": 36
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something helps an alcoholic get well after a furious outburst.",
+     "walkthrough": "'body recovery' suggests getting well, but the body is a corpse; 'in' puts RAGNE (the anagram of ANGER, from 'explodes') inside DT.",
+     "definitionFit": "Police hauling one along a riverbed may bring up a corpse."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "recovery"
+    }
    }
   },
   {
@@ -372,6 +1313,30 @@
    "clue": {
     "text": "Admits being possessive?",
     "enumeration": "4"
+   },
+   "solution": "OWNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Admits",
+      "at": 0,
+      "meaning": "confesses, usually followed by 'up'"
+     },
+     {
+      "text": "being possessive?",
+      "at": 7,
+      "meaning": "a cheeky way of saying possesses: has as property"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody confesses to jealousy.",
+     "definitionFit": "Someone confessing a fault does this to it; someone possessing a thing does this too."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "possessive"
+    }
    }
   },
   {
@@ -385,6 +1350,48 @@
    "clue": {
     "text": "Catch right under the sea",
     "enumeration": "4"
+   },
+   "solution": "SEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Catch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "under",
+       "at": 12,
+       "note": "in a down clue, under means that one part stands below another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the sea",
+       "at": 18,
+       "gives": "SEA",
+       "note": "the word sea, taken as written"
+      },
+      {
+       "words": "right",
+       "at": 6,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fish are caught deep below the waves.",
+     "walkthrough": "'under' reads downwards, setting R below SEA.",
+     "definitionFit": "In a gun's firing mechanism this is the catch holding the hammer at full or half cock."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Catch"
+    }
    }
   },
   {
@@ -398,6 +1405,39 @@
    "clue": {
     "text": "Street work sign!",
     "enumeration": "4"
+   },
+   "solution": "STOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sign",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Street",
+       "at": 0,
+       "gives": "ST"
+      },
+      {
+       "words": "work",
+       "at": 7,
+       "gives": "OP",
+       "note": "OP is short for opus, a musical work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A notice warns of roadworks.",
+     "definitionFit": "Drivers meet this command on a red octagon at a road junction."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -409,8 +1449,48 @@
    },
    "length": 4,
    "clue": {
-    "text": "German article about a lev able character",
+    "text": "German article about a lovable character",
     "enumeration": "4"
+   },
+   "solution": "DEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lovable character",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 15,
+       "note": "about here means around, so one part goes either side of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "German article",
+       "at": 0,
+       "gives": "DER",
+       "note": "DER is German for 'the'"
+      },
+      {
+       "words": "a",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A German newspaper has run a piece on a charming person.",
+     "definitionFit": "A sweet person whom everyone is fond of is called this, as in 'the old thing is such a ...'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
    }
   },
   {
@@ -424,6 +1504,28 @@
    "clue": {
     "text": "Forest dignitary",
     "enumeration": "4"
+   },
+   "solution": "DEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Forest",
+      "at": 0,
+      "meaning": "an ancient royal woodland in Gloucestershire, England"
+     },
+     {
+      "text": "dignitary",
+      "at": 7,
+      "meaning": "a senior clergyman in charge of a cathedral, or a college official"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The Forest of this name is in Gloucestershire, England; the dignitary heads a cathedral's clergy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -437,6 +1539,35 @@
    "clue": {
     "text": "A golf card omitting the nineteenth hole?",
     "enumeration": "11"
+   },
+   "solution": "TEETOTALLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A golf card omitting the nineteenth hole?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A golf card omitting the nineteenth hole?",
+       "at": 0,
+       "note": "golfers call the clubhouse bar the nineteenth hole, so this golfing character (a card) never goes for a drink; a golfing peg and adding up a score also lurk in the word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scorecard leaves out one of the holes.",
+     "definitionFit": "The nineteenth hole is the clubhouse bar, which a person who never drinks alcohol would skip."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "card"
+    }
    }
   },
   {
@@ -450,6 +1581,48 @@
    "clue": {
     "text": "Father or mother to follow across — all clear",
     "enumeration": "11"
+   },
+   "solution": "TRANSPARENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "all clear",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to follow",
+       "at": 17,
+       "note": "what follows comes after, so this sets the order of the parts"
+      }
+     ],
+     "parts": [
+      {
+       "words": "across",
+       "at": 27,
+       "gives": "TRANS",
+       "note": "trans- is a Latin prefix meaning across"
+      },
+      {
+       "words": "Father or mother",
+       "at": 0,
+       "gives": "PARENT",
+       "note": "either of them is a parent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mum or Dad should come over next, as it is safe to cross.",
+     "definitionFit": "Glass that is entirely see-through is clear."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "clear"
+    }
    }
   }
  ]
