@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 21 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "28 entries, 62 crossings, 0 conflicts, agrees with the 21 answers the paper printed",
   "printed": {
    "1-down": "CHIEFMAGISTRATE",
    "2-down": "NEPTUNE",
@@ -41,8 +41,28 @@
    "25-across": "AGAKHAN",
    "26-across": "RAINIER",
    "27-across": "EVERYWOMANKNOWS"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "CINEMAORGANISTS",
+    "sure": 96,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "NIPPER",
+    "sure": 97,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "REPLETE",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,6 +81,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CINEMAORGANISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Keymen in the film world who rise into prominence and then disappear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Keymen in the film world who rise into prominence and then disappear",
+       "at": 0,
+       "note": "the keys are on a musical instrument, and the rising and vanishing is done on a platform in front of the screen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Important figures in the movie business become stars and then fade from sight.",
+     "definitionFit": "In 1930s picture houses the musician and the Wurlitzer rose from the pit on a lift, played, and sank again."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Keymen"
+    }
    }
   },
   {
@@ -81,7 +130,11 @@
      }
     ]
    },
-   "solution": "CHIEFMAGISTRATE"
+   "solution": "CHIEFMAGISTRATE",
+   "annotationWithheld": {
+    "why": "Held clue 'Justice in the first grasping place (two words youngster)' has words of 6-down mixed in by the OCR; no scan to show the printed clue.",
+    "clue": "Justice in the first grasping place (two words youngster)"
+   }
   },
   {
    "number": 2,
@@ -95,7 +148,44 @@
     "text": "Write up music",
     "enumeration": "7"
    },
-   "solution": "NEPTUNE"
+   "solution": "NEPTUNE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 6,
+         "note": "in a down entry, up means the letters climb the column, so they are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Write",
+         "at": 0,
+         "gives": "PEN",
+         "note": "to pen something is to write it"
+        }
+       ]
+      },
+      {
+       "words": "music",
+       "at": 9,
+       "gives": "TUNE",
+       "note": "a tune is a piece of music"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 3,
@@ -109,7 +199,34 @@
     "text": "Office where tickets for the contest are sold?",
     "enumeration": "8"
    },
-   "solution": "MATCHBOX"
+   "solution": "MATCHBOX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Office where tickets for the contest are sold?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Office where tickets for the contest are sold?",
+       "at": 0,
+       "note": "a contest is a sporting fixture, and a theatre's ticket office is known by the name of a container"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A box office sells theatre seats, so one for a sporting fixture could share its name with a container of fire-lighting sticks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Office"
+    }
+   }
   },
   {
    "number": 4,
@@ -123,7 +240,11 @@
     "text": "This is close, may two words",
     "enumeration": "7"
    },
-   "solution": "OSSICLE"
+   "solution": "OSSICLE",
+   "annotationWithheld": {
+    "why": "Held clue 'This is close, may two words' is garbled: an anagram of 'is close' whose ending, with its indicator or definition, has been replaced by 'two words' from another clue.",
+    "clue": "This is close, may two words"
+   }
   },
   {
    "number": 5,
@@ -136,6 +257,31 @@
    "clue": {
     "text": "Time to dress?",
     "enumeration": "7"
+   },
+   "solution": "GARBAGE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to dress",
+       "at": 5,
+       "gives": "GARB",
+       "note": "to garb someone is to clothe them"
+      },
+      {
+       "words": "Time",
+       "at": 0,
+       "gives": "AGE",
+       "note": "an age is a long period of time"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -149,6 +295,34 @@
    "clue": {
     "text": "A grasping youngster",
     "enumeration": "6"
+   },
+   "solution": "NIPPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A grasping youngster",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A grasping youngster",
+       "at": 0,
+       "note": "a slang word for a small child also names something that grips or pinches, such as a crab's claw"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "British slang for a small child, and also a claw or pincer that grips."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "grasping"
+    }
    }
   },
   {
@@ -163,7 +337,34 @@
     "text": "A much worn earl",
     "enumeration": "7"
    },
-   "solution": "SPENCER"
+   "solution": "SPENCER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A much worn earl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A much worn earl",
+       "at": 0,
+       "note": "the worn thing is a garment, a short jacket named after a British nobleman"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The short jacket takes its name from an 18th-century English nobleman, so the peer is one people wear."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "worn"
+    }
+   }
   },
   {
    "number": 8,
@@ -183,7 +384,34 @@
      }
     ]
    },
-   "solution": "SWEEPINGREFORMS"
+   "solution": "SWEEPINGREFORMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The new broom's improvements",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The new broom's improvements",
+       "at": 0,
+       "note": "a new broom is a fresh person in charge, and the changes are described by what a real broom does"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A new boss is proverbially a broom that cleans thoroughly, and drastic changes are described with the same verb."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "broom's"
+    }
+   }
   },
   {
    "number": 9,
@@ -197,7 +425,11 @@
     "text": "I'm kept from the contain more eat States by temper ables than drink",
     "enumeration": "7"
    },
-   "solution": "IMPETUS"
+   "solution": "IMPETUS",
+   "annotationWithheld": {
+    "why": "Held clue 'I'm kept from the contain more eat States by temper ables than drink' has words of 23-across mixed in by the OCR; no scan to show the printed clue.",
+    "clue": "I'm kept from the contain more eat States by temper ables than drink"
+   }
   },
   {
    "number": 10,
@@ -210,6 +442,32 @@
    "clue": {
     "text": "Full up",
     "enumeration": "7"
+   },
+   "solution": "REPLETE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Full up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Full up",
+       "at": 0,
+       "note": "these two words simply describe someone who could not eat another mouthful"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone who has eaten their fill is satisfied and can take no more."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -224,7 +482,11 @@
     "text": "Feverishly come to rest",
     "enumeration": "5"
    },
-   "solution": "FLUSH"
+   "solution": "FLUSH",
+   "annotationWithheld": {
+    "why": "Held clue 'Feverishly come to rest' has its ending replaced by words of 24-across ('come to rest'); the rest of the printed clue is missing.",
+    "clue": "Feverishly come to rest"
+   }
   },
   {
    "number": 12,
@@ -237,6 +499,40 @@
    "clue": {
     "text": "A cruel pact made in drink",
     "enumeration": "9"
+   },
+   "solution": "CLARETCUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drink",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "made",
+       "at": 13,
+       "note": "something made is put together from its materials, so letters are built into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cruel pact",
+       "at": 2
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People who have had too much alcohol seal a heartless agreement.",
+     "definitionFit": "It is a summer punch of iced red Bordeaux wine with soda water, lemon and sugar."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "drink"
+    }
    }
   },
   {
@@ -248,10 +544,37 @@
    },
    "length": 10,
    "clue": {
-    "text": "A puff-adder, as it words",
+    "text": "A puff-adder, as it were",
     "enumeration": "10"
    },
-   "solution": "ANEMOMETER"
+   "solution": "ANEMOMETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A puff-adder, as it were",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A puff-adder, as it were",
+       "at": 0,
+       "note": "a puff is a gust of wind, and an adder is something that totals things up"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The instrument measures wind speed, so it can be said to count up the puffs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "puff-adder"
+    }
+   }
   },
   {
    "number": 14,
@@ -264,6 +587,11 @@
    "clue": {
     "text": "Bird who served in might well be",
     "enumeration": "4"
+   },
+   "solution": "WREN",
+   "annotationWithheld": {
+    "why": "Held clue 'Bird who served in might well be' ends in words of 26-across ('might well be'); where the bird served is missing.",
+    "clue": "Bird who served in might well be"
    }
   },
   {
@@ -278,7 +606,33 @@
     "text": "Hogarth's suburban resting place",
     "enumeration": "8"
    },
-   "solution": "CHISWICK"
+   "solution": "CHISWICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hogarth's suburban resting place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hogarth's suburban resting place",
+       "at": 0,
+       "note": "the painter William Hogarth had a country house in, and is buried in, what is now west London"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The painter William Hogarth is buried in the churchyard of this west London district, where he also kept a house."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "resting"
+    }
+   }
   },
   {
    "number": 16,
@@ -292,7 +646,11 @@
     "text": "I owe gratitude for this in play three very little",
     "enumeration": "4"
    },
-   "solution": "IOTA"
+   "solution": "IOTA",
+   "annotationWithheld": {
+    "why": "Held clue 'I owe gratitude for this in play three very little' has words of 27-across mixed in by the OCR; no scan to show the printed clue.",
+    "clue": "I owe gratitude for this in play three very little"
+   }
   },
   {
    "number": 17,
@@ -306,7 +664,32 @@
     "text": "A delicacy for the 23",
     "enumeration": "7"
    },
-   "solution": "TEACAKE"
+   "solution": "TEACAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A delicacy for the 23",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A delicacy for the 23",
+       "at": 0,
+       "note": "the number sends you to another light, which tells you at which meal this treat is eaten"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Britain this is a flat, sweet currant bun, toasted and buttered for an afternoon meal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -320,7 +703,11 @@
     "text": "The last man to sing \"Put me prominence and among the Girls\"",
     "enumeration": "10"
    },
-   "solution": "WOMANHATER"
+   "solution": "WOMANHATER",
+   "annotationWithheld": {
+    "why": "Held clue 'The last man to sing \"Put me prominence and among the Girls\"' has words of 1-across mixed in by the OCR; no scan to show the printed clue.",
+    "clue": "The last man to sing \"Put me prominence and among the Girls\""
+   }
   },
   {
    "number": 19,
@@ -334,7 +721,33 @@
     "text": "He threw Charles",
     "enumeration": "7"
    },
-   "solution": "ORLANDO"
+   "solution": "ORLANDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He threw Charles",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He threw Charles",
+       "at": 0,
+       "note": "Charles is the Duke's wrestler in Shakespeare's As You Like It, and the hero of the play beats him"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Shakespeare's As You Like It the young hero defeats the Duke's wrestler, Charles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "threw"
+    }
+   }
   },
   {
    "number": 20,
@@ -348,7 +761,53 @@
     "text": "The donkey makes a windy return in the East",
     "enumeration": "7"
    },
-   "solution": "ASSYRIA"
+   "solution": "ASSYRIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the East",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The donkey",
+       "at": 0,
+       "gives": "ASS",
+       "note": "an ass is a donkey"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return",
+         "at": 25,
+         "note": "to return is to come back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a windy",
+         "at": 17,
+         "gives": "AIRY",
+         "note": "a windy place is an airy one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A donkey comes home through gusty weather somewhere in the Orient.",
+     "definitionFit": "An ancient kingdom of northern Mesopotamia, to a Briton a land lying eastward."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
+   }
   },
   {
    "number": 21,
@@ -362,7 +821,40 @@
     "text": "Voters I reform in Italy",
     "enumeration": "7"
    },
-   "solution": "TREVISO"
+   "solution": "TREVISO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Italy",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "reform",
+       "at": 9,
+       "note": "to reform is to form again, so letters are put into a new shape"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Voters I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone claims to be improving the Italian electorate.",
+     "definitionFit": "A city near Venice, so a place found there."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "reform"
+    }
+   }
   },
   {
    "number": 22,
@@ -376,7 +868,11 @@
     "text": "In the East pussy a windy return in gets a sort of dict the east",
     "enumeration": "6"
    },
-   "solution": "CATHAY"
+   "solution": "CATHAY",
+   "annotationWithheld": {
+    "why": "Held clue 'In the East pussy a windy return in gets a sort of dict the east' has words of 20-down mixed in by the OCR; no scan to show the printed clue.",
+    "clue": "In the East pussy a windy return in gets a sort of dict the east"
+   }
   },
   {
    "number": 23,
@@ -390,7 +886,34 @@
     "text": "They appear to contain more eatables than drink",
     "enumeration": "9"
    },
-   "solution": "TEATABLES"
+   "solution": "TEATABLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They appear to contain more eatables than drink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They appear to contain more eatables than drink",
+       "at": 0,
+       "note": "look at the spelling: a long word for food takes up far more of it than the short word for a drink does"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Furniture laid for an afternoon meal; the name itself holds EATABLES, eight letters, against a three-letter beverage."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "contain"
+    }
+   }
   },
   {
    "number": 24,
@@ -404,7 +927,34 @@
     "text": "Where wallflowers come to rest",
     "enumeration": "5"
    },
-   "solution": "SHELF"
+   "solution": "SHELF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where wallflowers come to rest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where wallflowers come to rest",
+       "at": 0,
+       "note": "these are not plants but people nobody asks to dance, and the place is where the unmarried are proverbially left"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A woman thought unlikely to marry was said to be left on it, like unsold goods."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wallflowers"
+    }
+   }
   },
   {
    "number": 25,
@@ -424,7 +974,33 @@
      }
     ]
    },
-   "solution": "AGAKHAN"
+   "solution": "AGAKHAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Three times a Derby winner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Three times a Derby winner",
+       "at": 0,
+       "note": "no horse runs the Epsom race more than once, so the winner meant is an owner"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Ismaili leader's horses Blenheim, Bahram and Mahmoud won the Epsom race in 1930, 1935 and 1936."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "winner"
+    }
+   }
   },
   {
    "number": 26,
@@ -438,7 +1014,33 @@
     "text": "One thing a desert might well be",
     "enumeration": "7"
    },
-   "solution": "RAINIER"
+   "solution": "RAINIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One thing a desert might well be",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One thing a desert might well be",
+       "at": 0,
+       "note": "think what a dry place lacks, and wish it had more of that"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A desert gets hardly any wet weather, so it could well do with more showers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "well"
+    }
+   }
   },
   {
    "number": 27,
@@ -462,7 +1064,34 @@
      }
     ]
    },
-   "solution": "EVERYWOMANKNOWS"
+   "solution": "EVERYWOMANKNOWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What precedes this in play",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What precedes this in play",
+       "at": 0,
+       "note": "the first word of the clue is itself the first word of a play's title, and the rest of the title is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "J. M. Barrie's 1908 comedy is titled with these words after an opening 'What'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "What"
+    }
+   }
   }
  ]
 }
