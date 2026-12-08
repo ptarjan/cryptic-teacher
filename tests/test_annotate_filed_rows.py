@@ -79,6 +79,10 @@ try:
     filed, err = AC.file_rows(path, pending, data)
     check("an OCR clue reworded is refused at filing, as the corpus check refuses it",
           not filed and err and "not a reword" in err)
+    pending.write_text(json.dumps({**ann, b: {"printedClue": ["Other words, a reword", "OCR misread: the OCR read test words"]}}))
+    filed, err = AC.file_rows(path, pending, data)
+    check("two reworded clues are refused in one go, both named, and nothing is filed",
+          not filed and err and err.count("not a reword") == 2 and f"{a}: " in err and f"{b}: " in err)
     ann[a]["printedClue"] = [again, "OCR misread: the OCR read test words"]
     pending.write_text(json.dumps(ann))
     AC.file_rows(path, pending, data)

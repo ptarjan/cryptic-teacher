@@ -33,6 +33,14 @@ DATA = Path(__file__).resolve().parent / "data" / "style_profiles.json"
 #: none of them: the puzzle's own preamble allows it, clue by clue (preamble_grants).
 CLUE_FLAGS = ("wordplayOnly",)
 
+#: What a clue may be instead, where the profile refuses the flag. The refusal prints it, and the run's
+#: view of the puzzle says it before the run writes a clue (annotate_check.write_view `flagsRefused`).
+NO_DEFINITION_WAYS_OUT = {
+    "wordplayOnly": ('every clue needs a `def`. The word at one end may be the definition, read as a piece; the '
+                     'whole clue, if read straight it describes the answer, is `def` with `"andLit": true`; a '
+                     'printed clue with no defining word is {"withheld": "<the clue, and that no word defines it>"}'),
+}
+
 #: Severity order: a stricter level wins when two bands name one rule.
 _ORDER = {"error": 0, "warn": 1, "allow": 2, "off": 3}
 LEVELS = tuple(_ORDER)

@@ -688,8 +688,7 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
             # An authored puzzle is refused wordplayOnly (we write every definition).
             if flag in ann and not style.allows_flag(flag):
                 msg = (f"{tag}: {flag} is not allowed for {style_profile.source(puzzle)}: "
-                       f"the clue has a defining word. Find it (it is at one end of the clue); "
-                       f"if the printed clue really has none, `annotate_check.py --withdraw`")
+                       f"{style_profile.NO_DEFINITION_WAYS_OUT[flag]}")
                 # A stored flag the profile newly refuses is queued for a redo (shape_reannotate.json,
                 # reason FLAG_REFUSAL_REASON): a warning until the redo lands, so CI stays green.
                 (warnings if queued_outside_era(puzzle.get("id"), tag, flag) else errors).append(msg)

@@ -97,7 +97,10 @@ that is your `surface`, your `joke`.
   (a hidden word's leaf may run on past the answer: `hid<in>([the next radio broadcast])`). An
   indicator you leave out becomes a link word the check questions: every `ins`, `hid`, `move`
   and `del` names its own word (a container's "in", "outside", "circling"; a hidden word's
-  "in" or its "'s" for "has"), so write `ins<in>`, not a bare `ins`. Copy clue words
+  "in" or its "'s" for "has"), so write `ins<in>`, not a bare `ins`. `ana`, `rev` and `sound` need
+  theirs as much: a bare one is refused (noIndicator), and an old clue may print none ("Daily woman"
+  for LYDIA). Look for the word before the first check; only where the clue truly has none is it
+  `withheld`, in the first write. Copy clue words
   exactly (never the letters a piece gives, `[10]IO`: quote the clue's own words, `[To]IO`,
   and put a scan misprint in `printedClue`); `[in#2]` is the second "in". One phrase giving two pieces is quoted twice:
   `[Two bitters]COLD + [Two bitters#2]RAW`; bare letters are only the preamble's (or a
@@ -168,8 +171,9 @@ A note keyed by a word `wp` does not write (a joining "with", "by", "company") i
   file with no `preamble` still takes the flag for such a clue (never a made-up `def`): the
   check then says the puzzle is held for its preamble; end the run, do not search or withdraw.
 - **Wordplay only** (old Times clues such as "Charles X" = CHAS + TEN), only when your puzzle file
-  has `"flagsAllowed": ["wordplayOnly"]`; any other puzzle's clue always has a defining word at
-  one end, so find it and never set the flag (278 first checks refused it). No defining word at
+  has `"flagsAllowed": ["wordplayOnly"]`. Where it has `flagsRefused`, never set the flag: a clue
+  whose wordplay uses every word is settled in the first write, one of the ways listed there
+  (a `def`, an &lit, or `withheld`). Where allowed: no defining word at
   all, the wordplay alone giving the answer: no `def`, set `"wordplayOnly": true`. Refused if you
   give a `def` or any clue word is not a leaf or indicator (no link words); else find the `def`.
   Without the flag a clue with no `def` fails ("missing annotation field 'definitions'"). Such a clue
@@ -485,11 +489,18 @@ Generated from tools/wordplay.py, the parser `wp` must satisfy; do not read it t
                           the answer read as a phrase: the clue words, 2 or more,
                           mean or spell what that phrase says ("Only females" is
                           NO MEN for NOMEN, "outskirts of Coventry" is C AND Y
-                          for CANDY). "reading" is the answer cut into its words
+                          for CANDY). "reading" is the answer re-cut into words
                           in capitals; each is a word of the lexicon or one or
-                          two letters, one at least a word. The whole wordplay;
-                          the definition stays a `def`. Only where the words are
-                          no charade, anagram or other op that builds the answer
+                          two letters, one at least a word. Never the cut the
+                          enumeration prints, hyphens included: FLY OFF (3,3) as
+                          "FLY OFF" is refused. Clue words that mean the answer
+                          as printed are a second definition: two `def`s, each
+                          with a note, no `wp` ("Dash!" / "The trout has
+                          dislodged the bait"); or a charade, if each piece has
+                          its own words ([Stone]HARD + [Age]TIMES). The whole
+                          wordplay; the definition stays a `def`. Only where the
+                          words are no charade, anagram or other op that builds
+                          the answer
     rebus([words], "reading")
                           a picture of letters or figures, "reading" saying what
                           it shows: rebus([HIJKLMNO], "H to O") for WATER. The

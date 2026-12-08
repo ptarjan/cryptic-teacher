@@ -276,6 +276,8 @@ def refusal(pid, date, queued):
 e, w = refusal("times-5", "1965-04-01", False)
 check("a 1965 Times clue with wordplayOnly fails with the profile-named message",
       len(e) == 1 and not w and e[0].startswith("1A: wordplayOnly is not allowed for times-5 ("))
+check("and it costs the clue, never the puzzle: withheld, not --withdraw",
+      e[0].endswith(S.NO_DEFINITION_WAYS_OUT["wordplayOnly"]) and "withheld" in e[0] and "--withdraw" not in e[0])
 e, w = refusal("azed-5", "2010-03-07", False)
 check("a 2010 Azed clue with wordplayOnly fails with the profile-named message",
       len(e) == 1 and e[0].startswith("1A: wordplayOnly is not allowed for azed-5 ("))

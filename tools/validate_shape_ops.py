@@ -161,7 +161,9 @@ def phrase_recut(tree, enumeration, definitions=()):
         cut = [len(x) for x in str(node.get("reading") or "").split()]
         if counts and cut == counts:
             out.append(f"{wordplay.render(node)}: the reading cuts the answer where its enumeration does, "
-                       f"so it is the answer and not a reading of the clue words")
+                       f"so it is the answer and not a reading of the clue words. If they mean the answer they are "
+                       f"a second definition: make `def` a list of the two, each with a note, and drop `wp`; if each "
+                       f"piece has its own clue words, write the charade")
         words = wordplay.letters((wordplay.parts_of(node)[0] or {}).get("words"))
         if any(words and words == wordplay.letters(d if isinstance(d, str) else d.get("text")) for d in definitions):
             out.append(f"{wordplay.render(node)}: the clue words are the definition")

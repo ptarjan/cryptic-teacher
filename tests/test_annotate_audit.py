@@ -62,6 +62,38 @@ check(a.rule_name("  ERROR: 3D: hiddenLetter 'E' is not in the blocks", t), "hid
       "a pass-through message is no template")
 check(a.rule_name("  ERROR: puzzle: 1 clue(s) (1D) have blocks whose letters are not the answer's", t),
       "check_blocks_add_up", "a puzzle-level message is named by its check, whichever clues it lists")
+miss = "  ERROR: {} clue(s) missing {}, and this puzzle is allowed 0 — {} is required on everything annotated since"
+names = [a.rule_name(miss.format(n, k, k), t) for n, k in ((1, "features"), (2, "features"), (1, "wordplay.noIndicator"))]
+check(names, [f"{a.MISSING_KEY}: features"] * 2 + [f"{a.MISSING_KEY}: wordplay.noIndicator"],
+      "a missing-key line is named by its key, whatever the count")
+def mrow(*ns):
+    return {"first_rules": a.collections.Counter(ns), "first_fail": True, "tool_errors": a.collections.Counter(),
+            "memory": False, "validator_reads": 0, "max_tokens": 0, "cache_1h": False, "cost_after_check": 1.0}
+rows = [mrow(names[0], names[2]), mrow(names[0]), mrow(names[2]), mrow("check_thin")]
+got = {x["key"]: x for x in a.findings(rows)}
+check(sorted(got), ["rule:check_thin", f"rule:{a.MISSING_KEY}"], "and every key ranks as one class")
+got = got[f"rule:{a.MISSING_KEY}"]
+check((got["share"], "3 of 4 sessions" in got["detail"], "$3.00" in got["detail"],
+       "features 2" in got["detail"] and "wordplay.noIndicator 2" in got["detail"]), (0.75, True, True, True),
+      "a session with two keys counts once, its cost once, and the keys are broken down")
+check([c["sessions"] for c in a.causes(rows) if c["key"] == f"rule:{a.MISSING_KEY}"], [3],
+      "the ledger's causes count the same sessions")
+check({a.rule_name(f"  ERROR: {tag}: wordplay: phrase([{w}], \"{r}\"): the reading cuts the answer where its enumeration does", t)
+       for tag, w, r in (("13A", "a job of team selection", "PICK A BACK"), ("4D", "for (good) reception", "SET IN ORDER"))},
+      {"wordplay: phrase: the reading cuts the answer"}, "a wordplay line is named by its fault, not the clue's parse it quotes")
+check({next(iter(a.stopped_names(f"annotate_check x: STOPPED — {e}: printedClue changes more than 3 letters of the OCR's {c!r}: "
+                                 "a misread is a letter or two"))) for e, c in (
+    ("18-across", "War secrets (anag burden.)"), ("1-down", "The slimmer's compose dread"))},
+      {"STOPPED: printedClue changes more than N letters of the OCR's"},
+      "the apostrophe of OCR's opens no quote: one class, whatever clue follows")
+unit = {"first_failed": 1, "first_units": 1}
+by = a.fail_by_source([{**unit, "whole": True, "source": "times"}, {**unit, "whole": True, "source": "times", "first_failed": 0},
+                       {**unit, "whole": False, "source": "times"}, {**unit, "whole": False, "source": "azed"}])
+check(by, {"": (1, 2), "times": (1, 2)}, "the like-for-like rate leaves out bags and few-clue redos")
+check(a.whole_fail_line(by, {"": (1, 4)}),
+      ["  like for like, whole puzzles in solo runs: 50% of 2 (was 25% of 4); times 50% of 2"],
+      "and is reported against the window before, by source")
+check(a.whole_fail_line({}, {}), [], "no whole-puzzle run, no line")
 check(len(a.load_templates(a.validator_source())) > 50, True,
       "the real validator yields its message templates")
 check(a.stopped_names("SCHEMA $.entries[2].annotation: missing required key 'blocks'; "

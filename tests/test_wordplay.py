@@ -1103,6 +1103,13 @@ import validate_shape_ops as _vso
 _ph = w.parse('phrase([Only females], "NO MEN")')
 check("phrase recut: a new cut passes", _vso.phrase_recut(_ph, "5", [{"text": "classical appellation"}]) == [])
 check("phrase recut: the grid's own cut is refused", len(_vso.phrase_recut(_ph, "2,3")) == 1)
+check("phrase recut: a hyphen is a cut too", len(_vso.phrase_recut(_ph, "2-3")) == 1)
+check("phrase recut: the refusal says what to write", "second definition" in _vso.phrase_recut(_ph, "2,3")[0]
+      and "charade" in _vso.phrase_recut(_ph, "2,3")[0])
+# The rule was in no prompt: 933 first checks in 48h (12-08) refused a reading cut as the enumeration prints it.
+_gram = " ".join(w.__doc__.split('phrase([words], "NO MEN")', 1)[1].split("rebus([words]", 1)[0].split())
+check("phrase recut: the grammar the prompt is built from says so", "Never the cut the enumeration prints" in _gram
+      and "second definition" in _gram, _gram)
 check("phrase recut: the clue words as the definition are refused", len(_vso.phrase_recut(_ph, "5", [{"text": "Only females"}])) == 1)
 
 # Words tools/data/lexicon_extra.tsv adds to the phrase check (dictionary-attested, absent from the frequency list).

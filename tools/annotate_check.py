@@ -454,6 +454,11 @@ def write_view(path):
     allowed = [f for f in style_profile.CLUE_FLAGS if style_profile.of(puzzle).allows_flag(f)]
     if allowed:
         view["flagsAllowed"] = allowed      # annotate_prompt.md: no key, no wordplayOnly
+    # A key left out says too little (runs still set the flag after it landed, each on a clue with no
+    # `def`): the refusal is said here, with the ways out the check would give.
+    refused = {f: style_profile.NO_DEFINITION_WAYS_OUT[f] for f in style_profile.CLUE_FLAGS if f not in allowed}
+    if refused:
+        view["flagsRefused"] = refused
     started = current_view(path)
     only = None if started is not None and "annotateOnly" not in started else \
         to_write(puzzle, (started or {}).get("annotateOnly"))
@@ -912,6 +917,7 @@ def file_rows(path, pending, data=DATA):
     printed = provenance.printed_answers(puzzle)
     fixes = {eid: letters(v[0]) for field, eid, v in wants if field == "answerTypo"}
     served = {}
+    wrong = []
     for field, eid, v in wants:
         if field == "blogDisagree":
             problems = [f"names {f!r}; the fields are {', '.join(validate_annotations.BLOG_FIELDS)}"
@@ -955,7 +961,9 @@ def file_rows(path, pending, data=DATA):
         else:
             continue
         if problems:
-            return [], f"{eid}: {field} " + "; ".join(problems)
+            wrong.append(f"{eid}: {field} " + "; ".join(problems))
+    if wrong:       # every one at once: told of the first only, a run spent a check on each
+        return [], "\n  also ".join(wrong)
     tables = {}
     for field, eid, v in wants:
         name = FILED[field][0]

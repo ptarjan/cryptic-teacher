@@ -57,6 +57,11 @@ for date, want in (("1945-05-01", ["wordplayOnly"]), ("1975-05-01", [])):
         C.write_view(puzzle)
         view = json.loads(C.view_path(puzzle).read_text(encoding="utf-8"))
         check(f"view of a Times {date[:4]} puzzle lists flagsAllowed {want}", view.get("flagsAllowed", []) == want)
+        # Every flag is in one list or the other: a refused one is said, with its ways out, not just left out.
+        refused = view.get("flagsRefused", {})
+        check(f"and refuses the rest of CLUE_FLAGS ({date[:4]}), saying what to write instead",
+              sorted([*want, *refused]) == sorted(style_profile.CLUE_FLAGS)
+              and all("`def`" in w and "andLit" in w and "withheld" in w for w in refused.values()))
 
 check("a JSON fill is read as before", A.read_fill('{"1-across": {"answer": "A", "definition": "b"}}')
       == {"1-across": {"answer": "A", "definition": "b"}})

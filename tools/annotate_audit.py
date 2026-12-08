@@ -92,6 +92,7 @@ WORSE_RATIO, WORSE_POINTS = 1.25, 0.10   # "clearly worse" than when last woken
 REGRESSION = 0.15          # median cost or turns up this much vs the window before
 FORGET_DAYS = 7            # a finding gone this long is new again if it returns
 KEEP_REPORTS = 30
+WHOLE_CLUES = 12           # a solo run that wrote this many clues annotated a puzzle, not a few redone clues
 
 REFUSED = {  # tool_result error text -> kind; these are the permission layer saying no
     "brace with quote": "heredoc or inline fix script refused (brace with quote)",
@@ -203,10 +204,28 @@ def retire(old, current):
     return [(rx, SUPERSEDED + name, chars) for rx, name, chars in old if rx.pattern not in have]
 
 
+# validate_annotations.backlog_errors' "3 clue(s) missing features, and this puzzle is allowed 0": one class,
+# whatever the count or key. Named by its first words it was one class per count AND key, so 1,494 sessions
+# of one fault (12-08) ranked as dozens of small ones. The key rides along in the name for the breakdown.
+MISSING_KEY = "clue(s) missing a required key"
+_MISSING_LINE = re.compile(r"\d+ clue\(s\) missing (\S+?), and this puzzle")
+# A quoted word, not the apostrophe of "the OCR's 'War secrets'": read as a quote, that one let the clue's
+# own words into the name and made a class of every clue.
+QUOTED = re.compile(r"(?<!\w)'[^']*'(?!\w)|\"[^\"]*\"")
+
+
+def rule_class(name):
+    """The class a rule name is ranked under: the name itself, but every MISSING_KEY name is one."""
+    return MISSING_KEY if name.startswith(MISSING_KEY + ": ") else name
+
+
 def rule_name(line, templates, retired=()):
     """The check an ERROR line came from, or its first words if none matches.
     A line only a retired template matches is named SUPERSEDED + its check."""
     body = re.sub(r"^\s*ERROR:\s*", "", line).strip()
+    missing = _MISSING_LINE.match(body)
+    if missing:
+        return f"{MISSING_KEY}: {missing[1]}"
     for pool in (templates, retired):
         best = max(((c, n) for rx, n, c in pool if rx.match(body)), default=None)
         if best:
@@ -214,7 +233,10 @@ def rule_name(line, templates, retired=()):
     if body.startswith("schema:"):
         return "schema: " + re.sub(r"\$\.entries\[\d+\]\.?", "", body[7:]).strip()[:70]
     body = re.sub(r"^\S+:\s*", "", body)
-    body = re.sub(r"'[^']*'|\"[^\"]*\"", "'…'", body)
+    # 'wordplay: phrase([a job of team selection], "PICK A BACK"): the reading cuts ...' quotes the clue's own
+    # parse before it says what is wrong: named by it, 933 sessions of one fault (12-08) were 1,100 classes.
+    body = re.sub(r"^(wordplay: \w+)[(<].*[)\]]: ", r"\1: ", body)
+    body = QUOTED.sub("'…'", body)
     return " ".join(body.split()[:7])
 
 
@@ -279,7 +301,7 @@ def normalise_refusal(rest):
     rest = re.sub(r"\$\.entries\[\d+\]\.?", "", rest.partition(" — ")[0])
     rest = re.sub(r"\[\d+\]", "[]", rest)
     if "missing required key" not in rest:    # the key named is the class; other quotes are the clue's
-        rest = re.sub(r"'[^']*'|\"[^\"]*\"", "'…'", rest)
+        rest = QUOTED.sub("'…'", rest)
     rest = re.sub(r"(?<![\w'])\d+", "N", rest)
     return " ".join(rest.split()[:9])
 
@@ -505,6 +527,8 @@ def _finish(st, templates, retired=()):
         start=datetime.datetime.fromisoformat(t0.replace("Z", "+00:00")),
         model=model, turns=len(turns),
         puzzles=len(bag_ids(first_user)) or 1, clues=clues_written(writes),
+        source=(re.search(r"\b([a-z]+)-\d+\b", first_user) or [None, "?"])[1],
+        whole=not bag_ids(first_user) and clues_written(writes) >= WHOLE_CLUES,
         wall_min=st["active_s"] / 60,
         wall_after_check_min=st["active_after_check_s"] / 60 if st.get("t_check") else 0.0,
         cost=None if any(c is None for c, _ in costs) else sum(c for c, _ in costs),
@@ -702,6 +726,20 @@ def pooled(rows, field, per):
     return sum(r[field] for r in use) / d if d else None
 
 
+def fail_by_source(checked):
+    """{source: (failed, checked)} over the whole-puzzle solo runs, and "" for all of them. A bag's or a
+    redo's puzzle (a few clues) fails 2-8% of first checks and a whole one 20-70% by source, so the plain
+    rate moves with the mix: 13% to 36% on 12-08 was mostly 4,000 bag puzzles leaving the window and
+    1,900 old Times puzzles coming in."""
+    out = {}
+    for r in checked:
+        if r.get("whole"):
+            for key in ("", r.get("source", "?")):
+                failed, units = out.get(key, (0, 0))
+                out[key] = (failed + r["first_failed"], units + r["first_units"])
+    return out
+
+
 def summarise(rows):
     checked = [r for r in rows if r["first_fail"] is not None]
     total = sum(r["cost"] or 0 for r in rows)
@@ -722,6 +760,7 @@ def summarise(rows):
         "first_fail": (sum(r["first_failed"] for r in checked)
                        / max(sum(r["first_units"] for r in checked), 1)) if checked else None,
         "first_units": sum(r["first_units"] for r in checked),
+        "whole_fail": fail_by_source(checked),
         "first_errors": med(sum(r["first_rules"].values()) for r in checked),
         "after_check_share": (sum(r["cost_after_check"] for r in rows) / total) if total else None,
         "turns_after_check": med(r["turns_after_check"] for r in rows),
@@ -738,18 +777,24 @@ def findings(rows):
     failed = [r for r in rows if r["first_fail"]]
     by_sessions, by_lines = collections.Counter(), collections.Counter()
     after = collections.Counter()
+    by_key = collections.Counter()      # sessions per key of the MISSING_KEY class
     for r in rows:
-        by_sessions.update(set(r["first_rules"]))
-        by_lines.update(r["first_rules"])
-        for name in set(r["first_rules"]):
+        for name in {rule_class(x) for x in r["first_rules"]}:
+            by_sessions[name] += 1
             after[name] += r.get("cost_after_check") or 0
+        for name, lines in r["first_rules"].items():
+            by_lines[rule_class(name)] += lines
+            if rule_class(name) != name:
+                by_key[name.partition(": ")[2]] += 1
     for name, k in by_sessions.items():
         if name.startswith(SUPERSEDED):
             continue
+        keys = ("; sessions by key: " + ", ".join(f"{key} {c}" for key, c in by_key.most_common(6))
+                if name == MISSING_KEY else "")
         out.append({"key": f"rule:{name}", "title": f"first check fails on `{name}`", "share": k / n,
                         "detail": f"{k} of {n} sessions ({k / max(len(failed), 1):.0%} of first-check "
                                f"failures), {by_lines[name]} error lines, "
-                               f"${after[name]:.2f} spent after the check in those sessions"})
+                               f"${after[name]:.2f} spent after the check in those sessions{keys}"})
     kinds, calls = collections.Counter(), collections.Counter()
     for r in rows:
         kinds.update(set(r["tool_errors"]))
@@ -885,6 +930,21 @@ def fmt_money(x):
     return "—" if x is None else f"${x:.2f}"
 
 
+def whole_fail_line(cur, prev):
+    """[the like-for-like first-check line], or []: whole-puzzle solo runs only, and the five sources with
+    the most failures, each against its own rate in the window before (fail_by_source)."""
+    if "" not in cur:
+        return []
+
+    def rate(key):
+        failed, units = cur[key]
+        was = prev.get(key)
+        return f"{failed / max(units, 1):.0%} of {units}" + (f" (was {was[0] / max(was[1], 1):.0%} of {was[1]})" if was else "")
+    top = sorted((k for k in cur if k), key=lambda k: (-cur[k][0], k))[:5]
+    return [f"  like for like, whole puzzles in solo runs: {rate('')}; "
+            + ", ".join(f"{k} {rate(k)}" for k in top)]
+
+
 def report(cur, prev, ranked, trends, hours, n_prev_note):
     def delta(field, fmt):
         a, b = cur[field], prev[field]
@@ -908,6 +968,7 @@ def report(cur, prev, ranked, trends, hours, n_prev_note):
                      f"{cur['after_check_share'] or 0:.0%} of cost, "
                      f"{cur['turns_after_check'] or 0:.0f} turns; first-turn context "
                      f"{(cur['first_ctx'] or 0) / 1000:.1f}k tokens")
+    lines += whole_fail_line(cur.get("whole_fail") or {}, prev.get("whole_fail") or {})
     lines.append("")
     lines.append("ranked by share of sessions touched — the first line is what to fix next:")
     for i, f in enumerate(trends + ranked[:15], 1):
@@ -966,7 +1027,7 @@ def causes(rows):
 def _touches(r, key):
     kind, _, name = key.partition(":")
     if kind == "rule":
-        return name in r["first_rules"]
+        return any(rule_class(x) == name for x in r["first_rules"])
     if kind == "tool":
         return name in r["tool_errors"]
     return bool({"waste:memory": r["memory"], "waste:validator": r["validator_reads"],

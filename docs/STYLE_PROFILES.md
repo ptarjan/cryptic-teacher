@@ -394,9 +394,8 @@ Two mechanisms, chosen to keep the diff small and each rule's message unchanged:
    cannot skip the profile.
 2. **Flag gate.** Before the "missing annotation field" loop:
    `for flag in ("wordplayOnly","definedByPreamble","andLit"): if flag in ann and not style.allows_flag(flag): error`.
-   The message names the profile and the way out: "wordplayOnly is not allowed for Azed
-   2010 (strict profile): the clue has a defining word. Find it (it is at one end of the
-   clue); if the printed clue really has none, `annotate_check.py --withdraw`." The existing
+   The message names the profile and the ways out (`style_profile.NO_DEFINITION_WAYS_OUT`): a
+   `def`, an &lit, or that one clue `withheld`; never the puzzle withdrawn. The existing
    `wordplay_only_errors` stays and runs only when the flag is allowed.
 
 Shape rules: `shape_queue.CONVENTION_SERIES` / `exempt(pid)` / `_convention_exempt` /
@@ -417,7 +416,8 @@ already receives the puzzle.
 The annotate prompt does not restate rules (`build_annotate_prompt.py`: "A rule a check can
 see being broken is explained in that check's own message"). So:
 
-- **Strict puzzle: nothing added** (no tokens).
+- **Strict puzzle: one key, `flagsRefused`** (12-08): each refused flag and its ways out, the refusal's own
+  words. With nothing said, 390 of 10,608 runs set wordplayOnly and were refused, all 587 clues with no `def`.
 - **Relaxed puzzle:** `write_view` adds one key, `style`, to the run's view (a new entry in
   `VIEW_KEYS`):
   `"style": {"profile": "Times 1930-1949", "differences": ["some clues have no separate definition: set wordplayOnly", "'(anag.)' is the anagram indicator"], "flagsAllowed": ["wordplayOnly"]}`.
