@@ -17,6 +17,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +33,51 @@
     "text": "Crowd round a pig",
     "enumeration": "8"
    },
-   "solution": "MAHOGANY"
+   "solution": "MAHOGANY",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 6,
+       "note": "round means surrounding, so one part goes on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Crowd",
+       "at": 0,
+       "gives": "MANY",
+       "note": "a crowd is a large number of people, and 'the many' are the crowd"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 12
+        },
+        {
+         "words": "pig",
+         "at": 14,
+         "gives": "HOG",
+         "note": "a hog is a pig, especially one reared for meat"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People gather in a ring to stare at a farm animal.",
+     "walkthrough": "Nothing here defines the answer, as old Times clues allow; 'round' wraps the crowd about the animal, and the result is a reddish-brown wood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Crowd"
+    }
+   }
   },
   {
    "number": 1,
@@ -41,10 +88,32 @@
    },
    "length": 8,
    "clue": {
-    "text": "No doubt the Sussex team often will, when it's a question getting the other side out",
+    "text": "No doubt the Sussex team often will, when it's a question of getting the other side out",
     "enumeration": "8"
    },
-   "solution": "MISSTATE"
+   "solution": "MISSTATE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "MISS TATE",
+     "parts": [
+      {
+       "words": "No doubt the Sussex team often will, when it's a question of getting the other side out",
+       "at": 0,
+       "note": "the county cricket side would feel the absence of Maurice, its great fast-medium bowler of the 1920s and 30s"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricket follower doubts whether Sussex can bowl their opponents out.",
+     "walkthrough": "Maurice Tate bowled for Sussex, an English county cricket team, until 1937; without Tate, wickets were harder to take. Nothing defines the answer, which means to express wrongly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 2,
@@ -55,10 +124,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "\"He doth nothing but talk of his\" (Mer, of Ven.)",
+    "text": "\"He doth nothing but talk of his ——\" (Mer. of Ven.)",
     "enumeration": "5"
    },
-   "solution": "HORSE"
+   "solution": "HORSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"He doth nothing but talk of his",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He doth nothing but talk of his ——\" (Mer. of Ven.)",
+       "at": 1,
+       "note": "a quotation to complete: Portia mocks the Neapolitan prince, a suitor obsessed with his mount"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain quotation from The Merchant of Venice, Act 1 Scene 2, with its last word left for the solver to supply.",
+     "definitionFit": "Portia says this of the Neapolitan prince, who brags that he can shoe the animal himself."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +166,11 @@
     "text": "The old gent's a statesman",
     "enumeration": "9"
    },
-   "solution": "GLADSTONE"
+   "solution": "GLADSTONE",
+   "annotationWithheld": {
+    "why": "Clue as printed: 'The old gent's a statesman'. The fodder 'old gent's a' is an exact anagram of GLADSTONE and 'statesman' defines it, but the clue prints no anagram indicator (scan confirms).",
+    "clue": "The old gent's a statesman"
+   }
   },
   {
    "number": 4,
@@ -83,10 +181,38 @@
    },
    "length": 6,
    "clue": {
-    "text": ".More likely to emanate from 2 than 8.?",
+    "text": "More likely to emanate from 2 than 8 ?",
     "enumeration": "6"
    },
-   "solution": "NEIGHS"
+   "solution": "NEIGHS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More likely to emanate from 2 than 8 ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "More likely to emanate from 2 than 8 ?",
+       "at": 0,
+       "note": "sounds that the animal at 2 down makes; to the ear they are refusals, which the people at 8 down never utter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One numbered source is a likelier origin for something than another.",
+     "walkthrough": "The cries of the animal at 2 sound like 'nays', and the fawning people at 8 would never say nay.",
+     "definitionFit": "A whinny comes from a stable animal, while sycophants never voice the 'nay' it sounds like."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "emanate"
+    }
+   }
   },
   {
    "number": 5,
@@ -100,7 +226,48 @@
     "text": "Meagre little devil in blue",
     "enumeration": "6"
    },
-   "solution": "SKIMPY"
+   "solution": "SKIMPY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Meagre",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in means inside, so one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "blue",
+       "at": 23,
+       "gives": "SKY",
+       "note": "sky is a shade of blue, and 'the blue' is a poetic name for the sky"
+      },
+      {
+       "words": "little devil",
+       "at": 7,
+       "gives": "IMP",
+       "note": "an imp is a small demon or mischievous child"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scrawny little demon appears, dressed in blue.",
+     "walkthrough": "'Meagre' seems to describe the devil, but it is the definition; 'in' puts the devil inside the blue.",
+     "definitionFit": "Both describe something scanty, such as a portion that is too small."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "blue"
+    }
+   }
   },
   {
    "number": 6,
@@ -114,7 +281,43 @@
     "text": "26 turns poetic",
     "enumeration": "5"
    },
-   "solution": "KEATS"
+   "solution": "KEATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "poetic",
+      "at": 9,
+      "note": "the clue gives an adjective where the answer is the name of a writer of verse"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "turns",
+       "at": 3,
+       "note": "to turn is to change into something else, so letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "26",
+       "at": 0,
+       "gives": "STAKE",
+       "note": "the number points to the solution at 26 across"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone aged twenty-six starts writing verse.",
+     "walkthrough": "'26' is a light in the grid, not an age; 'turns' rearranges STAKE, and once changed it has become a poet.",
+     "definitionFit": "John, the Romantic who wrote 'Ode to a Nightingale', was a writer of verse, so the name is a poet's."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "26"
+    }
+   }
   },
   {
    "number": 7,
@@ -128,7 +331,34 @@
     "text": "Even when it's on the go it merely marks time",
     "enumeration": "9"
    },
-   "solution": "METRONOME"
+   "solution": "METRONOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Even when it's on the go it merely marks time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Even when it's on the go it merely marks time",
+       "at": 0,
+       "note": "to mark time is to march on the spot; here it is a musician's device that literally beats out the tempo"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Marks time' suggests making no progress, but this device is doing exactly its job.",
+     "definitionFit": "A clicking musical device beats a steady tempo and stays on the piano while doing so."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "marks"
+    }
+   }
   },
   {
    "number": 8,
@@ -142,7 +372,34 @@
     "text": "They would hardly be eligible for membership of a dissenting chapel",
     "enumeration": "6"
    },
-   "solution": "YESMEN"
+   "solution": "YESMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They would hardly be eligible for membership of a dissenting chapel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They would hardly be eligible for membership of a dissenting chapel",
+       "at": 0,
+       "note": "dissenting means Nonconformist in the chapel, but also simply disagreeing, which these people never do"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A dissenting chapel belongs to Protestants outside the Church of England; taken literally, dissenters disagree, and these people always agree.",
+     "definitionFit": "Sycophants agree with everything the boss says, so dissent is beyond them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dissenting"
+    }
+   }
   },
   {
    "number": 9,
@@ -156,7 +413,34 @@
     "text": "This dog never barks",
     "enumeration": "7"
    },
-   "solution": "ANDIRON"
+   "solution": "ANDIRON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This dog never barks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This dog never barks",
+       "at": 0,
+       "note": "a dog is also a firedog, a metal support for logs in a hearth, which makes no noise"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The dog is a piece of fireplace furniture, not a quiet pet.",
+     "definitionFit": "A firedog is a metal stand holding burning logs, so it is a dog without a voice."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dog"
+    }
+   }
   },
   {
    "number": 10,
@@ -170,7 +454,34 @@
     "text": "For an example of this, one need only look a gift-horse in the mouth",
     "enumeration": "9"
    },
-   "solution": "SERRATION"
+   "solution": "SERRATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For an example of this, one need only look a gift-horse in the mouth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "For an example of this, one need only look a gift-horse in the mouth",
+       "at": 0,
+       "note": "a mouth contains a row of teeth, and the word wanted is for a toothed edge like a saw's"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The proverb warns against inspecting a present's teeth; here the teeth are all that matters.",
+     "definitionFit": "A notched, saw-like edge is a row of teeth, as seen in any animal's jaw."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "gift-horse"
+    }
+   }
   },
   {
    "number": 11,
@@ -184,7 +495,36 @@
     "text": "A mythical personage sets out to define the nature of an abstainer",
     "enumeration": "5"
    },
-   "solution": "ATTIS"
+   "solution": "ATTIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A mythical personage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "A TT IS",
+     "parts": [
+      {
+       "words": "sets out to define the nature of an abstainer",
+       "at": 21,
+       "note": "someone opening a dictionary-style statement about a teetotaller, abbreviated to two letters, breaks off after the verb"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A figure from legend begins explaining what a non-drinker is.",
+     "walkthrough": "'Sets out' matters: the sentence 'A TT is...' only begins the explanation and stops there.",
+     "definitionFit": "In Phrygian and Greek myth this youth was the beloved of the goddess Cybele."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sets"
+    }
+   }
   },
   {
    "number": 12,
@@ -195,10 +535,55 @@
    },
    "length": 5,
    "clue": {
-    "text": "Take 5 from 30,and this is the result",
+    "text": "Take 5 from 30, and this is the result",
     "enumeration": "5"
    },
-   "solution": "TREES"
+   "solution": "TREES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Take",
+       "at": 0,
+       "note": "to take something away is to subtract it, so letters are lost"
+      },
+      {
+       "text": "from",
+       "at": 7,
+       "note": "from marks what the subtraction is made out of"
+      },
+      {
+       "text": "and this is the result",
+       "at": 16,
+       "note": "announces that what remains after the subtraction is the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "30",
+       "at": 12,
+       "gives": "TREVES",
+       "note": "the number points to the solution at 30 across"
+      },
+      {
+       "words": "5",
+       "at": 5,
+       "gives": "V",
+       "note": "five written as a Roman numeral is V"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A schoolchild is set a simple subtraction sum.",
+     "walkthrough": "The sum does not make 25: 'Take... from' removes a Roman five from the entry at 30 across, and nothing defines what is left."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "30"
+    }
+   }
   },
   {
    "number": 13,
@@ -212,7 +597,32 @@
     "text": "I shot Lena (anag.)",
     "enumeration": "9"
    },
-   "solution": "HAILSTONE"
+   "solution": "HAILSTONE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "short for anagram, an open instruction to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I shot Lena",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A bare labelled anagram, 'anag.', with nothing defining the answer, a ball of ice from a storm."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -226,7 +636,42 @@
     "text": "Two males, but only one female",
     "enumeration": "6"
    },
-   "solution": "TOMBOY"
+   "solution": "TOMBOY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "only one female",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Two males",
+       "at": 0,
+       "gives": "TOM",
+       "note": "the first male is a tom, a male cat or a man's name"
+      },
+      {
+       "words": "Two males",
+       "at": 0,
+       "gives": "BOY",
+       "note": "the second male is a boy, a young male person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A headcount finds two men and a lone woman.",
+     "walkthrough": "'Two males' supplies two separate words, yet together they name a single girl.",
+     "definitionFit": "A girl who enjoys rough, boyish games is a single female, despite the two males in the word."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Two"
+    }
+   }
   },
   {
    "number": 15,
@@ -240,7 +685,40 @@
     "text": "Meaning to become a man of letters",
     "enumeration": "9"
    },
-   "solution": "MONTAIGNE"
+   "solution": "MONTAIGNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a man of letters",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "become",
+       "at": 11,
+       "note": "to become is to change into something different, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Meaning to",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone intends to take up a literary career.",
+     "walkthrough": "'Meaning to' reads as 'intending to', but its nine letters are the raw material that 'become' rearranges.",
+     "definitionFit": "Michel de, the sixteenth-century French essayist, was a celebrated literary figure."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Meaning"
+    }
+   }
   },
   {
    "number": 16,
@@ -254,7 +732,32 @@
     "text": "Capital of Fu-Kien",
     "enumeration": "7"
    },
-   "solution": "FOOCHOW"
+   "solution": "FOOCHOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Capital of Fu-Kien",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Capital of Fu-Kien",
+       "at": 0,
+       "note": "a straight geography question: the chief city of a Chinese coastal province, in its old spelling"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no trick; the province is now spelt Fujian and the city Fuzhou.",
+     "definitionFit": "The chief city of this south-east Chinese province, now spelt Fuzhou, was so written in older English."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -268,7 +771,35 @@
     "text": "An ill-humoured smile ?",
     "enumeration": "9"
    },
-   "solution": "CROSSBEAM"
+   "solution": "CROSSBEAM",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An ill-humoured",
+       "at": 0,
+       "gives": "CROSS",
+       "note": "ill-humoured means bad-tempered or cross"
+      },
+      {
+       "words": "smile",
+       "at": 16,
+       "gives": "BEAM",
+       "note": "a beam is a broad, radiant smile"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone grins through a bad temper.",
+     "walkthrough": "Nothing defines the answer, a horizontal timber; the two halves make a contradictory expression on a face."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 18,
@@ -282,7 +813,33 @@
     "text": "Vesture of 12",
     "enumeration": "7"
    },
-   "solution": "LEAFAGE"
+   "solution": "LEAFAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vesture of 12",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Vesture of 12",
+       "at": 0,
+       "note": "vesture is clothing, and 12 points to the solution at 12 across, so it is what those plants wear"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'12' is the entry at 12 across, not a dozen people; their clothing is green and grows on them.",
+     "definitionFit": "Foliage covers the branches as clothes cover a body."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "12"
+    }
+   }
   },
   {
    "number": 19,
@@ -293,10 +850,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "The market garden takes up most of the, city",
+    "text": "The market garden takes up most of the city",
     "enumeration": "8"
    },
-   "solution": "COVENTRY"
+   "solution": "COVENTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The market garden takes up most of the city",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The market garden takes up most of the city",
+       "at": 0,
+       "note": "the first word of the London Garden long famous for its fruit and vegetable market fills six of the eight letters"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Covent Garden was London's fruit and vegetable market; COVENT takes up most of the name of this Midlands city.",
+     "definitionFit": "This English Midlands city's name is mostly that of London's old produce-market district."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "garden"
+    }
+   }
   },
   {
    "number": 20,
@@ -310,7 +894,29 @@
     "text": "Brief instructions for using a penny-in-the-slot machine",
     "enumeration": "7"
    },
-   "solution": "INHERED"
+   "solution": "INHERED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN HERE D",
+     "parts": [
+      {
+       "words": "Brief instructions for using a penny-in-the-slot machine",
+       "at": 0,
+       "note": "a terse label by the slot saying where to put the coin, the old British penny being written d"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A short notice explains how to work a coin-operated machine.",
+     "walkthrough": "The old British penny was abbreviated 'd', from the Latin denarius. Nothing defines the answer, which means existed as an essential part."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 21,
@@ -324,7 +930,28 @@
     "text": "It may be worn or danced",
     "enumeration": "6"
    },
-   "solution": "BOLERO"
+   "solution": "BOLERO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may be worn",
+      "at": 0,
+      "meaning": "a short open jacket reaching barely to the waist"
+     },
+     {
+      "text": "danced",
+      "at": 18,
+      "meaning": "a lively Spanish number, as in Ravel's famous orchestral piece"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "One word covers both a garment and a Spanish dance.",
+     "definitionFit": "It names a short jacket that one wears and also a Spanish dance that one performs."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -338,7 +965,34 @@
     "text": "He's quite used to it",
     "enumeration": "6"
    },
-   "solution": "ADDICT"
+   "solution": "ADDICT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's quite used to it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He's quite used to it",
+       "at": 0,
+       "note": "used to means accustomed, and here so accustomed to a drug that giving it up is hard"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Used to it' sounds mild, but the habit is a dependence, and 'used' hints at drug use.",
+     "definitionFit": "Someone dependent on a drug is thoroughly habituated to it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "used"
+    }
+   }
   },
   {
    "number": 23,
@@ -349,10 +1003,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "The 'effect of this is simply electrifying",
+    "text": "The effect of this is simply electrifying",
     "enumeration": "6"
    },
-   "solution": "DYNAMO"
+   "solution": "DYNAMO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The effect of this is simply electrifying",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The effect of this is simply electrifying",
+       "at": 0,
+       "note": "electrifying usually means thrilling, but here it is literal: a machine that generates current"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Electrifying' sounds like a theatre review but is meant literally.",
+     "definitionFit": "A generator turns motion into current, so its output literally supplies electricity."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "electrifying"
+    }
+   }
   },
   {
    "number": 24,
@@ -366,7 +1047,36 @@
     "text": "This brilliant but flighty creature is an impediment to vehicular progress",
     "enumeration": "9"
    },
-   "solution": "DRAGONFLY"
+   "solution": "DRAGONFLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This brilliant but flighty creature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "DRAG ON FLY",
+     "parts": [
+      {
+       "words": "an impediment to vehicular progress",
+       "at": 39,
+       "note": "something that slows down a light horse-drawn hackney carriage, an old vehicle with a short insect-like name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dazzling but fickle person is holding up the traffic.",
+     "walkthrough": "A fly was a one-horse hired carriage, and a drag on it would hold it back; 'flighty' means the creature has wings.",
+     "definitionFit": "This brightly coloured insect darts about on the wing, so it is dazzling and literally given to flight."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flighty"
+    }
+   }
   },
   {
    "number": 25,
@@ -380,7 +1090,35 @@
     "text": "Not entirely without result",
     "enumeration": "5"
    },
-   "solution": "OUTRE"
+   "solution": "OUTRE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Not entirely",
+       "at": 0,
+       "note": "not entirely means only a part is wanted, so some letters are kept and the rest ignored"
+      }
+     ],
+     "parts": [
+      {
+       "words": "without result",
+       "at": 13
+      }
+     ]
+    },
+    "spelling": "OUTRÉ",
+    "explanation": {
+     "surface": "An effort has achieved at least a little something.",
+     "walkthrough": "'Not entirely' reads as modest success, but it asks for part of the next two words. Nothing defines the answer, which means eccentric."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 26,
@@ -394,7 +1132,34 @@
     "text": "A hazardous post",
     "enumeration": "5"
    },
-   "solution": "STAKE"
+   "solution": "STAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A hazardous post",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A hazardous post",
+       "at": 0,
+       "note": "post suggests a job, but it is an upright of wood, hazardous to a martyr tied to it or to a gambler risking money"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The post is a piece of timber, not a job, and hazard is also what a gambler does with a wager.",
+     "definitionFit": "A wooden upright was used for burning victims, and the same word is a sum hazarded on a bet."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "post"
+    }
+   }
   },
   {
    "number": 27,
@@ -408,7 +1173,32 @@
     "text": "Colourless",
     "enumeration": "5"
    },
-   "solution": "ASHEN"
+   "solution": "ASHEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Colourless",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Colourless",
+       "at": 0,
+       "note": "a straight definition: pale and grey in the face, like the remains of a fire"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain one-word definition with no wordplay.",
+     "definitionFit": "A face drained by shock is deathly pale, the grey of burnt wood."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -422,7 +1212,36 @@
     "text": "Entered by transposition",
     "enumeration": "5"
    },
-   "solution": "INGOT"
+   "solution": "INGOT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "cycling",
+     "indicators": [
+      {
+       "text": "by transposition",
+       "at": 8,
+       "note": "to transpose is to make things change places, so the front and back swap over"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Entered",
+       "at": 0,
+       "gives": "GOTIN",
+       "note": "entered means got in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An item was put in the books by switching figures around.",
+     "walkthrough": "'By transposition' makes the two words GOT and IN change places. Nothing defines the answer, a bar of metal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Entered"
+    }
+   }
   },
   {
    "number": 29,
@@ -436,7 +1255,34 @@
     "text": "One result of changing E to G sharp",
     "enumeration": "9"
    },
-   "solution": "GRAPESHOT"
+   "solution": "GRAPESHOT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "One result of changing",
+       "at": 0,
+       "note": "changing letters about gives many outcomes, and one of them is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "E to G sharp",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician considers what happens on swapping one note for another.",
+     "walkthrough": "The notes are not music: 'One result of changing' rearranges all of 'E to G sharp'. Nothing defines the answer, clustered cannon balls."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sharp"
+    }
+   }
   },
   {
    "number": 30,
@@ -450,7 +1296,33 @@
     "text": "Trier",
     "enumeration": "6"
    },
-   "solution": "TREVES"
+   "solution": "TREVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Trier",
+       "at": 0,
+       "note": "not a person who tries but the ancient German city on the Moselle, wanted under its older French-derived name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Trier' looks like one who makes an effort; it is the German city, whose older English name came from French.",
+     "definitionFit": "The German city on the Moselle was long known in English by its French name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Trier"
+    }
+   }
   },
   {
    "number": 31,
@@ -464,7 +1336,43 @@
     "text": "A form of 1 across that is celebrated in Scotland",
     "enumeration": "8"
    },
-   "solution": "HOGMANAY"
+   "solution": "HOGMANAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "celebrated in Scotland",
+      "at": 27,
+      "note": "the clue describes an occasion by what is done to it there, where the answer is the noun for that occasion"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "A form of",
+       "at": 0,
+       "note": "a form of something is another shape of it, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "1 across",
+       "at": 10,
+       "gives": "MAHOGANY",
+       "note": "the number points to the solution at 1 across"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A variety of something is held in high esteem by the Scots.",
+     "walkthrough": "'A form of' asks for a rearrangement of MAHOGANY, the entry at 1 across.",
+     "definitionFit": "New Year's Eve goes by this name north of the border, where it is a great festival."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "form"
+    }
+   }
   }
  ]
 }
