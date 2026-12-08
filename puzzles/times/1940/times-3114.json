@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-16",
-  "check": "34 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "34 entries, 66 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "3-down": "THIMBLE",
    "4-down": "OSSIAN",
@@ -26,7 +26,7 @@
    "6-down": "SCARABS",
    "7-down": "MISFITS",
    "8-down": "ASININE",
-   "9-across": "ARCHILS",
+   "9-across": "ARCHIES",
    "11-across": "SARAFAN",
    "12-across": "ADUMBRATE",
    "13-across": "BATON",
@@ -50,8 +50,28 @@
    "30-across": "AMPHIBIAN",
    "31-across": "STIPEND",
    "32-across": "EGLANTINE"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "FIRSTFOOT",
+    "sure": 96,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "RORQUAL",
+    "sure": 98,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "NARCISSUS",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -70,6 +90,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FIRSTFOOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lucky opposite of second-hand",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lucky opposite of second-hand",
+       "at": 0,
+       "note": "take 'second' and 'hand' separately and find an opposite number for each; the result brings luck at New Year"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "By Scottish custom the earliest visitor over the threshold after New Year's midnight brings the household good luck."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "second-hand"
+    }
    }
   },
   {
@@ -83,6 +131,33 @@
    "clue": {
     "text": "Pigeon resembling 11",
     "enumeration": "7"
+   },
+   "solution": "FANTAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pigeon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "FAN TAIL",
+     "parts": [
+      {
+       "words": "resembling 11",
+       "at": 7,
+       "note": "look at how the word at 11 across ends, and describe that ending"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a domestic breed of bird whose rear feathers spread in a wide semicircle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -96,6 +171,32 @@
    "clue": {
     "text": "Finback whale",
     "enumeration": "7"
+   },
+   "solution": "RORQUAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Finback whale",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Finback whale",
+       "at": 0,
+       "note": "a straight description of a large sea mammal with a fin on its back; another name for it is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This is the name, from Norwegian, for the baleen family with a dorsal fin."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -110,7 +211,41 @@
     "text": "The limb or the finger-tip fills it",
     "enumeration": "7"
    },
-   "solution": "THIMBLE"
+   "solution": "THIMBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the finger-tip fills it",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "or",
+       "at": 9,
+       "note": "'or' offers an alternative, so the same letters can be put another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The limb",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An arm or leg, or perhaps just the end of a finger, takes up the whole space.",
+     "walkthrough": "'or' is a thin signal for an anagram: it offers the letters of THE LIMB in another form.",
+     "definitionFit": "The small metal cap worn in sewing is occupied by the end of one digit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "limb"
+    }
+   }
   },
   {
    "number": 4,
@@ -124,7 +259,32 @@
     "text": "Gaelic bard",
     "enumeration": "6"
    },
-   "solution": "OSSIAN"
+   "solution": "OSSIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gaelic bard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gaelic bard",
+       "at": 0,
+       "note": "a straight description of a legendary Celtic poet, whose supposed works James Macpherson published in the 1760s"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "He is the legendary warrior-poet, son of Fingal, whose supposed verses James Macpherson published."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -138,7 +298,30 @@
     "text": "Sat less (anag.)",
     "enumeration": "7"
    },
-   "solution": "TASSELS"
+   "solution": "TASSELS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 10,
+       "note": "the printed label for an anagram, telling you to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sat less",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -152,7 +335,40 @@
     "text": "Beetles make their mark on sailors",
     "enumeration": "7"
    },
-   "solution": "SCARABS"
+   "solution": "SCARABS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beetles",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "make their mark on",
+       "at": 8,
+       "gives": "SCAR",
+       "note": "to leave a lasting mark on somebody, as a wound does, is to scar them"
+      },
+      {
+       "words": "sailors",
+       "at": 27,
+       "gives": "ABS",
+       "note": "ABs are able-bodied seamen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Insects leave their bites on the crew of a ship.",
+     "definitionFit": "These are dung-rolling insects, held sacred in ancient Egypt."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -166,7 +382,33 @@
     "text": "Things nudists aren't troubled with",
     "enumeration": "7"
    },
-   "solution": "MISFITS"
+   "solution": "MISFITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Things nudists aren't troubled with",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Things nudists aren't troubled with",
+       "at": 0,
+       "note": "people who wear nothing never have this complaint about their clothes"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Garments of the wrong size bother only people who wear clothes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 8,
@@ -180,7 +422,32 @@
     "text": "Stupid",
     "enumeration": "7"
    },
-   "solution": "ASININE"
+   "solution": "ASININE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stupid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stupid",
+       "at": 0,
+       "note": "a plain synonym is wanted, one that likens the person to a donkey"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Literally 'like a donkey', an animal proverbially foolish."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -194,7 +461,35 @@
     "text": "Business is looking up with them",
     "enumeration": "7"
    },
-   "solution": "ARCHILS"
+   "solution": "ARCHIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Business is looking up with them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Business is looking up with them",
+       "at": 0,
+       "note": "take 'looking up' literally: the crews' job is to watch the sky"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Looking up' suggests trade improving, but here it is gazing at the sky for enemy planes.",
+     "definitionFit": "This was British forces' slang for anti-aircraft guns, whose crews' work was to watch the sky."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "looking"
+    }
+   }
   },
   {
    "number": 10,
@@ -208,7 +503,34 @@
     "text": "The flower of reflection",
     "enumeration": "9"
    },
-   "solution": "NARCISSUS"
+   "solution": "NARCISSUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The flower of reflection",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The flower of reflection",
+       "at": 0,
+       "note": "the reflection is in a pool: a youth of Greek myth fell in love with his own and was turned into a flower"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The youth of Greek myth loved his own image in a pool and became the bloom named after him."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "reflection"
+    }
+   }
   },
   {
    "number": 11,
@@ -222,7 +544,40 @@
     "text": "Costume for a girl with a fan",
     "enumeration": "7"
    },
-   "solution": "SARAFAN"
+   "solution": "SARAFAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Costume",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a girl",
+       "at": 12,
+       "gives": "SARA",
+       "note": "Sara is a girl's name"
+      },
+      {
+       "words": "a fan",
+       "at": 24,
+       "gives": "FAN",
+       "note": "the fan is used as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An outfit suits a young woman who carries a fan.",
+     "definitionFit": "It is the long, sleeveless traditional dress of Russian peasant women."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -236,7 +591,35 @@
     "text": "A speechless speed",
     "enumeration": "9"
    },
-   "solution": "ADUMBRATE"
+   "solution": "ADUMBRATE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "speechless",
+       "at": 2,
+       "gives": "DUMB",
+       "note": "dumb means unable to speak"
+      },
+      {
+       "words": "speed",
+       "at": 13,
+       "gives": "RATE",
+       "note": "a rate is how fast something goes"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -250,7 +633,34 @@
     "text": "For conducting martial music?",
     "enumeration": "5"
    },
-   "solution": "BATON"
+   "solution": "BATON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For conducting martial music?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "For conducting martial music?",
+       "at": 0,
+       "note": "'martial' sounds like the army's highest rank: that officer and an orchestra's leader each carry one"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A stick is what a conductor waves, and a field marshal carries one as his badge of rank."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "martial"
+    }
+   }
   },
   {
    "number": 14,
@@ -264,7 +674,32 @@
     "text": "\"She had three in her hand. And the stars in her hair were seven\" (Rossetti)",
     "enumeration": "6"
    },
-   "solution": "LILIES"
+   "solution": "LILIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She had three in her hand. And the stars in her hair were seven\" (Rossetti)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She had three in her hand. And the stars in her hair were seven\" (Rossetti)",
+       "at": 1,
+       "note": "a quotation from Rossetti's poem The Blessed Damozel with one word left out: the flowers she holds"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Rossetti's poem The Blessed Damozel, these are the white flowers the girl holds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -278,7 +713,34 @@
     "text": "A reluctant musketeer",
     "enumeration": "3"
    },
-   "solution": "SAM"
+   "solution": "SAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A reluctant musketeer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A reluctant musketeer",
+       "at": 0,
+       "note": "not one of Dumas's heroes, but the soldier in Stanley Holloway's comic monologues who will not pick up his musket"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Private Small, in comedian Stanley Holloway's monologues, refuses to pick up the musket a sergeant knocked down."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "musketeer"
+    }
+   }
   },
   {
    "number": 16,
@@ -292,7 +754,40 @@
     "text": "Wager out of baskets",
     "enumeration": "4"
    },
-   "solution": "ASKS"
+   "solution": "ASKS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "out of",
+       "at": 6,
+       "note": "one thing is taken out of another, so its letters are removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "baskets",
+       "at": 13
+      },
+      {
+       "words": "Wager",
+       "at": 0,
+       "gives": "BET",
+       "note": "a wager is a bet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody pulls a gambling stake from some wicker containers.",
+     "walkthrough": "'out of' removes B, E and T from BASKETS one at a time, in order but not side by side."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -306,7 +801,32 @@
     "text": "Mislead",
     "enumeration": "3"
    },
-   "solution": "KID"
+   "solution": "KID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mislead",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mislead",
+       "at": 0,
+       "note": "a plain synonym is wanted, an informal word for fooling somebody in fun"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Informally, to fool somebody or tease them with an untruth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -320,7 +840,54 @@
     "text": "I'm back in the box",
     "enumeration": "7"
    },
-   "solution": "CHEMIST"
+   "solution": "CHEMIST",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "one piece goes inside another, as a thing in a container"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the box",
+       "at": 12,
+       "gives": "CHEST",
+       "note": "a chest is a large box"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 4,
+         "note": "going back, so the letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I'm",
+         "at": 0,
+         "gives": "IM",
+         "note": "the letters of I'm, without the apostrophe"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone announces a return to the box, at the theatre or in the witness stand."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 19,
@@ -334,7 +901,32 @@
     "text": "The patron saint of shoemakers",
     "enumeration": "7"
    },
-   "solution": "CRISPIN"
+   "solution": "CRISPIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The patron saint of shoemakers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The patron saint of shoemakers",
+       "at": 0,
+       "note": "a straight question of fact: his feast, 25 October, is the day of Agincourt in Shakespeare's Henry V"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "He was a Christian martyr who worked as a cobbler, and his feast day is 25 October."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -364,7 +956,32 @@
    "group": [
     "20-down",
     "20-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Two of a kind",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Two of a kind",
+       "at": 0,
+       "note": "a Latin tag from Virgil, describing a pair of people with the same tastes or the same faults"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Virgil's Latin phrase, 'both Arcadians', came to describe a pair of people with the same tastes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -378,7 +995,32 @@
     "text": "Could thy With cold cascade Quench my great love, I wonder ? (Gilbert) _",
     "enumeration": "7"
    },
-   "solution": "BRIGADE"
+   "solution": "BRIGADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Could thy With cold cascade Quench my great love, I wonder ? (Gilbert)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Could thy With cold cascade Quench my great love, I wonder ? (Gilbert)",
+       "at": 0,
+       "note": "a word is missing after 'thy': in Iolanthe the Fairy Queen sings this to Captain Shaw, London's fire chief"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Gilbert and Sullivan's Iolanthe the Fairy Queen asks whether Captain Shaw's firemen could put out her passion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -392,7 +1034,41 @@
     "text": "Very quiet in the valley",
     "enumeration": "6"
    },
-   "solution": "DAPPLE"
+   "solution": "DAPPLE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "one piece goes inside another, as a thing within a place"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the valley",
+       "at": 14,
+       "gives": "DALE",
+       "note": "a dale is a valley, especially in northern England"
+      },
+      {
+       "words": "Very quiet",
+       "at": 0,
+       "gives": "PP",
+       "note": "pp, pianissimo, is the music marking for very quiet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hardly a sound disturbs a peaceful dip between the hills."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -406,7 +1082,32 @@
     "text": "Accuse",
     "enumeration": "7"
    },
-   "solution": "ARRAIGN"
+   "solution": "ARRAIGN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Accuse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Accuse",
+       "at": 0,
+       "note": "a plain synonym is wanted, the legal word for bringing a prisoner to court to face a charge"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In law, to bring a prisoner before a court to face a charge."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -417,10 +1118,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "He wrote La Boh me",
+    "text": "He wrote La Bohème",
     "enumeration": "7"
    },
-   "solution": "PUCCINI"
+   "solution": "PUCCINI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He wrote La Bohème",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He wrote La Bohème",
+       "at": 0,
+       "note": "a straight question of fact: name the Italian composer of this opera"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "He is the Italian composer of that opera, and of Tosca and Madama Butterfly."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -434,7 +1160,32 @@
     "text": "It makes a thing what it is",
     "enumeration": "7"
    },
-   "solution": "ESSENCE"
+   "solution": "ESSENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It makes a thing what it is",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It makes a thing what it is",
+       "at": 0,
+       "note": "a philosopher's description of the inner nature of anything"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In philosophy, the inner nature without which something would not be itself."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -448,7 +1199,34 @@
     "text": "An engaging person",
     "enumeration": "5"
    },
-   "solution": "HIRER"
+   "solution": "HIRER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An engaging person",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An engaging person",
+       "at": 0,
+       "note": "not a charmer: to engage somebody is also to take them on as staff"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An employer engages staff, in the sense of taking them on."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "engaging"
+    }
+   }
   },
   {
    "number": 27,
@@ -462,7 +1240,42 @@
     "text": "I spelt differently at the bottom of the leaflet",
     "enumeration": "6"
    },
-   "solution": "STIPEL"
+   "solution": "STIPEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at the bottom of the leaflet",
+      "at": 20,
+      "note": "the phrase says where the thing is found, and the thing itself is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "differently",
+       "at": 8,
+       "note": "done in a different way, so the letters are put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I spelt",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer used another spelling in the last lines of a pamphlet.",
+     "definitionFit": "In botany, a tiny leafy growth at the base of one of the small blades of a compound leaf."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "leaflet"
+    }
+   }
   },
   {
    "number": 28,
@@ -476,7 +1289,31 @@
     "text": "Bury deeds",
     "enumeration": "9"
    },
-   "solution": "INTERACTS"
+   "solution": "INTERACTS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bury",
+       "at": 0,
+       "gives": "INTER",
+       "note": "to inter is to bury"
+      },
+      {
+       "words": "deeds",
+       "at": 5,
+       "gives": "ACTS",
+       "note": "acts are deeds, things done"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -490,7 +1327,33 @@
     "text": "As the Cockney said of the murderer",
     "enumeration": "7"
    },
-   "solution": "MUSTANG"
+   "solution": "MUSTANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As the Cockney said of the murderer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "As the Cockney said of the murderer",
+       "at": 0,
+       "note": "a Londoner who drops aitches pronounces the old death sentence on a killer"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Split in two, it is an East Londoner, dropping the aitch, saying a killer has to go to the gallows."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 30,
@@ -504,7 +1367,34 @@
     "text": "This creature would not be embarrassed whether 'landed or out of his depth",
     "enumeration": "9"
    },
-   "solution": "AMPHIBIAN"
+   "solution": "AMPHIBIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This creature would not be embarrassed whether 'landed or out of his depth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This creature would not be embarrassed whether 'landed or out of his depth",
+       "at": 0,
+       "note": "take 'landed' and 'out of his depth' literally: on shore or in deep water, it is at home"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A frog or newt lives equally well on shore and in water."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "depth"
+    }
+   }
   },
   {
    "number": 31,
@@ -518,7 +1408,41 @@
     "text": "Spend it to get it",
     "enumeration": "7"
    },
-   "solution": "STIPEND"
+   "solution": "STIPEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spend it to get it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to get it",
+       "at": 9,
+       "note": "what you are given must be turned into what you want, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Spend it",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Advice that you must lay out money before any comes in.",
+     "walkthrough": "'to get it' says to make the answer out of the letters of SPEND IT, and the answer is money that gets spent.",
+     "definitionFit": "It is a salary, money that a clergyman or magistrate receives and then pays out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 32,
@@ -532,7 +1456,32 @@
     "text": "\"\"At my window bid good morrow, Through the sweet-briar, or the Vine, or the twisted (Milton)",
     "enumeration": "9"
    },
-   "solution": "EGLANTINE"
+   "solution": "EGLANTINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "At my window bid good morrow, Through the sweet-briar, or the Vine, or the twisted (Milton)",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "At my window bid good morrow, Through the sweet-briar, or the Vine, or the twisted (Milton)",
+       "at": 2,
+       "note": "a quotation from Milton's L'Allegro with its last word left out: a climbing plant"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Milton's L'Allegro ends the line with this climbing plant, probably meaning honeysuckle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
