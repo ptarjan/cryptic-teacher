@@ -46,6 +46,14 @@ def transpose(grid):
     return tuple("".join(r) for r in zip(*grid))
 
 
+def turned(grid, fill):
+    """The fill of the grid's transpose that `fill` is, {light: index}."""
+    sh, over = shape(tuple(grid)), shape(transpose(grid))
+    at = {(light[1], run[0]): fill[light] for light, run in zip(sh.lights, sh.cells)}
+    return {light: at["down" if light[1] == "across" else "across", run[0][::-1]]
+            for light, run in zip(over.lights, over.cells)}
+
+
 class Words:
     """The answers by length, and by the letter at each place of each length."""
 

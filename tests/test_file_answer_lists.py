@@ -38,7 +38,7 @@ def test_refusals():
     many = "more than one grid or fill takes the answers"
     # The transpose takes the same answers; a rival once held is enough.
     assert fal.place(WORDS, CLUES, fal.Grids({GRID: 9, TURNED: 1}))[2] == many
-    assert fal.place(WORDS, CLUES, fal.Grids({GRID: 9}, {TURNED}))[2] == many
+    assert fal.place(WORDS, CLUES, fal.Grids({GRID: 7}, {TURNED}))[2] == many
     # A grid seen once may be a misread scan.
     assert "fewer" in fal.place(WORDS, CLUES, fal.Grids({GRID: 1}))[2]
     assert "fewer" in fal.place(WORDS, CLUES, fal.Grids({GRID: 2}), leave_out=GRID)[2]
@@ -50,9 +50,66 @@ def test_refusals():
     assert fal.place(WORDS + ["NOP"], CLUES + ["x"], fal.Grids({GRID: 9}))[2] == none
 
 
+def test_habit():
+    # The paper prints one way round twenty times to the other's once.
+    way = lambda *a, **k: fal.place(WORDS, CLUES, fal.Grids(*a, **k))[0]
+    assert way({GRID: 40, TURNED: 2}) == GRID and way({GRID: 39, TURNED: 2}) is None
+    assert way({GRID: 9}, {TURNED}) == GRID
+    # In the years round the page, not before or since.
+    assert way({GRID: 40, TURNED: 40}, near=[fal.collections.Counter({GRID: 8})]) == GRID
+    assert way({GRID: 40, TURNED: 40}, near=[fal.collections.Counter({GRID: 7})]) is None
+    # Or on one day of the week; but not one way on it and the other overall.
+    count = fal.collections.Counter
+    assert way({GRID: 40, TURNED: 40}, near=[count({GRID: 30, TURNED: 30}), count({TURNED: 9})]) == TURNED
+    assert way({GRID: 40, TURNED: 40}, near=[count({GRID: 400, TURNED: 9}), count({TURNED: 9})]) is None
+    # The puzzle's own copy does not count.
+    assert fal.place(WORDS, CLUES, fal.Grids({GRID: 8, TURNED: 1}, near=[fal.collections.Counter({GRID: 8})]), leave_out=GRID)[2] == fal.MANY
+    # Clues that name lights only the other way has stop it.
+    turned = ["Like 3 down", "Not 3 down", *CLUES[2:]]
+    assert fal.place(WORDS, turned, fal.Grids({GRID: 40, TURNED: 2}))[2] == fal.MANY
+
+
+SQUARE = (".....", ".#.#.", ".....", ".#.#.", ".....")
+SQUARES = {(1, "across"): "ABCDE", (1, "down"): "AXFYK", (2, "down"): "CPHQM", (3, "down"): "EZJWO",
+           (4, "across"): "FGHIJ", (5, "across"): "KLMNO"}
+
+
+def test_grids_from_elsewhere():
+    none = "no held grid takes the answers"
+    was, fal.fc.SIZE = fal.fc.SIZE, 5
+    try:
+        # Another paper's grid, its transpose rivalling it unseen.
+        wide = lambda n, m=0: fal.Grids({}, wide=lambda: {GRID: n, TURNED: m} if m else {GRID: n})
+        grid, fill, why = fal.place(WORDS, CLUES, wide(20))
+        assert why is None and grid == GRID and put(fill) == TRUE, why
+        assert fal.place(WORDS, CLUES, wide(7))[2] == none
+        assert fal.place(WORDS, CLUES, wide(20, 2))[2] == none
+        # It backs a grid the paper printed once.
+        both = fal.Grids({GRID: 1}, wide=lambda: {GRID: 20})
+        assert fal.place(WORDS, CLUES, both)[0] == GRID
+        assert fal.place(WORDS, CLUES, fal.Grids({GRID: 1}, wide=lambda: {GRID: 8}), leave_out=GRID)[2] == none
+    finally:
+        fal.fc.SIZE = was
+
+
+def test_a_grid_built_from_the_answers():
+    words = list(SQUARES.values())
+    size, lights = fal.fc.SIZE, fal.LIGHTS
+    fal.fc.SIZE, fal.LIGHTS = 5, range(1, 9)
+    try:
+        # Which way is across the answers cannot say; numbers can.
+        assert fal.place(words, words, fal.Grids({}))[0] is None
+        known = {words.index(w): k for k, w in SQUARES.items() if w not in ("ABCDE", "CPHQM")}
+        grid, fill, why = fal.place(words, words, fal.Grids({}), known=known)
+        assert why is None and grid == SQUARE and {k: words[j] for k, j in fill.items()} == SQUARES, (grid, why)
+        assert fal.place(words[:-1] + ["KLMNX"], words, fal.Grids({}))[0] is None
+    finally:
+        fal.fc.SIZE, fal.LIGHTS = size, lights
+
+
 def test_references():
-    # A clue naming a light the one grid lacks refuses it; none ever chooses
-    # between two, since "1 down's tricky?" can be 1 down's own clue.
+    # A clue naming a light the one grid lacks and its transpose has refuses
+    # it; "1 down's tricky?" can be 1 down's own clue.
     grids = fal.Grids({GRID: 9})
     assert "names a light" in fal.place(WORDS, ["Like 3 down"] + CLUES[1:], grids)[2]
     assert fal.place(WORDS, ["Like 3 across"] + CLUES[1:], grids)[2] is None
