@@ -15,8 +15,54 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "29 entries, 52 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
+  "printed": {
+   "2-down": "CORSAGE",
+   "3-down": "SAFEGUARD",
+   "4-across": "BUNION",
+   "5-down": "UNRIG",
+   "6-down": "INITIAL",
+   "7-down": "NOISELESS",
+   "9-across": "PRAIRIE",
+   "10-down": "PILLORIES",
+   "11-across": "STRANGLING",
+   "12-across": "IDEA",
+   "13-across": "HYENA",
+   "13-down": "HORNBILLS",
+   "14-across": "LABELLED",
+   "15-down": "BILLIARDS",
+   "16-across": "CRUSADER",
+   "17-down": "SALVAGE",
+   "18-across": "LANES",
+   "19-down": "NEGROID",
+   "20-across": "ABEL",
+   "21-across": "EVENINGOUT",
+   "21-down": "EVENT",
+   "22-down": "USERS",
+   "23-across": "CLEARED",
+   "24-across": "TRIONES",
+   "25-across": "SHEATH",
+   "26-across": "ASIDES"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "EXCISE",
+    "sure": 98,
+    "flag": false
+   },
+   "8-across": {
+    "answer": "MIDRIFF",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +75,29 @@
    "clue": {
     "text": "Tax cut",
     "enumeration": "6"
+   },
+   "solution": "EXCISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tax",
+      "at": 0,
+      "meaning": "a duty charged on goods such as alcohol and tobacco"
+     },
+     {
+      "text": "cut",
+      "at": 4,
+      "meaning": "to remove with a blade, as a surgeon does"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two words read as one phrase, a reduction in what we owe the state, but each defines the answer separately.",
+     "definitionFit": "Duty on goods made at home is one sense; as a verb the same word means to remove surgically."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cut"
+    }
    }
   },
   {
@@ -42,6 +111,41 @@
    "clue": {
     "text": "Female novelist and male poet to lie awkwardly together",
     "enumeration": "5"
+   },
+   "solution": "ELIOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Female novelist and male poet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "awkwardly together",
+       "at": 37,
+       "note": "awkwardly means clumsily, so the letters are put together in an ungainly new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to lie",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two writers share a bed without much comfort.",
+     "walkthrough": "One surname serves both writers: George, who was a woman despite the pen name, and T. S., the poet.",
+     "definitionFit": "George wrote Middlemarch and was a woman; T. S. wrote The Waste Land and was a man."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "lie"
+    }
    }
   },
   {
@@ -53,10 +157,51 @@
    },
    "length": 7,
    "clue": {
-    "text": "It may will and droop in the centre",
+    "text": "It may wilt and droop in the centre",
     "enumeration": "7"
    },
-   "solution": "CORSAGE"
+   "solution": "CORSAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may wilt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in means inside, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the centre",
+       "at": 25,
+       "gives": "CORE",
+       "note": "the core is the central part of something"
+      },
+      {
+       "words": "droop",
+       "at": 16,
+       "gives": "SAG",
+       "note": "to droop is to sag"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some flower or plant is flopping in the middle.",
+     "walkthrough": "'Wilt' and 'droop' look like one description, but the first belongs to the definition and the second supplies letters.",
+     "definitionFit": "A small bunch of flowers pinned to a dress fades and goes limp after a while."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "centre"
+    }
+   }
   },
   {
    "number": 3,
@@ -70,7 +215,41 @@
     "text": "Reliable watch to look after",
     "enumeration": "9"
    },
-   "solution": "SAFEGUARD"
+   "solution": "SAFEGUARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "look after",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Reliable",
+       "at": 0,
+       "gives": "SAFE",
+       "note": "a reliable or dependable choice is a safe one"
+      },
+      {
+       "words": "watch",
+       "at": 9,
+       "gives": "GUARD",
+       "note": "to watch over something is to guard it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dependable timepiece deserves good care.",
+     "walkthrough": "The surface has a timepiece; 'watch' is really keeping a lookout.",
+     "definitionFit": "To protect something from harm is to take care of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "watch"
+    }
+   }
   },
   {
    "number": 4,
@@ -84,7 +263,49 @@
     "text": "Footsore group of workers led by a blockhead",
     "enumeration": "6"
    },
-   "solution": "BUNION"
+   "solution": "BUNION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Footsore",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "led by",
+       "at": 26,
+       "note": "what leads goes in front, so the piece named later comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a blockhead",
+       "at": 33,
+       "gives": "B",
+       "note": "the head of the word 'block' is its first letter, B"
+      },
+      {
+       "words": "group of workers",
+       "at": 9,
+       "gives": "UNION",
+       "note": "a trade union is an organised body of workers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Weary marching workers are being led by an idiot.",
+     "walkthrough": "'Footsore' looks like an adjective, but split it into 'foot sore', a noun. 'Blockhead' also splits: the head of 'block'.",
+     "definitionFit": "It is a painful swelling at the base of the big toe, a sore on the foot."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Footsore"
+    }
+   }
   },
   {
    "number": 5,
@@ -98,7 +319,39 @@
     "text": "Dismantle a United Nations oil installation?",
     "enumeration": "5"
    },
-   "solution": "UNRIG"
+   "solution": "UNRIG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dismantle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a United Nations",
+       "at": 10,
+       "gives": "UN",
+       "note": "UN is the usual abbreviation for the United Nations"
+      },
+      {
+       "words": "oil installation",
+       "at": 27,
+       "gives": "RIG",
+       "note": "an oil rig is a drilling platform"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to take apart a drilling platform run by the UN.",
+     "definitionFit": "Taking down a ship's sails and ropes is stripping away its equipment."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -112,7 +365,34 @@
     "text": "The bee in one's bonnet?",
     "enumeration": "7"
    },
-   "solution": "INITIAL"
+   "solution": "INITIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The bee in one's bonnet?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The bee in one's bonnet?",
+       "at": 0,
+       "note": "not an obsession: 'bee' is the name of a letter, so ask what part that letter plays in the word 'bonnet'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A bee in one's bonnet is a fixed obsession; here 'bee' is the letter B, which starts the word 'bonnet'.",
+     "definitionFit": "The letter B, spelt 'bee', stands at the start of the word 'bonnet'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bee"
+    }
+   }
   },
   {
    "number": 7,
@@ -126,7 +406,41 @@
     "text": "Mum makes lionesses curious",
     "enumeration": "9"
    },
-   "solution": "NOISELESS"
+   "solution": "NOISELESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mum",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "curious",
+       "at": 20,
+       "note": "curious means odd or strange, so letters fall into an unfamiliar order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lionesses",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mother arouses the interest of some big cats.",
+     "walkthrough": "'Mum' looks like a mother, but it is the adjective in 'keep mum', say nothing. 'Curious' means strange.",
+     "definitionFit": "Someone keeping mum stays silent, making no sound."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Mum"
+    }
+   }
   },
   {
    "number": 8,
@@ -137,8 +451,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "Bodily destination' of a Berber's breakfast",
+    "text": "Bodily destination of a Berber's breakfast",
     "enumeration": "7"
+   },
+   "solution": "MIDRIFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bodily destination of a Berber's breakfast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bodily destination of a Berber's breakfast",
+       "at": 0,
+       "note": "where food ends up in the body, with a play on the name of a Berber people of northern Morocco: the breakfast goes to their middle"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Riffs (or Rifs) are a Berber people of Morocco, so breakfast ends up in the middle of one: 'mid Riff'.",
+     "definitionFit": "A meal goes down to the stomach area, the middle of the body, and the middle of a Riff tribesman is a pun on the word."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Berber's"
+    }
    }
   },
   {
@@ -153,7 +495,34 @@
     "text": "It was plain to early American settlers",
     "enumeration": "7"
    },
-   "solution": "PRAIRIE"
+   "solution": "PRAIRIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It was plain to early American settlers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It was plain to early American settlers",
+       "at": 0,
+       "note": "'plain' seems to mean obvious, but here it is a noun: a stretch of flat, open country"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Plain' is a noun for level land, not an adjective meaning clear.",
+     "definitionFit": "The settlers who pushed west crossed and farmed these vast flat grasslands."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "plain"
+    }
+   }
   },
   {
    "number": 10,
@@ -167,7 +536,34 @@
     "text": "They held people in ridicule",
     "enumeration": "9"
    },
-   "solution": "PILLORIES"
+   "solution": "PILLORIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They held people in ridicule",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They held people in ridicule",
+       "at": 0,
+       "note": "it sounds like scornful people, but the holding was physical: wooden frames that locked offenders up for public mockery"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Held' is literal: the frames gripped offenders by head and hands while crowds jeered.",
+     "definitionFit": "These wooden frames clamped wrongdoers by the neck and wrists in public, to be mocked."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "held"
+    }
+   }
   },
   {
    "number": 11,
@@ -181,7 +577,34 @@
     "text": "Taking another person's life in one's hands",
     "enumeration": "10"
    },
-   "solution": "STRANGLING"
+   "solution": "STRANGLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Taking another person's life in one's hands",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Taking another person's life in one's hands",
+       "at": 0,
+       "note": "the idiom suggests being responsible for someone's safety; read it literally, as killing with the hands"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Taking someone's life in your hands is usually to put them at risk; here the life really is taken, and by hand.",
+     "definitionFit": "Squeezing a victim's throat by hand kills them, so a life is literally taken manually."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Taking"
+    }
+   }
   },
   {
    "number": 12,
@@ -192,10 +615,48 @@
    },
    "length": 4,
    "clue": {
-    "text": "It is thought to be almost per-feet",
+    "text": "It is thought to be almost perfect",
     "enumeration": "4"
    },
-   "solution": "IDEA"
+   "solution": "IDEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is thought",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "almost",
+       "at": 20,
+       "note": "almost means not quite all, so the final letter is left off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "perfect",
+       "at": 27,
+       "gives": "IDEAL",
+       "note": "perfect means ideal, as good as can be"
+      },
+      {
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People reckon that something has hardly a flaw.",
+     "walkthrough": "'It is thought' reads as 'people believe', but here 'thought' is what the thing consists of. 'Almost' drops the L of IDEAL.",
+     "definitionFit": "A notion exists only in the mind, so it is a piece of thinking."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "thought"
+    }
+   }
   },
   {
    "number": 13,
@@ -209,7 +670,34 @@
     "text": "Laughing stock of Africa and Asia",
     "enumeration": "5"
    },
-   "solution": "HYENA"
+   "solution": "HYENA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Laughing stock of Africa and Asia",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Laughing stock of Africa and Asia",
+       "at": 0,
+       "note": "not a figure of fun: 'stock' is animals, and these make a noise like laughter"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A laughing stock is normally someone mocked; here the stock is wildlife and does the laughing itself.",
+     "definitionFit": "This scavenging beast of the two continents is famous for a call like human laughter."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stock"
+    }
+   }
   },
   {
    "number": 13,
@@ -223,7 +711,58 @@
     "text": "Birds not usually born in high places",
     "enumeration": "9"
    },
-   "solution": "HORNBILLS"
+   "solution": "HORNBILLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Birds",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in means inside, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "high places",
+       "at": 26,
+       "gives": "HILLS",
+       "note": "hills are raised ground"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "not usually",
+         "at": 6,
+         "note": "not in the usual way, so letters leave their normal order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "born",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some birds rarely hatch on mountains.",
+     "walkthrough": "'Not usually' rearranges BORN to ORNB, and 'in' puts that inside HILLS.",
+     "definitionFit": "They are tropical species with huge curved beaks, often topped by a casque."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "born"
+    }
+   }
   },
   {
    "number": 14,
@@ -237,7 +776,48 @@
     "text": "Identified the boy embracing the pretty girl",
     "enumeration": "8"
    },
-   "solution": "LABELLED"
+   "solution": "LABELLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Identified",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embracing",
+       "at": 19,
+       "note": "to embrace is to hold in one's arms, so one piece wraps round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the boy",
+       "at": 11,
+       "gives": "LAD",
+       "note": "a boy is a lad"
+      },
+      {
+       "words": "the pretty girl",
+       "at": 29,
+       "gives": "BELLE",
+       "note": "a belle is a beautiful young woman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone recognised the lad who was cuddling a beauty.",
+     "walkthrough": "The surface makes the boy the object of 'Identified', but the definition stops at that first word.",
+     "definitionFit": "Putting a name tag on something marks what it is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Identified"
+    }
+   }
   },
   {
    "number": 15,
@@ -251,7 +831,40 @@
     "text": "Game bird is all ruffled",
     "enumeration": "9"
    },
-   "solution": "BILLIARDS"
+   "solution": "BILLIARDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "ruffled",
+       "at": 17,
+       "note": "ruffled means disturbed out of its smooth order, so letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bird is all",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pheasant or grouse has its feathers in a mess.",
+     "walkthrough": "'Game bird' wants to be read together, as a pheasant; split it, and 'Game' alone is the definition.",
+     "definitionFit": "It is played on a table with cues and three balls."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Game"
+    }
+   }
   },
   {
    "number": 16,
@@ -265,7 +878,34 @@
     "text": "One engaged in a Red Cross operation?",
     "enumeration": "8"
    },
-   "solution": "CRUSADER"
+   "solution": "CRUSADER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One engaged in a Red Cross operation?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One engaged in a Red Cross operation?",
+       "at": 0,
+       "note": "it suggests an aid worker or surgeon, but the red cross is the emblem on a medieval soldier's tunic and the operation is military"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Red Cross is not the relief agency: Christian knights wore a red cross on white into their holy wars.",
+     "definitionFit": "Medieval Christian soldiers fought holy wars in the East under the sign of a red cross."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "operation"
+    }
+   }
   },
   {
    "number": 17,
@@ -279,7 +919,34 @@
     "text": "Such money is for saving",
     "enumeration": "7"
    },
-   "solution": "SALVAGE"
+   "solution": "SALVAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such money is for saving",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such money is for saving",
+       "at": 0,
+       "note": "not money put by in a bank: it is paid to those who have saved something, such as a ship or its cargo"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'For' means in return for: the payment rewards people who rescue a ship or cargo, rather than going into a savings account.",
+     "definitionFit": "A reward paid to those who rescue a ship or its cargo is called by this name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "saving"
+    }
+   }
   },
   {
    "number": 18,
@@ -293,7 +960,34 @@
     "text": "The ways of country folk",
     "enumeration": "5"
    },
-   "solution": "LANES"
+   "solution": "LANES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The ways of country folk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The ways of country folk",
+       "at": 0,
+       "note": "'ways' seems to mean habits and customs, but they are routes to walk or drive along"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Ways' are roads here, not customs.",
+     "definitionFit": "Narrow rural roads are the routes that villagers use."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ways"
+    }
+   }
   },
   {
    "number": 19,
@@ -307,7 +1001,40 @@
     "text": "Possibly ignored a racial description",
     "enumeration": "7"
    },
-   "solution": "NEGROID"
+   "solution": "NEGROID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a racial description",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Possibly",
+       "at": 0,
+       "note": "possibly suggests one arrangement the letters might take"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ignored",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone may have taken no notice of a label based on race.",
+     "walkthrough": "The answer is a dated term from old racial classification, now considered offensive.",
+     "definitionFit": "Obsolete anthropology used this term, now offensive, to classify people of African origin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ignored"
+    }
+   }
   },
   {
    "number": 20,
@@ -318,10 +1045,47 @@
    },
    "length": 4,
    "clue": {
-    "text": "Pronounced fit to be the first murder victims",
+    "text": "Pronounced fit to be the first murder victim",
     "enumeration": "4"
    },
-   "solution": "ABEL"
+   "solution": "ABEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the first murder victim",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ABEL",
+     "indicators": [
+      {
+       "text": "Pronounced",
+       "at": 0,
+       "note": "pronounced means spoken, so a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fit",
+       "at": 11,
+       "gives": "ABLE",
+       "note": "fit to do something means able to do it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is declared healthy enough to be the killer's opening target.",
+     "walkthrough": "'Pronounced' looks like 'declared', but it asks you to say ABLE and write down the name it sounds like.",
+     "definitionFit": "In Genesis, Cain kills his brother, the earliest killing in the Bible."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Pronounced"
+    }
+   }
   },
   {
    "number": 21,
@@ -341,7 +1105,30 @@
      }
     ]
    },
-   "solution": "EVENINGOUT"
+   "solution": "EVENINGOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Becoming uniform",
+      "at": 0,
+      "meaning": "turning level or regular, with differences smoothed away"
+     },
+     {
+      "text": "a social occasion",
+      "at": 21,
+      "meaning": "a night spent at a restaurant, theatre or party"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Becoming uniform' suggests a flattering outfit; instead 'becoming' is a verb, turning, and 'uniform' means regular.",
+     "definitionFit": "Differences that level off are becoming uniform; a night on the town is a social occasion."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "uniform"
+    }
+   }
   },
   {
    "number": 21,
@@ -355,7 +1142,41 @@
     "text": "An important occasion for an Eastern airway",
     "enumeration": "5"
    },
-   "solution": "EVENT"
+   "solution": "EVENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An important occasion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "an Eastern",
+       "at": 26,
+       "gives": "E",
+       "note": "E is the abbreviation for Eastern"
+      },
+      {
+       "words": "airway",
+       "at": 37,
+       "gives": "VENT",
+       "note": "a vent is an opening that lets air through"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is a big day for an airline from the Orient.",
+     "walkthrough": "'Airway' suggests an airline, but it is simply a passage for air.",
+     "definitionFit": "A noteworthy happening, such as a big match or wedding."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "airway"
+    }
+   }
   },
   {
    "number": 22,
@@ -369,7 +1190,40 @@
     "text": "They employ devious ruses",
     "enumeration": "5"
    },
-   "solution": "USERS"
+   "solution": "USERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They employ",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "devious",
+       "at": 12,
+       "note": "devious means straying from the direct path, so letters wander from their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ruses",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some crafty people resort to cunning tricks.",
+     "walkthrough": "'Devious ruses' looks like what they employ, but it is the wordplay.",
+     "definitionFit": "People who make use of something put it to work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "devious"
+    }
+   }
   },
   {
    "number": 23,
@@ -383,7 +1237,29 @@
     "text": "Brightened up when found not guilty",
     "enumeration": "7"
    },
-   "solution": "CLEARED"
+   "solution": "CLEARED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brightened up",
+      "at": 0,
+      "meaning": "what the weather did when the clouds went away"
+     },
+     {
+      "text": "found not guilty",
+      "at": 19,
+      "meaning": "acquitted of a charge by a court"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The surface has a defendant cheering up at the verdict; the first definition is really about the sky.",
+     "definitionFit": "Skies that lost their clouds brightened up; a defendant who was acquitted was found not guilty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Brightened"
+    }
+   }
   },
   {
    "number": 24,
@@ -397,7 +1273,41 @@
     "text": "Seven stars or three and three-quarters",
     "enumeration": "7"
    },
-   "solution": "TRIONES"
+   "solution": "TRIONES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seven stars",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "three",
+       "at": 15,
+       "gives": "TRIO",
+       "note": "a trio is a group of three"
+      },
+      {
+       "words": "three-quarters",
+       "at": 25,
+       "gives": "NES",
+       "note": "the quarters are compass points: north, east and south are three of them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rating or count is either seven stars or just under four.",
+     "walkthrough": "The 'quarters' are compass directions, N, E and S, so this is three of them rather than a fraction.",
+     "definitionFit": "It is an old name for the seven main stars of the Plough, or Big Dipper, in Ursa Major."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "three-quarters"
+    }
+   }
   },
   {
    "number": 25,
@@ -411,7 +1321,40 @@
     "text": "Has the wrong case",
     "enumeration": "6"
    },
-   "solution": "SHEATH"
+   "solution": "SHEATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "case",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wrong",
+       "at": 8,
+       "note": "wrong means not in the correct order, so letters need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Has the",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has picked up another traveller's luggage.",
+     "walkthrough": "'Wrong' seems to describe the case, but it applies to the two words before it.",
+     "definitionFit": "A close-fitting cover for a blade is a kind of case."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wrong"
+    }
+   }
   },
   {
    "number": 26,
@@ -425,7 +1368,40 @@
     "text": "Sadie's upset by such remarks",
     "enumeration": "6"
    },
-   "solution": "ASIDES"
+   "solution": "ASIDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "such remarks",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 8,
+       "note": "to upset something is to knock it into disorder, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sadie's",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sadie is hurt by the things people say.",
+     "walkthrough": "'Upset' looks like hurt feelings, but it is the anagram signal, and 'such' points to the remarks that the letters spell.",
+     "definitionFit": "Comments made under one's breath, or by an actor to the audience, are remarks of this sort."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   }
  ]
 }
