@@ -16,8 +16,59 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
+  "printed": {
+   "1-across": "SPRUCE",
+   "1-down": "STAGGER",
+   "2-down": "RETAINING",
+   "3-down": "CRUISE",
+   "4-across": "CLAPTRAP",
+   "5-down": "LOOP",
+   "6-down": "PROPERTY",
+   "7-down": "RIOJA",
+   "8-down": "PAYMENT",
+   "9-across": "ARTHUR",
+   "10-across": "MONOPOLY",
+   "11-down": "GINSENG",
+   "12-across": "GAINSAID",
+   "13-across": "DEBATE",
+   "16-across": "ASSORTMENT",
+   "17-down": "EPHEMERAL",
+   "18-down": "STUDIOUS",
+   "19-across": "RIGHTANGLE",
+   "19-down": "RESOLVE",
+   "21-down": "HUNDRED",
+   "22-down": "ESCORT",
+   "23-across": "STRIDE",
+   "25-across": "FRESHMAN",
+   "27-across": "LEFTOVER",
+   "29-across": "EVENSONG",
+   "30-across": "STOLID"
+  },
+  "looked": {
+   "14-down": {
+    "answer": "BOLLARD",
+    "sure": 93,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "RIFLE",
+    "sure": 98,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "POORER",
+    "sure": 93,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +82,30 @@
     "text": "Trim the Christmas tree",
     "enumeration": "6"
    },
-   "solution": "SPRUCE"
+   "solution": "SPRUCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trim",
+      "at": 0,
+      "meaning": "as an adjective: neat and smart in appearance"
+     },
+     {
+      "text": "the Christmas tree",
+      "at": 5,
+      "meaning": "the evergreen conifer often brought indoors in December"
+     }
+    ],
+    "explanation": {
+     "surface": "An instruction to decorate the tree for Christmas.",
+     "walkthrough": "'Trim' reads as a verb, hanging up baubles; it is the adjective meaning neat.",
+     "definitionFit": "Someone neat and smart is spruce, and the Norway conifer is the traditional festive evergreen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Trim"
+    }
+   }
   },
   {
    "number": 1,
@@ -45,7 +119,31 @@
     "text": "Rock and roll",
     "enumeration": "7"
    },
-   "solution": "STAGGER"
+   "solution": "STAGGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rock",
+      "at": 0,
+      "meaning": "to shake or shock, as bad news may do to someone"
+     },
+     {
+      "text": "roll",
+      "at": 9,
+      "meaning": "to walk with a swaying gait, as a drunk may do"
+     }
+    ],
+    "explanation": {
+     "surface": "The popular music of the 1950s.",
+     "walkthrough": "Split the name of the music in two: each half is a verb.",
+     "definitionFit": "News that rocks you staggers you, and a drunk who rolls along is staggering."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Rock"
+    }
+   }
   },
   {
    "number": 2,
@@ -59,7 +157,41 @@
     "text": "Keeping it in range, perhaps",
     "enumeration": "9"
    },
-   "solution": "RETAINING"
+   "solution": "RETAINING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Keeping",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 21,
+       "note": "perhaps hints at other possibilities, here other orders of the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it in range",
+       "at": 8,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Making sure a target stays near enough to hit.",
+     "walkthrough": "'perhaps' signals the anagram of IT IN RANGE; 'Keeping' is cut off from the phrase it seems to govern.",
+     "definitionFit": "To hold on to something is to keep it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "range"
+    }
+   }
   },
   {
    "number": 3,
@@ -73,7 +205,42 @@
     "text": "This form of cure is sometimes recommended by doctors",
     "enumeration": "6"
    },
-   "solution": "CRUISE"
+   "solution": "CRUISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This form of cure is sometimes recommended by doctors",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "form of",
+       "at": 5,
+       "note": "a form of something is another shape it can take, so the letters are reshaped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cure is",
+       "at": 13,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Doctors now and then prescribe a certain remedy.",
+     "walkthrough": "'form of' signals the anagram of CURE IS, and the whole sentence describes the result.",
+     "definitionFit": "A restful sea voyage was a traditional prescription for convalescents."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "form"
+    }
+   }
   },
   {
    "number": 4,
@@ -84,10 +251,44 @@
    },
    "length": 8,
    "clue": {
-    "text": "Applaud a catch? Nonsense.",
+    "text": "Applaud a catch? Nonsense!",
     "enumeration": "8"
    },
-   "solution": "CLAPTRAP"
+   "solution": "CLAPTRAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nonsense!",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Applaud",
+       "at": 0,
+       "gives": "CLAP",
+       "note": "to applaud is to clap"
+      },
+      {
+       "words": "a catch?",
+       "at": 8,
+       "gives": "TRAP",
+       "note": "a catch, in the sense of a hidden snag or snare, is a trap"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone scoffs at the idea of clapping a fielder's catch.",
+     "walkthrough": "The catch is a snare, not one taken by a cricketer.",
+     "definitionFit": "Both words dismiss talk as empty rubbish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "catch"
+    }
+   }
   },
   {
    "number": 5,
@@ -101,7 +302,49 @@
     "text": "Circle-line convenience takes a penny.",
     "enumeration": "4"
    },
-   "solution": "LOOP"
+   "solution": "LOOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Circle-line",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 24,
+       "note": "to take something is to acquire it, so one piece has another added"
+      }
+     ],
+     "parts": [
+      {
+       "words": "convenience",
+       "at": 12,
+       "gives": "LOO",
+       "note": "a public convenience is a lavatory, a loo in British slang"
+      },
+      {
+       "words": "a penny",
+       "at": 30,
+       "gives": "P",
+       "note": "p is the abbreviation for a penny in British money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A coin-operated lavatory on London's Circle line Underground.",
+     "walkthrough": "The Circle line is part of the London Underground, but here it is just a line that goes round. Public lavatories once cost a penny.",
+     "definitionFit": "A line that curves round to meet itself."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Circle-line"
+    }
+   }
   },
   {
    "number": 6,
@@ -115,7 +358,29 @@
     "text": "Quality land",
     "enumeration": "8"
    },
-   "solution": "PROPERTY"
+   "solution": "PROPERTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quality",
+      "at": 0,
+      "meaning": "a characteristic or attribute, as in what a substance can do"
+     },
+     {
+      "text": "land",
+      "at": 8,
+      "meaning": "real estate that someone owns"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Quality' seems to be an adjective praising the land; it is a noun meaning an attribute.",
+     "definitionFit": "A quality of a substance is one of its properties, and land is what an estate agent sells as property."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Quality"
+    }
+   }
   },
   {
    "number": 7,
@@ -126,10 +391,55 @@
    },
    "length": 5,
    "clue": {
-    "text": "Spanish wine jar -I smashed when empty",
+    "text": "Spanish wine jar I smashed when empty",
     "enumeration": "5"
    },
-   "solution": "RIOJA"
+   "solution": "RIOJA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spanish wine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "smashed",
+       "at": 19,
+       "note": "something smashed is broken up, so its letters fall in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "jar",
+       "at": 13,
+       "note": "taken as written"
+      },
+      {
+       "words": "I",
+       "at": 17,
+       "note": "taken as written"
+      },
+      {
+       "words": "empty",
+       "at": 32,
+       "gives": "O",
+       "note": "empty means nothing inside, and nothing is written as zero, O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody drains a jar of wine from Spain and then breaks it.",
+     "walkthrough": "The definition stops at 'wine', in the middle of the phrase 'wine jar'. 'smashed' signals the anagram of JAR, I and O.",
+     "definitionFit": "It is the wine of a northern region of Spain, best known for reds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "jar"
+    }
+   }
   },
   {
    "number": 8,
@@ -144,7 +454,41 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "PAYMENT"
+   "solution": "PAYMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "settlement",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "new",
+       "at": 9,
+       "note": "new suggests a fresh arrangement of the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "An empty",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A freshly built village where nobody lives yet.",
+     "walkthrough": "'new' signals the anagram of AN EMPTY. The settlement is of a bill, not a village.",
+     "definitionFit": "Settling a bill means handing over the money owed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "settlement"
+    }
+   }
   },
   {
    "number": 9,
@@ -158,7 +502,51 @@
     "text": "King for half a year and one short day",
     "enumeration": "6"
    },
-   "solution": "ARTHUR"
+   "solution": "ARTHUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "King",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "half a",
+         "at": 9,
+         "note": "only fifty per cent of what follows is wanted, so two of its four letters are kept"
+        }
+       ],
+       "parts": [
+        {
+         "words": "year",
+         "at": 16
+        }
+       ]
+      },
+      {
+       "words": "one short day",
+       "at": 25,
+       "gives": "THUR",
+       "note": "Thursday cut short, as a calendar abbreviates it, is Thur"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch reigns very briefly, for six months and a single winter's day.",
+     "walkthrough": "It is the second half of the word 'year' that is wanted, AR; the day is short because its name is abbreviated.",
+     "definitionFit": "The legendary British ruler of Camelot and the Round Table."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
+   }
   },
   {
    "number": 10,
@@ -172,7 +560,30 @@
     "text": "Exclusive command of the game",
     "enumeration": "8"
    },
-   "solution": "MONOPOLY"
+   "solution": "MONOPOLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exclusive command",
+      "at": 0,
+      "meaning": "sole control of something, such as a market with a single seller"
+     },
+     {
+      "text": "the game",
+      "at": 21,
+      "meaning": "the property-trading board game with its houses, hotels and jail"
+     }
+    ],
+    "explanation": {
+     "surface": "One team is completely in charge of the match.",
+     "walkthrough": "The game is a particular one, played on a board with dice.",
+     "definitionFit": "A sole supplier has exclusive control of a market, and the property board game takes its name from that."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "game"
+    }
+   }
   },
   {
    "number": 11,
@@ -186,7 +597,69 @@
     "text": "There's a tonic in eggs scrambled around mid-morning",
     "enumeration": "7"
    },
-   "solution": "GINSENG"
+   "solution": "GINSENG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There's a tonic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 34,
+       "note": "one piece goes on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "scrambled",
+         "at": 24,
+         "note": "scrambled means mixed up, so the letters are mixed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "in eggs",
+         "at": 16,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "mid",
+         "at": 41,
+         "note": "mid points to the centre, so only the central letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "morning",
+         "at": 45
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A late breakfast of eggs does you good.",
+     "walkthrough": "'scrambled' signals the anagram of IN EGGS, giving GINSEG, and 'around' wraps it about the N that 'mid' takes. The little word 'in' is part of the anagram.",
+     "definitionFit": "A root used in Chinese medicine as a pick-me-up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "scrambled"
+    }
+   }
   },
   {
    "number": 12,
@@ -200,7 +673,39 @@
     "text": "Obtains help, but it is disputed",
     "enumeration": "8"
    },
-   "solution": "GAINSAID"
+   "solution": "GAINSAID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "disputed",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Obtains",
+       "at": 0,
+       "gives": "GAINS",
+       "note": "to obtain something is to gain it, so obtains means gains"
+      },
+      {
+       "words": "help",
+       "at": 8,
+       "gives": "AID",
+       "note": "help is aid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody gets assistance, though others contest it.",
+     "definitionFit": "To gainsay is to contradict or deny, and this is its past form."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -214,7 +719,59 @@
     "text": "Be back in time for the discussion",
     "enumeration": "6"
    },
-   "solution": "DEBATE"
+   "solution": "DEBATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the discussion",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "one piece goes between the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "time",
+       "at": 11,
+       "gives": "DATE",
+       "note": "a time, as a point in the calendar, is a date"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 3,
+         "note": "back tells you to read something from its far end to its start"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Be",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to return before the talks begin.",
+     "walkthrough": "'in time' sounds like a phrase meaning punctually, but 'in' puts EB (BE turned by 'back') inside DATE.",
+     "definitionFit": "A formal discussion of opposing views, as in Parliament."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 14,
@@ -227,6 +784,34 @@
    "clue": {
     "text": "Post on ship or shore for sailors",
     "enumeration": "7"
+   },
+   "solution": "BOLLARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Post on ship or shore for sailors",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Post on ship or shore for sailors",
+       "at": 0,
+       "note": "the post is a stout upright that ropes are tied round, not a job or the mail"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A naval job, or letters, for seamen afloat or on land.",
+     "walkthrough": "'Post' suggests a position or the mail; it is a solid short pillar for mooring ropes.",
+     "definitionFit": "A short thick pillar on a quay or deck to which mooring ropes are fastened."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Post"
+    }
    }
   },
   {
@@ -240,6 +825,43 @@
    "clue": {
     "text": "Sound rule for bad weather",
     "enumeration": "4"
+   },
+   "solution": "RAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bad weather",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "RAIN",
+     "indicators": [
+      {
+       "text": "Sound",
+       "at": 0,
+       "note": "sound as a noise: a word is taken as the ear catches it, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rule",
+       "at": 6,
+       "gives": "REIGN",
+       "note": "to rule as a monarch does is to reign"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sensible guideline to follow when it is stormy.",
+     "walkthrough": "'Sound' looks like an adjective meaning sensible; it signals the homophone.",
+     "definitionFit": "Wet weather is the kind most people call bad."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sound"
+    }
    }
   },
   {
@@ -254,7 +876,29 @@
     "text": "Classification of chocolates?",
     "enumeration": "10"
    },
-   "solution": "ASSORTMENT"
+   "solution": "ASSORTMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Classification",
+      "at": 0,
+      "meaning": "the sorting of things into kinds or groups"
+     },
+     {
+      "text": "chocolates?",
+      "at": 18,
+      "meaning": "what a mixed box of sweets is called, with the question mark owning up to an example"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half points at the mixed box of chocolates sold under this name.",
+     "definitionFit": "To assort is to classify, and a mixed box of chocolates is sold as an assortment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Classification"
+    }
+   }
   },
   {
    "number": 17,
@@ -265,10 +909,38 @@
    },
    "length": 9,
    "clue": {
-    "text": "Describing insects with 18 wings of short span",
+    "text": "Describing insects with wings of short span",
     "enumeration": "9"
    },
-   "solution": "EPHEMERAL"
+   "solution": "EPHEMERAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Describing insects with wings of short span",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Describing insects with wings of short span",
+       "at": 0,
+       "note": "the short span is one of time, how long the creatures live, not a wingspan"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An entomologist describes bugs with small wings.",
+     "walkthrough": "'wings of short span' suggests a wingspan, but it is the life of insects such as mayflies that is short.",
+     "definitionFit": "Lasting only a day or so, like mayflies, whose scientific genus is Ephemera."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "span"
+    }
+   }
   },
   {
    "number": 18,
@@ -282,7 +954,48 @@
     "text": "Scanning the books for money owing on the horses",
     "enumeration": "8"
    },
-   "solution": "STUDIOUS"
+   "solution": "STUDIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scanning the books",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 35,
+       "note": "on shows that one piece is joined to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the horses",
+       "at": 38,
+       "gives": "STUD",
+       "note": "a stud is a set of horses kept for breeding or racing"
+      },
+      {
+       "words": "money owing",
+       "at": 23,
+       "gives": "IOUS",
+       "note": "promises to repay borrowed money are IOUs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gambler checks the accounts for racing debts.",
+     "walkthrough": "The books are not a bookmaker's; they are a scholar's. 'on' joins the debts to the horses.",
+     "definitionFit": "Someone forever reading books is given to study."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "books"
+    }
+   }
   },
   {
    "number": 19,
@@ -302,7 +1015,34 @@
      }
     ]
    },
-   "solution": "RIGHTANGLE"
+   "solution": "RIGHTANGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Corner at 90",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Corner at 90",
+       "at": 0,
+       "note": "90 is a number of degrees, not miles per hour or years"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like taking a bend at 90 miles an hour; the 90 is degrees and the corner is geometrical.",
+     "definitionFit": "The corner of a square measures ninety degrees."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "90"
+    }
+   }
   },
   {
    "number": 19,
@@ -316,7 +1056,30 @@
     "text": "Settle the will",
     "enumeration": "7"
    },
-   "solution": "RESOLVE"
+   "solution": "RESOLVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Settle",
+      "at": 0,
+      "meaning": "to sort out or decide, as with a dispute"
+     },
+     {
+      "text": "the will",
+      "at": 7,
+      "meaning": "determination, strength of purpose"
+     }
+    ],
+    "explanation": {
+     "surface": "Sort out a dead person's estate.",
+     "walkthrough": "The will is not a legal document but willpower.",
+     "definitionFit": "To settle a quarrel is to resolve it, and firm will is resolve."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "will"
+    }
+   }
   },
   {
    "number": 20,
@@ -329,6 +1092,52 @@
    "clue": {
     "text": "Has new aspiration to become a ruler",
     "enumeration": "4"
+   },
+   "solution": "SHAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a ruler",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 4,
+         "note": "new suggests a fresh arrangement of the letters beside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Has",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "aspiration",
+       "at": 8,
+       "gives": "H",
+       "note": "aspiration is the breathy sound made at the start of 'hat', written h"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody now dreams of ascending a throne.",
+     "walkthrough": "'new' turns HAS into SHA. The aspiration is the breathed letter of phonetics, not an ambition; 'to become' joins the wordplay to the definition.",
+     "definitionFit": "The title of the former monarchs of Iran."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "aspiration"
+    }
    }
   },
   {
@@ -340,10 +1149,38 @@
    },
    "length": 7,
    "clue": {
-    "text": "One needs a couple of rings 22 to get this number",
+    "text": "One needs a couple of rings to get this number",
     "enumeration": "7"
    },
-   "solution": "HUNDRED"
+   "solution": "HUNDRED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One needs a couple of rings to get this number",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One needs a couple of rings to get this number",
+       "at": 0,
+       "note": "one is the digit and the rings are round figures written after it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You must let the telephone ring twice to get through.",
+     "walkthrough": "It sounds like telephoning; but 'One' is the figure 1, and the rings are two noughts after it.",
+     "definitionFit": "Write 1 and then two noughts and you have 100."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rings"
+    }
+   }
   },
   {
    "number": 22,
@@ -357,7 +1194,29 @@
     "text": "Company car",
     "enumeration": "6"
    },
-   "solution": "ESCORT"
+   "solution": "ESCORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Company",
+      "at": 0,
+      "meaning": "a companion or someone who goes with you"
+     },
+     {
+      "text": "car",
+      "at": 8,
+      "meaning": "a Ford model, long one of Britain's best sellers"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "A company car is one an employer provides; split the phrase. The Ford model was among Britain's most familiar cars.",
+     "definitionFit": "Someone who keeps you company is an escort, and Ford sold a family car of that name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Company"
+    }
+   }
   },
   {
    "number": 23,
@@ -371,7 +1230,41 @@
     "text": "One way to travel is to walk",
     "enumeration": "6"
    },
-   "solution": "STRIDE"
+   "solution": "STRIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to walk",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One way",
+       "at": 0,
+       "gives": "ST",
+       "note": "a way is a street, abbreviated as in addresses"
+      },
+      {
+       "words": "to travel",
+       "at": 8,
+       "gives": "RIDE",
+       "note": "to travel on a horse or a bus is to ride"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Going on foot is one method of getting about.",
+     "walkthrough": "'One way to travel' reads as a single phrase; it splits into a street and a verb of travelling.",
+     "definitionFit": "It is walking with long, purposeful steps."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 24,
@@ -384,6 +1277,30 @@
    "clue": {
     "text": "Rob with a gun",
     "enumeration": "5"
+   },
+   "solution": "RIFLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rob",
+      "at": 0,
+      "meaning": "to ransack and steal, as a burglar does with drawers"
+     },
+     {
+      "text": "a gun",
+      "at": 9,
+      "meaning": "a firearm with a long grooved barrel"
+     }
+    ],
+    "explanation": {
+     "surface": "Carry out an armed hold-up.",
+     "walkthrough": "'with' just joins the two meanings, one a verb and one a noun.",
+     "definitionFit": "To ransack and steal from a place is to rifle it, and the long-barrelled firearm has the same name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "with"
+    }
    }
   },
   {
@@ -395,10 +1312,44 @@
    },
    "length": 8,
    "clue": {
-    "text": "Cheeky chappie at univer-. sit",
+    "text": "Cheeky chappie at university",
     "enumeration": "8"
    },
-   "solution": "FRESHMAN"
+   "solution": "FRESHMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at university",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cheeky",
+       "at": 0,
+       "gives": "FRESH",
+       "note": "a cheeky, impudent person is being fresh"
+      },
+      {
+       "words": "chappie",
+       "at": 7,
+       "gives": "MAN",
+       "note": "a chappie is a fellow, a man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A saucy young fellow is studying for a degree.",
+     "walkthrough": "The chappie gives letters and also colours the definition, which tells you where such a person is found.",
+     "definitionFit": "A first-year student, so someone newly arrived on campus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cheeky"
+    }
+   }
   },
   {
    "number": 26,
@@ -411,6 +1362,47 @@
    "clue": {
     "text": "A study about some fellow at college",
     "enumeration": "4"
+   },
+   "solution": "DEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "some fellow at college",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 8,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "study",
+       "at": 2,
+       "gives": "DEN",
+       "note": "a study, a private room for work, is a den"
+      },
+      {
+       "words": "A",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of research into a university academic.",
+     "walkthrough": "'about' looks like 'concerning', but it puts DEN round A.",
+     "definitionFit": "It is a senior fellow of a college, in charge of students' conduct."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -431,7 +1423,41 @@
      }
     ]
    },
-   "solution": "LEFTOVER"
+   "solution": "LEFTOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "surplus",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "not right",
+       "at": 5,
+       "gives": "LEFT",
+       "note": "the side that is not right is left"
+      },
+      {
+       "words": "more",
+       "at": 22,
+       "gives": "OVER",
+       "note": "more than a figure is over it, as in 'over fifty people'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A complaint that having yet more excess is unfair.",
+     "walkthrough": "'not right' sounds like a moral complaint; it is a direction.",
+     "definitionFit": "What remains unused after everyone has had enough."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 28,
@@ -444,6 +1470,31 @@
    "clue": {
     "text": "More unfortunate choice in the marriage ceremony",
     "enumeration": "6"
+   },
+   "solution": "POORER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More unfortunate",
+      "at": 0,
+      "meaning": "more to be pitied, as in 'the more wretched thing'"
+     },
+     {
+      "text": "choice in the marriage ceremony",
+      "at": 17,
+      "meaning": "one of the paired alternatives in the vows, the opposite of 'for richer'"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody has picked an even worse spouse at the altar.",
+     "walkthrough": "The choice is not a bride or groom: the wedding vows offer pairs of alternatives, one about money.",
+     "definitionFit": "The more pitiable soul is the poorer one, and couples vow to stay together 'for richer, for poorer'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "choice"
+    }
    }
   },
   {
@@ -458,7 +1509,51 @@
     "text": "Nevertheless, netting first and last service",
     "enumeration": "8"
    },
-   "solution": "EVENSONG"
+   "solution": "EVENSONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "service",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Nevertheless",
+       "at": 0,
+       "gives": "EVENSO",
+       "note": "nevertheless means even so"
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "first and last",
+         "at": 22,
+         "note": "only the opening and closing letters are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "netting",
+         "at": 14
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tennis player puts the opening and closing serves into the net.",
+     "walkthrough": "'service' suggests tennis, but it is a church service.",
+     "definitionFit": "It is the Church of England's evening prayer, often sung by a choir."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "service"
+    }
+   }
   },
   {
    "number": 30,
@@ -472,7 +1567,41 @@
     "text": "Dolt is exceptionally unmoved",
     "enumeration": "6"
    },
-   "solution": "STOLID"
+   "solution": "STOLID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unmoved",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "exceptionally",
+       "at": 8,
+       "note": "exceptionally means in an unusual way, so the letters come in an unusual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dolt is",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fool shows remarkably little emotion.",
+     "walkthrough": "'exceptionally' looks as if it strengthens 'unmoved', but it signals the anagram of DOLT IS.",
+     "definitionFit": "Someone who shows little feeling is impassive."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "exceptionally"
+    }
+   }
   }
  ]
 }
