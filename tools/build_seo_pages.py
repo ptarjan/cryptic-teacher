@@ -3932,7 +3932,8 @@ def assert_no_answer_links(path, text):
     small "answers" link beside it, and nothing more."""
     if path.suffix != ".html":
         return
-    reader = path.parent == ROOT / "showcase" or path.parent.parent == ROOT / "showcase"
+    reader = (path.parent in (ROOT / "showcase", ROOT / "setters")
+              or path.parent.parent in (ROOT / "showcase", ROOT / "setters", ROOT / "difficulty", ROOT / "enjoyment"))
     bad = [h for rows in ROW_LIST.findall(text) for h in ROW_LINK.findall(rows)
            if reader and "?p=" not in h or not reader and "?p=" in h]
     if path.name == "index.html" and (

@@ -54,7 +54,7 @@ def own_names(p):
 
 def groups(puzzles, own=own_names):
     """{slug: (display name, [puzzles])} for every setter with MIN_PUZZLES or
-    more. The display name is the spelling most puzzles use (ties: the longer,
+    more. The display name is the spelling most puzzles use (ties: not all capitals, the longer,
     then alphabetical). `own(p)` gives the paper names of p's series."""
     spell = collections.defaultdict(collections.Counter)
     mine = collections.defaultdict(list)
@@ -63,7 +63,7 @@ def groups(puzzles, own=own_names):
             s = slug(p["setter"])
             spell[s][clean(p["setter"])] += 1
             mine[s].append(p)
-    return {s: (min(spell[s], key=lambda n: (-spell[s][n], -len(n), n)), ps)
+    return {s: (min(spell[s], key=lambda n: (-spell[s][n], n.isupper(), -len(n), n)), ps)
             for s, ps in mine.items() if len(ps) >= MIN_PUZZLES}
 
 
