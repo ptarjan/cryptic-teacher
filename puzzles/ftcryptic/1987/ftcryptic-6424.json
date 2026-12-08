@@ -15,8 +15,81 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "32 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "DRAUGHTS",
+    "sure": 93,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "SLIPOVER",
+    "sure": 96,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "NEEDLEFUL",
+    "sure": 92,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "UPWARD",
+    "sure": 85,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "HUFF",
+    "sure": 95,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "NIGGLER",
+    "sure": 93,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "ALLTOLD",
+    "sure": 98,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "PENCIL",
+    "sure": 95,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "STAPLE",
+    "sure": 97,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "EXTRA",
+    "sure": 97,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "GROOMSMAN",
+    "sure": 97,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "MUMPS",
+    "sure": 95,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "MANNA",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +102,58 @@
    "clue": {
     "text": "Unusual tides at Land's End",
     "enumeration": "11"
+   },
+   "solution": "DESTINATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "End",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 14,
+       "note": "at means next to, so one part stands against another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Unusual",
+         "at": 0,
+         "note": "unusual means out of the ordinary, so letters depart from their normal order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tides",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "Land's",
+       "at": 17,
+       "gives": "NATION",
+       "note": "a land is a nation; the possessive adds no letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The sea is behaving strangely off the tip of Cornwall.",
+     "walkthrough": "Land's End, the south-western tip of England, has to be split: only 'End' is the definition. 'Unusual' turns TIDES into DESTI, set 'at' NATION.",
+     "definitionFit": "Where a journey finishes is its terminus, the place one is heading for."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "End"
+    }
    }
   },
   {
@@ -42,6 +167,30 @@
    "clue": {
     "text": "Game could be drawn",
     "enumeration": "8"
+   },
+   "solution": "DRAUGHTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Game",
+      "at": 0,
+      "meaning": "a board contest with twelve counters a side, called checkers in America"
+     },
+     {
+      "text": "could be drawn",
+      "at": 5,
+      "meaning": "quantities of beer pulled from a barrel"
+     }
+    ],
+    "explanation": {
+     "surface": "The match might end level.",
+     "walkthrough": "'Drawn' suggests a tied result, but it is beer drawn from a cask.",
+     "definitionFit": "It is the British name for checkers, and servings of beer drawn from the cask."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drawn"
+    }
    }
   },
   {
@@ -55,6 +204,29 @@
    "clue": {
     "text": "What you could do in icy conditions. Wear this?",
     "enumeration": "8"
+   },
+   "solution": "SLIPOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What you could do in icy conditions",
+      "at": 0,
+      "meaning": "lose your footing and fall, taken as two words"
+     },
+     {
+      "text": "Wear this?",
+      "at": 37,
+      "meaning": "a sleeveless pullover"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first half needs the letters split into two words; the second is the knitwear.",
+     "definitionFit": "On ice you may lose your footing; as one word it is a pullover."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -68,6 +240,38 @@
    "clue": {
     "text": "Is the lady coming out?",
     "enumeration": "5"
+   },
+   "solution": "ISSUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "coming out?",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Is",
+       "at": 0
+      },
+      {
+       "words": "the lady",
+       "at": 3,
+       "gives": "SUE",
+       "note": "Sue is a woman's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether a woman will be leaving the house.",
+     "definitionFit": "Both can be nouns for an emergence or outflow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Is"
+    }
    }
   },
   {
@@ -81,6 +285,41 @@
    "clue": {
     "text": "Plate so placed before a certain spoon?",
     "enumeration": "7"
+   },
+   "solution": "APOSTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "before a certain spoon?",
+      "at": 16,
+      "note": "names a word by what may follow it, rather than by meaning"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "placed",
+       "at": 9,
+       "note": "placed means set out in position, so letters are arranged afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Plate so",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The table is laid with the dish in front of one particular utensil.",
+     "walkthrough": "The definition asks for a word that goes before 'spoon': a traditional christening spoon has a saint on its handle. 'Placed' rearranges PLATE SO.",
+     "definitionFit": "Put in front of 'spoon', it names a silver christening gift with a figure of a disciple on the handle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Plate"
+    }
    }
   },
   {
@@ -100,6 +339,39 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "INDEPTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quite thorough",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could be",
+       "at": 11,
+       "note": "could be suggests another possible form, so letters may be recast"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ted in HP.",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ted, who works in hire purchase, may be rather painstaking.",
+     "walkthrough": "HP is hire purchase, the British term for buying by instalments, but only its letters count.",
+     "definitionFit": "A study of this sort is detailed and goes well below the surface."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -113,6 +385,34 @@
    "clue": {
     "text": "The eye has this in sufficiency",
     "enumeration": "9"
+   },
+   "solution": "NEEDLEFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The eye has this in sufficiency",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The eye has this in sufficiency",
+       "at": 0,
+       "note": "the eye is the hole in a sewing tool, and it takes just enough thread"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone can see quite enough.",
+     "walkthrough": "The 'eye' is not for seeing: it is the hole that takes a sewer's thread.",
+     "definitionFit": "It is the length of thread put through the eye for sewing at one time."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "eye"
+    }
    }
   },
   {
@@ -126,6 +426,45 @@
    "clue": {
     "text": "Old foreign coin is sharp when edge removed",
     "enumeration": "3"
+   },
+   "solution": "SOU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old foreign coin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "when edge removed",
+       "at": 26,
+       "note": "an edge is an outer limit, so a letter at one end is taken off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sharp",
+       "at": 20,
+       "gives": "SOUR",
+       "note": "a sharp taste is a sour one"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient piece of money is still keen-edged even when trimmed.",
+     "walkthrough": "'Sharp' suggests a blade because of 'edge', but it is a taste; 'when edge removed' takes off its final R.",
+     "definitionFit": "A low-value piece of French money, long out of use."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sharp"
+    }
    }
   },
   {
@@ -139,6 +478,65 @@
    "clue": {
     "text": "Farm product one having time delay in the Kent area?",
     "enumeration": "6"
+   },
+   "solution": "SILAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Farm product",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 35,
+       "note": "in shows that one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Kent area?",
+       "at": 38,
+       "gives": "SE",
+       "note": "Kent is a county in the south-east of England, SE"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "having",
+         "at": 17,
+         "note": "having means possessing, so one part is joined by the next"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one",
+         "at": 13,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "time delay",
+         "at": 24,
+         "gives": "LAG",
+         "note": "a lag is a delay in time"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crop from the fields is running late somewhere around Canterbury.",
+     "walkthrough": "Kent is a county in England's south-east, so it gives SE; 'in' puts I 'having' LAG inside.",
+     "definitionFit": "It is green fodder fermented and stored on farms for feeding cattle."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -152,6 +550,29 @@
    "clue": {
     "text": "On the rise from outlet to source",
     "enumeration": "6"
+   },
+   "solution": "UPWARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "On the rise",
+      "at": 0,
+      "meaning": "climbing or increasing"
+     },
+     {
+      "text": "from outlet to source",
+      "at": 12,
+      "meaning": "the direction of travel from a river's mouth to its spring, which is higher"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half pictures a river: its source lies higher than its mouth, so that journey is a climb.",
+     "definitionFit": "Something rising goes this way, as does a trip from a river's mouth to its spring."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outlet"
+    }
    }
   },
   {
@@ -165,6 +586,45 @@
    "clue": {
     "text": "Sign of tooth decay without crown",
     "enumeration": "5"
+   },
+   "solution": "ARIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sign",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without crown",
+       "at": 20,
+       "note": "a crown sits on top, so the leading letter is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tooth decay",
+       "at": 8,
+       "gives": "CARIES",
+       "note": "caries is the dental term for decay"
+      },
+      {
+       "gives": "C"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dental patient's tooth is visibly rotting and has no crown fitted.",
+     "walkthrough": "The dental talk hides a zodiac sign; 'without crown' removes the first letter, C.",
+     "definitionFit": "The Ram is one of the twelve signs of the zodiac."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sign"
+    }
    }
   },
   {
@@ -178,6 +638,43 @@
    "clue": {
     "text": "He's a strange chap yet in some order",
     "enumeration": "9"
+   },
+   "solution": "ODDFELLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in some order",
+      "at": 24,
+      "note": "describes a member of a particular brotherhood, the noun being understood from 'He's'"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "strange",
+       "at": 7,
+       "gives": "ODD",
+       "note": "strange means odd"
+      },
+      {
+       "words": "chap",
+       "at": 15,
+       "gives": "FELLOW",
+       "note": "a chap is a fellow"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A peculiar man nevertheless keeps himself fairly tidy.",
+     "walkthrough": "'Order' is not tidiness but a fraternal society, the Independent Order of Oddfellows.",
+     "definitionFit": "The Oddfellows are a fraternal order, so a member belongs to one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "order"
+    }
    }
   },
   {
@@ -191,6 +688,43 @@
    "clue": {
     "text": "Bird's contribution to flight seen in March?",
     "enumeration": "9"
+   },
+   "solution": "GOOSESTEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "seen in March?",
+      "at": 30,
+      "note": "tells where the thing is found, on parade, rather than naming it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bird's",
+       "at": 0,
+       "gives": "GOOSE",
+       "note": "a goose is a bird; the possessive adds no letter"
+      },
+      {
+       "words": "contribution to flight",
+       "at": 7,
+       "gives": "STEP",
+       "note": "a flight of stairs is made up of steps"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something a bird adds to flying can be spotted in early spring.",
+     "walkthrough": "'Flight' is a staircase, and 'March' is soldiers marching, its capital letter there to suggest the month.",
+     "definitionFit": "It is the stiff-legged pace of soldiers on parade, so it turns up in marching."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "March"
+    }
    }
   },
   {
@@ -204,6 +738,56 @@
    "clue": {
     "text": "Gerald endlessly brewing beer",
     "enumeration": "5"
+   },
+   "solution": "LAGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "beer",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "brewing",
+       "at": 17,
+       "note": "brewing stirs and ferments a mixture, so letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endlessly",
+         "at": 7,
+         "note": "endlessly means without an end, so the final letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Gerald",
+         "at": 0,
+         "note": "the name as written"
+        },
+        {
+         "gives": "D"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gerald never stops making ale at home.",
+     "walkthrough": "'Endlessly' cuts Gerald to GERAL, which 'brewing' then rearranges.",
+     "definitionFit": "A light, pale kind of beer, matured in cold storage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "endlessly"
+    }
    }
   },
   {
@@ -217,6 +801,48 @@
    "clue": {
     "text": "Quiver a lot in voice",
     "enumeration": "7"
+   },
+   "solution": "TREMBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quiver",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in shows that one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "voice",
+       "at": 16,
+       "gives": "TREBLE",
+       "note": "a treble is a high singing voice"
+      },
+      {
+       "words": "a lot",
+       "at": 7,
+       "gives": "M",
+       "note": "M is the Roman numeral for 1,000, a large number"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's speech wobbles a great deal.",
+     "walkthrough": "'Quiver a lot in voice' tempts you towards a musical TREMOLO, but 'a lot' is a number, M, put 'in' a singer's range.",
+     "definitionFit": "Both verbs mean to shake slightly, as with fear or cold."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lot"
+    }
    }
   },
   {
@@ -230,6 +856,60 @@
    "clue": {
     "text": "Inflated weapon, a short piece of explosive",
     "enumeration": "9"
+   },
+   "solution": "BOMBASTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inflated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "weapon",
+       "at": 9,
+       "gives": "BOMB",
+       "note": "a bomb is a weapon"
+      },
+      {
+       "words": "a",
+       "at": 17
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "short",
+         "at": 19,
+         "note": "short means lacking length, so the final letter is cut off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "piece of explosive",
+         "at": 25,
+         "gives": "STICK",
+         "note": "dynamite comes in sticks"
+        },
+        {
+         "gives": "K"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a blown-up weapon and a stubby bit of dynamite.",
+     "walkthrough": "'Inflated' describes language, not the weapon; 'short' takes the K off STICK.",
+     "definitionFit": "Pompous, puffed-up language is inflated in the figurative sense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Inflated"
+    }
    }
   },
   {
@@ -243,6 +923,34 @@
    "clue": {
     "text": "Blow in 1 down?",
     "enumeration": "4"
+   },
+   "solution": "HUFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blow in 1 down?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Blow in 1 down?",
+       "at": 0,
+       "note": "in the board game at 1 down, to blow a piece is to remove it because its owner failed to make a capture"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is puffing or striking during whatever 1 down is.",
+     "walkthrough": "'Blow' has a special sense in the board game at 1 down: taking an opponent's piece as a penalty for a missed capture. The same term also means to puff.",
+     "definitionFit": "In the board game, it is the other name for blowing, the penalty of removing a piece that missed a capture."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Blow"
+    }
    }
   },
   {
@@ -256,6 +964,41 @@
    "clue": {
     "text": "Member of unit to order round",
     "enumeration": "8"
+   },
+   "solution": "COMMANDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Member of unit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to order",
+       "at": 15,
+       "gives": "COMMAND",
+       "note": "to order is to command"
+      },
+      {
+       "words": "round",
+       "at": 24,
+       "gives": "O",
+       "note": "O is a round letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier is there to be bossed about.",
+     "walkthrough": "'Order round' reads as one phrase, to boss about, but the round is the letter O.",
+     "definitionFit": "A soldier belonging to a special raiding unit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -269,6 +1012,47 @@
    "clue": {
     "text": "The mammal in the gallery by the garden",
     "enumeration": "8"
+   },
+   "solution": "EDENTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mammal",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 26,
+       "note": "by means beside, so one part is set next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the garden",
+       "at": 29,
+       "gives": "EDEN",
+       "note": "Eden is the Bible's garden"
+      },
+      {
+       "words": "the gallery",
+       "at": 14,
+       "gives": "TATE",
+       "note": "the Tate is an art gallery in London"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A creature is on show in an exhibition space beside the lawn.",
+     "walkthrough": "The Tate is a London art gallery; 'by' sets it next to the garden, EDEN, which comes first.",
+     "definitionFit": "Sloths, anteaters and armadillos belong to this order of animals with few or no teeth."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -282,6 +1066,58 @@
    "clue": {
     "text": "Sign of Middle English in back number",
     "enumeration": "4"
+   },
+   "solution": "OMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sign",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in shows that one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 26,
+         "note": "back means going backwards, so letters are read from the other end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "number",
+         "at": 31,
+         "gives": "NO"
+        }
+       ]
+      },
+      {
+       "words": "Middle English",
+       "at": 8,
+       "gives": "ME"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old issue of a journal shows evidence of Chaucer's language.",
+     "walkthrough": "A 'back number' is an old magazine issue, but here 'back' turns NO into ON, with ME put 'in'.",
+     "definitionFit": "Each is a portent, something that foretells the future."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
    }
   },
   {
@@ -295,6 +1131,34 @@
    "clue": {
     "text": "He enjoys beef",
     "enumeration": "7"
+   },
+   "solution": "NIGGLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He enjoys beef",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He enjoys beef",
+       "at": 0,
+       "note": "to beef is to complain, so this man likes finding fault"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Beef' is not meat but slang for complaining.",
+     "definitionFit": "A petty fault-finder likes nothing better than to complain, or beef."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "beef"
+    }
    }
   },
   {
@@ -314,6 +1178,28 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ALLTOLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nothing more to say",
+      "at": 0,
+      "meaning": "the whole story has been related, so no words remain"
+     },
+     {
+      "text": "considering everything",
+      "at": 21,
+      "meaning": "taking the whole lot into account, as in a final sum"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first half takes the phrase literally, the second as the usual idiom.",
+     "definitionFit": "If everything has been related there is nothing left to say; as an idiom the phrase means in total."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -327,6 +1213,61 @@
    "clue": {
     "text": "Almost local, yet odd, attendant",
     "enumeration": "7"
+   },
+   "solution": "ACOLYTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "attendant",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "odd",
+       "at": 18,
+       "note": "odd means strange or irregular, so letters fall in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Almost",
+         "at": 0,
+         "note": "almost means not quite complete, so the last letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "local",
+         "at": 7,
+         "note": "the word as written"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      },
+      {
+       "words": "yet",
+       "at": 14,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A peculiar helper comes from just outside the neighbourhood.",
+     "walkthrough": "'Almost' leaves LOCA, and 'odd' rearranges that with YET.",
+     "definitionFit": "A person who assists a priest at a service, or any follower."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "yet"
+    }
    }
   },
   {
@@ -340,6 +1281,34 @@
    "clue": {
     "text": "Writer, but might be seen drawing",
     "enumeration": "6"
+   },
+   "solution": "PENCIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Writer, but might be seen drawing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Writer, but might be seen drawing",
+       "at": 0,
+       "note": "the writer is an implement, not an author, and it serves an artist too"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author is sometimes caught sketching.",
+     "walkthrough": "The 'writer' is not a person but the implement in the hand, used for sketches as well as words.",
+     "definitionFit": "This implement with a graphite core serves for both words and sketches."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Writer"
+    }
    }
   },
   {
@@ -353,6 +1322,28 @@
    "clue": {
     "text": "Fastener of some importance",
     "enumeration": "6"
+   },
+   "solution": "STAPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fastener",
+      "at": 0,
+      "meaning": "a bent piece of wire that holds papers together"
+     },
+     {
+      "text": "of some importance",
+      "at": 9,
+      "meaning": "principal or basic, as of a country's main food"
+     }
+    ],
+    "explanation": {
+     "surface": "A clip or button matters quite a lot.",
+     "definitionFit": "It is a wire that holds papers together, and an adjective for a main food or product."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -366,6 +1357,30 @@
    "clue": {
     "text": "Temporary performer not part of hit",
     "enumeration": "5"
+   },
+   "solution": "EXTRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Temporary performer",
+      "at": 0,
+      "meaning": "someone hired briefly to fill out a film's crowd scenes"
+     },
+     {
+      "text": "not part of hit",
+      "at": 20,
+      "meaning": "in cricket, a run scored without the bat striking the ball"
+     }
+    ],
+    "explanation": {
+     "surface": "A stand-in actor was left out of a successful show.",
+     "walkthrough": "'Hit' looks like a successful show, but it is a cricket stroke: runs such as byes and wides do not come off the bat.",
+     "definitionFit": "A film hires one for crowd scenes; in cricket it is a run not made by hitting the ball."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hit"
+    }
    }
   },
   {
@@ -379,6 +1394,35 @@
    "clue": {
     "text": "He's not a stable chap at the wedding!",
     "enumeration": "9"
+   },
+   "solution": "GROOMSMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's not a stable chap at the wedding!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He's not a stable chap at the wedding!",
+       "at": 0,
+       "note": "a man who tends horses shares a title with the man getting married; this one attends the latter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unsteady man is causing concern at the marriage service.",
+     "walkthrough": "'Stable' is where horses live, not steady: the man's title sounds like a horse attendant's, but he serves at a marriage.",
+     "definitionFit": "He is a male attendant at a marriage, and has nothing to do with horses."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stable"
+    }
    }
   },
   {
@@ -392,6 +1436,35 @@
    "clue": {
     "text": "Complaint that could be childish",
     "enumeration": "5"
+   },
+   "solution": "MUMPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Complaint that could be childish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Complaint that could be childish",
+       "at": 0,
+       "note": "the complaint is an illness, and childish means mainly caught by the young"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is grumbling in a rather immature way.",
+     "walkthrough": "'Complaint' is an illness rather than a grumble, and 'childish' means suffered by children.",
+     "definitionFit": "It is an infectious illness with swollen glands, usually caught by the young."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "childish"
+    }
    }
   },
   {
@@ -405,6 +1478,46 @@
    "clue": {
     "text": "Surpass one mark in excellent manner",
     "enumeration": "9"
+   },
+   "solution": "CAPITALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in excellent manner",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Surpass",
+       "at": 0,
+       "gives": "CAP",
+       "note": "to cap something is to better it"
+      },
+      {
+       "words": "one",
+       "at": 8,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "mark",
+       "at": 12,
+       "gives": "TALLY",
+       "note": "a tally is a mark made in keeping count"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student beats a particular exam score splendidly.",
+     "definitionFit": "The adverb means splendidly, from the old-fashioned exclamation of approval 'Capital!'"
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mark"
+    }
    }
   },
   {
@@ -418,6 +1531,34 @@
    "clue": {
     "text": "Some were maintained by it in the old book",
     "enumeration": "5"
+   },
+   "solution": "MANNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some were maintained by it in the old book",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Some were maintained by it in the old book",
+       "at": 0,
+       "note": "the old book is the Old Testament, and maintained means kept alive with food"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain people's upkeep is recorded in an aged ledger.",
+     "walkthrough": "The 'old book' is the Old Testament: in Exodus the Israelites were fed in the wilderness.",
+     "definitionFit": "It is the food from heaven that sustained the Israelites in the Old Testament."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "maintained"
+    }
    }
   },
   {
@@ -431,6 +1572,42 @@
    "clue": {
     "text": "Slippery customer returns in general",
     "enumeration": "3"
+   },
+   "solution": "LEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "general",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returns",
+       "at": 18,
+       "note": "returns means goes back, so letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Slippery customer",
+       "at": 0,
+       "gives": "EEL",
+       "note": "an eel is a proverbially slippery creature"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shifty shopper usually comes back.",
+     "walkthrough": "'In general' reads as 'usually', but it is a military man; 'returns' turns EEL round.",
+     "definitionFit": "Robert E. Lee was the Confederate commander in the American Civil War."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "general"
+    }
    }
   },
   {
@@ -450,6 +1627,48 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "CORNERSTONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of prime importance",
+      "at": 44,
+      "note": "a describing phrase standing for a noun: the thing on which all else rests"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Awkward situations",
+       "at": 0,
+       "gives": "CORNERS",
+       "note": "corners are tight spots, as in being driven into one"
+      },
+      {
+       "words": "near",
+       "at": 19,
+       "gives": "TO",
+       "note": "to can mean near or close, as in pulling a door to"
+      },
+      {
+       "words": "North East",
+       "at": 24,
+       "gives": "NE",
+       "note": "NE is the compass abbreviation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Trouble brewing around Tyneside may matter a great deal.",
+     "walkthrough": "'Near' looks like a placing word, but it supplies TO in the sense of nearly shut.",
+     "definitionFit": "Figuratively it is the indispensable part on which everything else is built."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "near"
+    }
    }
   }
  ]
