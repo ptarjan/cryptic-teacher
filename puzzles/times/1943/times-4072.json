@@ -15,8 +15,51 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "30 entries, 56 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
+  "printed": {
+   "1-across": "PERIWIG",
+   "2-down": "RABBI",
+   "3-down": "WITCHCRAFT",
+   "5-across": "FABLES",
+   "5-down": "FLURRY",
+   "6-down": "BEVY",
+   "7-down": "EXCALIBUR",
+   "8-down": "BLACKBEETLES",
+   "9-down": "TINNEDSALMON",
+   "10-across": "EQUIVOCAL",
+   "11-across": "NEIGHBOURS",
+   "12-across": "ALEC",
+   "13-down": "BURGLARIES",
+   "14-across": "ENTHRALS",
+   "15-down": "TERMAGANT",
+   "16-across": "HUBBUB",
+   "17-down": "DENOUNCE",
+   "18-across": "STRIFE",
+   "19-across": "KEDGEREE",
+   "20-down": "PORTIA",
+   "21-across": "LOAN",
+   "22-across": "COROMANDEL",
+   "23-down": "DELTA",
+   "24-down": "AGOG",
+   "25-across": "ORANGUTAN",
+   "26-across": "ISLES",
+   "27-across": "STIGMA",
+   "28-across": "ECSTASY"
+  },
+  "looked": {
+   "9-across": {
+    "answer": "TOBIT",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -27,10 +70,47 @@
    },
    "length": 7,
    "clue": {
-    "text": "Artificial'elf-locks ?",
+    "text": "Artificial elf-locks ?",
     "enumeration": "7"
    },
-   "solution": "PERIWIG"
+   "solution": "PERIWIG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Artificial elf-locks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "elf",
+       "at": 11,
+       "gives": "PERI",
+       "note": "a fairy of Persian legend, a near relation of the elf"
+      },
+      {
+       "words": "locks",
+       "at": 15,
+       "gives": "WIG",
+       "note": "a head of false hair, since the locks here are artificial"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone has tangled fairy hair that is not their own.",
+     "walkthrough": "Elf-locks are tangled hair; split the word and the elf and the artificial locks each give a part.",
+     "definitionFit": "It is an old name for a head of false hair, so its locks are artificial."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "elf-locks"
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +124,40 @@
     "text": "Not quite so large as a cony",
     "enumeration": "5"
    },
-   "solution": "RABBI"
+   "solution": "RABBI",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Not quite so large as",
+       "at": 0,
+       "note": "something not quite so large falls slightly short, so a final letter is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a cony",
+       "at": 22,
+       "gives": "RABBIT",
+       "note": "cony is an old word for a rabbit"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small animal is being measured against a bigger one.",
+     "walkthrough": "The clue never defines the Jewish teacher: 'Not quite so large as' trims the last letter, T, from RABBIT."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "large"
+    }
+   }
   },
   {
    "number": 3,
@@ -58,7 +171,36 @@
     "text": "The art of charming old ladies",
     "enumeration": "10"
    },
-   "solution": "WITCHCRAFT"
+   "solution": "WITCHCRAFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The art of charming old ladies",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The art of charming old ladies",
+       "at": 0,
+       "note": "'charming' is not an adjective or flirtation: the old ladies are the ones casting the charms"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A smooth talker knows how to win over elderly women.",
+     "walkthrough": "It seems the old ladies are being charmed; in fact they are the ones who do the charming, with spells.",
+     "definitionFit": "Traditional crones with broomsticks practise magic, casting charms as their craft."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "charming"
+    }
+   }
   },
   {
    "number": 4,
@@ -71,6 +213,11 @@
    "clue": {
     "text": "Beer long in France",
     "enumeration": "8"
+   },
+   "solution": "GRENOBLE",
+   "annotationWithheld": {
+    "why": "Beer long in France: an anagram of Beer long with no anagram indicator; the only other words, in France, are the definition, so they would have to do two jobs",
+    "clue": "Beer long in France"
    }
   },
   {
@@ -85,7 +232,34 @@
     "text": "They improve, of course, in the telling",
     "enumeration": "6"
    },
-   "solution": "FABLES"
+   "solution": "FABLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They improve, of course, in the telling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They improve, of course, in the telling",
+       "at": 0,
+       "note": "'improve' here also means to make the listener morally better, as stories with a lesson do"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Stories such as Aesop's carry a moral meant to improve the hearer, and tales grow better when retold."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "improve"
+    }
+   }
   },
   {
    "number": 5,
@@ -99,7 +273,32 @@
     "text": "Agitation",
     "enumeration": "6"
    },
-   "solution": "FLURRY"
+   "solution": "FLURRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Agitation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Agitation",
+       "at": 0,
+       "note": "a straight definition: a burst of nervous bustle"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both words describe a sudden state of nervous commotion."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -113,7 +312,34 @@
     "text": "Gaggle of girls",
     "enumeration": "4"
    },
-   "solution": "BEVY"
+   "solution": "BEVY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gaggle of girls",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gaggle of girls",
+       "at": 0,
+       "note": "a gaggle is properly a flock of geese; this asks for the collective noun used of young women"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Noisy young women cluster together like geese.",
+     "definitionFit": "It is the traditional collective noun for a company of young women, as gaggle is for geese."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Gaggle"
+    }
+   }
   },
   {
    "number": 7,
@@ -127,7 +353,35 @@
     "text": "Brand which was not plucked from the burning",
     "enumeration": "9"
    },
-   "solution": "EXCALIBUR"
+   "solution": "EXCALIBUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brand which was not plucked from the burning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Brand which was not plucked from the burning",
+       "at": 0,
+       "note": "a 'brand' is a burning stick, but in poetry also a sword; this famous one was drawn from somewhere other than a fire"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'A brand plucked from the burning' is a biblical phrase for a rescued sinner; here 'brand' is the poetic word for a sword.",
+     "definitionFit": "King Arthur's sword came from a stone or a lake rather than a fire, and Tennyson calls it a brand."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Brand"
+    }
+   }
   },
   {
    "number": 8,
@@ -138,10 +392,38 @@
    },
    "length": 12,
    "clue": {
-    "text": "Evidently not, yellow hammers",
+    "text": "Evidently not yellow hammers",
     "enumeration": "12"
    },
-   "solution": "BLACKBEETLES"
+   "solution": "BLACKBEETLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Evidently not yellow hammers",
+      "at": 0,
+      "note": "yellowhammers are birds; split the word, find another colour, and use an old name for heavy mallets"
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Evidently not yellow hammers",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A yellowhammer is a British bunting. A beetle is also a heavy mallet, so hammers of another colour give the name of cockroaches.",
+     "definitionFit": "A beetle is a heavy mallet, so the insects' name suggests hammers that are dark in colour and not yellow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hammers"
+    }
+   }
   },
   {
    "number": 9,
@@ -154,6 +436,32 @@
    "clue": {
     "text": "An apocryphal book",
     "enumeration": "5"
+   },
+   "solution": "TOBIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An apocryphal book",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An apocryphal book",
+       "at": 0,
+       "note": "one of the books of the Apocrypha, left out of the Hebrew Bible"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the story in the Apocrypha of a pious Israelite and his son's journey with an angel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -174,7 +482,35 @@
      }
     ]
    },
-   "solution": "TINNEDSALMON"
+   "solution": "TINNEDSALMON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It provides another opening for the housewife",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It provides another opening for the housewife",
+       "at": 0,
+       "note": "'opening' is not a job or an opportunity but something done in the kitchen with a tool"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Opening' suggests a career opportunity; it is the job of getting into a can.",
+     "definitionFit": "The fish is sold in a can, which the cook must open, hence one more opening."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "opening"
+    }
+   }
   },
   {
    "number": 10,
@@ -188,7 +524,32 @@
     "text": "Oracular",
     "enumeration": "9"
    },
-   "solution": "EQUIVOCAL"
+   "solution": "EQUIVOCAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oracular",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Oracular",
+       "at": 0,
+       "note": "think of how ancient oracles spoke: in words that could be taken two ways"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Ancient oracles such as Delphi gave famously ambiguous replies, so their style had a double meaning."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -202,7 +563,41 @@
     "text": "With enough ribs one can make them",
     "enumeration": "10"
    },
-   "solution": "NEIGHBOURS"
+   "solution": "NEIGHBOURS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "With",
+       "at": 0,
+       "note": "introduces the ingredients from which something is to be made"
+      },
+      {
+       "text": "one can make them",
+       "at": 17,
+       "note": "to make something from given material is to rework it, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "enough ribs",
+       "at": 5,
+       "note": "these ten letters are the raw material"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Like Adam's Eve, a whole set of people can be created from spare ribs.",
+     "walkthrough": "'With' and 'one can make them' mark an anagram of ENOUGH RIBS; nothing in the clue defines the people next door except 'them'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "ribs"
+    }
+   }
   },
   {
    "number": 12,
@@ -216,7 +611,35 @@
     "text": "Drink goes to his head",
     "enumeration": "4"
    },
-   "solution": "ALEC"
+   "solution": "ALEC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drink goes to his head",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Drink goes to his head",
+       "at": 0,
+       "note": "read literally: a word for a drink stands at the head, or start, of a man's name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The idiom for getting tipsy is taken literally: the name's first three letters are a beer.",
+     "definitionFit": "The man's name starts with ALE, so a drink is literally at its head."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "head"
+    }
+   }
   },
   {
    "number": 13,
@@ -227,10 +650,47 @@
    },
    "length": 10,
    "clue": {
-    "text": "Rural gibes may leave 'one at a loss",
+    "text": "Rural gibes may leave one at a loss",
     "enumeration": "10"
    },
-   "solution": "BURGLARIES"
+   "solution": "BURGLARIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "leave one at a loss",
+      "at": 16,
+      "note": "said of crimes that leave a victim poorer"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may",
+       "at": 12,
+       "note": "says what could become of something, so letters may take another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rural gibes",
+       "at": 0,
+       "note": "these ten letters are the raw material"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A country person's mockery can leave you stuck for a reply.",
+     "walkthrough": "'may' signals the anagram of RURAL GIBES, and 'at a loss' means out of pocket rather than baffled.",
+     "definitionFit": "Break-ins rob householders of their goods, so the victim is left with a loss."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "loss"
+    }
+   }
   },
   {
    "number": 14,
@@ -244,7 +704,32 @@
     "text": "Captivates",
     "enumeration": "8"
    },
-   "solution": "ENTHRALS"
+   "solution": "ENTHRALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Captivates",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Captivates",
+       "at": 0,
+       "note": "a straight definition: holds spellbound"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both verbs mean to hold someone spellbound, as if a slave or prisoner."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -258,7 +743,33 @@
     "text": "Scold",
     "enumeration": "9"
    },
-   "solution": "TERMAGANT"
+   "solution": "TERMAGANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scold",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Scold",
+       "at": 0,
+       "note": "a noun here: a bad-tempered, nagging person"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "As a noun, a scold is a quarrelsome, overbearing person, a shrew."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Scold"
+    }
+   }
   },
   {
    "number": 16,
@@ -272,7 +783,32 @@
     "text": "Onomatopoetic disturbance",
     "enumeration": "6"
    },
-   "solution": "HUBBUB"
+   "solution": "HUBBUB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Onomatopoetic disturbance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Onomatopoetic disturbance",
+       "at": 0,
+       "note": "a word for a noisy uproar that imitates the confused noise it names"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The word for a noisy uproar itself imitates the babble of a crowd."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -286,7 +822,42 @@
     "text": "Accuse a wild cat at home",
     "enumeration": "8"
    },
-   "solution": "DENOUNCE"
+   "solution": "DENOUNCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Accuse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "at home",
+       "at": 18,
+       "gives": "DEN",
+       "note": "where a wild animal lives"
+      },
+      {
+       "words": "a wild cat",
+       "at": 7,
+       "gives": "OUNCE",
+       "note": "ounce is an old name for the snow leopard"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone points the finger at an untamed domestic pet.",
+     "walkthrough": "The ounce is the snow leopard, and its home comes first in the answer.",
+     "definitionFit": "Both verbs mean to charge somebody publicly with wrongdoing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "home"
+    }
+   }
   },
   {
    "number": 18,
@@ -300,7 +871,34 @@
     "text": "A dramatic contention",
     "enumeration": "6"
    },
-   "solution": "STRIFE"
+   "solution": "STRIFE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A dramatic contention",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A dramatic contention",
+       "at": 0,
+       "note": "'contention' means conflict, and 'dramatic' points to the theatre: a play has this title"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It means conflict, and is the title of John Galsworthy's 1909 play about an industrial dispute."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dramatic"
+    }
+   }
   },
   {
    "number": 19,
@@ -314,7 +912,36 @@
     "text": "Suitable dish for an anchorite?",
     "enumeration": "8"
    },
-   "solution": "KEDGEREE"
+   "solution": "KEDGEREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suitable dish for an anchorite",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Suitable dish for an anchorite",
+       "at": 0,
+       "note": "look for an anchor at the start of 'anchorite'; a small kind of one begins the name of the dish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hermit's frugal supper is being planned.",
+     "walkthrough": "An anchorite is a hermit, but the clue plays on 'anchor': a kedge is a small anchor, and it starts this Anglo-Indian rice and fish dish.",
+     "definitionFit": "The rice and fish dish begins with KEDGE, a small anchor, so it suits an 'anchor-ite'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "anchorite"
+    }
+   }
   },
   {
    "number": 20,
@@ -328,7 +955,33 @@
     "text": "She would not countenance bloodshed",
     "enumeration": "6"
    },
-   "solution": "PORTIA"
+   "solution": "PORTIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She would not countenance bloodshed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She would not countenance bloodshed",
+       "at": 0,
+       "note": "think of a Shakespearean courtroom, where a pound of flesh was allowed but nothing more"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In The Merchant of Venice the heroine, posing as a lawyer, lets Shylock take flesh but no drop of blood."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "bloodshed"
+    }
+   }
   },
   {
    "number": 21,
@@ -342,7 +995,32 @@
     "text": "\"For —— oft loses both itself and friend\" (Hamlet)",
     "enumeration": "4"
    },
-   "solution": "LOAN"
+   "solution": "LOAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"For —— oft loses both itself and friend\" (Hamlet)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"For —— oft loses both itself and friend\" (Hamlet)",
+       "at": 0,
+       "note": "a quotation to complete: Polonius is advising Laertes about money"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Polonius tells Laertes to be neither borrower nor lender, because money lent is often lost along with the friendship."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -356,7 +1034,11 @@
     "text": "Old romance in India",
     "enumeration": "10"
    },
-   "solution": "COROMANDEL"
+   "solution": "COROMANDEL",
+   "annotationWithheld": {
+    "why": "Old romance in India: an anagram of Old romance with no anagram indicator; the only other words, in India, are the definition, so they would have to do two jobs",
+    "clue": "Old romance in India"
+   }
   },
   {
    "number": 23,
@@ -370,7 +1052,34 @@
     "text": "Misdealt ?",
     "enumeration": "5"
    },
-   "solution": "DELTA"
+   "solution": "DELTA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Mis",
+       "at": 0,
+       "note": "the prefix means wrongly, so the letters that follow are put in the wrong order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dealt",
+       "at": 3,
+       "note": "these five letters are the raw material"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Split the one word: 'Mis' tells you that the letters of DEALT are wrongly placed. The Greek letter is not otherwise defined."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -381,13 +1090,39 @@
    },
    "length": 4,
    "clue": {
-    "text": "Very much on .the qui vive",
+    "text": "Very much on the qui vive",
     "enumeration": "4",
     "asPrinted": [
      "qui"
     ]
    },
-   "solution": "AGOG"
+   "solution": "AGOG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very much on the qui vive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Very much on the qui vive",
+       "at": 0,
+       "note": "'on the qui vive' means on the alert; this is the keenly excited form of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sentry is keeping an especially sharp lookout.",
+     "definitionFit": "Being on the qui vive is being alert and watchful; this is being eagerly expectant."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -398,10 +1133,36 @@
    },
    "length": 9,
    "clue": {
-    "text": "Man 'of the woods but not a woodsman",
+    "text": "Man of the woods but not a woodsman",
     "enumeration": "9"
    },
-   "solution": "ORANGUTAN"
+   "solution": "ORANGUTAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Man of the woods but not a woodsman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Man of the woods but not a woodsman",
+       "at": 0,
+       "note": "'Man of the woods' translates a Malay name for a creature that is not human"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The ape's name is Malay for 'person of the forest', though it is no forester."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Man"
+    }
+   }
   },
   {
    "number": 26,
@@ -412,10 +1173,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "\"It may be we 'shall touch the happy -—— And see the great Achilles, whom we knew\" (Tennyson)",
+    "text": "\"It may be we shall touch the happy -—— And see the great Achilles, whom we knew\" (Tennyson)",
     "enumeration": "5"
    },
-   "solution": "ISLES"
+   "solution": "ISLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"It may be we shall touch the happy -—— And see the great Achilles, whom we knew\" (Tennyson)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"It may be we shall touch the happy -—— And see the great Achilles, whom we knew\" (Tennyson)",
+       "at": 0,
+       "note": "a quotation to complete: in 'Ulysses' the old hero hopes to reach the land of the blessed dead"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Tennyson's Ulysses hopes to land in the Greek paradise, set far out in the western ocean, where heroes live after death."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -429,7 +1215,33 @@
     "text": "It's no credit to anybody",
     "enumeration": "6"
    },
-   "solution": "STIGMA"
+   "solution": "STIGMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's no credit to anybody",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's no credit to anybody",
+       "at": 0,
+       "note": "'credit' here is honour, so something that is the opposite: a mark of shame"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A mark of disgrace brings discredit on whoever bears it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "credit"
+    }
+   }
   },
   {
    "number": 28,
@@ -443,7 +1255,34 @@
     "text": "State of the enraptured",
     "enumeration": "7"
    },
-   "solution": "ECSTASY"
+   "solution": "ECSTASY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "State of the enraptured",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "State of the enraptured",
+       "at": 0,
+       "note": "'State' means condition here, the condition of those carried away by joy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a country where blissful people live.",
+     "definitionFit": "People who are enraptured are in a condition of overwhelming joy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "State"
+    }
+   }
   }
  ]
 }
