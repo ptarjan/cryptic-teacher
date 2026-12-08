@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-16",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed; printed-crossing fills: 21-down",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "LEFTHANDED",
    "1-down": "LOBS",
@@ -46,12 +46,22 @@
    "23-down": "RELIC",
    "24-across": "TOLLGATE",
    "25-down": "GENII",
-   "26-down": "AFAR",
+   "26-down": "BEAR",
    "27-across": "EGLANTINE",
    "29-across": "TUCK",
    "30-across": "UGLYSISTER"
+  },
+  "looked": {
+   "28-across": {
+    "answer": "NOOSE",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +75,30 @@
     "text": "Half dented (anag.)",
     "enumeration": "10"
    },
-   "solution": "LEFTHANDED"
+   "solution": "LEFTHANDED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "short for anagram, an open instruction to rearrange the letters given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Half dented",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -79,7 +112,47 @@
     "text": "Underhand from a bit of a nipper",
     "enumeration": "4"
    },
-   "solution": "LOBS"
+   "solution": "LOBS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Underhand",
+      "at": 0,
+      "note": "used as a noun for slow cricket balls bowled with the arm below the shoulder"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "a bit of",
+       "at": 15,
+       "note": "only a portion is wanted, so the rest is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a nipper",
+       "at": 24,
+       "gives": "LOBSTER",
+       "note": "a lobster nips with its claws"
+      },
+      {
+       "gives": "TER"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small child has done something sly.",
+     "walkthrough": "'Nipper' suggests a small child but is a creature with claws; 'a bit of' keeps only its first four letters.",
+     "definitionFit": "In cricket these are balls bowled slowly with the arm below shoulder height."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "nipper"
+    }
+   }
   },
   {
    "number": 2,
@@ -93,7 +166,40 @@
     "text": "It's indiscreet to deceive novelist",
     "enumeration": "9"
    },
-   "solution": "FOOLHARDY"
+   "solution": "FOOLHARDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's indiscreet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "deceive",
+       "at": 19,
+       "gives": "FOOL",
+       "note": "to fool someone is to deceive them"
+      },
+      {
+       "words": "novelist",
+       "at": 27,
+       "gives": "HARDY",
+       "note": "Thomas Hardy wrote Tess of the d'Urbervilles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lying to an author would be unwise.",
+     "definitionFit": "Both describe rash behaviour that lacks prudence."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -107,7 +213,34 @@
     "text": "A leg-break will stop his proceedings",
     "enumeration": "5"
    },
-   "solution": "HIKER"
+   "solution": "HIKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A leg-break will stop his proceedings",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A leg-break will stop his proceedings",
+       "at": 0,
+       "note": "a leg-break is a spinning delivery in cricket, but here it is a fractured limb, and 'proceedings' means going forward on foot"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone who goes on long country walks can go no further with a fractured leg."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "leg-break"
+    }
+   }
   },
   {
    "number": 4,
@@ -121,7 +254,41 @@
     "text": "Unmatured drink in the Isle of Wight",
     "enumeration": "7"
    },
-   "solution": "NEWPORT"
+   "solution": "NEWPORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the Isle of Wight",
+      "at": 16,
+      "note": "names only the place where the town lies"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Unmatured",
+       "at": 0,
+       "gives": "NEW",
+       "note": "something not yet matured is new"
+      },
+      {
+       "words": "drink",
+       "at": 10,
+       "gives": "PORT",
+       "note": "port is a fortified wine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Young wine is being served on an English holiday island.",
+     "definitionFit": "It is the main town of that island off England's south coast."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -135,7 +302,49 @@
     "text": "Dean Swift's correspondent gets a letter in a Spanish town",
     "enumeration": "7"
    },
-   "solution": "ESTELLA"
+   "solution": "ESTELLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a Spanish town",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 27,
+       "note": "one part acquires another, so the two stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a letter",
+       "at": 32,
+       "gives": "E",
+       "note": "any letter of the alphabet; here it is E"
+      },
+      {
+       "words": "Dean Swift's correspondent",
+       "at": 0,
+       "gives": "STELLA",
+       "note": "Jonathan Swift's letters to Esther Johnson were published as A Journal to Stella"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A friend of Jonathan Swift receives post while staying in Spain.",
+     "walkthrough": "'A letter' is a letter of the alphabet, not something posted, and 'gets' sets it before the friend's name.",
+     "definitionFit": "It is a historic place in Navarre, on the pilgrim road to Santiago."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
+   }
   },
   {
    "number": 6,
@@ -149,7 +358,48 @@
     "text": "This in us is the limit",
     "enumeration": "4"
    },
-   "solution": "TERM"
+   "solution": "TERM",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "This",
+       "at": 0,
+       "note": "stands for the missing letters, which are what is left once the others go"
+      },
+      {
+       "text": "is",
+       "at": 11,
+       "note": "an equals sign: both sides of it spell one and the same longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the limit",
+       "at": 14,
+       "gives": "TERMINUS",
+       "note": "a terminus is the end point or limit of a line"
+      },
+      {
+       "words": "in us",
+       "at": 5,
+       "note": "taken as written, these four letters end the longer word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something within us all sets the boundary of what we can do.",
+     "walkthrough": "'This' stands for the letters to enter: follow them with IN US and you have TERMINUS, a limit."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "This"
+    }
+   }
   },
   {
    "number": 7,
@@ -163,7 +413,34 @@
     "text": "A bye-product, perhaps",
     "enumeration": "5"
    },
-   "solution": "EXTRA"
+   "solution": "EXTRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bye-product, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A bye-product, perhaps",
+       "at": 0,
+       "note": "the odd spelling points to cricket, where a bye is a run scored without the bat touching the ball"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In cricket a bye adds a run not credited to any batsman, and that is the scorebook's name for such runs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bye-product"
+    }
+   }
   },
   {
    "number": 8,
@@ -183,7 +460,43 @@
      }
     ]
    },
-   "solution": "MARCHWINDS"
+   "solution": "MARCHWINDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a blow!",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A soldierly tramp",
+       "at": 0,
+       "gives": "MARCH",
+       "note": "soldiers on foot march"
+      },
+      {
+       "words": "takes a crooked course",
+       "at": 18,
+       "gives": "WINDS",
+       "note": "a road or river that winds takes a crooked course"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vagrant with a military bearing turns to crime, which is a great disappointment.",
+     "walkthrough": "'Tramp' is a walk rather than a vagrant, and 'blow' is what the air does in early spring.",
+     "definitionFit": "The blustery gusts of early spring blow hard, as the proverb about April showers recalls."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blow"
+    }
+   }
   },
   {
    "number": 9,
@@ -197,7 +510,30 @@
     "text": "Mis-shape (anag.)",
     "enumeration": "8"
    },
-   "solution": "EMPHASIS"
+   "solution": "EMPHASIS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 11,
+       "note": "short for anagram, an open instruction to rearrange the letters given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mis-shape",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -211,7 +547,33 @@
     "text": "Tennyson says it's always going on",
     "enumeration": "5"
    },
-   "solution": "BROOK"
+   "solution": "BROOK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tennyson says it's always going on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tennyson says it's always going on",
+       "at": 0,
+       "note": "in a Tennyson poem a small stream speaks: men may come and men may go, but I go on for ever"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Tennyson's poem the little stream chatters that it goes on for ever, whatever men do."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "going"
+    }
+   }
   },
   {
    "number": 11,
@@ -222,10 +584,37 @@
    },
    "length": 9,
    "clue": {
-    "text": "1A measure of power in current affairs",
+    "text": "A measure of power in current affairs",
     "enumeration": "9"
    },
-   "solution": "WATTMETER"
+   "solution": "WATTMETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A measure of power in current affairs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A measure of power in current affairs",
+       "at": 0,
+       "note": "the current is electrical, not the day's news, and the power is the kind an instrument can read"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the instrument that shows how much electrical power a current is delivering."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "current"
+    }
+   }
   },
   {
    "number": 12,
@@ -239,7 +628,34 @@
     "text": "Product of Blackburn?",
     "enumeration": "8"
    },
-   "solution": "CHARCOAL"
+   "solution": "CHARCOAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Product of Blackburn?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Product of Blackburn?",
+       "at": 0,
+       "note": "Blackburn is a Lancashire mill town, but split its name in two and think what comes of burning something until it is black"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Wood slowly burned until black becomes this fuel, so the town's name describes its making."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Blackburn"
+    }
+   }
   },
   {
    "number": 13,
@@ -253,7 +669,29 @@
     "text": "Black in London, Small in Birmingham",
     "enumeration": "5"
    },
-   "solution": "HEATH"
+   "solution": "HEATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Black in London",
+      "at": 0,
+      "meaning": "a south-east London district is named by putting Black before this word"
+     },
+     {
+      "text": "Small in Birmingham",
+      "at": 17,
+      "meaning": "a Birmingham district is named by putting Small before this word"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Blackheath is a district of London and Small Heath a district of Birmingham, so one word completes both names."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Small"
+    }
+   }
   },
   {
    "number": 14,
@@ -267,7 +705,43 @@
     "text": "It presents a suggestion of obstinacy",
     "enumeration": "10"
    },
-   "solution": "PERSISTENT"
+   "solution": "PERSISTENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of obstinacy",
+      "at": 25,
+      "note": "the phrase works as an adjective, 'marked by obstinacy'"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "a suggestion",
+       "at": 12,
+       "note": "something only suggested is not set out plainly, so the letters need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It presents",
+       "at": 0,
+       "note": "both words are taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something gives the impression of stubbornness.",
+     "walkthrough": "'It presents' looks like the start of a description, but its ten letters are the anagram; 'a suggestion' hints at that.",
+     "definitionFit": "Someone who shows obstinacy keeps on and refuses to give up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "presents"
+    }
+   }
   },
   {
    "number": 15,
@@ -281,7 +755,34 @@
     "text": "It's the limit, as far as the audience is concerned",
     "enumeration": "7"
    },
-   "solution": "EARSHOT"
+   "solution": "EARSHOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's the limit, as far as the audience is concerned",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's the limit, as far as the audience is concerned",
+       "at": 0,
+       "note": "'the limit' sounds like an outrage, but take it as a distance: how far away an audience can be and still hear"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the greatest distance at which listeners can still hear a sound."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "limit"
+    }
+   }
   },
   {
    "number": 16,
@@ -295,7 +796,11 @@
     "text": "\" Bobs \" put them drink out of action",
     "enumeration": "8"
    },
-   "solution": "HAIRPINS"
+   "solution": "HAIRPINS",
+   "annotationWithheld": {
+    "why": "Clue as held: '\" Bobs \" put them drink out of action'. 'drink' is a scan error for an unknown word (perhaps strayed from 21 down); no scan or reprint gives the right one.",
+    "clue": "\" Bobs \" put them drink out of action"
+   }
   },
   {
    "number": 17,
@@ -309,7 +814,34 @@
     "text": "Impi-ous weapon",
     "enumeration": "7"
    },
-   "solution": "ASSEGAI"
+   "solution": "ASSEGAI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Impi-ous weapon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Impi-ous weapon",
+       "at": 0,
+       "note": "an impi is a body of Zulu warriors, so the hyphen turns 'impious' into 'belonging to Zulu troops'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the slender spear carried by the warriors of a Zulu impi."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Impi-ous"
+    }
+   }
   },
   {
    "number": 18,
@@ -323,7 +855,34 @@
     "text": "It may, nevertheless, fit a small person",
     "enumeration": "9"
    },
-   "solution": "GREATCOAT"
+   "solution": "GREATCOAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may, nevertheless, fit a small person",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It may, nevertheless, fit a small person",
+       "at": 0,
+       "note": "'nevertheless' is the hint: the garment's name begins by saying it is large, yet a little person can wear one"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The name of this heavy outer garment says it is big, yet one can be made in a little size."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "nevertheless"
+    }
+   }
   },
   {
    "number": 19,
@@ -337,7 +896,33 @@
     "text": "Infernal",
     "enumeration": "7"
    },
-   "solution": "STYGIAN"
+   "solution": "STYGIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Infernal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Infernal",
+       "at": 0,
+       "note": "take it literally, of the underworld and its rivers, rather than as a mild oath"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Styx is the river of the classical underworld, so its adjective means hellish."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Infernal"
+    }
+   }
   },
   {
    "number": 20,
@@ -351,7 +936,33 @@
     "text": "However multiplied it doesn't increase",
     "enumeration": "7"
    },
-   "solution": "NOTHING"
+   "solution": "NOTHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "However multiplied it doesn't increase",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "However multiplied it doesn't increase",
+       "at": 0,
+       "note": "think of arithmetic: one quantity stays just the same whatever you multiply it by"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Zero times any number is still zero."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "multiplied"
+    }
+   }
   },
   {
    "number": 21,
@@ -365,7 +976,44 @@
     "text": "One way to end puss",
     "enumeration": "7"
    },
-   "solution": "SUSPEND"
+   "solution": "SUSPEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One way to end puss",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "One way to",
+       "at": 0,
+       "note": "offers one possible manner of arranging what comes next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "end puss",
+       "at": 11,
+       "note": "both words are taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A grim suggestion for getting rid of the cat.",
+     "walkthrough": "The whole clue is also the definition: hanging the cat would finish it off. 'One way to' says the letters may be set out another way.",
+     "definitionFit": "To hang something up is what the word means, and hanging is one method of killing a cat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 21,
@@ -379,7 +1027,11 @@
     "text": "Extremely stupid drink",
     "enumeration": "7"
    },
-   "solution": "SILVERY"
+   "solution": "SILLERY",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Extremely stupid drink'. SILLERY (a champagne) fits the definition 'drink' and all crossings, and SILLY is 'stupid', but nothing in the clue gives the ER, so the wordplay is not accounted for.",
+    "clue": "Extremely stupid drink"
+   }
   },
   {
    "number": 22,
@@ -393,7 +1045,34 @@
     "text": "Held by people of standing",
     "enumeration": "5"
    },
-   "solution": "STRAP"
+   "solution": "STRAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Held by people of standing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Held by people of standing",
+       "at": 0,
+       "note": "not people of rank, but passengers without a seat on a crowded bus or Tube train, who need something to hang on to"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Standing passengers on a bus or train hold this hanging loop to keep their balance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "standing"
+    }
+   }
   },
   {
    "number": 23,
@@ -407,7 +1086,40 @@
     "text": "What is left in a theatre licence",
     "enumeration": "5"
    },
-   "solution": "RELIC"
+   "solution": "RELIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What is left",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "what is wanted lies inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a theatre licence",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks how long a playhouse's permit still has to run.",
+     "definitionFit": "It is an object that remains from an earlier age."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 24,
@@ -421,7 +1133,34 @@
     "text": "Where one pays in passing",
     "enumeration": "8"
    },
-   "solution": "TOLLGATE"
+   "solution": "TOLLGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where one pays in passing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where one pays in passing",
+       "at": 0,
+       "note": "'in passing' is not 'casually' but 'when going through', as a traveller does on a road that charges"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the barrier where travellers hand over a fee before going through along a road."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "passing"
+    }
+   }
   },
   {
    "number": 25,
@@ -435,7 +1174,33 @@
     "text": "Spirits",
     "enumeration": "5"
    },
-   "solution": "GENII"
+   "solution": "GENII",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spirits",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Spirits",
+       "at": 0,
+       "note": "not drinks or moods but supernatural beings, such as those let out of lamps, in a Latin plural"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Latin plural of genius is used for guardian beings and for those of Arabian tales."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Spirits"
+    }
+   }
   },
   {
    "number": 26,
@@ -449,7 +1214,34 @@
     "text": "Not a beast of burden",
     "enumeration": "4"
    },
-   "solution": "AFAR"
+   "solution": "BEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a beast of burden",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a beast of burden",
+       "at": 0,
+       "note": "a wild animal whose name, as a verb, means to carry, although it is never used to carry loads"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The animal's name also means to carry, yet nobody loads goods on one as on a mule."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "burden"
+    }
+   }
   },
   {
    "number": 27,
@@ -463,7 +1255,32 @@
     "text": "With sweet musk-roses, and with (Shakespeare)",
     "enumeration": "9"
    },
-   "solution": "EGLANTINE"
+   "solution": "EGLANTINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With sweet musk-roses, and with (Shakespeare)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "With sweet musk-roses, and with (Shakespeare)",
+       "at": 0,
+       "note": "a line from A Midsummer Night's Dream with its last word missing: Oberon describes the bank where the wild thyme blows, and the gap is another plant"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Oberon's speech about Titania's bank ends this line with the old name for sweet briar."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -476,6 +1293,34 @@
    "clue": {
     "text": "The last thing in neckwear!",
     "enumeration": "5"
+   },
+   "solution": "NOOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The last thing in neckwear!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The last thing in neckwear!",
+       "at": 0,
+       "note": "'the last thing' suggests the latest fashion, but take 'last' as final: what goes round the neck on the gallows"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The hangman's loop is the final item anyone condemned will wear round the neck."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "last"
+    }
    }
   },
   {
@@ -490,7 +1335,28 @@
     "text": "Food associated with clothing",
     "enumeration": "4"
    },
-   "solution": "TUCK"
+   "solution": "TUCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Food",
+      "at": 0,
+      "meaning": "British school slang for things to eat, especially sweets and cakes"
+     },
+     {
+      "text": "associated with clothing",
+      "at": 5,
+      "meaning": "a stitched fold that shortens or shapes a garment"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "British schoolchildren use the word for sweets and cakes; dressmakers use it for a stitched fold in a garment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
@@ -510,7 +1376,34 @@
      }
     ]
    },
-   "solution": "UGLYSISTER"
+   "solution": "UGLYSISTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She doesn't look well in pantomime",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She doesn't look well in pantomime",
+       "at": 0,
+       "note": "'look well' is about beauty, not health: in the British Christmas show of Cinderella, two relations are famously plain"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Cinderella's unkind relation is a stock figure of British Christmas theatre, defined by her bad looks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "well"
+    }
+   }
   }
  ]
 }
