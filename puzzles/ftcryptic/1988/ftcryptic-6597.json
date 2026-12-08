@@ -51,7 +51,8 @@
    "12-across": {
     "answer": "LOGORRAL",
     "sure": 2,
-    "flag": true
+    "flag": true,
+    "now": "LEGBREAK"
    },
    "16-across": {
     "answer": "CHEESECAKE",
@@ -80,6 +81,9 @@
    }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -93,7 +97,29 @@
     "text": "Animal writer",
     "enumeration": "6"
    },
-   "solution": "GIBBON"
+   "solution": "GIBBON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Animal",
+      "at": 0,
+      "meaning": "a small, long-armed, tree-swinging ape of Asia"
+     },
+     {
+      "text": "writer",
+      "at": 7,
+      "meaning": "Edward, the 18th-century historian of Rome's decline and fall"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Animal writer' looks like one person, perhaps a naturalist; split it and each word defines the answer.",
+     "definitionFit": "The ape of Asian forests shares its name with Edward, author of The Decline and Fall of the Roman Empire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Animal"
+    }
+   }
   },
   {
    "number": 1,
@@ -107,7 +133,41 @@
     "text": "Mutilated fish shed gore",
     "enumeration": "7"
    },
-   "solution": "GARBLED"
+   "solution": "GARBLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mutilated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fish",
+       "at": 10,
+       "gives": "GAR",
+       "note": "a gar is a long-jawed fish"
+      },
+      {
+       "words": "shed gore",
+       "at": 15,
+       "gives": "BLED",
+       "note": "gore is blood, so to have shed it is to have bled"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hacked-about fish spilt its blood.",
+     "walkthrough": "'Mutilated' looks like an anagram signal or a description of the fish; it is the definition.",
+     "definitionFit": "A message that is mangled so it makes no sense has had its meaning mutilated."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mutilated"
+    }
+   }
   },
   {
    "number": 2,
@@ -127,7 +187,48 @@
      }
     ]
    },
-   "solution": "BLUEGRASS"
+   "solution": "BLUEGRASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Kentucky presumably",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 8,
+       "note": "taking means acquiring, so one piece picks up the next one after it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Athlete",
+       "at": 0,
+       "gives": "BLUE",
+       "note": "a blue is someone who has played sport for Oxford or Cambridge University"
+      },
+      {
+       "words": "drug",
+       "at": 15,
+       "gives": "GRASS",
+       "note": "grass is slang for cannabis"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A runner is apparently doping in an American state.",
+     "walkthrough": "An Oxford or Cambridge sports player is a 'blue', after the colours awarded; 'taking' adds the drug.",
+     "definitionFit": "The meadow plant is so linked with Kentucky that the state is nicknamed after it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drug"
+    }
+   }
   },
   {
    "number": 3,
@@ -138,10 +239,32 @@
    },
    "length": 6,
    "clue": {
-    "text": "Arranges boaks",
+    "text": "Arranges books",
     "enumeration": "6"
    },
-   "solution": "ORDERS"
+   "solution": "ORDERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arranges",
+      "at": 0,
+      "meaning": "puts things into a sequence"
+     },
+     {
+      "text": "books",
+      "at": 9,
+      "meaning": "requests or reserves in advance, a verb here"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'books' looks like a librarian's volumes, but it is a verb.",
+     "definitionFit": "To put in sequence is to arrange; to ask for something in advance is to book it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "books"
+    }
+   }
   },
   {
    "number": 4,
@@ -152,10 +275,55 @@
    },
    "length": 8,
    "clue": {
-    "text": "Animal beard shifting bishop's chair",
+    "text": "Animal heard shifting bishop's chair",
     "enumeration": "8"
    },
-   "solution": "CATHEDRA"
+   "solution": "CATHEDRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bishop's chair",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Animal",
+       "at": 0,
+       "gives": "CAT",
+       "note": "a cat is a familiar animal"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "shifting",
+         "at": 13,
+         "note": "shifting means moving about, so letters change their places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "heard",
+         "at": 7,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some creature can be heard pushing the bishop's furniture around.",
+     "walkthrough": "'heard' looks like a homophone signal, but it is fodder: 'shifting' rearranges it to HEDRA.",
+     "definitionFit": "It is the bishop's throne, and the church that holds one takes its name from it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heard"
+    }
+   }
   },
   {
    "number": 5,
@@ -169,7 +337,34 @@
     "text": "Tiny part of first half of the alphabet",
     "enumeration": "4"
    },
-   "solution": "ATOM"
+   "solution": "ATOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tiny part",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "A TO M",
+     "parts": [
+      {
+       "words": "first half of the alphabet",
+       "at": 13,
+       "note": "the first thirteen of the twenty-six letters, given as a range"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Only a small piece of the opening thirteen letters is wanted.",
+     "walkthrough": "The first half of the alphabet runs from A TO M.",
+     "definitionFit": "It is the smallest particle of an element, and so any minute portion."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -180,10 +375,44 @@
    },
    "length": 8,
    "clue": {
-    "text": "Made speed to rout the Dames",
+    "text": "Made speed to rout the Danes",
     "enumeration": "8"
    },
-   "solution": "HASTENED"
+   "solution": "HASTENED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Made speed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to rout",
+       "at": 11,
+       "note": "to rout is to throw into disorder, as an army in flight"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Danes",
+       "at": 19,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An English army rushed to beat the Viking invaders.",
+     "walkthrough": "'to rout' seems the purpose of the march, but it is the signal to rearrange THE DANES.",
+     "definitionFit": "To make speed is to hurry, and both are in the past tense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rout"
+    }
+   }
   },
   {
    "number": 7,
@@ -197,7 +426,29 @@
     "text": "Straighten clothing",
     "enumeration": "5"
    },
-   "solution": "DRESS"
+   "solution": "DRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Straighten",
+      "at": 0,
+      "meaning": "what soldiers do to a rank when they line up neatly"
+     },
+     {
+      "text": "clothing",
+      "at": 11,
+      "meaning": "garments in general, as in evening wear"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first sense is military: on parade, troops told to do this to their ranks form a straight line.",
+     "definitionFit": "Soldiers do this to straighten their ranks, and as a noun it means what people wear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Straighten"
+    }
+   }
   },
   {
    "number": 8,
@@ -211,7 +462,48 @@
     "text": "Moderation of expression in article on Italian poet",
     "enumeration": "7"
    },
-   "solution": "ANDANTE"
+   "solution": "ANDANTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Moderation of expression",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 36,
+       "note": "in a down entry, one piece on another stands above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "article",
+       "at": 28,
+       "gives": "AN",
+       "note": "an is the indefinite article"
+      },
+      {
+       "words": "Italian poet",
+       "at": 39,
+       "gives": "DANTE",
+       "note": "Dante wrote The Divine Comedy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An essay about a Florentine poet is politely worded.",
+     "walkthrough": "The 'article' is grammatical, not journalistic. The definition is musical: the expression marks in a score include the tempo.",
+     "definitionFit": "In a musical score this Italian direction asks for a moderately slow tempo."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   },
   {
    "number": 9,
@@ -225,7 +517,30 @@
     "text": "Sliced bread as ammunition",
     "enumeration": "6"
    },
-   "solution": "ROUNDS"
+   "solution": "ROUNDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sliced bread",
+      "at": 0,
+      "meaning": "in Britain, slices cut right across the loaf, or the sandwiches made of them"
+     },
+     {
+      "text": "ammunition",
+      "at": 16,
+      "meaning": "single bullets or shells, each enough for one shot"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is firing slices of a loaf at the enemy.",
+     "walkthrough": "In Britain you order sandwiches by this word, which is also how soldiers count their bullets.",
+     "definitionFit": "British sandwiches and toast are counted this way, and so are bullets."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 10,
@@ -245,7 +560,64 @@
      }
     ]
    },
-   "solution": "LOWSPEED"
+   "solution": "LOWSPEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "leisurely pace",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "flying",
+         "at": 5,
+         "note": "flying things are up in the air and scattered, so letters lose their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Owls",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "over",
+         "at": 12,
+         "note": "over can mean turned over, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ocean",
+         "at": 17,
+         "gives": "DEEP",
+         "note": "the deep is a poetic name for the sea"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Night birds drift slowly above the sea.",
+     "walkthrough": "'over' looks like the owls' position; it turns DEEP into PEED, after LOWS, which 'flying' makes from OWLS.",
+     "definitionFit": "Something moving in a leisurely way is travelling slowly, as in first gear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 11,
@@ -259,7 +631,30 @@
     "text": "Takes in by tucks",
     "enumeration": "7"
    },
-   "solution": "GATHERS"
+   "solution": "GATHERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Takes in",
+      "at": 0,
+      "meaning": "collects, as a farmer takes in the harvest"
+     },
+     {
+      "text": "tucks",
+      "at": 12,
+      "meaning": "folds in cloth made with a thread"
+     }
+    ],
+    "explanation": {
+     "surface": "A tailor makes a garment smaller with a few folds.",
+     "walkthrough": "The whole clue reads as sewing, but 'Takes in' alone also means harvests or collects.",
+     "definitionFit": "A farmer who takes in the crops collects them; in sewing, small folds drawn by thread are tucks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Takes"
+    }
+   }
   },
   {
    "number": 12,
@@ -278,6 +673,34 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "LEGBREAK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Accident at ball?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Accident at ball?",
+       "at": 0,
+       "note": "the mishap suggests a dancer's fractured limb, but the ball is one bowled at cricket by a spinner"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In cricket this is a delivery from a spin bowler that turns away from a right-handed batter; the same words describe a fracture on the dance floor.",
+     "definitionFit": "It names a spinning cricket delivery, and sounds like an injury a dancer might suffer."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ball"
+    }
    }
   },
   {
@@ -292,7 +715,36 @@
     "text": "Something one may learn from being more scantily clad",
     "enumeration": "6"
    },
-   "solution": "LESSON"
+   "solution": "LESSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something one may learn from",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "LESS ON",
+     "parts": [
+      {
+       "words": "being more scantily clad",
+       "at": 29,
+       "note": "someone more scantily clad is wearing fewer clothes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is wisdom to be gained by wearing fewer clothes.",
+     "walkthrough": "Cut the answer in two words, LESS ON: the more scantily clad have less on.",
+     "definitionFit": "A class at school, or a hard experience, teaches you something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "from"
+    }
+   }
   },
   {
    "number": 14,
@@ -306,7 +758,48 @@
     "text": "Give space to accomplishment on water",
     "enumeration": "7"
    },
-   "solution": "FEATURE"
+   "solution": "FEATURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give space to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 29,
+       "note": "in a down entry, one piece on another stands above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "accomplishment",
+       "at": 14,
+       "gives": "FEAT",
+       "note": "a feat is a notable accomplishment"
+      },
+      {
+       "words": "water",
+       "at": 32,
+       "gives": "URE",
+       "note": "the Ure is a river in Yorkshire, northern England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Make room for someone's rowing or sailing success.",
+     "walkthrough": "'water' stands for a particular river, the Ure in Yorkshire, which crosswords use often. The space is in a newspaper.",
+     "definitionFit": "A newspaper that gives space to a story is presenting it prominently."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "space"
+    }
+   }
   },
   {
    "number": 15,
@@ -317,10 +810,44 @@
    },
    "length": 4,
    "clue": {
-    "text": "The over custody",
+    "text": "Tie over custody",
     "enumeration": "4"
    },
-   "solution": "DRAW"
+   "solution": "DRAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tie",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 4,
+       "note": "over can mean turned over, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "custody",
+       "at": 9,
+       "gives": "WARD",
+       "note": "ward is an old word for custody or guardianship, as in a ward of court"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Tie over custody' suggests deadlocked parents; 'over' is the signal to turn WARD round.",
+     "definitionFit": "A match with the scores level at the end has no winner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 16,
@@ -334,7 +861,31 @@
     "text": "Dish most men find tempting",
     "enumeration": "10"
    },
-   "solution": "CHEESECAKE"
+   "solution": "CHEESECAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dish",
+      "at": 0,
+      "meaning": "a rich dessert with a biscuit base"
+     },
+     {
+      "text": "most men find tempting",
+      "at": 5,
+      "meaning": "old slang for pin-up photographs of glamorous, scantily dressed women"
+     }
+    ],
+    "explanation": {
+     "surface": "Here is a plate of food few men could refuse.",
+     "walkthrough": "The second half needs 1940s slang for pin-up pictures; 'Dish', also slang for someone attractive, is plain pudding.",
+     "definitionFit": "It is a sweet dish, and also slang for pin-up pictures meant to tempt men."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tempting"
+    }
+   }
   },
   {
    "number": 17,
@@ -354,7 +905,41 @@
      }
     ]
    },
-   "solution": "AUGURWELL"
+   "solution": "AUGURWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "predict rosy prospect?",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Soothsayer",
+       "at": 0,
+       "gives": "AUGUR",
+       "note": "an augur was a Roman priest who read omens"
+      },
+      {
+       "words": "fit",
+       "at": 11,
+       "gives": "WELL",
+       "note": "someone fit is well, in good health"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fortune-teller is qualified to foresee happy days.",
+     "walkthrough": "'fit to' reads as 'able to', but 'fit' means healthy and stands alone.",
+     "definitionFit": "Signs that do this promise a good outcome."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fit"
+    }
+   }
   },
   {
    "number": 18,
@@ -368,7 +953,48 @@
     "text": "Chap following urge to become a journalist",
     "enumeration": "8"
    },
-   "solution": "PRESSMAN"
+   "solution": "PRESSMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a journalist",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 5,
+       "note": "following means coming after, so one piece goes behind the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "urge",
+       "at": 15,
+       "gives": "PRESS",
+       "note": "to urge someone is to press them"
+      },
+      {
+       "words": "Chap",
+       "at": 0,
+       "gives": "MAN",
+       "note": "a chap is a man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone yields to a longing to write for the papers.",
+     "walkthrough": "'following urge' seems to mean obeying an impulse; 'following' only sets the order, and 'urge' is a verb.",
+     "definitionFit": "A man who works for the newspapers is a reporter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "following"
+    }
+   }
   },
   {
    "number": 19,
@@ -388,7 +1014,41 @@
      }
     ]
    },
-   "solution": "DESERTRATS"
+   "solution": "DESERTRATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soldiers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "who leave behind",
+       "at": 9,
+       "gives": "DESERT",
+       "note": "to leave someone behind is to desert them"
+      },
+      {
+       "words": "renegades",
+       "at": 26,
+       "gives": "RATS",
+       "note": "rats are people who betray their own side"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Troops march on, abandoning the traitors in their ranks.",
+     "walkthrough": "The whole clue hints at runaways, but the soldiers are loyal: Britain's 7th Armoured Division, who fought in North Africa in the Second World War.",
+     "definitionFit": "This was the nickname of Britain's 7th Armoured Division, which fought Rommel in North Africa."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leave"
+    }
+   }
   },
   {
    "number": 19,
@@ -402,7 +1062,34 @@
     "text": "Literary devil",
     "enumeration": "7"
    },
-   "solution": "DICKENS"
+   "solution": "DICKENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Literary devil",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Literary devil",
+       "at": 0,
+       "note": "a Victorian novelist's surname is also a mild old name for Satan, as in 'what the ...!'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Literary devil' suggests Mephistopheles, but the devil is the one in 'what the dickens', shared with the author of Oliver Twist.",
+     "definitionFit": "The author of Great Expectations shares a name with a euphemism for Satan."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "devil"
+    }
+   }
   },
   {
    "number": 20,
@@ -416,7 +1103,34 @@
     "text": "Embryo fliers who attract some scoffers?",
     "enumeration": "4"
    },
-   "solution": "EGGS"
+   "solution": "EGGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Embryo fliers who attract some scoffers?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Embryo fliers who attract some scoffers?",
+       "at": 0,
+       "note": "the fliers are birds not yet hatched, and scoffers are people who eat greedily rather than mock"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Embryo fliers' suggests trainee pilots being mocked, but to scoff is also British slang for to gobble food.",
+     "definitionFit": "Unhatched birds in their shells are also a breakfast that hungry people gobble up."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "scoffers"
+    }
+   }
   },
   {
    "number": 21,
@@ -430,7 +1144,31 @@
     "text": "It may be worn by tyrannical employer",
     "enumeration": "7"
    },
-   "solution": "SWEATER"
+   "solution": "SWEATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may be worn",
+      "at": 0,
+      "meaning": "a warm knitted garment for the upper body"
+     },
+     {
+      "text": "tyrannical employer",
+      "at": 18,
+      "meaning": "one who works people very hard for very low pay"
+     }
+    ],
+    "explanation": {
+     "surface": "A bullying boss has something to put on.",
+     "walkthrough": "The second sense is literal: a boss who makes the workers perspire, as in a sweatshop.",
+     "definitionFit": "It is a knitted garment, and an old word for a boss who overworks and underpays."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "worn"
+    }
+   }
   },
   {
    "number": 22,
@@ -444,7 +1182,40 @@
     "text": "When bird gets behind",
     "enumeration": "6"
    },
-   "solution": "ASTERN"
+   "solution": "ASTERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "behind",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "When",
+       "at": 0,
+       "gives": "AS",
+       "note": "as can mean when, as in 'as I left'"
+      },
+      {
+       "words": "bird",
+       "at": 5,
+       "gives": "TERN",
+       "note": "a tern is a seabird"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is the moment a bird drops back from the flock.",
+     "walkthrough": "'gets' only joins the pieces to the definition.",
+     "definitionFit": "On a ship, anything to the rear is in this direction."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -458,7 +1229,52 @@
     "text": "Artist making young animal sit perhaps",
     "enumeration": "6"
    },
-   "solution": "CUBIST"
+   "solution": "CUBIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Artist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "young animal",
+       "at": 14,
+       "gives": "CUB",
+       "note": "a cub is a young lion, bear or fox"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 31,
+         "note": "perhaps suggests one possible version, so letters may fall in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sit",
+         "at": 27,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter tries to get a puppy to pose.",
+     "walkthrough": "'sit perhaps' looks like a pose for a portrait; 'perhaps' rearranges SIT to IST.",
+     "definitionFit": "Picasso and Braque were painters of this school, breaking objects into geometric forms."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "perhaps"
+    }
+   }
   },
   {
    "number": 24,
@@ -472,7 +1288,48 @@
     "text": "Writer conservative to a degree",
     "enumeration": "5"
    },
-   "solution": "BACON"
+   "solution": "BACON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Writer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 20,
+       "note": "to here means added on to, so one piece is joined after the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a degree",
+       "at": 23,
+       "gives": "BA",
+       "note": "BA is Bachelor of Arts, a university degree"
+      },
+      {
+       "words": "conservative",
+       "at": 7,
+       "gives": "CON",
+       "note": "Con is short for the British Conservative Party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author is slightly right-wing.",
+     "walkthrough": "'to a degree' looks like 'somewhat'; the degree is a university one, and 'to' adds the conservative onto it.",
+     "definitionFit": "Francis, the essayist and philosopher of Shakespeare's day, is the author meant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "degree"
+    }
+   }
   },
   {
    "number": 25,
@@ -486,7 +1343,47 @@
     "text": "Keep quiet about what waiter has to do",
     "enumeration": "8"
    },
-   "solution": "PRESERVE"
+   "solution": "PRESERVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Keep",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "quiet",
+       "at": 5,
+       "gives": "P",
+       "note": "P stands for piano, the musical instruction to play quietly"
+      },
+      {
+       "words": "about",
+       "at": 11,
+       "gives": "RE",
+       "note": "re means about or concerning, as in a letter's heading"
+      },
+      {
+       "words": "what waiter has to do",
+       "at": 17,
+       "gives": "SERVE",
+       "note": "a waiter's job is to serve"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Say nothing of a waiter's duties.",
+     "walkthrough": "'Keep quiet' reads as one phrase and must be split: 'Keep' alone is the definition.",
+     "definitionFit": "To keep something in good condition, as with fruit made into jam, is to save it from decay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Keep"
+    }
+   }
   },
   {
    "number": 26,
@@ -500,7 +1397,42 @@
     "text": "Trees that appear over-smooth",
     "enumeration": "4"
    },
-   "solution": "GUMS"
+   "solution": "GUMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trees",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "that appear over",
+       "at": 6,
+       "note": "over can mean turned over, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "smooth",
+       "at": 23,
+       "gives": "SMUG",
+       "note": "smug is an old word for smooth or sleek"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some trunks look too sleek to be natural.",
+     "walkthrough": "Split 'over-smooth': 'over' turns SMUG round, an old word for smooth, sleek or neat.",
+     "definitionFit": "Eucalyptus trees are commonly called this, especially in Australia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 27,
@@ -514,7 +1446,70 @@
     "text": "High praise once spread by mother about one",
     "enumeration": "8"
    },
-   "solution": "ENCOMIUM"
+   "solution": "ENCOMIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "High praise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "spread",
+         "at": 17,
+         "note": "spread means scattered around, so letters end up in new places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "once",
+         "at": 12,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 34,
+         "note": "about can mean around, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mother",
+         "at": 27,
+         "gives": "MUM",
+         "note": "mum is the British word for mom"
+        },
+        {
+         "words": "one",
+         "at": 40,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A proud mother used to tell everyone how wonderful somebody was.",
+     "walkthrough": "'once' looks like 'formerly', but 'spread' rearranges it to ENCO; 'about' puts I inside MUM.",
+     "definitionFit": "It is a formal word for a speech or tribute of glowing approval."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "once"
+    }
+   }
   },
   {
    "number": 28,
@@ -528,7 +1523,29 @@
     "text": "Forsake solitude",
     "enumeration": "6"
    },
-   "solution": "DESERT"
+   "solution": "DESERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Forsake",
+      "at": 0,
+      "meaning": "to abandon someone or something"
+     },
+     {
+      "text": "solitude",
+      "at": 8,
+      "meaning": "in an old sense, a lonely, uninhabited place"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'solitude' is a place here, an empty wilderness, rather than the state of being alone.",
+     "definitionFit": "The verb is to abandon; the noun is a barren, lonely place, which a solitude can also be."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "solitude"
+    }
+   }
   },
   {
    "number": 29,
@@ -542,7 +1559,58 @@
     "text": "Seen to vacillate without (sans) good reason",
     "enumeration": "8"
    },
-   "solution": "SANENESS"
+   "solution": "SANENESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "good reason",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 18,
+       "note": "without in its old sense means outside, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sans",
+       "at": 27,
+       "note": "taken as written"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to vacillate",
+         "at": 5,
+         "note": "to vacillate is to waver to and fro, so letters shift about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Seen",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone was noticed dithering for no sensible cause.",
+     "walkthrough": "'(sans)' looks like a gloss on 'without', yet it supplies letters: 'without' means outside, so SANS goes round ENES, made from SEEN by 'to vacillate'.",
+     "definitionFit": "A person whose reason is good is of sound mind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 30,
@@ -556,7 +1624,40 @@
     "text": "Fisherman getting position right",
     "enumeration": "6"
    },
-   "solution": "ANGLER"
+   "solution": "ANGLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fisherman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "position",
+       "at": 18,
+       "gives": "ANGLE",
+       "note": "an angle is a position or viewpoint from which something is seen"
+      },
+      {
+       "words": "right",
+       "at": 27,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with a rod finds just the right spot.",
+     "walkthrough": "'right' seems to mean correct, but it is the abbreviation.",
+     "definitionFit": "This is a person who fishes with a rod and line."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   }
  ]
 }
