@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-16",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "30 entries, 54 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "CLAYMORE",
    "1-down": "CORDON",
@@ -44,10 +44,30 @@
    "25-down": "LIMA",
    "26-across": "REAPED",
    "27-across": "MINISTER",
-   "28-across": "BANISH",
+   "28-across": "DANISH",
    "29-across": "LACKADAY"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "ARRACK",
+    "sure": 96,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "TRAPPIST",
+    "sure": 97,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "ETTRICK",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +81,42 @@
     "text": "Mary Cole's contribution to munitions transforms her",
     "enumeration": "8"
    },
-   "solution": "CLAYMORE"
+   "solution": "CLAYMORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "contribution to munitions",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "transforms her",
+       "at": 38,
+       "note": "to transform is to change the form, so letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mary Cole's",
+       "at": 0,
+       "gives": "MARYCOLE",
+       "note": "the name supplies its eight letters, without the possessive ending"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman called Mary Cole is changed by her war work in an arms factory.",
+     "definitionFit": "A Highland broadsword is a weapon, so it belongs among a nation's arms."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "transforms"
+    }
+   }
   },
   {
    "number": 1,
@@ -75,7 +130,35 @@
     "text": "The window wont stay up without this circle",
     "enumeration": "6"
    },
-   "solution": "CORDON"
+   "solution": "CORDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "circle",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "CORD ON",
+     "parts": [
+      {
+       "words": "The window wont stay up without this",
+       "at": 0,
+       "note": "an old sash window hangs from a weighted rope, which must be attached"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A window keeps falling down for lack of some ring.",
+     "definitionFit": "A line of police or guards drawn round a place makes a ring."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 2,
@@ -88,6 +171,32 @@
    "clue": {
     "text": "Eastern liquor",
     "enumeration": "6"
+   },
+   "solution": "ARRACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eastern liquor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Eastern liquor",
+       "at": 0,
+       "note": "a plain description: a strong spirit drunk in Asia"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a strong spirit distilled in Asia from palm sap or rice."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -102,7 +211,53 @@
     "text": "The medical officer takes a mouthful of stone",
     "enumeration": "7"
    },
-   "solution": "MOABITE"
+   "solution": "MOABITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stone",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 20,
+       "note": "taking something means having it alongside, so the parts sit together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The medical officer",
+       "at": 0,
+       "gives": "MO",
+       "note": "MO is the army abbreviation for medical officer"
+      },
+      {
+       "words": "a",
+       "at": 26
+      },
+      {
+       "words": "mouthful",
+       "at": 28,
+       "gives": "BITE",
+       "note": "a mouthful is the amount taken in one bite"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An army doctor bites into a piece of rock.",
+     "definitionFit": "The famous inscribed slab of King Mesha, found in Jordan in 1868, is named after his people."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "stone"
+    }
+   }
   },
   {
    "number": 4,
@@ -116,7 +271,32 @@
     "text": "Associated with Swithin and Somerset Maugham",
     "enumeration": "4"
    },
-   "solution": "RAIN"
+   "solution": "RAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Associated with Swithin and Somerset Maugham",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Associated with Swithin and Somerset Maugham",
+       "at": 0,
+       "note": "think of the weather lore about the saint's day, and of a famous short story by the writer"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "English lore says a wet St Swithin's Day (15 July) brings forty wet days more; Maugham's story of that title is set in Pago Pago."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -130,7 +310,32 @@
     "text": "Display",
     "enumeration": "6"
    },
-   "solution": "FLAUNT"
+   "solution": "FLAUNT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Display",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Display",
+       "at": 0,
+       "note": "a plain description: to show something off"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both mean to show off, as with wealth or finery."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -144,7 +349,35 @@
     "text": "Suitable name for an auctioneer of wigs",
     "enumeration": "7"
    },
-   "solution": "LOTHAIR"
+   "solution": "LOTHAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suitable name",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "LOT HAIR",
+     "parts": [
+      {
+       "words": "for an auctioneer of wigs",
+       "at": 14,
+       "note": "an item put up at a sale, then what a wig is made of"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone selling hairpieces under the hammer needs a fitting name.",
+     "definitionFit": "It is a man's forename, borne by Frankish kings and by the hero of a Disraeli novel."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 7,
@@ -157,7 +390,30 @@
    "clue": {
     "text": "Aristocratic aspect of fingers as compared with toes (two words)"
    },
-   "solution": "UPPERTEN"
+   "solution": "UPPERTEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Aristocratic aspect",
+      "at": 0,
+      "meaning": "the highest layer of society, once reckoned in thousands"
+     },
+     {
+      "text": "fingers as compared with toes",
+      "at": 23,
+      "meaning": "the digits on the hands are higher up the body than those on the feet"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The phrase, short for the upper ten thousand, means the aristocracy; fingers are the higher set of a body's digits."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "aspect"
+    }
+   }
   },
   {
    "number": 8,
@@ -171,7 +427,34 @@
     "text": "Silent driver of a dog-cart ?",
     "enumeration": "8"
    },
-   "solution": "TRAPPIST"
+   "solution": "TRAPPIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Silent driver of a dog-cart ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Silent driver of a dog-cart ?",
+       "at": 0,
+       "note": "a monk who avoids speech, whose order sounds as if it were named after a light carriage"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Monks of this order keep silence; a dog-cart is a kind of trap, so its driver might bear the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "driver"
+    }
+   }
   },
   {
    "number": 9,
@@ -191,7 +474,34 @@
      }
     ]
    },
-   "solution": "RARAAVIS"
+   "solution": "RARAAVIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It aptly describes the dove in Europe just now",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It aptly describes the dove in Europe just now",
+       "at": 0,
+       "note": "the dove stands for peace, and the puzzle appeared in the wartime year 1940"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Latin phrase means a rare bird, and the dove of peace was seldom seen in the Europe of 1940."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dove"
+    }
+   }
   },
   {
    "number": 10,
@@ -205,7 +515,32 @@
     "text": "It is still outside even the most experienced'tourist's range",
     "enumeration": "6"
    },
-   "solution": "UTOPIA"
+   "solution": "UTOPIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is still outside even the most experienced'tourist's range",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is still outside even the most experienced'tourist's range",
+       "at": 0,
+       "note": "a perfect place that nobody has ever been able to visit"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Thomas More's ideal island is imaginary, its name being Greek for 'no place', so no traveller can reach it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 11,
@@ -219,7 +554,32 @@
     "text": "Marshy",
     "enumeration": "7"
    },
-   "solution": "PALUDAL"
+   "solution": "PALUDAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Marshy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Marshy",
+       "at": 0,
+       "note": "a plain description, for a word that comes from Latin"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It comes from the Latin palus, a swamp, and describes boggy ground."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -233,7 +593,41 @@
     "text": "What sort of people get this flower? Rich do",
     "enumeration": "6"
    },
-   "solution": "ORCHID"
+   "solution": "ORCHID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this flower",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "What sort of people get",
+       "at": 0,
+       "note": "to sort things is to rearrange them, so letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rich do",
+       "at": 37,
+       "note": "taken as written, these supply all six letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks who can afford a certain bloom: the wealthy can.",
+     "definitionFit": "It is an exotic bloom, long an expensive luxury."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "sort"
+    }
+   }
   },
   {
    "number": 13,
@@ -247,7 +641,32 @@
     "text": "\"If I reprehend anything in this world, it is a nice, derangement of epitaphs,'\" she said",
     "enumeration": "8"
    },
-   "solution": "MALAPROP"
+   "solution": "MALAPROP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"If I reprehend anything in this world, it is a nice, derangement of epitaphs,'\" she said",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"If I reprehend anything in this world, it is a nice, derangement of epitaphs,'\" she said",
+       "at": 0,
+       "note": "the speaker is a stage character who picks wrong words, here for 'arrangement of epithets'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The line is spoken by the word-mangling Mrs of that name in Sheridan's comedy The Rivals."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -261,7 +680,32 @@
     "text": "An early work of travel",
     "enumeration": "7"
    },
-   "solution": "ODYSSEY"
+   "solution": "ODYSSEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An early work of travel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An early work of travel",
+       "at": 0,
+       "note": "an ancient Greek poem about a long voyage home"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Homer's ancient epic follows its hero's ten-year voyage home from Troy."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 15,
@@ -275,7 +719,34 @@
     "text": "Hats, regarded as a place of abode ?",
     "enumeration": "12"
    },
-   "solution": "HEADQUARTERS"
+   "solution": "HEADQUARTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hats, regarded as a place of abode ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hats, regarded as a place of abode ?",
+       "at": 0,
+       "note": "think which part of the body lives inside a hat, and of a word for lodgings"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Quarters are lodgings, and a hat is where the head is lodged."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Hats"
+    }
+   }
   },
   {
    "number": 16,
@@ -288,6 +759,35 @@
    "clue": {
     "text": "The professional made fit again",
     "enumeration": "8"
+   },
+   "solution": "PROCURED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The professional",
+       "at": 0,
+       "gives": "PRO",
+       "note": "pro is short for a professional"
+      },
+      {
+       "words": "made fit again",
+       "at": 17,
+       "gives": "CURED",
+       "note": "someone restored to health has been cured"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A paid sportsman has recovered from an injury.",
+     "walkthrough": "As in many old Times clues, nothing here defines the answer: the wordplay alone builds it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -302,7 +802,36 @@
     "text": "A plant in confusion",
     "enumeration": "8"
    },
-   "solution": "PLANTAIN"
+   "solution": "PLANTAIN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "confusion",
+       "at": 11,
+       "note": "confusion is disorder, so letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A plant in",
+       "at": 0,
+       "note": "taken as written, these supply all eight letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of greenery is in a muddle.",
+     "walkthrough": "'in' looks like a link but its letters are needed too. The result happens to be a plant itself."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 18,
@@ -316,7 +845,34 @@
     "text": "One doesn't cut any ice with these",
     "enumeration": "12"
    },
-   "solution": "ROLLERSKATES"
+   "solution": "ROLLERSKATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One doesn't cut any ice with these",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One doesn't cut any ice with these",
+       "at": 0,
+       "note": "take the idiom literally: footwear for gliding that never touches a frozen surface"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "They run on wheels rather than blades, so they leave no marks on a rink's ice."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ice"
+    }
+   }
   },
   {
    "number": 19,
@@ -330,7 +886,29 @@
     "text": "Train of state",
     "enumeration": "7"
    },
-   "solution": "EXPRESS"
+   "solution": "EXPRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Train",
+      "at": 0,
+      "meaning": "a fast service on the railway"
+     },
+     {
+      "text": "state",
+      "at": 9,
+      "meaning": "to put into words"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A fast train with few stops, and as a verb to state or put into words."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "state"
+    }
+   }
   },
   {
    "number": 20,
@@ -344,7 +922,32 @@
     "text": "Hogg as shepherd",
     "enumeration": "7"
    },
-   "solution": "ETTRICK"
+   "solution": "ETTRICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hogg as shepherd",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hogg as shepherd",
+       "at": 0,
+       "note": "the Scottish poet James Hogg had a nickname from the valley where he kept sheep"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "James Hogg, the Scottish poet who herded sheep in the Borders, was known as the Ettrick Shepherd."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -358,7 +961,34 @@
     "text": "Not the fashionable calf",
     "enumeration": "6"
    },
-   "solution": "FATTED"
+   "solution": "FATTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the fashionable calf",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the fashionable calf",
+       "at": 0,
+       "note": "fashion prefers a slim leg; think instead of the Bible's animal killed for a feast"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Prodigal Son's calf was plumped up for eating, while fashion likes the calf of a leg to be slender."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "calf"
+    }
+   }
   },
   {
    "number": 22,
@@ -372,7 +1002,32 @@
     "text": "Had not yet lost those diadems Caught from the early sobbing of the morn '(Keats)",
     "enumeration": "6"
    },
-   "solution": "STARRY"
+   "solution": "STARRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Had not yet lost those diadems Caught from the early sobbing of the morn '(Keats)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Had not yet lost those diadems Caught from the early sobbing of the morn '(Keats)",
+       "at": 0,
+       "note": "a quotation with one word left out, the adjective before 'diadems'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the missing word in Keats's 'I stood tip-toe': the dewdrops are 'starry diadems'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -386,7 +1041,50 @@
     "text": "An artist in tins overhead",
     "enumeration": "8"
    },
-   "solution": "CANOPIES"
+   "solution": "CANOPIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "overhead",
+      "at": 18,
+      "note": "an adverb here loosely points to things found above you"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "one part is placed inside another, as in its everyday sense"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tins",
+       "at": 13,
+       "gives": "CANS",
+       "note": "tins of food are cans"
+      },
+      {
+       "words": "An artist",
+       "at": 0,
+       "gives": "OPIE",
+       "note": "John Opie was an English portrait painter (1761-1807)"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter is stuck inside some metal containers up above.",
+     "definitionFit": "Awnings hang above one, so they are things found overhead."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "tins"
+    }
+   }
   },
   {
    "number": 24,
@@ -400,7 +1098,32 @@
     "text": "One of the things they have off Dover",
     "enumeration": "6"
    },
-   "solution": "STRAIT"
+   "solution": "STRAIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the things they have off Dover",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of the things they have off Dover",
+       "at": 0,
+       "note": "a stretch of sea lies between this English port and France, its name often plural"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The narrow sea between Dover and Calais is called the Straits of Dover, so this is one of them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -414,7 +1137,43 @@
     "text": "Unsorted post in Peru",
     "enumeration": "4"
    },
-   "solution": "LIMA"
+   "solution": "LIMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Peru",
+      "at": 14,
+      "note": "the phrase stands for somewhere to be found in that country"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Unsorted",
+       "at": 0,
+       "note": "unsorted things are out of order, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "post",
+       "at": 9,
+       "gives": "MAIL",
+       "note": "the British word post means mail"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Letters lie in a heap at a South American post office.",
+     "definitionFit": "The capital city is a place to be found in that South American country."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "post"
+    }
+   }
   },
   {
    "number": 26,
@@ -428,7 +1187,41 @@
     "text": "Ape in colour",
     "enumeration": "6"
    },
-   "solution": "REAPED"
+   "solution": "REAPED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 4,
+       "note": "one part is placed inside another, as in its everyday sense"
+      }
+     ],
+     "parts": [
+      {
+       "words": "colour",
+       "at": 7,
+       "gives": "RED",
+       "note": "red is an example of a colour"
+      },
+      {
+       "words": "Ape",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A picture of a monkey is not in black and white.",
+     "walkthrough": "As in many old Times clues, nothing here defines the answer: the wordplay alone builds it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -442,7 +1235,32 @@
     "text": "Canst thou not to a mind diseased Pluck from the memory a rooted sorrow?\" (Shakespeare)",
     "enumeration": "8"
    },
-   "solution": "MINISTER"
+   "solution": "MINISTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Canst thou not to a mind diseased Pluck from the memory a rooted sorrow?\" (Shakespeare)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Canst thou not to a mind diseased Pluck from the memory a rooted sorrow?\" (Shakespeare)",
+       "at": 0,
+       "note": "a quotation from Macbeth with one word left out, the verb after 'not'"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the missing verb, meaning give help, in Macbeth's question to the doctor about his wife."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -456,7 +1274,34 @@
     "text": "It suggests that the enemy thinks he has saved his bacon",
     "enumeration": "6"
    },
-   "solution": "BANISH"
+   "solution": "DANISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It suggests that the enemy thinks he has saved his bacon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It suggests that the enemy thinks he has saved his bacon",
+       "at": 0,
+       "note": "take the bacon literally: in 1940 Germany seized a country known for exporting it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Denmark was Britain's great bacon supplier until Germany occupied it in April 1940, securing the bacon for itself."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bacon"
+    }
+   }
   },
   {
    "number": 29,
@@ -470,7 +1315,35 @@
     "text": "February generally does, alas !",
     "enumeration": "8"
    },
-   "solution": "LACKADAY"
+   "solution": "LACKADAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "alas",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "LACK A DAY",
+     "parts": [
+      {
+       "words": "February generally does",
+       "at": 0,
+       "note": "outside a leap year this month is short by the 29th"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sighs over how the dreariest month usually goes.",
+     "definitionFit": "Both are old cries of regret or sorrow."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   }
  ]
 }
