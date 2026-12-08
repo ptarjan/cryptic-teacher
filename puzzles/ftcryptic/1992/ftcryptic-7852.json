@@ -16,8 +16,36 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "32 entries, 64 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "DICKENS",
+    "sure": 98,
+    "flag": false
+   },
+   "5-across": {
+    "answer": "BOLSTER",
+    "sure": 97,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "KIDNAPPED",
+    "sure": 99,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "CHAIN",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +58,60 @@
    "clue": {
     "text": "Place in the warehouse is turned over",
     "enumeration": "7"
+   },
+   "solution": "DEPOSIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "in says that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the warehouse",
+       "at": 9,
+       "gives": "DEPOT",
+       "note": "a depot is a warehouse or store"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned over",
+         "at": 26,
+         "note": "turned over means flipped round, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "is",
+         "at": 23,
+         "gives": "IS",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spot in a storage building is being flipped or ransacked.",
+     "walkthrough": "'Place' looks like a noun but works as a verb. 'turned over' makes IS into SI, and 'in' puts that inside the warehouse.",
+     "definitionFit": "To place something somewhere is to put or lay it down, as with money in a bank."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Place"
+    }
    }
   },
   {
@@ -43,6 +125,29 @@
    "clue": {
     "text": "Devil take the author!",
     "enumeration": "7"
+   },
+   "solution": "DICKENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Devil",
+      "at": 0,
+      "meaning": "an old euphemism for Satan, heard in mild oaths"
+     },
+     {
+      "text": "the author",
+      "at": 11,
+      "meaning": "the Victorian novelist who wrote Oliver Twist"
+     }
+    ],
+    "explanation": {
+     "surface": "An angry reader curses the writer.",
+     "walkthrough": "The curse splits into two definitions: an old polite name for the Devil, and a Victorian novelist.",
+     "definitionFit": "'What the dickens' uses an old euphemism for Satan, and Charles wrote Great Expectations."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -56,6 +161,41 @@
    "clue": {
     "text": "Ornamental brooches rot suit fabric",
     "enumeration": "9"
+   },
+   "solution": "PINSTRIPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "suit fabric",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ornamental brooches",
+       "at": 0,
+       "gives": "PINS",
+       "note": "brooches are decorative pins"
+      },
+      {
+       "words": "rot",
+       "at": 20,
+       "gives": "TRIPE",
+       "note": "rot and tripe are both words for nonsense"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Decorative jewellery is ruining the cloth of a suit.",
+     "walkthrough": "'rot' looks like a verb for decay, but it is a noun meaning nonsense.",
+     "definitionFit": "Cloth with very thin lines, typical of a City businessman's outfit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rot"
+    }
    }
   },
   {
@@ -69,6 +209,48 @@
    "clue": {
     "text": "On Saturday the players run out of it when tired",
     "enumeration": "5"
+   },
+   "solution": "STEAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "run out of it when tired",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "On",
+       "at": 0,
+       "note": "On says one piece is placed over the other in this down entry"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Saturday",
+       "at": 3,
+       "gives": "S",
+       "note": "S is a calendar abbreviation for Saturday"
+      },
+      {
+       "words": "the players",
+       "at": 12,
+       "gives": "TEAM",
+       "note": "the players in a match make up a team"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Weary footballers are flagging in their weekend match.",
+     "walkthrough": "The 'it' of the definition is what the answer names; 'On' stacks the day above the players.",
+     "definitionFit": "A person who loses energy is said, like an engine, to have no more of this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "run"
+    }
    }
   },
   {
@@ -88,6 +270,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TAKENDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "recorded",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Stolen",
+       "at": 0,
+       "gives": "TAKEN",
+       "note": "something stolen has been taken"
+      },
+      {
+       "words": "feathers",
+       "at": 7,
+       "gives": "DOWN",
+       "note": "down is soft fine feathers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The theft of some plumage is put on file.",
+     "definitionFit": "Notes or details that have been written out are so described."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "feathers"
+    }
    }
   },
   {
@@ -101,6 +317,30 @@
    "clue": {
     "text": "Support put at top of bed",
     "enumeration": "7"
+   },
+   "solution": "BOLSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Support",
+      "at": 0,
+      "meaning": "to prop up or reinforce, as a verb"
+     },
+     {
+      "text": "put at top of bed",
+      "at": 8,
+      "meaning": "a long firm pillow, placed where the head lies"
+     }
+    ],
+    "explanation": {
+     "surface": "Something to prop you up is placed at the head of the bed.",
+     "walkthrough": "The two halves run together as one description, but 'Support' is a verb on its own.",
+     "definitionFit": "As a verb it means to prop up or strengthen; as a noun it is the long pillow that lies at the head end."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Support"
+    }
    }
   },
   {
@@ -114,6 +354,41 @@
    "clue": {
     "text": "Hang on top of bathroom fixture",
     "enumeration": "5"
+   },
+   "solution": "BIDET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bathroom fixture",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Hang on",
+       "at": 0,
+       "gives": "BIDE",
+       "note": "to hang on is to wait or bide"
+      },
+      {
+       "words": "top",
+       "at": 8,
+       "gives": "T",
+       "note": "t is the physicist's symbol for the top quark, and a T is a T-shirt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something should be hung over a fitting in the bathroom.",
+     "walkthrough": "'top of' tempts you to take the B of 'bathroom', but 'Hang on' is one phrase meaning wait.",
+     "definitionFit": "A low basin for washing the private parts, plumbed in beside the toilet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hang"
+    }
    }
   },
   {
@@ -133,6 +408,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LEAVEWORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pass on message",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to abandon",
+       "at": 16,
+       "gives": "LEAVE",
+       "note": "to abandon is to leave"
+      },
+      {
+       "words": "discussion",
+       "at": 27,
+       "gives": "WORD",
+       "note": "a word is a brief discussion, as in 'can I have a word?'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone must tell the others that talks are to be dropped.",
+     "definitionFit": "To give someone information to be relayed to an absent person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pass"
+    }
    }
   },
   {
@@ -146,6 +455,39 @@
    "clue": {
     "text": "Gradually reduce recording right",
     "enumeration": "5"
+   },
+   "solution": "TAPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gradually reduce",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "recording",
+       "at": 17,
+       "gives": "TAPE",
+       "note": "a tape is a recording"
+      },
+      {
+       "words": "right",
+       "at": 27,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sound engineer turns down the right-hand channel bit by bit.",
+     "definitionFit": "To become or make steadily smaller, or narrower towards one end."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -159,6 +501,48 @@
    "clue": {
     "text": "Put right by engineers taking rig out",
     "enumeration": "7"
+   },
+   "solution": "REDRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put right",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 23,
+       "note": "taking says that one piece picks up another beside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "engineers",
+       "at": 13,
+       "gives": "RE",
+       "note": "RE is the Royal Engineers of the British Army"
+      },
+      {
+       "words": "rig out",
+       "at": 30,
+       "gives": "DRESS",
+       "note": "to rig out is to clothe or dress"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Workmen repair a fault by removing a drilling platform.",
+     "walkthrough": "'taking rig out' suggests removal, but 'rig out' is one phrase meaning clothe, and 'taking' simply joins it on.",
+     "definitionFit": "To remedy a wrong or restore a balance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rig"
+    }
    }
   },
   {
@@ -172,6 +556,58 @@
    "clue": {
     "text": "Bamboo stem embodies end of bamboo craft",
     "enumeration": "5"
+   },
+   "solution": "CANOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "craft",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embodies",
+       "at": 12,
+       "note": "to embody is to contain, so one piece is held within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bamboo stem",
+       "at": 0,
+       "gives": "CANE",
+       "note": "a cane is the hollow stem of bamboo"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end of",
+         "at": 21,
+         "note": "the end of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bamboo",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stalk of bamboo is the essence of a handicraft.",
+     "walkthrough": "'bamboo craft' suggests basket-weaving, but the craft is a vessel. 'end of' gives the O that 'embodies' places inside CANE.",
+     "definitionFit": "A craft can be a boat, and this is a narrow one moved by paddles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "craft"
+    }
    }
   },
   {
@@ -185,6 +621,30 @@
    "clue": {
     "text": "Carried away by creator of Dr Jekyll",
     "enumeration": "9"
+   },
+   "solution": "KIDNAPPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Carried away",
+      "at": 0,
+      "meaning": "abducted, taken off by force"
+     },
+     {
+      "text": "by creator of Dr Jekyll",
+      "at": 13,
+      "meaning": "a novel of 1886 written by Robert Louis Stevenson"
+     }
+    ],
+    "explanation": {
+     "surface": "A reader is enraptured by the author of a horror tale.",
+     "walkthrough": "'by' means 'written by': the second half points to another book by Robert Louis Stevenson, the Scottish author of Jekyll and Hyde.",
+     "definitionFit": "It means abducted, and it is the title of Robert Louis Stevenson's adventure novel about David Balfour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Carried"
+    }
    }
   },
   {
@@ -198,6 +658,41 @@
    "clue": {
     "text": "French bar meat I sent for distribution",
     "enumeration": "9"
+   },
+   "solution": "ESTAMINET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French bar",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for distribution",
+       "at": 23,
+       "note": "things for distribution are to be spread about, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "meat I sent",
+       "at": 11,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bar in France is handing out the meat I supplied.",
+     "walkthrough": "'for distribution' calls for an anagram of MEAT I SENT.",
+     "definitionFit": "A word borrowed from France for a small café or tavern selling alcohol."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "distribution"
+    }
    }
   },
   {
@@ -211,6 +706,42 @@
    "clue": {
     "text": "North American lake sounds like place for birds of prey",
     "enumeration": "5"
+   },
+   "solution": "EYRIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "place for birds of prey",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "EYRIE",
+     "indicators": [
+      {
+       "text": "sounds like",
+       "at": 20,
+       "note": "sounds like means a word is taken as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "North American lake",
+       "at": 0,
+       "gives": "ERIE",
+       "note": "Erie is one of the Great Lakes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lake in North America seems a good spot for watching raptors.",
+     "walkthrough": "'sounds like' works in either direction, but the lake has only four letters, so the birds' home is what goes in.",
+     "definitionFit": "An eagle or other raptor builds its high nest here."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -224,6 +755,47 @@
    "clue": {
     "text": "Flat broke — family in the street",
     "enumeration": "5"
+   },
+   "solution": "SKINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flat broke",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in says that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the street",
+       "at": 23,
+       "gives": "ST",
+       "note": "St is the abbreviation for street"
+      },
+      {
+       "words": "family",
+       "at": 13,
+       "gives": "KIN",
+       "note": "kin are one's family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A penniless family has been turned out onto the street.",
+     "walkthrough": "'in' puts the family inside the abbreviated street.",
+     "definitionFit": "British slang for having no money at all."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -243,6 +815,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TUCKSHOPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cake and sweet outlets",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Gathers",
+       "at": 0,
+       "gives": "TUCKS",
+       "note": "to gather cloth is to make tucks in it"
+      },
+      {
+       "words": "material for brewers",
+       "at": 8,
+       "gives": "HOPS",
+       "note": "hops flavour beer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beer-maker collects ingredients from confectioners.",
+     "walkthrough": "The wordplay splits after the S, not where the answer's two words divide. 'Tuck' is British school slang for cakes and sweets.",
+     "definitionFit": "British school slang calls cakes and sweets 'tuck', sold to pupils in these places."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Gathers"
+    }
    }
   },
   {
@@ -256,6 +863,41 @@
    "clue": {
     "text": "Friendly Society's expenses",
     "enumeration": "9"
+   },
+   "solution": "OUTGOINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "expenses",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Friendly",
+       "at": 0,
+       "gives": "OUTGOING",
+       "note": "an outgoing person is sociable and friendly"
+      },
+      {
+       "words": "Society's",
+       "at": 9,
+       "gives": "S",
+       "note": "S is the abbreviation for society"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "These are the running costs of a mutual insurance association.",
+     "walkthrough": "A Friendly Society is a British mutual-aid association offering insurance and savings; the clue splits the phrase into two pieces.",
+     "definitionFit": "British usage for money regularly spent, the opposite of income."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Friendly"
+    }
    }
   },
   {
@@ -269,6 +911,41 @@
    "clue": {
     "text": "Services transport for large groups following current trends",
     "enumeration": "9"
+   },
+   "solution": "TROOPSHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Services transport",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "large groups",
+       "at": 23,
+       "gives": "TROOPS",
+       "note": "troops can be large groups of people or animals"
+      },
+      {
+       "words": "following current trends",
+       "at": 36,
+       "gives": "HIP",
+       "note": "someone hip follows the latest fashions"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Coaches are laid on for crowds who keep up with fashion.",
+     "walkthrough": "'Services' means the armed forces. The join between the pieces falls after the S.",
+     "definitionFit": "A vessel that carries the armed services' soldiers overseas."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Services"
+    }
    }
   },
   {
@@ -282,6 +959,80 @@
    "clue": {
     "text": "Ran over beds containing last fragments of hallucinogenic drugs",
     "enumeration": "9"
+   },
+   "solution": "NARCOTICS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drugs",
+      "at": 58
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "over",
+         "at": 4,
+         "note": "over means turned about, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ran",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "containing",
+         "at": 14,
+         "note": "containing says that one piece holds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "beds",
+         "at": 9,
+         "gives": "COTS",
+         "note": "cots are small beds"
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "last fragments of",
+           "at": 25,
+           "note": "last fragments are the closing letters of a word"
+          }
+         ],
+         "parts": [
+          {
+           "words": "hallucinogenic",
+           "at": 43
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody trampled flower beds that held the remains of a psychedelic stash.",
+     "walkthrough": "'over' turns RAN into NAR, and 'containing' puts IC, the 'last fragments of' hallucinogenic, inside COTS.",
+     "definitionFit": "Opiates and other illegal or sleep-inducing substances."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -295,6 +1046,56 @@
    "clue": {
     "text": "Increasing volume of sound from unending street party",
     "enumeration": "9"
+   },
+   "solution": "CRESCENDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Increasing volume of sound",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "unending",
+         "at": 32,
+         "note": "something unending has no end, so a final letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "street",
+         "at": 41,
+         "gives": "CRESCENT",
+         "note": "a crescent is a curved street"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      },
+      {
+       "words": "party",
+       "at": 48,
+       "gives": "DO",
+       "note": "a do is a party, in British informal use"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The noise grows from a street party that never finishes.",
+     "walkthrough": "'street party' must be split: 'unending' takes the T off CRESCENT, leaving CRESCEN.",
+     "definitionFit": "The musical term for a passage that grows gradually louder."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unending"
+    }
    }
   },
   {
@@ -308,6 +1109,48 @@
    "clue": {
     "text": "Without hesitation buyers go through this on landing",
     "enumeration": "7"
+   },
+   "solution": "CUSTOMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "go through this on landing",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Without",
+       "at": 0,
+       "note": "without means lacking, so some letters are removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "buyers",
+       "at": 19,
+       "gives": "CUSTOMERS",
+       "note": "customers are buyers"
+      },
+      {
+       "words": "hesitation",
+       "at": 8,
+       "gives": "ER",
+       "note": "er is a sound of hesitation in speech"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Decisive house-hunters walk straight across the landing.",
+     "walkthrough": "'Without' takes ER out of CUSTOMERS. The landing is an aircraft's, not one at the top of the stairs.",
+     "definitionFit": "Arriving air passengers must pass this airport check on imported goods."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "landing"
+    }
    }
   },
   {
@@ -321,6 +1164,70 @@
    "clue": {
     "text": "Classic debut of yearling reared back at the start",
     "enumeration": "5"
+   },
+   "solution": "DERBY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Classic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at the start",
+       "at": 38,
+       "note": "at the start says which piece comes before the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 33,
+         "note": "back means going the other way, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "reared",
+         "at": 26,
+         "gives": "BRED",
+         "note": "animals that are reared are bred"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "debut of",
+         "at": 8,
+         "note": "a debut is a first appearance, so take the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "yearling",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young racehorse's splendid first outing is spoilt when it rears at the start.",
+     "walkthrough": "'back' turns BRED into DERB, 'at the start' puts that first, and 'debut of' gives Y. The Classics are Britain's five great flat races for three-year-old horses.",
+     "definitionFit": "The Epsom race is one of the five English Classics run by three-year-old horses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reared"
+    }
    }
   },
   {
@@ -334,6 +1241,60 @@
    "clue": {
     "text": "Some Americans pull over to observe climbing",
     "enumeration": "7"
+   },
+   "solution": "YANKEES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some Americans",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 20,
+       "note": "over says one piece stands above the other in this down entry"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pull",
+       "at": 15,
+       "gives": "YANK",
+       "note": "to yank is to pull sharply"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "climbing",
+         "at": 36,
+         "note": "climbing in a down entry means the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to observe",
+         "at": 25,
+         "gives": "SEE",
+         "note": "to observe is to see"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "US motorists stop at the roadside to watch mountaineers.",
+     "walkthrough": "'pull over' is split: 'over' stacks YANK above EES, which is SEE sent upwards by 'climbing'.",
+     "definitionFit": "Americans, strictly those from the northern states or New England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -347,6 +1308,45 @@
    "clue": {
     "text": "Saturday and Sunday on the beach",
     "enumeration": "5"
+   },
+   "solution": "SANDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the beach",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Saturday",
+       "at": 0,
+       "gives": "S",
+       "note": "S is a calendar abbreviation for Saturday"
+      },
+      {
+       "words": "and",
+       "at": 9,
+       "gives": "AND",
+       "note": "taken as written"
+      },
+      {
+       "words": "Sunday",
+       "at": 13,
+       "gives": "S",
+       "note": "S is a calendar abbreviation for Sunday"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone spends a whole weekend by the sea.",
+     "definitionFit": "A stretch of seashore can be called this in the plural, as in Morecambe's or Camber's on the English coast."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -360,6 +1360,42 @@
    "clue": {
     "text": "When it reacts it contains an explosive element",
     "enumeration": "5"
+   },
+   "solution": "NITRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "explosive element",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "it contains",
+       "at": 15,
+       "note": "it contains says the answer is a run of letters hidden inside the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "When it reacts",
+       "at": 0,
+       "gives": "NITRE",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chemical mixture turns out to hold something that blows up.",
+     "walkthrough": "'element' means an ingredient here, not an entry in the periodic table.",
+     "definitionFit": "Saltpetre, or potassium nitrate, is an ingredient of gunpowder."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "element"
+    }
    }
   },
   {
@@ -373,6 +1409,48 @@
    "clue": {
     "text": "Tropic cereal crop found on European island",
     "enumeration": "9"
+   },
+   "solution": "CAPRICORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tropic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "found on",
+       "at": 19,
+       "note": "found on says one piece is attached after the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "European island",
+       "at": 28,
+       "gives": "CAPRI",
+       "note": "Capri is an Italian island in the Bay of Naples"
+      },
+      {
+       "words": "cereal crop",
+       "at": 7,
+       "gives": "CORN",
+       "note": "corn is a cereal crop"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An exotic grain is growing on an island in Europe.",
+     "walkthrough": "'found on' joins the crop to the end of the island, so the pieces swap their order in the clue.",
+     "definitionFit": "The line of latitude about 23 degrees south of the equator bears this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tropic"
+    }
    }
   },
   {
@@ -386,6 +1464,30 @@
    "clue": {
     "text": "A series of events which are related by Bond",
     "enumeration": "5"
+   },
+   "solution": "CHAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A series of events which are related",
+      "at": 0,
+      "meaning": "a sequence in which one thing leads to the next"
+     },
+     {
+      "text": "Bond",
+      "at": 40,
+      "meaning": "a shackle or fetter, or to fasten with one"
+     }
+    ],
+    "explanation": {
+     "surface": "Agent 007 narrates a string of incidents.",
+     "walkthrough": "'related' wants to mean told and 'Bond' to be James, but they mean connected and a fetter.",
+     "definitionFit": "It is a linked sequence of happenings, and a fetter that restrains a prisoner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bond"
+    }
    }
   },
   {
@@ -399,6 +1501,54 @@
    "clue": {
     "text": "Survey is said to criticise cross",
     "enumeration": "5"
+   },
+   "solution": "IRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cross",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "I",
+       "indicators": [
+        {
+         "text": "is said",
+         "at": 7,
+         "note": "is said means a word is taken as it is heard, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Survey",
+         "at": 0,
+         "gives": "EYE",
+         "note": "to eye something is to survey it"
+        }
+       ]
+      },
+      {
+       "words": "to criticise",
+       "at": 15,
+       "gives": "RATE",
+       "note": "to rate is an old verb for scolding, as in berate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A report supposedly attacks a religious symbol.",
+     "walkthrough": "'is said' turns EYE into the single letter it sounds like. 'cross' is an adjective, not an object.",
+     "definitionFit": "Both words describe someone angry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cross"
+    }
    }
   },
   {
@@ -412,6 +1562,74 @@
    "clue": {
     "text": "He treats bones including old broken toes, by the way",
     "enumeration": "9"
+   },
+   "solution": "OSTEOPATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He treats bones",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 43,
+       "note": "by puts one piece next to another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "old",
+         "at": 26,
+         "gives": "O"
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "including",
+           "at": 16,
+           "note": "including says that a further letter joins the mixture"
+          },
+          {
+           "text": "broken",
+           "at": 30,
+           "note": "something broken is out of order, so the letters are rearranged"
+          }
+         ],
+         "parts": [
+          {
+           "words": "toes",
+           "at": 37,
+           "note": "taken as written"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "the way",
+       "at": 46,
+       "gives": "PATH",
+       "note": "a path is a way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A medical man incidentally looks after long-fractured toes as well.",
+     "walkthrough": "'including' adds O to TOES, 'broken' mixes them to make OSTEO, and 'by' sets the way beside that. 'by the way' is not the idiom.",
+     "definitionFit": "This practitioner manipulates the skeleton and muscles to treat ailments."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
    }
   },
   {
@@ -425,6 +1643,40 @@
    "clue": {
     "text": "With similar characteristics to Jolson and Eisenhower",
     "enumeration": "5"
+   },
+   "solution": "ALIKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With similar characteristics",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Jolson",
+       "at": 32,
+       "gives": "AL",
+       "note": "Al Jolson was the star of The Jazz Singer"
+      },
+      {
+       "words": "Eisenhower",
+       "at": 43,
+       "gives": "IKE",
+       "note": "Ike was the nickname of President Dwight Eisenhower"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody resembles both a singer and a US president.",
+     "walkthrough": "The two Americans are called by first name and nickname.",
+     "definitionFit": "Things that share the same features resemble one another."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -438,6 +1690,41 @@
    "clue": {
     "text": "Measures available are relative",
     "enumeration": "7"
+   },
+   "solution": "STEPSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "relative",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Measures",
+       "at": 0,
+       "gives": "STEPS",
+       "note": "to take steps is to take measures"
+      },
+      {
+       "words": "available",
+       "at": 9,
+       "gives": "ON",
+       "note": "on can mean available, as a dish on the menu"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The yardsticks we have are not absolute.",
+     "walkthrough": "'relative' looks like an adjective but is a noun, a member of the family.",
+     "definitionFit": "A spouse's male child from an earlier partnership is one example of a family member."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "relative"
+    }
    }
   },
   {
@@ -451,6 +1738,47 @@
    "clue": {
     "text": "Lets first page reveal contents",
     "enumeration": "7"
+   },
+   "solution": "PLEASES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "contents",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "first",
+       "at": 5,
+       "note": "first says that one piece stands before the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "page",
+       "at": 11,
+       "gives": "P"
+      },
+      {
+       "words": "Lets",
+       "at": 0,
+       "gives": "LEASES",
+       "note": "to let a property is to lease it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The opening page is allowed to show what a book holds.",
+     "walkthrough": "'contents' is a verb, stressed on its second syllable, not a table in a book; 'first' puts the page in front.",
+     "definitionFit": "To content someone is to satisfy them or make them happy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "contents"
+    }
    }
   }
  ]
