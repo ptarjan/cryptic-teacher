@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-16",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed; printed-crossing fills: 9-across",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "30 entries, 56 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-across": "CONTRAPUNTAL",
    "2-down": "NINES",
@@ -45,8 +45,28 @@
    "25-down": "CALM",
    "27-across": "AHASUERUS",
    "28-across": "PARSIMONIOUS"
+  },
+  "looked": {
+   "9-across": {
+    "answer": "HANSOMCAB",
+    "sure": 98,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "SABINE",
+    "sure": 98,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "PADLOCK",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,7 +80,35 @@
     "text": "Displaying opposition to a form of boating ?",
     "enumeration": "12"
    },
-   "solution": "CONTRAPUNTAL"
+   "solution": "CONTRAPUNTAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Displaying opposition to a form of boating",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Displaying opposition to a form of boating",
+       "at": 0,
+       "note": "read it as a made-up adjective: against, in Latin, then the pole-driven boats of Oxford and Cambridge"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The real word is musical, of melodies set against each other; the clue takes it as 'anti-punting'.",
+     "definitionFit": "Contra means against and a punt is a flat river boat pushed with a pole, so the musical term is punned into disliking punts."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "opposition"
+    }
+   }
   },
   {
    "number": 1,
@@ -73,6 +121,41 @@
    "clue": {
     "text": "Here in lettuce",
     "enumeration": "7"
+   },
+   "solution": "COHERES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lettuce",
+       "at": 8,
+       "gives": "COS",
+       "note": "cos is a lettuce with long crisp leaves"
+      },
+      {
+       "words": "Here",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is to be found among the salad leaves.",
+     "walkthrough": "The clue has no definition, as was common in early Times puzzles; the word built means sticks together."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -87,7 +170,33 @@
     "text": "Sartorial high spot",
     "enumeration": "5"
    },
-   "solution": "NINES"
+   "solution": "NINES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sartorial high spot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sartorial high spot",
+       "at": 0,
+       "note": "sartorial means of clothes: the number people are dressed up to when at their smartest"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone dressed as smartly as possible is said to be dressed up to the nines."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "spot"
+    }
+   }
   },
   {
    "number": 3,
@@ -107,7 +216,33 @@
      }
     ]
    },
-   "solution": "RIOGRANDE"
+   "solution": "RIOGRANDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bound for it in song",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bound for it in song",
+       "at": 0,
+       "note": "the destination named in a sea shanty whose chorus says 'we're bound for' it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The sailors' shanty has the chorus 'And we're bound for the Rio Grande', a river in Brazil."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Bound"
+    }
+   }
   },
   {
    "number": 4,
@@ -121,7 +256,34 @@
     "text": "Shakespearian ice — hockey player",
     "enumeration": "4"
    },
-   "solution": "PUCK"
+   "solution": "PUCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shakespearian ice — hockey player",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shakespearian ice — hockey player",
+       "at": 0,
+       "note": "a player can be a character on stage: this mischievous sprite shares a name with the disc hit about in a rink"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Puck is the sprite in A Midsummer Night's Dream, and a puck is the rubber disc struck on the rink."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "player"
+    }
+   }
   },
   {
    "number": 5,
@@ -135,7 +297,31 @@
     "text": "Blue on us (anag.)",
     "enumeration": "8"
    },
-   "solution": "NEBULOUS"
+   "solution": "NEBULOUS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 12,
+       "note": "short for anagram, so the letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Blue on us",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -149,7 +335,40 @@
     "text": "Concerning a round",
     "enumeration": "5"
    },
-   "solution": "ABOUT"
+   "solution": "ABOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Concerning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 11,
+       "note": "taken as written"
+      },
+      {
+       "words": "round",
+       "at": 13,
+       "gives": "BOUT",
+       "note": "a round is a spell of fighting, or bout, in the boxing ring"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something to do with a circuit, or perhaps a round of drinks.",
+     "definitionFit": "Both are prepositions meaning on the subject of."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 7,
@@ -163,7 +382,32 @@
     "text": "Notched",
     "enumeration": "7"
    },
-   "solution": "CRENATE"
+   "solution": "CRENATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Notched",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Notched",
+       "at": 0,
+       "note": "a plain definition: a botanist's word for a leaf with a scalloped edge"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A botanist's adjective for a leaf whose edge is cut into small rounded teeth."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -177,7 +421,37 @@
     "text": "William's able",
     "enumeration": "8"
    },
-   "solution": "BILLYCAN"
+   "solution": "BILLYCAN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "William's",
+       "at": 0,
+       "gives": "BILLY",
+       "note": "a pet form of the name William, with the 's standing for 'is'"
+      },
+      {
+       "words": "able",
+       "at": 10,
+       "gives": "CAN",
+       "note": "if you are able to do a thing, you can do it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "William is a capable fellow.",
+     "walkthrough": "The clue has no definition: the sentence, said another way, runs together into a camper's cooking pot."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "able"
+    }
+   }
   },
   {
    "number": 9,
@@ -197,7 +471,33 @@
      }
     ]
    },
-   "solution": "HANSOMCAB"
+   "solution": "HANSOMCAB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The mystery of it was an early \"shocker\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The mystery of it was an early \"shocker\"",
+       "at": 0,
+       "note": "a 'shocker' is a sensational cheap novel, and 'The Mystery of' begins the title of a Victorian bestseller"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Fergus Hume's 1886 detective novel, a huge Victorian bestseller, is titled The Mystery of a Hansom Cab."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "shocker"
+    }
+   }
   },
   {
    "number": 10,
@@ -211,7 +511,37 @@
     "text": "Architectural appeal for alms",
     "enumeration": "5"
    },
-   "solution": "OGIVE"
+   "solution": "OGIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Architectural",
+      "at": 0,
+      "note": "an adjective standing for a noun: think of a feature of a building"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "O GIVE",
+     "parts": [
+      {
+       "words": "appeal for alms",
+       "at": 14,
+       "note": "what a beggar might cry out, in a short exclamation and a plea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A begging plea made in the form of a building.",
+     "definitionFit": "An ogive is a pointed Gothic arch or diagonal rib of a vault, a feature from building design."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "appeal"
+    }
+   }
   },
   {
    "number": 11,
@@ -225,7 +555,34 @@
     "text": "Paradoxically people are also assisted to come down by them",
     "enumeration": "6"
    },
-   "solution": "RISERS"
+   "solution": "RISERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Paradoxically people are also assisted to come down by them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Paradoxically people are also assisted to come down by them",
+       "at": 0,
+       "note": "parts of a staircase whose name suggests only going up"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Risers are the upright faces of stairs; their name says going up, yet they help you descend too."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "down"
+    }
+   }
   },
   {
    "number": 12,
@@ -239,7 +596,32 @@
     "text": "\"On the road to Mandalay, Where the old lay\" (Kipling)",
     "enumeration": "8"
    },
-   "solution": "FLOTILLA"
+   "solution": "FLOTILLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"On the road to Mandalay, Where the old lay\" (Kipling)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"On the road to Mandalay, Where the old lay\" (Kipling)",
+       "at": 0,
+       "note": "a quotation with a word missing after 'old': supply the word from Kipling's poem"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Kipling's poem Mandalay has 'Where the old Flotilla lay', meaning the river steamers of Burma."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -252,6 +634,32 @@
    "clue": {
     "text": "Baring-Gould",
     "enumeration": "6"
+   },
+   "solution": "SABINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Baring-Gould",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Baring-Gould",
+       "at": 0,
+       "note": "the surname of the clergyman who wrote 'Onward, Christian Soldiers': give the first name"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Victorian clergyman, novelist and hymn writer had the first name Sabine."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -266,7 +674,34 @@
     "text": "A literary turner",
     "enumeration": "8"
    },
-   "solution": "BOOKWORM"
+   "solution": "BOOKWORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A literary turner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A literary turner",
+       "at": 0,
+       "note": "proverbially even a lowly wriggling creature will turn, and this one spends its time turning pages"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Proverbially even a worm will turn; this one is a keen reader, turning pages."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "turner"
+    }
+   }
   },
   {
    "number": 15,
@@ -280,7 +715,34 @@
     "text": "It sounds hot in this chaise",
     "enumeration": "8"
    },
-   "solution": "CURRICLE"
+   "solution": "CURRICLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It sounds hot in this chaise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It sounds hot in this chaise",
+       "at": 0,
+       "note": "a light carriage whose name begins with the sound of a spicy dish"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A curricle is a light two-wheeled carriage drawn by two horses, and its opening sounds like curry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hot"
+    }
+   }
   },
   {
    "number": 16,
@@ -291,7 +753,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "But a left one is if'it's the one to take (two words)",
+    "text": "But a left one is if it's the one to take (two words)",
     "enumeration": "5,4",
     "separators": [
      {
@@ -300,7 +762,34 @@
      }
     ]
    },
-   "solution": "RIGHTTURN"
+   "solution": "RIGHTTURN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But a left one is if it's the one to take",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But a left one is if it's the one to take",
+       "at": 0,
+       "note": "directions for a driver: the opposite of left is also a word for correct"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Right is both a direction and 'correct', so going left at the junction may be the right turn."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 17,
@@ -320,7 +809,32 @@
      }
     ]
    },
-   "solution": "STOPGAPS"
+   "solution": "STOPGAPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bungs do",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bungs do",
+       "at": 0,
+       "note": "a bung is a plug for a hole, so say what plugs are for, as a verb and its object"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A bung is a plug, and plugging holes is its purpose."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -334,7 +848,32 @@
     "text": "Schemes",
     "enumeration": "8"
    },
-   "solution": "PROJECTS"
+   "solution": "PROJECTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Schemes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Schemes",
+       "at": 0,
+       "note": "a plain definition: plans or undertakings"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both are plural nouns for planned undertakings."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -347,6 +886,34 @@
    "clue": {
     "text": "This is not a foot-fastening",
     "enumeration": "7"
+   },
+   "solution": "PADLOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is not a foot-fastening",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This is not a foot-fastening",
+       "at": 0,
+       "note": "an animal's foot, and a word for securing, join to name something that secures doors and gates instead"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A pad is an animal's paw and a lock secures things, but a padlock has nothing to do with paws."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "foot-fastening"
+    }
    }
   },
   {
@@ -367,7 +934,54 @@
      }
     ]
    },
-   "solution": "EGGNOG"
+   "solution": "EGGNOG",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 10,
+       "note": "about means around, so one piece is wrapped on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 5,
+         "note": "back means going the other way, so the letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Gone",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "a horse",
+       "at": 16,
+       "gives": "GG",
+       "note": "a gee-gee is a child's word for a horse, shortened to GG"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has returned to see about a horse.",
+     "walkthrough": "No part of the clue defines the drink, as was common in early Times puzzles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 20,
@@ -381,7 +995,34 @@
     "text": "Lustrous comments",
     "enumeration": "7"
    },
-   "solution": "GLOSSES"
+   "solution": "GLOSSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lustrous comments",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lustrous comments",
+       "at": 0,
+       "note": "notes that explain a text, by a name that also means surface shine"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Glosses are explanatory notes in a text, and gloss is also a bright sheen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Lustrous"
+    }
+   }
   },
   {
    "number": 21,
@@ -395,7 +1036,34 @@
     "text": "A misrepresentation of the truth concerning a form of condensation",
     "enumeration": "8"
    },
-   "solution": "DEWDROPS"
+   "solution": "DEWDROPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A misrepresentation of the truth concerning a form of condensation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A misrepresentation of the truth concerning a form of condensation",
+       "at": 0,
+       "note": "a name for beads of morning moisture that, read as a sentence, makes a false claim about how they arrive"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Read as a sentence it claims dew falls like rain, but that moisture really forms where it lies."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "condensation"
+    }
+   }
   },
   {
    "number": 22,
@@ -409,7 +1077,42 @@
     "text": "Car is wrecked in Monmouthshire",
     "enumeration": "5"
    },
-   "solution": "RISCA"
+   "solution": "RISCA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Monmouthshire",
+      "at": 15,
+      "note": "stands for a place to be found in that county of south-east Wales"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wrecked",
+       "at": 7,
+       "note": "something wrecked is smashed up, so the letters are broken into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Car is",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A motor accident has happened in a Welsh county.",
+     "definitionFit": "Risca is a Welsh town in the historic county of Monmouthshire, near Newport."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "wrecked"
+    }
+   }
   },
   {
    "number": 23,
@@ -423,7 +1126,34 @@
     "text": "Exclamation of the stamp which has fulfilled its destiny",
     "enumeration": "6"
    },
-   "solution": "STUCCO"
+   "solution": "STUCCO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exclamation of the stamp which has fulfilled its destiny",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Exclamation of the stamp which has fulfilled its destiny",
+       "at": 0,
+       "note": "imagine a postage stamp, now gummed to its envelope, announcing the fact with a cry: the sound names a wall plaster"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Said slowly, the plaster's name sounds like a stamp on an envelope crying 'Stuck, oh!'"
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stamp"
+    }
+   }
   },
   {
    "number": 24,
@@ -437,7 +1167,42 @@
     "text": "It's strange without us",
     "enumeration": "5"
    },
-   "solution": "CURIO"
+   "solution": "CURIO",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 13,
+       "note": "without means lacking, so some letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It's strange",
+       "at": 0,
+       "gives": "CURIOUS",
+       "note": "a thing that is strange is curious"
+      },
+      {
+       "words": "us",
+       "at": 21,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The place feels odd when we are not there.",
+     "walkthrough": "The clue has no separate definition: 'without' takes US from CURIOUS, leaving a collector's oddity."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 25,
@@ -451,7 +1216,32 @@
     "text": "\"Ne'er saw I, never felt, a so deep! The river glideth at his own sweet will \" (Wordsworth)",
     "enumeration": "4"
    },
-   "solution": "CALM"
+   "solution": "CALM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Ne'er saw I, never felt, a so deep! The river glideth at his own sweet will \" (Wordsworth)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Ne'er saw I, never felt, a so deep! The river glideth at his own sweet will \" (Wordsworth)",
+       "at": 0,
+       "note": "a quotation with a word missing after 'a': supply the word from the sonnet on Westminster Bridge"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Wordsworth's sonnet on Westminster Bridge reads 'never felt, a calm so deep!', describing London's dawn stillness."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -464,6 +1254,47 @@
    "clue": {
     "text": "No Scot with Morrison",
     "enumeration": "5"
+   },
+   "solution": "ORRIS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "No",
+       "at": 0,
+       "note": "no means there is none of something, so some letters are taken away"
+      },
+      {
+       "text": "with",
+       "at": 8,
+       "note": "with, after the negative, says where the missing letters would have been found"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Morrison",
+       "at": 13,
+       "note": "taken as written; Herbert Morrison was a British wartime minister"
+      },
+      {
+       "words": "Scot",
+       "at": 3,
+       "gives": "MON",
+       "note": "mon is the Scots form of 'man'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The politician Morrison is not accompanied by anyone Scottish.",
+     "walkthrough": "Nothing defines the iris root: MON leaves from both ends of Morrison, M at the front and ON at the back."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Scot"
+    }
    }
   },
   {
@@ -478,7 +1309,28 @@
     "text": "Xerxes, perhaps, or the Wandering Jew",
     "enumeration": "9"
    },
-   "solution": "AHASUERUS"
+   "solution": "AHASUERUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Xerxes, perhaps",
+      "at": 0,
+      "meaning": "the Persian king, under the name the Book of Esther is thought to give him"
+     },
+     {
+      "text": "the Wandering Jew",
+      "at": 20,
+      "meaning": "the legendary figure doomed to roam the earth until the Second Coming, by his traditional name"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Ahasuerus is the Bible's king in Esther, usually identified with Xerxes, and also the traditional name of the legend's doomed wanderer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -492,7 +1344,31 @@
     "text": "I am soon up, Sir (anag.)",
     "enumeration": "12"
    },
-   "solution": "PARSIMONIOUS"
+   "solution": "PARSIMONIOUS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 19,
+       "note": "short for anagram, so the letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I am soon up, Sir",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
