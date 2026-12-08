@@ -78,7 +78,7 @@ class Batch:
     """fn(key) for each of `keys` in worker threads (each blocks in its own forked child), `width` at a time, started
     in `order` (the first always at once, each further one when may_start() holds and SPACING has passed since the
     last start); result(key) waits for one and gives its answer or raises its error, so the caller takes them in the
-    plan's order. After an error no further paper starts."""
+    plan's order. After an error no further paper starts, and those not started raise it too."""
 
     def __init__(self, keys, fn, order=None, width=None, may_start=None, spacing=None, clock=time.monotonic):
         self.fn, self.may_start, self.clock = fn, may_start or memory_ok, clock
@@ -118,8 +118,13 @@ class Batch:
             try:
                 self.answers[key] = self.fn(key)
             except BaseException as e:  # given back by result(), in the plan's order
-                self.errors[key] = e
-                self.failed = True
+                with self.lock:
+                    self.failed = True
+                    left, self.queue = self.queue, []
+                for k in (key, *left):  # a paper never started must not be waited for
+                    self.errors[k] = e
+                for k in left:
+                    self.done[k].set()
             finally:
                 self.secs[key] = self.clock() - began
                 with self.lock:
