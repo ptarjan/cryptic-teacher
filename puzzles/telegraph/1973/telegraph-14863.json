@@ -15,8 +15,66 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "32 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "BOARD",
+    "sure": 97,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "PRIMER",
+    "sure": 98,
+    "flag": false
+   },
+   "7-across": {
+    "answer": "HOURGLASS",
+    "sure": 98,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "FALL",
+    "sure": 98,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "TROMBONE",
+    "sure": 98,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "TACK",
+    "sure": 98,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "GASLIGHT",
+    "sure": 97,
+    "flag": false
+   },
+   "27-down": {
+    "answer": "SPOILS",
+    "sure": 99,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "DINNER",
+    "sure": 95,
+    "flag": false
+   },
+   "32-across": {
+    "answer": "SCHOOLMAN",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +87,28 @@
    "clue": {
     "text": "Top business men live in a guest house",
     "enumeration": "5"
+   },
+   "solution": "BOARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Top business men",
+      "at": 0,
+      "meaning": "the directors who run a company, taken as a body"
+     },
+     {
+      "text": "live in a guest house",
+      "at": 17,
+      "meaning": "to lodge somewhere, paying for a room and meals"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A company's directors sit as its board, and a paying lodger boards at a guest house."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -42,6 +122,29 @@
    "clue": {
     "text": "Small charge for an elementary textbook",
     "enumeration": "6"
+   },
+   "solution": "PRIMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Small charge",
+      "at": 0,
+      "meaning": "a little explosive used to set off the main one"
+     },
+     {
+      "text": "an elementary textbook",
+      "at": 17,
+      "meaning": "a first schoolbook in a subject"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A primer is the little explosive that detonates the main one, and also a beginner's schoolbook."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "charge"
+    }
    }
   },
   {
@@ -55,6 +158,60 @@
    "clue": {
     "text": "Assign a late pass written up inside",
     "enumeration": "8"
+   },
+   "solution": "ALLOCATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Assign",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 30,
+       "note": "one piece of the clue is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a late",
+       "at": 7,
+       "gives": "ALATE",
+       "note": "taken as written"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "written up",
+         "at": 19,
+         "note": "in a down entry, writing upwards means the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pass",
+         "at": 14,
+         "gives": "COL",
+         "note": "a col is a pass between mountains"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Issue someone a permit to stay out late, with the note already filled in.",
+     "definitionFit": "To give a task or share to somebody is to apportion it, the same act in both words."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pass"
+    }
    }
   },
   {
@@ -69,6 +226,42 @@
     "text": "A new production of ice-acts is unlikely to appeal to him",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "ASCETIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "is unlikely to appeal to him",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "A new production of",
+       "at": 0,
+       "note": "staging something afresh suggests its parts are arranged in a different way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ice-acts",
+       "at": 20,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fresh staging of a skating show will leave one man cold.",
+     "walkthrough": "'him' is the person wanted: the whole clue helps describe him, since a lavish show is just what he would avoid.",
+     "definitionFit": "A person who lives in austere self-denial would not enjoy a frivolous skating spectacle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "production"
+    }
    }
   },
   {
@@ -82,6 +275,36 @@
    "clue": {
     "text": "Only WW? How stupid!",
     "enumeration": "8"
+   },
+   "solution": "NONSENSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How stupid!",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "NO N S E N S E",
+     "parts": [
+      {
+       "words": "Only WW",
+       "at": 0,
+       "note": "think of compass points: take two full sets, and if just two Wests remain, say which points are absent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone scoffs at an offering of just two letters.",
+     "walkthrough": "Two sets of compass points hold N, S, E and W twice over. If there are only Ws, there is no N, S, E, N, S, E.",
+     "definitionFit": "Both are exclamations dismissing something as absurd."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "WW"
+    }
    }
   },
   {
@@ -101,6 +324,49 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PASTTENSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Invested as distinct from investing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 53,
+       "note": "one piece sits within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "artificial gems",
+       "at": 56,
+       "gives": "PASTE",
+       "note": "paste is the hard glass used for imitation jewels"
+      },
+      {
+       "words": "an old half-note",
+       "at": 36,
+       "gives": "TENS",
+       "note": "ten shillings, written 10s, was half a pound in Britain's old money and had its own banknote"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has put a piece of old paper money into fake jewels.",
+     "walkthrough": "The definition is grammatical: compare the endings of the two verbs. Ten shillings (TEN S) was half a pound before Britain's currency went decimal in 1971.",
+     "definitionFit": "The '-ed' form of the verb describes completed action, whereas '-ing' marks the present participle."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Invested"
+    }
    }
   },
   {
@@ -120,6 +386,33 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "HOURGLASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Timepiece whose moving parts run down and cannot be wound up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Timepiece whose moving parts run down and cannot be wound up",
+       "at": 0,
+       "note": "here 'run down' is literal: the moving parts are grains that fall, so there is no spring to wind"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Sand literally runs down through it to measure time, and it has no spring to wind."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "run"
+    }
    }
   },
   {
@@ -133,6 +426,53 @@
    "clue": {
     "text": "Mineral which gets gunners into fight",
     "enumeration": "5"
+   },
+   "solution": "BORAX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mineral",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 14,
+       "note": "works with the later 'into' to say one piece is brought within another"
+      },
+      {
+       "text": "into",
+       "at": 27,
+       "note": "one piece goes within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fight",
+       "at": 32,
+       "gives": "BOX",
+       "note": "to box is to fight with the fists"
+      },
+      {
+       "words": "gunners",
+       "at": 19,
+       "gives": "RA",
+       "note": "RA is the Royal Artillery, the British Army's gunners"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A coveted mineral drags artillerymen into a battle.",
+     "definitionFit": "It is a white crystalline salt dug from dry lake beds, used in glass and cleaning."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "gunners"
+    }
    }
   },
   {
@@ -146,6 +486,29 @@
    "clue": {
     "text": "Come down for the autumn",
     "enumeration": "4"
+   },
+   "solution": "FALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Come down",
+      "at": 0,
+      "meaning": "to drop or descend"
+     },
+     {
+      "text": "the autumn",
+      "at": 14,
+      "meaning": "the season, under its American name"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To descend is to fall, and Americans use the same word for the season when leaves drop."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "down"
+    }
    }
   },
   {
@@ -159,6 +522,34 @@
    "clue": {
     "text": "It is extensively played in orchestras",
     "enumeration": "8"
+   },
+   "solution": "TROMBONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is extensively played in orchestras",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is extensively played in orchestras",
+       "at": 0,
+       "note": "take 'extensively' literally: the player has to lengthen the thing to change the note"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The brass player extends its slide in and out to change pitch."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "extensively"
+    }
    }
   },
   {
@@ -172,6 +563,35 @@
    "clue": {
     "text": "Capital way to keep postage stamp collections",
     "enumeration": "6"
+   },
+   "solution": "ASSETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Capital",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "AS SETS",
+     "parts": [
+      {
+       "words": "way to keep postage stamp collections",
+       "at": 8,
+       "note": "collectors prefer their stamps complete, so say in two words the form in which they would hold them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A splendid method of storing a philatelist's treasures.",
+     "definitionFit": "In finance, capital is the property and money a person or firm owns."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Capital"
+    }
    }
   },
   {
@@ -185,6 +605,47 @@
    "clue": {
     "text": "Song of an American uncle leaving Samaria",
     "enumeration": "4"
+   },
+   "solution": "ARIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Song",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "leaving",
+       "at": 26,
+       "note": "going away, so some letters depart from a longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Samaria",
+       "at": 34,
+       "note": "taken as written"
+      },
+      {
+       "words": "an American uncle",
+       "at": 8,
+       "gives": "SAM",
+       "note": "Uncle Sam personifies the United States"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An uncle from the States sings as he departs from the Holy Land.",
+     "definitionFit": "It is a solo vocal piece in an opera."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "uncle"
+    }
    }
   },
   {
@@ -198,6 +659,35 @@
    "clue": {
     "text": "A native of the Pacific maybe who admits to repeating libels",
     "enumeration": "8"
+   },
+   "solution": "ISLANDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A native of the Pacific maybe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "I SLANDER",
+     "parts": [
+      {
+       "words": "who admits to repeating libels",
+       "at": 30,
+       "note": "imagine the two-word confession of someone who speaks falsehoods about others"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Polynesian owns up to spreading defamatory stories.",
+     "definitionFit": "Someone from Fiji or Samoa, for instance, lives on land surrounded by ocean."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Pacific"
+    }
    }
   },
   {
@@ -211,6 +701,41 @@
    "clue": {
     "text": "Outer covering of a new sink",
     "enumeration": "4"
+   },
+   "solution": "SKIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Outer covering",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "new",
+       "at": 20,
+       "note": "a new version suggests the same letters in a fresh order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sink",
+       "at": 24,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The wrapping on a freshly delivered basin.",
+     "definitionFit": "The body's outermost layer, or the peel of a fruit, is its covering."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "sink"
+    }
    }
   },
   {
@@ -224,6 +749,64 @@
    "clue": {
     "text": "A socially acceptable bounder turning up with debts is certainly bold",
     "enumeration": "9"
+   },
+   "solution": "AUDACIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "certainly bold",
+      "at": 55
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "socially acceptable",
+       "at": 2,
+       "gives": "U",
+       "note": "U stands for upper-class, hence socially correct in British usage"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning up",
+         "at": 30,
+         "note": "in a down entry, turning upwards means reading from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bounder",
+         "at": 22,
+         "gives": "CAD",
+         "note": "a cad is a dishonourable man"
+        }
+       ]
+      },
+      {
+       "words": "debts",
+       "at": 46,
+       "gives": "IOUS",
+       "note": "IOUs are written promises to pay what is owed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A well-bred cad who arrives owing everybody money has some nerve.",
+     "definitionFit": "It describes someone daring to the point of cheek."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "turning"
+    }
    }
   },
   {
@@ -237,6 +820,29 @@
    "clue": {
     "text": "Food which requires the course to be changed",
     "enumeration": "4"
+   },
+   "solution": "TACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Food",
+      "at": 0,
+      "meaning": "a sailor's biscuit, when hard, is an example"
+     },
+     {
+      "text": "requires the course to be changed",
+      "at": 11,
+      "meaning": "a sailing manoeuvre that turns the boat onto a different heading"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Hard tack is ship's biscuit, and a sailor who makes a tack must alter the boat's heading."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "course"
+    }
    }
   },
   {
@@ -250,6 +856,47 @@
    "clue": {
     "text": "To be such a bishop may be a Catholic aspiration",
     "enumeration": "4"
+   },
+   "solution": "ARCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To be such a bishop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 27,
+       "note": "taken as written"
+      },
+      {
+       "words": "Catholic",
+       "at": 29,
+       "gives": "RC",
+       "note": "RC is short for Roman Catholic"
+      },
+      {
+       "words": "aspiration",
+       "at": 38,
+       "gives": "H",
+       "note": "to aspirate is to sound an aitch, so this is the letter breathed out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A devout churchman dreams of promotion to high office.",
+     "walkthrough": "'aspiration' looks like ambition, but it is the breathy sound of the letter H. The definition wants what is put before 'bishop' for a higher rank.",
+     "definitionFit": "Put before 'bishop', this prefix meaning chief names the clergyman of higher rank."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "aspiration"
+    }
    }
   },
   {
@@ -263,6 +910,40 @@
    "clue": {
     "text": "What he sells is nutritious, but dear in France",
     "enumeration": "7"
+   },
+   "solution": "BUTCHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What he sells is nutritious",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "but",
+       "at": 29,
+       "note": "taken as written"
+      },
+      {
+       "words": "dear in France",
+       "at": 33,
+       "gives": "CHER",
+       "note": "cher is the French word for dear"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trader's wholesome goods are expensive across the Channel.",
+     "definitionFit": "He is the tradesman who deals in meat, a nourishing food."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "but"
+    }
    }
   },
   {
@@ -276,6 +957,59 @@
    "clue": {
     "text": "Conveyance includes a loan which is dated",
     "enumeration": "8"
+   },
+   "solution": "CALENDAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "which is dated",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 11,
+       "note": "one piece contains the rest within its letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Conveyance",
+       "at": 0,
+       "gives": "CAR",
+       "note": "a car is a vehicle that conveys people"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 20,
+         "note": "taken as written"
+        },
+        {
+         "words": "loan",
+         "at": 22,
+         "gives": "LEND",
+         "note": "a lend is an informal word for a loan"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A property transfer document mentions a debt with a date on it.",
+     "definitionFit": "It is a chart marked with all the days of the year, so it carries dates."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dated"
+    }
    }
   },
   {
@@ -289,6 +1023,35 @@
    "clue": {
     "text": "Certainly not prosaic-just the opposite",
     "enumeration": "7"
+   },
+   "solution": "INVERSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "just the opposite",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN VERSE",
+     "parts": [
+      {
+       "words": "Certainly not prosaic",
+       "at": 0,
+       "note": "prosaic here means written in prose, so say in two words how a poem is written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is anything but dull.",
+     "definitionFit": "One thing is contrary to another when it is turned exactly the other way round."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "prosaic"
+    }
    }
   },
   {
@@ -302,6 +1065,51 @@
    "clue": {
     "text": "Eating mince on getting a denial",
     "enumeration": "8"
+   },
+   "solution": "NEGATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a denial",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mince",
+         "at": 7,
+         "note": "to mince is to chop up, so the letters are cut up and mixed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Eating",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "on",
+       "at": 13,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tucking into chopped meat after being turned down.",
+     "definitionFit": "To contradict a statement, saying it is not so, is to perform this act."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "mince"
+    }
    }
   },
   {
@@ -315,6 +1123,40 @@
    "clue": {
     "text": "Sugar producer from a Mexican estate",
     "enumeration": "4"
+   },
+   "solution": "CANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sugar producer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 15,
+       "note": "the wanted letters are taken out of a longer stretch of the clue"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a Mexican estate",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plantation owner in Mexico makes sugar.",
+     "definitionFit": "The tall tropical grass is crushed for its sweet juice."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "producer"
+    }
    }
   },
   {
@@ -328,6 +1170,61 @@
    "clue": {
     "text": "Draw up Army on open land?",
     "enumeration": "7"
+   },
+   "solution": "ATTRACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Draw",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 13,
+       "note": "in a down entry, one piece stands on top of the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 5,
+         "note": "in a down entry, letters sent upwards read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Army",
+         "at": 8,
+         "gives": "TA",
+         "note": "TA is the Territorial Army, Britain's volunteer reserve force"
+        }
+       ]
+      },
+      {
+       "words": "open land",
+       "at": 16,
+       "gives": "TRACT",
+       "note": "a tract is an expanse of land"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Arrange the troops in ranks across a plain.",
+     "walkthrough": "'Draw up' reads as one phrase, but 'Draw' is the definition and 'up' turns TA into AT.",
+     "definitionFit": "A magnet pulls iron towards it, and a show pulls in crowds."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Draw"
+    }
    }
   },
   {
@@ -347,6 +1244,33 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "GASLIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A tapped source of illumination",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A tapped source of illumination",
+       "at": 0,
+       "note": "here 'tapped' means fitted with a tap that turns the supply of fuel on and off"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Old lamps burned fuel piped in and controlled by a tap."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "tapped"
+    }
    }
   },
   {
@@ -360,6 +1284,41 @@
    "clue": {
     "text": "Turn to the sappers for blood",
     "enumeration": "4"
+   },
+   "solution": "GORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "blood",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Turn",
+       "at": 0,
+       "gives": "GO",
+       "note": "a go is a turn in a game"
+      },
+      {
+       "words": "the sappers",
+       "at": 8,
+       "gives": "RE",
+       "note": "RE is the Royal Engineers, the British Army corps nicknamed sappers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ask the army engineers when a transfusion is needed.",
+     "definitionFit": "It is a word for what is shed and spilt from a wound."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Turn"
+    }
    }
   },
   {
@@ -373,6 +1332,41 @@
    "clue": {
     "text": "Note the tree is cut",
     "enumeration": "4"
+   },
+   "solution": "GASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cut",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Note",
+       "at": 0,
+       "gives": "G",
+       "note": "G is a note of the musical scale"
+      },
+      {
+       "words": "the tree",
+       "at": 5,
+       "gives": "ASH",
+       "note": "an ash is a common woodland tree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Observe that someone has been at the trunk with an axe.",
+     "definitionFit": "It is a long, deep wound, or to make one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Note"
+    }
    }
   },
   {
@@ -386,6 +1380,29 @@
    "clue": {
     "text": "Ruins the loot",
     "enumeration": "6"
+   },
+   "solution": "SPOILS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ruins",
+      "at": 0,
+      "meaning": "a verb here: damages or mars something"
+     },
+     {
+      "text": "the loot",
+      "at": 6,
+      "meaning": "goods plundered in war or taken by thieves"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Someone who mars a thing spoils it, and plunder is the spoils of war."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Ruins"
+    }
    }
   },
   {
@@ -399,6 +1416,42 @@
    "clue": {
     "text": "The lady unaffected by reversals",
     "enumeration": "5"
+   },
+   "solution": "MADAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The lady",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "unaffected by reversals",
+       "at": 9,
+       "note": "turning the word round makes no difference, so it reads alike in both directions"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The lady",
+       "at": 0,
+       "gives": "MADAM",
+       "note": "these definition words give the whole answer, and the answer is itself the palindrome: it reads the same from either end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman stays calm through every setback.",
+     "definitionFit": "It is a polite form of address for a woman."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "reversals"
+    }
    }
   },
   {
@@ -412,6 +1465,32 @@
    "clue": {
     "text": "A gong-or what it announces?",
     "enumeration": "6"
+   },
+   "solution": "DINNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A gong-or what it announces?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A gong-or what it announces?",
+       "at": 0,
+       "note": "the word goes before 'gong' to name the kind sounded in a grand house, and alone it is what the sound calls people to"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In grand houses a gong was struck to call people to the evening meal."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -425,6 +1504,52 @@
    "clue": {
     "text": "Quite sensible for rodent to confuse a lion",
     "enumeration": "8"
+   },
+   "solution": "RATIONAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quite sensible",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "rodent",
+       "at": 19,
+       "gives": "RAT",
+       "note": "a rat is a gnawing animal"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confuse",
+         "at": 29,
+         "note": "to confuse is to muddle, so the letters lose their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a lion",
+         "at": 37,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is wise of a small animal to bewilder a big cat.",
+     "definitionFit": "It describes a person or decision guided by reason."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "confuse"
+    }
    }
   },
   {
@@ -438,6 +1563,42 @@
    "clue": {
     "text": "Many a Russian flower painted on the wall",
     "enumeration": "5"
+   },
+   "solution": "MURAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "painted on the wall",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Many a",
+       "at": 0,
+       "gives": "M",
+       "note": "M is the Roman numeral for a thousand, a large number"
+      },
+      {
+       "words": "Russian flower",
+       "at": 7,
+       "gives": "URAL",
+       "note": "a flower is something that flows: the Ural is a river in Russia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Blossoms from Russia decorate a room.",
+     "walkthrough": "'flower' looks like a bloom, but it is a thing that flows, a river.",
+     "definitionFit": "As an adjective it means 'of a wall', used of pictures done straight onto one."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "flower"
+    }
    }
   },
   {
@@ -451,6 +1612,30 @@
    "clue": {
     "text": "Mediaeval philosopher in form?",
     "enumeration": "9"
+   },
+   "solution": "SCHOOLMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mediaeval philosopher",
+      "at": 0,
+      "meaning": "a scholastic thinker such as Aquinas or Duns Scotus"
+     },
+     {
+      "text": "in form?",
+      "at": 22,
+      "meaning": "a form is a class of pupils in Britain, so this suggests a male person found in one"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The scholastic thinkers of the Middle Ages had this name, and a man in a form is a man at school."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "form"
+    }
    }
   }
  ]
