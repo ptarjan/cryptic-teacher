@@ -2774,15 +2774,14 @@ def never_read_floor_held(ceiling_left, never_live, never_wait, floor=1):
     """Whether a solution read (solution_unit, no part of the fix share) waits: the last ceiling slot stays for the never-read
     pages while some wait and none runs, so a plan of solution reads cannot take every slot (each class keeps one, as in
     fix_quota). Past that one slot the solution reads lead: 12-06 owner, "focus the scan readings on getting solutions".
-    `floor`: how many slots they keep, more than one while the VLM has nothing to do (never_read_floor)."""
+    `floor`: how many slots they keep (never_read_floor)."""
     return bool(never_wait and never_live < floor and ceiling_left <= floor - never_live)
 
 
-def never_read_floor(ceiling, vlm_short):
-    """The slots solution reads leave to never-read pages: a third of the unit ceiling while the VLM's spool is under its
-    target (`vlm_short`), else one. Solution reads ask the VLM almost nothing, so 12-08 they left the GPU idle with
-    ~13,000 never-read pages waiting (owner: "use all the resources")."""
-    return max(1, ceiling // 3) if vlm_short else 1
+def never_read_floor(ceiling):
+    """The slots solution reads leave to never-read pages: half of the unit ceiling, at least one. 12-08: behind the solution
+    reads, first reads fell from ~1,000 a day to 81-290 with ~13,000 pages waiting (owner: "scans being that slow sucks")."""
+    return max(1, ceiling // 2)
 
 
 class ClassYield:
@@ -5835,7 +5834,7 @@ class _SlotBalancer:
         self.reason_other = {}  # reason -> whether a unit of another reason is queued and untried
         # Fix rereads and never-read reads share the slots by measured writes per unit-hour (fix_quota).
         self.fix_live = sum(1 for _, (v, _at) in self.units_running() if reads_class(v) == "fix")
-        self.never_floor = never_read_floor(mem_gate.unit_ceiling(), len(self.queued) < vlm_feed_target() and not self.vlm_off)
+        self.never_floor = never_read_floor(mem_gate.unit_ceiling())
         self.never_live = sum(1 for _, (v, _at) in self.units_running() if never_read_unit(v))
         self.never_waits = None
         self.fix_exploring = sum(1 for _, (v, _at) in self.units_running()
@@ -5867,9 +5866,11 @@ class _SlotBalancer:
 
     def non_times_gate(self, v):
         """Whether the non-Times cap refuses unit `v` now (the walk's gate); it gives way once a walk left slots empty.
-        A never-scanned scan that measures at least the waiting rereads passes it, as a never-read read does."""
+        A never-scanned scan that measures at least the waiting rereads passes it, as a never-read read does,
+        and first reads under their floor (12-08: the cap of 2 kept them from the slots never_read_floor held for them)."""
         return (self.idle_relax < 1 and non_times_held(v, self.times_papers, self.times_due, self.non_times_live, NON_TIMES_BESIDE_TIMES)
-                and not (first_read_work(v) and self.fix_live >= self.fix_quota) and not self.scan_better(v))
+                and not (first_read_work(v) and (self.fix_live >= self.fix_quota or self.never_live < self.never_floor))
+                and not self.scan_better(v))
 
     def scan_unyielding(self, v):
         """Whether the scan-yield gate refuses never-scanned scan `v`: its paper-decade's scans measure below the

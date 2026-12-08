@@ -111,7 +111,7 @@ check("supplying reads lead and the corrections stay behind with the other fixes
 check("one slot is left to the never-read pages: held at the last slot while they wait and none runs",
       [eq.never_read_floor_held(*a) for a in ((1, 0, True), (0, 0, True), (2, 0, True), (1, 1, True), (1, 0, False))],
       [True, True, False, False, False])
-check("a third of the slots while the VLM is short of work, else one", [eq.never_read_floor(*a) for a in ((12, True), (12, False), (2, True))], [4, 1, 1])
+check("half the slots, at least one", [eq.never_read_floor(n) for n in (13, 2, 1)], [6, 1, 1])
 check("a wider floor holds solution reads until the never-read pages have it",
       [eq.never_read_floor_held(*a) for a in ((4, 0, True, 4), (5, 0, True, 4), (2, 2, True, 4), (3, 2, True, 4), (1, 4, True, 4), (1, 0, False, 4))],
       [True, False, True, False, False, False])
