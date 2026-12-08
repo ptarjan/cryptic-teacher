@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "34 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), or as the one past answer its crossings left that the printed letters allow, agrees with the 31 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "34 entries, 73 crossings, 0 conflicts, agrees with the 31 answers the paper printed",
   "printed": {
    "1-across": "SWORDOFDAMOCLES",
    "2-down": "ONGUARD",
@@ -51,8 +51,23 @@
    "6-down": "ORNEVER",
    "12-across": "NOVALIA",
    "14-down": "ANGLO"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "SEPTIMUSHARDING",
+    "sure": 99,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "LORELEI",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -76,7 +91,35 @@
      }
     ]
    },
-   "solution": "SWORDOFDAMOCLES"
+   "solution": "SWORDOFDAMOCLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No business man would care to include this among his overheads",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No business man would care to include this among his overheads",
+       "at": 0,
+       "note": "overheads are running costs, but taken literally they are things hanging above one's head, such as a legendary threat suspended by a hair"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An employer wants to keep one unwelcome item out of the firm's running costs.",
+     "definitionFit": "In the legend a blade hung by a single horsehair over a courtier at a banquet, so it is literally an unwelcome overhead."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "overheads"
+    }
+   }
   },
   {
    "number": 1,
@@ -95,6 +138,32 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SEPTIMUSHARDING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Warden to Trollopians",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The Warden to Trollopians",
+       "at": 0,
+       "note": "readers of Anthony Trollope know who holds the title post in his 1855 novel The Warden"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Reverend Septimus Harding is the title character of Trollope's novel The Warden, in charge of Hiram's Hospital."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -115,7 +184,34 @@
      }
     ]
    },
-   "solution": "ONGUARD"
+   "solution": "ONGUARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where to see a bearskin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where to see a bearskin",
+       "at": 0,
+       "note": "a bearskin is the tall fur hat worn by British sentries outside royal palaces"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The tall fur hat is worn by British Guards on sentry duty, as at Buckingham Palace."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bearskin"
+    }
+   }
   },
   {
    "number": 3,
@@ -129,7 +225,34 @@
     "text": "Seed tin (anag.)",
     "enumeration": "7"
    },
-   "solution": "DESTINE"
+   "solution": "DESTINE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 10,
+       "note": "short for anagram, telling you outright to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Seed",
+       "at": 0
+      },
+      {
+       "words": "tin",
+       "at": 5
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -143,7 +266,35 @@
     "text": "The man who slings his hook",
     "enumeration": "6"
    },
-   "solution": "FISHER"
+   "solution": "FISHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The man who slings his hook",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The man who slings his hook",
+       "at": 0,
+       "note": "to sling your hook is British slang for going away; here a real hook is thrown, on a line"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man clears off and leaves.",
+     "definitionFit": "An angler casts a hook on the end of a line."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hook"
+    }
+   }
   },
   {
    "number": 5,
@@ -157,7 +308,54 @@
     "text": "Not rising with any around",
     "enumeration": "6"
    },
-   "solution": "ANTONY"
+   "solution": "ANTONY",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 11,
+       "note": "introduces the piece that is to accompany the other"
+      },
+      {
+       "text": "around",
+       "at": 20,
+       "note": "something around another thing encloses it on both sides"
+      }
+     ],
+     "parts": [
+      {
+       "words": "any",
+       "at": 16
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 4,
+         "note": "in a down entry, rising letters run upwards, so they read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Not",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody stays in their seat while there are people about."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -177,7 +375,32 @@
      }
     ]
    },
-   "solution": "ORNEVER"
+   "solution": "ORNEVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A timely saying with 25 across",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A timely saying with 25 across",
+       "at": 0,
+       "note": "put after the word at 25 across, this finishes a proverbial phrase about seizing the moment"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It completes the proverbial 'now or never', a saying about time that urges immediate action."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -191,7 +414,32 @@
     "text": "Habitat of the Rhine siren",
     "enumeration": "7"
    },
-   "solution": "LORELEI"
+   "solution": "LORELEI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Habitat of the Rhine siren",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Habitat of the Rhine siren",
+       "at": 0,
+       "note": "a plain reference to the river cliff where a legendary maiden's singing lured boatmen to their deaths"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Lorelei is the rock above the German river where the legendary singing maiden of that name sat."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -205,7 +453,42 @@
     "text": "My lithe cats play (anag.)",
     "enumeration": "15"
    },
-   "solution": "SYMPATHETICALLY"
+   "solution": "SYMPATHETICALLY",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 20,
+       "note": "short for anagram, telling you outright to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "My",
+       "at": 0
+      },
+      {
+       "words": "lithe",
+       "at": 3
+      },
+      {
+       "words": "cats",
+       "at": 9
+      },
+      {
+       "words": "play",
+       "at": 14
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -219,7 +502,34 @@
     "text": "His chance will come when the R.A.F. is turned into cavalry",
     "enumeration": "7"
    },
-   "solution": "PEGASUS"
+   "solution": "PEGASUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His chance will come when the R.A.F. is turned into cavalry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His chance will come when the R.A.F. is turned into cavalry",
+       "at": 0,
+       "note": "the R.A.F. is Britain's air force; if airmen rode mounts instead of planes, they would need one that could fly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Britain's airmen are to be converted into mounted troops, giving somebody his big break.",
+     "definitionFit": "The winged horse of Greek myth is the one mount that a flying cavalry could use."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 10,
@@ -233,7 +543,42 @@
     "text": "So much French spirit produces choler",
     "enumeration": "7"
    },
-   "solution": "TANTRUM"
+   "solution": "TANTRUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "choler",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "So much French",
+       "at": 0,
+       "gives": "TANT",
+       "note": "the French word for 'so much' is tant"
+      },
+      {
+       "words": "spirit",
+       "at": 15,
+       "gives": "RUM",
+       "note": "rum is an alcoholic spirit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drinking a great deal of cognac puts people in a bad temper.",
+     "walkthrough": "'French' wants to describe the spirit, suggesting brandy, but it belongs with 'So much'.",
+     "definitionFit": "Choler is anger, and this is an outburst of it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 11,
@@ -247,7 +592,32 @@
     "text": "Just fancy'!",
     "enumeration": "7"
    },
-   "solution": "IMAGINE"
+   "solution": "IMAGINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just fancy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Just fancy",
+       "at": 0,
+       "note": "an exclamation of surprise, inviting the listener to picture something"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both are exclamations of surprise, asking the hearer to picture something remarkable."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -261,7 +631,48 @@
     "text": "After November other things have a bearing on the land",
     "enumeration": "7"
    },
-   "solution": "NOVALIA"
+   "solution": "NOVALIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "have a bearing on the land",
+      "at": 28,
+      "note": "a loose definition: a farming noun for fields, put as a verb phrase"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "one piece is to follow another in the order of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "November",
+       "at": 6,
+       "gives": "NOV",
+       "note": "Nov is the usual short form of the month"
+      },
+      {
+       "words": "other things",
+       "at": 15,
+       "gives": "ALIA",
+       "note": "alia is Latin for other things, as in 'inter alia'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Once autumn is over, different factors affect how the farm is run.",
+     "definitionFit": "The Latin-derived term means ground newly ploughed or brought under cultivation, so it concerns the land."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -275,7 +686,34 @@
     "text": "No doubt he brightened up golf",
     "enumeration": "3"
    },
-   "solution": "RAY"
+   "solution": "RAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No doubt he brightened up golf",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No doubt he brightened up golf",
+       "at": 0,
+       "note": "the surname of a champion golfer is also something that brings light"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Ted Ray, the Jersey golfer, won the Open in 1912, and his surname is a beam of light."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "brightened"
+    }
+   }
   },
   {
    "number": 14,
@@ -289,7 +727,32 @@
     "text": "Hyphenated English",
     "enumeration": "5"
    },
-   "solution": "ANGLO"
+   "solution": "ANGLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hyphenated English",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hyphenated English",
+       "at": 0,
+       "note": "the form that 'English' takes before a hyphen, as in the compound ending -Saxon"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This prefix means English and is joined by a hyphen, as in Anglo-French."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 15,
@@ -303,7 +766,35 @@
     "text": "In these, at least one can't be accused of being overdressed",
     "enumeration": "6"
    },
-   "solution": "UNDIES"
+   "solution": "UNDIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In these, at least one can't be accused of being overdressed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In these, at least one can't be accused of being overdressed",
+       "at": 0,
+       "note": "the opposite of 'over' is the hint: clothes worn beneath all the others"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nervous guest picks an outfit nobody will think too formal.",
+     "definitionFit": "Someone wearing only underclothes is certainly not dressed too formally."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "overdressed"
+    }
+   }
   },
   {
    "number": 16,
@@ -317,7 +808,32 @@
     "text": "He was asked to pick up his musket",
     "enumeration": "3"
    },
-   "solution": "SAM"
+   "solution": "SAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He was asked to pick up his musket",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He was asked to pick up his musket",
+       "at": 0,
+       "note": "a plain reference to the stubborn soldier of Stanley Holloway's comic monologues, who would not pick up a dropped gun"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Stanley Holloway's comic monologue the soldier Sam Small refuses to retrieve his dropped gun until asked nicely."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -328,10 +844,52 @@
    },
    "length": 6,
    "clue": {
-    "text": "1, so to speak, am enraged and simply ghastly",
+    "text": "I, so to speak, am enraged and simply ghastly",
     "enumeration": "6"
    },
-   "solution": "WRAITH"
+   "solution": "WRAITH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "simply ghastly",
+      "at": 31,
+      "note": "an adjective in the clue for a noun: ghastly in its old sense of ghost-like"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "so to speak, am",
+       "at": 3,
+       "note": "the aside says to take the next word as a play on words, meaning placed within a feeling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "enraged",
+       "at": 19,
+       "gives": "WRATH",
+       "note": "to be en-raged is to be put in a rage, and rage is wrath"
+      },
+      {
+       "words": "I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A furious person confesses to looking dreadful.",
+     "walkthrough": "'so to speak' flags the pun: 'enraged' is read as 'en-raged', so I goes in a rage.",
+     "definitionFit": "Ghastly once meant like a ghost, and this is a spectre."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "enraged"
+    }
+   }
   },
   {
    "number": 17,
@@ -345,7 +903,42 @@
     "text": "Wembley isn't in Salop, but this part of it is",
     "enumeration": "3"
    },
-   "solution": "WEM"
+   "solution": "WEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wembley isn't in Salop, but this part of it is",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "this part of it",
+       "at": 28,
+       "note": "only a portion of a longer word is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wembley",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A geography lesson: the London suburb lies outside Shropshire, except for one bit.",
+     "walkthrough": "Salop is another name for Shropshire, an English county. The whole clue defines the answer, with 'this part of it' picking a run of letters from Wembley.",
+     "definitionFit": "Wem is a market town in Shropshire (Salop), and its name begins that of the London suburb."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 18,
@@ -359,7 +952,32 @@
     "text": "Dispute",
     "enumeration": "5"
    },
-   "solution": "ARGUE"
+   "solution": "ARGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dispute",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dispute",
+       "at": 0,
+       "note": "a plain definition: the verb, to quarrel in words"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both verbs mean to quarrel or contend in words."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -373,7 +991,30 @@
     "text": "Concealed by Charlemagne",
     "enumeration": "6"
    },
-   "solution": "HARLEM"
+   "solution": "HARLEM",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Concealed by",
+       "at": 0,
+       "note": "something concealed is out of sight, so look within the neighbouring letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Charlemagne",
+       "at": 13
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -387,7 +1028,33 @@
     "text": "Favourite instruments of 27, perhaps",
     "enumeration": "7"
    },
-   "solution": "REBECKS"
+   "solution": "REBECKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Favourite instruments of 27, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Favourite instruments of 27, perhaps",
+       "at": 0,
+       "note": "medieval fiddles whose name begins like that of the girl at 27 across, so she might be fond of them"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These medieval bowed fiddles sound like Rebecca's own name, so she might favour them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 21,
@@ -401,7 +1068,33 @@
     "text": "When acting for himself an accuser",
     "enumeration": "7"
    },
-   "solution": "EXCUSER"
+   "solution": "EXCUSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When acting for himself an accuser",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When acting for himself an accuser",
+       "at": 0,
+       "note": "from the French proverb 'qui s'excuse, s'accuse': whoever makes a defence of his own conduct points to his guilt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man without a lawyer brings a charge in court.",
+     "definitionFit": "The French proverb 'qui s'excuse, s'accuse' says that one who pleads pardon for himself admits guilt."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 22,
@@ -415,7 +1108,45 @@
     "text": "Not to be confused with Sir Walter's wife, that's lucky",
     "enumeration": "6"
    },
-   "solution": "MASCOT"
+   "solution": "MASCOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that's lucky",
+      "at": 43,
+      "note": "a thing that's lucky, so the phrase stands for a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "MASCOT",
+     "indicators": [
+      {
+       "text": "Not to be confused with",
+       "at": 0,
+       "note": "two things easily confused are nearly alike, here in how they are said"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sir Walter's wife",
+       "at": 24,
+       "gives": "MASCOTT",
+       "note": "the novelist Sir Walter Scott's wife might be called Ma Scott"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has luckily avoided being mistaken for a knight's wife.",
+     "definitionFit": "It is a person, animal or thing kept to bring good fortune."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "lucky"
+    }
+   }
   },
   {
    "number": 23,
@@ -429,7 +1160,42 @@
     "text": "He displays charity developing 'little by little",
     "enumeration": "7"
    },
-   "solution": "ALMERIC"
+   "solution": "ALMERIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "charity developing",
+       "at": 12,
+       "gives": "ALM",
+       "note": "alm is the singular of alms, charitable gifts, and it is developing because more is added on"
+      },
+      {
+       "words": "little by little",
+       "at": 32,
+       "gives": "ERIC",
+       "note": "Dean Farrar's 1858 school story is titled Eric, or, Little by Little"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man gradually becomes more generous to the poor.",
+     "walkthrough": "'little by little' looks like an adverb, but it is the subtitle of a once-famous Victorian school novel.",
+     "definitionFit": "It is a man's name, an old variant of Almaric, so 'he' could be called this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "little"
+    }
+   }
   },
   {
    "number": 24,
@@ -443,7 +1209,62 @@
     "text": "Two cars in collision produce most of this fur, nearly all finally",
     "enumeration": "7"
    },
-   "solution": "CARACAL"
+   "solution": "CARACAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this fur",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "finally",
+       "at": 59,
+       "note": "what is final comes last, so this piece goes to the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Two cars in collision produce most of",
+       "at": 0,
+       "gives": "CARAC",
+       "note": "one CAR forwards meets another CAR backwards, head on, sharing the R where they strike; this makes up most of the letters"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "nearly",
+         "at": 48,
+         "note": "nearly the whole of a word means that its last letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "all",
+         "at": 55
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A road smash somehow ends with a nearly complete fur coat.",
+     "walkthrough": "The two cars meet nose to nose: CAR and RAC overlap at the R. 'nearly' trims all to AL, and 'finally' places it last.",
+     "definitionFit": "The caracal is a lynx-like wild cat, and its pelt goes by the same name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 25,
@@ -457,7 +1278,41 @@
     "text": "The past can't be recovered, but the present can be won back",
     "enumeration": "3"
    },
-   "solution": "NOW"
+   "solution": "NOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The past can't be recovered, but the present",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 56,
+       "note": "going back means reading in the opposite direction"
+      }
+     ],
+     "parts": [
+      {
+       "words": "won",
+       "at": 52
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A philosopher consoles us: yesterday is lost, but today may still be regained.",
+     "definitionFit": "The present moment, as opposed to the past, is this very instant."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 25,
@@ -471,7 +1326,48 @@
     "text": "Matron loses a stroke in preparing soda",
     "enumeration": "6"
    },
-   "solution": "NATRON"
+   "solution": "NATRON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "soda",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "loses a stroke in preparing",
+       "at": 7,
+       "note": "a stroke is one line of a written capital, so a letter drawn with one line fewer becomes another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Matron",
+       "at": 0
+      },
+      {
+       "gives": "M"
+      },
+      {
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The hospital's head nurse slips up while mixing a fizzy drink.",
+     "walkthrough": "An M is written with four strokes; take one away and N is left.",
+     "definitionFit": "It is a natural mineral form of sodium carbonate, which is also called soda."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stroke"
+    }
+   }
   },
   {
    "number": 26,
@@ -485,7 +1381,32 @@
     "text": "Formerly",
     "enumeration": "6"
    },
-   "solution": "WHILOM"
+   "solution": "WHILOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Formerly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Formerly",
+       "at": 0,
+       "note": "a plain definition: an archaic adverb for once upon a time"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is an archaic adverb meaning once or in times past."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -499,7 +1420,32 @@
     "text": "The girl from Sunnybrook Farm",
     "enumeration": "7"
    },
-   "solution": "REBECCA"
+   "solution": "REBECCA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The girl from Sunnybrook Farm",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The girl from Sunnybrook Farm",
+       "at": 0,
+       "note": "a plain reference to the heroine of Kate Douglas Wiggin's 1903 children's novel"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Kate Douglas Wiggin's 1903 children's novel is Rebecca of Sunnybrook Farm."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -513,7 +1459,39 @@
     "text": "Home with the Royal Irish Constabulary",
     "enumeration": "7"
    },
-   "solution": "HOMERIC"
+   "solution": "HOMERIC",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 5,
+       "note": "being with something means standing next to it, so pieces are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Home",
+       "at": 0
+      },
+      {
+       "words": "the Royal Irish Constabulary",
+       "at": 10,
+       "gives": "RIC",
+       "note": "RIC is the abbreviation for the police force of Ireland before 1922"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is escorted to the house by Irish policemen."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -527,7 +1505,34 @@
     "text": "Coin Sir (anag.)",
     "enumeration": "7"
    },
-   "solution": "INCISOR"
+   "solution": "INCISOR",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 10,
+       "note": "short for anagram, telling you outright to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Coin",
+       "at": 0
+      },
+      {
+       "words": "Sir",
+       "at": 5
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
@@ -541,7 +1546,32 @@
     "text": "Fit for singing",
     "enumeration": "7"
    },
-   "solution": "LYRICAL"
+   "solution": "LYRICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fit for singing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fit for singing",
+       "at": 0,
+       "note": "a plain definition: songlike, as words written for a harp-like instrument once were"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Verse of this kind was originally meant to be sung to the lyre."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 31,
@@ -555,7 +1585,38 @@
     "text": "Mary's calling too (anag.)",
     "enumeration": "15"
    },
-   "solution": "GASTRONOMICALLY"
+   "solution": "GASTRONOMICALLY",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 20,
+       "note": "short for anagram, telling you outright to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mary's",
+       "at": 0
+      },
+      {
+       "words": "calling",
+       "at": 7
+      },
+      {
+       "words": "too",
+       "at": 15
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
