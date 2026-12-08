@@ -15,8 +15,62 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
+  "printed": {
+   "1-across": "COUGHUP",
+   "1-down": "CARWASH",
+   "2-down": "UTTERANCE",
+   "3-down": "HASTE",
+   "4-down": "PASSENGER",
+   "5-across": "DECLAIM",
+   "5-down": "DOUBT",
+   "6-down": "CREDULOUS",
+   "7-down": "ANODE",
+   "8-down": "MATADOR",
+   "9-across": "RATES",
+   "10-across": "SAUCEBOAT",
+   "11-across": "AGREEMENT",
+   "12-across": "UPEND",
+   "14-down": "HAVERSACK",
+   "15-across": "GASCOOKER",
+   "17-down": "KINGMIDAS",
+   "20-down": "WORRIED",
+   "23-across": "LATECOMER",
+   "23-down": "LATIN",
+   "24-down": "CURSE",
+   "26-across": "RADII",
+   "27-across": "DOESKIN",
+   "28-across": "DRESSED"
+  },
+  "looked": {
+   "13-across": {
+    "answer": "HUNCH",
+    "sure": 98,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "SHELTERED",
+    "sure": 96,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "FREEVERSE",
+    "sure": 96,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "TABLE",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,7 +90,35 @@
      }
     ]
    },
-   "solution": "COUGHUP"
+   "solution": "COUGHUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Settle in a phlegmatic way",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Settle in a phlegmatic way",
+       "at": 0,
+       "note": "to settle is to pay what is owed, and 'phlegmatic' is taken literally, as having to do with the phlegm in a sore chest"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes themselves at home with calm composure.",
+     "walkthrough": "'Phlegmatic' normally means calm and unemotional; here it points to actual phlegm, while 'settle' is settling a bill.",
+     "definitionFit": "The phrase is slang for paying a debt, and literally it is how a person brings up phlegm."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "phlegmatic"
+    }
+   }
   },
   {
    "number": 1,
@@ -56,7 +138,35 @@
      }
     ]
    },
-   "solution": "CARWASH"
+   "solution": "CARWASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One should drive clean away from it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One should drive clean away from it",
+       "at": 0,
+       "note": "'clean' describes the state of the vehicle as it leaves, rather than meaning 'completely'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Motorists are warned to keep right away from something.",
+     "walkthrough": "'Clean away' looks like 'completely away'; here 'clean' is literal, since the vehicle has just lost its dirt.",
+     "definitionFit": "A driver leaves this place with a freshly cleaned vehicle."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "clean"
+    }
+   }
   },
   {
    "number": 2,
@@ -70,7 +180,71 @@
     "text": "Any word of topless club with topless dance?",
     "enumeration": "9"
    },
-   "solution": "UTTERANCE"
+   "solution": "UTTERANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Any word",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "topless",
+         "at": 12,
+         "note": "in a down clue the top is the start, so the opening letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "club",
+         "at": 20,
+         "gives": "PUTTER",
+         "note": "a putter is the golf club used on the green"
+        },
+        {
+         "gives": "P"
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "topless",
+         "at": 30,
+         "pick": 2,
+         "note": "once more the top, meaning the opening letter, is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dance",
+         "at": 38,
+         "note": "taken as written"
+        },
+        {
+         "gives": "D"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks for news of a nightspot with bare-breasted dancers.",
+     "walkthrough": "The 'club' is a golf club, not a nightspot; each 'topless' removes an opening letter, leaving UTTER from PUTTER and ANCE from 'dance'.",
+     "definitionFit": "Anything spoken counts, even a single word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "club"
+    }
+   }
   },
   {
    "number": 3,
@@ -84,7 +258,34 @@
     "text": "One is quick to make it",
     "enumeration": "5"
    },
-   "solution": "HASTE"
+   "solution": "HASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One is quick to make it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One is quick to make it",
+       "at": 0,
+       "note": "the thing 'made' is hurry itself, as in the set phrase for getting a move on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone loses no time in producing a thing.",
+     "walkthrough": "'Make it' suggests a thing to be built or a place to be reached; it is the noun that follows 'make' when a person hurries.",
+     "definitionFit": "To 'make haste' is to hurry, so whoever makes it is being quick."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "make"
+    }
+   }
   },
   {
    "number": 4,
@@ -98,7 +299,51 @@
     "text": "He's transported by Dad's cooked greens",
     "enumeration": "9"
    },
-   "solution": "PASSENGER"
+   "solution": "PASSENGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's transported",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Dad's",
+       "at": 20,
+       "gives": "PAS",
+       "note": "Pa is an informal word for Dad, and the possessive adds its S"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "cooked",
+         "at": 26,
+         "note": "cooking changes the state of things, so letters are stirred into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "greens",
+         "at": 33
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone goes into raptures over the vegetables their father serves.",
+     "walkthrough": "'Transported' looks like 'enraptured', but it is literal; 'cooked' is the anagram signal, turning GREENS into SENGER.",
+     "definitionFit": "A traveller in a bus, train or plane is carried from place to place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "transported"
+    }
+   }
   },
   {
    "number": 5,
@@ -112,7 +357,40 @@
     "text": "Inveigh against medical treatment",
     "enumeration": "7"
    },
-   "solution": "DECLAIM"
+   "solution": "DECLAIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inveigh against",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "treatment",
+       "at": 24,
+       "note": "treating something works on it and changes it, so letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "medical",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone protests loudly about the care doctors give.",
+     "walkthrough": "'Medical treatment' looks like one phrase, but 'treatment' is the anagram signal for the letters of MEDICAL.",
+     "definitionFit": "Both mean to speak out in loud, rhetorical protest at something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "treatment"
+    }
+   }
   },
   {
    "number": 5,
@@ -126,7 +404,35 @@
     "text": "One can never be sure if one has it",
     "enumeration": "5"
    },
-   "solution": "DOUBT"
+   "solution": "DOUBT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One can never be sure if one has it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One can never be sure if one has it",
+       "at": 0,
+       "note": "'it' is the very feeling that stops a person being sure"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether they have caught an illness.",
+     "walkthrough": "The clue seems to say it is hard to tell whether you have it; instead, having it is what makes you unsure.",
+     "definitionFit": "Uncertainty rules out being sure, so anyone who feels it cannot be certain."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "if"
+    }
+   }
   },
   {
    "number": 6,
@@ -140,7 +446,40 @@
     "text": "Sure could be unsuspecting",
     "enumeration": "9"
    },
-   "solution": "CREDULOUS"
+   "solution": "CREDULOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unsuspecting",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "be",
+       "at": 11,
+       "note": "to be something else is to take on a new form, so letters are put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sure could",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A confident person might also be too trusting.",
+     "walkthrough": "'Could be' looks like the signal, but 'could' is part of the anagram letters, leaving 'be' alone to signal it.",
+     "definitionFit": "Someone too ready to believe things has no suspicion of being fooled."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "could"
+    }
+   }
   },
   {
    "number": 7,
@@ -154,7 +493,43 @@
     "text": "A poem that could shock?",
     "enumeration": "5"
    },
-   "solution": "ANODE"
+   "solution": "ANODE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that could shock?",
+      "at": 7,
+      "note": "a clause describing a thing able to give an electric jolt"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "AN",
+       "note": "the other form of the indefinite article, used before a vowel"
+      },
+      {
+       "words": "poem",
+       "at": 2,
+       "gives": "ODE",
+       "note": "an ode is a lyric poem, often addressed to its subject"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some verse is outrageous enough to scandalise its readers.",
+     "walkthrough": "'Shock' suggests scandal, but it is the electrical kind.",
+     "definitionFit": "It is the positive electrode of a battery or valve, and touching a live one gives an electric jolt."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shock"
+    }
+   }
   },
   {
    "number": 8,
@@ -168,7 +543,33 @@
     "text": "Ring-fighter?",
     "enumeration": "7"
    },
-   "solution": "MATADOR"
+   "solution": "MATADOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ring-fighter?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ring-fighter?",
+       "at": 0,
+       "note": "the ring is not a boxer's but the sandy arena where bulls are faced"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Ring' suggests boxing or wrestling; the question mark hints at a different ring, with a bull in it.",
+     "definitionFit": "The performer who kills the bull does the fighting in a bullring."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ring"
+    }
+   }
   },
   {
    "number": 9,
@@ -182,7 +583,30 @@
     "text": "Speeds regulated by local authorities",
     "enumeration": "5"
    },
-   "solution": "RATES"
+   "solution": "RATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Speeds",
+      "at": 0,
+      "meaning": "how fast things go, as in miles per hour or growth per year"
+     },
+     {
+      "text": "regulated by local authorities",
+      "at": 7,
+      "meaning": "a phrase describing the old British property taxes, whose level each council set"
+     }
+    ],
+    "explanation": {
+     "surface": "Councils control how fast traffic may go.",
+     "walkthrough": "The surface suggests speed limits, but the second half is the property tax British councils used to charge householders.",
+     "definitionFit": "Speeds are rates of movement; rates were also the British property tax whose level councils fixed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "regulated"
+    }
+   }
   },
   {
    "number": 10,
@@ -202,7 +626,35 @@
      }
     ]
    },
-   "solution": "SAUCEBOAT"
+   "solution": "SAUCEBOAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The craft of dressing?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The craft of dressing?",
+       "at": 0,
+       "note": "'craft' is a vessel rather than a skill, and 'dressing' is something poured over food rather than putting on clothes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The skill of putting clothes together well.",
+     "walkthrough": "'Craft' looks like a skill and 'dressing' like putting on clothes; read them as a vessel and something poured over food.",
+     "definitionFit": "It is a vessel, boat by name, that carries liquid dressing to the dinner table."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "craft"
+    }
+   }
   },
   {
    "number": 11,
@@ -216,7 +668,41 @@
     "text": "A mere agent may make one",
     "enumeration": "9"
    },
-   "solution": "AGREEMENT"
+   "solution": "AGREEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A mere agent may make one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may make",
+       "at": 13,
+       "note": "these words say the letters can be built into something else, in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mere agent",
+       "at": 2
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Even a humble representative is able to conclude one of these.",
+     "walkthrough": "The whole clue does both jobs: 'may make' signals an anagram of MERE AGENT, and read straight it says what a representative can conclude.",
+     "definitionFit": "An agent has the power to conclude a deal or contract on somebody's behalf."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "make"
+    }
+   }
   },
   {
    "number": 12,
@@ -236,7 +722,40 @@
      }
     ]
    },
-   "solution": "UPEND"
+   "solution": "UPEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tip",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 4,
+       "note": "the word wanted sits inside the letters that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stupendous style",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone leaves the waiter an astonishingly generous gratuity.",
+     "walkthrough": "'Tip' suggests a gratuity, but it is the verb, to turn over.",
+     "definitionFit": "To tip a thing over is to turn it bottom upwards."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tip"
+    }
+   }
   },
   {
    "number": 13,
@@ -249,6 +768,31 @@
    "clue": {
     "text": "A premonition Richard III had",
     "enumeration": "5"
+   },
+   "solution": "HUNCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A premonition",
+      "at": 0,
+      "meaning": "a feeling that something is about to happen"
+     },
+     {
+      "text": "Richard III had",
+      "at": 14,
+      "meaning": "names something this king was said to have: Shakespeare gives him a crooked, raised back"
+     }
+    ],
+    "explanation": {
+     "surface": "The doomed king foresees his fate before battle.",
+     "walkthrough": "The clue reads as one story about a king's foreboding, but 'Richard III had' is a second definition, about his back.",
+     "definitionFit": "A hunch is an intuitive feeling, and also the hump Shakespeare's Richard III carried on his back."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "had"
+    }
    }
   },
   {
@@ -263,7 +807,48 @@
     "text": "Back pack for horse going round states",
     "enumeration": "9"
    },
-   "solution": "HAVERSACK"
+   "solution": "HAVERSACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Back pack",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "going round",
+       "at": 20,
+       "note": "to go round something is to surround it, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "horse",
+       "at": 14,
+       "gives": "HACK",
+       "note": "a hack is a horse for ordinary riding or hire"
+      },
+      {
+       "words": "states",
+       "at": 32,
+       "gives": "AVERS",
+       "note": "avers is a verb meaning declares or affirms"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Luggage for a horse on a tour of America.",
+     "walkthrough": "'States' looks like the American ones, but it is a verb; 'going round' puts HACK outside AVERS.",
+     "definitionFit": "It is a bag for a walker's or soldier's provisions, carried on the back."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "states"
+    }
+   }
   },
   {
    "number": 15,
@@ -283,7 +868,35 @@
      }
     ]
    },
-   "solution": "GASCOOKER"
+   "solution": "GASCOOKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oven not currently used",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Oven not currently used",
+       "at": 0,
+       "note": "'currently' hints at electric current, so this is an appliance that runs on some other fuel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A kitchen appliance is standing idle at the moment.",
+     "walkthrough": "'Currently' looks like 'at present'; it means by electric current, which this oven does without.",
+     "definitionFit": "It is an oven that burns fuel from a pipe instead of running on electric current."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "currently"
+    }
+   }
   },
   {
    "number": 16,
@@ -296,6 +909,35 @@
    "clue": {
     "text": "Civilians lived such a life in the war, strangely enough",
     "enumeration": "9"
+   },
+   "solution": "SHELTERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Civilians lived such a life in the war, strangely enough",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Civilians lived such a life in the war, strangely enough",
+       "at": 0,
+       "note": "the life that sounds cosy and protected was spent literally taking cover from air raids"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The public had an odd existence during the wartime years.",
+     "walkthrough": "The odd thing is that a word for a safe, cosy upbringing also fits people hiding from bombs in wartime Britain.",
+     "definitionFit": "A sheltered life is a protected one; wartime civilians spent theirs in air-raid shelters, though in great danger."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "strangely"
+    }
    }
   },
   {
@@ -316,7 +958,34 @@
      }
     ]
    },
-   "solution": "KINGMIDAS"
+   "solution": "KINGMIDAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gold sovereign?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gold sovereign?",
+       "at": 0,
+       "note": "'sovereign' is a monarch rather than the British coin, and this one is famous in legend for gold"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A gold sovereign is a British coin worth a pound; here the sovereign is a legendary monarch.",
+     "definitionFit": "He is the ruler in Greek legend whose touch turned everything to gold."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sovereign"
+    }
+   }
   },
   {
    "number": 18,
@@ -335,6 +1004,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FREEVERSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give away lines?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Give away lines?",
+       "at": 0,
+       "note": "the lines are a poet's, and 'give away' suggests that nothing is charged for them"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Give away' reads as costing nothing, and 'lines' as poetry; the question mark admits the pun on price.",
+     "definitionFit": "It is poetry without regular metre or rhyme, and by its name it seems to be handed out at no cost."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lines"
+    }
    }
   },
   {
@@ -348,6 +1045,41 @@
    "clue": {
     "text": "New-fangled sort of wheel",
     "enumeration": "7"
+   },
+   "solution": "FLANGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sort of wheel",
+      "at": 12,
+      "note": "a noun phrase for an adjective: it names the kind by the word that describes it"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "New",
+       "at": 0,
+       "note": "something new differs from before, so letters take a fresh arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fangled",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has invented a modern version of the wheel.",
+     "walkthrough": "The hyphen hides the join: 'New' is the anagram signal and 'fangled' supplies the letters.",
+     "definitionFit": "Train wheels have a projecting rim, a flange, that keeps them on the rails."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "New"
+    }
    }
   },
   {
@@ -361,6 +1093,40 @@
    "clue": {
     "text": "Wines blended for strength",
     "enumeration": "5"
+   },
+   "solution": "SINEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "strength",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "blended",
+       "at": 6,
+       "note": "blending mixes things together, so letters are mixed into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wines",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A winemaker mixes vintages to get a more potent drink.",
+     "walkthrough": "'Blended' belongs to winemaking on the surface, but it is the anagram signal.",
+     "definitionFit": "Literally a tendon, the word is used figuratively for muscular power."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "strength"
+    }
    }
   },
   {
@@ -375,7 +1141,40 @@
     "text": "Concerned with rowdier fracas",
     "enumeration": "7"
    },
-   "solution": "WORRIED"
+   "solution": "WORRIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Concerned",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "fracas",
+       "at": 23,
+       "note": "a fracas is a noisy brawl, so letters are thrown about into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rowdier",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone, perhaps the police, is dealing with a noisier brawl.",
+     "walkthrough": "'Concerned with' suggests 'dealing with', but 'Concerned' alone is the definition; 'fracas' is the anagram signal.",
+     "definitionFit": "Both describe somebody who feels anxious about something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Concerned"
+    }
+   }
   },
   {
    "number": 21,
@@ -388,6 +1187,40 @@
    "clue": {
     "text": "Change later, or change now",
     "enumeration": "5"
+   },
+   "solution": "ALTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "change now",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Change",
+       "at": 0,
+       "note": "an instruction to alternate the look of something by putting its letters in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "later",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person may get into other clothes at once or leave it for a while.",
+     "walkthrough": "The first 'Change' is the anagram signal, acting on 'later'; the second is the definition.",
+     "definitionFit": "Both are verbs for making something different from what it was."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "later"
+    }
    }
   },
   {
@@ -399,8 +1232,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "Put down a notion before the chair?",
+    "text": "Put down a motion before the chair?",
     "enumeration": "5"
+   },
+   "solution": "TABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put down a motion before the chair?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Put down a motion before the chair?",
+       "at": 0,
+       "note": "in British meetings, to put a proposal forward for discussion; 'chair' is the person presiding, and also a piece of furniture"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody at a meeting crushes a proposal in front of the person presiding.",
+     "walkthrough": "'Put down' suggests rejecting the proposal, but it means laying it before the meeting; 'chair' hints at another piece of furniture.",
+     "definitionFit": "In British usage, to table a motion is to submit it formally to a meeting."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "chair"
+    }
    }
   },
   {
@@ -421,7 +1283,35 @@
      }
     ]
    },
-   "solution": "LATECOMER"
+   "solution": "LATECOMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He turns up, after all",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He turns up, after all",
+       "at": 0,
+       "note": "'after all' is taken literally: once everybody else has arrived"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who was not expected decides to attend in the end.",
+     "walkthrough": "'After all' looks like 'in spite of everything'; it means after all the others.",
+     "definitionFit": "Someone who arrives when all the others are already there is the last, unpunctual one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "after"
+    }
+   }
   },
   {
    "number": 23,
@@ -435,7 +1325,35 @@
     "text": "Language of a quarter of Parisians",
     "enumeration": "5"
    },
-   "solution": "LATIN"
+   "solution": "LATIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Language of a quarter of Parisians",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Language of a quarter of Parisians",
+       "at": 0,
+       "note": "'quarter' is a district of the city rather than a fraction, and the student one is named after an ancient tongue"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One in four people in Paris speaks some particular tongue.",
+     "walkthrough": "'A quarter' looks like twenty-five per cent; it is a district, the student area on the Left Bank.",
+     "definitionFit": "The ancient Roman tongue gave its name to the Latin Quarter, the student district of Paris."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "quarter"
+    }
+   }
   },
   {
    "number": 24,
@@ -449,7 +1367,45 @@
     "text": "Swear there's nothing in the way",
     "enumeration": "5"
    },
-   "solution": "CURSE"
+   "solution": "CURSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "there's nothing in",
+       "at": 6,
+       "note": "nothing is the round letter, the figure nought, and where it stood inside there is now a gap"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the way",
+       "at": 25,
+       "gives": "COURSE",
+       "note": "a course is a way or route to follow"
+      },
+      {
+       "gives": "O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone vows that the path is clear.",
+     "walkthrough": "'Nothing' is O, which must come out of COURSE; the clue is loosely worded, since 'there's nothing in' would more naturally put it in.",
+     "definitionFit": "Both are verbs for using bad language."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Swear"
+    }
+   }
   },
   {
    "number": 25,
@@ -462,6 +1418,40 @@
    "clue": {
     "text": "Tribal rag turns out to be rock",
     "enumeration": "9"
+   },
+   "solution": "GIBRALTAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rock",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "turns out to be",
+       "at": 11,
+       "note": "something that turns out to be another thing ends up in a different form, so letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tribal rag",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of ethnic ragtime proves to be rock music.",
+     "walkthrough": "'Rock' looks like music, but it is the famous one at the mouth of the Mediterranean.",
+     "definitionFit": "The British territory at the southern tip of Spain is known as the Rock."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rock"
+    }
    }
   },
   {
@@ -476,7 +1466,35 @@
     "text": "Spoke in the plural?",
     "enumeration": "5"
    },
-   "solution": "RADII"
+   "solution": "RADII",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spoke in the plural?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Spoke in the plural?",
+       "at": 0,
+       "note": "'spoke' is the noun, a line from the hub of a wheel to its rim, and more than one is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone talked using 'we' rather than 'I'.",
+     "walkthrough": "'Spoke' looks like the past tense of 'speak'; it is the bar of a wheel, and 'in the plural' asks for several.",
+     "definitionFit": "A wheel's spoke runs from centre to rim, like the radius of a circle; this is the Latin plural."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Spoke"
+    }
+   }
   },
   {
    "number": 27,
@@ -490,7 +1508,40 @@
     "text": "One's kid supplies supple leather",
     "enumeration": "7"
    },
-   "solution": "DOESKIN"
+   "solution": "DOESKIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "supple leather",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "supplies",
+       "at": 10,
+       "note": "these letters provide the material from which a new word is made, in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One's kid",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person's young goat provides the hide for soft leather.",
+     "walkthrough": "'Kid' is itself a leather, but here its letters are only material: 'supplies' signals an anagram of ONE'S KID.",
+     "definitionFit": "It is the soft hide of a female deer, used for gloves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "kid"
+    }
+   }
   },
   {
    "number": 28,
@@ -504,7 +1555,35 @@
     "text": "Yet such timber may have been stripped",
     "enumeration": "7"
    },
-   "solution": "DRESSED"
+   "solution": "DRESSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yet such timber may have been stripped",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Yet such timber may have been stripped",
+       "at": 0,
+       "note": "wood made ready for use has its bark and rough surface taken off, yet the word for it usually describes people with clothes on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wood can have its bark or paint taken off.",
+     "walkthrough": "The paradox is in 'Yet': for a person the two words are opposites, but preparing timber means stripping its bark and planing it.",
+     "definitionFit": "Wood that has been planed and prepared is called this, though for a person it is the opposite of stripped."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stripped"
+    }
+   }
   }
  ]
 }
