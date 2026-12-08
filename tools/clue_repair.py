@@ -527,8 +527,9 @@ _COMMON = frozenset("""that this with from have what when were been will would t
 def shares_blocks(mine, other):
     """Whether the word list `mine` (a clue's lower-cased words) holds two or more runs of at least BLOCK_WORDS words
     of the word list `other`, in the same order, BLOCKS_SHARED words or more together, each run with a plain word
-    of four letters or more (the clue's own phrase, "in the", "to be", is no sign of a neighbour). False for equal
-    word lists (a repeated or linked clue)."""
+    of four letters or more (the clue's own phrase, "in the", "to be", is no sign of a neighbour), and more of its
+    own words between the runs than `other` has: the words are the clue they run on in, and only the one they are
+    broken up in is spliced. False for equal word lists (a repeated or linked clue)."""
     if mine == other:
         return False
     grams = lambda t: {tuple(t[i:i + BLOCK_WORDS]) for i in range(len(t) - BLOCK_WORDS + 1)}
@@ -536,7 +537,10 @@ def shares_blocks(mine, other):
         return False
     runs = [b for b in difflib.SequenceMatcher(None, mine, other, autojunk=False).get_matching_blocks()
             if b.size >= BLOCK_WORDS and any(len(w) >= 4 and w not in _COMMON for w in mine[b.a:b.a + b.size])]
-    return len(runs) >= 2 and sum(b.size for b in runs) >= BLOCKS_SHARED
+    if len(runs) < 2 or sum(b.size for b in runs) < BLOCKS_SHARED:
+        return False
+    gap = lambda at: sum(at(n) - at(b) - b.size for b, n in zip(runs, runs[1:]))
+    return gap(lambda b: b.a) > gap(lambda b: b.b)
 
 
 def lead_speck(text, is_word, uses):

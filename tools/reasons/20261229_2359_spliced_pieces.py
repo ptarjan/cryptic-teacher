@@ -8,14 +8,14 @@ word of four letters or more), or a clue number after a line-end hyphen ("argy- 
 blank when read, a fault in a held file (faults(), so keep_held_clues and mend_held take the reread's clue or blank it), and no clue the held
 file has when improves() asks that nothing go blank.
 Due: a row read before the cutoff, one of whose verdicts is a puzzle in tools/data/spliced_pieces_puzzles.json (the 20 hyphen-glue puzzles
-of the 12-08 list and times-940; the full filed-corpus census was not finished) or glued; no specific fix due."""
+of the 12-08 list and times-940; the full filed-corpus census was not finished); no specific fix due."""
 import json
 from pathlib import Path
 
 from fix_reasons import Reason
 
 TEXT = "page whose held clues hold a neighbouring column's words in pieces or after a line-end hyphen, read again so the clean clue replaces them, for every paper"
-REREAD = "2026-11-19T23:59:00+00:00"
+REREAD = "2026-12-29T23:59:00+00:00"
 PUZZLES = Path(__file__).resolve().parent.parent / "data" / "spliced_pieces_puzzles.json"
 
 
@@ -32,7 +32,7 @@ def due(row):
     if not row or "inputs" not in row or not str(row.get("edition") or "") \
             or not fa.scan_queue.read_before(row, fa.scan_queue.when(REREAD)) or fa.specific_fix_reason(row):
         return False
-    return any(v.get("id") in puzzles() or v.get("glued") for v in row.get("verdicts") or () if isinstance(v, dict))
+    return any(v.get("id") in puzzles() for v in row.get("verdicts") or () if isinstance(v, dict))
 
 
 REASON = Reason(TEXT, rank=2, unfiled_first=True, newest_landed=True, blanket=True, kept=True, due=due)

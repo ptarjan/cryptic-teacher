@@ -25,6 +25,9 @@ check("two pieces of a neighbour", True, clue_repair.shares_blocks(
 check("pieces of the other clue", True, clue_repair.shares_blocks(
     words("Translation of a and am in duty work by Butler, bound to follow down."),
     words("I follow a donkey and I am in duty bound to follow down.")))
+check("the clue the pieces came from", False, clue_repair.shares_blocks(
+    words("London lawbreakers used to foregather in this district of Europe."),
+    words("Broadcasts may foregather in this but not eggs, district of Europe.")))
 check("one short run is a phrase", False, clue_repair.shares_blocks(
     words("Cry of the prisoner at the bar"), words("Drink at the bar of the house")))
 check("equal clues", False, clue_repair.shares_blocks(words("Sleeping partner in the dark."), words("Sleeping partner in the dark.")))
@@ -40,7 +43,7 @@ puzzle = {"entries": [
 ]}
 found = fa.interleaved_lights(puzzle)
 check("faults() carries them", True, set(found) <= set(fa.faults(puzzle)))
-check("spliced lights are faults", {"11-across", "20-down", "18-down"}, set(found) - {"26-across"})
+check("spliced lights are faults", {"11-across", "20-down"}, set(found))
 check("references and clean clues pass", set(), set(found) & {"3-down", "10-across"})
 hyphen = {"1a": "Becoming involved in argy- 14R argument concerning start of trout fishing", "2a": "Half-hearted 5 across, in a way",
           "3a": "Well-known dis- 9 across opening", "4a": "Sixty-4 minutes at most"}
