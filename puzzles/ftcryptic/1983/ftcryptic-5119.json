@@ -15,8 +15,56 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "32 entries, 58 crossings, 0 conflicts",
+  "looked": {
+   "8-down": {
+    "answer": "ESTATE",
+    "sure": 93,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "ORDERLY",
+    "sure": 97,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "BLUECHIP",
+    "sure": 97,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "SCOTCH",
+    "sure": 97,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "UPSHOT",
+    "sure": 97,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "PARTIALITY",
+    "sure": 98,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "HEDGE",
+    "sure": 97,
+    "flag": false
+   },
+   "30-across": {
+    "answer": "GRUBUP",
+    "sure": 93,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +77,44 @@
    "clue": {
     "text": "Bear's sound's horrible",
     "enumeration": "6"
+   },
+   "solution": "GRISLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "horrible",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "GRISLY",
+     "indicators": [
+      {
+       "text": "sound's",
+       "at": 7,
+       "note": "sound points to how a word is pronounced rather than how it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bear's",
+       "at": 0,
+       "gives": "GRIZZLY",
+       "note": "a grizzly is a large North American bear"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The noise a bear makes is dreadful.",
+     "walkthrough": "The surface is about a bear's growl, but 'sound's' is about how the animal's own name is pronounced.",
+     "definitionFit": "Both describe something gruesome enough to cause horror, such as a murder scene."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sound's"
+    }
    }
   },
   {
@@ -42,6 +128,11 @@
    "clue": {
     "text": "Young female robin?",
     "enumeration": "8"
+   },
+   "solution": "GIRLHOOD",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Young female robin?' GIRL (young female) + HOOD (Robin) uses every word, so no word is left to define the answer and the whole does not describe it.",
+    "clue": "Young female robin?"
    }
   },
   {
@@ -55,6 +146,74 @@
    "clue": {
     "text": "Like the sagas, between 1 and 100 there's a lot of flower",
     "enumeration": "9"
+   },
+   "solution": "ICELANDIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like the sagas",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "between",
+       "at": 16,
+       "note": "between puts one part in the middle, with something on either side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "1",
+         "at": 24,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "100",
+         "at": 30,
+         "gives": "C",
+         "note": "C is the Roman numeral for a hundred"
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "a lot of",
+         "at": 42,
+         "note": "a lot of something is most but not all of it, so the end is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "flower",
+         "at": 51,
+         "gives": "CELANDINE",
+         "note": "a celandine is a yellow spring wild flower"
+        },
+        {
+         "gives": "NE"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "As in the old tales, there is a profusion of blossom, somewhere under a hundred blooms.",
+     "walkthrough": "'A lot of' trims CELANDINE to CELANDI, and 'between' sets it between the Roman numerals.",
+     "definitionFit": "The medieval sagas are prose tales from the Nordic island of that nationality."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lot"
+    }
    }
   },
   {
@@ -68,6 +227,41 @@
    "clue": {
     "text": "The soul of France is crippled",
     "enumeration": "4"
+   },
+   "solution": "LAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "crippled",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The",
+       "at": 0,
+       "gives": "L",
+       "note": "'of France' makes this French too, where 'the' before a vowel is l'"
+      },
+      {
+       "words": "soul of France",
+       "at": 4,
+       "gives": "AME",
+       "note": "âme is the French word for soul"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The French national spirit has been broken.",
+     "walkthrough": "'Of France' covers both words: translate 'the soul' into French.",
+     "definitionFit": "Both describe someone who cannot walk properly because of an injured leg."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "France"
+    }
    }
   },
   {
@@ -87,6 +281,42 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "BULLSEYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Good shot",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Not bear's",
+       "at": 0,
+       "gives": "BULLS",
+       "note": "on the stock exchange the opposite of a bear is a bull, here in the possessive"
+      },
+      {
+       "words": "look",
+       "at": 11,
+       "gives": "EYE",
+       "note": "to eye something is to look at it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something does not look like a bear, and somebody is praised for hitting it.",
+     "walkthrough": "The bear is a pessimistic stock-market trader, apt for a financial newspaper, and its opposite is the optimist.",
+     "definitionFit": "Hitting the centre of the target is the best a marksman or darts player can do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bear's"
+    }
    }
   },
   {
@@ -100,6 +330,50 @@
    "clue": {
     "text": "Uncle Arthur's day off? It isn't apparent",
     "enumeration": "7"
+   },
+   "solution": "UNCLEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It isn't apparent",
+      "at": 24,
+      "note": "the clue uses a whole sentence where a single adjective is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "off",
+       "at": 19,
+       "note": "off means taken away, so some letters are removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Uncle Arthur's",
+       "at": 0,
+       "gives": "UNCLEARTHUR",
+       "note": "taken as written, without the possessive"
+      },
+      {
+       "words": "day",
+       "at": 15,
+       "gives": "THUR",
+       "note": "Thur is a short form of Thursday"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody can tell which day a relative gets as a holiday.",
+     "walkthrough": "The day is spelt out at the end of the uncle's own name: 'off' takes THUR away.",
+     "definitionFit": "If something is not apparent, it is hard to see or understand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "off"
+    }
    }
   },
   {
@@ -113,6 +387,60 @@
    "clue": {
     "text": "Catalogue includes one actor called Jeremy, who wrote the words",
     "enumeration": "10"
+   },
+   "solution": "LIBRETTIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "who wrote the words",
+      "at": 44,
+      "note": "the clue describes the person in a clause where a noun is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 10,
+       "note": "to include is to contain, so one part holds the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Catalogue",
+       "at": 0,
+       "gives": "LIST",
+       "note": "a list is a catalogue of items"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 19,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "actor called Jeremy",
+         "at": 23,
+         "gives": "BRETT",
+         "note": "Jeremy Brett was the English actor famous as television's Sherlock Holmes"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A publication lists an actor named Jeremy as its author.",
+     "walkthrough": "'Includes' is the container. Jeremy Brett was an English actor, best known as Sherlock Holmes on television.",
+     "definitionFit": "In opera the composer supplies the music and this person the text, as W. S. Gilbert did for Sullivan."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "includes"
+    }
    }
   },
   {
@@ -126,6 +454,47 @@
    "clue": {
     "text": "It's all right in a woman to call out",
     "enumeration": "5"
+   },
+   "solution": "EVOKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "call out",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in says that one part is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a woman",
+       "at": 18,
+       "gives": "EVE",
+       "note": "Eve was the first woman in the Bible"
+      },
+      {
+       "words": "It's all right",
+       "at": 0,
+       "gives": "OK",
+       "note": "OK is what you say when things are all right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is considered acceptable for a lady to shout.",
+     "definitionFit": "The Latin root means to summon forth, as one calls up spirits or memories."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "call"
+    }
    }
   },
   {
@@ -139,6 +508,30 @@
    "clue": {
     "text": "Sort of agent whose duty is also death",
     "enumeration": "6"
+   },
+   "solution": "ESTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of agent",
+      "at": 0,
+      "meaning": "the word goes before 'agent' to name someone who sells houses in Britain"
+     },
+     {
+      "text": "whose duty is also death",
+      "at": 14,
+      "meaning": "the word goes before 'duty' to name a tax on what a dead person leaves, also called death duty"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It sounds like a spy licensed to kill, but the duty is a tax: the old British levy on a dead person's property was also called death duty.",
+     "definitionFit": "It goes before 'agent' for a British house seller, and before 'duty' for the tax otherwise known as death duty."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "duty"
+    }
    }
   },
   {
@@ -152,6 +545,47 @@
    "clue": {
     "text": "Strongly built is right — read about it",
     "enumeration": "6"
+   },
+   "solution": "STURDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strongly built",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about it",
+       "at": 31,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "read",
+       "at": 26,
+       "gives": "STUDY",
+       "note": "to study a subject at university is to read it"
+      },
+      {
+       "words": "right",
+       "at": 18,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Solid construction is the proper way, so get a book on the subject.",
+     "walkthrough": "'About it' means around it: STUDY goes round R, the 'it' already mentioned.",
+     "definitionFit": "Both describe a person or a piece of furniture that is robust and solid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -165,6 +599,45 @@
    "clue": {
     "text": "A fever: And somewhere to sleep under the rafters, do you hear?",
     "enumeration": "9"
+   },
+   "solution": "RHEUMATIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A fever",
+      "at": 0,
+      "note": "the clue names the illness, while the word wanted is the adjective that goes before 'fever'"
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "RHEUMATIC",
+     "indicators": [
+      {
+       "text": "do you hear",
+       "at": 51,
+       "note": "asking about hearing tells you to go by pronunciation instead of spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "somewhere to sleep under the rafters",
+       "at": 13,
+       "gives": "ROOMATTIC",
+       "note": "a bedroom at the top of a house is a room in the attic, giving 'room attic'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone running a temperature is offered a bed in the loft.",
+     "walkthrough": "'Do you hear' sounds like a scolding parent, but it asks for 'room attic' to be spoken, a rough pun.",
+     "definitionFit": "This adjective names a kind of fever, a childhood illness that inflames the joints and heart."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hear"
+    }
    }
   },
   {
@@ -178,6 +651,39 @@
    "clue": {
     "text": "Extra power to jeer at a saint",
     "enumeration": "5"
+   },
+   "solution": "BOOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Extra power",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "jeer",
+       "at": 15,
+       "gives": "BOO",
+       "note": "to boo a performer is to jeer at them"
+      },
+      {
+       "words": "a saint",
+       "at": 23,
+       "gives": "ST",
+       "note": "St is the abbreviation for saint"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gains added strength to mock a holy person.",
+     "definitionFit": "An engine or rocket given additional thrust is getting this."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -191,6 +697,41 @@
    "clue": {
     "text": "Boss man gets commercial",
     "enumeration": "4"
+   },
+   "solution": "HEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Boss",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "man",
+       "at": 5,
+       "gives": "HE",
+       "note": "he is the pronoun for a man"
+      },
+      {
+       "words": "commercial",
+       "at": 14,
+       "gives": "AD",
+       "note": "an ad is a television commercial"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The chief executive turns businesslike, or lands a TV advert.",
+     "walkthrough": "'Boss man' reads as one phrase, but the two words must be split.",
+     "definitionFit": "The person in charge of a department or firm, as in a school's principal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "commercial"
+    }
    }
   },
   {
@@ -204,6 +745,58 @@
    "clue": {
     "text": "Paying no respect to river turning East, there's something else to pay",
     "enumeration": "10"
+   },
+   "solution": "IRREVERENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Paying no respect",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "turning",
+         "at": 27,
+         "note": "turning things over can mean mixing them up, so the order changes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "river",
+         "at": 21,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "East",
+       "at": 35,
+       "gives": "E",
+       "note": "E is the compass abbreviation for East"
+      },
+      {
+       "words": "something else to pay",
+       "at": 49,
+       "gives": "RENT",
+       "note": "rent is another thing that has to be paid, to a landlord"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A river bends eastward, scornful of everything, and there is another bill to settle.",
+     "walkthrough": "'Turning' is not a reversal: it rearranges RIVER into IRREV. 'Else' looks back to 'Paying', since rent is paid as well as respect.",
+     "definitionFit": "Someone who mocks what others hold sacred is withholding the reverence that is due."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turning"
+    }
    }
   },
   {
@@ -217,6 +810,11 @@
    "clue": {
     "text": "Ten stripes for attraction",
     "enumeration": "10"
+   },
+   "solution": "PRETTINESS",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Ten stripes for attraction'. The answer is an anagram of TEN STRIPES with 'attraction' as the definition, but the clue has no anagram indicator.",
+    "clue": "Ten stripes for attraction"
    }
   },
   {
@@ -230,6 +828,29 @@
    "clue": {
     "text": "Officer, if on duty, or his attendant — neat!'",
     "enumeration": "7"
+   },
+   "solution": "ORDERLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Officer, if on duty, or his attendant",
+      "at": 0,
+      "meaning": "in the army, the word describes the officer of the day, and also names the soldier who waits on an officer"
+     },
+     {
+      "text": "neat",
+      "at": 40,
+      "meaning": "tidy and well arranged"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first stretch packs in two military uses: the officer of the day carries this title while on duty, and a soldier serving an officer is called it too.",
+     "definitionFit": "It labels the duty officer of the day and the soldier who attends an officer; it is also the adjective for tidy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "neat"
+    }
    }
   },
   {
@@ -243,6 +864,60 @@
    "clue": {
     "text": "Confirm return of worthy in the light",
     "enumeration": "6"
+   },
+   "solution": "RATIFY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Confirm",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "in says that one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the light",
+       "at": 28,
+       "gives": "RAY",
+       "note": "a ray is a beam of light"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return of",
+         "at": 8,
+         "note": "a return is a journey back, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "worthy",
+         "at": 18,
+         "gives": "FIT",
+         "note": "fit can mean worthy, as in 'fit for a king'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone must verify that a virtuous person has come back into view.",
+     "walkthrough": "'Return of' turns FIT into TIF, and 'in' puts that inside RAY.",
+     "definitionFit": "Governments do this to a treaty when they give it formal approval."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
    }
   },
   {
@@ -262,6 +937,43 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FLASHBULB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "helps to get the picture",
+      "at": 20,
+      "note": "the clue says what the thing does, where a noun is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Gaudy",
+       "at": 0,
+       "gives": "FLASH",
+       "note": "flash can mean showy or gaudy"
+      },
+      {
+       "words": "tulip, maybe",
+       "at": 6,
+       "gives": "BULB",
+       "note": "a tulip grows from a bulb and is one example"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brightly coloured flower might assist a painter or make things understood.",
+     "walkthrough": "'Get the picture' usually means understand; here it is taking a photograph.",
+     "definitionFit": "Photographers once used this disposable light to brighten a dark scene for a snap."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "picture"
+    }
    }
   },
   {
@@ -281,6 +993,30 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "BLUECHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Piece of old Tory block",
+      "at": 0,
+      "meaning": "someone who takes after a Conservative parent: the party's colour, and what comes off the old block"
+     },
+     {
+      "text": "Should be reliable",
+      "at": 25,
+      "meaning": "said of shares in a large, well-established company"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Someone who resembles a parent is cut from 'the old block', and the British Conservatives, the Tories, have their own party colour.",
+     "definitionFit": "A fragment of a Tory block would be in the party's colour; shares of this kind, in big solid companies, are considered dependable."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "block"
+    }
    }
   },
   {
@@ -294,6 +1030,30 @@
    "clue": {
     "text": "Nip in the bud? (of whisky?)",
     "enumeration": "6"
+   },
+   "solution": "SCOTCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nip in the bud",
+      "at": 0,
+      "meaning": "to put a stop to something early, such as a rumour"
+     },
+     {
+      "text": "whisky",
+      "at": 20,
+      "meaning": "the spirit distilled north of the English border"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The bracketed afterthought plays on 'nip', which is also a small measure of spirits.",
+     "definitionFit": "To stop a rumour or plan is to do this to it, and it is also the everyday name for the spirit from Scotland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Nip"
+    }
    }
   },
   {
@@ -307,6 +1067,48 @@
    "clue": {
     "text": "Intelligence on ring of light — it goes with quartz",
     "enumeration": "7"
+   },
+   "solution": "HALOGEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it goes with quartz",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 13,
+       "note": "on means attached to, so one part is added to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ring of light",
+       "at": 16,
+       "gives": "HALO",
+       "note": "a halo is the circle of light round a saint's head"
+      },
+      {
+       "words": "Intelligence",
+       "at": 0,
+       "gives": "GEN",
+       "note": "gen is British slang for information"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is secret information about a glowing circle found near some crystals.",
+     "walkthrough": "'Intelligence' is information, for which 'gen' is British slang; 'on' tacks it to the end.",
+     "definitionFit": "Bright lamps of this gas-filled type have a quartz envelope and are named after both."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Intelligence"
+    }
    }
   },
   {
@@ -320,6 +1122,40 @@
    "clue": {
     "text": "Carouse used to be spread of canvas",
     "enumeration": "7"
+   },
+   "solution": "WASSAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Carouse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "used to be",
+       "at": 8,
+       "gives": "WAS",
+       "note": "was is the past tense of 'be'"
+      },
+      {
+       "words": "spread of canvas",
+       "at": 19,
+       "gives": "SAIL",
+       "note": "a sail is a stretch of canvas on a ship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinking party was once held under a large tent.",
+     "definitionFit": "Both mean to drink and make merry, this one being the old festive word linked with Christmas toasts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spread"
+    }
    }
   },
   {
@@ -333,6 +1169,48 @@
    "clue": {
     "text": "Intelligence on the start of 20 as well",
     "enumeration": "6"
+   },
+   "solution": "WITHAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "as well",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 13,
+       "note": "in a down answer, what is on something sits above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Intelligence",
+       "at": 0,
+       "gives": "WIT",
+       "note": "wit can mean intelligence, as in 'quick of wit'"
+      },
+      {
+       "words": "the start of 20",
+       "at": 16,
+       "gives": "HAL",
+       "note": "20 is another clue in this puzzle, and its answer begins with these three letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is also information about how twenty began.",
+     "walkthrough": "'20' is a cross-reference to 20 down, and 'start' means its first three letters. 'On' sets one piece above the other.",
+     "definitionFit": "It is an archaic adverb meaning besides or in addition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "20"
+    }
    }
   },
   {
@@ -346,6 +1224,30 @@
    "clue": {
     "text": "Result of lob?",
     "enumeration": "6"
+   },
+   "solution": "UPSHOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Result",
+      "at": 0,
+      "meaning": "the final outcome of events"
+     },
+     {
+      "text": "lob",
+      "at": 10,
+      "meaning": "a tennis stroke hit high in the air, taken as a literal description"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The question mark flags the pun: a lob goes high over an opponent, so it is a stroke hit in that direction.",
+     "definitionFit": "The outcome of events is one sense; a lob, read literally, is a stroke sent skywards."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Result"
+    }
    }
   },
   {
@@ -359,6 +1261,28 @@
    "clue": {
     "text": "Liking, not wholeness?",
     "enumeration": "10"
+   },
+   "solution": "PARTIALITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Liking",
+      "at": 0,
+      "meaning": "a fondness or preference, as for chocolate"
+     },
+     {
+      "text": "not wholeness",
+      "at": 8,
+      "meaning": "the state of being only in part, the opposite of completeness"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half takes the word literally, as the quality of being incomplete.",
+     "definitionFit": "A fondness for something is one sense; the other is literal, the state of being incomplete."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -372,6 +1296,40 @@
    "clue": {
     "text": "Strode out to show cowboy's skills",
     "enumeration": "5"
+   },
+   "solution": "RODEO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cowboy's skills",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "to show",
+       "at": 11,
+       "note": "to show is to display, so the words display something within them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Strode out",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rider marched out to demonstrate roping and riding.",
+     "walkthrough": "'To show' reads smoothly as the purpose of the stride, but it tells you the letters are on view inside the opening words.",
+     "definitionFit": "This contest is where cowboys display their skills at riding and roping."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "show"
+    }
    }
   },
   {
@@ -385,6 +1343,51 @@
    "clue": {
     "text": "Old woman's home — she has nothing inside",
     "enumeration": "4"
+   },
+   "solution": "SHOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old woman's home",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 23,
+       "note": "has here means contains, so one part holds another"
+      },
+      {
+       "text": "inside",
+       "at": 35,
+       "note": "inside says that something is placed within another part"
+      }
+     ],
+     "parts": [
+      {
+       "words": "she",
+       "at": 19
+      },
+      {
+       "words": "nothing",
+       "at": 27,
+       "gives": "O",
+       "note": "O looks like a zero, so it stands for nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly lady's house is completely unfurnished.",
+     "walkthrough": "The old woman is the one in the nursery rhyme who had so many children she didn't know what to do. 'Has' and 'inside' together show the container.",
+     "definitionFit": "In the nursery rhyme, this piece of footwear is where the old woman lived."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "home"
+    }
    }
   },
   {
@@ -398,6 +1401,42 @@
    "clue": {
     "text": "Sheikh who turns up in old poem?",
     "enumeration": "4"
+   },
+   "solution": "EMIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sheikh",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "who turns up in",
+       "at": 7,
+       "note": "in a down answer, turning up means running from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "old poem",
+       "at": 23,
+       "gives": "RIME",
+       "note": "rime is an old spelling of rhyme, as in Coleridge's Ancient Mariner"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Arab chieftain makes an appearance in some ancient verse.",
+     "walkthrough": "'Turns up' suggests appearing, but in a down clue it writes RIME upwards.",
+     "definitionFit": "Both are titles for an Arab chieftain or ruler."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
    }
   },
   {
@@ -411,6 +1450,29 @@
    "clue": {
     "text": "Box, maybe, and play safe?",
     "enumeration": "5"
+   },
+   "solution": "HEDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Box, maybe",
+      "at": 0,
+      "meaning": "box is an evergreen shrub often planted and clipped in a garden row"
+     },
+     {
+      "text": "play safe",
+      "at": 16,
+      "meaning": "to guard against loss, as a gambler does by betting both ways"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Box' suggests fighting or a container; it is the garden shrub, and 'maybe' marks it as one example.",
+     "definitionFit": "Box is a shrub commonly grown as a garden boundary; to protect yourself against a losing bet is to do this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Box"
+    }
    }
   },
   {
@@ -430,6 +1492,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "GOALMOUTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "where the keeper is",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Destination",
+       "at": 0,
+       "gives": "GOAL",
+       "note": "a goal is the end point you aim to reach"
+      },
+      {
+       "words": "the end of the river",
+       "at": 12,
+       "gives": "MOUTH",
+       "note": "a river's mouth is where it meets the sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller heads downstream to find a warden or gamekeeper.",
+     "walkthrough": "The keeper belongs in football, not on a riverbank.",
+     "definitionFit": "In football, the goalkeeper stands in the area just in front of the posts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "keeper"
+    }
    }
   },
   {
@@ -443,6 +1540,41 @@
    "clue": {
     "text": "Number of old address for Georges?",
     "enumeration": "8"
+   },
+   "solution": "THOUSAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Number",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "old address",
+       "at": 10,
+       "gives": "THOU",
+       "note": "thou is an old way of addressing one person"
+      },
+      {
+       "words": "Georges",
+       "at": 26,
+       "gives": "SAND",
+       "note": "George Sand was the pen name of a French novelist"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is looking up the house number where Georges once lived.",
+     "walkthrough": "'Address' is a way of speaking to someone, not a place to live. George Sand was a nineteenth-century French novelist.",
+     "definitionFit": "Ten hundreds make this figure, so it is an example of a number."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "address"
+    }
    }
   },
   {
@@ -454,7 +1586,7 @@
    },
    "length": 6,
    "clue": {
-    "text": "Discover like a pig — dinner-rime!",
+    "text": "Discover like a pig — dinner-time!",
     "enumeration": "4,2",
     "separators": [
      {
@@ -462,6 +1594,29 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GRUBUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Discover like a pig",
+      "at": 0,
+      "meaning": "to find by digging in the earth with the snout"
+     },
+     {
+      "text": "dinner-time",
+      "at": 22,
+      "meaning": "the moment when food is ready, as in the slangy call to the table"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half is the slangy cry that food is on the table, usually heard with an 's in the middle.",
+     "definitionFit": "Pigs unearth roots by digging with their snouts, and the slang call announcing that food is served is nearly the same words."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   }
  ]
