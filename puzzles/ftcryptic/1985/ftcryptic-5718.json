@@ -15,8 +15,51 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
+  "printed": {
+   "1-across": "COLOURED",
+   "1-down": "CALLOW",
+   "2-down": "LEVITICUS",
+   "3-down": "UPTOTHEEYEBROWS",
+   "4-down": "ENTRIES",
+   "5-across": "ASKANT",
+   "7-down": "AZURE",
+   "8-down": "TWENTIES",
+   "9-down": "PRISON",
+   "10-across": "LOVAT",
+   "12-across": "OUTSTRIPS",
+   "13-across": "KNELT",
+   "14-across": "ACCESS",
+   "15-across": "NITRATE",
+   "16-down": "ARRAIGNED",
+   "17-down": "SETSUPON",
+   "18-across": "ESSAYED",
+   "19-down": "DURHAM",
+   "20-across": "COHORT",
+   "20-down": "COLLEEN",
+   "21-down": "AGREED",
+   "22-across": "SHRUB",
+   "23-down": "RATED",
+   "24-across": "RELISHING",
+   "25-across": "PATRONAGE",
+   "26-across": "ULNAE",
+   "27-across": "NODOSE",
+   "28-across": "ONESIDED"
+  },
+  "looked": {
+   "6-down": {
+    "answer": "STICKSTOHISGUNS",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +73,28 @@
     "text": "Blushed, having strong element of fiction",
     "enumeration": "8"
    },
-   "solution": "COLOURED"
+   "solution": "COLOURED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blushed",
+      "at": 0,
+      "meaning": "went red in the face"
+     },
+     {
+      "text": "having strong element of fiction",
+      "at": 9,
+      "meaning": "of a story or report: distorted or embellished away from the plain truth"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two halves read on as one sentence, but each defines the answer by itself.",
+     "definitionFit": "To go red is to colour up, and an account slanted by invention is a highly coloured one."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +108,39 @@
     "text": "Youth could be in local lowlands",
     "enumeration": "6"
    },
-   "solution": "CALLOW"
+   "solution": "CALLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Youth could be",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "what you want lies inside the neighbouring text"
+      }
+     ],
+     "parts": [
+      {
+       "words": "local lowlands",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young person may be somewhere in the nearby valleys.",
+     "walkthrough": "'Could be' seems to ask where the youth is, but it asks what a youth might be like.",
+     "definitionFit": "Young people are often inexperienced and immature, which is what callow means."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +154,61 @@
     "text": "Visit uncle (no name) to change book",
     "enumeration": "9"
    },
-   "solution": "LEVITICUS"
+   "solution": "LEVITICUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "book",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to change",
+       "at": 22,
+       "note": "changing means altering, so the letters are put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Visit",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "no",
+         "at": 13,
+         "note": "no means without, so something is left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "uncle",
+         "at": 6,
+         "note": "taken as written"
+        },
+        {
+         "gives": "N"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone calls on an unnamed relative to swap something they were reading.",
+     "walkthrough": "'No name' takes N from UNCLE, and 'to change' rearranges VISIT and UCLE.",
+     "definitionFit": "Leviticus is the third book of the Old Testament."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "book"
+    }
+   }
   },
   {
    "number": 3,
@@ -86,7 +236,30 @@
      }
     ]
    },
-   "solution": "UPTOTHEEYEBROWS"
+   "solution": "UPTOTHEEYEBROWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deeply involved",
+      "at": 0,
+      "meaning": "an idiom for being very busy with or immersed in something"
+     },
+     {
+      "text": "somewhere near the Temple",
+      "at": 19,
+      "meaning": "taken literally, a height on the face, close to the side of the forehead"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The capital T suggests London's legal district or a place of worship, but the temple is the side of the head.",
+     "definitionFit": "Being in something up to the eyebrows is being immersed in it, and eyebrows lie beside the temples."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Temple"
+    }
+   }
   },
   {
    "number": 4,
@@ -100,7 +273,45 @@
     "text": "Race applications head off the watchers?",
     "enumeration": "7"
    },
-   "solution": "ENTRIES"
+   "solution": "ENTRIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Race applications",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "head off",
+       "at": 18,
+       "note": "the head is the first letter, and it comes off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the watchers",
+       "at": 27,
+       "gives": "SENTRIES",
+       "note": "sentries are guards who keep watch"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People applying to run in a race manage to avoid the spectators.",
+     "walkthrough": "'Head off' reads as 'intercept', but it beheads SENTRIES by removing S.",
+     "definitionFit": "Competitors apply to take part in a race by sending in their entries."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
+   }
   },
   {
    "number": 5,
@@ -114,7 +325,37 @@
     "text": "With doubt, as with the philosopher",
     "enumeration": "6"
    },
-   "solution": "ASKANT"
+   "solution": "ASKANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With doubt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "as",
+       "at": 12
+      },
+      {
+       "words": "the philosopher",
+       "at": 20,
+       "gives": "KANT",
+       "note": "Immanuel Kant, the German thinker"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is approaching an idea as sceptically as a philosopher would.",
+     "definitionFit": "To look askant, a variant of askance, is to eye something with suspicion."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -141,6 +382,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "STICKSTOHISGUNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Man won't change",
+      "at": 0,
+      "meaning": "he refuses to give up his position or opinion"
+     },
+     {
+      "text": "doesn't let his arms go",
+      "at": 19,
+      "meaning": "he keeps hold of his weapons"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The arms are firearms, not limbs: the second half takes the idiom literally.",
+     "definitionFit": "A man who sticks to his guns will not be moved, and literally he keeps his weapons."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "arms"
+    }
    }
   },
   {
@@ -155,7 +420,41 @@
     "text": "First and last, river is blue",
     "enumeration": "5"
    },
-   "solution": "AZURE"
+   "solution": "AZURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "blue",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "First and last",
+       "at": 0,
+       "gives": "AZ",
+       "note": "A and Z are the first and last letters of the alphabet"
+      },
+      {
+       "words": "river",
+       "at": 16,
+       "gives": "URE",
+       "note": "the Ure is a river in Yorkshire, in northern England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "From start to finish, a river is coloured blue.",
+     "walkthrough": "'First and last' seems to pick letters from another clue word, but it means the alphabet's.",
+     "definitionFit": "Azure is the bright shade of a clear sky."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "First"
+    }
+   }
   },
   {
    "number": 8,
@@ -169,7 +468,28 @@
     "text": "Packets of cigarettes in the old days",
     "enumeration": "8"
    },
-   "solution": "TWENTIES"
+   "solution": "TWENTIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Packets of cigarettes",
+      "at": 0,
+      "meaning": "named for how many smokes each pack holds"
+     },
+     {
+      "text": "the old days",
+      "at": 25,
+      "meaning": "a past decade, the age of jazz and flappers"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "British smokers bought packs of ten or of a score, and named them by the number.",
+     "definitionFit": "Cigarettes are sold in packs of twenty, and the 1920s are a bygone decade."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -183,7 +503,41 @@
     "text": "Porn is possibly cause of this",
     "enumeration": "6"
    },
-   "solution": "PRISON"
+   "solution": "PRISON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cause of this",
+      "at": 17,
+      "note": "'this' stands for the answer, the outcome the whole clue suggests"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 8,
+       "note": "possibly says the letters might be arranged some other way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Porn is",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Obscene material may have led to the present situation.",
+     "walkthrough": "The whole clue helps define the answer: dealing in porn may land you in 'this'.",
+     "definitionFit": "Selling obscene material is a crime that could put someone behind bars, the place 'this' points to."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -197,7 +551,41 @@
     "text": "A volt applied to mixture that's worn",
     "enumeration": "5"
    },
-   "solution": "LOVAT"
+   "solution": "LOVAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that's worn",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "applied to mixture",
+       "at": 7,
+       "note": "a mixture is a jumble of ingredients, so the letters are stirred together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A volt",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An electric current is being run through some old, worn-out compound.",
+     "walkthrough": "'Worn' suggests shabby, but it means worn as clothing.",
+     "definitionFit": "Lovat is a muted green tweed cloth, so it is something people wear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "worn"
+    }
+   }
   },
   {
    "number": 11,
@@ -210,6 +598,57 @@
    "clue": {
     "text": "Hill I'd put with Eastern variety, showing dullness",
     "enumeration": "9"
+   },
+   "solution": "TORPITUDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dullness",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Hill",
+       "at": 0,
+       "gives": "TOR",
+       "note": "a tor is a rocky hill, especially in south-west England"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "variety",
+         "at": 26,
+         "note": "a variety is a different form, so the letters take a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I'd put",
+         "at": 5,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "Eastern",
+       "at": 18,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hill planted with some oriental species looks drab.",
+     "walkthrough": "'Put' looks like an instruction to join pieces, but its letters go into the mix; 'variety' rearranges IDPUT and E into PITUDE.",
+     "definitionFit": "Torpitude, like torpor, is a state of sluggish inactivity or mental dullness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "put"
+    }
    }
   },
   {
@@ -224,7 +663,46 @@
     "text": "Rousts about with tip, gives beating",
     "enumeration": "9"
    },
-   "solution": "OUTSTRIPS"
+   "solution": "OUTSTRIPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gives beating",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 7,
+       "note": "about can mean here and there, so the letters are scattered around"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rousts",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "tip",
+       "at": 18,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone drives people out with a pointed stick and thrashes them.",
+     "walkthrough": "The beating is a defeat in a contest, not a thrashing.",
+     "definitionFit": "Someone who outstrips a rival surpasses or defeats them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "beating"
+    }
+   }
   },
   {
    "number": 13,
@@ -238,7 +716,33 @@
     "text": "Went down in the Church?",
     "enumeration": "5"
    },
-   "solution": "KNELT"
+   "solution": "KNELT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Went down in the Church?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Went down in the Church",
+       "at": 0,
+       "note": "going down here is lowering the body, as worshippers do to pray"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Went down' could suggest falling or descending to a crypt, but it is the posture of prayer.",
+     "definitionFit": "People at prayer in a church lower themselves onto their knees."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "down"
+    }
+   }
   },
   {
    "number": 14,
@@ -252,7 +756,39 @@
     "text": "Bill with, tax for entering",
     "enumeration": "6"
    },
-   "solution": "ACCESS"
+   "solution": "ACCESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "entering",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bill",
+       "at": 0,
+       "gives": "AC",
+       "note": "AC is short for account, which is a bill to be paid"
+      },
+      {
+       "words": "tax",
+       "at": 11,
+       "gives": "CESS",
+       "note": "a cess is an old word for a tax or levy, still used in Ireland and India"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bill, tax included, is charged for going in.",
+     "definitionFit": "Gaining access to a place is the act of getting in."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -266,7 +802,41 @@
     "text": "Egg to be worthy of salt?",
     "enumeration": "7"
    },
-   "solution": "NITRATE"
+   "solution": "NITRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "salt",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Egg",
+       "at": 0,
+       "gives": "NIT",
+       "note": "a nit is the egg of a louse"
+      },
+      {
+       "words": "be worthy of",
+       "at": 7,
+       "gives": "RATE",
+       "note": "to rate something is to deserve it, as in 'rate a mention'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An egg at breakfast ought to be good enough to deserve seasoning.",
+     "walkthrough": "The egg is a louse's and the salt is a chemist's, so the breakfast picture is false twice.",
+     "definitionFit": "In chemistry, a nitrate is a compound formed from nitric acid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Egg"
+    }
+   }
   },
   {
    "number": 16,
@@ -280,7 +850,33 @@
     "text": "One in 9 could have been",
     "enumeration": "9"
    },
-   "solution": "ARRAIGNED"
+   "solution": "ARRAIGNED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One in 9 could have been",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One in 9 could have been",
+       "at": 0,
+       "note": "the 9 is the answer at 9 down, and the clue asks what may have happened in court to somebody there"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'One in 9' looks like a statistic, but 9 refers to another clue: put in its answer.",
+     "definitionFit": "An inmate has usually been brought before a court to answer a charge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "9"
+    }
+   }
   },
   {
    "number": 17,
@@ -300,7 +896,40 @@
      }
     ]
    },
-   "solution": "SETSUPON"
+   "solution": "SETSUPON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "attacks",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The television's",
+       "at": 0,
+       "gives": "SETS",
+       "note": "a television is a set, and the 's supplies the final S"
+      },
+      {
+       "words": "on",
+       "at": 17,
+       "gives": "UPON",
+       "note": "upon is a longer form of on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The TV is showing a report about some assaults.",
+     "definitionFit": "To set upon someone is to assault them, so this is the verb for what an assailant does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
+   }
   },
   {
    "number": 18,
@@ -314,7 +943,34 @@
     "text": "How Lamb -tried!",
     "enumeration": "7"
    },
-   "solution": "ESSAYED"
+   "solution": "ESSAYED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How Lamb -tried!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How Lamb -tried",
+       "at": 0,
+       "note": "Lamb is Charles Lamb, the English writer known for his short prose pieces under the name Elia, and the verb for attempting also suggests his form"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Lamb is the writer, not the animal or the meat.",
+     "definitionFit": "To essay is to attempt, and Charles Lamb's attempts took the literary form of essays."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Lamb"
+    }
+   }
   },
   {
    "number": 19,
@@ -328,7 +984,27 @@
     "text": "University cattle",
     "enumeration": "6"
    },
-   "solution": "DURHAM"
+   "solution": "DURHAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "University",
+      "at": 0,
+      "meaning": "a collegiate one in the cathedral city of north-east England"
+     },
+     {
+      "text": "cattle",
+      "at": 11,
+      "meaning": "a shorthorn breed that came from the north-east of England"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Durham is a city in north-east England with an old university, and it gave its name to shorthorn cattle."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -342,7 +1018,46 @@
     "text": "Firm house, right for warriors?",
     "enumeration": "6"
    },
-   "solution": "COHORT"
+   "solution": "COHORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "warriors",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Firm",
+       "at": 0,
+       "gives": "CO",
+       "note": "CO is short for company, a business firm"
+      },
+      {
+       "words": "house",
+       "at": 5,
+       "gives": "HO"
+      },
+      {
+       "words": "right",
+       "at": 12,
+       "gives": "RT",
+       "note": "RT is the abbreviation for right, as in Rt Hon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sturdy house is just the thing for fighting men.",
+     "walkthrough": "'Firm' looks like an adjective but is a business.",
+     "definitionFit": "In the Roman army, a cohort was a body of soldiers, a tenth of a legion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Firm"
+    }
+   }
   },
   {
    "number": 20,
@@ -356,7 +1071,52 @@
     "text": "The company Ellen rarely keeps (an Irish girl)",
     "enumeration": "7"
    },
-   "solution": "COLLEEN"
+   "solution": "COLLEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an Irish girl",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The company",
+       "at": 0,
+       "gives": "CO",
+       "note": "CO is the abbreviation for company"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rarely keeps",
+         "at": 18,
+         "note": "something that rarely keeps its place is out of its usual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ellen",
+         "at": 12,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ellen does not often spend time with a certain lass from Ireland.",
+     "walkthrough": "'Company' reads as companionship but is a business; 'rarely keeps' turns ELLEN into LLEEN.",
+     "definitionFit": "Colleen comes from the Irish word cailín, a young woman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "company"
+    }
+   }
   },
   {
    "number": 21,
@@ -370,7 +1130,37 @@
     "text": "It's accepted this is a gluttony",
     "enumeration": "6"
    },
-   "solution": "AGREED"
+   "solution": "AGREED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's accepted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 22
+      },
+      {
+       "words": "gluttony",
+       "at": 24,
+       "gives": "GREED",
+       "note": "greed is an excessive appetite, as gluttony is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everyone admits that this counts as overeating.",
+     "definitionFit": "Saying 'Agreed!' means that a point or proposal is settled by all."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -384,7 +1174,41 @@
     "text": "Plant is' shut up to apply pressure (with friction?)",
     "enumeration": "5"
    },
-   "solution": "SHRUB"
+   "solution": "SHRUB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "shut up",
+       "at": 10,
+       "gives": "SH",
+       "note": "SH is what you say to make someone be quiet"
+      },
+      {
+       "words": "apply pressure (with friction",
+       "at": 21,
+       "gives": "RUB",
+       "note": "to rub is to press on something while moving back and forth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A factory has been closed as a way of putting pressure on someone.",
+     "walkthrough": "'Plant' looks like a factory being closed, but it grows in the garden.",
+     "definitionFit": "A bushy, woody garden growth is one kind of plant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Plant"
+    }
+   }
   },
   {
    "number": 23,
@@ -398,7 +1222,39 @@
     "text": "Criticised worn tread",
     "enumeration": "5"
    },
-   "solution": "RATED"
+   "solution": "RATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Criticised",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "worn",
+       "at": 11,
+       "note": "worn things are damaged and out of shape, so the letters are disturbed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tread",
+       "at": 16,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone complained about a bald tyre.",
+     "definitionFit": "To rate someone, in an older sense that survives in berate, is to scold them."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -412,7 +1268,34 @@
     "text": "Looking forward to the sauce?",
     "enumeration": "9"
    },
-   "solution": "RELISHING"
+   "solution": "RELISHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Looking forward to the sauce?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Looking forward to the sauce",
+       "at": 0,
+       "note": "the verb for eager anticipation also contains the name of a savoury condiment"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The sauce hints at the noun inside the verb: a pickle or chutney eaten with a meal.",
+     "definitionFit": "Relishing a prospect is anticipating it with pleasure, and relish is also a condiment."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sauce"
+    }
+   }
   },
   {
    "number": 25,
@@ -426,7 +1309,46 @@
     "text": "Condescending manner of two people having to get old",
     "enumeration": "9"
    },
-   "solution": "PATRONAGE"
+   "solution": "PATRONAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Condescending manner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "two people",
+       "at": 24,
+       "gives": "PAT",
+       "note": "Pat is the first of the two, a person's name"
+      },
+      {
+       "words": "two people",
+       "at": 24,
+       "gives": "RON",
+       "note": "Ron is the second of the two, a person's name"
+      },
+      {
+       "words": "get old",
+       "at": 45,
+       "gives": "AGE",
+       "note": "to age is to grow old"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A couple facing old age have become rather snooty.",
+     "walkthrough": "'Two people' gives no names: the solver must supply two short ones.",
+     "definitionFit": "Treating others with patronage is talking down to them, as a superior does."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -440,7 +1362,62 @@
     "text": "Lean middle of gun to form parts of arms",
     "enumeration": "5"
    },
-   "solution": "ULNAE"
+   "solution": "ULNAE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "parts of arms",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "middle of",
+         "at": 5,
+         "note": "asks for the letter in the centre"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gun",
+         "at": 15
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to form",
+         "at": 19,
+         "note": "forming is shaping, so the letters are shaped into something new"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Lean",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The slim central section of a gun is used in making weapon components.",
+     "walkthrough": "The gun makes 'arms' look like weapons, but they are limbs; 'to form' reshapes LEAN and U.",
+     "definitionFit": "The ulna is one of the two bones of the forearm, and this is its plural."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "arms"
+    }
+   }
   },
   {
    "number": 27,
@@ -454,7 +1431,41 @@
     "text": "It's knotty when there's no medicine",
     "enumeration": "6"
    },
-   "solution": "NODOSE"
+   "solution": "NODOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's knotty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "there's no",
+       "at": 17,
+       "gives": "NO",
+       "note": "the word no, saying that something is lacking"
+      },
+      {
+       "words": "medicine",
+       "at": 28,
+       "gives": "DOSE",
+       "note": "a dose is a measure of medicine to be taken"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Life gets tricky when the medicine runs out.",
+     "walkthrough": "'Knotty' suggests a tricky problem, but the sense is literal: having knots.",
+     "definitionFit": "In botany, nodose describes a stem or root with swollen joints or lumps."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "knotty"
+    }
+   }
   },
   {
    "number": 28,
@@ -474,7 +1485,28 @@
      }
     ]
    },
-   "solution": "ONESIDED"
+   "solution": "ONESIDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Biased",
+      "at": 0,
+      "meaning": "unfairly favouring a single party or view"
+     },
+     {
+      "text": "left or right",
+      "at": 7,
+      "meaning": "whichever of the two you choose, you are on just a single flank"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Left or right' sounds political, but it simply describes having a single flank.",
+     "definitionFit": "A biased account is partial, and something only on the left or only on the right has a single side."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
