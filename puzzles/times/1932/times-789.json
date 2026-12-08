@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-15",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "SOSO",
    "1-down": "SIMNELCAKE",
@@ -50,8 +50,18 @@
    "29-across": "BRAVADO",
    "30-across": "DEADLETTER",
    "31-across": "AYES"
+  },
+  "looked": {
+   "17-down": {
+    "answer": "BACONFAT",
+    "sure": 92,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -71,7 +81,40 @@
      }
     ]
    },
-   "solution": "SOSO"
+   "solution": "SOSO",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 5,
+       "note": "and joins one piece to the next, so they stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Thus",
+       "at": 0,
+       "gives": "SO",
+       "note": "thus means so, in this way"
+      },
+      {
+       "words": "thus",
+       "at": 9,
+       "gives": "SO",
+       "note": "the same two-letter word again, meaning in this way"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition here: 'and' just joins the two pieces, and the result happens to mean middling."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -91,7 +134,34 @@
      }
     ]
    },
-   "solution": "SIMNELCAKE"
+   "solution": "SIMNELCAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Confectionery for a rebel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Confectionery for a rebel",
+       "at": 0,
+       "note": "a sweet bake that shares its name with a pretender who rose against Henry VII"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Lambert Simnel led a revolt against Henry VII in 1487. A simnel cake is a British fruit cake with marzipan, eaten at Easter.",
+     "definitionFit": "A simnel cake is a marzipan-topped fruit bake, and Lambert Simnel was a Tudor pretender."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rebel"
+    }
+   }
   },
   {
    "number": 2,
@@ -106,7 +176,34 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "STUMPED"
+   "solution": "STUMPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put out when fresh",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Put out when fresh",
+       "at": 0,
+       "note": "fresh can mean forward, and a batsman who goes too far forward may be put out by the wicket-keeper"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Put out' is cricket: the wicket-keeper breaks the wicket while the batsman is out of his ground. 'Fresh' plays on being too forward.",
+     "definitionFit": "A batsman is stumped, a cricket dismissal, when he has ventured too far forward from his crease."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fresh"
+    }
+   }
   },
   {
    "number": 3,
@@ -126,7 +223,30 @@
      }
     ]
    },
-   "solution": "FARFETCHED"
+   "solution": "FARFETCHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exaggerated",
+      "at": 0,
+      "meaning": "strained and improbable, as of a tall story"
+     },
+     {
+      "text": "like some foreign imports",
+      "at": 12,
+      "meaning": "taken literally: brought from a great distance"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half takes the everyday expression literally, as goods carried from a distant country.",
+     "definitionFit": "A far-fetched tale is overblown, and goods from distant lands have literally been fetched from afar."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "imports"
+    }
+   }
   },
   {
    "number": 4,
@@ -141,7 +261,32 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "ARRACK"
+   "solution": "ARRACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eastern liquor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Eastern liquor",
+       "at": 0,
+       "note": "a plain description of a strong spirit made in Asia from palm sap or rice"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no trick: this is a straight description of a drink, also spelt ARAK.",
+     "definitionFit": "Arrack is a spirit distilled in Asia from coconut sap, rice or molasses."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -156,7 +301,34 @@
     "enumeration": "8",
     "countFrom": "grid"
    },
-   "solution": "FIRELOCK"
+   "solution": "FIRELOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suitable musket for a hothead",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Suitable musket for a hothead",
+       "at": 0,
+       "note": "an old gun whose name sounds as if it described blazing hair"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A hothead might have a lock of hair on fire, so the gun's two halves suit such a person.",
+     "definitionFit": "A firelock is an old gun set off by sparks; a burning head would have a fiery lock of hair."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hothead"
+    }
+   }
   },
   {
    "number": 6,
@@ -171,7 +343,33 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "TASKS"
+   "solution": "TASKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cowper wrote one of them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cowper wrote one of them",
+       "at": 0,
+       "note": "the title of a long poem by William Cowper, made plural"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "William Cowper's best-known long poem, published in 1785, is The Task; 'one of them' makes it plural.",
+     "definitionFit": "The Task is a famous 1785 poem by William Cowper, so he wrote one such piece."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "them"
+    }
+   }
   },
   {
    "number": 7,
@@ -191,7 +389,34 @@
      }
     ]
    },
-   "solution": "HIGHTEA"
+   "solution": "HIGHTEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This meal appears to be no longer fresh",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This meal appears to be no longer fresh",
+       "at": 0,
+       "note": "the first word of the meal's name can also describe meat or game that has begun to smell"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Meat that has started to go off is called 'high'. The meal is the British early-evening one with a cooked dish.",
+     "definitionFit": "High tea is a British early-evening spread, and 'high' is said of meat that is going off."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fresh"
+    }
+   }
   },
   {
    "number": 8,
@@ -205,6 +430,41 @@
     "text": "An actress who would get employment if penniless.",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "DUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An actress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "if penniless",
+       "at": 36,
+       "gives": "D",
+       "note": "D is the old abbreviation for a penny; losing it would leave only the rest of the name"
+      },
+      {
+       "words": "would get employment",
+       "at": 15,
+       "gives": "USE",
+       "note": "employment means use"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unemployed performer would find work if she ran out of money.",
+     "walkthrough": "The clue works backwards from the answer: take the penny, D in pre-decimal British money, from the actress and employment remains.",
+     "definitionFit": "Eleonora Duse was a celebrated Italian stage performer, who died in 1924."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "penniless"
+    }
    }
   },
   {
@@ -220,7 +480,32 @@
     "enumeration": "8",
     "countFrom": "grid"
    },
-   "solution": "ADORNING"
+   "solution": "ADORNING",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 11,
+       "note": "short for anagram, the label telling you to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Don in rag",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition: 'anag' is the only instruction, though Don does mean to put on clothes."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -235,7 +520,29 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "MOULDER"
+   "solution": "MOULDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The craftsman",
+      "at": 0,
+      "meaning": "someone who shapes clay or casts metal"
+     },
+     {
+      "text": "shows a tendency to decay",
+      "at": 14,
+      "meaning": "to rot or crumble slowly away; the clue's verb is singular where the answer is the bare verb"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "One word is both a noun for a worker and a verb for rotting.",
+     "definitionFit": "A moulder is a worker who shapes clay or metal, and to moulder is to rot gradually."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "craftsman"
+    }
+   }
   },
   {
    "number": 11,
@@ -250,7 +557,30 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "RESIGNS"
+   "solution": "RESIGNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gives up",
+      "at": 0,
+      "meaning": "quits a post"
+     },
+     {
+      "text": "takes a new engagement",
+      "at": 12,
+      "meaning": "puts a name to a contract again"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "With a hyphen after its second letter the same spelling means the opposite: staying on under a fresh contract.",
+     "definitionFit": "Someone who resigns quits the job; someone who re-signs agrees a fresh contract."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "engagement"
+    }
+   }
   },
   {
    "number": 12,
@@ -265,7 +595,34 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "EMPIRICAL"
+   "solution": "EMPIRICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trying sort of science",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Trying sort of science",
+       "at": 0,
+       "note": "trying here means making trials, so it is knowledge gained by experiment"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Trying' looks like tiresome, but it means trying things out.",
+     "definitionFit": "Empirical knowledge rests on experiment and observation, on trying things out."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Trying"
+    }
+   }
   },
   {
    "number": 13,
@@ -280,7 +637,40 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "SITE"
+   "solution": "SITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "situation",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 5,
+       "note": "possibly says the letters could stand in some other order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ties",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Neckwear or bonds that might suit the circumstances.",
+     "walkthrough": "'Situation' suggests a state of affairs, but here it is a physical location; 'possibly' rearranges TIES.",
+     "definitionFit": "A situation, in the sense of where a thing is placed, is its location."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "situation"
+    }
+   }
   },
   {
    "number": 14,
@@ -295,7 +685,34 @@
     "enumeration": "10",
     "countFrom": "grid"
    },
-   "solution": "ODDFELLOWS"
+   "solution": "ODDFELLOWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Apparently strange members of society",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Apparently strange members of society",
+       "at": 0,
+       "note": "the society is a fraternal club whose name suggests peculiar chaps"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The society is a friendly society, a British mutual-aid club with lodges, not the public at large.",
+     "definitionFit": "The Oddfellows are a fraternal order, and the name suggests peculiar chaps."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "society"
+    }
+   }
   },
   {
    "number": 15,
@@ -310,7 +727,28 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "CODLIN"
+   "solution": "CODLIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Apple",
+      "at": 0,
+      "meaning": "a cooking variety of the fruit"
+     },
+     {
+      "text": "a Dickens showman",
+      "at": 15,
+      "meaning": "a Punch and Judy man in The Old Curiosity Shop"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The showman is Thomas, the gloomy Punch and Judy man in The Old Curiosity Shop, who travels with Short.",
+     "definitionFit": "A codlin is a cooking apple variety, and Thomas Codlin is a Punch and Judy man in The Old Curiosity Shop."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -325,7 +763,42 @@
     "enumeration": "8",
     "countFrom": "grid"
    },
-   "solution": "SCABBARD"
+   "solution": "SCABBARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sword",
+      "at": 0,
+      "note": "loosely given: the answer is the holder for one rather than the weapon"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "blackleg",
+       "at": 12,
+       "gives": "SCAB",
+       "note": "a blackleg is a strike-breaker, also called a scab"
+      },
+      {
+       "words": "poet",
+       "at": 21,
+       "gives": "BARD",
+       "note": "a bard is a poet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A weapon is handed to a verse-writing strike-breaker.",
+     "walkthrough": "The definition is loose: what is wanted goes with the sword. A blackleg is British for someone who works during a strike.",
+     "definitionFit": "A scabbard is the sheath that holds the blade."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "blackleg"
+    }
+   }
   },
   {
    "number": 17,
@@ -340,7 +813,32 @@
     "enumeration": "8",
     "countFrom": "grid"
    },
-   "solution": "BACONEAT"
+   "solution": "BACONFAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Product of rasher in cooking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Product of rasher in cooking",
+       "at": 0,
+       "note": "a rasher is a slice of cured pork, and this is the grease it yields in the pan"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A rasher is British for a slice of cured pork; frying it leaves grease behind.",
+     "definitionFit": "Frying a slice of bacon releases its grease into the pan."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -355,7 +853,36 @@
     "enumeration": "8",
     "countFrom": "grid"
    },
-   "solution": "PASSPORT"
+   "solution": "PASSPORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "used by the traveller",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "PASS PORT",
+     "parts": [
+      {
+       "words": "Post-prandial exhortation",
+       "at": 0,
+       "note": "after dinner, diners urge each other to send the fortified wine round the table"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller makes use of a rousing speech after dinner.",
+     "walkthrough": "By British custom the port decanter goes round the table after dinner, so a diner may be urged to pass it.",
+     "definitionFit": "A passport is the document someone shows when crossing borders."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "exhortation"
+    }
+   }
   },
   {
    "number": 19,
@@ -366,11 +893,79 @@
    },
    "length": 8,
    "clue": {
-    "text": "The mark about the timber to which am attached is reversed.",
+    "text": "The mark about the timber to which I am attached is reversed.",
     "enumeration": "8",
     "countFrom": "grid"
    },
-   "solution": "KILOGRAM"
+   "solution": "KILOGRAM",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 9,
+       "note": "about means around, so one piece goes round the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "is reversed",
+         "at": 49,
+         "note": "reversed means read from back to front"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The mark",
+         "at": 0,
+         "gives": "MARK",
+         "note": "taken as the word itself"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "to which",
+         "at": 26,
+         "note": "to which points back to the piece that is being joined"
+        },
+        {
+         "text": "am attached",
+         "at": 37,
+         "note": "attached means fastened on, so one piece is joined to another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I",
+         "at": 35
+        },
+        {
+         "words": "the timber",
+         "at": 15,
+         "gives": "LOG",
+         "note": "a piece of timber is a log"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone fastened to a beam finds the sign on it turned the wrong way round.",
+     "walkthrough": "There is no definition. 'is reversed' turns MARK into KRAM, 'about' wraps it round the rest, and 'to which' with 'am attached' joins I to LOG."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mark"
+    }
+   }
   },
   {
    "number": 20,
@@ -385,7 +980,33 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "LUTETIA"
+   "solution": "LUTETIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Paris of old",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Paris of old",
+       "at": 0,
+       "note": "the Roman name for the French capital, though it looks like the Trojan prince"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Paris of old' suggests the Trojan who took Helen, but it is the city, under its Roman name.",
+     "definitionFit": "Lutetia was the Roman town that became the French capital."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Paris"
+    }
+   }
   },
   {
    "number": 21,
@@ -400,7 +1021,34 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "SCRUFF"
+   "solution": "SCRUFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One gets it in the neck",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One gets it in the neck",
+       "at": 0,
+       "note": "to get it in the neck is to be punished; here it is literally a part one is seized by"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Gets it in the neck' is British slang for being punished; taken literally, it is where a person is grabbed.",
+     "definitionFit": "The scruff is the nape, the part a person or puppy is grabbed by."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "gets"
+    }
+   }
   },
   {
    "number": 22,
@@ -415,7 +1063,11 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "UNITARY"
+   "solution": "UNITARY",
+   "annotationWithheld": {
+    "why": "Held as 'Simple method of room for the calculation, officers.': words of 27-down ('room for the officers') have been mixed into it by the OCR; it probably read 'Simple method of calculation.', but no scan confirms it.",
+    "clue": "Simple method of room for the calculation, officers."
+   }
   },
   {
    "number": 23,
@@ -430,7 +1082,49 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "HOBBLE"
+   "solution": "HOBBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "limp",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in says one piece sits inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a niche",
+       "at": 8,
+       "gives": "HOLE",
+       "note": "a niche is a recess or hole"
+      },
+      {
+       "words": "Bees",
+       "at": 0,
+       "gives": "BB",
+       "note": "more than one letter B"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Insects droop listlessly in a recess in the wall.",
+     "walkthrough": "The bees are not insects but two letters B, and 'in' puts them within the hole; 'limp' is a verb here.",
+     "definitionFit": "To limp is to walk lamely, with an uneven step."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bees"
+    }
+   }
   },
   {
    "number": 24,
@@ -445,7 +1139,47 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "STUB"
+   "solution": "STUB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stubble when the foreign corn has been removed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "has been removed",
+       "at": 30,
+       "note": "removed means taken away, so some letters drop out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Stubble",
+       "at": 0
+      },
+      {
+       "words": "the foreign corn",
+       "at": 13,
+       "gives": "BLE",
+       "note": "blé is French for wheat, which the British call corn"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A field after imported grain has been harvested.",
+     "walkthrough": "'has been removed' takes French blé out of the first word; what is left is also what harvested corn leaves standing.",
+     "definitionFit": "When corn is cut, each stalk leaves a short stump standing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "foreign"
+    }
+   }
   },
   {
    "number": 25,
@@ -460,7 +1194,33 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "BANAL"
+   "solution": "BANAL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might have been",
+       "at": 6,
+       "note": "might have been suggests the letters could have come out another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Laban",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Jacob's father-in-law in the Bible could have turned out differently.",
+     "walkthrough": "There is no definition: 'might have been' rearranges the Biblical name, which also simply reads backwards."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -475,7 +1235,54 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "SPOONBILL"
+   "solution": "SPOONBILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "demands",
+       "at": 7,
+       "note": "demanding a thing is needing it, so a piece is added on"
+      },
+      {
+       "text": "from",
+       "at": 25,
+       "note": "from tells you where the other piece is obtained"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a utensil",
+       "at": 15,
+       "gives": "SPOON",
+       "note": "a spoon is an eating utensil"
+      },
+      {
+       "words": "William",
+       "at": 30,
+       "gives": "BILL",
+       "note": "Bill is short for William"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bossy bird orders William to hand over some cutlery.",
+     "walkthrough": "'demands' and 'from' only join the two pieces, the second being William's short name.",
+     "definitionFit": "A spoonbill is a wader with a broad, flat-tipped beak."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "William"
+    }
+   }
   },
   {
    "number": 27,
@@ -486,11 +1293,34 @@
    },
    "length": 4,
    "clue": {
-    "text": "A minor makes room for tho officers.",
+    "text": "A minor makes room for the officers.",
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "WARD"
+   "solution": "WARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A minor",
+      "at": 0,
+      "meaning": "a child under a guardian's care"
+     },
+     {
+      "text": "makes room for the officers",
+      "at": 8,
+      "meaning": "add 'room' and you have the officers' mess on a warship"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Putting 'room' after the answer gives the mess where a warship's officers eat.",
+     "definitionFit": "A ward is a child under a guardian, and with 'room' added it becomes the officers' mess on a warship."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "room"
+    }
+   }
   },
   {
    "number": 28,
@@ -505,7 +1335,58 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "ANTONIO"
+   "solution": "ANTONIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shakespearian character",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 42,
+       "note": "in says one piece sits inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a river of Italy",
+       "at": 45,
+       "gives": "ANIO",
+       "note": "the Anio, now the Aniene, is a tributary of the Tiber"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 36,
+         "note": "upset means overturned, so something is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "not",
+         "at": 32
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A character in a play stayed calm after falling into an Italian river.",
+     "walkthrough": "'not upset' looks like calm, but 'upset' turns NOT into TON, and 'in' places it within the river.",
+     "definitionFit": "Antonio is the title figure of The Merchant of Venice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 29,
@@ -520,7 +1401,34 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "BRAVADO"
+   "solution": "BRAVADO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ostentatious boldness only ends in trouble",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ostentatious boldness only ends in trouble",
+       "at": 0,
+       "note": "a show of courage whose last three letters are a word for trouble or fuss"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Ends in trouble' reads as a moral, but it describes the spelling: the last three letters, ADO, mean trouble.",
+     "definitionFit": "Bravado is a showy display of courage, and the word finishes with ADO, a fuss."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ends"
+    }
+   }
   },
   {
    "number": 30,
@@ -540,7 +1448,34 @@
      }
     ]
    },
-   "solution": "DEADLETTER"
+   "solution": "DEADLETTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opposite of a live wire",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Opposite of a live wire",
+       "at": 0,
+       "note": "a wire is a telegram, so swap both words for their contraries in the world of post"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A wire is a telegram, so its counterpart is something posted, and live becomes its contrary. The result is undeliverable mail.",
+     "definitionFit": "A dead letter is undeliverable mail, just as a live wire might be a telegram in transit."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wire"
+    }
+   }
   },
   {
    "number": 31,
@@ -555,7 +1490,39 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "AYES"
+   "solution": "AYES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "those in agreement",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "word of assent",
+       "at": 2,
+       "gives": "YES",
+       "note": "yes is said to agree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Like-minded people are given a term for saying they agree.",
+     "walkthrough": "'A' looks like a mere article, but it supplies a letter.",
+     "definitionFit": "The ayes are the people voting in favour of a motion in Parliament."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "A"
+    }
+   }
   }
  ]
 }
