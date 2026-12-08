@@ -15,8 +15,71 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "32 entries, 64 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "SCRUPLE",
+    "sure": 98,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "DREAM",
+    "sure": 95,
+    "flag": false
+   },
+   "5-across": {
+    "answer": "OCTOPUS",
+    "sure": 96,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "TEARDROPS",
+    "sure": 96,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "RESPECT",
+    "sure": 96,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "TRAPEZE",
+    "sure": 99,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "TYREGAUGE",
+    "sure": 98,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "DOGSOFWAR",
+    "sure": 97,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "GOINGOVER",
+    "sure": 98,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "BARON",
+    "sure": 99,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "RANCHES",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -27,7 +90,23 @@
    },
    "length": 7,
    "clue": {
-    "text": "Does it have sensational coverage of those in bed?"
+    "text": "Does it have sensational coverage of those in bed?",
+    "enumeration": "7,5",
+    "separators": [
+     {
+      "at": 7,
+      "mark": ","
+     }
+    ]
+   },
+   "solution": "SCANDAL",
+   "group": [
+    "1-across",
+    "23-down"
+   ],
+   "annotationWithheld": {
+    "why": "Clue and answer are sound (SCANDAL SHEET, cryptic definition), but the solve filing linked 23-down and added the count (7,5) to a clue committed with none, and check_clue_unchanged reads that added count as a rewritten clue. Missing: the linked count in the committed file.",
+    "clue": "Does it have sensational coverage of those in bed?"
    }
   },
   {
@@ -41,6 +120,29 @@
    "clue": {
     "text": "Moral consideration is very small, on balance",
     "enumeration": "7"
+   },
+   "solution": "SCRUPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Moral consideration",
+      "at": 0,
+      "meaning": "a twinge of conscience that holds someone back"
+     },
+     {
+      "text": "very small, on balance",
+      "at": 23,
+      "meaning": "a tiny amount when weighed: the balance is a pair of scales"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A qualm of conscience shares its name with an old apothecaries' weight of just twenty grains."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "balance"
+    }
    }
   },
   {
@@ -54,6 +156,51 @@
    "clue": {
     "text": "Out in Black Forest damage to tree is severe",
     "enumeration": "7"
+   },
+   "solution": "AUSTERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "severe",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Out in Black Forest",
+       "at": 0,
+       "gives": "AUS",
+       "note": "the Black Forest is in Germany, and aus is German for out"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "damage to",
+         "at": 20,
+         "note": "damage breaks a thing up, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tree",
+         "at": 30,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Woodland in Germany has been badly hurt.",
+     "definitionFit": "Both words describe a stern, forbidding manner or a harsh regime."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -67,6 +214,28 @@
    "clue": {
     "text": "Fancy kind of ticket?",
     "enumeration": "5"
+   },
+   "solution": "DREAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fancy",
+      "at": 0,
+      "meaning": "an idea or wish of the imagination"
+     },
+     {
+      "text": "kind of ticket?",
+      "at": 6,
+      "meaning": "in politics, a ticket is a pair of candidates standing together, and this kind is an ideal pairing"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A fancy is something imagined, and a dream ticket is an ideal pair of election candidates."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -80,6 +249,40 @@
    "clue": {
     "text": "Lines which give range and bearing",
     "enumeration": "9"
+   },
+   "solution": "LATITUDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lines",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "range",
+       "at": 17,
+       "gives": "LATITUDE",
+       "note": "latitude is scope or range, as in freedom of action"
+      },
+      {
+       "words": "bearing",
+       "at": 27,
+       "gives": "S",
+       "note": "S is south, a compass bearing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Marks on a chart tell a navigator distance and direction.",
+     "definitionFit": "These are the parallels drawn across a map, measuring distance from the equator."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -93,6 +296,34 @@
    "clue": {
     "text": "Army marine type in gripping encounter?",
     "enumeration": "7"
+   },
+   "solution": "OCTOPUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Army marine type in gripping encounter?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Army marine type in gripping encounter?",
+       "at": 0,
+       "note": "army is used to mean 'having lots of arms', and the marine type lives in the sea and can grip tightly"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a sea creature with eight arms, which it wraps round its prey."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Army"
+    }
    }
   },
   {
@@ -106,6 +337,65 @@
    "clue": {
     "text": "Manoeuvre around it for setting up bar attachment",
     "enumeration": "5"
+   },
+   "solution": "OPTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bar attachment",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Manoeuvre",
+       "at": 0,
+       "gives": "OP",
+       "note": "op is short for operation, a military manoeuvre"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "for setting up",
+         "at": 20,
+         "note": "in a down clue, setting something up makes it read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "around",
+           "at": 10,
+           "gives": "C",
+           "note": "c is short for circa, meaning around a date"
+          },
+          {
+           "words": "it",
+           "at": 17,
+           "gives": "IT",
+           "note": "taken as written"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone squeezes past to get a fixture installed in a pub.",
+     "walkthrough": "'around' looks like a container signal, but it is C for circa; 'for setting up' turns C + IT into TIC.",
+     "definitionFit": "In a British pub this is the device fixed to an upturned spirit bottle to measure out shots."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "around"
+    }
    }
   },
   {
@@ -117,11 +407,36 @@
    },
    "length": 9,
    "clue": {
-    "text": "Runners that fall in big upse",
-    "enumeration": "9",
-    "asPrinted": [
-     "upse"
-    ]
+    "text": "Runners that fall in big upset",
+    "enumeration": "9"
+   },
+   "solution": "TEARDROPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Runners that fall in big upset",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Runners that fall in big upset",
+       "at": 0,
+       "note": "not horses coming down in a shock result but things that run down the face of someone very upset"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "They run down the cheeks and fall when a person is crying."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Runners"
+    }
    }
   },
   {
@@ -133,8 +448,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "Parking notice you have ti look at first",
+    "text": "Parking notice you have to look at first",
     "enumeration": "7"
+   },
+   "solution": "PREVIEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "look at first",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Parking",
+       "at": 0,
+       "gives": "P",
+       "note": "P is the road-sign abbreviation for parking"
+      },
+      {
+       "words": "notice",
+       "at": 8,
+       "gives": "REVIEW",
+       "note": "a notice of a play or book is a review by a critic"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver must read a sign before leaving the car.",
+     "definitionFit": "To see a film or show before its general release is to inspect it in advance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "notice"
+    }
    }
   },
   {
@@ -146,11 +496,61 @@
    },
    "length": 7,
    "clue": {
-    "text": "Star's sex appeal's captivatin a certain William King",
-    "enumeration": "7",
-    "asPrinted": [
-     "captivatin"
-    ]
+    "text": "Star's sex appeal's captivating a certain William King",
+    "enumeration": "7"
+   },
+   "solution": "STELLAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Star's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "captivating",
+         "at": 20,
+         "note": "captivating once meant taking captive, so one part holds another inside"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sex appeal's",
+         "at": 7,
+         "gives": "SA",
+         "note": "SA is the abbreviation for sex appeal"
+        },
+        {
+         "words": "a certain William",
+         "at": 32,
+         "gives": "TELL",
+         "note": "William Tell is the Swiss folk hero who shot the apple"
+        }
+       ]
+      },
+      {
+       "words": "King",
+       "at": 50,
+       "gives": "R",
+       "note": "R is for Rex, Latin for king"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A celebrity's good looks have bewitched a man named William King.",
+     "definitionFit": "The possessive works as an adjective: something belonging to a star is astral."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "captivating"
+    }
    }
   },
   {
@@ -164,6 +564,28 @@
    "clue": {
     "text": "A particular way to show deference",
     "enumeration": "7"
+   },
+   "solution": "RESPECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A particular",
+      "at": 0,
+      "meaning": "a detail or point, as in 'correct in every particular'"
+     },
+     {
+      "text": "way to show deference",
+      "at": 13,
+      "meaning": "treating somebody as worthy of honour"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "'In this respect' means in this detail, and to pay someone respect is to honour them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -177,6 +599,34 @@
    "clue": {
     "text": "Bar for high-fliers",
     "enumeration": "7"
+   },
+   "solution": "TRAPEZE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bar for high-fliers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bar for high-fliers",
+       "at": 0,
+       "note": "not a drinking place for ambitious people but a rod for performers who fly through the air"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Circus acrobats swing through the air high up on this suspended rod."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bar"
+    }
    }
   },
   {
@@ -197,10 +647,38 @@
      }
     ]
    },
+   "solution": "PNEUMATIC",
    "group": [
     "11-across",
     "12-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Noisy procedure when there's a blow-up?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Noisy procedure when there's a blow-up?",
+       "at": 0,
+       "note": "the procedure is a set routine, as for an emergency, and the blow-up is a matter of compressed air"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The tool is a loud road-breaker driven by compressed air; its name could also mean an established routine for inflating things."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "blow-up"
+    }
+   }
   },
   {
    "number": 12,
@@ -212,7 +690,8 @@
    "length": 5,
    "clue": {
     "text": "See 11"
-   }
+   },
+   "solution": "DRILL"
   },
   {
    "number": 13,
@@ -225,6 +704,51 @@
    "clue": {
     "text": "Smooth tail of shirt, in case",
     "enumeration": "5"
+   },
+   "solution": "EVENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "case",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Smooth",
+       "at": 0,
+       "gives": "EVEN",
+       "note": "a smooth surface is even, without bumps"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "tail of",
+         "at": 7,
+         "note": "the tail is the hindmost part, so only the final letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "shirt",
+         "at": 15
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody packing presses the creases out of a shirt-tail in a suitcase.",
+     "definitionFit": "Both words mean something that happens, as in 'in that case' and 'in that event'."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "case"
+    }
    }
   },
   {
@@ -244,6 +768,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TYREGAUGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It indicates current inflation figures",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It indicates current inflation figures",
+       "at": 0,
+       "note": "the inflation is not rising prices but air pumped into something on a car"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Motorists use this instrument to read how much air pressure is in their wheels."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "inflation"
+    }
    }
   },
   {
@@ -267,6 +819,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DOGSOFWAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The terriers, in a military sense?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The terriers, in a military sense?",
+       "at": 0,
+       "note": "Terriers is a nickname for Britain's part-time Territorial Army soldiers, and also an animal; Shakespeare has a phrase joining the two ideas"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Terriers are canines, and Mark Antony's 'let slip the dogs of war' gives them a battlefield setting."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "terriers"
+    }
    }
   },
   {
@@ -278,7 +858,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "This beating is exceeding th limit",
+    "text": "This beating is exceeding the limit",
     "enumeration": "5-4",
     "separators": [
      {
@@ -286,6 +866,28 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "GOINGOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This beating",
+      "at": 0,
+      "meaning": "a thrashing given to somebody"
+     },
+     {
+      "text": "exceeding the limit",
+      "at": 16,
+      "meaning": "passing beyond what is allowed, such as a time or a budget"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To give someone a going-over is to thrash them, and going over a limit means passing it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -299,6 +901,78 @@
    "clue": {
     "text": "I am disturbed about one being kept in by strict guru",
     "enumeration": "9"
+   },
+   "solution": "MAHARISHI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "guru",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 15,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disturbed",
+         "at": 5,
+         "note": "something disturbed is put out of order, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I am",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "being kept in by",
+         "at": 25,
+         "note": "kept in means held within, so one part sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "strict",
+         "at": 42,
+         "gives": "HARSH",
+         "note": "a strict regime is a harsh one"
+        },
+        {
+         "words": "one",
+         "at": 21,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A disciple is upset that a stern spiritual teacher has put somebody in detention.",
+     "walkthrough": "'being kept in by' puts I inside HARSH, giving HARISH; 'about' wraps MAI (the anagram of I AM, from 'disturbed') around that.",
+     "definitionFit": "It is the title of a Hindu spiritual teacher, such as the one the Beatles followed."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -310,11 +984,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "A soft fellow's exploits befor work",
-    "enumeration": "7",
-    "asPrinted": [
-     "befor"
-    ]
+    "text": "A soft fellow's exploits before work",
+    "enumeration": "7"
+   },
+   "solution": "MILKSOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A soft fellow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 25,
+       "note": "coming before means standing ahead, which sets the order of the parts"
+      }
+     ],
+     "parts": [
+      {
+       "words": "exploits",
+       "at": 16,
+       "gives": "MILKS",
+       "note": "a verb here: someone who milks a situation exploits it"
+      },
+      {
+       "words": "work",
+       "at": 32,
+       "gives": "OP",
+       "note": "op is short for opus, a musical work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gentle chap has adventures before starting his job.",
+     "definitionFit": "It is an old word for a weak, unmanly person."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "exploits"
+    }
    }
   },
   {
@@ -328,6 +1041,41 @@
    "clue": {
     "text": "Pageboy, say, featured in musical piece",
     "enumeration": "7"
+   },
+   "solution": "HAIRCUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pageboy, say",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "musical",
+       "at": 26,
+       "gives": "HAIR",
+       "note": "Hair is the 1960s hippie stage musical"
+      },
+      {
+       "words": "piece",
+       "at": 34,
+       "gives": "CUT",
+       "note": "a cut of meat is a piece of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young attendant has a part in a stage show.",
+     "definitionFit": "The pageboy is a style in which the ends are turned under, and 'say' marks it as an example."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Pageboy"
+    }
    }
   },
   {
@@ -341,6 +1089,57 @@
    "clue": {
     "text": "Such a boom brings numbers back, I see",
     "enumeration": "5"
+   },
+   "solution": "SONIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such a boom",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 27,
+         "note": "going back means travelling the other way, so letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "numbers",
+         "at": 19,
+         "gives": "NOS"
+        }
+       ]
+      },
+      {
+       "words": "I",
+       "at": 33,
+       "note": "taken as written"
+      },
+      {
+       "words": "see",
+       "at": 35,
+       "gives": "C",
+       "note": "the letter C is pronounced like see"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An observer notes that an economic upturn is restoring the figures.",
+     "definitionFit": "The bang made by an aircraft breaking the sound barrier is called a sonic boom."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "boom"
+    }
    }
   },
   {
@@ -352,8 +1151,42 @@
    },
    "length": 7,
    "clue": {
-    "text": "Support can collapse in hour",
+    "text": "Support can collapse in hours",
     "enumeration": "7"
+   },
+   "solution": "NOURISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Support",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "can collapse",
+       "at": 8,
+       "note": "something that collapses falls into a jumble, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in hours",
+       "at": 21,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A prop or a political following may give way very quickly.",
+     "definitionFit": "To feed something is to keep it going, as with support for hopes or a growing child."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -365,8 +1198,49 @@
    },
    "length": 7,
    "clue": {
-    "text": "Small company has to with an other set-up in collusion",
+    "text": "Small company has to with another set-up in collusion",
     "enumeration": "7"
+   },
+   "solution": "CAHOOTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "collusion",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "with another set-up",
+       "at": 21,
+       "note": "another set-up is a different arrangement, so letters are reordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Small company",
+       "at": 0,
+       "gives": "CO",
+       "note": "Co is the abbreviation for company"
+      },
+      {
+       "words": "has to",
+       "at": 14,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A little firm is forced to conspire with a rival business.",
+     "definitionFit": "People secretly conspiring together are said to be in cahoots."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "set-up"
+    }
    }
   },
   {
@@ -380,6 +1254,47 @@
    "clue": {
     "text": "Around yard fish is on the ground",
     "enumeration": "5"
+   },
+   "solution": "LYING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the ground",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Around",
+       "at": 0,
+       "note": "being around something means surrounding it, so one part encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fish",
+       "at": 12,
+       "gives": "LING",
+       "note": "ling is a food fish related to the cod"
+      },
+      {
+       "words": "yard",
+       "at": 7,
+       "gives": "Y"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fish has been strewn all over somebody's yard.",
+     "definitionFit": "A person on the ground is stretched out flat rather than standing."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "yard"
+    }
    }
   },
   {
@@ -393,6 +1308,40 @@
    "clue": {
     "text": "It's prudent to only lightly touch what grows with cactus",
     "enumeration": "9"
+   },
+   "solution": "SAGEBRUSH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what grows with cactus",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "prudent",
+       "at": 5,
+       "gives": "SAGE",
+       "note": "sage advice is wise, prudent advice"
+      },
+      {
+       "words": "only lightly touch",
+       "at": 16,
+       "gives": "BRUSH",
+       "note": "to brush something is to touch it lightly in passing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A warning to handle prickly desert plants with great care.",
+     "definitionFit": "This aromatic shrub covers the dry plains of the American West, where cacti also live."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -405,7 +1354,8 @@
    "length": 5,
    "clue": {
     "text": "See 1"
-   }
+   },
+   "solution": "SHEET"
   },
   {
    "number": 24,
@@ -416,8 +1366,31 @@
    },
    "length": 5,
    "clue": {
-    "text": "He's entitled to have a piece beef",
+    "text": "He's entitled to have a piece of beef",
     "enumeration": "5"
+   },
+   "solution": "BARON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's entitled",
+      "at": 0,
+      "meaning": "entitled here means given a title, as a nobleman is"
+     },
+     {
+      "text": "a piece of beef",
+      "at": 22,
+      "meaning": "a large joint made of two sirloins left uncut at the backbone"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A baron is a nobleman, with a title, and a baron of beef is a double sirloin joint."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "entitled"
+    }
    }
   },
   {
@@ -431,6 +1404,71 @@
    "clue": {
     "text": "Shut off from community student used to work outside",
     "enumeration": "7"
+   },
+   "solution": "SECLUDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shut off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 45,
+       "note": "being outside means standing round the rest, so one part encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to work",
+         "at": 37,
+         "note": "to work something, like dough, is to change its shape, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "used",
+         "at": 32,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "community",
+         "at": 14,
+         "gives": "EC",
+         "note": "EC is the European Community, forerunner of the European Union"
+        },
+        {
+         "words": "student",
+         "at": 24,
+         "gives": "L",
+         "note": "L is for learner, as on the plates of a British learner driver"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student cut off from everybody else once had an outdoor job.",
+     "walkthrough": "'used to' reads as a past habit, but the two words belong to different jobs: 'to work' rearranges the first into SUDE, and 'outside' makes that the wrapping.",
+     "definitionFit": "To keep someone away from other people is to isolate them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "used"
+    }
    }
   },
   {
@@ -444,6 +1482,66 @@
    "clue": {
     "text": "Having turn, spinning, I got treated for this…",
     "enumeration": "7"
+   },
+   "solution": "VERTIGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this",
+      "at": 41,
+      "note": "'this' stands for the condition the whole clue describes: a spinning turn needing treatment"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "spinning",
+         "at": 13,
+         "note": "spinning something round faces it the other way, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "turn",
+         "at": 7,
+         "gives": "REV",
+         "note": "a rev is a single turn of an engine"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "treated",
+         "at": 29,
+         "note": "treating something alters it, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I got",
+         "at": 23,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient recalls medical help after a dizzy spell.",
+     "walkthrough": "'spinning' makes VER from REV, and 'treated' makes TIGO from I GOT. The whole sentence also describes the ailment that 'this' points to.",
+     "definitionFit": "Dizziness in which everything seems to whirl is the complaint the speaker was treated for."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -457,6 +1555,50 @@
    "clue": {
     "text": "… and it's clear I'd be admitted as this",
     "enumeration": "7"
+   },
+   "solution": "PATIENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this",
+      "at": 36,
+      "note": "'this' stands for the role in which the speaker would enter hospital"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "be admitted",
+       "at": 21,
+       "note": "to be admitted is to be let in, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "clear",
+       "at": 11,
+       "gives": "PATENT",
+       "note": "patent means obvious, as in a patent lie"
+      },
+      {
+       "words": "I'd",
+       "at": 17,
+       "gives": "I",
+       "note": "only the I is used; the 'd belongs to 'would be admitted'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who is unwell plainly expects to be taken into hospital.",
+     "walkthrough": "Following on from the previous clue, the sentence also describes going into hospital, which is what 'this' points to.",
+     "definitionFit": "Somebody admitted to hospital for treatment has this status."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "clear"
+    }
    }
   },
   {
@@ -470,6 +1612,34 @@
    "clue": {
     "text": "Stocktaking will prove a loss to these establishments",
     "enumeration": "7"
+   },
+   "solution": "RANCHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stocktaking will prove a loss to these establishments",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stocktaking will prove a loss to these establishments",
+       "at": 0,
+       "note": "stocktaking here is not counting a shop's goods but stealing livestock"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Cattle are the stock kept on these American farms, so rustlers taking them cause a loss."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Stocktaking"
+    }
    }
   }
  ]
