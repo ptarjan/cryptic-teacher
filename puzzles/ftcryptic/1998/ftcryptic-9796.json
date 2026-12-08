@@ -16,8 +16,42 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "28 entries, 52 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
+  "printed": {
+   "1-across": "INACTION",
+   "1-down": "IMPART",
+   "2-down": "ATONIC",
+   "3-down": "TRENDY",
+   "4-down": "OUTPOURING",
+   "6-down": "APTITUDE",
+   "7-down": "OUTBREAK",
+   "8-down": "ASSAYING",
+   "9-across": "PROPERTY",
+   "10-across": "STATES",
+   "11-across": "RAINDROP",
+   "12-across": "STOREY",
+   "13-down": "WINECELLAR",
+   "14-across": "BRAINDRAIN",
+   "15-down": "FLYPAPER",
+   "16-down": "OFFENDED",
+   "17-down": "SHORTAGE",
+   "18-across": "LEFTHANDED",
+   "19-down": "SCRAPS",
+   "20-down": "RITUAL",
+   "22-across": "POETRY",
+   "23-across": "FETCHING",
+   "24-across": "PEDLAR",
+   "25-across": "PLEASURE",
+   "26-across": "REDEEM",
+   "27-across": "BRISTLED"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +65,29 @@
     "text": "Fighting lethargy",
     "enumeration": "8"
    },
-   "solution": "INACTION"
+   "solution": "INACTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fighting",
+      "at": 0,
+      "meaning": "troops who are fighting are engaged in battle, a two-word phrase here"
+     },
+     {
+      "text": "lethargy",
+      "at": 9,
+      "meaning": "sluggishness, a failure to do anything"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first sense needs a space: soldiers who are fighting are 'in action'. Close the gap and the meaning flips to idleness.",
+     "definitionFit": "Troops seeing combat are 'in action'; written as one word it is idleness, the state lethargy produces."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -45,7 +101,56 @@
     "text": "Tailless primate managed to communicate",
     "enumeration": "6"
    },
-   "solution": "IMPART"
+   "solution": "IMPART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to communicate",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "managed",
+       "at": 17,
+       "note": "to manage things is to handle and arrange them, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Tailless",
+         "at": 0,
+         "note": "lacking a tail means losing the final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "primate",
+         "at": 9
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ape succeeds in getting its message across.",
+     "walkthrough": "'Tailless' cuts the last letter to leave PRIMAT, and 'managed' is the anagram signal that turns it into IMPART.",
+     "definitionFit": "Passing on news or knowledge is what both verbs mean."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "managed"
+    }
+   }
   },
   {
    "number": 2,
@@ -59,7 +164,40 @@
     "text": "A good mixer showing no stress",
     "enumeration": "6"
    },
-   "solution": "ATONIC"
+   "solution": "ATONIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "showing no stress",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "good mixer",
+       "at": 2,
+       "gives": "TONIC",
+       "note": "tonic water is mixed with gin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sociable person seems perfectly relaxed at a party.",
+     "walkthrough": "The mixer is a drink, not a sociable guest, and the stress is the emphasis put on a syllable.",
+     "definitionFit": "In phonetics it describes a syllable that is unaccented."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "mixer"
+    }
+   }
   },
   {
    "number": 3,
@@ -73,7 +211,49 @@
     "text": "In final, attempt to go round",
     "enumeration": "6"
    },
-   "solution": "TRENDY"
+   "solution": "TRENDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to go round",
+       "at": 18,
+       "note": "going round something means surrounding it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "attempt",
+       "at": 10,
+       "gives": "TRY",
+       "note": "an attempt is a try"
+      },
+      {
+       "words": "final",
+       "at": 3,
+       "gives": "END",
+       "note": "the final, as a noun, is the last part or end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A player in the last match tries to get past an opponent.",
+     "walkthrough": "The tiny word 'In' looks like a container signal, but it is the whole definition.",
+     "definitionFit": "What is 'in' this season is fashionable."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "In"
+    }
+   }
   },
   {
    "number": 4,
@@ -87,7 +267,48 @@
     "text": "Emotion expressed at rain during day-trip",
     "enumeration": "10"
    },
-   "solution": "OUTPOURING"
+   "solution": "OUTPOURING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Emotion expressed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "during",
+       "at": 26,
+       "note": "what happens during something falls inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "day-trip",
+       "at": 33,
+       "gives": "OUTING",
+       "note": "a day-trip is an outing"
+      },
+      {
+       "words": "rain",
+       "at": 21,
+       "gives": "POUR",
+       "note": "to rain heavily is to pour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tourists let their feelings show as a downpour spoils their excursion.",
+     "definitionFit": "A flood of grief or joy let out in words is feeling made public."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "during"
+    }
+   }
   },
   {
    "number": 5,
@@ -100,6 +321,57 @@
    "clue": {
     "text": "A figure revered in father's place of worship",
     "enumeration": "6"
+   },
+   "solution": "PAGODA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "place of worship",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "one part is placed within another, so it goes inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "father's",
+       "at": 20,
+       "gives": "PA",
+       "note": "pa is a familiar word for father"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "figure revered",
+         "at": 2,
+         "gives": "GOD",
+         "note": "a god is a being people revere"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A saintly person is venerated in the church where a priest serves.",
+     "definitionFit": "It is a Buddhist or Hindu temple, often a tower of many tiers."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "father's"
+    }
    }
   },
   {
@@ -114,7 +386,41 @@
     "text": "Inclination to put a diet off",
     "enumeration": "8"
    },
-   "solution": "APTITUDE"
+   "solution": "APTITUDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inclination",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "off",
+       "at": 26,
+       "note": "something off has gone wrong, so the letters are out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "put a diet",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone would rather delay the slimming plan.",
+     "walkthrough": "'Put off' wants to be read as postpone; instead 'off' is the anagram signal for PUT A DIET.",
+     "definitionFit": "A natural leaning or bent towards something is one sense of both words."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "off"
+    }
+   }
   },
   {
    "number": 7,
@@ -128,7 +434,48 @@
     "text": "Away on holiday? That's rash",
     "enumeration": "8"
    },
-   "solution": "OUTBREAK"
+   "solution": "OUTBREAK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rash",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 5,
+       "note": "on sets one part against the next, side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Away",
+       "at": 0,
+       "gives": "OUT",
+       "note": "someone away from home is out"
+      },
+      {
+       "words": "holiday",
+       "at": 8,
+       "gives": "BREAK",
+       "note": "a holiday is a break from work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone thinks it reckless to be off on vacation.",
+     "definitionFit": "A rash of burglaries is a sudden spate of them, and spots on the skin break out too."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rash"
+    }
+   }
   },
   {
    "number": 8,
@@ -142,7 +489,49 @@
     "text": "Saw when first testing",
     "enumeration": "8"
    },
-   "solution": "ASSAYING"
+   "solution": "ASSAYING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "testing",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "first",
+       "at": 9,
+       "note": "this says which part comes at the front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "when",
+       "at": 4,
+       "gives": "AS",
+       "note": "as can mean when: as I was leaving"
+      },
+      {
+       "words": "Saw",
+       "at": 0,
+       "gives": "SAYING",
+       "note": "a saw is an old proverb, a saying"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone noticed at the very moment trials began.",
+     "walkthrough": "'Saw' looks like the past of 'see', but it is the noun for a proverb, and 'first' puts AS ahead of it.",
+     "definitionFit": "Analysing a metal or ore to find its purity is a trial of it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Saw"
+    }
+   }
   },
   {
    "number": 9,
@@ -156,7 +545,56 @@
     "text": "Right time to start yielding assets",
     "enumeration": "8"
    },
-   "solution": "PROPERTY"
+   "solution": "PROPERTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "assets",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Right",
+       "at": 0,
+       "gives": "PROPER",
+       "note": "right as in correct or fitting: the proper way to do it"
+      },
+      {
+       "words": "time",
+       "at": 6,
+       "gives": "T"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "to start",
+         "at": 11,
+         "note": "what comes at the start is the opening letter only"
+        }
+       ],
+       "parts": [
+        {
+         "words": "yielding",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An investor spots the moment when investments should begin paying.",
+     "definitionFit": "Both words cover the things a person owns, from houses to belongings."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Right"
+    }
+   }
   },
   {
    "number": 10,
@@ -170,7 +608,46 @@
     "text": "Country figures exclude university",
     "enumeration": "6"
    },
-   "solution": "STATES"
+   "solution": "STATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Country",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "exclude",
+       "at": 16,
+       "note": "to exclude is to leave out, so something is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "figures",
+       "at": 8,
+       "gives": "STATUES",
+       "note": "statues are carved or cast figures"
+      },
+      {
+       "gives": "U"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "National statistics leave out the higher education sector.",
+     "walkthrough": "'Figures' suggests numbers, but these are sculpted ones.",
+     "definitionFit": "'The States' is the everyday name for the USA, so the plural word names a single nation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "figures"
+    }
+   }
   },
   {
    "number": 11,
@@ -184,7 +661,55 @@
     "text": "A bit of a wet that sound government reject",
     "enumeration": "8"
    },
-   "solution": "RAINDROP"
+   "solution": "RAINDROP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bit of a wet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "RAIN",
+       "indicators": [
+        {
+         "text": "that sound",
+         "at": 15,
+         "note": "this points to how a word is heard rather than how it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "government",
+         "at": 26,
+         "gives": "REIGN",
+         "note": "a monarch's government of a realm is a reign"
+        }
+       ]
+      },
+      {
+       "words": "reject",
+       "at": 37,
+       "gives": "DROP",
+       "note": "to reject someone, say from a team, is to drop them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A slightly feeble politician is turned down by a sensible administration.",
+     "walkthrough": "In British politics a 'wet' was a moderate Conservative under Margaret Thatcher; here the wet is simply the weather.",
+     "definitionFit": "Wet can be a noun for rainy weather, and a single bead of water is a small part of it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "wet"
+    }
+   }
   },
   {
    "number": 12,
@@ -198,7 +723,51 @@
     "text": "Hold, and by end of day be level",
     "enumeration": "6"
    },
-   "solution": "STOREY"
+   "solution": "STOREY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "level",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Hold",
+       "at": 0,
+       "gives": "STORE",
+       "note": "to hold goods is to store them"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end of",
+         "at": 13,
+         "note": "the end of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "day",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hang on, and by this evening the scores will be tied.",
+     "definitionFit": "Each floor of a building is one of its levels."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "level"
+    }
+   }
   },
   {
    "number": 13,
@@ -218,7 +787,35 @@
      }
     ]
    },
-   "solution": "WINECELLAR"
+   "solution": "WINECELLAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Down with alcohol",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Down with alcohol",
+       "at": 0,
+       "note": "not a temperance slogan: a place that is down below, with bottles in it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It reads as a protest against drink, or as swallowing it. 'Down' is a location, under the house, where the drink is kept.",
+     "definitionFit": "It lies down below the house and is stocked with bottles."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Down"
+    }
+   }
   },
   {
    "number": 14,
@@ -238,7 +835,35 @@
      }
     ]
    },
-   "solution": "BRAINDRAIN"
+   "solution": "BRAINDRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sign of diminishing intelligence?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sign of diminishing intelligence?",
+       "at": 0,
+       "note": "not one person getting duller, but a nation losing its clever people as they emigrate"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Intelligence' is the collective kind: the talented people a country has, who are leaving for better prospects abroad.",
+     "definitionFit": "When scientists and graduates emigrate, the country they leave has less brainpower."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "intelligence"
+    }
+   }
   },
   {
    "number": 15,
@@ -252,7 +877,44 @@
     "text": "Clever treatise gives pests a lot of stick",
     "enumeration": "8"
    },
-   "solution": "FLYPAPER"
+   "solution": "FLYPAPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gives pests a lot of stick",
+      "at": 16,
+      "note": "a description of what the thing does rather than a plain noun for it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Clever",
+       "at": 0,
+       "gives": "FLY",
+       "note": "fly is British slang for knowing or sharp"
+      },
+      {
+       "words": "treatise",
+       "at": 7,
+       "gives": "PAPER",
+       "note": "an academic paper is a treatise"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A witty essay heaps criticism on annoying people.",
+     "walkthrough": "In British slang 'giving someone stick' is criticising them; here the stick is glue.",
+     "definitionFit": "The strip is coated with glue, so insects landing on it get more stickiness than they want."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stick"
+    }
+   }
   },
   {
    "number": 16,
@@ -266,7 +928,46 @@
     "text": "Broke the rules, but not on final edition",
     "enumeration": "8"
    },
-   "solution": "OFFENDED"
+   "solution": "OFFENDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Broke the rules",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "not on",
+       "at": 21,
+       "gives": "OFF",
+       "note": "a switch that is not on is off"
+      },
+      {
+       "words": "final",
+       "at": 28,
+       "gives": "END",
+       "note": "the final, as a noun, is the last part or end"
+      },
+      {
+       "words": "edition",
+       "at": 34,
+       "gives": "ED"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper flouted regulations, though not in its last printing of the day.",
+     "definitionFit": "Someone who committed a crime went against the law."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
+   }
   },
   {
    "number": 17,
@@ -280,7 +981,63 @@
     "text": "Lack brief on a case of genocide",
     "enumeration": "8"
    },
-   "solution": "SHORTAGE"
+   "solution": "SHORTAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lack",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 11,
+       "note": "on sets one part against the next, side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "brief",
+       "at": 5,
+       "gives": "SHORT",
+       "note": "a brief visit is a short one"
+      },
+      {
+       "words": "a",
+       "at": 14
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "case of",
+         "at": 16,
+         "note": "a case is an outer covering, so only the first and last letters count"
+        }
+       ],
+       "parts": [
+        {
+         "words": "genocide",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lawyers have no instructions for a mass-murder trial.",
+     "walkthrough": "'Brief' and 'case' both suggest a barrister, but one means not long and the other means a wrapping.",
+     "definitionFit": "When there is not enough of something, there is a deficiency of it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "brief"
+    }
+   }
   },
   {
    "number": 18,
@@ -300,7 +1057,43 @@
      }
     ]
    },
-   "solution": "LEFTHANDED"
+   "solution": "LEFTHANDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "no right of employment",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Gone",
+       "at": 0,
+       "gives": "LEFT",
+       "note": "someone who has gone has left"
+      },
+      {
+       "words": "Given",
+       "at": 7,
+       "gives": "HANDED",
+       "note": "given, as in passed across: handed a cup"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dismissed worker has departed, with no legal claim to the job.",
+     "walkthrough": "'Right' looks like a legal entitlement, but it is the right hand, and 'employment' is the use made of it.",
+     "definitionFit": "Someone who writes this way does not employ the right, meaning the hand on that side."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 19,
@@ -314,7 +1107,48 @@
     "text": "Fights fools squeezing credit",
     "enumeration": "6"
    },
-   "solution": "SCRAPS"
+   "solution": "SCRAPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fights",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "squeezing",
+       "at": 13,
+       "note": "squeezing something means pressing on it from both sides, so it is enclosed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fools",
+       "at": 7,
+       "gives": "SAPS",
+       "note": "saps are gullible fools"
+      },
+      {
+       "words": "credit",
+       "at": 23,
+       "gives": "CR",
+       "note": "CR is the bookkeeping abbreviation for credit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone battles with idiots who are tightening up on lending.",
+     "definitionFit": "Minor brawls or tussles go by this informal name."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "squeezing"
+    }
+   }
   },
   {
    "number": 20,
@@ -328,7 +1162,56 @@
     "text": "Ceremony where titular head is deposed and replaced",
     "enumeration": "6"
    },
-   "solution": "RITUAL"
+   "solution": "RITUAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ceremony",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "replaced",
+       "at": 43,
+       "note": "re-placed means put in new places, so the letters move about"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "head is deposed",
+         "at": 23,
+         "note": "deposing the head means removing the first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "titular",
+         "at": 15
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A formal occasion sees a figurehead monarch ousted and a successor installed.",
+     "walkthrough": "'Head is deposed' takes the T off TITULAR; 'replaced', read as placed anew, is the anagram signal that turns ITULAR into RITUAL.",
+     "definitionFit": "It is a set of solemn acts performed in a fixed order, as at a religious rite."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "replaced"
+    }
+   }
   },
   {
    "number": 21,
@@ -341,6 +1224,58 @@
    "clue": {
     "text": "Accepted hunger after mid day",
     "enumeration": "6"
+   },
+   "solution": "AGREED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Accepted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 16,
+       "note": "what comes after follows on behind"
+      }
+     ],
+     "parts": [
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "mid",
+         "at": 22,
+         "note": "mid means the central part, so take the letter in the middle"
+        }
+       ],
+       "parts": [
+        {
+         "words": "day",
+         "at": 26
+        }
+       ]
+      },
+      {
+       "words": "hunger",
+       "at": 9,
+       "gives": "GREED",
+       "note": "a hunger for money or power is greed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone put up with being peckish once noon had passed.",
+     "definitionFit": "If terms were accepted, both sides said yes to them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hunger"
+    }
    }
   },
   {
@@ -355,7 +1290,59 @@
     "text": "Lines work back, with energy and effort",
     "enumeration": "6"
    },
-   "solution": "POETRY"
+   "solution": "POETRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lines",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 11,
+         "note": "going back means reading from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "work",
+         "at": 6,
+         "gives": "OP",
+         "note": "op is short for opus, a musical work"
+        }
+       ]
+      },
+      {
+       "words": "energy",
+       "at": 22,
+       "gives": "E",
+       "note": "E is the physics symbol for energy"
+      },
+      {
+       "words": "effort",
+       "at": 33,
+       "gives": "TRY",
+       "note": "an effort is an attempt, a try"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Railway routes are running again after a lot of hard work.",
+     "definitionFit": "Verse is written in lines, so the plural stands for what a poet produces."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Lines"
+    }
+   }
   },
   {
    "number": 23,
@@ -369,7 +1356,30 @@
     "text": "Going to get rather attractive",
     "enumeration": "8"
    },
-   "solution": "FETCHING"
+   "solution": "FETCHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Going to get",
+      "at": 0,
+      "meaning": "setting off to collect something and bring it back, as a dog does with a stick"
+     },
+     {
+      "text": "rather attractive",
+      "at": 13,
+      "meaning": "pretty or charming, as of a hat or an outfit"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Going to get' reads as 'about to become'; split after it, and the going is a trip to collect something.",
+     "definitionFit": "To fetch is to go and get, and a becoming outfit is called fetching."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Going"
+    }
+   }
   },
   {
    "number": 24,
@@ -383,7 +1393,57 @@
     "text": "Salesman's poor deal in public relations",
     "enumeration": "6"
    },
-   "solution": "PEDLAR"
+   "solution": "PEDLAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Salesman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "one part sits within another, so it is enclosed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "public relations",
+       "at": 24,
+       "gives": "PR"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "poor",
+         "at": 11,
+         "note": "something poor is badly made, so the letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "deal",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sales rep gets a raw bargain when it comes to publicity.",
+     "definitionFit": "He sells small goods from door to door or in the street."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "poor"
+    }
+   }
   },
   {
    "number": 25,
@@ -397,7 +1457,41 @@
     "text": "Defence reply with certain satisfaction",
     "enumeration": "8"
    },
-   "solution": "PLEASURE"
+   "solution": "PLEASURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "satisfaction",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Defence reply",
+       "at": 0,
+       "gives": "PLEA",
+       "note": "the plea is the accused's reply to a charge in court"
+      },
+      {
+       "words": "certain",
+       "at": 19,
+       "gives": "SURE",
+       "note": "if you are certain, you are sure"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Counsel for the accused answers the prosecution rather smugly.",
+     "definitionFit": "Both name the enjoyment felt when something gratifies you."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "certain"
+    }
+   }
   },
   {
    "number": 26,
@@ -411,7 +1505,41 @@
     "text": "About to consider buy-back",
     "enumeration": "6"
    },
-   "solution": "REDEEM"
+   "solution": "REDEEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "buy-back",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "About",
+       "at": 0,
+       "gives": "RE",
+       "note": "re means about, or concerning, as at the head of a letter"
+      },
+      {
+       "words": "consider",
+       "at": 9,
+       "gives": "DEEM",
+       "note": "to consider something so is to deem it so"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A company is on the point of looking at repurchasing its shares.",
+     "definitionFit": "To recover a pawned item by paying for it is to purchase it again."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "About"
+    }
+   }
   },
   {
    "number": 27,
@@ -425,7 +1553,31 @@
     "text": "Got annoyed after a close shave? Hardly",
     "enumeration": "8"
    },
-   "solution": "BRISTLED"
+   "solution": "BRISTLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Got annoyed",
+      "at": 0,
+      "meaning": "reacted with visible irritation, as an animal's hair rises"
+     },
+     {
+      "text": "after a close shave? Hardly",
+      "at": 12,
+      "meaning": "a chin with stubble on it is the opposite of one just shaved closely"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Close shave' suggests a narrow escape, but it is meant literally: 'Hardly' says a smooth chin is just what you would not have.",
+     "definitionFit": "To bristle is to show anger; a face covered in bristles has clearly not met a razor lately."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "shave"
+    }
+   }
   }
  ]
 }
