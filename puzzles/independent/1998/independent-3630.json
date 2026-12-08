@@ -15,8 +15,41 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "30 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "2-down": {
+    "answer": "ICECOLD",
+    "sure": 96,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "UNWILLING",
+    "sure": 99,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "LODGE",
+    "sure": 95,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "OATCAKE",
+    "sure": 96,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "OVERRIDE",
+    "sure": 93,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +62,57 @@
    "clue": {
     "text": "Repulsive old Duke's accepting a promissory note",
     "enumeration": "6"
+   },
+   "solution": "ODIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Repulsive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "old",
+       "at": 10,
+       "gives": "O"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "accepting",
+         "at": 21,
+         "note": "to accept something is to take it in, so one part goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Duke's",
+         "at": 14,
+         "gives": "DS",
+         "note": "D abbreviates Duke, and the possessive adds S"
+        },
+        {
+         "words": "a promissory note",
+         "at": 31,
+         "gives": "IOU",
+         "note": "an IOU is a written promise to pay"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unpleasant elderly nobleman takes a written promise of payment.",
+     "definitionFit": "Both words describe something hateful or disgusting."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -42,6 +126,61 @@
    "clue": {
     "text": "Fresh food mostly perishing on the oil rigs?",
     "enumeration": "8"
+   },
+   "solution": "OFFSHORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the oil rigs",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perishing",
+       "at": 18,
+       "note": "perishing things decay and break up, so letters are broken up and rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fresh",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 11,
+         "note": "mostly means not entirely, so a final letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "food",
+         "at": 6,
+         "note": "taken as written before it is trimmed"
+        },
+        {
+         "gives": "D"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Groceries go bad among drilling crews at sea.",
+     "walkthrough": "'mostly' trims FOOD to FOO, and 'perishing' rearranges FRESH FOO.",
+     "definitionFit": "Oil rigs stand out at sea, so workers on them are away from the coast."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -61,6 +200,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "ICECOLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Of very low degree",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Of very low degree",
+       "at": 0,
+       "note": "degree suggests rank or a university award, but here it is a unit on a thermometer"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase seems to describe humble rank; the degrees are those of temperature.",
+     "definitionFit": "Something freezing has a temperature of few degrees."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "degree"
+    }
    }
   },
   {
@@ -74,6 +242,29 @@
    "clue": {
     "text": "Intestate, albeit reluctant",
     "enumeration": "9"
+   },
+   "solution": "UNWILLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Intestate",
+      "at": 0,
+      "meaning": "a person who dies intestate leaves no document bequeathing their property"
+     },
+     {
+      "text": "reluctant",
+      "at": 18,
+      "meaning": "disinclined to do something"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Someone intestate is not making a will, read as a pun; someone reluctant does not want to act."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -87,6 +278,47 @@
    "clue": {
     "text": "On good terms, invited into Director-General's home",
     "enumeration": "8"
+   },
+   "solution": "DWELLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "home",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "invited into",
+       "at": 15,
+       "note": "someone invited into a place goes inside it, so one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Director-General's",
+       "at": 28,
+       "gives": "DG",
+       "note": "DG abbreviates Director-General"
+      },
+      {
+       "words": "On good terms",
+       "at": 0,
+       "gives": "WELLIN",
+       "note": "to be well in with someone is to be in their favour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A guest who gets on with the boss is asked round to the house.",
+     "definitionFit": "A house or other place where someone lives."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -106,6 +338,59 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WILDCATSTRIKES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "actions",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Crazy",
+       "at": 0,
+       "gives": "WILD",
+       "note": "wild can mean crazy"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "embracing",
+         "at": 16,
+         "note": "to embrace is to wrap around, so one part surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "jazz fans",
+         "at": 6,
+         "gives": "CATS",
+         "note": "cats is old slang for jazz enthusiasts"
+        },
+        {
+         "words": "beat",
+         "at": 26,
+         "gives": "STRIKE",
+         "note": "to beat something is to strike it"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mad music lovers enjoy the rhythm and the moves.",
+     "definitionFit": "Workers' industrial actions, called without their union's approval."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "actions"
+    }
    }
   },
   {
@@ -119,6 +404,30 @@
    "clue": {
     "text": "Deposit covering masonry?",
     "enumeration": "5"
+   },
+   "solution": "LODGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deposit",
+      "at": 0,
+      "meaning": "to place money or a document somewhere for safe keeping"
+     },
+     {
+      "text": "covering masonry",
+      "at": 8,
+      "meaning": "the Freemasons' meeting place, which gives their activities a roof"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To put something in safe keeping is the verb; as a noun, it is the building that houses Freemasonry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "masonry"
+    }
    }
   },
   {
@@ -132,6 +441,57 @@
    "clue": {
     "text": "Dulcinea mostly declines to be put in a group",
     "enumeration": "7"
+   },
+   "solution": "INCLUDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "put in a group",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "declines",
+       "at": 16,
+       "note": "to decline is to deteriorate, so letters fall into disorder"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 9,
+         "note": "mostly means not entirely, so a final letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dulcinea",
+         "at": 0,
+         "note": "taken as written before it is trimmed"
+        },
+        {
+         "gives": "A"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Don Quixote's beloved usually refuses to join others.",
+     "walkthrough": "'mostly' trims Dulcinea to DULCINE, and 'declines' rearranges it.",
+     "definitionFit": "To make someone or something a member of a set."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "declines"
+    }
    }
   },
   {
@@ -145,6 +505,64 @@
    "clue": {
     "text": "Cake consumed in France long ago that requires shortening",
     "enumeration": "6"
+   },
+   "solution": "GATEAU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cake",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "one part is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "that requires shortening",
+         "at": 33,
+         "note": "to shorten a word is to take a letter off its end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "France long ago",
+         "at": 17,
+         "gives": "GAUL",
+         "note": "Gaul was the Roman name for the region that is now France"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      },
+      {
+       "words": "consumed",
+       "at": 5,
+       "gives": "ATE",
+       "note": "consumed means ate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old French bake needs fat in its recipe.",
+     "walkthrough": "'shortening' suggests baking fat, but it trims GAUL to GAU, and ATE goes 'in' that.",
+     "definitionFit": "A rich, creamy dessert, named from French."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "shortening"
+    }
    }
   },
   {
@@ -164,6 +582,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GERMANSHEPHERD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Alsatian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "with the same grandparents as her",
+       "at": 9,
+       "gives": "GERMAN",
+       "note": "a cousin-german is a first cousin, one sharing grandparents; the second half means closely related"
+      },
+      {
+       "words": "pastor",
+       "at": 43,
+       "gives": "SHEPHERD",
+       "note": "pastor is Latin for someone who tends a flock"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman from eastern France turns out to be her priest's cousin.",
+     "walkthrough": "'Alsatian' looks like a person from Alsace, but is a dog.",
+     "definitionFit": "Alsatian is the older British name for this breed of dog."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Alsatian"
+    }
    }
   },
   {
@@ -177,6 +631,59 @@
    "clue": {
     "text": "Coast where, perhaps, 'atmosphere\" pervades?",
     "enumeration": "9"
+   },
+   "solution": "FREEWHEEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "pervades",
+       "at": 35,
+       "note": "what pervades something is all round it, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "atmosphere",
+       "at": 23,
+       "gives": "FEEL",
+       "note": "the feel of a place is its atmosphere"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 13,
+         "note": "perhaps suggests one possibility among several, so letters may be reordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "where",
+         "at": 6
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stretch of seaside that may be full of character.",
+     "walkthrough": "'Coast' looks like the seaside but is a verb. 'perhaps' turns WHERE into REEWH, which 'pervades' sets inside FEEL.",
+     "definitionFit": "A cyclist who stops pedalling and rolls along on momentum is doing this."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Coast"
+    }
    }
   },
   {
@@ -190,6 +697,48 @@
    "clue": {
     "text": "Education's to be cut at both ends no new money?",
     "enumeration": "5"
+   },
+   "solution": "DUCAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "no new money",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "to be cut at both ends",
+       "at": 12,
+       "note": "letters are trimmed from the beginning and from the finish"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Education's",
+       "at": 0,
+       "gives": "EDUCATION",
+       "note": "the word itself, without its possessive ending"
+      },
+      {
+       "gives": "E"
+      },
+      {
+       "gives": "ION"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Schools face cuts all round and no fresh funding.",
+     "walkthrough": "'to be cut at both ends' removes unequal amounts: E from the front and ION from the back.",
+     "definitionFit": "A gold coin once used across Europe is certainly not new currency."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -203,6 +752,78 @@
    "clue": {
     "text": "Loud disturbance in house primarily made by lawless youth",
     "enumeration": "7"
+   },
+   "solution": "HOODLUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lawless youth",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "one part is placed inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "house",
+         "at": 20,
+         "gives": "HO"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "primarily",
+           "at": 26,
+           "note": "primarily means at first, so take an opening letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "made",
+           "at": 36
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disturbance",
+         "at": 5,
+         "note": "a disturbance upsets the order of things, so letters are mixed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Loud",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young tearaway is responsible for most of the noise in a home.",
+     "walkthrough": "'disturbance' turns LOUD into ODLU, which goes 'in' HO plus M, the letter that 'primarily' takes from 'made'.",
+     "definitionFit": "A young thug or gangster, the sort who vandalises and brawls."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -216,6 +837,58 @@
    "clue": {
     "text": "A stratagem aircraftsman's about to use for break in line",
     "enumeration": "7"
+   },
+   "solution": "CAESURA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "break in line",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 27,
+       "note": "to turn about is to face the other way, so everything runs backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "stratagem",
+         "at": 2,
+         "gives": "RUSE",
+         "note": "a ruse is a cunning trick"
+        },
+        {
+         "words": "aircraftsman's",
+         "at": 12,
+         "gives": "AC",
+         "note": "AC abbreviates aircraftsman, the lowest rank in Britain's Royal Air Force"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An airman is on the point of using a trick to get through enemy ranks.",
+     "walkthrough": "'about' looks like part of 'about to', but it reverses the whole run A RUSE AC. The line is one of poetry.",
+     "definitionFit": "A pause in the middle of a verse of poetry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "line"
+    }
    }
   },
   {
@@ -229,6 +902,59 @@
    "clue": {
     "text": "Lines from air composed about 501",
     "enumeration": "5"
+   },
+   "solution": "RADII",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lines",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 24,
+       "note": "about means around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "composed",
+         "at": 15,
+         "note": "to compose is to arrange, so letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "air",
+         "at": 11
+        }
+       ]
+      },
+      {
+       "words": "501",
+       "at": 30,
+       "gives": "DI",
+       "note": "in Roman numerals D is 500 and I is 1"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lyrics from a song written about a pair of Levi's jeans.",
+     "walkthrough": "'composed' arranges AIR as RAI, which goes 'about' DI.",
+     "definitionFit": "In geometry these run straight from a circle's centre to its edge."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Lines"
+    }
    }
   },
   {
@@ -242,6 +968,63 @@
    "clue": {
     "text": "'N' name one's assigned to translator of Genesis",
     "enumeration": "8"
+   },
+   "solution": "NITROGEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "N",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "assigned to",
+       "at": 15,
+       "note": "something assigned to another is attached to it, so the parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "name",
+       "at": 4,
+       "gives": "N"
+      },
+      {
+       "words": "one's",
+       "at": 9,
+       "gives": "I",
+       "note": "I is the Roman numeral one"
+      },
+      {
+       "words": "translator",
+       "at": 27,
+       "gives": "TR"
+      },
+      {
+       "words": "of",
+       "at": 38,
+       "gives": "O",
+       "note": "of shortens to O', as in o'clock"
+      },
+      {
+       "words": "Genesis",
+       "at": 41,
+       "gives": "GEN",
+       "note": "Gen. is the abbreviation for the Bible's first book"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The person who put the Bible's first book into another language is given a code letter.",
+     "definitionFit": "N is the chemical symbol for this gas, most of the air we breathe."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -255,6 +1038,40 @@
    "clue": {
     "text": "Bowling strength needed to defeat opposition?",
     "enumeration": "9"
+   },
+   "solution": "OVERPOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "defeat opposition",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bowling",
+       "at": 0,
+       "gives": "OVER",
+       "note": "in cricket, a set of six balls bowled is an over"
+      },
+      {
+       "words": "strength",
+       "at": 8,
+       "gives": "POWER",
+       "note": "strength is power"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricket side needs good bowlers if it is to win.",
+     "definitionFit": "To beat an enemy by superior force."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -268,6 +1085,61 @@
    "clue": {
     "text": "Special levers are mostly required for turning things around",
     "enumeration": "8"
+   },
+   "solution": "REVERSAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "turning things around",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Special",
+       "at": 0,
+       "note": "special means out of the ordinary, so letters take an unusual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "levers",
+       "at": 8,
+       "note": "taken as written"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 19,
+         "note": "mostly means not entirely, so a final letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "are",
+         "at": 15,
+         "note": "taken as written before it is trimmed"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rotating machinery usually calls for particular handles.",
+     "walkthrough": "'mostly' trims ARE to AR, and 'Special' rearranges LEVERS AR.",
+     "definitionFit": "A change to the opposite direction or position."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -287,6 +1159,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LONGSHOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "given little chance of success",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Pines",
+       "at": 0,
+       "gives": "LONGS",
+       "note": "to pine is to long or yearn"
+      },
+      {
+       "words": "tropical",
+       "at": 7,
+       "gives": "HOT",
+       "note": "tropical weather is very hot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Trees from warm climates are not expected to flourish.",
+     "walkthrough": "'Pines' looks like trees, but it is a verb meaning yearns.",
+     "definitionFit": "A horse or venture at high odds, unlikely to come off."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Pines"
+    }
    }
   },
   {
@@ -300,6 +1208,36 @@
    "clue": {
     "text": "Flat fare available throughout North Britain",
     "enumeration": "7"
+   },
+   "solution": "OATCAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flat fare available throughout North Britain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Flat fare available throughout North Britain",
+       "at": 0,
+       "note": "fare suggests a ticket price, but here it is food, level in shape and found all over Scotland"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single-price ticket covers travel anywhere in Scotland.",
+     "walkthrough": "A flat fare sounds like a bus or train ticket; here fare is food, and flat is its shape.",
+     "definitionFit": "A thin savoury biscuit, a traditional Scottish food."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fare"
+    }
    }
   },
   {
@@ -313,6 +1251,59 @@
    "clue": {
     "text": "Extract for which Earl expected to hold copyright",
     "enumeration": "5"
+   },
+   "solution": "EDUCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Extract",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Earl",
+       "at": 18,
+       "gives": "E"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "to hold",
+         "at": 32,
+         "note": "to hold something is to have it inside"
+        }
+       ],
+       "parts": [
+        {
+         "words": "expected",
+         "at": 23,
+         "gives": "DUE",
+         "note": "a train that is due is expected"
+        },
+        {
+         "words": "copyright",
+         "at": 40,
+         "gives": "C",
+         "note": "C is the copyright symbol"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nobleman thought they owned the rights to a passage of writing.",
+     "walkthrough": "'Extract' looks like a passage from a book, but it is a verb here.",
+     "definitionFit": "Both mean to draw out, as with a principle from evidence."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Extract"
+    }
    }
   },
   {
@@ -326,6 +1317,72 @@
    "clue": {
     "text": "Psychiatric Social Worker, one bitten by rampant wildebeest, shows some improvement",
     "enumeration": "7"
+   },
+   "solution": "UPSWING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "some improvement",
+      "at": 67
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "bitten by",
+       "at": 31,
+       "note": "what is bitten is between the jaws, so one part is gripped by another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rampant",
+         "at": 41,
+         "note": "rampant means running wild, so letters are disordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "wildebeest",
+         "at": 49,
+         "gives": "GNU",
+         "note": "a wildebeest is also called a gnu"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Psychiatric Social Worker",
+         "at": 0,
+         "gives": "PSW",
+         "note": "PSW is the abbreviation of this job title"
+        },
+        {
+         "words": "one",
+         "at": 27,
+         "gives": "I",
+         "note": "I is the Roman numeral one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mental health professional is recovering after an animal attack.",
+     "walkthrough": "'rampant' rearranges GNU as UNG, and 'bitten by' puts PSW and I inside it.",
+     "definitionFit": "A rise or recovery, as in an economy's fortunes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
    }
   },
   {
@@ -345,6 +1402,47 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "INTOTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in its entirety",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "absorbing",
+       "at": 8,
+       "note": "to absorb is to soak up, so one part takes another inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Keen on",
+       "at": 0,
+       "gives": "INTO",
+       "note": "to be into something is to be keen on it"
+      },
+      {
+       "words": "Old Testament",
+       "at": 18,
+       "gives": "OT",
+       "note": "OT is the abbreviation for this half of the Bible"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A devout reader longs to take in all the early books of the Bible.",
+     "definitionFit": "A Latin phrase meaning completely or as a whole."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -364,6 +1462,61 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "NOTRUMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "contract",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to take on",
+       "at": 25,
+       "note": "to take something on is to add it, so another part follows"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 19,
+         "note": "to turn about is to face the other way, so letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Fashionable people",
+         "at": 0,
+         "gives": "TON",
+         "note": "the ton were fashionable society, from French"
+        }
+       ]
+      },
+      {
+       "words": "bum",
+       "at": 36,
+       "gives": "RUMP",
+       "note": "bum is British slang for the buttocks, the rump"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Trendy types are on the verge of signing a bad deal.",
+     "walkthrough": "'about' reverses TON to NOT, then 'to take on' adds RUMP. The contract is in the card game bridge.",
+     "definitionFit": "In bridge, a bid to play with no suit outranking the others."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "contract"
+    }
    }
   },
   {
@@ -377,6 +1530,53 @@
    "clue": {
     "text": "Removing piano from club appears extreme",
     "enumeration": "5"
+   },
+   "solution": "UTTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "extreme",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Removing",
+       "at": 0,
+       "note": "removing is taking away, so a letter is lost"
+      },
+      {
+       "text": "from",
+       "at": 15,
+       "note": "from marks the source that loses a letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "club",
+       "at": 20,
+       "gives": "PUTTER",
+       "note": "a putter is a golf club used on the green"
+      },
+      {
+       "words": "piano",
+       "at": 9,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, meaning soft"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Taking the musical instrument out of a nightspot seems drastic.",
+     "definitionFit": "Both mean absolute or total, as of misery."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "club"
+    }
    }
   },
   {
@@ -390,6 +1590,64 @@
    "clue": {
     "text": "Idiot parked in drive almost causing deadlock",
     "enumeration": "7"
+   },
+   "solution": "IMPASSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "deadlock",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "parked in",
+       "at": 6,
+       "note": "something parked in a place sits inside it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 22,
+         "note": "almost means not quite all, so a final letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "drive",
+         "at": 16,
+         "gives": "IMPEL",
+         "note": "to impel is to drive or urge forward"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      },
+      {
+       "words": "Idiot",
+       "at": 0,
+       "gives": "ASS",
+       "note": "an ass is a fool"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fool's badly left car nearly blocks everybody in.",
+     "walkthrough": "'almost' trims IMPEL to IMPE, and 'parked in' puts ASS inside it.",
+     "definitionFit": "A situation in which neither side can make progress."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "drive"
+    }
    }
   },
   {
@@ -409,6 +1667,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "OPART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "abstract painting",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Round",
+       "at": 0,
+       "gives": "O",
+       "note": "the letter O is round in shape"
+      },
+      {
+       "words": "segment",
+       "at": 6,
+       "gives": "PART",
+       "note": "a segment is a portion or part"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A curved section appears in a piece of modern art.",
+     "definitionFit": "A 1960s style using geometric patterns to create optical illusions, as in Bridget Riley's work."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -422,6 +1714,45 @@
    "clue": {
     "text": "Wild flower lies entangled with weeds",
     "enumeration": "9"
+   },
+   "solution": "EDELWEISS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wild flower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "entangled",
+       "at": 17,
+       "note": "entangled things are twisted together, so letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lies",
+       "at": 12,
+       "note": "taken as written"
+      },
+      {
+       "words": "weeds",
+       "at": 32,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bloom grows snarled up among unwanted plants.",
+     "definitionFit": "A white bloom that grows naturally high in the Alps."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -435,6 +1766,28 @@
    "clue": {
     "text": "Go too far when using manual control?",
     "enumeration": "8"
+   },
+   "solution": "OVERRIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go too far",
+      "at": 0,
+      "meaning": "to travel on horseback or bike beyond the proper limit"
+     },
+     {
+      "text": "manual control",
+      "at": 22,
+      "meaning": "a device that lets a person take over from an automatic system"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Riding for too long, or overworking a horse, is the first sense; the second is a switch that cancels automatic operation."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -448,6 +1801,67 @@
    "clue": {
     "text": "Thrifty German woman dropping article when approached by girl",
     "enumeration": "6"
+   },
+   "solution": "FRUGAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thrifty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "when approached by",
+       "at": 38,
+       "note": "what is approached has something come up beside it, so another part is joined on"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "dropping",
+         "at": 21,
+         "note": "to drop something is to let it go, so a letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "German woman",
+         "at": 8,
+         "gives": "FRAU",
+         "note": "Frau is German for a woman or wife"
+        },
+        {
+         "words": "article",
+         "at": 30,
+         "gives": "A",
+         "note": "A is the indefinite article"
+        }
+       ]
+      },
+      {
+       "words": "girl",
+       "at": 57,
+       "gives": "GAL",
+       "note": "a gal is a girl, informally"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A careful lady from Berlin lets something fall as a youngster comes up.",
+     "walkthrough": "'dropping' takes A out of FRAU to leave FRU, and 'when approached by' adds GAL.",
+     "definitionFit": "Both describe someone careful with money."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
    }
   }
  ]
