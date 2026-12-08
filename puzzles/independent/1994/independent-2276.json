@@ -15,8 +15,51 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "26 entries, 48 crossings, 0 conflicts",
+  "looked": {
+   "7-across": {
+    "answer": "GIRAFFES",
+    "sure": 97,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "HORTICULTURIST",
+    "sure": 97,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "UNCHECKED",
+    "sure": 97,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "SCOTCH",
+    "sure": 98,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "CLEF",
+    "sure": 95,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "KITTY",
+    "sure": 95,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "TWIG",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +72,47 @@
    "clue": {
     "text": "Tourists, Italian, in eyeshades",
     "enumeration": "8"
+   },
+   "solution": "VISITORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tourists",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "eyeshades",
+       "at": 22,
+       "gives": "VISORS",
+       "note": "visors shade the eyes from the sun"
+      },
+      {
+       "words": "Italian",
+       "at": 10,
+       "gives": "IT"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sightseers from Rome are wearing something against the glare.",
+     "definitionFit": "Sightseers are people who come to a place and then go home."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Italian"
+    }
    }
   },
   {
@@ -42,6 +126,52 @@
    "clue": {
     "text": "A jailbird's set up? Is that fair?",
     "enumeration": "4"
+   },
+   "solution": "GALA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fair",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "set up",
+       "at": 13,
+       "note": "in a down clue, set up means written from the bottom upwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0,
+         "note": "taken as written"
+        },
+        {
+         "words": "jailbird's",
+         "at": 2,
+         "gives": "LAG",
+         "note": "a lag is British slang for a convict, often an 'old lag'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A convict has been framed, and we ask whether that is just.",
+     "definitionFit": "Each is a festive public event, with stalls and entertainment."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "fair"
+    }
    }
   },
   {
@@ -55,6 +185,43 @@
    "clue": {
     "text": "Set about a public auction, audibly",
     "enumeration": "6"
+   },
+   "solution": "ASSAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Set about",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ASSAIL",
+     "indicators": [
+      {
+       "text": "audibly",
+       "at": 28,
+       "note": "audibly means so as to be heard, so go by the sound and not the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a public auction",
+       "at": 10,
+       "gives": "ASALE",
+       "note": "an auction is a sale, so this is 'a sale'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone noisily starts organising a sale of goods.",
+     "definitionFit": "To set about someone is to attack them."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Set"
+    }
    }
   },
   {
@@ -68,6 +235,52 @@
    "clue": {
     "text": "Crotchet and breve finally die away",
     "enumeration": "4"
+   },
+   "solution": "FADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "die away",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Crotchet",
+       "at": 0,
+       "gives": "FAD",
+       "note": "a crotchet is a whim or odd fancy, as a fad is"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finally",
+         "at": 19,
+         "note": "finally points to the letter at the end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "breve",
+         "at": 13
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two musical notes grow quiet at the end of a piece.",
+     "walkthrough": "'Crotchet' wants to be the musical note (a quarter note in America); it is the whim.",
+     "definitionFit": "A sound that grows gradually weaker dies away."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Crotchet"
+    }
    }
   },
   {
@@ -79,8 +292,43 @@
    },
    "length": 10,
    "clue": {
-    "text": "Tough bird, NT? Heart, other- A wise",
+    "text": "Tough bird, NT? Heat, otherwise",
     "enumeration": "10"
+   },
+   "solution": "HARDBITTEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tough",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "otherwise",
+       "at": 22,
+       "note": "otherwise means in another way, so the letters are put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bird, NT? Heat",
+       "at": 6,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chewy piece of poultry might improve if warmed up differently.",
+     "definitionFit": "A seasoned, unsentimental person has been toughened by experience."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Tough"
+    }
    }
   },
   {
@@ -94,6 +342,59 @@
    "clue": {
     "text": "Group reinforced by disc with time?",
     "enumeration": "6"
+   },
+   "solution": "SEPTET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Group reinforced by disc with time?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "reinforced by",
+       "at": 6,
+       "note": "reinforced by means strengthened by something put in, so one piece takes others inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Group",
+       "at": 0,
+       "gives": "SET",
+       "note": "a set is a group of things"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "disc",
+         "at": 20,
+         "gives": "EP",
+         "note": "an EP is an extended-play record"
+        },
+        {
+         "words": "time",
+         "at": 30,
+         "gives": "T"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A band is strengthened by a record and a sense of rhythm.",
+     "definitionFit": "The whole clue suggests a band of musicians, keeping time and making records; this one has seven members."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "time"
+    }
    }
   },
   {
@@ -107,6 +408,34 @@
    "clue": {
     "text": "They certainly have heads for heights",
     "enumeration": "8"
+   },
+   "solution": "GIRAFFES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They certainly have heads for heights",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They certainly have heads for heights",
+       "at": 0,
+       "note": "a head for heights is usually a calm nerve on cliffs; here the heads really are held high off the ground"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These African animals carry their heads several metres up on enormously long necks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "heads"
+    }
    }
   },
   {
@@ -120,6 +449,52 @@
    "clue": {
     "text": "New student (N. Carolina, not South) produces Sartre?",
     "enumeration": "9"
+   },
+   "solution": "FRENCHMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sartre?",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "not",
+       "at": 26,
+       "note": "this and not that: one thing takes the place of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "New student",
+       "at": 0,
+       "gives": "FRESHMAN",
+       "note": "a freshman is a first-year student"
+      },
+      {
+       "gives": "S"
+      },
+      {
+       "words": "N. Carolina",
+       "at": 13,
+       "gives": "NC",
+       "note": "NC is the abbreviation for North Carolina"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An American undergraduate stages a play by an existentialist.",
+     "walkthrough": "The question mark owns up that Sartre is only one example.",
+     "definitionFit": "Jean-Paul Sartre, the philosopher, was born in Paris, so he is an example."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "produces"
+    }
    }
   },
   {
@@ -133,6 +508,39 @@
    "clue": {
     "text": "A rage'd diminished",
     "enumeration": "6"
+   },
+   "solution": "ABATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "diminished",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "rage'd",
+       "at": 2,
+       "gives": "BATED",
+       "note": "bate is an old British school slang word for a fit of temper, with the 'd kept on the end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's anger has cooled.",
+     "definitionFit": "A storm that has lessened in force has died down in just this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "rage'd"
+    }
    }
   },
   {
@@ -146,6 +554,63 @@
    "clue": {
     "text": "Senseless one involved in bull no end",
     "enumeration": "5"
+   },
+   "solution": "INANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Senseless",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "involved in",
+       "at": 14,
+       "note": "something involved in a thing is wrapped up inside it, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "no end",
+         "at": 31,
+         "note": "having no end means the final letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bull",
+         "at": 26,
+         "gives": "INNER",
+         "note": "the inner is the part of a target at or next to the bull's-eye"
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 10,
+       "gives": "A",
+       "note": "a can stand for one, as in a hundred"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some fool has got endlessly mixed up with a bull.",
+     "definitionFit": "A silly, empty remark has no sense in it."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bull"
+    }
    }
   },
   {
@@ -159,6 +624,47 @@
    "clue": {
     "text": "Bit of a yarn one cadet's spun",
     "enumeration": "8"
+   },
+   "solution": "ANECDOTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bit of a yarn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "spun",
+       "at": 26,
+       "note": "spinning something whirls it about, so the letters are thrown into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 14,
+       "note": "taken as written"
+      },
+      {
+       "words": "cadet's",
+       "at": 18,
+       "gives": "CADET",
+       "note": "cadet, with the 's read as a joining 'has'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young trainee has been telling a tall story.",
+     "definitionFit": "It is a short story told for amusement, and a yarn is a story too."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "spun"
+    }
    }
   },
   {
@@ -172,6 +678,34 @@
    "clue": {
     "text": "Bedfellow?",
     "enumeration": "14"
+   },
+   "solution": "HORTICULTURIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bedfellow?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bedfellow",
+       "at": 0,
+       "note": "not a person who shares your sleeping place, but a fellow whose work is with flower beds"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone who grows plants spends their time tending beds in a garden."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bedfellow"
+    }
    }
   },
   {
@@ -185,6 +719,46 @@
    "clue": {
     "text": "To the Parisian, allowance means forbearance",
     "enumeration": "10"
+   },
+   "solution": "TOLERATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "forbearance",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "To",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "the Parisian",
+       "at": 3,
+       "gives": "LE",
+       "note": "le is 'the' in French, as spoken in Paris"
+      },
+      {
+       "words": "allowance",
+       "at": 17,
+       "gives": "RATION",
+       "note": "a ration is a fixed allowance, as of food"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "How a resident of Paris understands making allowances.",
+     "definitionFit": "Each means patiently putting up with something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "allowance"
+    }
    }
   },
   {
@@ -198,6 +772,30 @@
    "clue": {
     "text": "Showing no inhibitions, with tartan removed?",
     "enumeration": "9"
+   },
+   "solution": "UNCHECKED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Showing no inhibitions",
+      "at": 0,
+      "meaning": "acting freely, with nothing holding you back"
+     },
+     {
+      "text": "with tartan removed",
+      "at": 24,
+      "meaning": "tartan is a pattern of crossing lines and squares, here imagined as taken off"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "With no restraint you show no inhibitions, and cloth stripped of its tartan squares would no longer have checks."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tartan"
+    }
    }
   },
   {
@@ -211,6 +809,57 @@
    "clue": {
     "text": "Cheerless single man's' lost heart",
     "enumeration": "6"
+   },
+   "solution": "SOLEMN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cheerless",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "single",
+       "at": 10,
+       "gives": "SOLE",
+       "note": "sole means only one, or single"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "lost heart",
+         "at": 24,
+         "note": "to lose its heart, a word gives up what is in its middle"
+        }
+       ],
+       "parts": [
+        {
+         "words": "man's",
+         "at": 17,
+         "gives": "MAN",
+         "note": "man, with the 's read as 'has'"
+        },
+        {
+         "gives": "A",
+         "note": "the middle letter that goes"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gloomy bachelor has given up hope.",
+     "definitionFit": "A grave, unsmiling face shows no cheer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "heart"
+    }
    }
   },
   {
@@ -224,6 +873,29 @@
    "clue": {
     "text": "Frustrate with drink",
     "enumeration": "6"
+   },
+   "solution": "SCOTCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frustrate",
+      "at": 0,
+      "meaning": "to put a stop to something, such as a rumour or a plan"
+     },
+     {
+      "text": "drink",
+      "at": 15,
+      "meaning": "whisky from north of the English border"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To put an end to a plan is to frustrate it, and the same word names a Scottish whisky."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "drink"
+    }
    }
   },
   {
@@ -237,6 +909,52 @@
    "clue": {
     "text": "Applause? Many, maybe, for DIY type",
     "enumeration": "8"
+   },
+   "solution": "HANDYMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "DIY type",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Applause",
+       "at": 0,
+       "gives": "HAND",
+       "note": "a hand is a round of applause, as in 'give them a big hand'"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "maybe",
+         "at": 16,
+         "note": "maybe suggests things could be otherwise, so the letters take another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Many",
+         "at": 10,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Perhaps lots of people clap the home-improvement enthusiast.",
+     "definitionFit": "DIY is do-it-yourself, and this person does household repairs."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Many"
+    }
    }
   },
   {
@@ -248,7 +966,7 @@
    },
    "length": 14,
    "clue": {
-    "text": "Well — Conservative taste fora purge in the House",
+    "text": "Well — Conservative taste for a purge in the House",
     "enumeration": "6-8",
     "separators": [
      {
@@ -256,6 +974,48 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SPRINGCLEANING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a purge in the House",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Well",
+       "at": 0,
+       "gives": "SPRING",
+       "note": "a spring is a source of water, as a well is"
+      },
+      {
+       "words": "Conservative",
+       "at": 7,
+       "gives": "C",
+       "note": "C is the abbreviation for the UK Conservative Party"
+      },
+      {
+       "words": "taste for",
+       "at": 20,
+       "gives": "LEANING",
+       "note": "a leaning is a liking or inclination towards something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tories fancy clearing people out of the House of Commons.",
+     "walkthrough": "The capital H suggests the House of Commons, but this is an ordinary home.",
+     "definitionFit": "It is the yearly clear-out of dirt and clutter from a home."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "House"
+    }
    }
   },
   {
@@ -269,6 +1029,48 @@
    "clue": {
     "text": "Floral feature, insipid, thrown into tin",
     "enumeration": "6"
+   },
+   "solution": "STAMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Floral feature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "thrown into",
+       "at": 25,
+       "note": "what is thrown into something ends up inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tin",
+       "at": 37,
+       "gives": "SN",
+       "note": "Sn is the chemical symbol for tin"
+      },
+      {
+       "words": "insipid",
+       "at": 16,
+       "gives": "TAME",
+       "note": "tame can mean dull and insipid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dull flower decoration is tossed in the bin.",
+     "definitionFit": "It is the pollen-bearing male part of a flower."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "tin"
+    }
    }
   },
   {
@@ -282,6 +1084,57 @@
    "clue": {
     "text": "Like the best carbon papers last thing in copy?",
     "enumeration": "6"
+   },
+   "solution": "CREAMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like the best",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "carbon",
+       "at": 14,
+       "gives": "C",
+       "note": "C is the chemical symbol for carbon"
+      },
+      {
+       "words": "papers",
+       "at": 21,
+       "gives": "REAM",
+       "note": "a ream is 500 sheets of paper"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "last thing in",
+         "at": 28,
+         "note": "the last thing in a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "copy",
+         "at": 42
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants duplicating sheets of the top quality.",
+     "definitionFit": "The cream of anything is its choicest part, so this adjective describes the best."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "Like"
+    }
    }
   },
   {
@@ -295,6 +1148,41 @@
    "clue": {
     "text": "It's peach, subtly identified in pot-pourri",
     "enumeration": "8"
+   },
+   "solution": "PASTICHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pot-pourri",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "subtly identified",
+       "at": 12,
+       "note": "identified in a subtle, crafty way, so the letters are there but artfully rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It's peach",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sniffs a bowl of dried petals and picks out a fruity scent.",
+     "definitionFit": "Both words can mean a medley, a work put together from many sources."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pot-pourri"
+    }
    }
   },
   {
@@ -308,6 +1196,34 @@
    "clue": {
     "text": "A character on the staff",
     "enumeration": "4"
+   },
+   "solution": "CLEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A character on the staff",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A character on the staff",
+       "at": 0,
+       "note": "not an amusing colleague: the staff is the five lines music is written on, and the character is a sign placed there"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the symbol at the start of a line of music that fixes the pitch of the notes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "staff"
+    }
    }
   },
   {
@@ -321,6 +1237,29 @@
    "clue": {
     "text": "Little girl's in a pool",
     "enumeration": "5"
+   },
+   "solution": "KITTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Little girl",
+      "at": 0,
+      "meaning": "a short, pet form of Katherine"
+     },
+     {
+      "text": "pool",
+      "at": 19,
+      "meaning": "the money players put together in a card game"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is a pet form of Katherine, and also a fund of money pooled by a group."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pool"
+    }
    }
   },
   {
@@ -334,6 +1273,29 @@
    "clue": {
     "text": "Divine with stick",
     "enumeration": "4"
+   },
+   "solution": "TWIG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Divine",
+      "at": 0,
+      "meaning": "as a verb, to guess or come to understand"
+     },
+     {
+      "text": "stick",
+      "at": 12,
+      "meaning": "a small thin piece of a branch"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "In informal British use it means to grasp or divine something, and it is also a small stick."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Divine"
+    }
    }
   },
   {
@@ -345,8 +1307,43 @@
    },
    "length": 6,
    "clue": {
-    "text": "Note speak — faint",
+    "text": "Note speck — faint",
     "enumeration": "6"
+   },
+   "solution": "REMOTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "faint",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Note",
+       "at": 0,
+       "gives": "RE",
+       "note": "re is a note of the sol-fa scale"
+      },
+      {
+       "words": "speck",
+       "at": 5,
+       "gives": "MOTE",
+       "note": "a mote is a speck of dust"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Look closely: there is a barely visible dot here.",
+     "definitionFit": "A faint chance is a slight and unlikely one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Note"
+    }
    }
   },
   {
@@ -360,6 +1357,63 @@
    "clue": {
     "text": "Girl's added to short capital song",
     "enumeration": "8"
+   },
+   "solution": "MADRIGAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "song",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "added to",
+       "at": 7,
+       "note": "being added to something puts one piece on the end of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "short",
+         "at": 16,
+         "note": "something short has been cut, so the last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "capital",
+         "at": 22,
+         "gives": "MADRID",
+         "note": "Madrid is the capital of Spain"
+        },
+        {
+         "gives": "D"
+        }
+       ]
+      },
+      {
+       "words": "Girl's",
+       "at": 0,
+       "gives": "GAL",
+       "note": "gal is an informal word for a girl"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl joins in with a brief, splendid tune.",
+     "definitionFit": "It is an unaccompanied piece for several voices, popular in the Renaissance."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
    }
   }
  ]
