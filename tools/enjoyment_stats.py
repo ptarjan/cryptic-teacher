@@ -146,5 +146,5 @@ def nice_paper_takeaway(papers, name):
     if len(ranked) < 2:
         return ""
     (hi, a), (lo, b) = ranked[0], ranked[-1]
-    return (f"The {name(a)} has the highest share of nice clues, {pct(hi)}, and the {name(b)} the lowest, "
-            f"{pct(lo)}.")
+    return (f"Among papers with at least {MIN_NICE_CLUES:,} explained clues, the {name(a)} has the highest share "
+            f"of nice clues, {pct(hi)}, and the {name(b)} the lowest, {pct(lo)}.")

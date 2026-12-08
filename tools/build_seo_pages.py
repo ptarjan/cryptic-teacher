@@ -1498,12 +1498,11 @@ def enjoyment_counts(idx):
     series = sorted({s for s, _ in counts}, key=lambda s: (-sum(counts[s, b] for b in enjoyment.BANDS), s))
     if not series:
         return ""
-    return ('<details class="table-fallback"><summary>The same counts as a table</summary>'
-            '<div class="table-scroll"><table><tr><th>Puzzles here now</th>'
+    return ('<div class="sr-only"><table><caption>Rated puzzles by paper</caption><tr><th>Puzzles here now</th>'
             + "".join(f"<th>{joy_badge(b)}</th>" for b in enjoyment.BANDS) + "</tr>"
             + "".join(f"<tr><td>{esc(series_name(s))}</td>"
                       + "".join(f"<td>{counts[s, b]:,}</td>" for b in enjoyment.BANDS) + "</tr>" for s in series)
-            + "</table></div></details>")
+            + "</table></div>")
 
 
 def svg(w, h, body, label):
@@ -1665,10 +1664,11 @@ def difficulty_page(idx):
             "comment_series_min": str(difficulty.COMMENT_SERIES_MIN), "blended_series": blended,
             "checks": checks, "margin": margin, "portable_measures": portable,
             "base": BASE}
-    text = re.sub(r"\{\{(\w+)\}\}", lambda m: fill.pop(m.group(1)), text)
-    if fill:
+    unused = set(fill) - set(re.findall(r"\{\{(\w+)\}\}", text))   # {{base}} is used twice
+    text = re.sub(r"\{\{(\w+)\}\}", lambda m: fill[m.group(1)], text)
+    if unused:
         raise SystemExit(f"{DIFFICULTY_TEMPLATE.name} never uses "
-                         + ", ".join("{{" + k + "}}" for k in fill))
+                         + ", ".join("{{" + k + "}}" for k in sorted(unused)))
 
     title = "How the difficulty rating works"
     desc = ("How Cryptic Teacher rates a cryptic crossword gentle, moderate, tough or brutal: "
@@ -1692,7 +1692,7 @@ def difficulty_page(idx):
 ENJOYMENT_TEMPLATE = ROOT / "tools" / "enjoyment_page.html"
 
 
-def hbars(rows, label, key=()):
+def hbars(rows, label):
     """Horizontal bars as HTML (style.css .hbars): text stays its size, a label
     shows in full, and on a phone it sits above its bar. Each row is (label,
     [(css class, fraction of the bar)], note): a stacked bar for the parts of a
@@ -1705,10 +1705,8 @@ def hbars(rows, label, key=()):
                       for cls, frac in segs if frac > 0)
         out.append(f'<div class="hrow"><span class="hl">{esc(text)}</span>'
                    f'<span class="hbar">{bar}</span><span class="hn">{esc(note)}</span></div>')
-    legend = ('<div class="hkey">' + "".join(f'<span><span class="seg {esc(cls)}"></span>{esc(word)}</span>'
-                                             for cls, word in key) + "</div>") if key else ""
-    return (f'<figure class="chart hbars" aria-label="{esc(label)}"><div class="hgrid">{"".join(out)}</div>'
-            f"{legend}<figcaption>{esc(label)}</figcaption></figure>")
+    return (f'<figure class="chart hbars" role="group" aria-label="{esc(label)}">'
+            f'<div class="hgrid">{"".join(out)}</div></figure>')
 
 
 def joy_rows(items, name=lambda k: str(k)):
@@ -1720,7 +1718,11 @@ def joy_rows(items, name=lambda k: str(k)):
     return rows
 
 
-JOY_KEY = tuple((f"joy-{w}", w) for w in enjoyment.BANDS)
+def joy_key():
+    """The one colour key for every chart that stacks the four enjoyment words."""
+    return ('<div class="hbars"><div class="hkey">'
+            + "".join(f'<span><span class="seg joy-{w}"></span>{w}</span>' for w in enjoyment.BANDS)
+            + "</div></div>")
 
 
 def share_rows(items):
@@ -1784,39 +1786,32 @@ def enjoyment_page(idx, facts=()):
     split = stats.named_split(facts)
     nice_papers = stats.nice_by_paper(facts)
     nice_sorted = sorted(((s, n, c) for s, (c, n) in nice_papers.items()), key=lambda r: (-r[1] / r[2], r[0]))
-    named_ok = split[0] >= stats.MIN_NAMED and split[2] > 0
     picks = solver_pick.flatten(solver_pick.load())
     m = solver_pick.MEASURED
     marks = ('<div class="clue-marks">'
-             f'<details class="nice-clue" open><summary>Nice clue</summary>{esc(stats.NICE_SENTENCE)}</details>'
-             f'<details class="nice-clue pick-clue" open><summary>Solvers\' pick</summary>'
+             f'<details class="nice-clue"><summary>Nice clue</summary>{esc(stats.NICE_SENTENCE)}</details>'
+             f'<details class="nice-clue pick-clue"><summary>Solvers\' pick</summary>'
              f'{esc(stats.PICK_SENTENCE)}</details></div>')
 
     fill = {
         "base": BASE,
+        "joy_key": joy_key(),
         "joy_badges": " ".join(joy_badge(w) for w in enjoyment.BANDS),
         "min_trust": f"{round(100 * enjoyment.MIN_TRUST)}%",
         "enjoyment": enjoyment_counts(idx),
         "paper_chart": hbars(joy_rows(papers_sorted, series_name),
-                             "How each paper's rated puzzles split into loved, liked, average and mixed", JOY_KEY),
+                             "How each paper's rated puzzles split into loved, liked, average and mixed"),
         "paper_takeaway": esc(stats.paper_takeaway(papers, series_name)),
         "band_chart": hbars(joy_rows(band_items, str.lower),
-                            "How the rated puzzles of each difficulty band split into loved, liked, average and mixed",
-                            JOY_KEY),
+                            "How the rated puzzles of each difficulty band split into loved, liked, average and mixed"),
         "band_takeaway": esc(stats.band_takeaway(bands, order)),
-        "min_setter": str(stats.MIN_SETTER),
         "setter_chart": hbars(joy_rows(setters),
-                              "How each setter's rated puzzles split into loved, liked, average and mixed", JOY_KEY),
+                              "How each setter's rated puzzles split into loved, liked, average and mixed"),
         "setter_takeaway": esc(stats.setter_takeaway(setters)),
         "marks_demo": marks,
         "nice_tight": f"{nice_clue.TIGHT:g}",
         "nice_example": nice_example(),
-        "nice_named_chart": hbars(share_rows([("named by solvers", split[1], split[0]),
-                                              ("not named", split[3], split[2])]) if named_ok else [],
-                                  "The share of clues with the Nice clue mark, among the clues solvers named "
-                                  "and the other clues of the same puzzles"),
         "nice_named_takeaway": esc(stats.named_takeaway(split)),
-        "min_nice_clues": f"{stats.MIN_NICE_CLUES:,}",
         "nice_paper_chart": hbars(share_rows([(series_name(s), n, c) for s, n, c in nice_sorted]),
                                   "The share of each paper's explained clues that carry the Nice clue mark"),
         "nice_paper_takeaway": esc(stats.nice_paper_takeaway(nice_papers, series_name)),

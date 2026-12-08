@@ -4,30 +4,29 @@
      tools/enjoyment_stats.py (the charts and the sentence under each) and the
      puzzles the site build has just read. Numbers never go in this file: a
      number typed here is never checked again, and tests/test_enjoyment_page.py
-     fails on a digit in the prose. -->
-<p>Three things on this site come from what solvers say, or from how a clue is
-built, rather than from the grid: a heart on a puzzle for how much solvers
-enjoyed it, and two small marks on single clues, <em>Nice clue</em> and
-<em>Solvers' pick</em>. This page says where each one comes from, how we checked
-it and what it cannot tell you. The difficulty badge has
+     fails on a digit in the prose. Each fact is said once: a chart has its
+     heading and one takeaway, and the colour key is shown once. -->
+<p>A heart on a puzzle shows how much solvers enjoyed it. Two small marks on
+single clues, <em>Nice clue</em> and <em>Solvers' pick</em>, show a witty clue
+and one solvers named. All three come from what solvers say or from how a clue
+is built, never from the grid. How hard a puzzle is has
 <a href="{{base}}/difficulty/">its own page</a>.</p>
 
 <h2 id="enjoyment">How much solvers enjoyed it</h2>
-<p>Some puzzles have a second badge, next to the difficulty one. Each is
-compared with the other puzzles of its own paper. Loved means solvers enjoyed
-the puzzle much more than most, and liked means they enjoyed it more than most:
-above average for that paper. A puzzle marked average was enjoyed about as much
-as most, and mixed less than most, which is below average. Only loved and liked
-have a heart. The badges look like this:</p>
+<p>A puzzle's second badge compares it with the other puzzles of its own paper,
+so a loved puzzle in one paper says nothing about how it ranks against a loved
+one in another. Loved means solvers enjoyed it much more than most, liked more
+than most, average about as much as most and mixed less than most. Only loved
+and liked have a heart:</p>
 <p class="legend">{{joy_badges}}</p>
-<p>The badge comes only from what solvers wrote about that puzzle. We tried
-working it out from the clues and that failed, so a puzzle too few people wrote
-about has no heart. With few comments, how many of them praise a puzzle is
-mostly luck. So for the two comment-based ratings below, a puzzle is rated only
-when at least {{min_trust}} of how much its commenters praise it is down to the
-puzzle rather than chance, which takes plenty of comments. The result is also
-pulled back toward the paper's usual, so a few comments can never make a puzzle
-loved.</p>
+<p>The badge comes only from what solvers wrote about the puzzle. We tried
+working it out from the clues and that failed. A puzzle too few people wrote
+about has none, which does not mean it was disliked. With few comments, how
+many of them praise a puzzle is mostly luck, so for the two comment-based
+ratings a puzzle is rated only when at least {{min_trust}} of how much its
+commenters praise it is down to the puzzle rather than chance. The result is
+also pulled back toward the paper's usual, so a few comments can never make a
+puzzle loved. Commenters are not everyone who solved it.</p>
 <ul>
   <li><strong>Times puzzles:</strong> how many of the people commenting on
       <a href="https://timesforthetimes.co.uk/">Times for the Times</a> praised
@@ -43,38 +42,22 @@ loved.</p>
       Telegraph puzzles too, but nearly all of them get about the same, so
       those stars say little.</li>
 </ul>
+{{joy_key}}
 <h3 id="enjoyment-papers">Which papers</h3>
 {{paper_chart}}
 <p class="takeaway">{{paper_takeaway}}</p>
 {{enjoyment}}
 
 <h3 id="enjoyment-difficulty">Do harder puzzles please more?</h3>
-<p>Each bar is one difficulty band, with the puzzles that have both a
-difficulty badge and a heart badge. Papers differ in both, so this mixes
-them.</p>
+<p>Papers differ in both, so this mixes them.</p>
 {{band_chart}}
 <p class="takeaway">{{band_takeaway}}</p>
 
 <h3 id="enjoyment-setters">Setters</h3>
-<p>The setters most often loved or liked, among those with at least
-{{min_setter}} rated puzzles.</p>
 {{setter_chart}}
 <p class="takeaway">{{setter_takeaway}}</p>
 
-<h3 id="enjoyment-limits">What the badge cannot tell you</h3>
-<ul>
-  <li>It is what commenters said, and the people who comment are not everyone
-      who solved the puzzle.</li>
-  <li>It compares a puzzle with its own paper, so a loved puzzle in one paper
-      says nothing about how it compares with a loved puzzle in another.</li>
-  <li>A puzzle with no heart is not a puzzle people disliked. Too few wrote
-      about it.</li>
-</ul>
-
 <h2 id="nice-clue">Nice clue</h2>
-<p>Some clues carry a small mark. It looks like this, and opens to a line
-saying what it means:</p>
-{{marks_demo}}
 <p>A clue earns <strong>Nice clue</strong> when all three of these hold:</p>
 <ul>
   <li>It plays a joke or a pun.</li>
@@ -86,54 +69,45 @@ saying what it means:</p>
       double definition or a cryptic definition has no pieces to waste.</li>
 </ul>
 {{nice_example}}
+{{marks_demo}}
 <p><strong>Where the facts come from.</strong> The first two are our own notes
 on the clue, made when we explain it, so they are a judgment and can be wrong.
-The third is counted from the explanation: how the clue splits into pieces.
-Nobody votes, nothing is stored in the puzzle, and the mark is worked out afresh
-each time the site is built, so a change to the rule reaches every clue at
-once.</p>
-<p><strong>When you see it.</strong> Only once you have solved the clue or
-revealed it, at the step that gives the answer. Earlier it would hint that the
-definition is a pun. A clue we held back as unsound, or one that only says to
-see another clue, never gets it.</p>
+The third is counted from the explanation. Only clues with our explanation can
+earn the mark. Nobody votes, and it is worked out afresh each time the site is
+built, so a change to the rule reaches every clue at once.</p>
 <p><strong>How we tested it.</strong> We tried candidate rules against clues
 that solvers had named as their favourites, using puzzles kept aside from the
 tuning. The present rule picks out the named clues as well as the one before it
 while marking fewer clues, and a joke with a plain definition was named less
 often.</p>
-{{nice_named_chart}}
 <p class="takeaway">{{nice_named_takeaway}}</p>
 <p class="muted">The rule was chosen with named clues in view, so this shows
 the mark agrees with what solvers noticed. It is not a fresh test.</p>
 <h3 id="nice-clue-papers">How common it is</h3>
-<p>The share of explained clues that carry the mark, for papers with at least
-{{min_nice_clues}} explained clues.</p>
 {{nice_paper_chart}}
 <p class="takeaway">{{nice_paper_takeaway}}</p>
-<p><strong>Limits.</strong> Only clues with our explanation can earn it. It is
-a mark or nothing, not a score, and a clue without it can still be a good one:
-the rule asks for a joke or pun, so a clean surface or a clever construction
-alone does not earn it.</p>
 
 <h2 id="solvers-pick">Solvers' pick</h2>
-<p>This mark is for a clue that two or more solvers singled out as a
-favourite.</p>
 <p><strong>Where the facts come from.</strong> Readers of
 {{pick_blogs}} name the clues they liked best: "COD: PLOUGHSHARE", "my
 favourites were 9d, 24a", "particularly liked 14ac". A clue named by
 {{pick_min}} different commenters on its own puzzle's thread is a pick. A
 program reads the comments for these namings, and a person counts once however
 often they name it. Only clue numbers are kept, never names. So far
-{{pick_counts}}.</p>
-<p>It is measured, never predicted: nothing in a puzzle's file says whether
-solvers will pick a clue.</p>
-<p><strong>When you see it.</strong> Only once the clue is solved or revealed,
-at the same step as the Nice clue mark, and beside it when a clue has both.</p>
+{{pick_counts}}. It is measured, never predicted, so only puzzles with comments
+on those blogs can have a pick.</p>
 <p><strong>How we tested it.</strong> On Times for the Times, on
 {{pick_date}}, we read {{pick_checked}} namings by eye and {{pick_right}} were
 right, which is {{pick_right_pct}}. We also split a puzzle's comments into two
 random halves: a clue named in one half was named in the other half
-{{pick_same}} of the time, against {{pick_chance}} by chance.</p>
-<p><strong>Limits.</strong> Only puzzles with comments on those blogs can have
-a pick, so a clue without the mark may still have been loved. It is not a mark
+{{pick_same}} of the time, against {{pick_chance}} by chance. It is not a mark
 of craft: solvers also favour long answers.</p>
+
+<h2 id="clue-marks">Both clue marks</h2>
+<p>You see a mark only once you have solved the clue or revealed it, at the
+step that gives the answer, beside the other when a clue has both. Earlier it
+would hint that the definition is a pun. A clue we held back as unsound, or one
+that only says to see another clue, never gets one. Neither is a score, and a
+clue without a mark is not a worse clue: Nice clue asks for a joke or pun, so a
+clean surface or a clever construction alone does not earn it, and a clue
+nobody named may still have been loved.</p>
