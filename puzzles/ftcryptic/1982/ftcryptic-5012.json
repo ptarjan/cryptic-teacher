@@ -15,8 +15,51 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "32 entries, 58 crossings, 0 conflicts",
+  "looked": {
+   "3-down": {
+    "answer": "FOYER",
+    "sure": 90,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "OCULIST",
+    "sure": 98,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "ELITE",
+    "sure": 98,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "UMPIRE",
+    "sure": 98,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "CREWCUT",
+    "sure": 99,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "CHIP",
+    "sure": 96,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "PANEL",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -35,6 +78,53 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CASHFLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "because this was poor",
+      "at": 25,
+      "note": "'this' stands for the thing that was poor, the reason a business fails"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "broke",
+       "at": 18,
+       "note": "something that broke came apart, so its letters fall into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "S.W.",
+       "at": 0,
+       "gives": "SW",
+       "note": "the two initials, taken as printed without their stops"
+      },
+      {
+       "words": "company",
+       "at": 5,
+       "gives": "CO"
+      },
+      {
+       "words": "half",
+       "at": 13,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A firm in the south-west is nearly bankrupt, and we are asked why.",
+     "walkthrough": "'half' looks like an instruction to cut 'company' in two, but its own four letters go into the mix that 'broke' signals. The definition is a reason: poor money movement sinks a firm.",
+     "definitionFit": "Money coming in and going out of a business; when it is poor, the firm goes bust."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "half"
+    }
    }
   },
   {
@@ -49,10 +139,44 @@
     "text": "Once he tucks into hash he's an unwelcome guest",
     "enumeration": "9,6"
    },
+   "solution": "CUCKOO",
    "group": [
     "1-down",
     "13-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he's an unwelcome guest",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "hash",
+       "at": 19,
+       "note": "to make a hash of something is to jumble it up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Once he tucks into",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor outstays their welcome the moment they start on the meal.",
+     "walkthrough": "'hash' looks like the meal but is a jumble, the anagram signal for the four words before it. The phrase also fills the linked light.",
+     "definitionFit": "The bird lays its eggs in other birds' homes, so the phrase means an unwanted intruder."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hash"
+    }
+   }
   },
   {
    "number": 2,
@@ -63,7 +187,23 @@
    },
    "length": 9,
    "clue": {
-    "text": "Shy person becoming contracted to the plant"
+    "text": "Shy person becoming contracted to the plant",
+    "enumeration": "9,6",
+    "separators": [
+     {
+      "at": 9,
+      "mark": ","
+     }
+    ]
+   },
+   "solution": "SHRINKING",
+   "group": [
+    "2-down",
+    "14-across"
+   ],
+   "annotationWithheld": {
+    "why": "Shy person becoming contracted to the plant: the clue is sound (SHRINKING + VIOLET), but apply_solution linked 2-down + 14-across and added the count (9,6), which check_clue_unchanged reads as a changed clue; printedClue is dropped as correcting nothing. Needs a tool fix, then annotate.",
+    "clue": "Shy person becoming contracted to the plant"
    }
   },
   {
@@ -77,6 +217,33 @@
    "clue": {
     "text": "No room backstage",
     "enumeration": "5"
+   },
+   "solution": "FOYER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No room backstage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No room backstage",
+       "at": 0,
+       "note": "read it as a room that is not backstage: the public part of a theatre, at the front"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase suggests a crowded dressing area, but it describes a room by where it is not: this one is at the front of the theatre.",
+     "definitionFit": "The entrance hall of a theatre is front of house, so it is never a room behind the stage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "room"
+    }
    }
   },
   {
@@ -90,6 +257,34 @@
    "clue": {
     "text": "He deals with complaints on sight",
     "enumeration": "7"
+   },
+   "solution": "OCULIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He deals with complaints on sight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He deals with complaints on sight",
+       "at": 0,
+       "note": "complaints are ailments, and 'on sight' means about vision rather than immediately"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a prompt customer-service manager; 'complaints' are illnesses and 'on sight' means concerning vision.",
+     "definitionFit": "An eye doctor treats ailments that affect a patient's vision."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sight"
+    }
    }
   },
   {
@@ -103,6 +298,60 @@
    "clue": {
     "text": "One's about a month arrears. Come into office!",
     "enumeration": "6"
+   },
+   "solution": "ACCEDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Come into office",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about can mean around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One's",
+       "at": 0,
+       "gives": "ACE",
+       "note": "an ace is the one in a pack of cards"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "arrears",
+         "at": 20,
+         "note": "to be in arrears is to be behind, taken here as running backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a month",
+         "at": 12,
+         "gives": "DEC",
+         "note": "Dec is short for December"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone a month behind with payments is summoned to the office.",
+     "walkthrough": "The full stop splits a threatening order into wordplay and definition; 'arrears', being behind, signals a reversal of only the month, making CED, and 'about' is the container.",
+     "definitionFit": "To take up a throne or a post is to enter upon that office."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "arrears"
+    }
    }
   },
   {
@@ -116,6 +365,41 @@
    "clue": {
     "text": "Fit to contend with a book",
     "enumeration": "9"
+   },
+   "solution": "COMPETENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to contend",
+       "at": 4,
+       "gives": "COMPETE",
+       "note": "to contend is to compete, to strive against others"
+      },
+      {
+       "words": "a book",
+       "at": 20,
+       "gives": "NT",
+       "note": "NT is the New Testament, a part of the Bible"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is in good enough shape to tackle some heavy reading.",
+     "walkthrough": "'a book' is the New Testament, abbreviated; crosswords more often call it 'books'.",
+     "definitionFit": "Someone fit for a task has the ability and qualifications to do it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "book"
+    }
    }
   },
   {
@@ -129,6 +413,29 @@
    "clue": {
     "text": "Select type",
     "enumeration": "5"
+   },
+   "solution": "ELITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Select",
+      "at": 0,
+      "meaning": "an adjective here: chosen as the best, exclusive"
+     },
+     {
+      "text": "type",
+      "at": 7,
+      "meaning": "a size of lettering on a typewriter, twelve characters to the inch"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Select' reads as a verb, choosing a font, but it is an adjective. The second sense is a typewriter's letter size.",
+     "definitionFit": "A select group is the chosen few, and the same word names a size of typewriter lettering."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Select"
+    }
    }
   },
   {
@@ -142,6 +449,41 @@
    "clue": {
     "text": "A sloth from the garden gallery?",
     "enumeration": "8"
+   },
+   "solution": "EDENTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sloth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the garden",
+       "at": 13,
+       "gives": "EDEN",
+       "note": "Eden is the garden of Adam and Eve in Genesis"
+      },
+      {
+       "words": "gallery",
+       "at": 24,
+       "gives": "TATE",
+       "note": "the Tate is a London art gallery"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A slow-moving animal has come from an outdoor art display.",
+     "walkthrough": "'garden' and 'gallery' look like one place, but they are two: the biblical garden, then a famous London art gallery.",
+     "definitionFit": "A sloth belongs to an order of mammals with few or no teeth, so it is an example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "garden"
+    }
    }
   },
   {
@@ -161,6 +503,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CARRYOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to perform here",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bear",
+       "at": 0,
+       "gives": "CARRY",
+       "note": "to bear a load is to carry it"
+      },
+      {
+       "words": "abroad",
+       "at": 5,
+       "gives": "OUT",
+       "note": "someone abroad is out, away from home"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A foreign circus bear is going to do its act at this venue.",
+     "walkthrough": "'Bear' wants to be the circus animal; it is the verb.",
+     "definitionFit": "Both are verbs for doing a task: one performs a duty or an order by executing it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bear"
+    }
    }
   },
   {
@@ -174,6 +551,34 @@
    "clue": {
     "text": "White-coated signalman",
     "enumeration": "6"
+   },
+   "solution": "UMPIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "White-coated signalman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "White-coated signalman",
+       "at": 0,
+       "note": "not a railway worker: a cricket official in a white coat who signals runs and dismissals with the arms"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'signalman' suggests the railway, but these signals are arm gestures to the scorers at a cricket match, made by an official who traditionally wears a white coat.",
+     "definitionFit": "The official in charge of a cricket match traditionally wears a white coat and signals decisions by hand."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "signalman"
+    }
    }
   },
   {
@@ -187,6 +592,40 @@
    "clue": {
     "text": "Notice middle of the ear",
     "enumeration": "4"
+   },
+   "solution": "OTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of the ear",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "middle",
+     "indicators": [
+      {
+       "text": "middle",
+       "at": 7,
+       "note": "the middle is what remains when the outside letters are ignored"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Notice",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We are told to look at the part of the ear behind the drum.",
+     "walkthrough": "'middle of the ear' wants to go together as anatomy; the break comes after 'middle', which belongs to 'Notice'.",
+     "definitionFit": "It is the medical adjective for anything relating to hearing organs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Notice"
+    }
    }
   },
   {
@@ -200,6 +639,40 @@
    "clue": {
     "text": "New or fresh proprietor",
     "enumeration": "5"
+   },
+   "solution": "OWNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "proprietor",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "fresh",
+       "at": 7,
+       "note": "fresh means made anew, so the letters take a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "New or",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A business has someone different in charge.",
+     "walkthrough": "'New' and 'fresh' look like a pair of synonyms, but only 'fresh' is the anagram signal; 'New or' is what it acts on.",
+     "definitionFit": "A proprietor is the person to whom a business or property belongs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "New"
+    }
    }
   },
   {
@@ -218,7 +691,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "INTHENEST"
   },
   {
    "number": 14,
@@ -230,7 +704,8 @@
    "length": 6,
    "clue": {
     "text": "See 2down"
-   }
+   },
+   "solution": "VIOLET"
   },
   {
    "number": 15,
@@ -253,6 +728,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LENDAHAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Help",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "rearrangement",
+       "at": 16,
+       "note": "a rearrangement puts the same things in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "and handle",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to assist with and manage a reshuffle.",
+     "walkthrough": "'and' looks like a joining word but it is fodder: 'rearrangement' works on AND HANDLE.",
+     "definitionFit": "Both mean to give assistance, as when someone helps with a job."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "and"
+    }
    }
   },
   {
@@ -272,6 +781,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CREWCUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hairdo",
+      "at": 0,
+      "meaning": "a very short style, close to the scalp all over"
+     },
+     {
+      "text": "fewer men on board",
+      "at": 11,
+      "meaning": "a reduction in the number of sailors on a ship"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half reads the two words literally, as a reduction in a ship's company.",
+     "definitionFit": "It is a close-cropped hairstyle, and taken literally it is a reduction in a ship's staff."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "board"
+    }
    }
   },
   {
@@ -291,6 +824,42 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "CROWSFOOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A wrinkle",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "boasts",
+       "at": 13,
+       "gives": "CROWS",
+       "note": "to boast is to crow, so he or she crows"
+      },
+      {
+       "words": "the politician",
+       "at": 20,
+       "gives": "FOOT",
+       "note": "Michael Foot led Britain's Labour Party from 1980 to 1983"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician proudly announces a facial line.",
+     "walkthrough": "The politician is Michael Foot, leader of Britain's Labour Party when the puzzle appeared.",
+     "definitionFit": "One of the lines that spread from the outer corner of the eye with age."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "boasts"
+    }
    }
   },
   {
@@ -304,6 +873,57 @@
    "clue": {
     "text": "A saint -uplifted superior person if with good service",
     "enumeration": "8"
+   },
+   "solution": "BONIFACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A saint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "uplifted",
+         "at": 9,
+         "note": "in a down clue, something lifted is written upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "superior person",
+         "at": 18,
+         "gives": "NOB",
+         "note": "a nob is an upper-class person, in British slang"
+        }
+       ]
+      },
+      {
+       "words": "if",
+       "at": 34
+      },
+      {
+       "words": "good service",
+       "at": 42,
+       "gives": "ACE",
+       "note": "an ace is a tennis serve the opponent cannot touch"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holy figure has cheered a better person, provided they served well.",
+     "walkthrough": "'uplifted' turns NOB, British slang for a toff, into BON. The 'good service' is on a tennis court, not in church.",
+     "definitionFit": "The English missionary who became patron saint of Germany."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "service"
+    }
    }
   },
   {
@@ -317,6 +937,40 @@
    "clue": {
     "text": "Part of body in charge of kind of chemistry",
     "enumeration": "7"
+   },
+   "solution": "ORGANIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "kind of chemistry",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Part of body",
+       "at": 0,
+       "gives": "ORGAN",
+       "note": "a heart or a liver, for example, is an organ"
+      },
+      {
+       "words": "in charge",
+       "at": 13,
+       "gives": "IC",
+       "note": "i/c is a military abbreviation for in charge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some bodily part governs a type of chemical process.",
+     "definitionFit": "The branch of chemistry that deals with carbon compounds goes by this adjective."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "charge"
+    }
    }
   },
   {
@@ -330,6 +984,34 @@
    "clue": {
     "text": "Silicon one we'll get with everything soon?",
     "enumeration": "4"
+   },
+   "solution": "CHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Silicon one we'll get with everything soon?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Silicon one we'll get with everything soon",
+       "at": 0,
+       "note": "a fried potato piece comes with every British café meal; the silicon kind will soon come with every device"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In British cafés fried potatoes come with everything, as in Arnold Wesker's play Chips with Everything. The clue predicts, in 1982, that the microelectronic kind will too.",
+     "definitionFit": "A tiny piece of silicon carrying circuits, soon to be found in every appliance."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "everything"
+    }
    }
   },
   {
@@ -343,6 +1025,50 @@
    "clue": {
     "text": "There's no right in serving dose of liquid medicine",
     "enumeration": "6"
+   },
+   "solution": "POTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dose of liquid medicine",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "There's no",
+       "at": 0,
+       "note": "saying that there is none of something means it is to be left out"
+      },
+      {
+       "text": "in",
+       "at": 17,
+       "note": "shows where the thing that is missing would have been found"
+      }
+     ],
+     "parts": [
+      {
+       "words": "serving",
+       "at": 20,
+       "gives": "PORTION",
+       "note": "a serving of food is a portion"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody is entitled to hand out a spoonful of medicine.",
+     "walkthrough": "'serving' reads as a verb, handing out the dose, but it is a noun, a helping of food. 'There's no right in' removes R from PORTION.",
+     "definitionFit": "A draught of medicine that is drunk, as in a sleeping draught."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "serving"
+    }
    }
   },
   {
@@ -356,6 +1082,41 @@
    "clue": {
     "text": "Share of the collection before the bow?",
     "enumeration": "7"
+   },
+   "solution": "PREBEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Share of the collection",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "before",
+       "at": 24,
+       "gives": "PRE",
+       "note": "pre- is a prefix meaning before"
+      },
+      {
+       "words": "the bow",
+       "at": 31,
+       "gives": "BEND",
+       "note": "a bow is a bend, a lowering of the body"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A performer takes a cut of the money before the curtain call.",
+     "walkthrough": "The 'collection' is church money, not a hat passed round by buskers.",
+     "definitionFit": "A clergyman's allowance paid out of the revenues of a cathedral, so a portion of church income."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "collection"
+    }
    }
   },
   {
@@ -369,6 +1130,45 @@
    "clue": {
     "text": "Put in appearance for a dry finale",
     "enumeration": "6"
+   },
+   "solution": "ATTEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put in appearance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 22
+      },
+      {
+       "words": "dry",
+       "at": 24,
+       "gives": "TT",
+       "note": "TT is short for teetotal, so off alcohol"
+      },
+      {
+       "words": "finale",
+       "at": 28,
+       "gives": "END",
+       "note": "a finale is the end of a show"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone turns up for a show's dull last number.",
+     "walkthrough": "'dry' is about alcohol: TT is teetotal.",
+     "definitionFit": "To put in an appearance at an event is to be present there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dry"
+    }
    }
   },
   {
@@ -382,6 +1182,59 @@
    "clue": {
     "text": "I'm a French comic I've taken in like M. Yarwood",
     "enumeration": "9"
+   },
+   "solution": "IMITATIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like M. Yarwood",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I'm",
+       "at": 0,
+       "gives": "IM",
+       "note": "taken as written, without the apostrophe"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "taken in",
+         "at": 24,
+         "note": "something taken in is swallowed, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I've",
+         "at": 19,
+         "gives": "IVE",
+         "note": "taken as written, without the apostrophe"
+        },
+        {
+         "words": "a French comic",
+         "at": 4,
+         "gives": "TATI",
+         "note": "Jacques Tati was the French comic film-maker who played Monsieur Hulot"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A French comedian boasts of having fooled people, as another performer does.",
+     "walkthrough": "'M.' looks like Monsieur after 'French', but Mike Yarwood was a British TV impressionist. 'taken in' is the container, not a trick played on an audience.",
+     "definitionFit": "Mike Yarwood was a British impressionist, so his act was all copying other people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "comic"
+    }
    }
   },
   {
@@ -395,6 +1248,48 @@
    "clue": {
     "text": "Angry, that is, about traitor",
     "enumeration": "5"
+   },
+   "solution": "IRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Angry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 16,
+       "note": "about can mean around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "that is",
+       "at": 7,
+       "gives": "IE",
+       "note": "i.e. stands for id est, Latin for that is"
+      },
+      {
+       "words": "traitor",
+       "at": 22,
+       "gives": "RAT",
+       "note": "a rat is someone who betrays the others"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is furious with a turncoat.",
+     "walkthrough": "'about' seems to say what the anger concerns, but it is the container signal.",
+     "definitionFit": "Both adjectives describe someone in a furious temper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -408,6 +1303,48 @@
    "clue": {
     "text": "One in a situation to put forward a proposal",
     "enumeration": "5"
+   },
+   "solution": "POSIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to put forward a proposal",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 4,
+       "note": "in says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a situation",
+       "at": 7,
+       "gives": "POST",
+       "note": "a situation is a job, as in 'situations vacant', so a post"
+      },
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is well placed to make a suggestion.",
+     "walkthrough": "'situation' is the old word for a job, as in 'situations vacant'. 'in' puts I inside POST.",
+     "definitionFit": "To put an idea forward as the basis for argument."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "situation"
+    }
    }
   },
   {
@@ -421,6 +1358,34 @@
    "clue": {
     "text": "The group that could take some beating",
     "enumeration": "5"
+   },
+   "solution": "PANEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The group that could take some beating",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The group that could take some beating",
+       "at": 0,
+       "note": "the beating is done with a hammer, on a sheet of car bodywork; the same word names a team on a quiz show"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a team that is hard to defeat. The beating is the kind done in a garage, where dents are hammered out of car bodywork.",
+     "definitionFit": "A quiz or jury group shares its name with the car bodywork a repairer beats back into shape."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "beating"
+    }
    }
   },
   {
@@ -434,6 +1399,51 @@
    "clue": {
     "text": "Mount an artist's art anew",
     "enumeration": "6"
+   },
+   "solution": "ARARAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mount",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "an artist's",
+       "at": 6,
+       "gives": "ARA",
+       "note": "ARA is an Associate of the Royal Academy, Britain's society of artists"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "anew",
+         "at": 22,
+         "note": "anew means in a fresh way, so the letters are set out afresh"
+        }
+       ],
+       "parts": [
+        {
+         "words": "art",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to put a painter's work back in its frame.",
+     "walkthrough": "'Mount' reads as a verb, to frame a picture, but it is a mountain. 'anew' turns ART into RAT.",
+     "definitionFit": "The mountain in Turkey where Noah's Ark is said to have come to rest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mount"
+    }
    }
   },
   {
@@ -447,6 +1457,44 @@
    "clue": {
     "text": "With wrinkled nape and lobe, he's tall and thin",
     "enumeration": "8"
+   },
+   "solution": "BEANPOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he's tall and thin",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wrinkled",
+       "at": 5,
+       "note": "something wrinkled is crumpled out of shape, so the letters are disarranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nape",
+       "at": 14
+      },
+      {
+       "words": "lobe",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lanky man has creases on his neck and ear.",
+     "walkthrough": "'wrinkled' describes the skin on the surface but is the anagram signal for NAPE and LOBE.",
+     "definitionFit": "A stick for climbing plants gives its name to a lanky person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wrinkled"
+    }
    }
   },
   {
@@ -460,6 +1508,48 @@
    "clue": {
     "text": "Mechanical Engineer in aims makes alterations",
     "enumeration": "6"
+   },
+   "solution": "EMENDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "makes alterations",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "aims",
+       "at": 23,
+       "gives": "ENDS",
+       "note": "aims are goals, or ends, as in 'ends and means'"
+      },
+      {
+       "words": "Mechanical Engineer",
+       "at": 0,
+       "gives": "ME",
+       "note": "ME is the abbreviation for a mechanical engineer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An engineer changes their objectives.",
+     "walkthrough": "'in' is the container signal, and 'aims' is a noun.",
+     "definitionFit": "An editor who corrects a text is changing its wording."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "aims"
+    }
    }
   },
   {
@@ -473,6 +1563,48 @@
    "clue": {
     "text": "Praised a failure about having departed",
     "enumeration": "8"
+   },
+   "solution": "ADULATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Praised",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 18,
+       "note": "about can mean around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a failure",
+       "at": 8,
+       "gives": "ADUD",
+       "note": "a failure is a dud, and the article comes with it"
+      },
+      {
+       "words": "having departed",
+       "at": 24,
+       "gives": "LATE",
+       "note": "someone who has departed this life is late"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People said kind things of a flop once it had gone.",
+     "walkthrough": "'departed' means dead rather than gone away. 'about' wraps A DUD around LATE.",
+     "definitionFit": "To flatter or admire someone to excess is to heap compliments on them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "departed"
+    }
    }
   }
  ]
