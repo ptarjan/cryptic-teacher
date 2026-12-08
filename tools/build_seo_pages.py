@@ -2049,10 +2049,10 @@ STAGES = (("hinted", "Hinted"), ("solved", "Need hints"), ("filed", "Need answer
           ("queued", "Scans to read"), ("known", "Still to find"))
 CHART_DAYS = 45   # days of history /progress/ charts
 PACE_DAYS = 7     # the days a pace, and so every date, is measured over
-# Scans to read is dated only while the last RECENT_DAYS also shrank it: reading
+# Scans to read is dated only while the last READING_DAYS also shrank it: reading
 # runs in bursts (the reader is shared with other work), and a week's pace
 # averaged over a burst, or over a lull, dates the whole queue wrongly.
-RECENT_DAYS = 3
+READING_DAYS = 3
 
 
 def short_day(iso):
@@ -2084,7 +2084,7 @@ def waits(days, today):
     for i, n in enumerate(at_stages(progress.nested_totals(days[today]))[1:], 1):
         points = [(d, c[i]) for d, c in hist]
         fell = -(progress.rate(points, PACE_DAYS) or 0)
-        if STAGES[i][0] == "queued" and -(progress.rate(points, RECENT_DAYS) or 0) < 1:
+        if STAGES[i][0] == "queued" and -(progress.rate(points, READING_DAYS) or 0) < 1:
             fell = 0   # not being read now: last week's pace says nothing
         out.append(0 if n <= 0 else n / fell if fell >= 1 else None)
     return out
