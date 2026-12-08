@@ -250,6 +250,18 @@ with tempfile.TemporaryDirectory() as tmp:
     same("drop_unshown drops it", gone, ["13-across"])
     same("and the table no longer holds it", sharded_table.load("source_clue_wrong", Path(tmp)), {})
 
+# Every committed shard holds only the rows its name picks. A shard cut into more
+# parts (sharded_table.PARTS) without its rows being moved leaves a stale copy
+# that load() lets override the real one and save() deletes, so a worker's
+# discard shows a file gone from the tree.
+misfiled = {}
+for table in sharded_table.SHARDED:
+    for path in sharded_table.files(table):
+        wrong = [k for k in sharded_table._read(path) if sharded_table.shard_of(k) != path.stem]
+        if wrong:
+            misfiled[f"{table}/{path.name}"] = wrong[:2]
+same("every shard of the ledgers holds only its own rows", misfiled, {})
+
 print("source_answer_wrong: all checks passed" if not fails
       else f"source_answer_wrong: {fails} FAILED")
 sys.exit(1 if fails else 0)
