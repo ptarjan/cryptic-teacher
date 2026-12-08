@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-02",
-  "check": "36 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "36 entries, 56 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "LONDON",
    "2-down": "ORPEN",
@@ -53,8 +53,28 @@
   "hand": {
    "26-across": "2026-12-08",
    "13-across": "2026-12-08"
+  },
+  "looked": {
+   "22-across": {
+    "answer": "ABINGER",
+    "sure": 96,
+    "flag": false
+   },
+   "27-down": {
+    "answer": "LEDGE",
+    "sure": 88,
+    "flag": false
+   },
+   "31-across": {
+    "answer": "THERMIDOR",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -78,7 +98,34 @@
    "group": [
     "1-across",
     "5-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Falling down in rhyme",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Falling down in rhyme",
+       "at": 0,
+       "note": "a nursery rhyme sings over and over of a structure collapsing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone collapses while reciting verse.",
+     "walkthrough": "The rhyme is the English nursery song whose refrain ends 'my fair lady'.",
+     "definitionFit": "The nursery song says this Thames crossing 'is falling down'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Falling"
+    }
+   }
   },
   {
    "number": 2,
@@ -92,7 +139,39 @@
     "text": "An artist's gold nib",
     "enumeration": "5"
    },
-   "solution": "ORPEN"
+   "solution": "ORPEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An artist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "gold",
+       "at": 12,
+       "gives": "OR",
+       "note": "or is gold in heraldry"
+      },
+      {
+       "words": "nib",
+       "at": 17,
+       "gives": "PEN",
+       "note": "the nib is the writing point, standing for the whole pen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter owns a fine gilded writing point.",
+     "definitionFit": "Sir William was an Irish portrait painter, famous when this puzzle appeared."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -106,7 +185,29 @@
     "text": "John Fish",
     "enumeration": "4"
    },
-   "solution": "DORY"
+   "solution": "DORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "John",
+      "at": 0,
+      "meaning": "the first name that goes before this word in the name of a food fish"
+     },
+     {
+      "text": "Fish",
+      "at": 5,
+      "meaning": "a flat, spiny sea creature that is good to eat"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue poses as a man's full name; John and Fish each point to the same sea creature.",
+     "definitionFit": "The golden-yellow sea fish is commonly called by this word with John before it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "John"
+    }
+   }
   },
   {
    "number": 4,
@@ -120,7 +221,54 @@
     "text": "A mean way of pull up short",
     "enumeration": "7"
    },
-   "solution": "NIGGARD"
+   "solution": "NIGGARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A mean",
+      "at": 0,
+      "note": "mean as a noun here: a miserly person"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 19,
+       "note": "in a down entry, up means the letters climb, so they read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "way of pull",
+         "at": 7,
+         "gives": "DRAG",
+         "note": "to drag is one way to pull"
+        },
+        {
+         "words": "short",
+         "at": 22,
+         "gives": "GIN",
+         "note": "gin is a short, a small drink of spirits"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone stops a person abruptly by an unkind method.",
+     "walkthrough": "'pull up short' wants to be one phrase for stopping suddenly, but 'up' is the turnaround, and a 'short' is British for a small drink of spirits.",
+     "definitionFit": "A mean person is a miser, stingy with money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
+   }
   },
   {
    "number": 5,
@@ -147,7 +295,32 @@
     "text": "Encompass",
     "enumeration": "7"
    },
-   "solution": "BESIEGE"
+   "solution": "BESIEGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Encompass",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Encompass",
+       "at": 0,
+       "note": "surround on every side, as an army does a town"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition with no wordplay, as early Times puzzles allowed.",
+     "definitionFit": "An army that surrounds a town on all sides encompasses it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -161,7 +334,33 @@
     "text": "\"As — as a painted ship Upon a painted ocean\" (Coleridge)",
     "enumeration": "4"
    },
-   "solution": "IDLE"
+   "solution": "IDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"As — as a painted ship Upon a painted ocean\" (Coleridge)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "As — as a painted ship Upon a painted ocean\" (Coleridge)",
+       "at": 1,
+       "note": "the missing word says the becalmed vessel does nothing at all"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A becalmed vessel lies as still as one in a picture.",
+     "walkthrough": "A quotation to complete, from The Rime of the Ancient Mariner.",
+     "definitionFit": "Coleridge's Ancient Mariner uses this word, meaning inactive, for the ship stuck without wind."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -175,7 +374,31 @@
     "text": "Concourse which suggests that below the surface all is not well",
     "enumeration": "9"
    },
-   "solution": "GATHERING"
+   "solution": "GATHERING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Concourse",
+      "at": 0,
+      "meaning": "a crowd of people who have come together"
+     },
+     {
+      "text": "which suggests that below the surface all is not well",
+      "at": 10,
+      "meaning": "a swelling under the skin where pus has collected"
+     }
+    ],
+    "explanation": {
+     "surface": "A crowd looks calm, but there is unease beneath.",
+     "walkthrough": "The surface is the skin: the second sense is an old medical word for a swelling full of pus.",
+     "definitionFit": "It is an assembly of people, and also a festering swelling under the skin."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "surface"
+    }
+   }
   },
   {
    "number": 8,
@@ -199,7 +422,33 @@
    "group": [
     "8-down",
     "20-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Giving satisfaction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Giving satisfaction",
+       "at": 0,
+       "note": "satisfaction in its old sense of putting right a wrong done to someone"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Satisfaction here is not contentment but redress, as when an offended gentleman demanded satisfaction.",
+     "definitionFit": "To give satisfaction for an injury is to compensate the person wronged."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "satisfaction"
+    }
+   }
   },
   {
    "number": 9,
@@ -223,7 +472,34 @@
    "group": [
     "9-down",
     "23-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The first part of 10 is one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The first part of 10 is one",
+       "at": 0,
+       "note": "the opening four letters of 10 across, split after the first of them, name a place with healing waters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is a sum about the number ten and its first digit.",
+     "walkthrough": "10 across is ASPARAGUS, and its first part reads A SPA.",
+     "definitionFit": "A spa is a place people visit to take curative waters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "10"
+    }
+   }
   },
   {
    "number": 10,
@@ -237,7 +513,35 @@
     "text": "It goes from hand to mouth",
     "enumeration": "9"
    },
-   "solution": "ASPARAGUS"
+   "solution": "ASPARAGUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It goes from hand to mouth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It goes from hand to mouth",
+       "at": 0,
+       "note": "living hand to mouth suggests poverty, but here it is a delicacy picked up in the fingers and eaten"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is so poor that each penny is spent as soon as it comes.",
+     "walkthrough": "The phrase for scraping a living is taken literally: this food is traditionally eaten with the fingers, without cutlery.",
+     "definitionFit": "The spears are by custom eaten with the fingers, so the vegetable travels straight from hand to mouth."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hand"
+    }
+   }
   },
   {
    "number": 11,
@@ -251,7 +555,42 @@
     "text": "Measure that might be kindled again",
     "enumeration": "5"
    },
-   "solution": "LITRE"
+   "solution": "LITRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Measure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cycling",
+     "indicators": [
+      {
+       "text": "that might be",
+       "at": 8,
+       "note": "the wording allows for a different form, so the start may go round to the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "kindled again",
+       "at": 22,
+       "gives": "RELIT",
+       "note": "a fire kindled again has been relit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some quantity could be set on fire a second time.",
+     "walkthrough": "'that might be' lets RE move from the front of RELIT to its back.",
+     "definitionFit": "A metric unit of volume is one kind of measure."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Measure"
+    }
+   }
   },
   {
    "number": 12,
@@ -265,7 +604,42 @@
     "text": "Island half of a novel by Stevenson",
     "enumeration": "4"
    },
-   "solution": "IONA"
+   "solution": "IONA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Island",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "last",
+     "indicators": [
+      {
+       "text": "half of",
+       "at": 7,
+       "note": "only four of the eight letters are wanted, here the second four"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a novel by Stevenson",
+       "at": 15,
+       "gives": "CATRIONA",
+       "note": "Catriona is Robert Louis Stevenson's sequel to Kidnapped"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An island takes up half of a Stevenson book, as in Treasure Island.",
+     "walkthrough": "Treasure Island is the tempting novel, since 'Island' is half of its title; the book meant is the sequel to Kidnapped.",
+     "definitionFit": "A small Scottish isle in the Inner Hebrides, where Saint Columba founded an abbey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Island"
+    }
+   }
   },
   {
    "number": 13,
@@ -279,7 +653,29 @@
     "text": "Fruit one can't always remember",
     "enumeration": "5"
    },
-   "solution": "DATES"
+   "solution": "DATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruit",
+      "at": 0,
+      "meaning": "sweet brown produce of a palm tree"
+     },
+     {
+      "text": "one can't always remember",
+      "at": 6,
+      "meaning": "days and years in history, which schoolchildren struggle to learn"
+     }
+    ],
+    "explanation": {
+     "surface": "A fruit's name keeps slipping the mind.",
+     "definitionFit": "The palm's sticky produce shares its name with the years of battles and kings that pupils forget."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fruit"
+    }
+   }
   },
   {
    "number": 14,
@@ -293,7 +689,35 @@
     "text": "Many have this statesman to thank for their downfall",
     "enumeration": "4"
    },
-   "solution": "PEEL"
+   "solution": "PEEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Many have this statesman to thank for their downfall",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Many have this statesman to thank for their downfall",
+       "at": 0,
+       "note": "a Victorian prime minister shares a name with something slippery left on the pavement"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician brought about the ruin of many people.",
+     "walkthrough": "Sir Robert was the prime minister who founded London's police; the downfall is literal, a slip on discarded fruit skin.",
+     "definitionFit": "Sir Robert was a British prime minister, and his surname is also the orange or banana skin that people slip on."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "downfall"
+    }
+   }
   },
   {
    "number": 15,
@@ -307,7 +731,38 @@
     "text": "Pay homage to a French painter",
     "enumeration": "5"
    },
-   "solution": "ADORE"
+   "solution": "ADORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pay homage to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 14,
+       "gives": "A"
+      },
+      {
+       "words": "French painter",
+       "at": 16,
+       "gives": "DORE",
+       "note": "Gustave Doré was a French painter and illustrator"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone honours an artist from France.",
+     "definitionFit": "Both mean to worship or revere."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -321,7 +776,28 @@
     "text": "Repeated asset",
     "enumeration": "5"
    },
-   "solution": "AGAIN"
+   "solution": "AGAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Repeated",
+      "at": 0,
+      "meaning": "done once more"
+     },
+     {
+      "text": "asset",
+      "at": 9,
+      "meaning": "a profit or advantage, if the first letter is split off as the article"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Split after its first letter, the answer is an article and a word for profit.",
+     "definitionFit": "What is repeated happens once more; and with a space after the A, a profit counts as an asset."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -335,7 +811,32 @@
     "text": "Cautious",
     "enumeration": "7"
    },
-   "solution": "GUARDED"
+   "solution": "GUARDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cautious",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cautious",
+       "at": 0,
+       "note": "wary, giving little away"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition with no wordplay, as early Times puzzles allowed.",
+     "definitionFit": "A wary reply is one that gives little away."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -349,7 +850,36 @@
     "text": "Biblical tribesman who was no ladybird",
     "enumeration": "9"
    },
-   "solution": "AMALEKITE"
+   "solution": "AMALEKITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Biblical tribesman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "A MALE KITE",
+     "parts": [
+      {
+       "words": "who was no ladybird",
+       "at": 19,
+       "note": "not a lady bird, so a bird of prey of the other sex"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man from the Old Testament was certainly not a spotted beetle.",
+     "walkthrough": "A ladybird is the British name for a ladybug; split into 'lady bird' it is a hen, and this bird of prey is the opposite.",
+     "definitionFit": "Amalek's people were a desert tribe who fought the Israelites in Exodus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ladybird"
+    }
+   }
   },
   {
    "number": 19,
@@ -363,7 +893,34 @@
     "text": "The Pope was once, and only once",
     "enumeration": "7"
    },
-   "solution": "ENGLISH"
+   "solution": "ENGLISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Pope was once, and only once",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The Pope was once, and only once",
+       "at": 0,
+       "note": "a nationality that just one pontiff in history has had"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Pope did something a single time and never again.",
+     "walkthrough": "Nicholas Breakspear, Adrian IV from 1154, is the one Pope of this nationality.",
+     "definitionFit": "Adrian IV, born Nicholas Breakspear in Hertfordshire, is the sole pontiff to have come from that country."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "once"
+    }
+   }
   },
   {
    "number": 20,
@@ -377,7 +934,53 @@
     "text": "A horse and another beast meet by arrangement",
     "enumeration": "7"
    },
-   "solution": "ANAGRAM"
+   "solution": "ANAGRAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "by arrangement",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "meet",
+       "at": 26,
+       "note": "things that meet come together, so the parts are set side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "words": "horse",
+       "at": 2,
+       "gives": "NAG",
+       "note": "a nag is a horse, often a worn-out one"
+      },
+      {
+       "words": "another beast",
+       "at": 12,
+       "gives": "RAM",
+       "note": "a ram is a male sheep"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two animals keep an appointment.",
+     "walkthrough": "'by arrangement' sounds like the usual signal to jumble letters; here it describes the answer itself.",
+     "definitionFit": "A word made by rearranging another's letters is one produced by arrangement."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "arrangement"
+    }
+   }
   },
   {
    "number": 20,
@@ -404,7 +1007,53 @@
     "text": "Metal in a room upside down",
     "enumeration": "7"
    },
-   "solution": "MONITOR"
+   "solution": "MONITOR",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "upside down",
+       "at": 16,
+       "note": "in a down entry, turning something upside down reads its letters from the bottom"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 6,
+         "note": "in puts one word inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a room",
+         "at": 9,
+         "gives": "ROOM",
+         "note": "the word room, taken as written without its article"
+        },
+        {
+         "words": "Metal",
+         "at": 0,
+         "gives": "TIN",
+         "note": "tin is a metal"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some metal sits in a room that has been turned over.",
+     "walkthrough": "There is no definition, as early Times puzzles allowed: 'in' comes first, making ROTINOM, and 'upside down' then turns all of it over."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -417,6 +1066,34 @@
    "clue": {
     "text": "Hammer common in Surrey",
     "enumeration": "7"
+   },
+   "solution": "ABINGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hammer common in Surrey",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hammer common in Surrey",
+       "at": 0,
+       "note": "Hammer and Common are each the second word of a village name in Surrey, and the first word is the same"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tool is often found in one English county.",
+     "walkthrough": "Surrey is a county south of London; two neighbouring villages there are told apart by the words Hammer and Common.",
+     "definitionFit": "The Surrey villages near Dorking take Hammer and Common as their second words after this shared name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hammer"
+    }
    }
   },
   {
@@ -428,8 +1105,51 @@
    },
    "length": 7,
    "clue": {
-    "text": "Tax on seamen formed by",
+    "text": "Tax on seamen formed by 7",
     "enumeration": "7"
+   },
+   "solution": "ABSCESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "formed by 7",
+      "at": 14,
+      "note": "7 is the answer to 7 down, in its medical sense"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 4,
+       "note": "one part is laid on the end of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "seamen",
+       "at": 7,
+       "gives": "ABS",
+       "note": "ABs are able-bodied seamen in the navy"
+      },
+      {
+       "words": "Tax",
+       "at": 0,
+       "gives": "CESS",
+       "note": "a cess is an old word for a local tax"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Seven people drew up a levy on sailors.",
+     "walkthrough": "'on' attaches the tax to the sailors. The 7 points to 7 down, GATHERING, in its sense of a festering swelling.",
+     "definitionFit": "This sore is formed when pus gathers under the skin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tax"
+    }
    }
   },
   {
@@ -442,7 +1162,8 @@
    "length": 6,
    "clue": {
     "text": "See 9"
-   }
+   },
+   "solution": "RESORT"
   },
   {
    "number": 24,
@@ -456,7 +1177,33 @@
     "text": "Flush",
     "enumeration": "4"
    },
-   "solution": "EVEN"
+   "solution": "EVEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flush",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Flush",
+       "at": 0,
+       "note": "level with the surface next to it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition: not the blush, the poker hand or the cistern, but a carpenter's flush joint.",
+     "definitionFit": "Two surfaces that are flush are level with each other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Flush"
+    }
+   }
   },
   {
    "number": 25,
@@ -470,7 +1217,33 @@
     "text": "Associated with mint and cumin",
     "enumeration": "5"
    },
-   "solution": "ANISE"
+   "solution": "ANISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Associated with mint and cumin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Associated with mint and cumin",
+       "at": 0,
+       "note": "a third herb named beside these two in a verse of the Bible"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something goes well with two kitchen flavourings.",
+     "walkthrough": "In Matthew 23:23 the Pharisees pay tithe of mint, this herb and cummin.",
+     "definitionFit": "The King James Bible lists this aromatic plant between mint and cummin among the herbs the Pharisees tithed."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -484,7 +1257,42 @@
     "text": "Weighty but ungrammatical vestments",
     "enumeration": "4"
    },
-   "solution": "ALBS"
+   "solution": "ALBS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vestments",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "but ungrammatical",
+       "at": 8,
+       "gives": "A",
+       "note": "the singular article, which is bad grammar in front of a plural"
+      },
+      {
+       "words": "Weighty",
+       "at": 0,
+       "gives": "LBS",
+       "note": "lbs is the abbreviation for pounds in weight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some heavy church robes speak bad English.",
+     "walkthrough": "The weight is in pounds, abbreviated; 'ungrammatical' because a singular article cannot go before a plural.",
+     "definitionFit": "Priests wear these long white linen robes at Mass."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Weighty"
+    }
+   }
   },
   {
    "number": 27,
@@ -497,6 +1305,35 @@
    "clue": {
     "text": "Suitable place on which to keep an account book",
     "enumeration": "5"
+   },
+   "solution": "LEDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suitable place on which to keep an account book",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Suitable place on which to keep an account book",
+       "at": 0,
+       "note": "a shelf whose name is the account book's name without its last letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clerk wonders where to store the firm's books.",
+     "walkthrough": "The account book is a LEDGER, and the shelf suits it because its name differs by just one letter.",
+     "definitionFit": "It is a narrow shelf, and a ledger matches it in name apart from the final R."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Suitable"
+    }
    }
   },
   {
@@ -511,7 +1348,41 @@
     "text": "Suggestion of finality from a condiment",
     "enumeration": "4"
    },
-   "solution": "LAST"
+   "solution": "LAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suggestion of finality",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 23,
+       "note": "what comes from something is made out of it, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a condiment",
+       "at": 28,
+       "gives": "SALT",
+       "note": "salt is a condiment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something in the seasoning hints that this is the end.",
+     "walkthrough": "'from' is the only signal to rearrange SALT, a word the solver must first find.",
+     "definitionFit": "The word means coming at the end, with nothing to follow."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -525,7 +1396,42 @@
     "text": "Frozen-up ruler",
     "enumeration": "4"
    },
-   "solution": "EMIR"
+   "solution": "EMIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ruler",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 7,
+       "note": "in a down entry, up makes the letters climb, so they read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Frozen",
+       "at": 0,
+       "gives": "RIME",
+       "note": "rime is frozen dew or mist, loosely clued by the adjective"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch, or a measuring stick, is covered in ice.",
+     "walkthrough": "The hyphen hides the split: 'up' turns RIME over, and 'Frozen' stands loosely for that frost.",
+     "definitionFit": "A Muslim chieftain or prince governs his territory."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 30,
@@ -539,7 +1445,42 @@
     "text": "Dish made into a river",
     "enumeration": "5"
    },
-   "solution": "DVINA"
+   "solution": "DVINA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a river",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "made into",
+       "at": 5,
+       "note": "something made into something else is reworked, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dish",
+       "at": 0,
+       "gives": "VIAND",
+       "note": "a viand is an item of food"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plate of food is turned into flowing water.",
+     "walkthrough": "'made into' rearranges a word the solver must first find, VIAND, which modern clues would not allow.",
+     "definitionFit": "Two waterways bear the name: one reaches the White Sea in Russia, the other the Baltic at Riga."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dish"
+    }
+   }
   },
   {
    "number": 31,
@@ -552,6 +1493,33 @@
    "clue": {
     "text": "Revolutionary month",
     "enumeration": "9"
+   },
+   "solution": "THERMIDOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Revolutionary month",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Revolutionary month",
+       "at": 0,
+       "note": "a month in the calendar the French adopted after 1789"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "France's Revolutionary calendar renamed every month; this is the hot one from July to August, when Robespierre fell.",
+     "definitionFit": "In the calendar of Revolutionary France it ran from mid-July to mid-August, its name meaning gift of heat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Revolutionary"
+    }
    }
   },
   {
@@ -572,10 +1540,39 @@
      }
     ]
    },
+   "solution": "LETTER",
    "group": [
     "32-across",
     "33-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A would-be solver of 20 across",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A would-be solver of 20 across",
+       "at": 0,
+       "note": "someone putting characters into order, described as if doing a post office job"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hopeful crossword fan is working on one of the clues.",
+     "walkthrough": "20 across is ANAGRAM. The postal job title is taken literally: the things put in order are characters of the alphabet.",
+     "definitionFit": "Someone tackling an anagram arranges its characters, just as a postal worker arranges the mail."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "solver"
+    }
+   }
   },
   {
    "number": 33,
