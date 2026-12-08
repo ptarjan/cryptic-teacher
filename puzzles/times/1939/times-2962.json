@@ -15,8 +15,76 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "28 entries, 52 crossings, 0 conflicts",
+  "looked": {
+   "7-down": {
+    "answer": "EARRINGS",
+    "sure": 95,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "SYMBOLIC",
+    "sure": 93,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "BARROW",
+    "sure": 88,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "OBLIGE",
+    "sure": 96,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "LANDHUNGER",
+    "sure": 93,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "STAFFORD",
+    "sure": 96,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "SCRANNEL",
+    "sure": 99,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "RETICULATE",
+    "sure": 93,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "CANDLE",
+    "sure": 95,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "CUTOUT",
+    "sure": 94,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "HANDBOOK",
+    "sure": 97,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "SADDLE",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +97,11 @@
    "clue": {
     "text": "\"Cavalier Katherine, cold Portia's masterful Roman nose\" (Henley)",
     "enumeration": "8"
+   },
+   "solution": "CORDELIA",
+   "annotationWithheld": {
+    "why": "Held as '\"Cavalier Katherine, cold Portia's masterful Roman nose\" (Henley)': a quotation with a missing word, but the blank's place and the line break are lost in the OCR, so the clue as held asks for nothing.",
+    "clue": "\"Cavalier Katherine, cold Portia's masterful Roman nose\" (Henley)"
    }
   },
   {
@@ -42,6 +115,41 @@
    "clue": {
     "text": "In case it's in milk, but not like this",
     "enumeration": "6"
+   },
+   "solution": "CASEIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's in milk",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "but not like this",
+       "at": 22,
+       "note": "not in this form, so the letters as printed have to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "In case",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is kept in milk as a precaution, though in some other form.",
+     "walkthrough": "'but not like this' says the letters of IN CASE are in the wrong order.",
+     "definitionFit": "It is the chief protein of dairy produce, and the basis of cheese."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "case"
+    }
    }
   },
   {
@@ -55,6 +163,11 @@
    "clue": {
     "text": "Many, or up above don, but super",
     "enumeration": "6"
+   },
+   "solution": "ROMANY",
+   "annotationWithheld": {
+    "why": "Held as 'Many, or up above don, but super': 'above don, but super' is OCR from 4 down and the rest of this clue (after 'Many, or ... up') is missing.",
+    "clue": "Many, or up above don, but super"
    }
   },
   {
@@ -68,6 +181,55 @@
    "clue": {
     "text": "Put up a card to encompass the king",
     "enumeration": "6"
+   },
+   "solution": "EROICA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to encompass",
+       "at": 14,
+       "note": "to encompass something is to surround it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Put up",
+         "at": 0,
+         "note": "in a down entry, putting letters up means they read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a card",
+         "at": 7,
+         "gives": "ACE",
+         "note": "an ace is a playing card"
+        }
+       ]
+      },
+      {
+       "words": "the king",
+       "at": 27,
+       "gives": "ROI",
+       "note": "roi is the French for king"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A player leads a card in the hope of trapping an opponent's king.",
+     "walkthrough": "'Put up' turns ACE into ECA, which is 'to encompass' ROI, the French word for king. No part of the clue defines the answer, Beethoven's third symphony."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "king"
+    }
    }
   },
   {
@@ -96,10 +258,15 @@
      }
     ]
    },
+   "solution": "ICIONPARLE",
    "group": [
     "4-down",
     "15-down"
-   ]
+   ],
+   "annotationWithheld": {
+    "why": "Held as 'This ment might be welcome to the Many, above don, but superfluous in the case of the Londoner in Paris': OCR has cut 'This ...ment' and mixed in words of 2 down, so who is meant is lost.",
+    "clue": "This ment might be welcome to the Many, above don, but superfluous in the case of the Londoner in Paris (four words)"
+   }
   },
   {
    "number": 5,
@@ -110,8 +277,63 @@
    },
    "length": 6,
    "clue": {
-    "text": "Going abroad the, drunkard gets mixed before the not",
+    "text": "Going abroad the, drunkard gets mixed before the end",
     "enumeration": "6"
+   },
+   "solution": "OSTEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Going abroad",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 38,
+       "note": "one piece stands ahead of the next one in line"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "gets mixed",
+         "at": 27,
+         "note": "mixing things changes their order, so letters are rearranged here"
+        }
+       ],
+       "parts": [
+        {
+         "words": "drunkard",
+         "at": 18,
+         "gives": "SOT",
+         "note": "a sot is a habitual drunkard"
+        }
+       ]
+      },
+      {
+       "words": "the end",
+       "at": 45,
+       "gives": "END",
+       "note": "END is taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinker on a foreign holiday is muddled long before it finishes.",
+     "walkthrough": "'gets mixed' turns SOT into OST, which goes 'before' END. The definition is loose: it points to a place British travellers reach when they leave home.",
+     "definitionFit": "This Belgian port was a usual landing place for Britons taking the boat to the Continent."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "end"
+    }
    }
   },
   {
@@ -125,6 +347,11 @@
    "clue": {
     "text": "Blot a sum (anag king.)",
     "enumeration": "8"
+   },
+   "solution": "STAMBOUL",
+   "annotationWithheld": {
+    "why": "Held as 'Blot a sum (anag king.)': the stray 'king' is OCR from 3 down, four letters beyond the plain anagram, and cannot be repaired without the page.",
+    "clue": "Blot a sum (anag king.)"
    }
   },
   {
@@ -138,6 +365,34 @@
    "clue": {
     "text": "Decorative hangers on",
     "enumeration": "8"
+   },
+   "solution": "EARRINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Decorative hangers on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Decorative hangers on",
+       "at": 0,
+       "note": "not parasites but ornaments that literally hang, from the sides of the head"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "These pieces of jewellery dangle from the lobes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hangers"
+    }
    }
   },
   {
@@ -149,8 +404,43 @@
    },
    "length": 8,
    "clue": {
-    "text": "This fruit makes Weber dry on",
+    "text": "This fruit makes Weber dry",
     "enumeration": "8"
+   },
+   "solution": "DEWBERRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "makes",
+       "at": 11,
+       "note": "to make something is to fashion it from material, so letters are built into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Weber dry",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Eating a certain fruit leaves the composer Weber thirsty.",
+     "walkthrough": "'makes' says the letters of WEBER DRY can be formed into the fruit.",
+     "definitionFit": "It is a trailing bramble's edible crop, resembling a blackberry with a bluish bloom."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "dry"
+    }
    }
   },
   {
@@ -164,6 +454,35 @@
    "clue": {
     "text": "The kind of music played on cymbals",
     "enumeration": "8"
+   },
+   "solution": "SYMBOLIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The kind of music played on cymbals",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The kind of music played on cymbals",
+       "at": 0,
+       "note": "make an adjective from the instrument's name by ear: the music would sound like something standing for something else"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The pun is on sound: 'cymbal' and 'symbol' are said alike.",
+     "definitionFit": "An adjective about signs and emblems sounds as if it described the clashing brass plates."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cymbals"
+    }
    }
   },
   {
@@ -177,6 +496,35 @@
    "clue": {
     "text": "One gets this place at a push?",
     "enumeration": "6"
+   },
+   "solution": "BARROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One gets this place at a push?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One gets this place at a push?",
+       "at": 0,
+       "note": "a town in the north of England shares its name with something that moves only when shoved along"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The town is Barrow-in-Furness, a shipbuilding port in north-west England.",
+     "definitionFit": "The Lancashire port shares its name with the gardener's wheeled cart, which you shove to get anywhere."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "push"
+    }
    }
   },
   {
@@ -190,6 +538,54 @@
    "clue": {
     "text": "Nothing keeps a trifling coin from a pub",
     "enumeration": "8"
+   },
+   "solution": "INNOCENT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "keeps",
+       "at": 8,
+       "note": "to keep two things apart is to stand between them"
+      },
+      {
+       "text": "from",
+       "at": 30,
+       "note": "completes the idea of separating: the pieces sit on either side of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a pub",
+       "at": 35,
+       "gives": "INN",
+       "note": "an inn is a pub"
+      },
+      {
+       "words": "Nothing",
+       "at": 0,
+       "gives": "O",
+       "note": "nothing is zero, written as the letter O"
+      },
+      {
+       "words": "a trifling coin",
+       "at": 14,
+       "gives": "CENT",
+       "note": "a cent is a coin of very small value"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Every last penny ends up being spent in the local.",
+     "walkthrough": "'keeps ... from' tells you the order: the O stands between the pub and the coin. No part of the clue defines the answer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Nothing"
+    }
    }
   },
   {
@@ -203,6 +599,33 @@
    "clue": {
     "text": "And — yours faithfully…\"",
     "enumeration": "6"
+   },
+   "solution": "OBLIGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "And — yours faithfully",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "And — yours faithfully",
+       "at": 0,
+       "note": "fill the gap with the verb that old-fashioned business letters used just before signing off"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Formal letters once asked for a favour and closed with this phrase, meaning 'and do me that kindness'.",
+     "definitionFit": "Old business letters ended by asking the reader to do the writer a favour, then signed off."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -216,6 +639,30 @@
    "clue": {
     "text": "Tied sailor (anag.)",
     "enumeration": "10"
+   },
+   "solution": "EDITORIALS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "the printed abbreviation tells you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tied sailor",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -235,6 +682,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LANDHUNGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is this satisfied by those who \"bite the dust\"?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is this satisfied by those who \"bite the dust\"",
+       "at": 0,
+       "note": "take the idiom literally: people who bite the ground must have an appetite for soil"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "To 'bite the dust' is to fall dead; here it is read as eating earth.",
+     "definitionFit": "A greed for territory, taken literally, is an appetite for soil, which a mouthful of earth might meet."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "satisfied"
+    }
    }
   },
   {
@@ -247,7 +723,8 @@
    "length": 8,
    "clue": {
     "text": "See 4"
-   }
+   },
+   "solution": "FRANCAIS"
   },
   {
    "number": 16,
@@ -258,8 +735,35 @@
    },
    "length": 8,
    "clue": {
-    "text": "Duke of Bucking",
+    "text": "Duke of Buckingham",
     "enumeration": "8"
+   },
+   "solution": "STAFFORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Duke of Buckingham",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Duke of Buckingham",
+       "at": 0,
+       "note": "look for the family name of the dukes who held this title in the fifteenth and early sixteenth centuries"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Shakespeare has two of them: Richard III's ally and the duke executed in Henry VIII.",
+     "definitionFit": "This was the surname of Humphrey, Henry and Edward, who held the title before Villiers."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -273,6 +777,33 @@
    "clue": {
     "text": "\"Their lean and flashy songs grate on their — pipes of wretched straw\" (Milton)",
     "enumeration": "8"
+   },
+   "solution": "SCRANNEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Their lean and flashy songs grate on their — pipes of wretched straw\" (Milton)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Their lean and flashy songs grate on their — pipes of wretched straw\" (Milton)",
+       "at": 1,
+       "note": "supply the missing adjective from Lycidas, a rare word for a thin, harsh sound"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line is from Milton's Lycidas, where bad shepherds stand for bad clergymen.",
+     "definitionFit": "Milton's adjective in Lycidas means thin, weak and unmelodious."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -286,6 +817,35 @@
    "clue": {
     "text": "The design of a small handbag?",
     "enumeration": "10"
+   },
+   "solution": "RETICULATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The design of a small handbag?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The design of a small handbag?",
+       "at": 0,
+       "note": "think of the old name for a lady's little drawstring bag, then of a net-like pattern"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A reticule was a lady's small bag, often of netting; the pun treats the pattern word as if it came from the bag.",
+     "definitionFit": "The word describes a net-like pattern and looks like an adjective formed from 'reticule', a lady's little bag."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "design"
+    }
    }
   },
   {
@@ -299,6 +859,35 @@
    "clue": {
     "text": "Brief in \"Mac\"",
     "enumeration": "6"
+   },
+   "solution": "CANDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brief in \"Mac\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Brief in \"Mac\"",
+       "at": 0,
+       "note": "not a lawyer in a raincoat: a Shakespeare play is cut short, and one of its speeches calls something brief"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Mac' is short for Macbeth, who says 'Out, out, brief candle!' on hearing that the queen is dead.",
+     "definitionFit": "Macbeth calls life this when he tells the short-lived flame to go out."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Brief"
+    }
    }
   },
   {
@@ -318,6 +907,29 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CUTOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Expunged",
+      "at": 0,
+      "meaning": "removed from a text, as an editor removes a passage"
+     },
+     {
+      "text": "at the tailors",
+      "at": 9,
+      "meaning": "what has been done to cloth with shears to shape the pieces of a suit"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A passage removed from a text has been excised, and a suit's pieces are shaped from cloth with shears."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Expunged"
+    }
    }
   },
   {
@@ -331,6 +943,11 @@
    "clue": {
     "text": "\"O for a — full of the warm South! Full of the true, the on their\" (pipes)",
     "enumeration": "6"
+   },
+   "solution": "BEAKER",
+   "annotationWithheld": {
+    "why": "Held with the end of the Keats quotation and its attribution overwritten by OCR of 17 down ('the on their\" (pipes)'), so the clue as held misquotes and misattributes the line.",
+    "clue": "\"O for a — full of the warm South! Full of the true, the on their\" (pipes)"
    }
   },
   {
@@ -350,6 +967,11 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NOFEAR",
+   "annotationWithheld": {
+    "why": "Held as 'Very brave? Not henley likely!': the stray 'henley' is OCR from the attribution of 1 across and is too many letters to repair without the page.",
+    "clue": "Very brave? Not henley likely! (two words)"
    }
   },
   {
@@ -363,6 +985,11 @@
    "clue": {
     "text": "\"What might I mixed before the not have made of end thy fair world, Had I but loved played thy highest here?\" (Tennyson)",
     "enumeration": "8"
+   },
+   "solution": "CREATURE",
+   "annotationWithheld": {
+    "why": "Held with stray words from neighbouring clues ('mixed before the', 'end', 'played') inside the Tennyson quotation and with the blank to be filled missing before 'here'.",
+    "clue": "\"What might I mixed before the not have made of end thy fair world, Had I but loved played thy highest here?\" (Tennyson)"
    }
   },
   {
@@ -376,6 +1003,55 @@
    "clue": {
     "text": "Here we get the soda back round the Navy",
     "enumeration": "6"
+   },
+   "solution": "ADORNS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 26,
+       "note": "to be round a thing is to enclose it on both sides"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 21,
+         "note": "going back means reading in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Here we get the soda",
+         "at": 0,
+         "gives": "SODA",
+         "note": "SODA is taken as written"
+        }
+       ]
+      },
+      {
+       "words": "the Navy",
+       "at": 32,
+       "gives": "RN",
+       "note": "RN is the Royal Navy, Britain's fleet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The empties are being collected after every sailor has had a drink.",
+     "walkthrough": "'back' turns SODA into ADOS, which goes 'round' RN. No part of the clue defines the answer."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -389,6 +1065,34 @@
    "clue": {
     "text": "A volume about manicure?",
     "enumeration": "8"
+   },
+   "solution": "HANDBOOK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A volume about manicure?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A volume about manicure?",
+       "at": 0,
+       "note": "a guide to something, where the subject is the part of the body a manicurist treats"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A manual or guide could, taken literally, be a text on what the manicurist looks after."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "volume"
+    }
    }
   },
   {
@@ -402,6 +1106,34 @@
    "clue": {
     "text": "This mutton's like leather!",
     "enumeration": "6"
+   },
+   "solution": "SADDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This mutton's like leather!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This mutton's like leather!",
+       "at": 0,
+       "note": "a cut of meat from the back shares its name with a leather article that also goes on the back"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The joint across a sheep's back has the same name as the leather seat strapped on a horse."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "leather"
+    }
    }
   },
   {
@@ -415,6 +1147,33 @@
    "clue": {
     "text": "Rosa's ten (anag.)",
     "enumeration": "8"
+   },
+   "solution": "ASSENTOR",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "the printed abbreviation tells you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rosa's ten",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The answer is someone who signs a candidate's nomination paper in a British election, after the proposer and seconder."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
    }
   }
  ]
