@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-02",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-08",
+  "check": "30 entries, 52 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "TEACADDY",
    "2-down": "ELBOWROOM",
@@ -48,8 +48,23 @@
    "28-across": "ASPENS",
    "29-across": "WENDOVER",
    "6-across": "LICKED"
+  },
+  "looked": {
+   "5-down": {
+    "answer": "YORKER",
+    "sure": 92,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "FLAGS",
+    "sure": 85,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +78,45 @@
     "text": "Domestic article which sounds like a request for sand",
     "enumeration": "8"
    },
-   "solution": "TEACADDY"
+   "solution": "TEACADDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Domestic article",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "TEACADDY",
+     "indicators": [
+      {
+       "text": "which sounds like",
+       "at": 17,
+       "note": "this phrase says to go by the ear rather than by the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a request for sand",
+       "at": 35,
+       "gives": "TEECADDY",
+       "note": "golfers once drove off from a little heap of sand, so a player calling to the bag-carrier for one would say 'Tee, caddy!'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A household object somehow sounds as though it is asking for sand.",
+     "walkthrough": "The scene is an old golf course: before wooden pegs, the bag-carrier built a small pile of sand for the ball. 'Which sounds like' turns the player's call into the box for tea.",
+     "definitionFit": "It is a small household box for keeping tea leaves."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sand"
+    }
+   }
   },
   {
    "number": 2,
@@ -77,7 +130,34 @@
     "text": "This should be provided in a sleeve",
     "enumeration": "9"
    },
-   "solution": "ELBOWROOM"
+   "solution": "ELBOWROOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This should be provided in a sleeve",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This should be provided in a sleeve",
+       "at": 0,
+       "note": "think of what the bend of the arm needs inside a jacket if it is to move freely"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The usual phrase means space to move in generally; a tailor must supply it literally.",
+     "definitionFit": "A sleeve must leave space for the arm to bend, which is the phrase for freedom of movement taken literally."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 3,
@@ -91,7 +171,49 @@
     "text": "A hundred on an exposed spot get cold",
     "enumeration": "5"
    },
-   "solution": "CHILL"
+   "solution": "CHILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "get cold",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 10,
+       "note": "in a down clue, something on another sits on top of it, so comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A hundred",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the Roman numeral for 100"
+      },
+      {
+       "words": "an exposed spot",
+       "at": 13,
+       "gives": "HILL",
+       "note": "a hill is high and open to the wind"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crowd of people stand shivering on a windswept height.",
+     "walkthrough": "'On' works literally because the answer runs down the grid.",
+     "definitionFit": "Both mean to lose heat, as wine does in a fridge."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "hundred"
+    }
+   }
   },
   {
    "number": 4,
@@ -111,7 +233,35 @@
      }
     ]
    },
-   "solution": "DOGGERBANK"
+   "solution": "DOGGERBANK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fishing place, not a boundary of Houndsditch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fishing place, not a boundary of Houndsditch",
+       "at": 0,
+       "note": "a sea fishing ground whose name might suggest the raised edge of a ditch for hounds; Houndsditch is a London street"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Houndsditch is a street in the City of London. Taken literally, a hounds' ditch would have canine-sounding edges, and the North Sea fishing ground sounds like one of them.",
+     "definitionFit": "It is a shallow stretch of the North Sea long famous for its cod and herring."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Houndsditch"
+    }
+   }
   },
   {
    "number": 5,
@@ -124,6 +274,35 @@
    "clue": {
     "text": "County ball",
     "enumeration": "6"
+   },
+   "solution": "YORKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "County ball",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "County ball",
+       "at": 0,
+       "note": "not a dance for the local gentry but a delivery in cricket, whose name suggests one particular English county"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A county ball is a grand dance. Here the ball is bowled at cricket, pitching at the batsman's feet, and its name recalls Yorkshire, a county with a famous team.",
+     "definitionFit": "It is a cricket delivery aimed at the batsman's feet, with a name thought to come from Yorkshire."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ball"
+    }
    }
   },
   {
@@ -138,7 +317,35 @@
     "text": "Castigated with the tongue",
     "enumeration": "6"
    },
-   "solution": "LICKED"
+   "solution": "LICKED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Castigated with the tongue",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Castigated with the tongue",
+       "at": 0,
+       "note": "castigated suggests a scolding, but it can also mean beaten or thrashed, and the tongue may be doing something other than talking"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The natural reading is a verbal scolding. The same verb covers thrashing someone and passing the tongue over something.",
+     "definitionFit": "In slang the verb means thrashed, and it is also literally what a tongue does to an ice cream."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tongue"
+    }
+   }
   },
   {
    "number": 6,
@@ -152,7 +359,11 @@
     "text": "Pure consort for a chased",
     "enumeration": "4"
    },
-   "solution": "LILY"
+   "solution": "LILY",
+   "annotationWithheld": {
+    "why": "Held as 'Pure consort for a chased', which stops without a noun and looks cut short or misread: a lily is an emblem of purity, but nothing explains 'consort for a chased'.",
+    "clue": "Pure consort for a chased"
+   }
   },
   {
    "number": 7,
@@ -176,7 +387,31 @@
      }
     ]
    },
-   "solution": "CUTANDRUN"
+   "solution": "CUTANDRUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Batsmen may",
+      "at": 0,
+      "meaning": "a cricketer may play a slicing stroke and then dash to the other wicket"
+     },
+     {
+      "text": "Jack the Ripper did",
+      "at": 13,
+      "meaning": "the Victorian murderer slashed his victims and fled, never to be caught"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Cricket and murder share two verbs. The everyday idiom for making a hasty escape is never mentioned.",
+     "definitionFit": "A batsman can play the slicing stroke called a cut, then score; the Ripper used a knife and escaped."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Batsmen"
+    }
+   }
   },
   {
    "number": 8,
@@ -190,7 +425,35 @@
     "text": "The ant would be swift to do so",
     "enumeration": "5"
    },
-   "solution": "ELOPE"
+   "solution": "ELOPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The ant would be swift to do so",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The ant would be swift to do so",
+       "at": 0,
+       "note": "put the insect in front of what it does and you get a fast-running animal"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Write ANT before the answer and it becomes a fleet-footed, deer-like animal: hence 'swift'.",
+     "definitionFit": "Lovers do this when they run off to marry, and ANT added in front makes the swift antelope."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ant"
+    }
+   }
   },
   {
    "number": 9,
@@ -204,7 +467,35 @@
     "text": "Shortening the wavelength, as it were",
     "enumeration": "6"
    },
-   "solution": "EBBING"
+   "solution": "EBBING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shortening the wavelength, as it were",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shortening the wavelength, as it were",
+       "at": 0,
+       "note": "forget radio: think of waves at the seaside, and how far up the beach they reach"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Wavelength' sounds like wireless talk, but the waves are those of the sea, and their reach up the shore is growing less.",
+     "definitionFit": "As the tide goes out, the sea's waves reach less and less far up the beach."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wavelength"
+    }
+   }
   },
   {
    "number": 10,
@@ -218,7 +509,33 @@
     "text": "Rot in ale (anag.)",
     "enumeration": "8"
    },
-   "solution": "RELATION"
+   "solution": "RELATION",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "short for anagram, the plainest instruction to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rot in ale",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "An old-style clue with no definition: the letters and the label 'anag.' are all there is."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -232,7 +549,49 @@
     "text": "Part of a boot scorched round the edge when made too hot",
     "enumeration": "9"
    },
-   "solution": "SWELTERED"
+   "solution": "SWELTERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "made too hot",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round the edge",
+       "at": 24,
+       "note": "what lies round the edge of something encloses it, so one piece goes outside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "scorched",
+       "at": 15,
+       "gives": "SERED",
+       "note": "to sere, an old spelling of sear, is to scorch or dry up"
+      },
+      {
+       "words": "Part of a boot",
+       "at": 0,
+       "gives": "WELT",
+       "note": "a welt is the strip of leather joining a boot's upper to its sole"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boot left too near the fire has burnt along its rim.",
+     "walkthrough": "'Round the edge' looks like where the boot is burnt, but it is the container signal. 'Scorched' needs an old spelling, without the usual A.",
+     "definitionFit": "Someone oppressed by great heat has been overheated in just this way."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "edge"
+    }
+   }
   },
   {
    "number": 12,
@@ -246,7 +605,35 @@
     "text": "Joint basis of many a proposal",
     "enumeration": "5"
    },
-   "solution": "KNEES"
+   "solution": "KNEES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Joint basis of many a proposal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Joint basis of many a proposal",
+       "at": 0,
+       "note": "joint is not 'shared' but a part of the body, and the proposal is one of marriage: what does the suitor rest on?"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Joint' reads as 'shared', as in a business deal. It is an anatomical joint, the one a suitor goes down on.",
+     "definitionFit": "A traditional suitor goes down on these leg joints to ask for someone's hand."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Joint"
+    }
+   }
   },
   {
    "number": 13,
@@ -266,7 +653,34 @@
      }
     ]
    },
-   "solution": "DAISYCHAIN"
+   "solution": "DAISYCHAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Floral binding",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Floral binding",
+       "at": 0,
+       "note": "not a book cover with a flower pattern, but links made of flowers themselves"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Binding' suggests a book or a fabric edge; here it is what a prisoner might wear, made by children from lawn flowers.",
+     "definitionFit": "Children link small white lawn flowers by their stems to make one."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "binding"
+    }
+   }
   },
   {
    "number": 14,
@@ -280,7 +694,35 @@
     "text": "Flycatchers",
     "enumeration": "7"
    },
-   "solution": "COBWEBS"
+   "solution": "COBWEBS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flycatchers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Flycatchers",
+       "at": 0,
+       "note": "not the birds of that name, but other things in which flies get caught"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Flycatchers are small birds, and that is the false trail: these ones are spun in dusty corners.",
+     "definitionFit": "Spiders spin these sticky traps to snare flies."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Flycatchers"
+    }
+   }
   },
   {
    "number": 15,
@@ -300,7 +742,34 @@
      }
     ]
    },
-   "solution": "WILDGEESE"
+   "solution": "WILDGEESE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are vainly chased",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are vainly chased",
+       "at": 0,
+       "note": "think of the idiom for a hopeless search, and of the birds it is named after"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A fruitless quest is proverbially a chase after one of these birds; the clue has several.",
+     "definitionFit": "A wild-goose chase is a hopeless pursuit, so these birds are the ones hunted in vain."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "vainly"
+    }
+   }
   },
   {
    "number": 16,
@@ -314,7 +783,11 @@
     "text": "For lightarticles",
     "enumeration": "7"
    },
-   "solution": "BARRACK"
+   "solution": "BARRACK",
+   "annotationWithheld": {
+    "why": "Held as 'For lightarticles', two words run together and evidently damaged: 'for light articles' is the notice on a luggage RACK, but nothing in the clue as held gives BAR or defines BARRACK, so words seem to be missing.",
+    "clue": "For lightarticles"
+   }
   },
   {
    "number": 17,
@@ -334,7 +807,35 @@
      }
     ]
    },
-   "solution": "CHERRYPIE"
+   "solution": "CHERRYPIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Edible heliotrope",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Edible heliotrope",
+       "at": 0,
+       "note": "the garden flower heliotrope has a common name, which is also something to eat"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Nobody eats heliotrope: the plant's popular English name, given for its scent, is also that of a fruit pudding.",
+     "definitionFit": "It is the common name of the scented garden heliotrope, and also a fruit pudding."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Edible"
+    }
+   }
   },
   {
    "number": 18,
@@ -348,7 +849,33 @@
     "text": "\"Like Patience on a monument — at grief\" (Shakespeare)",
     "enumeration": "7"
    },
-   "solution": "SMILING"
+   "solution": "SMILING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Like Patience on a monument — at grief\" (Shakespeare)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Like Patience on a monument — at grief\" (Shakespeare)",
+       "at": 0,
+       "note": "a quotation with one word left out at the dash: Viola's speech in Twelfth Night about a woman hiding her love"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight gap in a quotation, with no wordplay. In Twelfth Night, Viola describes a sister who 'sat like Patience on a monument' and bore her sorrow cheerfully.",
+     "definitionFit": "This is the word missing from Viola's line in Twelfth Night, Act 2 Scene 4."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -362,7 +889,37 @@
     "text": "Parted, in an inferior manner",
     "enumeration": "7"
    },
-   "solution": "ASUNDER"
+   "solution": "ASUNDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Parted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "AS UNDER",
+     "parts": [
+      {
+       "words": "in an inferior manner",
+       "at": 8,
+       "note": "inferior means lower or beneath, and 'in the manner of' is the word 'like'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people said a rather shabby goodbye.",
+     "walkthrough": "'Inferior' is not 'poor' but 'below'. Split the word after two letters to see the manner described.",
+     "definitionFit": "Things torn apart are separated, as in 'let no man put' them so."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "inferior"
+    }
+   }
   },
   {
    "number": 20,
@@ -376,7 +933,42 @@
     "text": "It might make me wild",
     "enumeration": "6"
    },
-   "solution": "MILDEW"
+   "solution": "MILDEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It might make me wild",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It might make",
+       "at": 0,
+       "note": "what might be made out of something is a new arrangement of its material"
+      }
+     ],
+     "parts": [
+      {
+       "words": "me wild",
+       "at": 14
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Something is liable to make the speaker furious.",
+     "walkthrough": "The whole clue does both jobs: 'It might make' signals the anagram, and any gardener or housekeeper could say the sentence.",
+     "definitionFit": "This fungal blight on plants or damp cloth could well infuriate its owner."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "misdirectedWord": "wild"
+    }
+   }
   },
   {
    "number": 21,
@@ -390,7 +982,30 @@
     "text": "Stone-bunting",
     "enumeration": "5"
    },
-   "solution": "FLAGS"
+   "solution": "FLAGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stone",
+      "at": 0,
+      "meaning": "slabs of stone used for paving a path or floor"
+     },
+     {
+      "text": "bunting",
+      "at": 6,
+      "meaning": "the strings of little coloured cloths hung out at a fete"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The hyphen suggests a bird, like the corn bunting or reed bunting. Break it there and each half is a definition.",
+     "definitionFit": "Paving slabs are stone of this kind, and bunting is strings of small banners."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "bunting"
+    }
+   }
   },
   {
    "number": 22,
@@ -404,7 +1019,51 @@
     "text": "Where the mendacious undergo a change of heart",
     "enumeration": "5"
    },
-   "solution": "LAIRS"
+   "solution": "LAIRS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where",
+      "at": 0,
+      "note": "the bare word asks for places, here the hiding places of animals or villains"
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "undergo a change of heart",
+       "at": 21,
+       "note": "the heart is the inside of a word, so some letters within it switch round"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the mendacious",
+       "at": 6,
+       "gives": "LIARS",
+       "note": "mendacious people are liars"
+      },
+      {
+       "gives": "IA"
+      },
+      {
+       "gives": "AI"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dishonest people go somewhere to repent and reform.",
+     "walkthrough": "'Change of heart' is meant literally: the I and A inside LIARS trade places. The definition is only 'Where', asking for places.",
+     "definitionFit": "The clue asks only for places, and these are dens where creatures or crooks hide."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "heart"
+    }
+   }
   },
   {
    "number": 23,
@@ -418,7 +1077,35 @@
     "text": "Hodge's tool, not Jack Tar's",
     "enumeration": "9"
    },
-   "solution": "PITCHFORK"
+   "solution": "PITCHFORK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hodge's tool, not Jack Tar's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hodge's tool, not Jack Tar's",
+       "at": 0,
+       "note": "Hodge is an old nickname for an English farm labourer and Jack Tar for a sailor; tar has another name, which might make you think the tool was the sailor's"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Hodge is the traditional name for a farm worker, Jack Tar for a sailor. The tool's name opens with a word for tar, yet it belongs on the farm.",
+     "definitionFit": "A farm labourer tosses hay with it; pitch, or tar, is a sailor's stuff, but this is no ship's implement."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Tar's"
+    }
+   }
   },
   {
    "number": 24,
@@ -432,7 +1119,61 @@
     "text": "You abstain from making a quartet depart",
     "enumeration": "5"
    },
-   "solution": "FORGO"
+   "solution": "FORGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You abstain from making a quartet depart",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "abstain from making",
+         "at": 4,
+         "note": "to abstain is to keep out, so something stays away and takes no part"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a quartet",
+         "at": 24,
+         "gives": "FOUR",
+         "note": "a quartet is a group of four"
+        },
+        {
+         "words": "You",
+         "at": 0,
+         "gives": "U",
+         "note": "U is the letter that sounds like 'you'"
+        }
+       ]
+      },
+      {
+       "words": "depart",
+       "at": 34,
+       "gives": "GO",
+       "note": "to depart is to go"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone declines to send four musicians away.",
+     "walkthrough": "'You abstain from making' takes U out of FOUR. 'Abstain from' also serves as the definition, so the whole clue is read twice.",
+     "definitionFit": "To do without something is to abstain from it, as the sentence itself describes."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "You"
+    }
+   }
   },
   {
    "number": 25,
@@ -446,7 +1187,35 @@
     "text": "Larger when humble",
     "enumeration": "4"
    },
-   "solution": "BEES"
+   "solution": "BEES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Larger when humble",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Larger when humble",
+       "at": 0,
+       "note": "humble is not 'modest' here: put before the name of certain insects, it makes a big, furry kind"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Humble' looks like modesty, making a paradox. It is the old first half of the name of the bumble variety, bigger than the hive sort.",
+     "definitionFit": "The humble sort, an older name for bumblebees, are bigger than the honey-making insects of the hive."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "humble"
+    }
+   }
   },
   {
    "number": 26,
@@ -460,7 +1229,43 @@
     "text": "My highest part is a West Country resort",
     "enumeration": "8"
    },
-   "solution": "MINEHEAD"
+   "solution": "MINEHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a West Country resort",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "My",
+       "at": 0,
+       "gives": "MINE",
+       "note": "'my' in older or poetic English, before a vowel or h, is 'mine', as in 'mine host'"
+      },
+      {
+       "words": "highest part",
+       "at": 3,
+       "gives": "HEAD",
+       "note": "the head is the top part of a body"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone boasts that the top of them is a seaside town.",
+     "walkthrough": "The West Country is the south-west of England; this resort is on the Somerset coast.",
+     "definitionFit": "It is a seaside town in Somerset, in south-west England."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "highest"
+    }
+   }
   },
   {
    "number": 27,
@@ -474,7 +1279,33 @@
     "text": "Sudden",
     "enumeration": "6"
    },
-   "solution": "ABRUPT"
+   "solution": "ABRUPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sudden",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sudden",
+       "at": 0,
+       "note": "a plain one-word definition with no trick: happening without warning, or curt"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Early Times puzzles mixed in straight definitions like this one; there is no wordplay to find.",
+     "definitionFit": "Both describe something that happens unexpectedly and without warning, like a quick stop."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -488,7 +1319,41 @@
     "text": "Trees like enclosures",
     "enumeration": "6"
    },
-   "solution": "ASPENS"
+   "solution": "ASPENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trees",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "like",
+       "at": 6,
+       "gives": "AS",
+       "note": "as and like both make comparisons"
+      },
+      {
+       "words": "enclosures",
+       "at": 11,
+       "gives": "PENS",
+       "note": "pens are small enclosures for animals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some trees stand so close that they resemble fenced yards.",
+     "definitionFit": "They are poplars whose leaves tremble in the lightest breeze."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "like"
+    }
+   }
   },
   {
    "number": 29,
@@ -502,7 +1367,42 @@
     "text": "Journey across the Chilterns to this town",
     "enumeration": "8"
    },
-   "solution": "WENDOVER"
+   "solution": "WENDOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this town",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Journey",
+       "at": 0,
+       "gives": "WEND",
+       "note": "to wend is to go or travel, as in 'wend your way'"
+      },
+      {
+       "words": "across the Chilterns",
+       "at": 8,
+       "gives": "OVER",
+       "note": "the Chilterns are a range of hills, and crossing hills is going over them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller is told to cross the hills to reach a town.",
+     "walkthrough": "The Chilterns are hills north-west of London, and the town really lies at their foot, so the directions are sound.",
+     "definitionFit": "It is a market town in Buckinghamshire, at the edge of the Chiltern Hills."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Journey"
+    }
+   }
   }
  ]
 }
