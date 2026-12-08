@@ -56,7 +56,8 @@
    "20-across": {
     "answer": "FRET",
     "sure": 66,
-    "flag": true
+    "flag": true,
+    "now": "FRET"
    },
    "21-across": {
     "answer": "BREAKDOWN",
@@ -72,9 +73,17 @@
     "answer": "BEST",
     "sure": 97,
     "flag": false
+   },
+   "18-across": {
+    "answer": "COOLOFF",
+    "sure": 93,
+    "flag": false
    }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -88,7 +97,31 @@
     "text": "Company not in a state of liquidation?",
     "enumeration": "4"
    },
-   "solution": "FIRM"
+   "solution": "FIRM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Company",
+      "at": 0,
+      "meaning": "a business house or partnership"
+     },
+     {
+      "text": "not in a state of liquidation?",
+      "at": 8,
+      "meaning": "liquidation is taken literally as being liquid, so this means solid"
+     }
+    ],
+    "explanation": {
+     "surface": "A business that may not yet have gone bust.",
+     "definitionFit": "A business is a firm, and something solid rather than liquid is firm to the touch."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "liquidation"
+    }
+   }
   },
   {
    "number": 2,
@@ -102,7 +135,41 @@
     "text": "Sort of electricity I had expected to find in a car battery",
     "enumeration": "4"
    },
-   "solution": "ACID"
+   "solution": "ACID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "expected to find in a car battery",
+      "at": 26,
+      "note": "describes the liquid one expects inside a car battery"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sort of electricity",
+       "at": 0,
+       "gives": "AC",
+       "note": "AC is alternating current"
+      },
+      {
+       "words": "I had",
+       "at": 20,
+       "gives": "ID",
+       "note": "I'd is the short form of I had"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A motorist wonders about the current they thought their car battery held.",
+     "definitionFit": "A traditional lead car battery contains sulphuric acid as its electrolyte."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -116,7 +183,42 @@
     "text": "Mother of highly educated twins?",
     "enumeration": "4"
    },
-   "solution": "MAMA"
+   "solution": "MAMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mother",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "repeat",
+     "indicators": [
+      {
+       "text": "twins",
+       "at": 26,
+       "note": "twins are an identical pair, so the same thing appears two times"
+      }
+     ],
+     "parts": [
+      {
+       "words": "highly educated",
+       "at": 10,
+       "gives": "MA",
+       "note": "an MA is a Master of Arts, someone with a higher degree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A proud parent has two very clever children.",
+     "definitionFit": "A child's affectionate name for a female parent."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "twins"
+    }
+   }
   },
   {
    "number": 4,
@@ -130,7 +232,47 @@
     "text": "It enters a gate to create a disturbance",
     "enumeration": "7"
    },
-   "solution": "AGITATE"
+   "solution": "AGITATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "create a disturbance",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "enters",
+       "at": 3,
+       "note": "to enter is to go inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a gate",
+       "at": 10,
+       "gives": "AGATE",
+       "note": "taken as written, run together"
+      },
+      {
+       "words": "It",
+       "at": 0,
+       "gives": "IT",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some creature gets through a gateway and causes a commotion.",
+     "definitionFit": "To stir people up, or stir a liquid, is to disturb the calm."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -154,7 +296,53 @@
      }
     ]
    },
-   "solution": "JUSTFORFUN"
+   "solution": "JUSTFORFUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with no money stakes",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fair",
+       "at": 0,
+       "gives": "JUST",
+       "note": "fair and just both mean equitable"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "arranged",
+         "at": 13,
+         "note": "arranged means set in a new order, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "run-off",
+         "at": 5,
+         "note": "taken as written, as the letters to work on"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An honest deciding race is organised without any betting.",
+     "walkthrough": "'arranged' turns RUN-OFF into FOR FUN. 'Fair' seems to describe the run-off, but it is a separate piece.",
+     "definitionFit": "A game played purely for enjoyment has nobody gambling on it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "Fair"
+    }
+   }
   },
   {
    "number": 6,
@@ -168,7 +356,31 @@
     "text": "Sacked! In fact, fired like a shot",
     "enumeration": "10"
    },
-   "solution": "DISCHARGED"
+   "solution": "DISCHARGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sacked",
+      "at": 0,
+      "meaning": "dismissed from a job"
+     },
+     {
+      "text": "In fact, fired like a shot",
+      "at": 8,
+      "meaning": "let off, as a bullet is from a gun"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone loses their job in an instant.",
+     "definitionFit": "An employee who is dismissed, and a gun that has been let off, have both been discharged."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fired"
+    }
+   }
   },
   {
    "number": 7,
@@ -188,7 +400,35 @@
      }
     ]
    },
-   "solution": "DIRTYWORK"
+   "solution": "DIRTYWORK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Job for a navvy at the crossroads?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Job for a navvy at the crossroads?",
+       "at": 0,
+       "note": "a navvy is a British labourer who digs roads; the old saying about foul play 'at the crossroads' supplies the same two words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A labourer is sent to dig at a road junction.",
+     "definitionFit": "A road labourer's task is mucky, and 'dirty work at the crossroads' is an old phrase for foul play."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "crossroads"
+    }
+   }
   },
   {
    "number": 8,
@@ -202,7 +442,47 @@
     "text": "A friend to make much of",
     "enumeration": "4"
    },
-   "solution": "CHUM"
+   "solution": "CHUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A friend",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to make",
+       "at": 9,
+       "note": "to make something is to construct it, here from a set of letters"
+      },
+      {
+       "text": "of",
+       "at": 22,
+       "note": "completes 'make of', naming the material to be built from"
+      }
+     ],
+     "parts": [
+      {
+       "words": "much",
+       "at": 17,
+       "note": "taken as written, as the letters to work on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Here is a pal worth cherishing.",
+     "walkthrough": "'to make much of' reads as to fuss over someone; instead make the answer out of the letters of MUCH.",
+     "definitionFit": "An informal British word for a pal or mate."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "much"
+    }
+   }
   },
   {
    "number": 8,
@@ -216,7 +496,50 @@
     "text": "Carlton somehow has to find a singer",
     "enumeration": "9"
    },
-   "solution": "CONTRALTO"
+   "solution": "CONTRALTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a singer",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "somehow",
+         "at": 8,
+         "note": "somehow means in one way or another, so letters go in some other order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Carlton",
+         "at": 0,
+         "note": "taken as written, as letters to work on"
+        }
+       ]
+      },
+      {
+       "words": "to",
+       "at": 20,
+       "note": "taken as written, as letters to work on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person or club called Carlton urgently needs a vocalist.",
+     "definitionFit": "The lowest female voice in classical music, and someone who has it."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -236,7 +559,59 @@
      }
     ]
    },
-   "solution": "MADHATTER"
+   "solution": "MADHATTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at a nursery tea-party",
+      "at": 32,
+      "note": "points to a character found at a tea-party in a children's book"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "goes into",
+       "at": 11,
+       "note": "to go into something is to be placed inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the affair",
+       "at": 21,
+       "gives": "MATTER",
+       "note": "an affair is a matter, a concern or business"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0,
+         "note": "taken as written"
+        },
+        {
+         "words": "Lawrence",
+         "at": 2,
+         "gives": "DH",
+         "note": "the novelist D. H. Lawrence, by his initials"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One of the Lawrences joins in a children's tea-party.",
+     "definitionFit": "He is a guest at the tea-party in the children's classic Alice's Adventures in Wonderland."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true,
+     "misdirectedWord": "affair"
+    }
+   }
   },
   {
    "number": 10,
@@ -250,7 +625,40 @@
     "text": "The man's in this",
     "enumeration": "3"
    },
-   "solution": "HIS"
+   "solution": "HIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The man's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in says the letters wanted lie inside what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "this",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some man is involved in this business.",
+     "walkthrough": "The 's reads as 'is', but it is really the possessive.",
+     "definitionFit": "The possessive for a male: that man's hat is the one belonging to him."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -264,7 +672,35 @@
     "text": "A, B, C. D, F, G. Any one of them",
     "enumeration": "4"
    },
-   "solution": "NOTE"
+   "solution": "NOTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Any one of them",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "NOT E",
+     "parts": [
+      {
+       "words": "A, B, C. D, F, G",
+       "at": 0,
+       "note": "the musical letters from A to G, with one of them left out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone recites part of the alphabet and asks for a letter from it.",
+     "walkthrough": "The list skips a letter: every one that appears is NOT E.",
+     "definitionFit": "Each letter from A to G names a musical sound."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -278,7 +714,48 @@
     "text": "Abstainer swallows nothing but a very small drink",
     "enumeration": "3"
    },
-   "solution": "TOT"
+   "solution": "TOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "but a very small drink",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "swallows",
+       "at": 10,
+       "note": "to swallow is to take in, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Abstainer",
+       "at": 0,
+       "gives": "TT",
+       "note": "TT is short for teetotaller, one who drinks no alcohol"
+      },
+      {
+       "words": "nothing",
+       "at": 19,
+       "gives": "O",
+       "note": "nothing is zero, written as the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A supposed non-drinker has just a drop of alcohol.",
+     "definitionFit": "A little measure of spirits, such as whisky or rum."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
+   }
   },
   {
    "number": 13,
@@ -292,7 +769,55 @@
     "text": "For land workers, an attempt to start vegetables",
     "enumeration": "9"
    },
-   "solution": "PEASANTRY"
+   "solution": "PEASANTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "land workers",
+      "at": 4,
+      "note": "the plural is fitted by a collective noun"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to start",
+       "at": 29,
+       "note": "to start means at the beginning, so one piece comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vegetables",
+       "at": 38,
+       "gives": "PEAS",
+       "note": "peas are green vegetables"
+      },
+      {
+       "words": "an",
+       "at": 18,
+       "gives": "AN",
+       "note": "taken as written"
+      },
+      {
+       "words": "attempt",
+       "at": 21,
+       "gives": "TRY",
+       "note": "an attempt is a try"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Farmhands have a go at growing some veg.",
+     "definitionFit": "A collective name for the poor country people who till the soil."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "start"
+    }
+   }
   },
   {
    "number": 13,
@@ -312,7 +837,31 @@
      }
     ]
    },
-   "solution": "PAPERMONEY"
+   "solution": "PAPERMONEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Notes",
+      "at": 0,
+      "meaning": "banknotes, as opposed to coins"
+     },
+     {
+      "text": "left for the delivery boy?",
+      "at": 6,
+      "meaning": "cash put out to pay the lad who brings the newspapers"
+     }
+    ],
+    "explanation": {
+     "surface": "Messages are put out on the doorstep for the delivery boy.",
+     "definitionFit": "Banknotes are paper money, and cash put out for the newspaper boy could be called the same."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Notes"
+    }
+   }
   },
   {
    "number": 14,
@@ -326,7 +875,29 @@
     "text": "Plot an assignment",
     "enumeration": "9"
    },
-   "solution": "ALLOTMENT"
+   "solution": "ALLOTMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plot",
+      "at": 0,
+      "meaning": "a piece of ground, in Britain one rented for growing vegetables"
+     },
+     {
+      "text": "an assignment",
+      "at": 5,
+      "meaning": "the act of sharing out or assigning a portion"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "In Britain it is a rented vegetable plot; it is also the act of assigning shares."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Plot"
+    }
+   }
   },
   {
    "number": 15,
@@ -340,7 +911,47 @@
     "text": "Foreshadow a literally unspeakable speed",
     "enumeration": "9"
    },
-   "solution": "ADUMBRATE"
+   "solution": "ADUMBRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foreshadow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 11,
+       "gives": "A",
+       "note": "taken as written"
+      },
+      {
+       "words": "literally unspeakable",
+       "at": 13,
+       "gives": "DUMB",
+       "note": "taken literally as unable to speak, which is dumb"
+      },
+      {
+       "words": "speed",
+       "at": 35,
+       "gives": "RATE",
+       "note": "speed is a rate of movement"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Give warning of a dreadfully fast pace.",
+     "definitionFit": "From the Latin for shadow: to sketch faintly or hint at what is coming."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "unspeakable"
+    }
+   }
   },
   {
    "number": 16,
@@ -354,7 +965,46 @@
     "text": "Broom with 19 down wouldn't be much use for cleaning it",
     "enumeration": "4"
    },
-   "solution": "ROOM"
+   "solution": "ROOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wouldn't be much use for cleaning it",
+      "at": 19,
+      "note": "'it' stands for the place that a damaged broom could not sweep"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "with 19 down",
+       "at": 6,
+       "note": "the answer at 19 down says that the front part is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Broom",
+       "at": 0,
+       "gives": "BROOM",
+       "note": "taken as written"
+      },
+      {
+       "gives": "B"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A damaged sweeping brush is no good for the housework.",
+     "walkthrough": "The first letter of BROOM is removed by 'with 19 down', just as a real broom might lose its bristles.",
+     "definitionFit": "The 'it' is a part of a house, which a headless brush could not sweep."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 17,
@@ -368,7 +1018,45 @@
     "text": "A Parish Priest and Archbishop show approval",
     "enumeration": "7"
    },
-   "solution": "APPLAUD"
+   "solution": "APPLAUD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "show approval",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A",
+       "note": "taken as written"
+      },
+      {
+       "words": "Parish Priest",
+       "at": 2,
+       "gives": "PP"
+      },
+      {
+       "words": "Archbishop",
+       "at": 20,
+       "gives": "LAUD",
+       "note": "William Laud was Archbishop of Canterbury under Charles I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two clergymen, one junior and one senior, look pleased.",
+     "definitionFit": "An audience claps to signal that it likes something."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -388,7 +1076,34 @@
      }
     ]
    },
-   "solution": "COOLOFF"
+   "solution": "COOLOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "On the warm side, presumably, so simmer down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "On the warm side, presumably, so simmer down",
+       "at": 0,
+       "note": "someone too warm should lower their temperature; simmering down also means becoming calm"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is rather hot, so someone is told to calm themselves.",
+     "definitionFit": "To lose heat, or to become calm after anger, as simmering down does."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "simmer"
+    }
+   }
   },
   {
    "number": 19,
@@ -408,7 +1123,30 @@
      }
     ]
    },
-   "solution": "HEADOFF"
+   "solution": "HEADOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Intercept",
+      "at": 0,
+      "meaning": "to get in front of someone and turn them aside"
+     },
+     {
+      "text": "an order from the Queen of Hearts",
+      "at": 10,
+      "meaning": "in Alice in Wonderland she keeps commanding executions"
+     }
+    ],
+    "explanation": {
+     "surface": "Stop a royal command from getting through.",
+     "definitionFit": "To head off is to block someone's path; the Wonderland queen's cry is 'Off with their heads!'"
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 20,
@@ -421,6 +1159,30 @@
    "clue": {
     "text": "Small piece of wood-pine",
     "enumeration": "4"
+   },
+   "solution": "FRET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Small piece of wood",
+      "at": 0,
+      "meaning": "a thin ridge of wood or metal across a guitar's fingerboard"
+     },
+     {
+      "text": "pine",
+      "at": 20,
+      "meaning": "here a verb: to be distressed or waste away with worry"
+     }
+    ],
+    "explanation": {
+     "surface": "A little bit of softwood timber.",
+     "definitionFit": "A fret is a narrow strip across a guitar's neck; to fret is to pine or worry."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "pine"
+    }
    }
   },
   {
@@ -441,7 +1203,34 @@
      }
     ]
    },
-   "solution": "BREAKDOWN"
+   "solution": "BREAKDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nervous analysis?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Nervous analysis?",
+       "at": 0,
+       "note": "a word for a detailed analysis, such as of costs, also follows 'nervous' in the name of a mental collapse"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An itemised analysis is a breakdown, and a nervous one is a mental collapse."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "analysis"
+    }
+   }
   },
   {
    "number": 22,
@@ -455,7 +1244,42 @@
     "text": "The underworld young Sidney's backing",
     "enumeration": "3"
    },
-   "solution": "DIS"
+   "solution": "DIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The underworld",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "backing",
+       "at": 30,
+       "note": "backing means going backwards, so what it points at is read from the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "young Sidney's",
+       "at": 15,
+       "gives": "SID",
+       "note": "Sid is the familiar short form of Sidney"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gangland criminals have the support of a lad called Sidney.",
+     "definitionFit": "A Roman name for Hades, the realm of the dead, and for its god Pluto."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "underworld"
+    }
+   }
   },
   {
    "number": 23,
@@ -469,7 +1293,44 @@
     "text": "Spoil the upset butter",
     "enumeration": "3"
    },
-   "solution": "MAR"
+   "solution": "MAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spoil",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 10,
+       "note": "upset means overturned, so what it points at is read from the other end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "butter",
+       "at": 16,
+       "gives": "RAM",
+       "note": "one that butts: a ram is a male sheep that does so"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ruin some butter that has been knocked over.",
+     "walkthrough": "'butter' is an animal that butts, not the spread; 'upset' turns RAM round.",
+     "definitionFit": "To damage something's appearance or perfection, as a scratch does to a polished table."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "butter"
+    }
+   }
   },
   {
    "number": 24,
@@ -483,7 +1344,41 @@
     "text": "Study pointed geometrical figure",
     "enumeration": "4"
    },
-   "solution": "CONE"
+   "solution": "CONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "geometrical figure",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Study",
+       "at": 0,
+       "gives": "CON",
+       "note": "con is an old verb meaning to study or learn"
+      },
+      {
+       "words": "pointed",
+       "at": 6,
+       "gives": "E",
+       "note": "given a point: E is east, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pupil examines a spiky shape in a maths lesson.",
+     "definitionFit": "A solid shape with a circular base tapering to an apex."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "pointed"
+    }
+   }
   },
   {
    "number": 25,
@@ -497,7 +1392,35 @@
     "text": "One named for the post",
     "enumeration": "9"
    },
-   "solution": "ADDRESSEE"
+   "solution": "ADDRESSEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One named for the post",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One named for the post",
+       "at": 0,
+       "note": "the post is the mail rather than a job, and the person named is the one written on the envelope"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has been appointed to a job.",
+     "definitionFit": "The person whose name is written on a letter sent by mail."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "post"
+    }
+   }
   },
   {
    "number": 26,
@@ -511,7 +1434,43 @@
     "text": "Enough to upset W.1",
     "enumeration": "4"
    },
-   "solution": "ENOW"
+   "solution": "ENOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Enough",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "to upset",
+       "at": 7,
+       "note": "to upset is to overturn, so in a down light what it points at runs upwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "W.1",
+       "at": 16,
+       "gives": "WONE",
+       "note": "the letter W, then the figure 1 spelt out as a word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something would be sufficient to annoy London's West End.",
+     "walkthrough": "W.1 is the postal district of London's West End; here it is W and ONE, turned over by 'to upset'.",
+     "definitionFit": "An archaic and poetic form of the same word, used by Shakespeare."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 27,
@@ -525,7 +1484,44 @@
     "text": "Sound vision is needed for building on",
     "enumeration": "4"
    },
-   "solution": "SITE"
+   "solution": "SITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "needed for building on",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SITE",
+     "indicators": [
+      {
+       "text": "Sound",
+       "at": 0,
+       "note": "sound tells you to go by what is heard, not by spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vision",
+       "at": 6,
+       "gives": "SIGHT",
+       "note": "vision is sight, the power of seeing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clear-headed plan is required as a foundation.",
+     "walkthrough": "'Sound' looks like an adjective meaning reliable, but it signals that SIGHT is only heard.",
+     "definitionFit": "A plot of ground is required before a house can be put up."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false,
+     "misdirectedWord": "Sound"
+    }
+   }
   },
   {
    "number": 28,
@@ -539,7 +1535,48 @@
     "text": "Country I have entered before",
     "enumeration": "4"
    },
-   "solution": "EIRE"
+   "solution": "EIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Country",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "have entered",
+       "at": 10,
+       "note": "to have entered is to have gone inside something"
+      }
+     ],
+     "parts": [
+      {
+       "words": "before",
+       "at": 23,
+       "gives": "ERE",
+       "note": "ere is a poetic word for before"
+      },
+      {
+       "words": "I",
+       "at": 8,
+       "gives": "I",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller recalls a land visited on an earlier trip.",
+     "definitionFit": "The Irish-language name for Ireland, spelt without its accent."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false,
+     "misdirectedWord": "before"
+    }
+   }
   },
   {
    "number": 29,
@@ -553,7 +1590,29 @@
     "text": "Beat the unbeatable",
     "enumeration": "4"
    },
-   "solution": "BEST"
+   "solution": "BEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beat",
+      "at": 0,
+      "meaning": "a verb: to defeat or get the better of"
+     },
+     {
+      "text": "the unbeatable",
+      "at": 5,
+      "meaning": "those or that which nothing can surpass"
+     }
+    ],
+    "explanation": {
+     "surface": "Achieve an impossible victory.",
+     "definitionFit": "To best someone is to defeat them, and nothing can surpass the best."
+    },
+    "features": {
+     "answerInScene": true,
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
@@ -567,7 +1626,40 @@
     "text": "Ferry often mishandled with sheer impudence",
     "enumeration": "10"
    },
-   "solution": "EFFRONTERY"
+   "solution": "EFFRONTERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sheer impudence",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mishandled",
+       "at": 12,
+       "note": "mishandled means treated roughly, so letters are knocked out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ferry often",
+       "at": 0,
+       "note": "taken as written, as the letters to work on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boat is regularly steered badly by a cheeky crew.",
+     "definitionFit": "Brazen cheek or shameless boldness."
+    },
+    "features": {
+     "answerInScene": false,
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
