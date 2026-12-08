@@ -914,9 +914,18 @@ worker_commit() {   # subject paths...
 # retry's view is written afresh and scoped to the clues still lacking a hint
 # (annotate_check.to_write). Non-zero, with the file put back, when any step
 # fails; the puzzle is then parked like any other.
+# The answers kept off the run's file include a misread printed answer the run
+# corrected, which the write refuses without its source_answer_wrong row
+# (times-2592, 12-08: ORAN for OBAN); the discard before this took the row out,
+# so it is put back from $2.rows (worker_rows_aside) and committed with the file.
 worker_reopen() {   # id run-file-copy entry...
   local id="$1" ran="$2" out
   shift 2
+  local kept=tools/data/source_answer_wrong
+  if [ -d "$ran.rows/$kept" ]; then
+    mkdir -p "$ran.rows/answers/tools/data" && cp -rp "$ran.rows/$kept" "$ran.rows/answers/tools/data/" &&
+      python3 tools/own_rows.py graft "$id" "$ran.rows/answers"
+  fi
   rm -f "tools/_ann_$id.json" "tools/_puzzle_$id.json"
   if ! out=$(python3 tools/reopen_answers.py "$id" --ran "$ran" "$@" 2>&1); then
     alert "$WORKER_JOB could not reopen $id's unparsed model answers ($*), so ${WORKER_REOPEN_FALLBACK:-it is parked instead}: $(printf '%s' "$out" | tail -3)"
@@ -926,16 +935,24 @@ worker_reopen() {   # id run-file-copy entry...
   local specs
   puzzle_specs "$id" specs
   index_lock
-  if ! out=$(git add -A -- "${specs[@]}" 2>&1); then
-    git reset -q -- "${specs[@]}"
+  if ! out=$(stage_puzzle "$id" 2>&1); then
     index_unlock
     alert "$WORKER_JOB could not stage reopening $id ($*), so ${WORKER_REOPEN_FALLBACK:-it is parked instead}: $(printf '%s' "$out" | tail -5)"
     discard_puzzle "$id"
     return 1
   fi
   worker_commit "Reopen $id $*"$'\n\n'"No parse was found for these model answers, so they go back to be solved again, once; the hints that validated stay." \
-    "${specs[@]}" || { discard_puzzle "$id"; return 1; }
+    "${specs[@]}" $(python3 tools/own_rows.py paths) || { discard_puzzle "$id"; return 1; }
   echo "  [$id] $out; to be solved again"
+}
+
+# Copy the source-correction tables the tree has changed to $1, before a discard.
+worker_rows_aside() {   # dir
+  local p
+  while IFS= read -r p; do
+    [ -n "$p" ] || continue
+    [ -f "$p" ] && mkdir -p "$1/$(dirname "$p")" && cp -p "$p" "$1/$p"
+  done < <(python3 tools/own_rows.py files)
 }
 
 # Send the lights the blind second look flagged ($2...) back to be solved again,
@@ -945,17 +962,13 @@ worker_reopen() {   # id run-file-copy entry...
 # left it (the second look never holds a puzzle), so both are put back. 0 when
 # reopened, 1 when not.
 worker_look_reopen() {   # id entry...
-  local id="$1" sfile sran srows p
+  local id="$1" sfile sran srows
   shift
   sran="$(mktemp "${TMPDIR:-/tmp}/cryptic-second.XXXXXX")"
   srows="$sran.rows"
   sfile=$(python3 tools/puzzle_paths.py "$id")
   cp "$sfile" "$sran"
-  while IFS= read -r p; do
-    [ -n "$p" ] || continue
-    git diff --quiet HEAD -- "$p" && continue
-    mkdir -p "$srows/$(dirname "$p")" && cp -p "$p" "$srows/$p"
-  done < <(python3 tools/own_rows.py files)
+  worker_rows_aside "$srows"
   discard_puzzle "$id"
   if WORKER_REOPEN_FALLBACK="it ships as it was" worker_reopen "$id" "$sran" "$@"; then
     rm -rf "$sran" "$srows"
@@ -1545,10 +1558,11 @@ _worker_finish() {
     if [ -n "$reopen" ]; then
       ran="$vlog.ran.json"
       cp "$(python3 tools/puzzle_paths.py "$id")" "$ran"
+      worker_rows_aside "$ran.rows"
       discard_puzzle "$id"
       # shellcheck disable=SC2086 # $reopen is a list of entry ids
-      worker_reopen "$id" "$ran" $reopen && { rm -f "$vlog" "$ran"; return 2; }
-      rm -f "$ran"
+      worker_reopen "$id" "$ran" $reopen && { rm -rf "$vlog" "$ran" "$ran.rows"; return 2; }
+      rm -rf "$ran" "$ran.rows"
     fi
     # Answers left to a preamble the puzzle lacks, and nothing else wrong:
     # another run would fail the same way, and no change to its clues mends
