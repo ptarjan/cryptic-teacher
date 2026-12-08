@@ -39,7 +39,7 @@ PAPER_NAMES = {"times": "Times", "cryptic": "Guardian", "ftcryptic": "FT", "tele
                "listener": "Listener", "sundaytel": "Sunday Telegraph", "indysunday": "Independent on Sunday",
                "sundaytimes": "Sunday Times", "timesjumbo": "Times Jumbo", "timesclub": "Times Club",
                "timesquick": "Times Quick", "tls": "TLS", "azed": "Azed", "mephisto": "Mephisto",
-               "nationmag": "Nation", "nation": "Nation", "independent": "Independent",
+               "nation": "Nation", "independent": "Independent",
                "sundaytough": "Sunday Toughie", "toughie": "Toughie", "everyman": "Everyman",
                "quiptic": "Quiptic", "genius": "Genius", "cyclops": "Cyclops", "metro": "Metro",
                "canberra": "Canberra Times", "book": "Book"}

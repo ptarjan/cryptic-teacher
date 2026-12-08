@@ -896,12 +896,19 @@
   // series: "penguin-5018" while each BOOK was a key, "penguin5-18" before
   // that while each VOLUME was one. Mirrors legacy_ids() in tools/series.py.
   // A rule rather than a list, so a book acquired later keeps working without
-  // anyone remembering to add it. A series that was date-numbered (Metro
+  // anyone remembering to add it. A series renumbered (Nation: formerIds) answers to its former ids. A series that was date-numbered (Metro
   // until 2026-10-11, index dateIdsUntil) also answers to <series>-YYYYMMDD.
   const DATE_IDS_UNTIL = INDEX.dateIdsUntil || {};
+  const FORMER_IDS = INDEX.formerIds || {};
   function legacyIds(p) {
     const until = DATE_IDS_UNTIL[p.series];
     if (until && p.date && p.date <= until) return [`${p.series}-${p.date.replace(/-/g, "")}`];
+    const former = FORMER_IDS[p.series];
+    if (former) {
+      const n = Number(p.number);
+      return former.filter((r) => (r.from !== undefined ? n >= r.from && n <= r.to : n <= r.upTo))
+        .map((r) => `${r.prefix}-${n - (r.less || 0)}`);
+    }
     const b = bookOf(p.series, p.number);
     if (!b || b.row.volume == null) return [];
     return [`${b.row.was}-${b.row.volume * 1000 + b.position}`,

@@ -3869,6 +3869,8 @@ def reindex():
     index = {"latest": puzzles[0]["id"] if puzzles else None,
              "papers": papers, "groups": groups, "books": books, "dateNumbered": dated,
              "dateIdsUntil": date_ids,
+             "formerIds": {s: series_meta.meta(s)["formerIds"] for s in sorted(series_meta.SERIES)
+                           if "formerIds" in series_meta.meta(s)},
              # Each setter who has a page (tools/setters.py), by the name the
              # files spell, with its /setters/<slug>/: app-picker.js links the
              # name under the puzzle's title from it.

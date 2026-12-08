@@ -124,10 +124,6 @@
       magazine's sense of humour, by Frank W. Lewis and later Joshua Kosman and
       Henri Picciotto. The clues come from the magazine's own pages; the grid
       is rebuilt from them.`],
-    nationmag: ["nation", `The Nation's weekly cryptic in the magazine's own
-      numbering, from its early printed issues: British-style clues with
-      American spelling and a political magazine's sense of humour. The clues
-      are read from scans of the pages; the grid is rebuilt from them.`],
     metro: ["metro", `Metro's daily cryptic — the free London paper's commuter
       puzzle, on a small 13x13 grid and much easier than the big papers: short
       clues, everyday words, and a solve that fits a train ride. A good place to
@@ -543,7 +539,7 @@
     const opt = (keys, label) => `<option value="${keys.join(",")}">${esc(label)} (${
       size(keys).toLocaleString("en-GB")})</option>`;
     // Two series of one paper and kind get the note that tells them apart (tools/series.py nameNote).
-    const SERIES_NOTE = { nation: "1947\u20132020", nationmag: "1943\u201349" };
+    const SERIES_NOTE = { nation: "1943\u20132020" };
     const seriesOpt = (s) => opt([s], titleCase((SERIES_BADGE[s] || [s])[0]) + (SERIES_NOTE[s] ? ` (${SERIES_NOTE[s]})` : ""));
     paperMenu = `<option value="">Paper</option>`
       + multi.map((g) => `<optgroup label="${esc(papers[g[0]])}">`

@@ -254,9 +254,9 @@ led = cov.Ledger("metro", "numbers")
 led.exists = {n for a, b in cov.number_runs("metro", {9516, 9520}, D(2026, 10, 11), weekly) for n in range(a, b + 1)}
 led.filed = {9516, 9520}
 assert led.result()["missing"] == 0
-# The Nation's scans are 1943-69 of a weekly, not a running series carried on to today.
-runs = cov.number_runs("nationmag", {268, 336}, D(2026, 12, 8), weekly)
-assert runs == [(1, 1327)], runs
+# The Nation is one series, Nos 1-3529 (1943-2020), ended: not a running series carried on to today.
+runs = cov.number_runs("nation", {268, 336}, D(2026, 12, 8), weekly)
+assert runs == [(1, 3529)], runs
 # A puzzle filed under another series (Canberra's reprint of a Times) is counted by that series.
 led = cov.Ledger("canberra", "x")
 led.filed = {"canberra-1", "canberra-2"}

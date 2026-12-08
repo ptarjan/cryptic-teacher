@@ -62,8 +62,11 @@ import re
 #   not 1. first_number() reads it. On a numberIsDayCount series it is the
 #   oldest puzzle any source holds, where the ledger starts counting.
 # nameNote — what tells this series from another of the same paper and kind in a
-#   list ("The Nation Cryptic (1947-2020)" and "(1948-49)": a year range says it ended);
+#   list ("The Nation Cryptic (1943-2020)": a year range says it ended);
 #   name_note() reads it, build_seo_pages.series_label() prints it.
+# formerIds — [{"prefix", "upTo"}: the puzzles numbered up to `upTo` also answer to <prefix>-<same number>;
+#   {"prefix", "from", "to", "less"}: a number in from..to also answers to <prefix>-<number - less>] the ids
+#   the series' puzzles had before a renumbering (legacy_ids(); app-core.js legacyIds() reads the index's copy).
 # lastIssue — the series has ended: this is its last number, and the coverage
 #   ledger counts it as existing up to here and no further (tools/coverage.py
 #   number_runs). A series without it is still running, so the ledger counts
@@ -180,30 +183,26 @@ SERIES = {
     },
     # The Nation's weekly cryptic (US), 1943 to April 2020: Frank W. Lewis set
     # it for over sixty years, Joshua Kosman and Henri Picciotto from No 3197
-    # (2011) to the last, No 3529. Clues from the magazine's article pages,
-    # which also reprinted Lewis puzzles under their original numbers; the
-    # grid rebuilt from the clue list, no answers (tools/fetch_nation.py).
+    # (2011) to the last, No 3529. One count, the magazine's printed "Crossword
+    # Puzzle No. N" (tools/nation_anchors.py dates it). Clues from the magazine's
+    # article pages, which also reprinted Lewis puzzles under their original
+    # numbers (the 1947-48 "Crossword Classic #N" pages are Nos N+232); the grid
+    # rebuilt from the clue list, no answers (tools/fetch_nation.py); the
+    # 1943-69 issues also from archive.org's page scans (tools/file_archive_org_puzzles.py
+    # NATION: the per-issue items of 1943-49 and the bound half-year volumes of
+    # 1943-47 and 1951-69, tools/fetch_nation_scans.py).
     "nation": {
         "kind": "Cryptic",
         "publisher": "The Nation",
         "bylined": True,
         "badge": "nation",
         "lastIssue": 3529,  # 13 April 2020
-        "nameNote": "1947\u20132020",
-    },
-    # The same weekly in the magazine's own count (the printed "Crossword Puzzle No. N" of 1943-69, read off
-    # archive.org's scans, tools/file_archive_org_puzzles.py NATION: the per-issue items of 1943-49 and the bound half-year
-    # volumes of 1943-47 and 1951-69, tools/fetch_nation_scans.py); "nation" numbers are thenation.com's.
-    "nationmag": {
-        "kind": "Cryptic",
-        "publisher": "The Nation",
-        "bylined": True,
-        "badge": "nation",
-        # The scans' weekly count began in 1943 (No 1) and its last scanned issue is 29 Dec 1969, No 1327 (the solution
-        # list on that page is of No 1326; tools/nation_anchors.py). Without lastIssue the ledger counted a running series
-        # carried on weekly to today.
-        "lastIssue": 1327,
-        "nameNote": "1943\u201369",
+        "nameNote": "1943\u20132020",
+        # The ids this series' puzzles had before it was one count (legacy_ids()): the archive.org scans were
+        # "nationmag-N" (every N, the same printed number), and thenation.com's "Crossword Classic #N" pages
+        # (Nos 233-257) were "nation-N" from 1 to 25.
+        "formerIds": [{"prefix": "nationmag", "upTo": 1327},
+                      {"prefix": "nation", "from": 233, "to": 257, "less": 232}],
     },
     "globeandmail": {
         # The Globe and Mail prints it, but the byline arrives stamped
@@ -1019,6 +1018,9 @@ def legacy_ids(series, number):
     until = meta(series).get("dateIdsUntil")
     if until and (day := day_count_date(series, number)) and day.isoformat() <= until:
         return [f"{series}-{day:%Y%m%d}"]
+    if former := meta(series).get("formerIds"):
+        return [f"{r['prefix']}-{number - r.get('less', 0)}" for r in former
+                if (r["from"] <= number <= r["to"] if "from" in r else number <= r["upTo"])]
     if not is_book(series):
         return []
     row = book_row(series, number)
@@ -1097,7 +1099,6 @@ NAME_LEADS = {
     "independent": "Independent cryptic crossword", "metro": "Metro cryptic crossword",
     "ipaper": "The i Paper cryptic crossword",
     "cyclops": "Private Eye Cyclops crossword", "nation": "The Nation cryptic crossword No {n}",
-    "nationmag": "The Nation crossword No {n}",
     "authored": "Cryptic Teacher No {n}",
     "canberra": "Canberra Times cryptic crossword",
     "indysunday": "Independent on Sunday cryptic crossword", "beelzebub": "Independent on Sunday Beelzebub crossword",

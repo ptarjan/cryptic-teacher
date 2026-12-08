@@ -13374,7 +13374,7 @@ GALE_TLS = Paper("galetls", "tls", re.compile(r"GaleTLS((?:19|20)\d\d)UKEnglish$
 #: The Nation's page scans (archive.org's pub_nation issues), one edition a dated issue under NationScans<year>
 #: (tools/fetch_nation_scans.py): the crossword page laid out with white to its right (NATION_PAD), a grid that
 #: is under half the page's width read as shaped_on's grid, and no text of archive.org's (whole-page OCR).
-NATION = Paper("nationmag", "nationmag", re.compile(r"NationScans((?:19|20)\d\d)$"), "Nation crossword puzzle No {:,}",
+NATION = Paper("nationmag", "nation", re.compile(r"NationScans((?:19|20)\d\d)$"), "Nation crossword puzzle No {:,}",
                nation_expected_number, nation_headings, slack=NATION_SLACK)
 #: The archive.org papers (coverage counts each series once, off these).
 PAPERS = {p.key: p for p in (TIMES, FT, GUARDIAN, TELEGRAPH)}
@@ -21022,7 +21022,7 @@ def lattice_widest(img):
 #: reads that parsed (237 more "no reading parses") each ended with 3-16 lights unfiled after 23-34 VLM asks, and
 #: 77% of the GPU's asks went to them. A puzzle of such a paper with no linked solution can never file whole:
 #: its clue columns are read by the scan's own readers alone, no VLM ask, until a solution is linked.
-HOSTLESS_ASKS = ("sundaytel", "nationmag")
+HOSTLESS_ASKS = ("sundaytel", "nation")
 
 
 def hostless_sunday_tel(paper, solutions, number):
@@ -26480,6 +26480,19 @@ _TESS_WIDE_FIX = {
     "times1930": ("37ab4f2fa24eee2f", "1b8ef82a9f2ea1c5", "594b48dd7eb72556"),
 }
 for _paper, _pins in _TESS_WIDE_FIX.items():
+    for _keys in CORPUS_KEYS.values():
+        if _keys.get(_paper) == _pins[0]:
+            _keys[_paper] = _pins[2]
+    CORPUS_KEYS.update({old: {_paper: _pins[2]} for old in _pins[:2]})
+
+
+#: {paper key: (scan_key, sized_scan_key, scan_key after)} before NATION's series was "nation" (it was the
+#: scans' own "nationmag", merged into the one Nation series): the Paper's definition is part of its key, but
+#: no reading moves, so the Nation scans under the old keys stand.
+_NATION_SERIES_FIX = {
+    "nationmag": ("597dadcf9b5b5a19", "1f6c571b555e7c07", "2851b545fb764c3b"),
+}
+for _paper, _pins in _NATION_SERIES_FIX.items():
     for _keys in CORPUS_KEYS.values():
         if _keys.get(_paper) == _pins[0]:
             _keys[_paper] = _pins[2]

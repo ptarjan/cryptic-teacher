@@ -29,7 +29,7 @@ from pathlib import Path
 
 #: Series whose own source prints grids that are not half-turn symmetric (12-05, filed corpus, non-scan filers):
 #: cyclops 47 of 799 (Private Eye), timesquick 23 of 1500 sampled, nation 5 of 460, genius 1 of 243, indysunday 1 of 730.
-ASYMMETRIC_SERIES = frozenset({"cyclops", "timesquick", "nation", "nationmag", "genius", "indysunday"})
+ASYMMETRIC_SERIES = frozenset({"cyclops", "timesquick", "nation", "genius", "indysunday"})
 #: The filers that read a printed page's grid by eye (the ones that can drop a cell at an edge).
 SCAN_READERS = frozenset({"tools/file_archive_org_puzzles.py", "tools/gale_jumbo_read.py", "tools/gale_tls_read.py"})
 #: Entry keys that are the light itself; anything else (solution, annotation) is work done on it.
