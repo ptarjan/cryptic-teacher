@@ -51,6 +51,17 @@ check "--sync-target names the batch" "$(tools/push_puzzle_commit.sh --sync-targ
 tools/push_puzzle_commit.sh HEAD~1 2>/dev/null
 check "re-pushing a batched commit adds nothing" "$(git rev-list --count origin/master..refs/push-batch/tip)" "2"
 
+# A change and the one that undoes it each replay cleanly onto the other's result, so a re-push (every
+# sync of the burn's tree) must know them by patch (12-08: 8 copies of one reopen in a batch).
+keep=$(git rev-parse HEAD) batch=$(git rev-parse refs/push-batch/tip)
+echo '{"id":"cryptic-0","open":1}' > puzzles/cryptic/2026/cryptic-0.json && git commit -qam "Reopen cryptic-0"
+echo '{"id":"cryptic-0"}' > puzzles/cryptic/2026/cryptic-0.json && git commit -qam "Annotate cryptic-0"
+for again in 1 2; do
+  tools/push_puzzle_commit.sh HEAD~1 2>/dev/null; tools/push_puzzle_commit.sh HEAD 2>/dev/null
+done
+check "re-pushing a batched change and its undoing adds neither" "$(git rev-list --count origin/master..refs/push-batch/tip)" "4"
+git reset -q --hard "$keep"; git update-ref refs/push-batch/tip "$batch"
+
 # Window still closed: --flush holds; with it open (stamp aged), it publishes.
 echo $(( $(date +%s) - 301 )) > "$(git rev-parse --git-common-dir)/push_batch.last"
 tools/push_puzzle_commit.sh --flush 2>/dev/null

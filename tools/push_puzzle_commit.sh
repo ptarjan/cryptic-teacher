@@ -438,7 +438,15 @@ for attempt in 1 2 3 4 5 6 7 8 9 10; do
   # The batch waiting to push, when there is one, else origin/master: the
   # commit replays onto that, so it conflicts now rather than at the flush.
   onto=$(onto_for "$base") || exit 1
-  tree=$(git merge-tree --write-tree --merge-base "$parent" "$onto" "$commit"); rc=$?
+  # Already waiting in the batch, as itself or as the copy replayed when origin moved. Asked by
+  # patch, not by tree: a reopen and the annotation that puts the clue back undo each other, so
+  # each replays cleanly again, and every sync doubled the pair (12-08: times-1914, 8 of each).
+  if [ "$onto" != "$base" ] && { git merge-base --is-ancestor "$commit" "$onto" ||
+       git cherry "$onto" "$commit" "$parent" | grep '^- ' >/dev/null; }; then
+    tree=$(git rev-parse "$onto^{tree}"); rc=0
+  else
+    tree=$(git merge-tree --write-tree --merge-base "$parent" "$onto" "$commit"); rc=$?
+  fi
   case $rc in
     0) ;;
     1) # A promotion racing a re-read of the same clues-only file (one side
