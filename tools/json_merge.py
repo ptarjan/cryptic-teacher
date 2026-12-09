@@ -266,11 +266,15 @@ def _under_origin_solutions(o, a, b, fixes=None):
     (a model's guesses) are not added to lights origin leaves as they were;
     each light's `solution` is origin's, but for a light `b` corrected with a source_answer_wrong row
     (`fixes` {light id: [served, corrected, ...]}) of origin's own answer: the row and the stored answer
-    land together (times-5897, times-5904, 12-09: the rows landed on grids still holding the misread)."""
+    land together (times-5897, times-5904, 12-09: the rows landed on grids still holding the misread).
+    Not over a program's fill (puzzle_schema.CLUE_SOLVER): there solve_over_fill takes the whole solve or none."""
     if not (isinstance(o, dict) and isinstance(a, dict) and isinstance(b, dict)):
         return b
     if a.get("solutions") == o.get("solutions") or b.get("solutions") == o.get("solutions"):
         return b
+    import puzzle_schema
+    if (a.get("solutions") or {}).get("model") == puzzle_schema.CLUE_SOLVER:
+        fixes = None
     mine = {entry_key(e): e for e in a.get("entries") or [] if isinstance(e, dict)}
     out = []
     for e in b.get("entries") or []:
