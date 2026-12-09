@@ -15,8 +15,47 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 54 crossings, 0 conflicts, agrees with the 31 answers the paper printed",
+  "printed": {
+   "1-across": "DENTALSURGEON",
+   "2-down": "EXTOL",
+   "3-down": "TIFF",
+   "4-down": "LOLLIPOP",
+   "5-down": "URGEON",
+   "6-down": "GLAD",
+   "7-down": "OUDENARDE",
+   "8-down": "CHRISTIANNAME",
+   "9-down": "FETCHANDCARRY",
+   "10-across": "HATEFUL",
+   "11-across": "GRANDEE",
+   "12-across": "ISLA",
+   "13-across": "BIGOT",
+   "14-across": "ANAC",
+   "15-down": "DALLY",
+   "16-down": "AGATE",
+   "17-across": "TETRAGON",
+   "18-down": "TENNESSEE",
+   "19-across": "EGERIA",
+   "20-down": "HARRISON",
+   "21-across": "ARNOLD",
+   "22-across": "MASTHEAD",
+   "23-down": "GOLFER",
+   "24-across": "NDER",
+   "25-across": "SORRY",
+   "26-across": "ONDA",
+   "27-down": "NEGRO",
+   "28-down": "RIBE",
+   "30-across": "MASTIFF",
+   "31-across": "SNIGGER",
+   "32-across": "PEREGRINATION"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,7 +75,11 @@
      }
     ]
    },
-   "solution": "DENTALSURGEON"
+   "solution": "DENTALSURGEON",
+   "annotationWithheld": {
+    "why": "'A professional operator with neat round legs': the 13 letters of NEAT ROUND LEGS rearrange to the answer, but the clue has no anagram indicator ('round' is fodder).",
+    "clue": "A professional operator with neat round legs"
+   }
   },
   {
    "number": 2,
@@ -50,7 +93,32 @@
     "text": "Praise",
     "enumeration": "5"
    },
-   "solution": "EXTOL"
+   "solution": "EXTOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Praise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Praise",
+       "at": 0,
+       "note": "a plain synonym: a verb meaning to speak of someone in glowing terms"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight definition with no wordplay.",
+     "definitionFit": "Both verbs mean to speak very highly of someone."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -61,10 +129,45 @@
    },
    "length": 4,
    "clue": {
-    "text": "Fratchety part of 30'",
+    "text": "Fratchety part of 30",
     "enumeration": "4"
    },
-   "solution": "TIFF"
+   "solution": "TIFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fratchety",
+      "at": 0,
+      "note": "a dialect adjective meaning quarrelsome, standing loosely for a quarrel itself"
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "part of",
+       "at": 10,
+       "note": "only a portion is wanted, a run of letters found inside something longer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "30",
+       "at": 18,
+       "gives": "MASTIFF",
+       "note": "the solution to 30 across, MASTIFF"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One section of something numbered thirty is bad-tempered.",
+     "walkthrough": "'Fratchety' is Northern English dialect for quarrelsome; the setter uses the adjective to point to a noun. 'part of' takes the last four letters of 30 across.",
+     "definitionFit": "A fratchety person is quarrelsome, and this is a petty quarrel."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -78,7 +181,61 @@
     "text": "A pill taken in water goes the wrong way; but it tastes more agreeable so",
     "enumeration": "8"
    },
-   "solution": "LOLLIPOP"
+   "solution": "LOLLIPOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it tastes more agreeable so",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "goes the wrong way",
+       "at": 22,
+       "note": "travelling the wrong way means running in the opposite direction, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "taken in",
+         "at": 7,
+         "note": "something taken in is swallowed up, so it sits within the letters of another piece"
+        }
+       ],
+       "parts": [
+        {
+         "words": "water",
+         "at": 16,
+         "gives": "POOL",
+         "note": "a pool is a body of water"
+        },
+        {
+         "words": "A pill",
+         "at": 0,
+         "gives": "PILL",
+         "note": "taken as written, without its article"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient chokes on a tablet swallowed with water, yet finds it tastes better that way.",
+     "walkthrough": "'taken in' puts PILL inside POOL, making POPILLOL, and 'goes the wrong way' turns it all round. The result is a sweet on a stick, which tastes nicer than medicine.",
+     "definitionFit": "A sweet on a stick is a pleasanter thing to have in the mouth than medicine."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "water"
+    }
+   }
   },
   {
    "number": 5,
@@ -89,7 +246,7 @@
    },
    "length": 6,
    "clue": {
-    "text": "Surgeon-cut up and decapitated",
+    "text": "Surgeon cut up and decapitated",
     "enumeration": "4,2",
     "separators": [
      {
@@ -98,7 +255,38 @@
      }
     ]
    },
-   "solution": "URGEON"
+   "solution": "URGEON",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "cut up and decapitated",
+       "at": 8,
+       "note": "losing the head takes off the first letter, and cutting up splits what remains into two words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Surgeon",
+       "at": 0
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doctor has met a gruesome end, dismembered and beheaded.",
+     "walkthrough": "There is no definition. 'decapitated' removes the S, and 'cut up' divides the remaining letters into words of four and two."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "decapitated"
+    }
+   }
   },
   {
    "number": 6,
@@ -109,10 +297,35 @@
    },
    "length": 4,
    "clue": {
-    "text": "I never nursed a dear gazelle To — me with its soft black eye\" (Moore)",
+    "text": "\"I never nursed a dear gazelle To — me with its soft black eye\" (Moore)",
     "enumeration": "4"
    },
-   "solution": "GLAD"
+   "solution": "GLAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I never nursed a dear gazelle To — me with its soft black eye\" (Moore)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "I never nursed a dear gazelle To — me with its soft black eye\" (Moore)",
+       "at": 1,
+       "note": "complete the line from Thomas Moore's Lalla Rookh: the missing verb is an old one meaning to cheer or delight"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A quotation to complete, from Thomas Moore's poem Lalla Rookh (1817). The missing word is a verb here, meaning to make happy.",
+     "definitionFit": "Moore uses the word as an old verb, to cheer or make happy."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -126,7 +339,32 @@
     "text": "July 11, 1708",
     "enumeration": "9"
    },
-   "solution": "OUDENARDE"
+   "solution": "OUDENARDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "July 11, 1708",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "July 11, 1708",
+       "at": 0,
+       "note": "the date of one of the Duke of Marlborough's victories over the French, named after a Flemish town"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "General knowledge: the date is that of a battle in Flanders, where Marlborough and Prince Eugene beat the French.",
+     "definitionFit": "The battle Marlborough and Eugene won over the French in Flanders was fought that day."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -146,7 +384,11 @@
      }
     ]
    },
-   "solution": "CHRISTIANNAME"
+   "solution": "CHRISTIANNAME",
+   "annotationWithheld": {
+    "why": "'Thin Americans, in the matter of nomenclature': THIN AMERICANS rearranges to the answer, but the clue has no anagram indicator.",
+    "clue": "Thin Americans, in the matter of nomenclature"
+   }
   },
   {
    "number": 9,
@@ -157,7 +399,7 @@
    },
    "length": 13,
    "clue": {
-    "text": "What Haigha and Hatta were required to do for, the White King",
+    "text": "What Haigha and Hatta were required to do for the White King",
     "enumeration": "5,3,5",
     "separators": [
      {
@@ -170,7 +412,32 @@
      }
     ]
    },
-   "solution": "FETCHANDCARRY"
+   "solution": "FETCHANDCARRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What Haigha and Hatta were required to do for the White King",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What Haigha and Hatta were required to do for the White King",
+       "at": 0,
+       "note": "in Through the Looking-Glass the King keeps two messengers, one for each half of an errand-runner's job"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "From Lewis Carroll's Through the Looking-Glass: the White King needs two messengers, each doing one half of the phrase.",
+     "definitionFit": "Carroll's King explains that one messenger must go and get things and the other must bear them."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -184,7 +451,32 @@
     "text": "Arousing or harbouring ill-will",
     "enumeration": "7"
    },
-   "solution": "HATEFUL"
+   "solution": "HATEFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arousing or harbouring ill-will",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Arousing or harbouring ill-will",
+       "at": 0,
+       "note": "one adjective serves both for someone who stirs up loathing and for someone who is full of it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition giving two senses of one word: causing bad feeling, and feeling it.",
+     "definitionFit": "The adjective covers both a person who provokes loathing and one who feels it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -198,7 +490,11 @@
     "text": "Not a capital E",
     "enumeration": "7"
    },
-   "solution": "GRANDEE"
+   "solution": "GRANDEE",
+   "annotationWithheld": {
+    "why": "'Not a capital E': GRAND (capital) + E leaves the final E unaccounted for; read as a sound there is no indicator, and no words define the answer.",
+    "clue": "Not a capital E"
+   }
   },
   {
    "number": 12,
@@ -216,7 +512,33 @@
    "group": [
     "12-across",
     "24-across"
-   ]
+   ],
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 0
+      },
+      {
+       "words": "make a false accusation",
+       "at": 2,
+       "gives": "SLANDER",
+       "note": "to slander someone is to say damaging, untrue things about them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone confesses to having accused a person falsely.",
+     "walkthrough": "There is no separate definition: the two pieces run together are the whole answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "I"
+    }
+   }
   },
   {
    "number": 13,
@@ -230,7 +552,52 @@
     "text": "He goes back to the Rock",
     "enumeration": "5"
    },
-   "solution": "BIGOT"
+   "solution": "BIGOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0,
+      "note": "just 'he': the clue gives only that the answer is a kind of person"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "goes back",
+       "at": 3,
+       "note": "going back means travelling the opposite way, so the letters are read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "to",
+         "at": 13
+        },
+        {
+         "words": "the Rock",
+         "at": 16,
+         "gives": "GIB",
+         "note": "Gib is the familiar short name for Gibraltar, known as the Rock"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man returns to Gibraltar, or perhaps to Alcatraz.",
+     "walkthrough": "The definition is only 'He', a person of some kind. 'goes back' turns TO GIB round; Gib is Gibraltar, the British territory nicknamed the Rock.",
+     "definitionFit": "A pronoun standing for a person, here one who is intolerant of other people's views."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 14,
@@ -248,7 +615,32 @@
    "group": [
     "14-across",
     "26-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Outsize ophidian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Outsize ophidian",
+       "at": 0,
+       "note": "an ophidian is a snake, and this one is among the biggest there are"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition: 'ophidian' is the learned word for a snake.",
+     "definitionFit": "This South American constrictor is one of the largest snakes in the world."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -259,10 +651,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "\"Let our frail thoughts-with false surmise \"(Milton)",
+    "text": "\"Let our frail thoughts — with false surmise\" (Milton)",
     "enumeration": "5"
    },
-   "solution": "DALLY"
+   "solution": "DALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Let our frail thoughts — with false surmise\" (Milton)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Let our frail thoughts — with false surmise\" (Milton)",
+       "at": 1,
+       "note": "complete the line from Milton's Lycidas: the missing verb means to toy or linger idly"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A quotation to complete, from Milton's elegy Lycidas (1637). The missing word is a verb meaning to toy with an idea.",
+     "definitionFit": "The verb Milton wrote in Lycidas, meaning to toy idly with something."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -276,7 +693,32 @@
     "text": "The stone by which Mercutio took the measure of Queen Mab",
     "enumeration": "5"
    },
-   "solution": "AGATE"
+   "solution": "AGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The stone by which Mercutio took the measure of Queen Mab",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The stone by which Mercutio took the measure of Queen Mab",
+       "at": 0,
+       "note": "in Romeo and Juliet Mab is said to be no bigger than a gem on an alderman's forefinger"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "From Romeo and Juliet: Mercutio says the fairy Queen Mab is no bigger than a certain ring-stone 'on the fore-finger of an alderman'.",
+     "definitionFit": "Mercutio compares the fairy's size to this banded gem, worn on an alderman's finger."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -290,7 +732,11 @@
     "text": "No target for a mathematician",
     "enumeration": "8"
    },
-   "solution": "TETRAGON"
+   "solution": "TETRAGON",
+   "annotationWithheld": {
+    "why": "'No target for a mathematician': NO TARGET rearranges to the answer, but the clue has no anagram indicator.",
+    "clue": "No target for a mathematician"
+   }
   },
   {
    "number": 18,
@@ -304,7 +750,11 @@
     "text": "Not S.E.10 ; the other way about",
     "enumeration": "9"
    },
-   "solution": "TENNESSEE"
+   "solution": "TENNESSEE",
+   "annotationWithheld": {
+    "why": "'Not S.E.10 ; the other way about': TEN + NE (not S.E.) starts the answer, but nothing in the clue accounts for SSEE and no words define it.",
+    "clue": "Not S.E.10 ; the other way about"
+   }
   },
   {
    "number": 19,
@@ -318,7 +768,32 @@
     "text": "Numa's feminine counsellor",
     "enumeration": "6"
    },
-   "solution": "EGERIA"
+   "solution": "EGERIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Numa's feminine counsellor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Numa's feminine counsellor",
+       "at": 0,
+       "note": "in Roman legend King Numa took advice from a nymph, whose name has come to mean any female adviser"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "General knowledge: Numa was the legendary second king of Rome, advised by a nymph.",
+     "definitionFit": "The nymph who, in Roman legend, advised King Numa on laws and religion."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -332,7 +807,32 @@
     "text": "Ninth or twenty-third President of the U.S.A.",
     "enumeration": "8"
    },
-   "solution": "HARRISON"
+   "solution": "HARRISON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ninth or twenty-third President of the U.S.A.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ninth or twenty-third President of the U.S.A.",
+       "at": 0,
+       "note": "a grandfather and grandson, William Henry and Benjamin, shared this surname and the office"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "General knowledge: a grandfather, William Henry, and a grandson, Benjamin, both held the office.",
+     "definitionFit": "The surname of William Henry, in office in 1841, and of the grandson Benjamin, 1889 to 1893."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -346,7 +846,41 @@
     "text": "This English poet is the anagram of another",
     "enumeration": "6"
    },
-   "solution": "ARNOLD"
+   "solution": "ARNOLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This English poet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "the anagram of",
+       "at": 21,
+       "note": "says outright that the letters are to be put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "another",
+       "at": 36,
+       "gives": "LANDOR",
+       "note": "another English poet: Walter Savage Landor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A literary curiosity: two English poets whose names share the same letters.",
+     "walkthrough": "The fodder is not printed: 'another' is a second English poet, Walter Savage LANDOR, and 'the anagram of' rearranges that name.",
+     "definitionFit": "Matthew, the Victorian writer of 'Dover Beach'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -357,10 +891,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "The right, place for the truck",
+    "text": "The right place for the truck",
     "enumeration": "8"
    },
-   "solution": "MASTHEAD"
+   "solution": "MASTHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The right place for the truck",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The right place for the truck",
+       "at": 0,
+       "note": "not a lorry: at sea a truck is the small wooden cap fixed at the very top of a ship's pole"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'truck' suggests a garage or a road, but a ship's truck is the wooden disc at the top of a mast, with holes for flag lines.",
+     "definitionFit": "A ship's truck is a wooden disc fitted at the topmost point that carries the sails."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "truck"
+    }
+   }
   },
   {
    "number": 23,
@@ -371,10 +932,38 @@
    },
    "length": 6,
    "clue": {
-    "text": "Clubman 'who goes the rounds",
+    "text": "Clubman who goes the rounds",
     "enumeration": "6"
    },
-   "solution": "GOLFER"
+   "solution": "GOLFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clubman who goes the rounds",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Clubman who goes the rounds",
+       "at": 0,
+       "note": "not a member of a gentlemen's club on patrol: the clubs are carried in a bag and the rounds are of eighteen holes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A member of a gentlemen's club makes a tour of inspection.",
+     "walkthrough": "'Clubman' suggests a member of a gentlemen's club; here the clubs are for hitting a ball and the rounds are played on a course.",
+     "definitionFit": "A player carries clubs and goes round a course of eighteen holes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Clubman"
+    }
+   }
   },
   {
    "number": 24,
@@ -401,7 +990,32 @@
     "text": "Just the opposite of 6",
     "enumeration": "5"
    },
-   "solution": "SORRY"
+   "solution": "SORRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just the opposite of 6",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Just the opposite of 6",
+       "at": 0,
+       "note": "solve 6 down first, then think of a word for feeling the reverse"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A cross-reference: 6 down is GLAD, so a word for the contrary feeling is wanted.",
+     "definitionFit": "Someone feeling regret is the reverse of pleased, the sense at 6 down."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -428,7 +1042,11 @@
     "text": "Responsible, under another name, for most of 31",
     "enumeration": "5"
    },
-   "solution": "NEGRO"
+   "solution": "NEGRO",
+   "annotationWithheld": {
+    "why": "'Responsible, under another name, for most of 31': no words define the answer; it depends on the racial slur inside 31 across, which is itself withheld.",
+    "clue": "Responsible, under another name, for most of 31"
+   }
   },
   {
    "number": 28,
@@ -441,7 +1059,7 @@
    "clue": {
     "text": "See 29"
    },
-   "solution": "RIPE"
+   "solution": "RIBE"
   },
   {
    "number": 29,
@@ -455,10 +1073,15 @@
     "text": "Change the colour of a clan by abuse",
     "enumeration": "8"
    },
+   "solution": "DIAT",
    "group": [
     "29-down",
     "28-down"
-   ]
+   ],
+   "annotationWithheld": {
+    "why": "'Change the colour of a clan by abuse': DYE A TRIBE said aloud gives the linked answer, but the clue has no homophone indicator.",
+    "clue": "Change the colour of a clan by abuse"
+   }
   },
   {
    "number": 30,
@@ -469,10 +1092,39 @@
    },
    "length": 7,
    "clue": {
-    "text": "'A dog, after decapitation, would naturally become a corpse",
+    "text": "A dog, after decapitation, would naturally become a corpse",
     "enumeration": "7"
    },
-   "solution": "MASTIFF"
+   "solution": "MASTIFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A dog",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "M A STIFF",
+     "parts": [
+      {
+       "words": "after decapitation, would naturally become a corpse",
+       "at": 7,
+       "note": "behead the dog, taking off its first letter, and what is left says a dead body, in slang"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grisly remark: cut off a dog's head and it dies.",
+     "walkthrough": "Work from the answer: 'after decapitation' removes its first letter, M, and leaves A STIFF, slang for a corpse.",
+     "definitionFit": "A large, powerful breed long kept as a guard animal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "decapitation"
+    }
+   }
   },
   {
    "number": 31,
@@ -486,7 +1138,11 @@
     "text": "Laugh from black men",
     "enumeration": "7"
    },
-   "solution": "SNIGGER"
+   "solution": "SNIGGER",
+   "annotationWithheld": {
+    "why": "'Laugh from black men': the answer is a racial slur in the plural with its last letter moved to the front, and no word signals the move ('from' is only a link).",
+    "clue": "Laugh from black men"
+   }
   },
   {
    "number": 32,
@@ -500,7 +1156,32 @@
     "text": "That of Odysseus lasted for years",
     "enumeration": "13"
    },
-   "solution": "PEREGRINATION"
+   "solution": "PEREGRINATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That of Odysseus lasted for years",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "That of Odysseus lasted for years",
+       "at": 0,
+       "note": "'that' is the hero's long wandering voyage home from Troy"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "General knowledge: Odysseus took ten years to get home from Troy, so 'That' is a long wandering journey.",
+     "definitionFit": "Odysseus wandered ten years on the voyage home from Troy, a long roaming journey."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
