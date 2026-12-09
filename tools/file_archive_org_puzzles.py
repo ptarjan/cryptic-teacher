@@ -3679,7 +3679,7 @@ def opening_numbers(boxes):
 def number_columns(starts, height):
     """[[(box, number), ...] per print column, left to right] of `starts` (opening_numbers): the x clusters (their left edges
     within a line's height of the cluster's last) holding STRAY_NUMBERED numbers or more, most of them (two thirds of the pairs, in
-    page order) higher than the one over them."""
+    page order) higher than the one over them and at most one pair falling (the restart of DOWN)."""
     near = height or 0
     clusters = []
     for item in sorted(starts, key=lambda s: s[0][0]):
@@ -3691,7 +3691,9 @@ def number_columns(starts, height):
     for c in clusters:
         c = sorted(c, key=lambda s: s[0][1])
         rising = sum(1 for a, b in zip(c, c[1:]) if b[1] > a[1])
-        if len(c) >= STRAY_NUMBERED and 3 * rising >= 2 * (len(c) - 1):
+        falling = sum(1 for a, b in zip(c, c[1:]) if b[1] < a[1])
+        # In clue order but for the one restart a column holds (ACROSS to DOWN): a table's figures fall as often as they rise.
+        if len(c) >= STRAY_NUMBERED and 3 * rising >= 2 * (len(c) - 1) and falling <= 1:
             out.append(c)
     return out
 
@@ -3707,6 +3709,10 @@ def sub_columns(rows, height=None):
         return [rows]
     slack = 0.25 * (height or 0)
     cuts = []
+    # The print left of the first column (the page's other print) is cut from it too, unless it is set across the cut.
+    first = min(w[0] for w, _ in cols[0]) - 1
+    if 3 * sum(1 for w in boxes if w[0] < first < w[2] - slack) <= len(cols[0]):
+        cuts.append(first)
     for k, c in enumerate(cols[1:], 1):
         cut = min(w[0] for w, _ in c) - 1
         # The column before is no print column apart when more than a third of its numbered lines reach over the cut (a box
@@ -41863,9 +41869,12 @@ def neighbour_words_dropped(old, now):
         if not ok or not gone:
             continue
         pool = {w for k, t in {**held_texts, **texts}.items() if k != lid for w in toks(t)}
+        # HALVES_DROPPED: the two halves of a word another clue holds whole ("war-" ending one print line, "ren" opening the next:
+        # the other clue's "warren") are taken out together, each on the other's word.
+        halves = {x for a, b in zip(gone, gone[1:]) if a + b in pool for x in (a, b)}
         # A function word, a figure or a fragment no word list knows goes with its run; each content word has to stand in another clue.
-        lost = content_words(" ".join(gone))
-        if not lost or not lost <= pool:
+        lost = content_words(" ".join(g for g in gone if g not in halves))
+        if not (lost or halves) or not lost <= pool:
             continue
         cells = sum((entries.get(g) or {}).get("length") or 0 for g in (e.get("group") or [lid]) if g in entries) or e.get("length")
         others = {k: t for k, t in texts.items() if k != lid}
