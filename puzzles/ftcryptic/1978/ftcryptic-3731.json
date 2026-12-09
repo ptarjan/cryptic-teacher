@@ -15,8 +15,56 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
+  "printed": {
+   "1-across": "PLAYPEN",
+   "1-down": "PASSING",
+   "2-down": "ANATOMIST",
+   "3-down": "PANIC",
+   "4-down": "NEWYORKER",
+   "5-down": "GILTS",
+   "6-down": "OVERDRIVE",
+   "8-down": "REPLETE",
+   "9-across": "SPAIN",
+   "10-across": "WALKERCUP",
+   "11-across": "IRONCROSS",
+   "12-across": "DODGE",
+   "13-across": "GRIND",
+   "14-down": "DROPPEDON",
+   "15-across": "KITTIWAKE",
+   "16-down": "TIPANDRUN",
+   "17-down": "ASIAMINOR",
+   "18-across": "FITTODROP",
+   "18-down": "FLAPPER",
+   "21-across": "ADDUP",
+   "22-down": "DAUNT",
+   "23-across": "CONFORMER",
+   "23-down": "CURSE",
+   "24-down": "OCTET",
+   "25-across": "PLUNDERER",
+   "26-across": "TONGA",
+   "27-across": "RETINUE",
+   "28-across": "NATURAL"
+  },
+  "looked": {
+   "5-across": {
+    "answer": "GROWLER",
+    "sure": 97,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "AIRMAIL",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,7 +84,11 @@
      }
     ]
    },
-   "solution": "PLAYPEN"
+   "solution": "PLAYPEN",
+   "annotationWithheld": {
+    "why": "Clue as held is \"Dram writer found 111 children'\": PLAY (drama) + PEN (writer) is clear, but the definition is cut short after \"children'\" and no scan gives the rest",
+    "clue": "Dram writer found 111 children'"
+   }
   },
   {
    "number": 1,
@@ -50,7 +102,28 @@
     "text": "Temporary aspect of football",
     "enumeration": "7"
    },
-   "solution": "PASSING"
+   "solution": "PASSING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Temporary",
+      "at": 0,
+      "meaning": "not lasting, like a brief fancy"
+     },
+     {
+      "text": "aspect of football",
+      "at": 10,
+      "meaning": "the skill of kicking the ball to a team-mate"
+     }
+    ],
+    "explanation": {
+     "surface": "A short-lived feature of the game of football.",
+     "definitionFit": "A passing phase does not last, and passing the ball to a team-mate is part of football."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -64,7 +137,47 @@
     "text": "A nuclear scientist needs an analyst",
     "enumeration": "9"
    },
-   "solution": "ANATOMIST"
+   "solution": "ANATOMIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "analyst",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "needs",
+       "at": 20,
+       "note": "needing something means having it alongside, so the pieces are set together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an",
+       "at": 26,
+       "gives": "AN"
+      },
+      {
+       "words": "A nuclear scientist",
+       "at": 0,
+       "gives": "ATOMIST",
+       "note": "an atomist studies atoms"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A physicist requires someone to examine the data, or perhaps a therapist.",
+     "walkthrough": "'Needs' joins the pieces, with AN going first. 'An analyst' looks like one phrase, but AN belongs to the wordplay.",
+     "definitionFit": "An anatomist dissects things to examine their structure, so is an analyst in the figurative sense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "an"
+    }
+   }
   },
   {
    "number": 3,
@@ -78,7 +191,39 @@
     "text": "Fright concealed by grandpa nicely",
     "enumeration": "5"
    },
-   "solution": "PANIC"
+   "solution": "PANIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fright",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "concealed by",
+       "at": 7,
+       "note": "something concealed is kept inside, so look within the neighbouring letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "grandpa nicely",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old man does a good job of covering up his fear.",
+     "walkthrough": "'Concealed by' points to the run of letters crossing the two words: grandPA NICely.",
+     "definitionFit": "Sudden overwhelming fear is panic, a fright that stops clear thinking."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -98,7 +243,48 @@
      }
     ]
    },
-   "solution": "NEWYORKER"
+   "solution": "NEWYORKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Paper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 12,
+       "note": "in a down entry, one piece on another sits above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "novel",
+       "at": 6,
+       "gives": "NEW",
+       "note": "as an adjective, novel means new"
+      },
+      {
+       "words": "difficult delivery at Lords",
+       "at": 15,
+       "gives": "YORKER",
+       "note": "Lord's is a London cricket ground; a yorker is a ball bowled to land at the batter's feet, hard to play"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cheap novel tells of a hard birth in the House of Lords.",
+     "walkthrough": "'Novel' is an adjective, and Lord's is the London cricket ground, where a yorker is a ball pitched at the batter's feet. 'On' puts NEW above it.",
+     "definitionFit": "The New Yorker is an American weekly magazine, loosely called a paper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "delivery"
+    }
+   }
   },
   {
    "number": 5,
@@ -111,6 +297,28 @@
    "clue": {
     "text": "Complainant in cab",
     "enumeration": "7"
+   },
+   "solution": "GROWLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Complainant",
+      "at": 0,
+      "meaning": "someone who grumbles in a low, angry voice"
+     },
+     {
+      "text": "cab",
+      "at": 15,
+      "meaning": "the nickname of a four-wheeled horse-drawn cab of Victorian London"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The cab is a Victorian one: a four-wheeled horse-drawn carriage, nicknamed for the noise it made on the streets.",
+     "definitionFit": "To growl is to grumble, so a growler is one who moans; it was also slang for a four-wheeled hackney carriage."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -122,10 +330,34 @@
    },
    "length": 5,
    "clue": {
-    "text": "Beastly youngsters' trustee stuck",
+    "text": "Beastly youngsters' trustee stock",
     "enumeration": "5"
    },
-   "solution": "GILTS"
+   "solution": "GILTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beastly youngsters'",
+      "at": 0,
+      "meaning": "young animals: here, young female pigs"
+     },
+     {
+      "text": "trustee stock",
+      "at": 20,
+      "meaning": "safe British government bonds, which trustees could lawfully invest in"
+     }
+    ],
+    "explanation": {
+     "surface": "Shares are held in trust for some horrid children.",
+     "walkthrough": "'Beastly' is literal: the youngsters are animals, young sows. Trustee stock was safe British government bonds that trustees were allowed to buy.",
+     "definitionFit": "Gilts are young sows, and also British government bonds, which counted as safe investments for trustees."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Beastly"
+    }
+   }
   },
   {
    "number": 6,
@@ -139,7 +371,11 @@
     "text": "Super gear finished determination with determination",
     "enumeration": "9"
    },
-   "solution": "OVERDRIVE"
+   "solution": "OVERDRIVE",
+   "annotationWithheld": {
+    "why": "Clue as held is \"Super gear finished determination with determination\": OVER (finished) + DRIVE (determination) is clear, but the first 'determination' is a stray repeat that does no job, and no scan shows the printed wording",
+    "clue": "Super gear finished determination with determination"
+   }
   },
   {
    "number": 7,
@@ -152,6 +388,58 @@
    "clue": {
     "text": "Month a student upset fortified drink",
     "enumeration": "5"
+   },
+   "solution": "LACED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fortified drink",
+      "at": 22,
+      "note": "the clue's noun phrase stands for the adjective describing such a drink"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 16,
+       "note": "in a down entry, something upset is turned to run upwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Month",
+         "at": 0,
+         "gives": "DEC",
+         "note": "Dec. is short for December"
+        },
+        {
+         "words": "a",
+         "at": 6
+        },
+        {
+         "words": "student",
+         "at": 8,
+         "gives": "L",
+         "note": "L stands for learner, as on British learner drivers' plates"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "For a whole month a student has been made ill by strong wine.",
+     "walkthrough": "'Upset' turns the whole of DEC + A + L upwards.",
+     "definitionFit": "Drink that has had spirits added to strengthen it is described as laced."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -166,7 +454,47 @@
     "text": "Salesman with permit oriental filled up",
     "enumeration": "7"
    },
-   "solution": "DEPLETE"
+   "solution": "REPLETE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "filled up",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Salesman",
+       "at": 0,
+       "gives": "REP",
+       "note": "rep is short for sales representative"
+      },
+      {
+       "words": "permit",
+       "at": 14,
+       "gives": "LET",
+       "note": "to permit is to let"
+      },
+      {
+       "words": "oriental",
+       "at": 21,
+       "gives": "E",
+       "note": "oriental means eastern, abbreviated to E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A licensed trader from the Far East has eaten well.",
+     "walkthrough": "'Permit' looks like a noun, a licence, but it is the verb.",
+     "definitionFit": "Someone replete is full, especially after a large meal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "permit"
+    }
+   }
   },
   {
    "number": 9,
@@ -180,7 +508,39 @@
     "text": "Health resort in country",
     "enumeration": "5"
    },
-   "solution": "SPAIN"
+   "solution": "SPAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "country",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Health resort",
+       "at": 0,
+       "gives": "SPA",
+       "note": "a spa is a place people visit to take the waters"
+      },
+      {
+       "words": "in",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A place to take a cure out in the countryside.",
+     "walkthrough": "'In' looks like a joining word or a container signal, but it supplies two letters as written.",
+     "definitionFit": "Spain is a European nation, named here only by its category."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 10,
@@ -191,7 +551,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "International contest, of course, seems pedestrian alar",
+    "text": "International contest, of course, seems pedestrian affair",
     "enumeration": "6,3",
     "separators": [
      {
@@ -200,7 +560,34 @@
      }
     ]
    },
-   "solution": "WALKERCUP"
+   "solution": "WALKERCUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "International contest, of course, seems pedestrian affair",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "International contest, of course, seems pedestrian affair",
+       "at": 0,
+       "note": "'of course' points to a golf course, and the trophy's name sounds as if it were for people on foot"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Of course' is a golf course, and a pedestrian goes on foot. The trophy is contested by amateur golfers of the USA against Britain and Ireland.",
+     "definitionFit": "The Walker Cup is a golf match between American and British and Irish amateurs, and a walker is a pedestrian."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 11,
@@ -220,7 +607,41 @@
      }
     ]
    },
-   "solution": "IRONCROSS"
+   "solution": "IRONCROSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "decoration",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Club",
+       "at": 0,
+       "gives": "IRON",
+       "note": "an iron is a type of golf club"
+      },
+      {
+       "words": "annoyed",
+       "at": 5,
+       "gives": "CROSS",
+       "note": "someone annoyed is cross"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The members of a club dislike how it has been decorated.",
+     "walkthrough": "The club is for golf, and the decoration is a medal.",
+     "definitionFit": "The Iron Cross was a German military medal, and a medal is called a decoration."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "decoration"
+    }
+   }
   },
   {
    "number": 12,
@@ -234,7 +655,30 @@
     "text": "Stratagem followed by city in US.",
     "enumeration": "5"
    },
-   "solution": "DODGE"
+   "solution": "DODGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stratagem",
+      "at": 0,
+      "meaning": "a crafty trick, such as one for avoiding tax"
+     },
+     {
+      "text": "followed by city in US",
+      "at": 10,
+      "meaning": "put the word City after this and you have a famous Wild West town in Kansas"
+     }
+    ],
+    "explanation": {
+     "surface": "An American city adopts a cunning plan.",
+     "walkthrough": "'Followed by city' is literal: add the word City and you get the Kansas cowboy town.",
+     "definitionFit": "A dodge is a cunning trick, and Dodge City is a Kansas town famous from Westerns."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "followed"
+    }
+   }
   },
   {
    "number": 13,
@@ -248,7 +692,51 @@
     "text": "Amused expression democratic leader brings to boring work",
     "enumeration": "5"
    },
-   "solution": "GRIND"
+   "solution": "GRIND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "boring work",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Amused expression",
+       "at": 0,
+       "gives": "GRIN",
+       "note": "a grin is a broad smile"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 29,
+         "note": "a leader comes at the front, so only the opening letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "democratic",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A party chief smiles while getting through dull duties.",
+     "walkthrough": "'Democratic leader' looks like a politician, but 'leader' picks the first letter, D.",
+     "definitionFit": "Dull, laborious toil is called a grind, as in the daily grind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leader"
+    }
+   }
   },
   {
    "number": 14,
@@ -268,7 +756,48 @@
      }
     ]
    },
-   "solution": "DROPPEDON"
+   "solution": "DROPPEDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "reprimanded",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "when over",
+       "at": 9,
+       "note": "in a down entry, one piece over another sits above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Left out",
+       "at": 0,
+       "gives": "DROPPED",
+       "note": "a player left out of a team has been dropped"
+      },
+      {
+       "words": "willing",
+       "at": 19,
+       "gives": "ON",
+       "note": "someone willing to join in says they are on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone too eager for a telling-off is excluded.",
+     "walkthrough": "The hyphen in 'over-willing' misleads: 'when over' sets DROPPED above ON in this down entry.",
+     "definitionFit": "To be dropped on is an informal British phrase for being scolded or pounced upon for a fault."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over-willing"
+    }
+   }
   },
   {
    "number": 15,
@@ -279,10 +808,56 @@
    },
    "length": 9,
    "clue": {
-    "text": "Bird for cut to rouse they say",
+    "text": "Bird for cat to rouse they say",
     "enumeration": "9"
    },
-   "solution": "KITTIWAKE"
+   "solution": "KITTIWAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "KITTI",
+       "indicators": [
+        {
+         "text": "they say",
+         "at": 22,
+         "note": "what people say is heard, so go by the sound and not the spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cat",
+         "at": 9,
+         "gives": "KITTY",
+         "note": "kitty is a pet name for a cat"
+        }
+       ]
+      },
+      {
+       "words": "rouse",
+       "at": 16,
+       "gives": "WAKE",
+       "note": "to rouse someone is to wake them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird is said to be one that a cat might disturb.",
+     "walkthrough": "'They say' touches only the cat's pet name, whose final Y sound is spelt another way; the rest is taken as written.",
+     "definitionFit": "The kittiwake is a small gull that nests on sea cliffs."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -306,7 +881,34 @@
      }
     ]
    },
-   "solution": "TIPANDRUN"
+   "solution": "TIPANDRUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You can't say this raid isn't cricket",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You can't say this raid isn't cricket",
+       "at": 0,
+       "note": "'isn't cricket' usually means unfair, but this kind of hasty attack shares its name with a real form of the game"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Isn't cricket' is a British way of saying unfair. The quick hit-and-flee air raid shares its name with a form of cricket where every hit must be followed by a dash.",
+     "definitionFit": "Tip and run is an informal cricket game, and a tip-and-run raid is a quick attack followed by escape."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cricket"
+    }
+   }
   },
   {
    "number": 17,
@@ -326,7 +928,60 @@
      }
     ]
    },
-   "solution": "ASIAMINOR"
+   "solution": "ASIAMINOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "region",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 17,
+       "note": "in a down entry, one piece on another sits above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Like",
+       "at": 0,
+       "gives": "AS",
+       "note": "as and like both make comparisons"
+      },
+      {
+       "words": "one",
+       "at": 5,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "article",
+       "at": 9,
+       "gives": "A",
+       "note": "A is the indefinite article"
+      },
+      {
+       "words": "less important",
+       "at": 20,
+       "gives": "MINOR",
+       "note": "a minor matter is a less important one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Enjoy a newspaper piece about a place that matters less.",
+     "walkthrough": "'Like' is not a verb here, and the article is a grammatical one. 'On' places ASIA above MINOR.",
+     "definitionFit": "Asia Minor is the peninsula that makes up most of modern Turkey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   },
   {
    "number": 18,
@@ -350,7 +1005,30 @@
      }
     ]
    },
-   "solution": "FITTODROP"
+   "solution": "FITTODROP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "After training a paratrooper is",
+      "at": 0,
+      "meaning": "a trained paratrooper is in good shape and qualified to jump from a plane"
+     },
+     {
+      "text": "exhausted",
+      "at": 32,
+      "meaning": "so tired that you might collapse"
+     }
+    ],
+    "explanation": {
+     "surface": "Military exercises leave a soldier worn out.",
+     "walkthrough": "The first part takes the phrase literally: a trained paratrooper is in shape to jump out of an aircraft.",
+     "definitionFit": "Someone fit to drop is ready to collapse with tiredness; a trained parachutist is literally fit to descend."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 18,
@@ -364,7 +1042,34 @@
     "text": "Girl in flight quickly losing her cool",
     "enumeration": "7"
    },
-   "solution": "FLAPPER"
+   "solution": "FLAPPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl in flight quickly losing her cool",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Girl in flight quickly losing her cool",
+       "at": 0,
+       "note": "a 1920s girl, whose name suggests both beating wings and getting into a panic"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The 1920s fashionable girl's name suggests a bird's wings beating in flight, and someone who soon gets into a fluster.",
+     "definitionFit": "A flapper was a lively young woman of the 1920s; to flap is to beat wings, or to lose composure."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flight"
+    }
+   }
   },
   {
    "number": 19,
@@ -375,8 +1080,50 @@
    },
    "length": 5,
    "clue": {
-    "text": "Heath has U.S. morning of",
+    "text": "Heath has U.S. morning off",
     "enumeration": "5"
+   },
+   "solution": "ERICA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heath",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "off",
+       "at": 23,
+       "note": "when something is off it has been taken away, so letters are removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "U.S.",
+       "at": 10,
+       "gives": "AMERICA",
+       "note": "the U.S. is commonly called America"
+      },
+      {
+       "words": "morning",
+       "at": 15,
+       "gives": "AM",
+       "note": "a.m. marks times in the morning"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Edward Heath, the British prime minister, takes a morning's break in the United States.",
+     "walkthrough": "Heath suggests Edward Heath, the 1970s British prime minister, but it is the plant. 'Off' removes AM from AMERICA.",
+     "definitionFit": "Erica is the botanical name of the heath plants, relatives of heather."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Heath"
+    }
    }
   },
   {
@@ -396,6 +1143,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "AIRMAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fly posting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fly posting",
+       "at": 0,
+       "note": "not sticking up illegal posters, but sending letters by plane"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Fly-posting is the British term for putting up posters illegally; here the posting is of letters, and they fly.",
+     "definitionFit": "Airmail is post that travels by plane, so it is posting that flies."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "posting"
+    }
    }
   },
   {
@@ -416,7 +1191,45 @@
      }
     ]
    },
-   "solution": "ADDUP"
+   "solution": "ADDUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Count",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 13
+      },
+      {
+       "words": "divine",
+       "at": 15,
+       "gives": "DD",
+       "note": "DD is Doctor of Divinity, so it stands for a clergyman, or divine"
+      },
+      {
+       "words": "In a superior position",
+       "at": 22,
+       "gives": "UP",
+       "note": "someone higher than others is up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nobleman arrives with a clergyman of high rank.",
+     "walkthrough": "The count is no nobleman: it is a verb. 'Divine' is a noun, a clergyman.",
+     "definitionFit": "To count a set of figures is to total them, or add them up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Count"
+    }
+   }
   },
   {
    "number": 22,
@@ -430,7 +1243,41 @@
     "text": "Put off by key relative",
     "enumeration": "5"
    },
-   "solution": "DAUNT"
+   "solution": "DAUNT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "key",
+       "at": 11,
+       "gives": "D",
+       "note": "D is one of the musical keys"
+      },
+      {
+       "words": "relative",
+       "at": 15,
+       "gives": "AUNT",
+       "note": "an aunt is a member of the family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has been discouraged by an important family member.",
+     "walkthrough": "'Key' looks like an adjective, important, but it is a musical key.",
+     "definitionFit": "To daunt people is to discourage them, or put them off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "key"
+    }
+   }
   },
   {
    "number": 23,
@@ -444,7 +1291,41 @@
     "text": "Study previous yes man",
     "enumeration": "9"
    },
-   "solution": "CONFORMED"
+   "solution": "CONFORMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "yes man",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Study",
+       "at": 0,
+       "gives": "CON",
+       "note": "to con is an old verb meaning to study"
+      },
+      {
+       "words": "previous",
+       "at": 6,
+       "gives": "FORMER",
+       "note": "previous means former, as in a former job"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Look into the record of the last person who agreed with everything.",
+     "walkthrough": "CON for 'study' is an old verb, now seen mostly in crosswords.",
+     "definitionFit": "Someone who always goes along with others, agreeing with authority, is a conformer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Study"
+    }
+   }
   },
   {
    "number": 23,
@@ -458,7 +1339,61 @@
     "text": "Chinese leader sure to break oath",
     "enumeration": "5"
    },
-   "solution": "CURSE"
+   "solution": "CURSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "oath",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 8,
+         "note": "a leader comes at the front, so only the opening letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Chinese",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to break",
+         "at": 20,
+         "note": "to break something is to smash it up, so the letters fall in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sure",
+         "at": 15
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The ruler in Beijing is bound to go back on a promise.",
+     "walkthrough": "'Leader' picks C, and 'to break' rearranges SURE into URSE. The oath is bad language, not a promise.",
+     "definitionFit": "An oath can be a swear word, which is a curse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "oath"
+    }
+   }
   },
   {
    "number": 24,
@@ -472,7 +1407,53 @@
     "text": "Month note turns up in composition",
     "enumeration": "5"
    },
-   "solution": "OCTET"
+   "solution": "OCTET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "composition",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Month",
+       "at": 0,
+       "gives": "OCT",
+       "note": "Oct. is short for October"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns up",
+         "at": 11,
+         "note": "in a down entry, something that turns up is read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "note",
+         "at": 6,
+         "gives": "TE",
+         "note": "te is a note of the sol-fa scale"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monthly memo is discovered inside an essay.",
+     "walkthrough": "'Turns up' reads TE upwards as ET. The composition is musical, not an essay.",
+     "definitionFit": "An octet is a piece of music for eight performers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "composition"
+    }
+   }
   },
   {
    "number": 25,
@@ -486,7 +1467,33 @@
     "text": "He steals sacks",
     "enumeration": "9"
    },
-   "solution": "PLUNDERER"
+   "solution": "PLUNDERER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He steals sacks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He steals sacks",
+       "at": 0,
+       "note": "'sacks' looks like bags being stolen, but to sack a town is to loot it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Sacks' reads as bags, the thief's haul, but it is also a verb: to sack a city is to loot it.",
+     "definitionFit": "A plunderer robs and loots, which is what sacking a captured town means."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sacks"
+    }
+   }
   },
   {
    "number": 26,
@@ -500,7 +1507,55 @@
     "text": "Times leader on Georgia is in the cart in the east",
     "enumeration": "5"
    },
-   "solution": "TONGA"
+   "solution": "TONGA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cart in the east",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 6,
+         "note": "a leader comes at the front, so only the opening letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Times",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "on",
+       "at": 13
+      },
+      {
+       "words": "Georgia",
+       "at": 16,
+       "gives": "GA",
+       "note": "GA is the abbreviation for the US state of Georgia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper editorial about Georgia has landed in trouble.",
+     "walkthrough": "A Times leader is a newspaper editorial, but 'leader' picks the first letter, T. The definition is a vehicle, not the Pacific kingdom.",
+     "definitionFit": "A tonga is a light two-wheeled horse-drawn carriage used in India."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leader"
+    }
+   }
   },
   {
    "number": 27,
@@ -514,7 +1569,40 @@
     "text": "Train To reunite stranger",
     "enumeration": "7"
    },
-   "solution": "RETINUE"
+   "solution": "RETINUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Train",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "stranger",
+       "at": 17,
+       "note": "stranger means odder, so the letters take up an unusual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "reunite",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A railway journey brings someone unknown back together with others.",
+     "walkthrough": "'Stranger' looks like a person but is the comparative of 'strange'. The train is a body of followers.",
+     "definitionFit": "A train can be a group of attendants following an important person, which is a retinue."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Train"
+    }
+   }
   },
   {
    "number": 28,
@@ -528,7 +1616,30 @@
     "text": "Not affected by an idiot",
     "enumeration": "7"
    },
-   "solution": "NATURAL"
+   "solution": "NATURAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not affected",
+      "at": 0,
+      "meaning": "free of pretence or artificial manners"
+     },
+     {
+      "text": "an idiot",
+      "at": 16,
+      "meaning": "an old word for a person born with low intelligence"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody stays untroubled by a fool.",
+     "walkthrough": "'Affected' means putting on airs, not influenced. The idiot sense is archaic, found in Shakespeare.",
+     "definitionFit": "Natural behaviour is free of pretence, and a natural was an old word for a simpleton."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "affected"
+    }
+   }
   }
  ]
 }
