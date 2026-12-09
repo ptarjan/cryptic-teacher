@@ -10023,6 +10023,9 @@ def gale_clue_dated_titled(d, found):
 #: CITED_TITLE: the stamp of a scan (scan_anywhere's) of a Gale page of a CITED paper no title was read on, looked over by cited_titled
 #: (titled by it or not): its CITED_TITLE rescan is done.
 CITED_READ = "citedRead"
+#: The stamp of a scan cited_titled made once a block another series' title heads was left out of its title boxes (other_headed): a
+#: Gale page that prints the Polymath beside the cryptic stood titled by the Polymath's own block, filed as the cryptic's number.
+CITED_SERIES = "citedSeries"
 #: BRACKET_TITLE: the stamp of a scan looked over by cited_titled once the number the filed puzzles either side count to (gale_citation.bracketed)
 #: could title a page of any Gale paper; a scan stamped CITED_READ alone is scanned again when that rule numbers it (bracket_stale).
 BRACKET_READ = "bracketRead"
@@ -10039,6 +10042,16 @@ CITED_FIGURES_LIKE = 0.75
 CITED_TITLE_WORDS = re.compile(r"cr[o0]ss\s?w[o0]rd|puzz", re.IGNORECASE)
 CITED_TITLE_NUMBER = re.compile(r"n[o0x]\W{0,3}\s*([\dTIlSO][\dTIlSO,.\s]{1,7}[\dTIlSO])", re.IGNORECASE)
 CITED_NOT_TITLE = re.compile(r"solution|yesterday|quick|concise|winners|prize\W{0,3}comp", re.IGNORECASE)
+#: A title with no "No" before its figures, the FT Saturday's "CROSSWORD 13,O31 SET BY MUDD" (an O for a nought, the words run
+#: together at times): the figures stand between the title word and "set by", so a winners' list line ("Crossword 13,019: M Baylor")
+#: and a prize form's ("marked Crossword 13,031 on the envelope") are none.
+CITED_TITLE_BARE = re.compile(r"cr[o0]ss\s?w[o0]rd\W{0,3}\s*([\dTIlSO][\dTIlSO,.\s]{1,7}[\dTIlSO])\s*set\s*by", re.IGNORECASE)
+#: The title of a puzzle of another series that shares the page ("POLYMATH 493 SET BY FALCON" beside "CROSSWORD 13,031 SET BY MUDD",
+#: every FT Saturday 2005-10): the name, its number and "set by". The block that title heads is that series' puzzle, never the
+#: cited one's (other_series_titles, other_headed, other_series_grid).
+OTHER_SERIES_TITLE = re.compile(r"\b(polymath)\W{0,3}[\dTIlSO,.]{1,6}\s*set\s*by", re.IGNORECASE)
+#: A figure's look-alikes in a heading's number, read as the figures they stand for.
+FIGURE_LIKE = str.maketrans("OoIlS", "00115")
 #: {edition dir: (number, has_grid)}: Gale's citation of the page (gale_citation.of_rows), read once.
 _CITED_PAGES = {}
 
@@ -10160,8 +10173,60 @@ def cited_placed(n, day, held, paper):
 
 def cited_figures_agree(digits, number):
     """Whether a heading's `digits` read as cited `number`'s figures, loosely (CITED_FIGURES_LIKE)."""
-    digits = re.sub(r"\D", "", digits or "")
+    digits = re.sub(r"\D", "", (digits or "").translate(FIGURE_LIKE))
     return len(digits) >= 2 and SequenceMatcher(None, digits, str(number)).ratio() >= CITED_FIGURES_LIKE
+
+
+def other_series_titles(reads):
+    """[(box, name)] of each line of the cached whole-page `reads` that is the title of another series' puzzle (OTHER_SERIES_TITLE): a
+    page that prints two crosswords (the FT Saturday's Polymath left of the cryptic) holds the one's title over its own block."""
+    out = []
+    for words in reads:
+        for ws in printed_lines(words):
+            m = OTHER_SERIES_TITLE.search(" ".join(w[4] for w in ws))
+            if m:
+                out.append((box_of(ws), m.group(1).lower()))
+    return out
+
+
+def box_gap(a, b):
+    """How far apart boxes `a` and `b` stand (0 where they meet)."""
+    return math.hypot(max(a[0] - b[2], b[0] - a[2], 0), max(a[1] - b[3], b[1] - a[3], 0))
+
+
+def other_headed(blocks, titles, bands_of):
+    """{block: name} of the lattice `blocks` another series' title heads: each of `titles` ([(box, name)], other_series_titles) heads
+    the one block it stands in a title band of (`bands_of(block)`) that is nearest to it, none where it stands in no block's bands."""
+    out = {}
+    for box, name in titles:
+        near = [(box_gap(box, tuple(g)), tuple(g)) for g in blocks if any(box_within(box, band) for band in bands_of(g))]
+        if near:
+            out[min(near)[1]] = name
+    return out
+
+
+#: {(edition dir, leaf): [(box, name)]} of other_series_titles of that page's cached reads, read once a process.
+_OTHER_TITLES = {}
+
+
+def other_series_grid(d, leaf, img, gbox):
+    """The name of the other series (OTHER_SERIES_TITLE) whose title heads the lattice block grid `gbox` of leaf `leaf` of Gale edition
+    directory `d` lies on (over half of each side in it), else None: that grid is not the series' puzzle's. Only a Gale page whose cached
+    whole-page reads hold such a title is looked at, the block found from the page's rules (lattice_blocks) as cited_box finds them."""
+    if not str(Path(d).parent.name).startswith("Gale"):
+        return None
+    key = (str(d), leaf)
+    if key not in _OTHER_TITLES:
+        _OTHER_TITLES[key] = other_series_titles(gale_page_reads(d, leaf))
+    titles = _OTHER_TITLES[key]
+    if not titles:
+        return None
+    heights = paper_of(d).title_heights
+    for g, name in other_headed(lattice_blocks(img), titles, lambda b: title_bands(img, b, True, heights)).items():
+        if min(gbox[2], g[2]) - max(gbox[0], g[0]) > 0.5 * (gbox[2] - gbox[0]) \
+                and min(gbox[3], g[3]) - max(gbox[1], g[1]) > 0.5 * (gbox[3] - gbox[1]):
+            return name
+    return None
 
 
 def cited_headings(lines, number):
@@ -10178,7 +10243,7 @@ def cited_headings(lines, number):
         text = " ".join(w[4] for w in ws)
         if not CITED_TITLE_WORDS.search(text) or CITED_NOT_TITLE.search(text) or len(text) > 80:
             continue
-        m = CITED_TITLE_NUMBER.search(text)
+        m = CITED_TITLE_BARE.search(text) or CITED_TITLE_NUMBER.search(text)
         figures = clue_text.number_figures(m.group(1)) if m else ""
         out.append((box_of(ws), "title", bool(figures) and cited_figures_agree(figures, number)))
     return out
@@ -10211,7 +10276,11 @@ def cited_box(d, leaf, number, paper, early=False):
             if agrees:
                 return box, f"the {kind} heading its cited number's figures agree with"
     img = page(d, leaf)
+    # OTHER_SERIES_TITLE: a block another series' title heads is that puzzle's (the FT Saturday's Polymath, 17x17 general
+    # knowledge, beside the cryptic): never the cited number's, whatever ACROSS heading stands beside it.
     blocks = lattice_blocks(img)
+    heads = other_headed(blocks, other_series_titles(reads), lambda g: title_bands(img, g, True, paper.title_heights))
+    blocks = [g for g in blocks if tuple(g) not in heads]
     if not blocks:
         return None, None
     key = f"{d.parent.name}_{d.name}_{leaf}"
@@ -10259,8 +10328,8 @@ def cited_titled(d, found, early=False):
         leaves = sorted({p["leaf"] for p in json.loads((d / "pages.json").read_text()).get("crossword_pages", ())
                          if (d / f"leaf_{p['leaf']:04d}.jpg").exists()})
     except (OSError, ValueError, KeyError, TypeError):
-        return {**found, CITED_READ: True, BRACKET_READ: True}  # looked over: no second rescan (cited_stale, bracket_stale)
-    stamped = {**found, CITED_READ: True, BRACKET_READ: True}
+        return {**found, CITED_READ: True, BRACKET_READ: True, CITED_SERIES: True}  # looked over: no second rescan (cited_stale, bracket_stale)
+    stamped = {**found, CITED_READ: True, BRACKET_READ: True, CITED_SERIES: True}
     number, how = cited_settled(d, day, paper)
     if number is None:
         return found if early else stamped
@@ -23121,6 +23190,11 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
             gbox, side, backsolve = touched, "below", True
             verdict["gridBox"] = "touching its title"
         gw, gh = gbox[2] - gbox[0], gbox[3] - gbox[1]
+    # OTHER_SERIES_TITLE: a grid another series' title heads (the FT Saturday's Polymath, 17x17 general knowledge, stands left of the
+    # cryptic and took its number) is that series' puzzle, not this one's: refused, so no reading of it is filed or held.
+    other = other_series_grid(d, leaf, img, gbox)
+    if other:
+        return refuse(verdict, "not-a-grid", f"the grid is the {other.title()}'s, its title heads it, not this series' puzzle"), None
     key = f"{d.name}_{n}"
     third = (paper.third, third_top(img, gbox, paper.third)) if paper.third else None
     if third:

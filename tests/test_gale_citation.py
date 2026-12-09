@@ -5,6 +5,7 @@
 """
 import datetime
 import sys
+import types
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
@@ -165,6 +166,32 @@ check("cited solutions held", fa.cited_sols_stale({**crow, "scan": {**crow["scan
 check("cited solutions answers laid", fa.cited_sols_stale({**crow, "verdicts": [{"answers": 18}]}), False)
 check("cited solutions read, none laid", fa.cited_sols_stale({**crow, "verdicts": [{"number": 10489}]}), True)
 check("cited solutions not cited-titled", fa.cited_sols_stale({**crow, "scan": {"puzzles": [{"number": 1, "titleReadBy": ["ch"]}], "solutions": []}}), False)
+
+# --- the FT Saturday's page prints the Polymath beside the cryptic: its title heads its own block, never the cited number's ---
+check("bare title agrees", fa.cited_headings([[(100, 100, 400, 130, "CROSSWORD 13,O31 SET BY MUDD")]], 13031), [((100, 100, 400, 130), "title", True)])
+check("bare title, words run together", [a for _, _, a in fa.cited_headings([[(100, 100, 400, 130, "CROSSWORD13,O6O SET BYCINCINNUS")]], 13060)], [True])
+check("winners line is no title", [a for _, _, a in fa.cited_headings([[(100, 100, 400, 130, "Crossword 13,019: M Baylor")]], 13031)], [False])
+check("prize form line is no title", [a for _, _, a in fa.cited_headings([[(100, 100, 500, 130, "marked Crossword 13,031 on the enve-")]], 13031)], [False])
+check("another number's title does not agree", [a for _, _, a in fa.cited_headings([[(100, 100, 400, 130, "CROSSWORD 13,082 SET BY MUDD")]], 13031)], [False])
+polymath = [(255, 2695, 910, 2736, "POLYMATH493 SET BY FALCON")]
+check("polymath title", fa.other_series_titles([polymath, [(2109, 2687, 2821, 2739, "CROSSWORD 13,O31 SET BY MUDD")]]),
+      [((255, 2695, 910, 2736), "polymath")])
+check("polymath winners are no title", fa.other_series_titles([[(250, 4936, 780, 4980, "Polymath 491: L. Menzel, Karlsruhe. Germany")]]), [])
+page = types.SimpleNamespace(width=3379, height=5217)
+mine, theirs = (2524, 2784, 3198, 3450), (613, 2785, 1333, 3505)
+check("the block under its title is the polymath's",
+      fa.other_headed([theirs, mine], fa.other_series_titles([polymath]), lambda g: fa.title_bands(page, g, True, 1)), {theirs: "polymath"})
+check("no block under the title, none is", fa.other_headed([mine], fa.other_series_titles([polymath]), lambda g: fa.title_bands(page, g, True, 1)), {})
+import importlib.util
+spec = importlib.util.spec_from_file_location("polymath_page", Path(__file__).resolve().parent.parent / "tools" / "reasons" / "20261231_2359_polymath_page.py")
+reason = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(reason)
+prow = {"edition": "GaleFT2009UKEnglish/2009-03-21", "inputs": "x", "readAt": "2000-01-01T00:00:00+00:00", "scanKey": "k",
+        "scan": {"puzzles": [{"number": 13031, "titleReadBy": ["cited"]}], "solutions": []}}
+check("polymath page due", reason.due(prow), True)
+check("polymath page not an edition of the list", reason.due({**prow, "edition": "GaleFT2009UKEnglish/2009-03-28"}), False)
+check("polymath page read since", reason.due({**prow, "readAt": "2999-01-01T00:00:00+00:00"}), False)
+check("polymath scan stamped", reason.rescan({**prow, "scan": {**prow["scan"], fa.CITED_SERIES: True}}), False)
 
 print(f"gale citation check FAILED: {BAD}" if BAD else "gale citation check: all cases pass")
 sys.exit(1 if BAD else 0)
