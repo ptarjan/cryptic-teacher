@@ -15,8 +15,61 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
+  "printed": {
+   "1-across": "MONITOR",
+   "1-down": "MANGLER",
+   "3-down": "TILDE",
+   "4-down": "REACTIONS",
+   "5-across": "JACKASS",
+   "5-down": "JUROR",
+   "6-down": "CODRIVERS",
+   "7-down": "ATLAS",
+   "8-down": "SYSTEMS",
+   "9-across": "NEWEL",
+   "10-across": "AIREDALES",
+   "11-across": "LEICESTER",
+   "12-across": "ISSUE",
+   "13-across": "REIGN",
+   "14-down": "NANNYGOAT",
+   "15-across": "OPPRESSES",
+   "16-down": "PEDOMETER",
+   "19-across": "SORTS",
+   "20-down": "SUSTAIN",
+   "21-across": "USURY",
+   "22-down": "UNTIE",
+   "23-across": "SEMANTICS",
+   "23-down": "SIEVE",
+   "24-down": "NOOSE",
+   "25-across": "INTROVERT",
+   "26-across": "OPERA",
+   "27-across": "THEATRE",
+   "28-across": "REELSIN"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "NOWAITING",
+    "sure": 96,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "STRAINERS",
+    "sure": 88,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "OCULIST",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +83,58 @@
     "text": "Prefect can enter room backwards",
     "enumeration": "7"
    },
-   "solution": "MONITOR"
+   "solution": "MONITOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prefect",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "backwards",
+       "at": 23,
+       "note": "what it points at is read from its far end to its start"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "enter",
+         "at": 12,
+         "note": "to enter is to go inside, so one piece goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "room",
+         "at": 18
+        },
+        {
+         "words": "can",
+         "at": 8,
+         "gives": "TIN",
+         "note": "a can of food is a tin"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A school prefect is allowed to walk into a room in reverse.",
+     "walkthrough": "'Can' looks like a verb but is the metal container. 'enter' comes first, then 'backwards' turns the combined ROTINOM round.",
+     "definitionFit": "In British schools both are senior pupils given authority to keep the younger ones in order."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "can"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +148,29 @@
     "text": "Laundry worker — one who ruins the clothes?",
     "enumeration": "7"
    },
-   "solution": "MANGLER"
+   "solution": "MANGLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Laundry worker",
+      "at": 0,
+      "meaning": "someone who puts wet washing between rollers to squeeze it"
+     },
+     {
+      "text": "one who ruins the clothes?",
+      "at": 17,
+      "meaning": "someone who tears or crushes things out of shape"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "A mangle is an old machine with rollers for wringing washing; as a verb, to mangle is to spoil by crushing or tearing.",
+     "definitionFit": "Someone working the laundry's wringing rollers shares a name with someone who mutilates things."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 2,
@@ -63,6 +189,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NOWAITING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sign of instant service, except in a restaurant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A sign of instant service, except in a restaurant",
+       "at": 0,
+       "note": "a notice promising there will be no delay would, among diners, seem to say that nobody is serving at table"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The notice turns on two senses of 'wait': to be kept hanging about, or to serve at table. In a restaurant it would mean no service at all.",
+     "definitionFit": "A shop displaying these words promises to serve you at once; in a restaurant they suggest nobody serves at table."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sign"
+    }
    }
   },
   {
@@ -77,7 +231,42 @@
     "text": "Possibly it led or leads to varied pronunciation",
     "enumeration": "5"
    },
-   "solution": "TILDE"
+   "solution": "TILDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "leads to varied pronunciation",
+      "at": 19,
+      "note": "a verb phrase describing what the thing does: it changes how a letter is said"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Possibly",
+       "at": 0,
+       "note": "possibly suggests one of several arrangements the letters could take"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it led",
+       "at": 9,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something may have caused, or still causes, people to say words differently.",
+     "walkthrough": "'Possibly' marks the anagram of IT LED; 'or' joins it to a description of what the answer does.",
+     "definitionFit": "This accent mark changes a letter's sound, as in Spanish, where n becomes the 'ny' of 'mañana'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "led"
+    }
+   }
   },
   {
    "number": 4,
@@ -91,7 +280,41 @@
     "text": "Some feedback for fashion creations",
     "enumeration": "9"
    },
-   "solution": "REACTIONS"
+   "solution": "REACTIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some feedback",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "fashion",
+       "at": 18,
+       "note": "to fashion is to shape or make, so the letters are formed into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "creations",
+       "at": 26,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A designer's new clothes receive a few comments.",
+     "walkthrough": "'Fashion' looks like the clothing trade, but it is a verb telling you to reshape CREATIONS.",
+     "definitionFit": "Feedback consists of people's responses to something they have seen or tried."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fashion"
+    }
+   }
   },
   {
    "number": 5,
@@ -105,7 +328,53 @@
     "text": "Sailor on a ship is a fool",
     "enumeration": "7"
    },
-   "solution": "JACKASS"
+   "solution": "JACKASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a fool",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 7,
+       "note": "on can mean next to, so one piece stands beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sailor",
+       "at": 0,
+       "gives": "JACK",
+       "note": "Jack is a familiar name for a sailor, as in Jack Tar"
+      },
+      {
+       "words": "a",
+       "at": 10,
+       "gives": "A"
+      },
+      {
+       "words": "ship",
+       "at": 12,
+       "gives": "SS",
+       "note": "SS is the abbreviation for steamship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman aboard a vessel behaves stupidly.",
+     "walkthrough": "'on' sets JACK beside A and SS.",
+     "definitionFit": "The male donkey has long been a byword for stupidity, so calling someone one means they are an idiot."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
+   }
   },
   {
    "number": 5,
@@ -119,7 +388,34 @@
     "text": "He swears he's one of twelve",
     "enumeration": "5"
    },
-   "solution": "JUROR"
+   "solution": "JUROR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He swears he's one of twelve",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He swears he's one of twelve",
+       "at": 0,
+       "note": "swearing here is taking an oath in court, and the twelve sit together there"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Swears' seems to mean 'insists' or 'curses', and twelve hints at apostles; the oath is a court's.",
+     "definitionFit": "A member of a panel of twelve in court takes an oath before hearing the trial."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "swears"
+    }
+   }
   },
   {
    "number": 6,
@@ -139,7 +435,34 @@
      }
     ]
    },
-   "solution": "CODRIVERS"
+   "solution": "CODRIVERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fellow-progressives taking part in rallies, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fellow-progressives taking part in rallies, perhaps",
+       "at": 0,
+       "note": "the rallies are motoring events, and the progress is made along the road in company"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Progressives' and 'rallies' suggest left-wing politics; these rallies are car races, and the people make progress by road.",
+     "definitionFit": "In a motor rally two people share the wheel of one car, so they progress together."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rallies"
+    }
+   }
   },
   {
    "number": 7,
@@ -153,7 +476,33 @@
     "text": "It should include these mountains",
     "enumeration": "5"
    },
-   "solution": "ATLAS"
+   "solution": "ATLAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It should include these mountains",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It should include these mountains",
+       "at": 0,
+       "note": "a reference book of maps shares its name with a North African range"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'It' and 'these mountains' have the same name: a book of maps ought to show the range.",
+     "definitionFit": "The word names both a book of maps and the North African range that such a book would show."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "It"
+    }
+   }
   },
   {
    "number": 8,
@@ -167,7 +516,34 @@
     "text": "Organisations for the better?",
     "enumeration": "7"
    },
-   "solution": "SYSTEMS"
+   "solution": "SYSTEMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Organisations for the better?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Organisations for the better?",
+       "at": 0,
+       "note": "the better is a person who bets, so think of organised methods a gambler might follow"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'For the better' suggests improvement, but the 'better' is a gambler, with methods for beating the odds.",
+     "definitionFit": "These are organised arrangements, and also the methods gamblers use to choose their bets."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "better"
+    }
+   }
   },
   {
    "number": 9,
@@ -181,7 +557,34 @@
     "text": "A column seen in flight",
     "enumeration": "5"
    },
-   "solution": "NEWEL"
+   "solution": "NEWEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A column seen in flight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A column seen in flight",
+       "at": 0,
+       "note": "the flight is a flight of stairs, so think of an upright post found there"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Flight' suggests aircraft or a retreating army column; it is a staircase.",
+     "definitionFit": "It is the central pillar of a winding stair, or the post that supports the handrail."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flight"
+    }
+   }
   },
   {
    "number": 10,
@@ -195,7 +598,46 @@
     "text": "Ladies are crazy for dogs",
     "enumeration": "9"
    },
-   "solution": "AIREDALES"
+   "solution": "AIREDALES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dogs",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "crazy",
+       "at": 11,
+       "note": "crazy means wildly out of order, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ladies",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "are",
+       "at": 7,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Women absolutely adore canine pets.",
+     "walkthrough": "'crazy' seems to mean fond, but it signals the anagram of LADIES ARE.",
+     "definitionFit": "They are a breed of large terrier from Yorkshire, in northern England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crazy"
+    }
+   }
   },
   {
    "number": 11,
@@ -209,7 +651,28 @@
     "text": "Sheep cheese",
     "enumeration": "9"
    },
-   "solution": "LEICESTER"
+   "solution": "LEICESTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sheep",
+      "at": 0,
+      "meaning": "an English long-woolled breed named after a county town"
+     },
+     {
+      "text": "cheese",
+      "at": 6,
+      "meaning": "a hard orange-red English variety, named after the same place"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two words look like one product, cheese from ewe's milk, but each defines the answer separately.",
+     "definitionFit": "The English Midlands city and its county gave their name to a long-woolled breed and to a hard orange-coloured dairy product."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -223,7 +686,47 @@
     "text": "Susan is first to come out",
     "enumeration": "5"
    },
-   "solution": "ISSUE"
+   "solution": "ISSUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "come out",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "first",
+       "at": 9,
+       "note": "to be first is to go in front, so one piece leads"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is",
+       "at": 6,
+       "note": "taken as written"
+      },
+      {
+       "words": "Susan",
+       "at": 0,
+       "gives": "SUE",
+       "note": "Sue is the short form of Susan"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Susan leads the way in emerging from somewhere.",
+     "walkthrough": "'first' does not give Susan's place in a queue; it says which piece leads.",
+     "definitionFit": "As a verb it means to emerge or flow forth, as smoke does from a chimney."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "first"
+    }
+   }
   },
   {
    "number": 13,
@@ -237,7 +740,63 @@
     "text": "Rule that holds George initially in check",
     "enumeration": "5"
    },
-   "solution": "REIGN"
+   "solution": "REIGN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rule",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holds",
+       "at": 10,
+       "note": "to hold something is to have it inside, so one piece contains another"
+      },
+      {
+       "text": "in",
+       "at": 33,
+       "note": "in tells you one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "check",
+       "at": 36,
+       "gives": "REIN",
+       "note": "to check something is to rein it, hold it back"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 23,
+         "note": "initially points to the opening letter only"
+        }
+       ],
+       "parts": [
+        {
+         "words": "George",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A regulation keeps George under control, at least to begin with.",
+     "walkthrough": "'holds' and 'in' together put G, which 'initially' takes from George, inside REIN.",
+     "definitionFit": "Both mean to be monarch, or the time a monarch is on the throne."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "check"
+    }
+   }
   },
   {
    "number": 14,
@@ -257,7 +816,34 @@
      }
     ]
    },
-   "solution": "NANNYGOAT"
+   "solution": "NANNYGOAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She's very likely to have kids",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She's very likely to have kids",
+       "at": 0,
+       "note": "the kids are young animals, so think of a female farm animal"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The obvious 'she' is a mother with children; these 'kids' are farmyard young.",
+     "definitionFit": "A female of the horned farm species gives birth to young called kids."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "kids"
+    }
+   }
   },
   {
    "number": 15,
@@ -271,7 +857,42 @@
     "text": "Weighs people down when work decreases",
     "enumeration": "9"
    },
-   "solution": "OPPRESSES"
+   "solution": "OPPRESSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weighs people down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "work",
+       "at": 24,
+       "gives": "OP",
+       "note": "op is short for opus, a musical work"
+      },
+      {
+       "words": "decreases",
+       "at": 29,
+       "gives": "PRESSES",
+       "note": "read as de-creases: takes the creases out with an iron"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shortage of jobs leaves people miserable.",
+     "walkthrough": "'Decreases' has nothing to do with lessening: split it as de-creases, which is what ironing does.",
+     "definitionFit": "To burden people heavily, in body or spirit, is to crush them or treat them harshly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "decreases"
+    }
+   }
   },
   {
    "number": 16,
@@ -285,7 +906,34 @@
     "text": "It measures distances by the foot",
     "enumeration": "9"
    },
-   "solution": "PEDOMETER"
+   "solution": "PEDOMETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It measures distances by the foot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It measures distances by the foot",
+       "at": 0,
+       "note": "the foot is the one you walk on, not twelve inches: think of a device that counts steps"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'By the foot' suggests twelve-inch units; it is the walker's foot that does the measuring.",
+     "definitionFit": "The device counts a walker's steps, so how far you have gone is worked out from your feet."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "foot"
+    }
+   }
   },
   {
    "number": 17,
@@ -298,6 +946,29 @@
    "clue": {
     "text": "Those who try hard to get more than one 23 down?",
     "enumeration": "9"
+   },
+   "solution": "STRAINERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Those who try hard",
+      "at": 0,
+      "meaning": "people making a great physical or mental effort"
+     },
+     {
+      "text": "more than one 23 down?",
+      "at": 26,
+      "meaning": "the plural of a kitchen utensil for separating liquid from solids"
+     }
+    ],
+    "explanation": {
+     "surface": "People make a great effort to obtain several copies of another answer.",
+     "walkthrough": "23 down is SIEVE, so its plural gives the second definition.",
+     "definitionFit": "People who exert themselves share their name with kitchen sieves."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -311,6 +982,41 @@
    "clue": {
     "text": "Arranged in grandiose fashion",
     "enumeration": "9"
+   },
+   "solution": "ORGANISED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arranged",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "fashion",
+       "at": 22,
+       "note": "to fashion is to shape or make, so the letters are formed into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "grandiose",
+       "at": 12,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has been set out in a showy and pompous manner.",
+     "walkthrough": "'Arranged' looks like the anagram signal, but it is the definition; 'fashion' remakes the letters of GRANDIOSE.",
+     "definitionFit": "Both describe something put in order or planned, such as a meeting or an event."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fashion"
+    }
    }
   },
   {
@@ -324,6 +1030,34 @@
    "clue": {
     "text": "He makes a practice of seeing complaints",
     "enumeration": "7"
+   },
+   "solution": "OCULIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He makes a practice of seeing complaints",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He makes a practice of seeing complaints",
+       "at": 0,
+       "note": "the practice is a medical one, and the complaints are troubles with seeing"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "He sounds like a customer-service manager; 'seeing complaints' are problems with sight, and the 'practice' is a medical business.",
+     "definitionFit": "An eye specialist runs a medical practice treating disorders of sight."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "seeing"
+    }
    }
   },
   {
@@ -338,7 +1072,34 @@
     "text": "Out of such groups one is miserable",
     "enumeration": "5"
    },
-   "solution": "SORTS"
+   "solution": "SORTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Out of such groups one is miserable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Out of such groups one is miserable",
+       "at": 0,
+       "note": "a familiar phrase beginning 'out of' means unwell or low in spirits, and its last word also means kinds"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It suggests a lonely outsider, but 'out of' is the start of an idiom for feeling low; the missing word means groups or kinds.",
+     "definitionFit": "The word means kinds or categories, and someone 'out of' them is unhappy or slightly ill."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Out"
+    }
+   }
   },
   {
    "number": 20,
@@ -352,7 +1113,52 @@
     "text": "Keep us up to the mark",
     "enumeration": "7"
    },
-   "solution": "SUSTAIN"
+   "solution": "SUSTAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Keep",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 8,
+         "note": "in a down entry, up means the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "us",
+         "at": 5,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "the mark",
+       "at": 14,
+       "gives": "STAIN",
+       "note": "a stain is a dirty mark"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Make sure our standards do not slip.",
+     "walkthrough": "'up' turns US into SU, as this is a down entry. 'Up to the mark', meaning good enough, must be broken apart.",
+     "definitionFit": "Both mean to maintain or support, as food keeps a person going."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mark"
+    }
+   }
   },
   {
    "number": 21,
@@ -366,7 +1172,34 @@
     "text": "A very exacting business",
     "enumeration": "5"
    },
-   "solution": "USURY"
+   "solution": "USURY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A very exacting business",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A very exacting business",
+       "at": 0,
+       "note": "to exact is to demand payment, so think of a trade that extorts money"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Exacting' looks like 'demanding great care', but it is the verb exact, to extort payment.",
+     "definitionFit": "Lending money at extortionate interest is a trade that exacts large sums from borrowers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "exacting"
+    }
+   }
   },
   {
    "number": 22,
@@ -380,7 +1213,29 @@
     "text": "Free divorce",
     "enumeration": "5"
    },
-   "solution": "UNTIE"
+   "solution": "UNTIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Free",
+      "at": 0,
+      "meaning": "to release something that is bound by a knot"
+     },
+     {
+      "text": "divorce",
+      "at": 5,
+      "meaning": "to undo the marriage knot"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Free' looks like an adjective, a divorce at no charge, but both words are verbs.",
+     "definitionFit": "To loosen a knot is to free what it holds, and to dissolve a marriage is to undo the knot that was tied."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Free"
+    }
+   }
   },
   {
    "number": 23,
@@ -394,7 +1249,34 @@
     "text": "Meaningful branch of philology",
     "enumeration": "9"
    },
-   "solution": "SEMANTICS"
+   "solution": "SEMANTICS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Meaningful branch of philology",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Meaningful branch of philology",
+       "at": 0,
+       "note": "take meaningful literally, as full of meaning: the branch of language study that deals with what words signify"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Meaningful' seems to say the subject matters; it says what the subject is about.",
+     "definitionFit": "It is the part of language study concerned with what words and sentences signify."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Meaningful"
+    }
+   }
   },
   {
    "number": 23,
@@ -408,7 +1290,53 @@
     "text": "Is upsetting the first mate with a riddle",
     "enumeration": "5"
    },
-   "solution": "SIEVE"
+   "solution": "SIEVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a riddle",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upsetting",
+         "at": 3,
+         "note": "to upset is to overturn, so in a down entry the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Is",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "the first mate",
+       "at": 13,
+       "gives": "EVE",
+       "note": "Eve was the first wife, the original mate in the Bible"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is annoying a ship's officer with a puzzle.",
+     "walkthrough": "'upsetting' turns IS into SI. The 'first mate' is no ship's officer but Adam's partner, and the 'riddle' is no puzzle.",
+     "definitionFit": "A riddle is also a coarse mesh tool that gardeners use to separate stones from soil."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "riddle"
+    }
+   }
   },
   {
    "number": 24,
@@ -422,7 +1350,34 @@
     "text": "The business end of a loop-line?",
     "enumeration": "5"
    },
-   "solution": "NOOSE"
+   "solution": "NOOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The business end of a loop-line?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The business end of a loop-line?",
+       "at": 0,
+       "note": "the line is a rope, so think of the looped end that does the work"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A 'loop-line' is a railway branch that rejoins the main track; here it is a rope with a loop at the end.",
+     "definitionFit": "It is the running loop at the end of a rope, the part that catches or hangs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "loop-line"
+    }
+   }
   },
   {
    "number": 25,
@@ -436,7 +1391,34 @@
     "text": "Hardly the type to make a good look-out",
     "enumeration": "9"
    },
-   "solution": "INTROVERT"
+   "solution": "INTROVERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hardly the type to make a good look-out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hardly the type to make a good look-out",
+       "at": 0,
+       "note": "take look-out literally, as looking outwards: think of someone whose gaze is turned the other way"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A 'look-out' is normally a sentry; here it is someone who looks outwards, and this person does the opposite.",
+     "definitionFit": "Such a person's attention turns inward to their own thoughts, so looking outward is against their nature."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "look-out"
+    }
+   }
   },
   {
    "number": 26,
@@ -450,7 +1432,40 @@
     "text": "Work-time entertainment",
     "enumeration": "5"
    },
-   "solution": "OPERA"
+   "solution": "OPERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "entertainment",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Work",
+       "at": 0,
+       "gives": "OP",
+       "note": "op is short for opus, a musical work"
+      },
+      {
+       "words": "time",
+       "at": 5,
+       "gives": "ERA",
+       "note": "an era is a long stretch of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something to amuse the staff during office hours.",
+     "walkthrough": "The hyphen hides two separate pieces, one for 'Work' and one for 'time'.",
+     "definitionFit": "A drama set to music is one kind of show that people go out to enjoy."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -464,7 +1479,34 @@
     "text": "It has wings and flies",
     "enumeration": "7"
    },
-   "solution": "THEATRE"
+   "solution": "THEATRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It has wings and flies",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It has wings and flies",
+       "at": 0,
+       "note": "both wings and flies are parts of a building: the spaces beside and above a stage"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a bird, with 'flies' as a verb. Here 'flies' is a noun: the space over a stage where scenery is hung.",
+     "definitionFit": "A playhouse has wings at the sides of its stage and flies above it for raising scenery."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flies"
+    }
+   }
   },
   {
    "number": 28,
@@ -484,7 +1526,48 @@
      }
     ]
    },
-   "solution": "REELSIN"
+   "solution": "REELSIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Winds up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 29,
+       "note": "on can mean next to, so one piece stands beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "part of a film",
+       "at": 14,
+       "gives": "REEL",
+       "note": "a long film is supplied on several spools, each one a reel"
+      },
+      {
+       "words": "crime",
+       "at": 32,
+       "gives": "SIN",
+       "note": "a sin is a wrongdoing, an offence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone ends up involved in a section of a crime movie.",
+     "walkthrough": "'on' joins the two pieces, but the answer's word break falls in a different place. 'Winds' rhymes with 'finds'.",
+     "definitionFit": "An angler turning the handle to bring the line in winds it up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Winds"
+    }
+   }
   }
  ]
 }
