@@ -71,6 +71,11 @@ check("words after a clue already ended by an anagram note", False, fa.fuller_re
     "Send spies (anag.).", "Send spies (anag.). appearance.", {}))
 check("a held end mark the reread moves to a longer clue's end", True, fa.fuller_reading(
     "Involved in dancing? Not!", "Involved in dancing? Not I!", {}))
+check("an answer line in capitals laid after a clue", False, fa.corrects("Screw up many a loveless lawyer", "Screw up many a loveless lawyer JOTTER PAD"))
+check("empty brackets laid in", True, fa.furniture_gained("Denied profits relief", "Denied profits relief () a 52"))
+check("a stray star and a trailing backslash", [True, True], [fa.furniture_gained("Roused prison radical", "Roused prison radical * ride"),
+                                                              fa.furniture_gained("Point to Dave's odd misses", "Point to Dave's odd misses feathers\\")])
+check("a capital word the held clue has too is no furniture", False, fa.furniture_gained("Boy on the BBC", "Boy on the BBC, say"))
 check("a stray figure", False, fa.fuller_reading("Take shelter here.", "Take shelter here. 2", {}))
 check("a notice row is the notice alone, for columns() to drop", [fa.NOTICE], [l[4] for l in fa.merge_rows(
     [(10, 30, 0, 100, "The nine hundred and tenth"), (12, 32, 120, 300, fa.NOTICE)])])

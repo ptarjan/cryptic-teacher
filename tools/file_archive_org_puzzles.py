@@ -41871,7 +41871,7 @@ def fuller_reading(was, now, others, printed=()):
     reread) laid in this one; a gained content word that no other clue has settles it; two or more, all of them another clue's, are a neighbour's.
     `now` is clean (not suspect, bled, stray, nor a punctuation fault)."""
     if not (was or "").strip() or not (now or "").strip() or now == was or ocr_clues.suspect(now, printed=printed) \
-            or ocr_clues.bled(now, printed) or ocr_clues.stray(now) or punctuation.faults(now):
+            or ocr_clues.bled(now, printed) or ocr_clues.stray(now) or punctuation.faults(now) or furniture_gained(was, now):
         return False
     a = [m.group().lower() for m in CLUE_TOKEN.finditer(BROKEN_NOTE.sub(" ", CLUE_NOTE.sub(" ", was)))]
     b = [m.group().lower() for m in CLUE_TOKEN.finditer(BROKEN_NOTE.sub(" ", CLUE_NOTE.sub(" ", now)))]
@@ -42624,6 +42624,14 @@ def line_ends_restored(old, new):
     return all(ocr_clues.is_word(w) for k, w in enumerate(new) if k not in hit)
 
 
+def furniture_gained(was, now):
+    """Whether the reread clue `now` has page furniture the held `was` lacks (PAGE_FURNITURE): empty brackets ("()", a count read as
+    nothing), a bare "*" or a trailing backslash, or an upper-case word of three letters or more ("JOTTER PAD", "INDSOLVE": an answer line or a heading)."""
+    caps = lambda t: [m.group() for m in re.finditer(r"\b[A-Z]{3,}\b", t or "")]
+    return ("()" in now and "()" not in was) or (re.search(r"(?:^|\s)\*(?:\s|$)|\\\s*$", now) is not None and not re.search(r"(?:^|\s)\*(?:\s|$)|\\\s*$", was)) \
+        or bool(set(caps(now)) - set(caps(was)))
+
+
 def corrects(was, now, printed=()):
     """Whether the clue text `now` may replace the held `was` as a better
     reading of the same print. `now` has words, none OCR made up
@@ -42653,7 +42661,7 @@ def corrects(was, now, printed=()):
     cut at its edge ("1st" to "st", "heart" to "hear")."""
     if not (was or "").strip() or not ocr_clues.tokens(now or "") or now == was:
         return False
-    if regressed(was, now, printed):
+    if regressed(was, now, printed) or furniture_gained(was, now):
         return False
     # A glitch only a reader makes that the held clue lacks: page furniture, a
     # line-end hyphen with a page number, "E25", "2A", an unpaired quote, "1 would",
