@@ -477,4 +477,30 @@ solve not whole: refused
 origin has a key: published ['TACK', 'BAD', None] ['r', None, None] [2, 3]
 origin hinted its fill: clue-wordplay+wordnet ['TACK', 'BAD', None] ['r', 'o', None] [2, 3]"
 
+# times-5897, times-5904 (12-09): origin re-recorded the puzzle's solutions while the burn's commit changed it too, so
+# origin's answers stood over the burn's, including the one the burn corrected with a source_answer_wrong row: the row
+# landed on a grid still holding the misread. A row naming origin's answer as its served word keeps the corrected answer.
+rcheck() { python3 -c '
+import sys
+sys.path.insert(0, sys.argv[1] + "/tools")
+import json_merge as J
+def e(n, sol, ann=None):
+    d = {"number": n, "direction": "across", "clue": {"text": f"Clue {n}"}}
+    if sol: d["solution"] = sol
+    if ann: d["annotation"] = {"by": ann}
+    return d
+o = {"id": "x-9", "solutions": {"origin": "model", "model": "m", "printed": {"1-across": "BEEVER"}}, "entries": [e(1, "BEEVER"), e(2, "TWO")]}
+a = {"id": "x-9", "solutions": {"origin": "published", "previousOrigin": "model"}, "entries": [e(1, "BEEVER"), e(2, "TWO")]}
+b = {"id": "x-9", "solutions": {"origin": "model", "model": "m", "date": "d", "printed": {"1-across": "BEEVER"}},
+     "entries": [e(1, "DEEVER", "r"), e(2, "TWO", "r")]}
+for name, f in (("row:", {"1-across": ["BEEVER", "DEEVER", "why"]}), ("no row:", {}),
+                ("row for another word:", {"1-across": ["XEEVER", "DEEVER", "why"]})):
+    m, _ = J.reapply(o, a, b, f)
+    print(name, [x.get("solution") for x in m["entries"]], sorted(n for n, _ in J.unlike(m, b)))
+' "$ROOT"; }
+check "a replay keeps the answer the burn corrected with a row, and only then" "$(rcheck)" \
+"row: ['DEEVER', 'TWO'] []
+no row: ['BEEVER', 'TWO'] [1]
+row for another word: ['BEEVER', 'TWO'] [1]"
+
 [ "$fails" = 0 ] && echo "json_merge: all checks passed" || { echo "json_merge: $fails FAILED"; exit 1; }

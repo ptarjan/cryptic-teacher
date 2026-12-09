@@ -205,7 +205,7 @@ def merge_puzzle(o, a, b, path=""):
     raise Conflict(path or "/")
 
 
-def reapply_puzzle(o, a, b, notes, path="", wrote=None):
+def reapply_puzzle(o, a, b, notes, path="", wrote=None, fixes=None):
     """`b`'s change (from `o`) re-applied onto `a`, for a replay merge_puzzle
     refused: `a` (origin) wins every field both sides changed differently, so
     nothing origin holds is reverted; `b`'s annotations, `annotatedBy` and
@@ -221,7 +221,7 @@ def reapply_puzzle(o, a, b, notes, path="", wrote=None):
         # the lights as `b` wrote them: annotated_for_clue asks them for the
         # answer each annotation was written for
         wrote = {entry_key(e): e for e in b.get("entries") or []} if isinstance(b, dict) else {}
-        b = _under_origin_solutions(o, a, b)
+        b = _under_origin_solutions(o, a, b, fixes)
     if key == "solutions":
         # one record (origin, model, date, check go together): both sides
         # changed it, so origin's whole record stands, never a splice of the two
@@ -260,11 +260,13 @@ def reapply_puzzle(o, a, b, notes, path="", wrote=None):
     return b
 
 
-def _under_origin_solutions(o, a, b):
+def _under_origin_solutions(o, a, b, fixes=None):
     """`b` for a replay where both sides changed the puzzle's `solutions`
     record: origin's record stands, so the answers `b` wrote under its own
     (a model's guesses) are not added to lights origin leaves as they were;
-    each light's `solution` is origin's."""
+    each light's `solution` is origin's, but for a light `b` corrected with a source_answer_wrong row
+    (`fixes` {light id: [served, corrected, ...]}) of origin's own answer: the row and the stored answer
+    land together (times-5897, times-5904, 12-09: the rows landed on grids still holding the misread)."""
     if not (isinstance(o, dict) and isinstance(a, dict) and isinstance(b, dict)):
         return b
     if a.get("solutions") == o.get("solutions") or b.get("solutions") == o.get("solutions"):
@@ -273,6 +275,11 @@ def _under_origin_solutions(o, a, b):
     out = []
     for e in b.get("entries") or []:
         if not isinstance(e, dict) or entry_key(e) not in mine:
+            out.append(e)
+            continue
+        lid = "-".join(map(str, entry_key(e)))
+        held = mine[entry_key(e)].get("solution")
+        if list((fixes or {}).get(lid) or ())[:2] == [held, e.get("solution")] and held:
             out.append(e)
             continue
         e = {k: v for k, v in e.items() if k != "solution"}
@@ -344,7 +351,7 @@ def reapply(o, a, b, fixes=None):
     if solved is not None:
         notes.append("the replayed solve of the whole grid stands over origin's program fill")
         a = solved
-    merged = puzzle_schema.order(reapply_puzzle(o, a, b, notes))
+    merged = puzzle_schema.order(reapply_puzzle(o, a, b, notes, fixes=fixes))
     wanted = new_annotations(o, b)
     withheld = new_withheld(o, b)
     if not wanted and not withheld:
