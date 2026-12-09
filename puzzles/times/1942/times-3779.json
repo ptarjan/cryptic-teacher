@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-08",
-  "check": "33 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 31 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "33 entries, 62 crossings, 0 conflicts, agrees with the 31 answers the paper printed",
   "printed": {
    "1-across": "CLOCKWISE",
    "1-down": "COMUS",
@@ -51,8 +51,23 @@
    "28-across": "VOICE",
    "29-across": "SCALE",
    "30-across": "CASHTILLS"
+  },
+  "looked": {
+   "5-across": {
+    "answer": "HUNCH",
+    "sure": 96,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "CUIRASSE",
+    "sure": 85,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -66,7 +81,34 @@
     "text": "Describing such people as always know the time",
     "enumeration": "9"
    },
-   "solution": "CLOCKWISE"
+   "solution": "CLOCKWISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Describing such people as always know the time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Describing such people as always know the time",
+       "at": 0,
+       "note": "think of people who are well informed about timepieces, then of a direction of turning"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The answer normally names a direction of rotation; here its two halves are read as knowledgeable about timepieces, as 'streetwise' is about the streets.",
+     "definitionFit": "Someone wise to the clock would never be ignorant of the hour."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Describing"
+    }
+   }
   },
   {
    "number": 1,
@@ -80,7 +122,58 @@
     "text": "Masque produced by a small company with some music",
     "enumeration": "5"
    },
-   "solution": "COMUS"
+   "solution": "COMUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Masque",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "produced by",
+       "at": 7,
+       "note": "the result is made by putting the parts together in a row"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a small company",
+       "at": 19,
+       "gives": "CO",
+       "note": "Co is the short form of company"
+      },
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "some",
+         "at": 40,
+         "note": "only a portion of the letters is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "music",
+         "at": 45
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A little theatre troupe stages an old court entertainment with a few tunes.",
+     "walkthrough": "'Produced by' says the parts are put side by side, and 'small' marks the abbreviation; 'some' takes only MUS from 'music'.",
+     "definitionFit": "John Milton wrote this masque, first performed at Ludlow Castle in 1634."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "company"
+    }
+   }
   },
   {
    "number": 2,
@@ -104,7 +197,34 @@
      }
     ]
    },
-   "solution": "OUTOFHAND"
+   "solution": "OUTOFHAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How some fortune-tellers make their money",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How some fortune-tellers make their money",
+       "at": 0,
+       "note": "palmists earn a living from what the client holds out; the phrase usually means beyond control"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase usually means beyond control; here it is taken literally, because palmists get their income from reading palms.",
+     "definitionFit": "Palmists earn their living out of the hand they read."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "make"
+    }
+   }
   },
   {
    "number": 3,
@@ -118,7 +238,32 @@
     "text": "\"I —— thee, ere I killed thee\" (Othello)",
     "enumeration": "6"
    },
-   "solution": "KISSED"
+   "solution": "KISSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"I —— thee, ere I killed thee\" (Othello)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"I —— thee, ere I killed thee\" (Othello)",
+       "at": 0,
+       "note": "a quotation to complete: what the Moor did to Desdemona before he smothered her"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A quotation to complete, from Othello's dying words over Desdemona.",
+     "definitionFit": "Othello's last speech begins with this word for the embrace he gave his wife before murdering her."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -132,7 +277,39 @@
     "text": "I, a politician, prevaricated",
     "enumeration": "7"
    },
-   "solution": "IMPLIED"
+   "solution": "IMPLIED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "a politician",
+       "at": 3,
+       "gives": "MP",
+       "note": "MP is a Member of Parliament"
+      },
+      {
+       "words": "prevaricated",
+       "at": 17,
+       "gives": "LIED",
+       "note": "to prevaricate is to avoid the truth, so it gives lied"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician confesses to having dodged the truth.",
+     "walkthrough": "There is no definition: the three parts simply run together into a word meaning hinted."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -146,7 +323,29 @@
     "text": "Some idea of deformity",
     "enumeration": "5"
    },
-   "solution": "HUNCH"
+   "solution": "HUNCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some idea",
+      "at": 0,
+      "meaning": "an intuitive feeling or suspicion about something"
+     },
+     {
+      "text": "deformity",
+      "at": 13,
+      "meaning": "a hump on a person's back"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Some' suggests part of a word is wanted, but it only goes with 'idea'.",
+     "definitionFit": "An intuition is a vague idea, and the same word names a hump on the back."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Some"
+    }
+   }
   },
   {
    "number": 5,
@@ -160,7 +359,28 @@
     "text": "Poetry by Keats, prose by Longfellow",
     "enumeration": "8"
    },
-   "solution": "HYPERION"
+   "solution": "HYPERION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poetry by Keats",
+      "at": 0,
+      "meaning": "his unfinished epic about the fall of the Titans"
+     },
+     {
+      "text": "prose by Longfellow",
+      "at": 17,
+      "meaning": "his 1839 romance of a young American travelling in Europe"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Both works share the name of a Titan, father of the sun god in Greek myth.",
+     "definitionFit": "Keats left an unfinished epic of this name, and Longfellow used it for a romance in 1839."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -174,7 +394,36 @@
     "text": "The singing party would catch no butterflies",
     "enumeration": "5"
    },
-   "solution": "NONET"
+   "solution": "NONET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The singing party",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "NO NET",
+     "parts": [
+      {
+       "words": "would catch no butterflies",
+       "at": 18,
+       "note": "a collector who lacks the usual equipment would go home empty-handed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group of singers on an outing has no luck chasing butterflies.",
+     "walkthrough": "Split the answer after two letters and it says why the butterfly hunt fails.",
+     "definitionFit": "Nine voices performing together make up such a group."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "catch"
+    }
+   }
   },
   {
    "number": 7,
@@ -188,7 +437,32 @@
     "text": "Gathered",
     "enumeration": "9"
    },
-   "solution": "HARVESTED"
+   "solution": "HARVESTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gathered",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gathered",
+       "at": 0,
+       "note": "brought in, as a farmer does with ripe crops"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition: think of crops rather than of people meeting.",
+     "definitionFit": "Crops that have been reaped are gathered in from the fields."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -202,7 +476,33 @@
     "text": "Companions in defeat",
     "enumeration": "5"
    },
-   "solution": "MATES"
+   "solution": "MATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Companions in defeat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Companions in defeat",
+       "at": 0,
+       "note": "friends, whose name is also the word for the losing position at chess"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Companions' gives the friendly sense; 'in defeat' points to the end of a chess game, when the king is trapped.",
+     "definitionFit": "Friends are mates, and a chess player is beaten by a mate, short for checkmate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "defeat"
+    }
+   }
   },
   {
    "number": 9,
@@ -216,7 +516,33 @@
     "text": "No doubt he minds his p's and q's in minding his pews and keys",
     "enumeration": "9"
    },
-   "solution": "PEWOPENER"
+   "solution": "PEWOPENER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No doubt he minds his p's and q's in minding his pews and keys",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No doubt he minds his p's and q's in minding his pews and keys",
+       "at": 0,
+       "note": "a church attendant who unlocks private seats, and so must be polite"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "To mind your p's and q's is to behave politely; 'pews and keys' echoes it. English churches once had locked private pews, and an attendant let people in.",
+     "definitionFit": "This church attendant had the keys of the private seats and showed worshippers into them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 10,
@@ -230,7 +556,32 @@
     "text": "Thou thy worldly task hast done, Home art gone, and ta 'en thy (Cymbeline)",
     "enumeration": "5"
    },
-   "solution": "WAGES"
+   "solution": "WAGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thou thy worldly task hast done, Home art gone, and ta 'en thy (Cymbeline)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Thou thy worldly task hast done, Home art gone, and ta 'en thy (Cymbeline)",
+       "at": 0,
+       "note": "a quotation whose last word is missing: what a worker takes home when the job is done"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A quotation to complete, from the dirge 'Fear no more the heat o' the sun' in Cymbeline; the missing word follows 'thy'.",
+     "definitionFit": "The song pictures death as a labourer going home with the pay for a finished job."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -245,7 +596,34 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "SUFFERING"
+   "solution": "SUFFERING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Patient people are long at it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Patient people are long at it",
+       "at": 0,
+       "note": "put 'long' in front, with a hyphen, for an adjective meaning patient"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Long' is not just a stretch of time: it is the first half of the hyphenated adjective for patient people.",
+     "definitionFit": "Patient people are described as long-suffering, bearing trouble without complaint."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "long"
+    }
+   }
   },
   {
    "number": 12,
@@ -259,7 +637,37 @@
     "text": "Rather short",
     "enumeration": "5"
    },
-   "solution": "RATHE"
+   "solution": "RATHE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "short",
+       "at": 7,
+       "note": "something short has been cut, so a letter is lost at the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rather",
+       "at": 0
+      },
+      {
+       "gives": "R",
+       "note": "the closing letter that is cut off"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition: 'Rather' loses its last letter to 'short'. The result is an old poetic word for early."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
+   }
   },
   {
    "number": 13,
@@ -273,7 +681,11 @@
     "text": "Secret criterion",
     "enumeration": "4"
    },
-   "solution": "CLAM"
+   "solution": "CLAM",
+   "annotationWithheld": {
+    "why": "'Secret criterion' does not define or build CLAM: a clam can be a secretive person, but 'criterion' has no link to it, so the second word is probably misread",
+    "clue": "Secret criterion"
+   }
   },
   {
    "number": 13,
@@ -287,7 +699,34 @@
     "text": "Steerforth, one might imagine, had recourse to them'",
     "enumeration": "9"
    },
-   "solution": "COMPASSES"
+   "solution": "COMPASSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Steerforth, one might imagine, had recourse to them'",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Steerforth, one might imagine, had recourse to them'",
+       "at": 0,
+       "note": "split the Dickens character's name into two words, and think what a helmsman needs"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Steerforth is David's friend in David Copperfield; read as 'steer forth', the name suggests someone setting a course at sea.",
+     "definitionFit": "Anyone who steers forth needs instruments that show which way is north."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Steerforth"
+    }
+   }
   },
   {
    "number": 14,
@@ -301,7 +740,11 @@
     "text": "Sand is not cacophonous",
     "enumeration": "9"
    },
-   "solution": "DISSONANT"
+   "solution": "DISSONANT",
+   "annotationWithheld": {
+    "why": "'Sand is not cacophonous': SAND IS NOT is an anagram of DISSONANT, but 'cacophonous' would have to be both the definition and the anagram indicator",
+    "clue": "Sand is not cacophonous"
+   }
   },
   {
    "number": 15,
@@ -315,7 +758,38 @@
     "text": "Flight from firelight",
     "enumeration": "3"
    },
-   "solution": "IRE"
+   "solution": "IRE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 7,
+       "note": "one thing is to be taken away from another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "firelight",
+       "at": 12
+      },
+      {
+       "words": "Flight",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition: 'from' takes the letters of FLIGHT, in order, out of 'firelight'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Flight"
+    }
+   }
   },
   {
    "number": 16,
@@ -329,7 +803,35 @@
     "text": "Or as lamb I may be arranged",
     "enumeration": "9"
    },
-   "solution": "AMBROSIAL"
+   "solution": "AMBROSIAL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may be arranged",
+       "at": 13,
+       "note": "to arrange things is to put them in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Or as lamb I",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone offers to be laid out as a lamb instead.",
+     "walkthrough": "There is no definition: 'may be arranged' reorders the other words into an adjective meaning fit for the gods to eat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "arranged"
+    }
+   }
   },
   {
    "number": 17,
@@ -342,6 +844,33 @@
    "clue": {
     "text": "French protection fore and aft",
     "enumeration": "8"
+   },
+   "solution": "CUIRASSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French protection fore and aft",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "French protection fore and aft",
+       "at": 0,
+       "note": "the French word for armour covering the breast and the back"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Fore and aft' suggests a ship, but it is a soldier's chest and back that are covered. 'French' asks for the French spelling, with a final E.",
+     "definitionFit": "A cuirass, spelt the French way, is a breastplate and backplate fastened together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "aft"
+    }
    }
   },
   {
@@ -356,7 +885,33 @@
     "text": "Shakespearian madness",
     "enumeration": "9"
    },
-   "solution": "MIDSUMMER"
+   "solution": "MIDSUMMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shakespearian madness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shakespearian madness",
+       "at": 0,
+       "note": "in Twelfth Night, Olivia says Malvolio's behaviour is 'very' this kind of 'madness'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The answer goes before 'madness' in Olivia's remark on Malvolio in Twelfth Night; the same time of year also opens the title of another Shakespeare play.",
+     "definitionFit": "Olivia calls Malvolio's antics 'very midsummer madness', the season once blamed for lunacy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "madness"
+    }
+   }
   },
   {
    "number": 19,
@@ -370,7 +925,11 @@
     "text": "Source of",
     "enumeration": "5"
    },
-   "solution": "MOUTH"
+   "solution": "MOUTH",
+   "annotationWithheld": {
+    "why": "'Source of' is cut short: the words after 'of' that would lead to MOUTH are missing",
+    "clue": "Source of"
+   }
   },
   {
    "number": 20,
@@ -384,7 +943,34 @@
     "text": "In this case, paradoxically, they provide the answer",
     "enumeration": "7"
    },
-   "solution": "RIDDLES"
+   "solution": "RIDDLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In this case, paradoxically, they provide the answer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In this case, paradoxically, they provide the answer",
+       "at": 0,
+       "note": "puzzles ask questions, but here the word for them is what must be entered"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The paradox is that these things usually demand an answer; in this clue ('in this case') they are the answer.",
+     "definitionFit": "Puzzling questions normally need solving, but here their name is itself the solution."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "case"
+    }
+   }
   },
   {
    "number": 21,
@@ -398,7 +984,32 @@
     "text": "Tucked up",
     "enumeration": "4"
    },
-   "solution": "ABED"
+   "solution": "ABED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tucked up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tucked up",
+       "at": 0,
+       "note": "settled between the sheets for the night"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition: 'tucked up' is said of someone settled under the covers.",
+     "definitionFit": "Someone tucked up is lying under the blankets, ready for sleep."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -412,7 +1023,33 @@
     "text": "This carries more honour than cash",
     "enumeration": "6"
    },
-   "solution": "BREVET"
+   "solution": "BREVET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This carries more honour than cash",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This carries more honour than cash",
+       "at": 0,
+       "note": "an army promotion in rank without the matching rise in pay"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Carries' suggests a container, but this is a military commission: an officer gets a higher rank without the pay.",
+     "definitionFit": "An officer given this commission has a higher rank but is still paid at the old rate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "carries"
+    }
+   }
   },
   {
    "number": 23,
@@ -426,7 +1063,44 @@
     "text": "Dangerous, but do us out of it",
     "enumeration": "5"
    },
-   "solution": "ANGER"
+   "solution": "ANGER",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "but",
+       "at": 11,
+       "note": "but in the sense of except, so something is left out"
+      },
+      {
+       "text": "out of it",
+       "at": 21,
+       "note": "letters are to be taken out of what came before"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dangerous",
+       "at": 0
+      },
+      {
+       "words": "do us",
+       "at": 15,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hazardous scheme, so please cheat us out of taking part.",
+     "walkthrough": "There is no definition. 'But' and 'out of it' take the letters of DO US, in order, from the two ends of 'Dangerous'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "do"
+    }
+   }
   },
   {
    "number": 24,
@@ -440,7 +1114,41 @@
     "text": "No age in this place",
     "enumeration": "5"
    },
-   "solution": "GENOA"
+   "solution": "GENOA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this place",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in here means found within, so these letters are what the result contains, in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No age",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody ever seems to grow old here.",
+     "walkthrough": "'In' is all the signal there is: the letters of NO AGE are to be found, rearranged, in the name of an Italian port.",
+     "definitionFit": "The place is a port city in northern Italy, the birthplace of Columbus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 25,
@@ -454,7 +1162,32 @@
     "text": "And in green and cover, Blossom by blossom the Spring begins \" '(Swinburne)",
     "enumeration": "9"
    },
-   "solution": "UNDERWOOD"
+   "solution": "UNDERWOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "And in green and cover, Blossom by blossom the Spring begins \" '(Swinburne)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "And in green and cover, Blossom by blossom the Spring begins \" '(Swinburne)",
+       "at": 0,
+       "note": "a quotation with a word missing after 'green': low growth beneath the trees"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A quotation to complete, from a chorus in Swinburne's Atalanta in Calydon; the missing word comes between 'green' and 'and cover'.",
+     "definitionFit": "Swinburne's line is 'And in green underwood and cover', meaning the shrubs growing beneath taller trees."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -468,7 +1201,34 @@
     "text": "Out of place in a puzzle like this, judged by the tag",
     "enumeration": "5"
    },
-   "solution": "DEEDS"
+   "solution": "DEEDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Out of place in a puzzle like this, judged by the tag",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Out of place in a puzzle like this, judged by the tag",
+       "at": 0,
+       "note": "a well-known saying, or tag, prefers these to words, but a crossword wants words"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The tag is the saying that ends 'not words'. A crossword is made of words, so what the saying prefers has no place in one.",
+     "definitionFit": "The motto 'deeds, not words' makes actions the opposite of what a crossword needs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tag"
+    }
+   }
   },
   {
    "number": 27,
@@ -482,7 +1242,32 @@
     "text": "Major-domo",
     "enumeration": "9"
    },
-   "solution": "SENESCHAL"
+   "solution": "SENESCHAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Major-domo",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Major-domo",
+       "at": 0,
+       "note": "the chief steward of a great household"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition: a major-domo runs a great house, and the answer is the medieval word for such a steward.",
+     "definitionFit": "Both are names for the head steward of a noble household."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -496,7 +1281,32 @@
     "text": "Wordsworth's cuckoo was a wandering one",
     "enumeration": "5"
    },
-   "solution": "VOICE"
+   "solution": "VOICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wordsworth's cuckoo was a wandering one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wordsworth's cuckoo was a wandering one",
+       "at": 0,
+       "note": "the poet asks whether to call it a bird or only a wandering something, heard but unseen"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A quotation: Wordsworth's To the Cuckoo asks whether he should call it 'Bird' or only 'a wandering' thing that is heard.",
+     "definitionFit": "Wordsworth wrote 'shall I call thee Bird, Or but a wandering Voice?'"
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -510,7 +1320,41 @@
     "text": "The measure of laces",
     "enumeration": "5"
    },
-   "solution": "SCALE"
+   "solution": "SCALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The measure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 12,
+       "note": "of here means made out of, so the same letters build something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "laces",
+       "at": 15,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is checking how long the shoelaces or lace trimmings are.",
+     "walkthrough": "'Of' is all the signal there is: the answer is made of the letters of LACES.",
+     "definitionFit": "A graduated ruler or a system of units is what things are measured against."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "of"
+    }
+   }
   },
   {
    "number": 30,
@@ -524,7 +1368,41 @@
     "text": "Money works on the land and where to keep it",
     "enumeration": "9"
    },
-   "solution": "CASHTILLS"
+   "solution": "CASHTILLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "where to keep it",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Money",
+       "at": 0,
+       "gives": "CASH",
+       "note": "cash is ready money"
+      },
+      {
+       "words": "works on the land",
+       "at": 6,
+       "gives": "TILLS",
+       "note": "tills means ploughs and cultivates soil"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wealth is put to use in farming, and here is where to store it.",
+     "walkthrough": "'It' in the definition is the money at the start of the clue.",
+     "definitionFit": "Shops store their takings in these drawers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "works"
+    }
+   }
   }
  ]
 }
