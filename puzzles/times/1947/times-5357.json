@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "34 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 23 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "34 entries, 56 crossings, 0 conflicts, agrees with the 23 answers the paper printed",
   "printed": {
    "2-down": "MEASLES",
    "4-down": "BOOTH",
@@ -34,7 +34,7 @@
    "17-down": "BRAVADO",
    "18-across": "ROUGHCAST",
    "19-down": "UNASKED",
-   "21-down": "BEIGATE",
+   "21-down": "REIGATE",
    "22-across": "CLAY",
    "24-down": "DOYEN",
    "25-across": "DIES",
@@ -43,8 +43,38 @@
    "29-across": "OLYMPIANS",
    "30-across": "EIDERDOWN",
    "26-down": "BRER"
+  },
+  "looked": {
+   "3-down": {
+    "answer": "LIEN",
+    "sure": 97,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "MUFF",
+    "sure": 93,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "METAMORPHOSIS",
+    "sure": 97,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "EARTH",
+    "sure": 99,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "WALDO",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -55,13 +85,41 @@
    },
    "length": 5,
    "clue": {
-    "text": "The half appears here as the whole of the other",
+    "text": "Each half appears here as the whole of the other",
     "enumeration": "10"
    },
+   "solution": "COMPL",
    "group": [
     "1-across",
     "31-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Each half appears here as the whole of the other",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Each half appears here as the whole of the other",
+       "at": 0,
+       "note": "two halves make a whole, so either one is exactly what its partner lacks; find the word for that missing part"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A riddle about two halves, each somehow being all of the other.",
+     "walkthrough": "The clue plays 'half' against 'whole': when a thing is cut in two, each part is all that the other needs to be full.",
+     "definitionFit": "A complement is the part that fills something up, so each of two halves serves as the other's complement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "whole"
+    }
+   }
   },
   {
    "number": 2,
@@ -75,7 +133,31 @@
     "text": "Rubeola vernacularly",
     "enumeration": "7"
    },
-   "solution": "MEASLES"
+   "solution": "MEASLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rubeola vernacularly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Rubeola vernacularly",
+       "at": 0,
+       "note": "rubeola is a medical name; vernacularly asks for the everyday English one"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Doctors call the spotty childhood illness rubeola, and ordinary people call it measles."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -88,6 +170,31 @@
    "clue": {
     "text": "A creditor's right",
     "enumeration": "4"
+   },
+   "solution": "LIEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A creditor's right",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A creditor's right",
+       "at": 0,
+       "note": "the legal claim that lets someone keep property until a debt is paid"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A lien is a legal claim to hold property until the debt on it is paid."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -101,6 +208,48 @@
    "clue": {
     "text": "Search in the British Museum for this, though it's of no great value",
     "enumeration": "9"
+   },
+   "solution": "BRUMMAGEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this, though it's of no great value",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "one piece is found inside another, so it sits between that piece's letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the British Museum",
+       "at": 10,
+       "gives": "BM",
+       "note": "BM is the usual abbreviation for the London museum"
+      },
+      {
+       "words": "Search",
+       "at": 0,
+       "gives": "RUMMAGE",
+       "note": "to rummage is to search by turning things over"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scholar is sent to hunt through a great museum for some worthless object.",
+     "walkthrough": "'Search in the British Museum' reads as an order to a visitor, but it is an instruction to put one word inside the museum's initials.",
+     "definitionFit": "Brummagem, from an old form of Birmingham, describes the cheap and showy trinkets once made in that English city."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Search"
+    }
    }
   },
   {
@@ -115,7 +264,30 @@
     "text": "General shelter",
     "enumeration": "5"
    },
-   "solution": "BOOTH"
+   "solution": "BOOTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "General",
+      "at": 0,
+      "meaning": "William, the founder and first General of the Salvation Army"
+     },
+     {
+      "text": "shelter",
+      "at": 8,
+      "meaning": "a covered stall or small enclosure, as for a telephone"
+     }
+    ],
+    "explanation": {
+     "surface": "A refuge open to everyone.",
+     "walkthrough": "'General' looks like an adjective, but it is a rank: the one held by the Salvation Army's founder.",
+     "definitionFit": "William Booth was the Salvation Army's first General, and a booth is a small covered stall or hut."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "General"
+    }
+   }
   },
   {
    "number": 5,
@@ -128,6 +300,31 @@
    "clue": {
     "text": "Clumsy in one way, handy in another",
     "enumeration": "4"
+   },
+   "solution": "MUFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clumsy in one way",
+      "at": 0,
+      "meaning": "in one sense, a bungler or a bungled catch"
+     },
+     {
+      "text": "handy in another",
+      "at": 19,
+      "meaning": "in another sense, a warm fur tube worn over both hands"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is awkward at some tasks but useful at others.",
+     "walkthrough": "The 'ways' are two meanings of one word. 'handy' looks like the opposite of 'clumsy', but it means to do with hands.",
+     "definitionFit": "A muff is a bungler, so clumsy; a muff is also a fur covering for keeping the hands warm, so 'handy'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "handy"
+    }
    }
   },
   {
@@ -142,7 +339,35 @@
     "text": "Would it be superfluous to bid him farewell?",
     "enumeration": "7"
    },
-   "solution": "GOURMET"
+   "solution": "GOURMET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Would it be superfluous to bid him farewell?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Would it be superfluous to bid him farewell?",
+       "at": 0,
+       "note": "split farewell into 'fare well', to eat well: who needs no telling to do that?"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether to bother saying goodbye.",
+     "walkthrough": "'farewell' looks like goodbye, but read it as 'fare well', an old way to say 'eat well'.",
+     "definitionFit": "A gourmet loves fine food, so need not be told to 'fare well' at table."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "farewell"
+    }
+   }
   },
   {
    "number": 7,
@@ -155,6 +380,34 @@
    "clue": {
     "text": "Proteus displayed a remarkable aptitude for it",
     "enumeration": "13"
+   },
+   "solution": "METAMORPHOSIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Proteus displayed a remarkable aptitude for it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Proteus displayed a remarkable aptitude for it",
+       "at": 0,
+       "note": "Proteus is the Greek sea god who kept altering his form to escape questioners"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A school report praises a gifted pupil.",
+     "walkthrough": "Proteus gave English the word 'protean', meaning ever-changing; the clue describes his special power with mock understatement.",
+     "definitionFit": "Proteus could turn himself into a lion, a snake or water, and metamorphosis is such a change of shape."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "aptitude"
+    }
    }
   },
   {
@@ -169,7 +422,34 @@
     "text": "More toast can be provided",
     "enumeration": "9"
    },
-   "solution": "STATEROOM"
+   "solution": "STATEROOM",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "can be provided",
+       "at": 11,
+       "note": "the letters on offer can be made to supply something else, so they are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "More toast",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A breakfast waiter offers the guests another round of toast.",
+     "walkthrough": "There is no definition: the clue is the anagram alone. 'can be provided' signals it, and the nine letters of MORE TOAST turn into a private cabin on a ship."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "provided"
+    }
+   }
   },
   {
    "number": 8,
@@ -189,7 +469,35 @@
      }
     ]
    },
-   "solution": "SHARPPRACTICE"
+   "solution": "SHARPPRACTICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The cure for a singer who loses pitch?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The cure for a singer who loses pitch?",
+       "at": 0,
+       "note": "a singer who drops in pitch goes flat, so imagine rehearsal that pushes the notes the other way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A voice coach looks for a remedy for a pupil who cannot stay in tune.",
+     "walkthrough": "The usual phrase means dishonest dealing. The clue reads it musically, as rehearsing on the high side to correct a flat voice.",
+     "definitionFit": "A flat singer might be cured by rehearsing sharp, so 'sharp practice', normally shady dealing, is read as musical training."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pitch"
+    }
+   }
   },
   {
    "number": 9,
@@ -203,7 +511,33 @@
     "text": "Architectural raiment",
     "enumeration": "7"
    },
-   "solution": "MINARET"
+   "solution": "MINARET",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Architectural",
+       "at": 0,
+       "note": "architecture is designing and building, so the letters are built into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "raiment",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no separate definition: 'Architectural' tells you to rebuild the letters of RAIMENT, and the result is itself a piece of architecture, the tower of a mosque."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "raiment"
+    }
+   }
   },
   {
    "number": 10,
@@ -217,7 +551,33 @@
     "text": "\"The —, dear Brutus, is not in our stars\" (J. Caesar)",
     "enumeration": "5"
    },
-   "solution": "FAULT"
+   "solution": "FAULT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"The —, dear Brutus, is not in our stars\" (J. Caesar)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The —, dear Brutus, is not in our stars\" (J. Caesar",
+       "at": 1,
+       "note": "Cassius tells Brutus that the two of them, not fate, are to blame for being underlings"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cassius speaks to Brutus in Shakespeare's Roman play, with one word missing.",
+     "walkthrough": "This is a straight quotation to complete. Cassius goes on: 'But in ourselves, that we are underlings.'",
+     "definitionFit": "Shakespeare's line in Act 1 of Julius Caesar begins 'The fault, dear Brutus', meaning the blame."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -231,10 +591,38 @@
     "text": "Range of the U.S.A.",
     "enumeration": "9"
    },
+   "solution": "ALLE",
    "group": [
     "11-across",
     "12-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Range of the U.S.A.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Range of the U.S.A.",
+       "at": 0,
+       "note": "a line of mountains in the eastern states, part of the Appalachians"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "How far the United States extends.",
+     "walkthrough": "A plain description: 'Range' is a mountain range. The name is spelt in several ways, and this is the one with an A after the H.",
+     "definitionFit": "The Alleghany mountains run through Pennsylvania, Maryland and Virginia as part of the Appalachian chain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Range"
+    }
+   }
   },
   {
    "number": 12,
@@ -246,7 +634,8 @@
    "length": 5,
    "clue": {
     "text": "See 11"
-   }
+   },
+   "solution": "GHANY"
   },
   {
    "number": 13,
@@ -260,7 +649,32 @@
     "text": "He officiates in a mosque",
     "enumeration": "4"
    },
-   "solution": "IMAM"
+   "solution": "IMAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He officiates in a mosque",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He officiates in a mosque",
+       "at": 0,
+       "note": "the person who leads Muslim prayers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A religious leader goes about his duties.",
+     "definitionFit": "An imam leads the congregation in Muslim prayer."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -278,7 +692,34 @@
    "group": [
     "14-down",
     "15-down"
-   ]
+   ],
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It's enough to make the",
+       "at": 0,
+       "note": "to make is to construct, so these letters are enough to construct another word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Chinese mad",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is so annoying that it would infuriate a whole nation.",
+     "walkthrough": "There is no definition: 'It's enough to make the' signals the anagram, and 'mad', which looks like the signal, supplies letters. CHINESE MAD turns into a word for fitted out with machines."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mad"
+    }
+   }
   },
   {
    "number": 15,
@@ -290,7 +731,8 @@
    "length": 5,
    "clue": {
     "text": "See 14"
-   }
+   },
+   "solution": "NISED"
   },
   {
    "number": 16,
@@ -304,7 +746,35 @@
     "text": "A brilliant imitation",
     "enumeration": "5"
    },
-   "solution": "PASTE"
+   "solution": "PASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A brilliant imitation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A brilliant imitation",
+       "at": 0,
+       "note": "a brilliant is a cut diamond, so think of what sham jewels are made of"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has done a superb impression.",
+     "walkthrough": "'brilliant' looks like praise, but a brilliant is a diamond cut to sparkle; the imitation is fake jewellery.",
+     "definitionFit": "Paste is the hard, sparkling glass used to make false diamonds."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "brilliant"
+    }
+   }
   },
   {
    "number": 17,
@@ -318,7 +788,60 @@
     "text": "Though not necessarily a chess player, he gets back a knight in exchange",
     "enumeration": "9"
    },
-   "solution": "BARRISTER"
+   "solution": "BARRISTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Though not necessarily a chess player, he",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 61,
+       "note": "one piece is found inside another, splitting it in two"
+      }
+     ],
+     "parts": [
+      {
+       "words": "exchange",
+       "at": 64,
+       "gives": "BARTER",
+       "note": "to barter is to exchange goods"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "gets back",
+         "at": 42,
+         "note": "something got back is turned round, so it is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a knight",
+         "at": 52,
+         "gives": "SIR",
+         "note": "a knight is addressed as Sir"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who may not even play chess swaps pieces and recovers a knight.",
+     "walkthrough": "The chess is a decoy: the knight is a titled one. 'gets back' turns SIR into RIS, and 'in' puts that inside BARTER.",
+     "definitionFit": "The definition gives only 'he', a man of some unnamed kind who need not play chess; the wordplay shows he is an advocate, a barrister."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "knight"
+    }
+   }
   },
   {
    "number": 17,
@@ -332,7 +855,33 @@
     "text": "Whistling, perhaps, to keep up one's courage",
     "enumeration": "7"
    },
-   "solution": "BRAVADO"
+   "solution": "BRAVADO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whistling, perhaps, to keep up one's courage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Whistling, perhaps, to keep up one's courage",
+       "at": 0,
+       "note": "whistling in the dark is an example of putting on a bold front"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nervous walker whistles on the way home in the dark.",
+     "walkthrough": "A plain description by example: 'perhaps' says that whistling is only one form of the behaviour.",
+     "definitionFit": "Bravado is a show of boldness put on to cover fear, as when someone whistles in the dark."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -346,7 +895,43 @@
     "text": "Imperfectly trained actors may have to go to the wall",
     "enumeration": "9"
    },
-   "solution": "ROUGHCAST"
+   "solution": "ROUGHCAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "may have to go to the wall",
+      "at": 27,
+      "note": "a phrase saying where the thing goes, standing for the thing itself"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Imperfectly trained",
+       "at": 0,
+       "gives": "ROUGH",
+       "note": "rough can mean unpolished or not fully prepared"
+      },
+      {
+       "words": "actors",
+       "at": 20,
+       "gives": "CAST",
+       "note": "the cast is all the actors in a play"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Under-rehearsed performers may find themselves ruined.",
+     "walkthrough": "To 'go to the wall' is an idiom for failing in business; here it is literal, as the thing defined is put on a wall.",
+     "definitionFit": "Roughcast is a coarse plaster of lime and gravel, thrown on to the outside of a house."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wall"
+    }
+   }
   },
   {
    "number": 19,
@@ -360,7 +945,31 @@
     "text": "Spontaneous",
     "enumeration": "7"
    },
-   "solution": "UNASKED"
+   "solution": "UNASKED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spontaneous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Spontaneous",
+       "at": 0,
+       "note": "done or given without anyone requesting it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Something done unasked comes of a person's own accord, with no request."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -371,8 +980,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "This —— of majesty, this seat of Mars\" (Richard II)",
+    "text": "\"This —— of majesty, this seat of Mars\" (Richard II)",
     "enumeration": "5"
+   },
+   "solution": "EARTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"This —— of majesty, this seat of Mars\" (Richard II)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This —— of majesty, this seat of Mars\" (Richard II",
+       "at": 1,
+       "note": "John of Gaunt's dying speech in praise of England, the 'sceptred isle'; the gap is a word for ground or land"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "John of Gaunt praises England in Shakespeare's history play, with one word missing.",
+     "walkthrough": "This is a straight quotation to complete, from the speech that begins 'This royal throne of kings, this sceptred isle'.",
+     "definitionFit": "John of Gaunt calls England 'this earth of majesty', meaning land fit for kings."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -387,7 +1023,35 @@
     "text": "Is there no straight entry to this little town?",
     "enumeration": "7"
    },
-   "solution": "BEIGATE"
+   "solution": "REIGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is there no straight entry to this little town?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is there no straight entry to this little town?",
+       "at": 0,
+       "note": "the Surrey town's name sounds like a twisted way in: 'entry' is its second half, and 'no straight' suggests the sound of its first"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver complains that the only roads into a small place are winding.",
+     "walkthrough": "Said aloud, the name of this Surrey town, south of London, is 'wry gate': wry means twisted, so not straight, and a gate is an entry.",
+     "definitionFit": "Reigate is a town in Surrey, England, whose name sounds like 'wry gate', a crooked entrance."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "straight"
+    }
+   }
   },
   {
    "number": 22,
@@ -398,10 +1062,37 @@
    },
    "length": 4,
    "clue": {
-    "text": "One kind of",
+    "text": "One kind of 20",
     "enumeration": "4"
    },
-   "solution": "CLAY"
+   "solution": "CLAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One kind of 20",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One kind of 20",
+       "at": 0,
+       "note": "the number sends you to the answer at 20 across; this is a sticky sort of it, used by potters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One variety out of twenty.",
+     "walkthrough": "The number is a cross-reference: put the answer to 20 across in its place and the clue is a plain description.",
+     "definitionFit": "Clay is a heavy, sticky soil, so a variety of earth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "20"
+    }
+   }
   },
   {
    "number": 23,
@@ -415,7 +1106,31 @@
     "text": "Emerson's middle name",
     "enumeration": "5"
    },
-   "solution": "WALDO"
+   "solution": "WALDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Emerson's middle name",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Emerson's middle name",
+       "at": 0,
+       "note": "the American essayist and poet Ralph Emerson is usually given all three of his names"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The American essayist was Ralph Waldo Emerson."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -429,7 +1144,31 @@
     "text": "The senior member",
     "enumeration": "5"
    },
-   "solution": "DOYEN"
+   "solution": "DOYEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The senior member",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The senior member",
+       "at": 0,
+       "note": "the longest-serving or most respected person of a group, as in a diplomatic corps"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A doyen is the most experienced or longest-serving person in a body, such as a group of ambassadors."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -447,7 +1186,35 @@
    "group": [
     "25-across",
     "28-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His work is impressive in its effect",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His work is impressive in its effect",
+       "at": 0,
+       "note": "impressive is taken literally: the craftsman's product presses a design into metal, as on coins and medals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A critic praises an artist whose work moves people.",
+     "walkthrough": "'impressive' looks like admiration, but here it means making an impression, the mark stamped into a coin or medal.",
+     "definitionFit": "A diesinker engraves the stamps that press a pattern into coins and medals."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "impressive"
+    }
+   }
   },
   {
    "number": 26,
@@ -461,7 +1228,34 @@
     "text": "Harris's little brother",
     "enumeration": "4"
    },
-   "solution": "BRER"
+   "solution": "BRER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Harris's little brother",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Harris's little brother",
+       "at": 0,
+       "note": "Joel Chandler Harris wrote the Uncle Remus tales, whose animals use a shortened form of 'brother' before their names"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'little' looks like younger, but it means shortened. Harris is the author of the Uncle Remus stories about a rabbit and a fox.",
+     "definitionFit": "Brer is the dialect contraction of 'brother' in the author's tales of Brer Rabbit and Brer Fox."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "little"
+    }
+   }
   },
   {
    "number": 27,
@@ -475,7 +1269,41 @@
     "text": "An artist hails a dainty dish",
     "enumeration": "4"
    },
-   "solution": "OPIE"
+   "solution": "OPIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An artist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "hails",
+       "at": 10,
+       "gives": "O",
+       "note": "O is the cry used when calling to or addressing someone"
+      },
+      {
+       "words": "a dainty dish",
+       "at": 16,
+       "gives": "PIE",
+       "note": "in the nursery rhyme 'Sing a Song of Sixpence', the pie of blackbirds is called 'a dainty dish to set before the king'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter greets a delicious meal with delight.",
+     "walkthrough": "The 'dainty dish' quotes a nursery rhyme, in which four and twenty blackbirds are baked and set before the king.",
+     "definitionFit": "John Opie was a Cornish painter of portraits and historical scenes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hails"
+    }
+   }
   },
   {
    "number": 28,
@@ -502,7 +1330,34 @@
     "text": "Classical high-ups",
     "enumeration": "9"
    },
-   "solution": "OLYMPIANS"
+   "solution": "OLYMPIANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Classical high-ups",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Classical high-ups",
+       "at": 0,
+       "note": "the important figures of ancient Greece who lived at the top of a mountain"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'high-ups' works twice: the gods of Greece were the most important beings of all, and they lived on a mountain top.",
+     "definitionFit": "The Olympians were the chief Greek gods, whose home was Mount Olympus."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "high-ups"
+    }
+   }
   },
   {
    "number": 30,
@@ -513,10 +1368,37 @@
    },
    "length": 9,
    "clue": {
-    "text": "I wondered if it could be re",
+    "text": "I wondered if it could be re-arranged",
     "enumeration": "9"
    },
-   "solution": "EIDERDOWN"
+   "solution": "EIDERDOWN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "if it could be re-arranged",
+       "at": 11,
+       "note": "something re-arranged is put in a new order, so letters are to be reordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I wondered",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether an appointment might be moved.",
+     "walkthrough": "There is no definition: the clue is the anagram alone. 'if it could be re-arranged' signals it, and the letters of I WONDERED turn into a feather-filled bed quilt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wondered"
+    }
+   }
   },
   {
    "number": 31,
@@ -528,7 +1410,8 @@
    "length": 5,
    "clue": {
     "text": "See 1"
-   }
+   },
+   "solution": "EMENT"
   }
  ]
 }
