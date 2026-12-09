@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-17",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 8 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 8 answers the paper printed",
   "printed": {
    "8-down": "EYEGLASSES",
    "9-down": "SIMMER",
@@ -28,8 +28,98 @@
    "21-across": "CUTPURSE",
    "24-across": "SUFFOLK",
    "28-across": "OLDMASTER"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "DARTAGNAN",
+    "sure": 98,
+    "flag": false
+   },
+   "6-across": {
+    "answer": "DATE",
+    "sure": 88,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "MARKS",
+    "sure": 92,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "OUBLIETTE",
+    "sure": 99,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "RAMROD",
+    "sure": 97,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "ADMIRAL",
+    "sure": 99,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "ABBOTSFORD",
+    "sure": 99,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "BONEMEAL",
+    "sure": 88,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "THOMAS",
+    "sure": 97,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "PORTHOS",
+    "sure": 99,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "SKATER",
+    "sure": 97,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "FUDGE",
+    "sure": 99,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "VERNON",
+    "sure": 98,
+    "flag": false
+   },
+   "27-down": {
+    "answer": "ISLE",
+    "sure": 98,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "HOOKS",
+    "sure": 97,
+    "flag": false
+   },
+   "30-across": {
+    "answer": "DREW",
+    "sure": 98,
+    "flag": false
+   },
+   "31-across": {
+    "answer": "GRINDSTONE",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -42,6 +132,47 @@
    "clue": {
     "text": "There's an entrance beyond the trees in this part of London",
     "enumeration": "10"
+   },
+   "solution": "ALDERSGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this part of London",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "beyond",
+       "at": 20,
+       "note": "beyond means on the far side, so one part comes after the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the trees",
+       "at": 27,
+       "gives": "ALDERS",
+       "note": "alders are waterside trees of the birch family"
+      },
+      {
+       "words": "an entrance",
+       "at": 8,
+       "gives": "GATE",
+       "note": "a gate is a way in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor in a leafy London district spots a way in past the trees.",
+     "walkthrough": "'beyond' puts the entrance after the trees, so the clue names its parts in the opposite order to the answer.",
+     "definitionFit": "Aldersgate is a district of the City of London, named after one of the old wall's gateways."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -55,6 +186,34 @@
    "clue": {
     "text": "First-class piece of writing",
     "enumeration": "4"
+   },
+   "solution": "AIMS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "First-class",
+       "at": 0,
+       "gives": "AI",
+       "note": "A1 means top quality, with the figure one read as the letter I"
+      },
+      {
+       "words": "piece of writing",
+       "at": 12,
+       "gives": "MS",
+       "note": "MS is the abbreviation for manuscript"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A critic praises a splendid essay.",
+     "walkthrough": "The clue has no definition, only two parts side by side; A1 is written with a letter I for its figure."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -68,6 +227,33 @@
    "clue": {
     "text": "Companion of 16 and 22",
     "enumeration": "9"
+   },
+   "solution": "DARTAGNAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Companion of 16 and 22",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Companion of 16 and 22",
+       "at": 0,
+       "note": "the numbers point to two other answers, and this friend of theirs comes from the same French novel"
+      }
+     ]
+    },
+    "spelling": "D'ARTAGNAN",
+    "explanation": {
+     "walkthrough": "The numbers are other clues in this grid. Solve either and the novel by Dumas that links them supplies this friend.",
+     "definitionFit": "D'Artagnan is the young Gascon who befriends the Three Musketeers in the novel by Dumas."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -81,6 +267,11 @@
    "clue": {
     "text": "Rum sort of eminence",
     "enumeration": "7"
+   },
+   "solution": "ROSTRUM",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Rum sort of eminence'. ROSTRUM is an anagram of RUM SORT with 'eminence' as the definition, but either 'Rum' or 'sort' would have to be both fodder and anagram indicator.",
+    "clue": "Rum sort of eminence"
    }
   },
   {
@@ -93,6 +284,49 @@
    "length": 8,
    "clue": {
     "text": "Much fine wood should appeal to Mr. Culbertson (two words)"
+   },
+   "solution": "GOODDEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Much",
+      "at": 0,
+      "meaning": "a large amount"
+     },
+     {
+      "text": "should appeal to Mr. Culbertson",
+      "at": 15,
+      "meaning": "Ely Culbertson was a famous bridge player, who would be pleased to be given strong cards"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fine",
+       "at": 5,
+       "gives": "GOOD",
+       "note": "fine means of good quality"
+      },
+      {
+       "words": "wood",
+       "at": 10,
+       "gives": "DEAL",
+       "note": "deal is pine or fir timber"
+      }
+     ]
+    },
+    "spelling": "GOOD DEAL",
+    "explanation": {
+     "surface": "A Mr. Culbertson, apparently a timber lover, ought to like a lot of quality wood.",
+     "walkthrough": "Ely Culbertson was the great bridge expert of the 1930s, so what appeals to him is a strong hand of cards, not timber.",
+     "definitionFit": "A large amount is a good deal, and a bridge player such as Ely Culbertson is happy to be given strong cards."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wood"
+    }
    }
   },
   {
@@ -106,6 +340,40 @@
    "clue": {
     "text": "A man to prejudice",
     "enumeration": "6"
+   },
+   "solution": "TOBIAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to",
+       "at": 6,
+       "note": "taken as written"
+      },
+      {
+       "words": "prejudice",
+       "at": 9,
+       "gives": "BIAS",
+       "note": "bias is a prejudice, a leaning to one side"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Here is someone to turn others against.",
+     "walkthrough": "'to' looks like a joining word, but it supplies the first two letters.",
+     "definitionFit": "Tobias is a male first name, found in the Apocrypha's Book of Tobit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "to"
+    }
    }
   },
   {
@@ -119,6 +387,34 @@
    "clue": {
     "text": "Fresh fruit daily",
     "enumeration": "4"
+   },
+   "solution": "DATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fresh fruit daily",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fresh fruit daily",
+       "at": 0,
+       "note": "a fruit whose name is also something on the calendar, new every day"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It looks like a greengrocer's sign, but what is new every morning is what the calendar shows, which shares its name with a sweet brown fruit.",
+     "definitionFit": "The calendar gives a new one each day, and the word also names the fruit of a palm."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Fresh"
+    }
    }
   },
   {
@@ -132,6 +428,48 @@
    "clue": {
     "text": "Little thoroughfare in an atmosphere of bustle",
     "enumeration": "5"
+   },
+   "solution": "ASTIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of bustle",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in means inside, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an atmosphere",
+       "at": 23,
+       "gives": "AIR",
+       "note": "an atmosphere is an air"
+      },
+      {
+       "words": "Little thoroughfare",
+       "at": 0,
+       "gives": "ST",
+       "note": "ST is the short form of street"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A narrow lane is busy with people.",
+     "walkthrough": "'Little' means the thoroughfare is abbreviated, and 'in' sets it inside the atmosphere.",
+     "definitionFit": "A place that is astir is full of movement and activity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Little"
+    }
    }
   },
   {
@@ -146,7 +484,34 @@
     "text": "They provide a good sight for sore eyes",
     "enumeration": "10"
    },
-   "solution": "EYEGLASSES"
+   "solution": "EYEGLASSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They provide a good sight for sore eyes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They provide a good sight for sore eyes",
+       "at": 0,
+       "note": "a sight for sore eyes is a welcome view; here the sight is eyesight, put right by lenses"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'a sight for sore eyes' is an idiom for something welcome; here it is literal, as weak eyes are helped to see.",
+     "definitionFit": "Eyeglasses are lenses that give better vision to people whose eyes are weak."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sight"
+    }
+   }
   },
   {
    "number": 9,
@@ -160,7 +525,33 @@
     "text": "Disclose a certain liveliness",
     "enumeration": "6"
    },
-   "solution": "SIMMER"
+   "solution": "SIMMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disclose a certain liveliness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Disclose a certain liveliness",
+       "at": 0,
+       "note": "think of a liquid on the stove that shows gentle movement, just short of the boil"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The liveliness belongs to a pan of liquid bubbling gently, just below boiling.",
+     "definitionFit": "Liquid that begins to simmer shows small bubbles and movement, a mild kind of liveliness."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "liveliness"
+    }
+   }
   },
   {
    "number": 10,
@@ -173,6 +564,34 @@
    "clue": {
     "text": "Fellows of money and distinction",
     "enumeration": "5"
+   },
+   "solution": "MARKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fellows",
+      "at": 0,
+      "meaning": "men who share a particular first name"
+     },
+     {
+      "text": "money",
+      "at": 11,
+      "meaning": "the former currency units of Germany"
+     },
+     {
+      "text": "distinction",
+      "at": 21,
+      "meaning": "signs that set someone apart, or good scores in an exam"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Three meanings in a row: men's names, German money and signs of merit.",
+     "definitionFit": "Men called Mark, the old German currency, and the signs that set a person apart all share the word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fellows"
+    }
    }
   },
   {
@@ -186,6 +605,32 @@
    "clue": {
     "text": "Dungeon",
     "enumeration": "9"
+   },
+   "solution": "OUBLIETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dungeon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dungeon",
+       "at": 0,
+       "note": "a straight definition: a secret prison cell entered only from above, with a French name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: the clue is one plain definition, and the crossing letters must do the rest.",
+     "definitionFit": "An oubliette is a prison cell reached by a trapdoor, from the French for 'forget', since captives were left there."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -199,6 +644,34 @@
    "clue": {
     "text": "It served to keep war-time charges down",
     "enumeration": "6"
+   },
+   "solution": "RAMROD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It served to keep war-time charges down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It served to keep war-time charges down",
+       "at": 0,
+       "note": "the charges are gunpowder, and they are kept down inside the barrel of a gun"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'charges' sounds like prices held low in war; they are explosive charges, packed down the barrel of a muzzle-loading gun.",
+     "definitionFit": "A ramrod is the stick that packed powder and shot down the barrel of an old gun."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "charges"
+    }
    }
   },
   {
@@ -212,6 +685,32 @@
    "clue": {
     "text": "Naval butterfly",
     "enumeration": "7"
+   },
+   "solution": "ADMIRAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Naval butterfly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Naval butterfly",
+       "at": 0,
+       "note": "a butterfly, often a red one, whose name is also a high rank at sea"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The butterfly is known as red or white, and shares its name with the commander of a fleet.",
+     "definitionFit": "The red admiral is a common butterfly, and the same word is a senior rank in the navy."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -225,6 +724,32 @@
    "clue": {
     "text": "The house that Scott built",
     "enumeration": "10"
+   },
+   "solution": "ABBOTSFORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The house that Scott built",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The house that Scott built",
+       "at": 0,
+       "note": "the Scott is Sir Walter, the novelist, who built himself a mansion in the Scottish Borders"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The wording echoes the nursery rhyme 'The House that Jack Built', but the builder is Sir Walter Scott, the novelist.",
+     "definitionFit": "Abbotsford, near Melrose, is the mansion Sir Walter Scott built for himself beside the Tweed."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -238,6 +763,34 @@
    "clue": {
     "text": "One who sells this may see his business going to the dogs",
     "enumeration": "8"
+   },
+   "solution": "BONEMEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who sells this may see his business going to the dogs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One who sells this may see his business going to the dogs",
+       "at": 0,
+       "note": "going to the dogs usually means falling into ruin; here the goods really are of interest to dogs"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'going to the dogs' normally means going to ruin; here it is literal, as the goods are ground from what dogs like to chew.",
+     "definitionFit": "Bonemeal is ground animal bones, used as feed or fertiliser, so dogs would be keen customers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dogs"
+    }
    }
   },
   {
@@ -252,7 +805,30 @@
     "text": "What is a male sheep ?",
     "enumeration": "6"
    },
-   "solution": "ARAMIS"
+   "solution": "ARAMIS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "A RAM IS",
+     "parts": [
+      {
+       "words": "What is a male sheep",
+       "at": 0,
+       "note": "answer the question in three short words, naming the animal and ending on the verb"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A child asks a simple farmyard question.",
+     "walkthrough": "The clue has no definition: it is a question whose three-word reply runs together into the name of one of Dumas's Three Musketeers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "What"
+    }
+   }
   },
   {
    "number": 17,
@@ -272,7 +848,34 @@
      }
     ]
    },
-   "solution": "MARCOPOLO"
+   "solution": "MARCOPOLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Evidently a game fellow, this old traveller",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Evidently a game fellow, this old traveller",
+       "at": 0,
+       "note": "the traveller went from Venice to China, and the surname is also a game played on horseback"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'game' suggests plucky, but it points to the traveller's surname, which is also a sport played on horseback.",
+     "definitionFit": "The Venetian who journeyed to China in the 13th century has a sport for a surname."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "game"
+    }
+   }
   },
   {
    "number": 18,
@@ -286,7 +889,41 @@
     "text": "Run, Clive! (anag.) but surely not from this!",
     "enumeration": "8"
    },
-   "solution": "CULVERIN"
+   "solution": "CULVERIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "but surely not from this",
+      "at": 20,
+      "note": "'this' is an old gun, which a brave soldier would not flee"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "the standard short label telling you to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Run, Clive",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone urges Clive of India to flee, then doubts that so bold a soldier would.",
+     "walkthrough": "'(anag.)' gives the method outright. Clive is Clive of India, the 18th-century general, who would hardly run from an old cannon.",
+     "definitionFit": "A culverin is an early cannon, the thing a soldier like Clive would not flee."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -299,6 +936,11 @@
    "clue": {
     "text": "Are not highly finished",
     "enumeration": "6"
+   },
+   "solution": "ORNATE",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Are not highly finished'. ORNATE is an anagram of ARE NOT with 'highly finished' as the definition, but no word is left to indicate the anagram.",
+    "clue": "Are not highly finished"
    }
   },
   {
@@ -312,6 +954,34 @@
    "clue": {
     "text": "Long Tom",
     "enumeration": "6"
+   },
+   "solution": "THOMAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Long Tom",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Long Tom",
+       "at": 0,
+       "note": "long here means in full, so write out the name that Tom shortens"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A Long Tom is a big naval gun, but here 'Long' just means the name is not cut short.",
+     "definitionFit": "Tom is the short form of Thomas, so this is the name at its full length."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Long"
+    }
    }
   },
   {
@@ -326,7 +996,41 @@
     "text": "Thief who reduces the prize money",
     "enumeration": "8"
    },
-   "solution": "CUTPURSE"
+   "solution": "CUTPURSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thief",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "who reduces",
+       "at": 6,
+       "gives": "CUT",
+       "note": "to reduce prices or costs is to cut them"
+      },
+      {
+       "words": "the prize money",
+       "at": 18,
+       "gives": "PURSE",
+       "note": "the prize money in boxing or racing is the purse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crook gets at the winnings and leaves the pot smaller.",
+     "walkthrough": "The whole clue tells one story, since this sort of thief also left people with less money.",
+     "definitionFit": "A cutpurse was a pickpocket, who sliced the strings of money bags hung from the belt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reduces"
+    }
+   }
   },
   {
    "number": 22,
@@ -339,6 +1043,32 @@
    "clue": {
     "text": "Companion of 2 and 16",
     "enumeration": "7"
+   },
+   "solution": "PORTHOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Companion of 2 and 16",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Companion of 2 and 16",
+       "at": 0,
+       "note": "the numbers point to two other answers, and this friend of theirs comes from the same French novel"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The numbers are other clues in this grid. Solve either and the novel by Dumas that links them supplies this friend.",
+     "definitionFit": "Porthos is the big, boastful one of the Three Musketeers in the novel by Dumas."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -352,6 +1082,34 @@
    "clue": {
     "text": "He goes on edge",
     "enumeration": "6"
+   },
+   "solution": "SKATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He goes on edge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He goes on edge",
+       "at": 0,
+       "note": "the edge is a sharp metal blade under the foot, on which someone glides"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'on edge' suggests nerves, but the edge is the blade under a boot on the ice.",
+     "definitionFit": "A skater moves over the ice on the edges of metal blades."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "edge"
+    }
    }
   },
   {
@@ -366,7 +1124,34 @@
     "text": "This punch is horse",
     "enumeration": "7"
    },
-   "solution": "SUFFOLK"
+   "solution": "SUFFOLK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This punch is horse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This punch is horse",
+       "at": 0,
+       "note": "punch is neither a drink nor a blow but a breed of heavy working horse, named after an English county"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'punch' looks like a drink or a blow; it is a stocky breed of draught horse from a county in eastern England.",
+     "definitionFit": "The Suffolk Punch is an English breed of heavy farm horse, so this kind of punch is an animal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "punch"
+    }
+   }
   },
   {
    "number": 25,
@@ -380,7 +1165,29 @@
     "text": "Sweet nonsense",
     "enumeration": "5"
    },
-   "solution": "FUDGE"
+   "solution": "FUDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sweet",
+      "at": 0,
+      "meaning": "a soft confection of sugar, butter and milk; a sweet is British for candy"
+     },
+     {
+      "text": "nonsense",
+      "at": 6,
+      "meaning": "an old exclamation meaning rubbish"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Sweet' looks like an adjective, but it is the British noun for a piece of candy.",
+     "definitionFit": "Fudge is a soft sugary candy, and also an old word for rubbish or humbug."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sweet"
+    }
+   }
   },
   {
    "number": 26,
@@ -393,6 +1200,32 @@
    "clue": {
     "text": "Dorothy eloped",
     "enumeration": "6"
+   },
+   "solution": "VERNON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dorothy eloped",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dorothy eloped",
+       "at": 0,
+       "note": "the surname of the Dorothy who, in legend, ran off from Haddon Hall in Derbyshire to marry John Manners"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a piece of English legend: Dorothy of Haddon Hall, in Derbyshire, is said to have slipped away from a ball to marry John Manners.",
+     "definitionFit": "Dorothy Vernon is the Tudor heiress famous for running away from Haddon Hall with her lover."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -406,6 +1239,34 @@
    "clue": {
     "text": "If it's a jumper it's fair",
     "enumeration": "4"
+   },
+   "solution": "ISLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If it's a jumper it's fair",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If it's a jumper it's fair",
+       "at": 0,
+       "note": "a jumper is a British sweater, and fair is the first word of the name of a patterned knitting style"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A jumper is a British sweater. The famous patterned kind comes from a Scottish speck of land whose name begins with 'Fair'.",
+     "definitionFit": "Fair Isle is a style of patterned knitwear named after a Shetland island."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fair"
+    }
    }
   },
   {
@@ -426,7 +1287,34 @@
      }
     ]
    },
-   "solution": "OLDMASTER"
+   "solution": "OLDMASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hanging is his destiny",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hanging is his destiny",
+       "at": 0,
+       "note": "the hanging is on a gallery wall, not on the gallows"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a criminal bound for the gallows, but he is a great painter, whose pictures end up on gallery walls.",
+     "definitionFit": "A great painter of the past, or one of his works, ends up on a gallery wall."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Hanging"
+    }
+   }
   },
   {
    "number": 29,
@@ -439,6 +1327,34 @@
    "clue": {
     "text": "They catch the eye",
     "enumeration": "5"
+   },
+   "solution": "HOOKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They catch the eye",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They catch the eye",
+       "at": 0,
+       "note": "the eye is the small loop of a dress fastening, and these go through it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'catch the eye' suggests something striking, but this eye is the little metal loop in a garment's fastening.",
+     "definitionFit": "Hooks fasten clothes by catching in the small loops called eyes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "eye"
+    }
    }
   },
   {
@@ -452,6 +1368,32 @@
    "clue": {
     "text": "The shadow of his loss — like eclipse, Darkening the world\" (Tennyson)",
     "enumeration": "4"
+   },
+   "solution": "DREW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The shadow of his loss — like eclipse, Darkening the world",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The shadow of his loss — like eclipse, Darkening the world",
+       "at": 0,
+       "note": "a quotation with its verb left out: what the shadow did, as an eclipse does, in coming over"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a quotation to complete: the dash stands for the missing word in Tennyson's Dedication of the Idylls of the King, mourning Prince Albert.",
+     "definitionFit": "Tennyson's line runs 'The shadow of his loss drew like eclipse', meaning it moved gradually over."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -465,6 +1407,33 @@
    "clue": {
     "text": "Noses go to it",
     "enumeration": "10"
+   },
+   "solution": "GRINDSTONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Noses go to it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Noses go to it",
+       "at": 0,
+       "note": "think of the idiom about hard workers and where they keep their noses"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue leans on the idiom for hard, steady work, in which the nose is kept to a tool-sharpening wheel.",
+     "definitionFit": "People who work hard are said to keep their noses to the grindstone, a wheel for sharpening tools."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   }
  ]
