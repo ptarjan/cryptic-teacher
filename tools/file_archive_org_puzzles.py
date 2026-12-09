@@ -3698,15 +3698,21 @@ def number_columns(starts, height):
     return out
 
 
-def sub_columns(rows, height=None):
-    """[rows of each sub-column] of `rows` (the boxes of each row of one clue window), the rows themselves in a one-item list when
-    the window is not cut (SUB_NUMBERED)."""
-    if not SUB_NUMBERED:
-        return [rows]
-    boxes = [w for part in rows for w in part]
+#: SUB_POOLED (columns(), any paper; times-940, 1933-02-10, measured on the cached words): the cuts SUB_NUMBERED finds in the boxes of ONE
+#: reader are the page's, not that reader's: the print's gutters stand where they stand for every reader. The word-level reader
+#: ("times") gives the outdented first-column numbers as no box of their own ("Not a bearded", "Come along, the"), so its window held
+#: no cluster of numbers and was not cut where ch and en5 cut it: its rows stayed joined ("Sent free. nation.", "China town. 1to find bred
+#: in the"), and one of the three voters laid the neighbouring column's words in the clue. The cuts of every reader's window are pooled
+#: (pooled_sub_cuts, set once before the page's columns() calls) and each reader's window is cut at all of them that run through its print.
+SUB_POOLED = True
+SUB_CUTS = contextvars.ContextVar("SUB_CUTS", default=())
+
+
+def window_cuts(boxes, height=None):
+    """[x] of the cuts SUB_NUMBERED makes in the window holding `boxes` (x0, y0, x1, y1, text): the clue-number clusters' left edges."""
     cols = number_columns(opening_numbers(boxes), height)
     if len(cols) < 2:
-        return [rows]
+        return []
     slack = 0.25 * (height or 0)
     cuts = []
     # The print left of the first column (the page's other print) is cut from it too, unless it is set across the cut.
@@ -3720,8 +3726,52 @@ def sub_columns(rows, height=None):
         if 3 * sum(1 for w, _ in cols[k - 1] if w[2] - slack > cut) > len(cols[k - 1]):
             continue
         cuts.append(cut)
+    return cuts
+
+
+def median_height(readings):
+    """The median box height of `readings` (lists of rows of boxes), as columns() measures a line: None when there are none."""
+    heights = sorted(w[3] - w[1] for rows in readings for ws in rows for w in ws)
+    return heights[len(heights) // 2] if heights else None
+
+
+def pooled_sub_cuts(readings, wins, height=None):
+    """(x, ...) the cuts window_cuts finds in the boxes of any of `readings` (lists of rows of boxes) inside each of the main windows
+    `wins` ((x0, x1, right, top[, foot])), the cuts within a line's height of each other one."""
+    if not (SUB_NUMBERED and SUB_POOLED):
+        return ()
+    found = []
+    for x0, x1, _, top, *_ in (w for w in wins if len(w) == 4 or len(w) > 4):
+        for rows in readings:
+            found.extend(window_cuts([w for part in rows for w in part if x0 <= w[0] < x1 and top <= w[1]], height))
+    out = []
+    for c in sorted(found):
+        if not out or c - out[-1] > (height or 0):
+            out.append(c)
+    return tuple(out)
+
+
+def sub_columns(rows, height=None):
+    """[rows of each sub-column] of `rows` (the boxes of each row of one clue window), the rows themselves in a one-item list when
+    the window is not cut (SUB_NUMBERED)."""
+    if not SUB_NUMBERED:
+        return [rows]
+    boxes = [w for part in rows for w in part]
+    cuts = window_cuts(boxes, height)
+    if SUB_POOLED and boxes:
+        lo, hi = min(w[0] for w in boxes), max(w[0] for w in boxes)
+        for c in SUB_CUTS.get():
+            # A pooled cut runs through this window's print: boxes start on both sides of it.
+            if lo < c <= hi and all(abs(c - k) > (height or 0) for k in cuts):
+                cuts.append(c)
+        cuts.sort()
     if not cuts:
         return [rows]
+    return _cut_rows(rows, cuts)
+
+
+def _cut_rows(rows, cuts):
+    """`rows` laid out in len(cuts) + 1 groups by their boxes' left edges against `cuts`; empty rows dropped."""
     out = [[] for _ in range(len(cuts) + 1)]
     for part in rows:
         for k, group in enumerate(out):
@@ -23849,6 +23899,9 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         # JOINED_GAPS: the word-level reading's rows with white at a gutter, where a recogniser's box across it is two columns' lines.
         JOINED_GAPS.set(gap_rows([w for name in READERS if name in ocr_clues.TESS_MODELS for ws in rapid[name] for w in ws],
                                  [e[1] for e in main_edges[:-1]]))
+        SUB_CUTS.set(pooled_sub_cuts([lines, *(rapid[w] for w in READERS)],
+                                     [e for e in windows(gbox, third, m, above, left, split, lead, right, strip) if len(e) == 4],
+                                     median_height([lines, *(rapid[w] for w in READERS)])))
         cols = {"djvu": columns(lines, gbox, third, m, above, left, split, lead, right, strip)}
         for which in READERS:
             cols[which] = columns(rapid[which], gbox, third, m, above, left, split, lead, right, strip)
