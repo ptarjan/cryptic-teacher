@@ -15,8 +15,61 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "28 entries, 48 crossings, 0 conflicts",
+  "looked": {
+   "2-down": {
+    "answer": "IRIS",
+    "sure": 97,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "TENMINUTERULE",
+    "sure": 98,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "HUMP",
+    "sure": 95,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "CLOUT",
+    "sure": 95,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "NUNNERY",
+    "sure": 97,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "RETOUCH",
+    "sure": 97,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "ISLE",
+    "sure": 96,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "BANG",
+    "sure": 92,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "BROKERAGE",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +82,60 @@
    "clue": {
     "text": "It's not properly grasped by N C B employees or politicians in high office",
     "enumeration": "9"
+   },
+   "solution": "MINISTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "politicians in high office",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "grasped by",
+       "at": 18,
+       "note": "something grasped is held within the grip of something else, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "N C B employees",
+       "at": 29,
+       "gives": "MINERS",
+       "note": "the NCB was the National Coal Board, which ran Britain's pits, so its workers were miners"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "not properly",
+         "at": 5,
+         "note": "not in the proper order, so the letters are to be rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "It's",
+         "at": 0,
+         "gives": "ITS",
+         "note": "taken as written, without the apostrophe"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Neither coal workers nor leading politicians have really understood something.",
+     "walkthrough": "'not properly' turns ITS into IST, and 'grasped by' puts that inside MINERS. 'Grasped' looks like 'understood' in the surface.",
+     "definitionFit": "In Britain the senior members of a government, who run its departments, carry this title."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "grasped"
+    }
    }
   },
   {
@@ -42,6 +149,34 @@
    "clue": {
     "text": "Divine female who made her bow after a storm",
     "enumeration": "4"
+   },
+   "solution": "IRIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Divine female who made her bow after a storm",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Divine female who made her bow after a storm",
+       "at": 0,
+       "note": "the divine female is a Greek goddess, and her bow is the coloured one seen in the sky"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Made her bow' suggests a performer's debut; the bow is a rainbow.",
+     "definitionFit": "She was the Greek goddess of the rainbow, which appears once the rain has passed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bow"
+    }
    }
   },
   {
@@ -55,6 +190,41 @@
    "clue": {
     "text": "A yell I'd resort to in theory, not practice",
     "enumeration": "7"
+   },
+   "solution": "IDEALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in theory, not practice",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "resort",
+       "at": 11,
+       "note": "read as re-sort, it tells you to put the letters in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A yell I'd",
+       "at": 0,
+       "note": "taken as written, without the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone supposes they would shout, but never actually does.",
+     "walkthrough": "'resort' is to be read as re-sort, the anagram signal.",
+     "definitionFit": "What happens in a perfect world is true as an idea, whatever goes on in real life."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "resort"
+    }
    }
   },
   {
@@ -68,6 +238,42 @@
    "clue": {
     "text": "It is little Susan's answer to the streaming cold problem",
     "enumeration": "7"
+   },
+   "solution": "TISSUES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "answer to the streaming cold problem",
+      "at": 21,
+      "note": "a single answer, but made up of several paper handkerchiefs"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "It is",
+       "at": 0,
+       "gives": "TIS",
+       "note": "'tis is an old contraction of it is"
+      },
+      {
+       "words": "little Susan's",
+       "at": 6,
+       "gives": "SUES",
+       "note": "Sue is short for Susan, here in the possessive"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A child called Susan has found a cure for a bad cold.",
+     "walkthrough": "'Little' makes Susan's name shorter rather than making her young.",
+     "definitionFit": "Paper handkerchiefs are what you reach for when your nose is running."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "little"
+    }
    }
   },
   {
@@ -81,6 +287,46 @@
    "clue": {
     "text": "I am brought in to manage a place like the Coliseum",
     "enumeration": "4"
+   },
+   "solution": "RUIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a place like the Coliseum",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "am brought in to",
+       "at": 2,
+       "note": "something brought in goes inside, so one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "manage",
+       "at": 19,
+       "gives": "RUN",
+       "note": "to manage a business is to run it"
+      },
+      {
+       "words": "I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A new manager is hired for a grand theatre.",
+     "walkthrough": "The London Coliseum is a theatre, which suits the surface; the one wanted is the ancient amphitheatre in Rome.",
+     "definitionFit": "The Roman amphitheatre is the decayed remains of a great building."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Coliseum"
+    }
    }
   },
   {
@@ -104,6 +350,32 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TENMINUTERULE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It doesn't give M Ps much time to introduce a new bill",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It doesn't give M Ps much time to introduce a new bill",
+       "at": 0,
+       "note": "a House of Commons procedure that limits how long a backbencher may speak for a proposed law"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is close to a straight description: a procedure in the British House of Commons lets a backbencher propose a bill in one very short speech.",
+     "definitionFit": "Under this Commons procedure a backbencher has only a brief speech in which to propose a law."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -123,6 +395,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FIRSTDIVISION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "crack soccer teams",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Initial",
+       "at": 0,
+       "gives": "FIRST",
+       "note": "initial means first, at the beginning"
+      },
+      {
+       "words": "share-out",
+       "at": 8,
+       "gives": "DIVISION",
+       "note": "a share-out is a division of something among several people"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Top football clubs are getting their opening payment.",
+     "walkthrough": "'Initial' looks like a signal to take a starting letter, but it is simply a synonym.",
+     "definitionFit": "When this clue appeared, it was the top tier of the English Football League, where the best clubs played."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Initial"
+    }
    }
   },
   {
@@ -142,6 +449,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "REFINEDSPIRIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Driving necessity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a cultured",
+       "at": 22,
+       "gives": "REFINED",
+       "note": "a cultured person is refined, with polished manners"
+      },
+      {
+       "words": "ghost",
+       "at": 33,
+       "gives": "SPIRIT",
+       "note": "a ghost is a spirit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A well-bred phantom apparently cannot do without something when motoring.",
+     "walkthrough": "The two halves together make a ghost with good manners; the definition wants motor fuel.",
+     "definitionFit": "Petrol is a liquid distilled from crude oil, and a car will not run without it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cultured"
+    }
    }
   },
   {
@@ -161,6 +504,68 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CHINAROSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a fragrant flower",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 20,
+       "note": "out is short for outside, so one part goes round the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "picked",
+       "at": 13,
+       "gives": "CHOSE",
+       "note": "picked means chose"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "I",
+         "at": 0
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "up",
+           "at": 6,
+           "note": "in a down entry, up means the letters are read from bottom to top"
+          }
+         ],
+         "parts": [
+          {
+           "words": "ran",
+           "at": 2,
+           "note": "taken as written"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone dashes up and selects a sweet-smelling bloom.",
+     "walkthrough": "'up' turns RAN into NAR, and 'out' puts CHOSE outside INAR. 'Picked out' reads as one phrase, but the two words do separate jobs.",
+     "definitionFit": "It is an oriental garden bloom, an ancestor of many modern scented shrubs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -174,6 +579,48 @@
    "clue": {
     "text": "Sheds tears about the last Stuart packing stations",
     "enumeration": "9"
+   },
+   "solution": "CANNERIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "packing stations",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 12,
+       "note": "about means around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sheds tears",
+       "at": 0,
+       "gives": "CRIES",
+       "note": "someone who sheds tears cries"
+      },
+      {
+       "words": "the last Stuart",
+       "at": 18,
+       "gives": "ANNE",
+       "note": "Queen Anne, who died in 1714, was the last British monarch of the House of Stuart"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone weeps over a man called Stuart who is filling railway stations.",
+     "walkthrough": "'about' puts CRIES round ANNE; in the surface it only says what the weeping concerns.",
+     "definitionFit": "They are factories where food is packed into tins."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -185,8 +632,32 @@
    },
    "length": 4,
    "clue": {
-    "text": "A hunch that makes one des pendent",
+    "text": "A hunch that makes one despondent",
     "enumeration": "4"
+   },
+   "solution": "HUMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A hunch",
+      "at": 0,
+      "meaning": "a rounded lump on the back, as a camel has"
+     },
+     {
+      "text": "that makes one despondent",
+      "at": 8,
+      "meaning": "in British slang, a fit of gloom or sulking that someone can be given"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone has a gloomy premonition.",
+     "walkthrough": "'Hunch' looks like a premonition, but it is a lump on the back.",
+     "definitionFit": "A hunch is a bulge on the back, and to 'get the hump' is British slang for becoming gloomy or annoyed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hunch"
+    }
    }
   },
   {
@@ -200,6 +671,30 @@
    "clue": {
     "text": "A patch for a cuff, perhaps",
     "enumeration": "5"
+   },
+   "solution": "CLOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A patch",
+      "at": 0,
+      "meaning": "an old or dialect word for a piece of cloth used in mending"
+     },
+     {
+      "text": "a cuff, perhaps",
+      "at": 12,
+      "meaning": "a blow with the hand"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is mending a worn shirt sleeve.",
+     "walkthrough": "The cuff is not part of a sleeve but a blow.",
+     "definitionFit": "The word is an old one for a piece of cloth used in mending, and an everyday one for a heavy blow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cuff"
+    }
    }
   },
   {
@@ -213,6 +708,53 @@
    "clue": {
     "text": "Empty-headed fool backing a classical mount",
     "enumeration": "4"
+   },
+   "solution": "OSSA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a classical mount",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Empty-headed",
+       "at": 0,
+       "gives": "O",
+       "note": "empty suggests nothing, the letter O, and it stands at the head"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backing",
+         "at": 18,
+         "note": "backing means going backwards, so the letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fool",
+         "at": 13,
+         "gives": "ASS",
+         "note": "a fool is an ass"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brainless punter bets on a thoroughbred horse.",
+     "walkthrough": "'backing' turns ASS into SSA, with O at its head. The mount is a mountain, not a horse to bet on.",
+     "definitionFit": "It is the Greek mountain on which the giants of myth piled Pelion in their attempt to reach heaven."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mount"
+    }
    }
   },
   {
@@ -226,6 +768,48 @@
    "clue": {
     "text": "The class of vulgar information we objectively pursue",
     "enumeration": "5"
+   },
+   "solution": "GENUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The class",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "pursue",
+       "at": 47,
+       "note": "to pursue is to follow, so this piece comes after the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vulgar information",
+       "at": 13,
+       "gives": "GEN",
+       "note": "gen is British slang for information; vulgar marks it as slang"
+      },
+      {
+       "words": "we objectively",
+       "at": 32,
+       "gives": "US",
+       "note": "the objective case of we is us"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dispassionate researchers are after a low sort of gossip.",
+     "walkthrough": "'objectively' is grammatical: it asks for the pronoun in the objective case. 'pursue' makes US follow GEN.",
+     "definitionFit": "In biology it is a group of related species, and more loosely any kind or sort."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "objectively"
+    }
    }
   },
   {
@@ -239,6 +823,48 @@
    "clue": {
     "text": "Left in charge at Cambridge?",
     "enumeration": "5"
+   },
+   "solution": "CLARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at Cambridge",
+      "at": 15,
+      "note": "this only says where to look: for the name of a college there"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in means inside, so one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "charge",
+       "at": 8,
+       "gives": "CARE",
+       "note": "a charge is something in your care"
+      },
+      {
+       "words": "Left",
+       "at": 0,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has been given control of things at the university.",
+     "walkthrough": "'Left in charge' reads as one phrase, but 'in' puts L inside CARE. The definition only points to a Cambridge college.",
+     "definitionFit": "It is one of the oldest colleges of the university."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Left"
+    }
    }
   },
   {
@@ -252,6 +878,34 @@
    "clue": {
     "text": "Community centre for retired ladies",
     "enumeration": "7"
+   },
+   "solution": "NUNNERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Community centre for retired ladies",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Community centre for retired ladies",
+       "at": 0,
+       "note": "the community is a religious order, and the women have retired from the world, not from their jobs"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The ladies have withdrawn from the world rather than reached pension age, and the community is a religious one.",
+     "definitionFit": "A religious house is home to a community of women who have withdrawn from worldly life."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "retired"
+    }
    }
   },
   {
@@ -265,6 +919,57 @@
    "clue": {
     "text": "Island newly occupied by a valiant old Moslem commander",
     "enumeration": "7"
+   },
+   "solution": "SALADIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "valiant old Moslem commander",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "occupied by",
+       "at": 13,
+       "note": "a place that is occupied has someone inside it, so one part holds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "newly",
+         "at": 7,
+         "note": "newly suggests a fresh version, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Island",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brave Muslim general of long ago has just taken over an island.",
+     "walkthrough": "'newly' rearranges ISLAND into SLADIN, and 'occupied by' lets A inside.",
+     "definitionFit": "He was the twelfth-century sultan who recaptured Jerusalem from the Crusaders and was famed for his chivalry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "occupied"
+    }
    }
   },
   {
@@ -278,6 +983,31 @@
    "clue": {
     "text": "Extract a further loan to do up a painting?",
     "enumeration": "7"
+   },
+   "solution": "RETOUCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Extract a further loan",
+      "at": 0,
+      "meaning": "to touch someone is slang for getting money from them, here done once more"
+     },
+     {
+      "text": "do up a painting",
+      "at": 26,
+      "meaning": "to improve a picture with small additions of paint"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone borrows more money to have a picture restored.",
+     "walkthrough": "To 'touch' someone for money is slang for getting a loan out of them; the RE at the front makes it a second go.",
+     "definitionFit": "Touching someone for cash is borrowing, so doing it again gets a further loan; an artist also adds small improvements to a picture."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Extract"
+    }
    }
   },
   {
@@ -291,6 +1021,48 @@
    "clue": {
     "text": "With white wine about put on fish",
     "enumeration": "7"
+   },
+   "solution": "HADDOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fish",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 16,
+       "note": "about means around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "white wine",
+       "at": 5,
+       "gives": "HOCK",
+       "note": "hock is a British name for German white wine"
+      },
+      {
+       "words": "put on",
+       "at": 22,
+       "gives": "ADD",
+       "note": "to put on is to add"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook pours wine over a seafood dish.",
+     "walkthrough": "'about' puts HOCK round ADD.",
+     "definitionFit": "It is a North Atlantic relative of the cod, much eaten with chips."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -304,6 +1076,47 @@
    "clue": {
     "text": "Always backing the first mate, right!",
     "enumeration": "7"
+   },
+   "solution": "FOREVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Always",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "backing",
+       "at": 7,
+       "gives": "FOR",
+       "note": "to be backing a plan is to be for it"
+      },
+      {
+       "words": "the first mate",
+       "at": 15,
+       "gives": "EVE",
+       "note": "Eve was the first wife in the Bible, so the first mate"
+      },
+      {
+       "words": "right",
+       "at": 31,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone loyally supports a ship's second-in-command.",
+     "walkthrough": "'backing' looks like a signal to turn letters round, but here it means in favour of. The first mate is Adam's, not a ship's.",
+     "definitionFit": "Both words mean for all time, without end."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "mate"
+    }
    }
   },
   {
@@ -317,6 +1130,47 @@
    "clue": {
     "text": "Soames Forsyte's daughter interrupted by an idle fellow from the Continent",
     "enumeration": "7"
+   },
+   "solution": "FLANEUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "idle fellow from the Continent",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "interrupted by",
+       "at": 26,
+       "note": "something interrupted is broken into, so one part is put inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Soames Forsyte's daughter",
+       "at": 0,
+       "gives": "FLEUR",
+       "note": "Fleur is the daughter of Soames in Galsworthy's The Forsyte Saga"
+      },
+      {
+       "words": "an",
+       "at": 41
+      }
+     ]
+    },
+    "spelling": "FLÂNEUR",
+    "explanation": {
+     "surface": "A Galsworthy heroine is disturbed by a European layabout.",
+     "walkthrough": "'interrupted by' splits FLEUR around AN. The word 'an' looks like part of the idle fellow's description, but it is letters.",
+     "definitionFit": "It is the French word for a man who strolls about town doing nothing much."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "an"
+    }
    }
   },
   {
@@ -330,6 +1184,42 @@
    "clue": {
     "text": "Resentful young archer making a retreat",
     "enumeration": "4"
+   },
+   "solution": "SORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Resentful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "making a retreat",
+       "at": 23,
+       "note": "to retreat is to go back, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "young archer",
+       "at": 10,
+       "gives": "EROS",
+       "note": "Eros, the Greek god of love, is shown as a boy with a bow"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sulky young bowman falls back from the battle.",
+     "walkthrough": "'making a retreat' turns EROS round.",
+     "definitionFit": "Someone who feels hurt and bitter about how they were treated is said to be this about it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "archer"
+    }
    }
   },
   {
@@ -343,6 +1233,41 @@
    "clue": {
     "text": "The boy Gerda transformed",
     "enumeration": "5"
+   },
+   "solution": "EDGAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The boy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "transformed",
+       "at": 14,
+       "note": "transformed means changed in form, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gerda",
+       "at": 8,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lad has wrought a great change in a girl called Gerda.",
+     "walkthrough": "'transformed' looks like a verb with the boy as its subject, but it is the anagram signal.",
+     "definitionFit": "It is a male first name, borne by the writer Wallace and by a character in King Lear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "transformed"
+    }
    }
   },
   {
@@ -356,6 +1281,34 @@
    "clue": {
     "text": "It has no earthly connection with the mainland",
     "enumeration": "4"
+   },
+   "solution": "ISLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It has no earthly connection with the mainland",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It has no earthly connection with the mainland",
+       "at": 0,
+       "note": "'earthly' is to be taken literally: no strip of soil joins it to the mainland"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'No earthly' is usually just emphasis; here it means that no earth links the place to the mainland, only water.",
+     "definitionFit": "Land surrounded by sea has no ground joining it to the mainland."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "earthly"
+    }
    }
   },
   {
@@ -367,8 +1320,41 @@
    },
    "length": 4,
    "clue": {
-    "text": "A blemish in a Brussels car pet",
+    "text": "A blemish in a Brussels carpet",
     "enumeration": "4"
+   },
+   "solution": "SCAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A blemish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in means within, so look inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a Brussels carpet",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Belgian floor covering has a flaw in it.",
+     "walkthrough": "'in' shows that the word runs across the join of 'Brussels carpet'.",
+     "definitionFit": "A mark left on the skin by a healed wound spoils its look."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -382,6 +1368,30 @@
    "clue": {
     "text": "Fringe report that may cause sudden alarm",
     "enumeration": "4"
+   },
+   "solution": "BANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fringe",
+      "at": 0,
+      "meaning": "hair cut straight across the forehead, in the American term"
+     },
+     {
+      "text": "report that may cause sudden alarm",
+      "at": 7,
+      "meaning": "a sudden loud noise, as of a gun"
+     }
+    ],
+    "explanation": {
+     "surface": "News from an extremist group might cause panic.",
+     "walkthrough": "'Report' looks like news, but it is the noise of a gun or an explosion; the fringe is of hair.",
+     "definitionFit": "Americans use the word for hair cut across the forehead, and a report is the sudden noise of a gun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "report"
+    }
    }
   },
   {
@@ -401,6 +1411,43 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SLICKOPERATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "who isn't to be trusted",
+      "at": 19,
+      "note": "the definition describes the kind of person meant"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Adroit",
+       "at": 0,
+       "gives": "SLICK",
+       "note": "adroit means slick, deft in action"
+      },
+      {
+       "words": "telephonist",
+       "at": 7,
+       "gives": "OPERATOR",
+       "note": "a telephonist is an operator, connecting calls at a switchboard"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nimble-fingered switchboard worker cannot be relied on.",
+     "walkthrough": "The two halves describe a deft worker at the switchboard; together they are a smooth trickster.",
+     "definitionFit": "A person who manages affairs with glib cleverness is one to be wary of."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "telephonist"
+    }
    }
   },
   {
@@ -414,6 +1461,33 @@
    "clue": {
     "text": "Go-between's price for a stock transaction",
     "enumeration": "9"
+   },
+   "solution": "BROKERAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go-between's price for a stock transaction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Go-between's price for a stock transaction",
+       "at": 0,
+       "note": "the go-between is a dealer on the Stock Exchange, and the price is the commission charged"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is little disguise here: the price is the fee charged by a middleman, not the price of the stock itself.",
+     "definitionFit": "The middleman who buys and sells shares for clients charges this commission."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "price"
+    }
    }
   }
  ]
