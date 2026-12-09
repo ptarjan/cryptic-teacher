@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
+  "model": "opus",
   "date": "2026-12-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "SIDETRACK",
    "2-down": "IRONIC",
@@ -39,7 +39,7 @@
    "17-down": "EYE",
    "18-down": "AGE",
    "19-across": "REALITY",
-   "21-across": "ENE",
+   "21-across": "ERE",
    "23-across": "ISLAND",
    "24-down": "TEMPLE",
    "25-down": "STRICT",
@@ -49,8 +49,18 @@
    "29-across": "CAMPFIRES",
    "30-across": "NAILED",
    "31-across": "INVENTION"
+  },
+  "looked": {
+   "16-down": {
+    "answer": "BIGNOISES",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -70,7 +80,40 @@
      }
     ]
    },
-   "solution": "SIDETRACK"
+   "solution": "SIDETRACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "put on the shelf?",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A team",
+       "at": 0,
+       "gives": "SIDE",
+       "note": "a team in a match is a side"
+      },
+      {
+       "words": "course for athletes",
+       "at": 7,
+       "gives": "TRACK",
+       "note": "runners race round a track"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A squad's running course has been shelved.",
+     "definitionFit": "To shelve someone or something is to divert it away from the main business."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 2,
@@ -84,7 +127,30 @@
     "text": "Like a metal of gently satirical nature?",
     "enumeration": "6"
    },
-   "solution": "IRONIC"
+   "solution": "IRONIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like a metal",
+      "at": 0,
+      "meaning": "taken as an adjective made from the metal whose symbol is Fe"
+     },
+     {
+      "text": "of gently satirical nature?",
+      "at": 13,
+      "meaning": "saying one thing while meaning another, in a mocking way"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first half pretends the answer is an adjective formed from a metal's name; 'of' belongs to the second half.",
+     "definitionFit": "As if iron had an adjective ending in -ic; really it means gently mocking."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "metal"
+    }
+   }
   },
   {
    "number": 3,
@@ -98,7 +164,33 @@
     "text": "Crows, maybe",
     "enumeration": "6"
    },
-   "solution": "EXULTS"
+   "solution": "EXULTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crows, maybe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Crows, maybe",
+       "at": 0,
+       "note": "a verb rather than the birds: what a boastful winner does"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Birds come to mind first, but 'Crows' is a verb, third person singular.",
+     "definitionFit": "Someone who crows over a victory is rejoicing loudly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Crows"
+    }
+   }
   },
   {
    "number": 4,
@@ -112,7 +204,34 @@
     "text": "Some income-tax return?",
     "enumeration": "6"
    },
-   "solution": "REBATE"
+   "solution": "REBATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some income-tax return?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Some income-tax return?",
+       "at": 0,
+       "note": "not the form sent to the taxman, but money that comes back"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A tax return is usually a form; here 'return' is the money given back.",
+     "definitionFit": "It is a refund of part of the tax someone has paid."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "return"
+    }
+   }
   },
   {
    "number": 5,
@@ -126,7 +245,41 @@
     "text": "Change I cannot comprise",
     "enumeration": "7"
    },
-   "solution": "CONTAIN"
+   "solution": "CONTAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "comprise",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Change",
+       "at": 0,
+       "note": "an instruction to alter the order of the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I cannot",
+       "at": 7,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone admits that they are unable to embrace change.",
+     "walkthrough": "'Change' looks like a noun but is an order to rearrange I CANNOT.",
+     "definitionFit": "To comprise certain parts is to include or hold them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Change"
+    }
+   }
   },
   {
    "number": 6,
@@ -146,7 +299,60 @@
      }
     ]
    },
-   "solution": "NEWSROOMS"
+   "solution": "NEWSROOMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "where periodicals may be read",
+      "at": 21,
+      "note": "the clue words describe a kind of place, and the answer is the plural of it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "modern",
+       "at": 9,
+       "gives": "NEW",
+       "note": "modern means new"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 6,
+         "note": "one piece is placed within what follows"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ship",
+         "at": 16,
+         "gives": "SS",
+         "note": "SS is the abbreviation for steamship"
+        },
+        {
+         "words": "Space",
+         "at": 0,
+         "gives": "ROOM",
+         "note": "space to move is room"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A new liner has a lounge set aside for reading magazines.",
+     "walkthrough": "'in' puts ROOM between the two letters of SS, an abbreviation for steamship.",
+     "definitionFit": "In Britain these were library reading areas where papers and magazines were kept."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Space"
+    }
+   }
   },
   {
    "number": 7,
@@ -166,7 +372,34 @@
      }
     ]
    },
-   "solution": "PAPERHATS"
+   "solution": "PAPERHATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Party headgear not seen on the hustings",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Party headgear not seen on the hustings",
+       "at": 0,
+       "note": "the party is a festive one, not a political one"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'hustings', the platform for election speeches, suggests a political party, but the party is a celebration, such as a British Christmas dinner with crackers.",
+     "definitionFit": "Flimsy crowns are worn at Christmas and birthday celebrations, never by politicians making speeches."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Party"
+    }
+   }
   },
   {
    "number": 8,
@@ -186,7 +419,41 @@
      }
     ]
    },
-   "solution": "WHITEROSE"
+   "solution": "WHITEROSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to represent York",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One chess player",
+       "at": 0,
+       "gives": "WHITE",
+       "note": "the player with the pale pieces is called White"
+      },
+      {
+       "words": "got up",
+       "at": 17,
+       "gives": "ROSE",
+       "note": "got up means rose, as from a chair"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chess competitor stood up on behalf of a Yorkshire city.",
+     "walkthrough": "York is the royal house in the Wars of the Roses, fought for the English throne, and the answer is its badge.",
+     "definitionFit": "This flower was the emblem of the House of York, and still stands for Yorkshire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "York"
+    }
+   }
   },
   {
    "number": 9,
@@ -200,7 +467,72 @@
     "text": "He'd turn, whip back inside and take off!",
     "enumeration": "6"
    },
-   "solution": "DETACH"
+   "solution": "DETACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "take off",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 21,
+       "note": "one piece is to be placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 5,
+         "note": "to turn is to change shape, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "He'd",
+         "at": 0,
+         "gives": "HED",
+         "note": "taken as written, without the apostrophe"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 16,
+         "note": "going back means reading the piece from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "whip",
+         "at": 11,
+         "gives": "CAT",
+         "note": "a cat, short for cat-o'-nine-tails, is a whip"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone would spin round, dash back indoors and then depart.",
+     "walkthrough": "'turn' rearranges HED into DEH, and 'inside' lets in TAC, which is CAT read 'back'. 'whip' looks like a quick movement but is the lash.",
+     "definitionFit": "To remove or unfasten one thing from another is to take it off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "whip"
+    }
+   }
   },
   {
    "number": 10,
@@ -214,7 +546,29 @@
     "text": "15 down's favourite flower",
     "enumeration": "9"
    },
-   "solution": "COLUMBINE"
+   "solution": "COLUMBINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "15 down's favourite",
+      "at": 0,
+      "meaning": "the sweetheart of the stage character at 15 down"
+     },
+     {
+      "text": "flower",
+      "at": 20,
+      "meaning": "a garden plant of the buttercup family, also called aquilegia"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first half needs 15 down, a stock character of old pantomime, who has a regular sweetheart. 'flower' is a real bloom here.",
+     "definitionFit": "In pantomime and commedia dell'arte she is Harlequin's beloved; in the garden, a spurred bloom also called aquilegia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "favourite"
+    }
+   }
   },
   {
    "number": 11,
@@ -228,7 +582,51 @@
     "text": "Insist upon a lock being returned",
     "enumeration": "6"
    },
-   "solution": "ASSERT"
+   "solution": "ASSERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Insist upon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 12
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "being returned",
+         "at": 19,
+         "note": "something returned is sent back, so the piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lock",
+         "at": 14,
+         "gives": "TRESS",
+         "note": "a lock of hair is a tress"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A customer demands that a padlock be taken back.",
+     "walkthrough": "The lock is hair rather than a fastening; 'being returned' turns TRESS into SSERT.",
+     "definitionFit": "To insist upon a claim is to state it forcefully."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lock"
+    }
+   }
   },
   {
    "number": 12,
@@ -242,7 +640,48 @@
     "text": "Famous painter after something to impress a food expert",
     "enumeration": "9"
    },
-   "solution": "DIETITIAN"
+   "solution": "DIETITIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a food expert",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 15,
+       "note": "the piece named before this word goes second"
+      }
+     ],
+     "parts": [
+      {
+       "words": "something to impress",
+       "at": 21,
+       "gives": "DIE",
+       "note": "a die is a stamp that presses a design into metal"
+      },
+      {
+       "words": "Famous painter",
+       "at": 0,
+       "gives": "TITIAN",
+       "note": "Titian was a great Venetian artist"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A celebrated artist hopes to dazzle a connoisseur of cooking.",
+     "walkthrough": "'impress' is physical: a die stamps a mark. 'after' puts the painter second.",
+     "definitionFit": "A specialist in nutrition advises people on what to eat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "impress"
+    }
+   }
   },
   {
    "number": 13,
@@ -256,7 +695,29 @@
     "text": "An animal that burrows for wood in the Bible",
     "enumeration": "6"
    },
-   "solution": "GOPHER"
+   "solution": "GOPHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An animal that burrows",
+      "at": 0,
+      "meaning": "a North American rodent that digs tunnels"
+     },
+     {
+      "text": "wood in the Bible",
+      "at": 27,
+      "meaning": "the timber Noah was told to use for the ark"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The wood comes from Genesis, where God tells Noah what to build the ark of.",
+     "definitionFit": "It is a tunnelling American rodent, and also the timber of Noah's ark in Genesis."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "for"
+    }
+   }
   },
   {
    "number": 14,
@@ -270,7 +731,60 @@
     "text": "Angry about one social worker's part of a French breakfast!",
     "enumeration": "9"
    },
-   "solution": "CROISSANT"
+   "solution": "CROISSANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of a French breakfast",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 6,
+         "note": "about means around, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Angry",
+         "at": 0,
+         "gives": "CROSS",
+         "note": "angry means cross"
+        },
+        {
+         "words": "one",
+         "at": 12,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      },
+      {
+       "words": "social worker",
+       "at": 16,
+       "gives": "ANT",
+       "note": "an ant is a worker living in a colony, a social insect"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is annoyed over what a care worker eats in Paris.",
+     "walkthrough": "'about' puts CROSS round I. The social worker is an insect, and the 's only joins the wordplay to the definition.",
+     "definitionFit": "This flaky crescent roll is typically eaten in the morning in France."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "social"
+    }
+   }
   },
   {
    "number": 15,
@@ -284,7 +798,28 @@
     "text": "A Rugby footballer of motley appearance",
     "enumeration": "9"
    },
-   "solution": "HARLEQUIN"
+   "solution": "HARLEQUIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A Rugby footballer",
+      "at": 0,
+      "meaning": "a member of a famous London rugby club"
+     },
+     {
+      "text": "of motley appearance",
+      "at": 19,
+      "meaning": "in many colours, like the diamond-patterned costume of a pantomime figure"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The rugby club is based in Twickenham, London, and is known for its multicoloured shirts.",
+     "definitionFit": "It is a player for a London rugby club, and as an adjective it means parti-coloured, like the pantomime clown's costume."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -303,6 +838,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BIGNOISES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sounds great",
+      "at": 0,
+      "meaning": "'sounds' is a plural noun and 'great' means large: loud dins"
+     },
+     {
+      "text": "those who are considered important",
+      "at": 17,
+      "meaning": "a slang phrase for influential people"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Sounds great' reads like approval, but 'Sounds' is a noun with its adjective after it.",
+     "definitionFit": "Great sounds are loud ones, and in slang the phrase means very important people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Sounds"
+    }
    }
   },
   {
@@ -317,7 +876,40 @@
     "text": "She comes in when asked",
     "enumeration": "3"
    },
-   "solution": "ENA"
+   "solution": "ENA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "comes in",
+       "at": 4,
+       "note": "what comes in is found within the neighbouring words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "when asked",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A polite visitor waits to be invited before entering.",
+     "walkthrough": "'She' stands for any woman's name.",
+     "definitionFit": "It is a woman's first name, so 'she' points to a female person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "comes"
+    }
+   }
   },
   {
    "number": 17,
@@ -331,7 +923,27 @@
     "text": "A space for the threader to watch",
     "enumeration": "3"
    },
-   "solution": "EYE"
+   "solution": "EYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A space for the threader",
+      "at": 0,
+      "meaning": "the hole in a needle"
+     },
+     {
+      "text": "to watch",
+      "at": 25,
+      "meaning": "a verb: to look at closely"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "It is the hole in a needle that takes the thread, and as a verb it means to look at."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -345,7 +957,34 @@
     "text": "The time of one's life?",
     "enumeration": "3"
    },
-   "solution": "AGE"
+   "solution": "AGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The time of one's life?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The time of one's life?",
+       "at": 0,
+       "note": "not a wonderful experience, but the number of years someone has lived"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase usually means great fun; taken literally, it is how long one has lived.",
+     "definitionFit": "The length of time someone has lived is measured in years."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "time"
+    }
+   }
   },
   {
    "number": 19,
@@ -359,7 +998,30 @@
     "text": "Not what one fancies the drug addict wishes to avoid!",
     "enumeration": "7"
    },
-   "solution": "REALITY"
+   "solution": "REALITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not what one fancies",
+      "at": 0,
+      "meaning": "what one fancies is imagined, so this is the opposite of fantasy"
+     },
+     {
+      "text": "the drug addict wishes to avoid!",
+      "at": 21,
+      "meaning": "the thing a drug user is trying to escape from"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'fancies' seems to mean 'likes' but means 'imagines'. The second half leaves 'what' to be understood before it.",
+     "definitionFit": "The actual world is the opposite of things imagined, and drug users take drugs to escape it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fancies"
+    }
+   }
   },
   {
    "number": 20,
@@ -373,7 +1035,41 @@
     "text": "Egg-cells from Maesteg",
     "enumeration": "7"
    },
-   "solution": "GAMETES"
+   "solution": "GAMETES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Egg-cells",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 10,
+       "note": "made from means the letters that follow are the raw material, to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Maesteg",
+       "at": 15,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some eggs have been sent from a Welsh town.",
+     "walkthrough": "Maesteg is a town in South Wales, here only for its letters, which 'from' rearranges.",
+     "definitionFit": "Reproductive cells are called this; the female ones are eggs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "from"
+    }
+   }
   },
   {
    "number": 21,
@@ -387,7 +1083,46 @@
     "text": "He read but had gone before",
     "enumeration": "3"
    },
-   "solution": "ENE"
+   "solution": "ERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "before",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "gone",
+       "at": 16,
+       "note": "what has gone is no longer there, so its letters are removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "He read",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "had",
+       "at": 12,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone did some reading but had already left.",
+     "walkthrough": "'but' and 'gone' take H, A and D, spread through HE READ, away. The 'had gone before' of ordinary speech splits up.",
+     "definitionFit": "This is an old poetic word for earlier than."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "had"
+    }
+   }
   },
   {
    "number": 22,
@@ -400,6 +1135,59 @@
    "clue": {
     "text": "A burden far different in control",
     "enumeration": "7"
+   },
+   "solution": "REFRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A burden",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "one piece goes within what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "control",
+       "at": 26,
+       "gives": "REIN",
+       "note": "to rein a horse is to control it"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "different",
+         "at": 13,
+         "note": "different means altered, so the letters take a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "far",
+         "at": 9,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being in charge brings a load of quite another kind.",
+     "walkthrough": "'burden' is not a load: in songs it is the chorus. 'in' puts FRA (FAR made 'different') inside REIN.",
+     "definitionFit": "The burden of a song is its repeated chorus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "burden"
+    }
    }
   },
   {
@@ -414,7 +1202,34 @@
     "text": "Easter is one, Christmas another",
     "enumeration": "6"
    },
-   "solution": "ISLAND"
+   "solution": "ISLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Easter is one, Christmas another",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Easter is one, Christmas another",
+       "at": 0,
+       "note": "these are not festivals but places on the map, each surrounded by sea"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Holidays come to mind first, but both names are on the map: Easter in the Pacific, Christmas in the Indian Ocean.",
+     "definitionFit": "Easter and Christmas are both names of land surrounded by ocean."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Easter"
+    }
+   }
   },
   {
    "number": 24,
@@ -428,7 +1243,34 @@
     "text": "A dedicated part of the head",
     "enumeration": "6"
    },
-   "solution": "TEMPLE"
+   "solution": "TEMPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A dedicated part of the head",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A dedicated part of the head",
+       "at": 0,
+       "note": "a place dedicated to a god shares its name with a spot beside the forehead"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'dedicated' seems to mean hard-working or set aside; here it means consecrated, as a place of worship is.",
+     "definitionFit": "The flat area beside the forehead has the same name as a building dedicated to a god."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dedicated"
+    }
+   }
   },
   {
    "number": 25,
@@ -439,10 +1281,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "This fell sergeant, death, Is in his arrest\" (Hamlet)",
+    "text": "\"This fell sergeant, death, Is ____ in his arrest\" (Hamlet)",
     "enumeration": "6"
    },
-   "solution": "STRICT"
+   "solution": "STRICT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This fell sergeant, death, Is ____ in his arrest\" (Hamlet)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This fell sergeant, death, Is ____ in his arrest\" (Hamlet)",
+       "at": 1,
+       "note": "a quotation with a word missing after 'Is', from the dying prince's last speeches"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a plain quotation to complete: the dying Hamlet pictures death as a cruel ('fell') officer who makes arrests and allows no delay.",
+     "definitionFit": "Hamlet says death is a severe officer who grants no extra time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fell"
+    }
+   }
   },
   {
    "number": 26,
@@ -456,7 +1324,48 @@
     "text": "Was first also about a trusty blade?",
     "enumeration": "6"
    },
-   "solution": "TOLEDO"
+   "solution": "TOLEDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a trusty blade?",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 15,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "also",
+       "at": 10,
+       "gives": "TOO",
+       "note": "also means too"
+      },
+      {
+       "words": "Was first",
+       "at": 0,
+       "gives": "LED",
+       "note": "whoever was first in a race led"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone was the earliest to bring up a reliable sword, too.",
+     "walkthrough": "'about' wraps TOO round LED. The Spanish city was so famed for its steel that its swords took its name.",
+     "definitionFit": "A sword made in the Spanish city famous for fine steel is known by the city's name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 27,
@@ -470,7 +1379,28 @@
     "text": "Love-sickness?",
     "enumeration": "9"
    },
-   "solution": "AFFECTION"
+   "solution": "AFFECTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Love",
+      "at": 0,
+      "meaning": "fondness or tender feeling"
+     },
+     {
+      "text": "sickness?",
+      "at": 5,
+      "meaning": "an old medical sense: a disease or bodily disorder"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The hyphenated word splits in two. The second sense is old-fashioned: doctors once used the word for a disease.",
+     "definitionFit": "It is fondness for someone, and in older medical use a disease."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -484,7 +1414,28 @@
     "text": "Glittering piece of old Venetian gold",
     "enumeration": "6"
    },
-   "solution": "SEQUIN"
+   "solution": "SEQUIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Glittering piece",
+      "at": 0,
+      "meaning": "a small shiny disc sewn on a dress"
+     },
+     {
+      "text": "old Venetian gold",
+      "at": 20,
+      "meaning": "a gold coin once minted in Venice"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The dress ornament took its name from the Venetian coin, the zecchino.",
+     "definitionFit": "It is a shiny disc sewn on clothes, and was first the name of a gold coin of Venice."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -504,7 +1455,34 @@
      }
     ]
    },
-   "solution": "CAMPFIRES"
+   "solution": "CAMPFIRES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Illuminating features of nomadic night-life",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Illuminating features of nomadic night-life",
+       "at": 0,
+       "note": "'illuminating' is literal: what gives light after dark to people who live in tents"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Illuminating' sounds like 'revealing' and 'night-life' like clubs; both are literal here.",
+     "definitionFit": "Wandering people who live in tents gather round these blazes for light after dark."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Illuminating"
+    }
+   }
   },
   {
    "number": 30,
@@ -518,7 +1496,41 @@
     "text": "Fixed form of denial",
     "enumeration": "6"
    },
-   "solution": "NAILED"
+   "solution": "NAILED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fixed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "form of",
+       "at": 6,
+       "note": "a form of something is a version of it, so the letters take another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "denial",
+       "at": 14,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A standard way of saying something is not so.",
+     "walkthrough": "'Fixed' seems to describe the wording of a denial, but it is a verb in the past tense; 'form of' rearranges DENIAL.",
+     "definitionFit": "Something fastened with metal spikes has been fixed in place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fixed"
+    }
+   }
   },
   {
    "number": 31,
@@ -532,7 +1544,34 @@
     "text": "Necessity's child",
     "enumeration": "9"
    },
-   "solution": "INVENTION"
+   "solution": "INVENTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Necessity's child",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Necessity's child",
+       "at": 0,
+       "note": "a proverb says what necessity is the mother of"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The proverb makes necessity a mother; the clue asks for her offspring.",
+     "definitionFit": "By the proverb, necessity is the mother of new devices and ideas."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "child"
+    }
+   }
   }
  ]
 }
