@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-05",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "SECONDTHOUGHTS",
    "1-down": "SAVES",
@@ -49,8 +49,23 @@
    "28-across": "OUTWARD",
    "29-across": "GUNFIRE",
    "30-across": "LANDSETTLEMENT"
+  },
+  "looked": {
+   "4-down": {
+    "answer": "TRELAWNY",
+    "sure": 97,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "MEATLESS",
+    "sure": 85,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +76,7 @@
    },
    "length": 14,
    "clue": {
-    "text": "They suggest very quick of thinking, but are often then, reverse _",
+    "text": "They suggest very quick thinking, but are often the reverse",
     "enumeration": "6,8",
     "separators": [
      {
@@ -70,7 +85,34 @@
      }
     ]
    },
-   "solution": "SECONDTHOUGHTS"
+   "solution": "SECONDTHOUGHTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They suggest very quick thinking, but are often the reverse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They suggest very quick thinking, but are often the reverse",
+       "at": 0,
+       "note": "one word sounds like a tiny unit of time, yet in the usual phrase it means coming later, after a delay"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A thought that takes one second would be quick, but second thoughts are the slow ones that follow the first.",
+     "definitionFit": "Ideas lasting a single tick of the clock would be fast; reconsiderations come late."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "quick"
+    }
+   }
   },
   {
    "number": 1,
@@ -84,7 +126,34 @@
     "text": "How the goalkeeper salutes the soldier",
     "enumeration": "5"
    },
-   "solution": "SAVES"
+   "solution": "SAVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How the goalkeeper salutes the soldier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How the goalkeeper salutes the soldier",
+       "at": 0,
+       "note": "'Salute the Soldier' was a 1944 British campaign asking people to put money by, and the verb also suits a keeper stopping shots"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Salute the Soldier' was the British national savings drive of 1944, so the way to salute him was to save, which is a goalkeeper's job.",
+     "definitionFit": "A keeper stops shots, and wartime Britons honoured the army by putting money aside."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "salutes"
+    }
+   }
   },
   {
    "number": 2,
@@ -98,7 +167,36 @@
     "text": "Plant a blacksmith may find difficult to raise",
     "enumeration": "9"
    },
-   "solution": "COLTSFOOT"
+   "solution": "COLTSFOOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "COLTS FOOT",
+     "parts": [
+      {
+       "words": "a blacksmith may find difficult to raise",
+       "at": 6,
+       "note": "to shoe a young horse the smith must lift its hoof, which it may resist"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A blacksmith struggles to grow a certain plant.",
+     "walkthrough": "'Raise' suggests growing the plant, but it means lifting: split the answer as a colt's foot, which the smith must pick up to shoe.",
+     "definitionFit": "A yellow wild flower of the daisy family, once used as a cough remedy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "raise"
+    }
+   }
   },
   {
    "number": 3,
@@ -112,7 +210,36 @@
     "text": "For the time being it is' not this in France",
     "enumeration": "5"
    },
-   "solution": "NONCE"
+   "solution": "NONCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For the time being",
+      "at": 0,
+      "note": "the word is mostly met in the set phrase beginning 'for the'"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "NON CE",
+     "parts": [
+      {
+       "words": "not this in France",
+       "at": 26,
+       "note": "put 'not' and 'this' into French, one word each"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is, for now, not the case in France.",
+     "walkthrough": "French 'non' and 'ce' run together. The definition leans on the phrase 'for the nonce', meaning for now.",
+     "definitionFit": "The phrase 'for the nonce' means temporarily, and as an adjective it describes a thing made for one occasion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "France"
+    }
+   }
   },
   {
    "number": 4,
@@ -126,7 +253,33 @@
     "text": "Cornishmen were determined he should be immortal",
     "enumeration": "8"
    },
-   "solution": "TRELAWNY"
+   "solution": "TRELAWNY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cornishmen were determined he should be immortal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cornishmen were determined he should be immortal",
+       "at": 0,
+       "note": "recall the Cornish anthem in which twenty thousand men ask whether a bishop shall die"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Cornwall's anthem asks 'And shall Trelawny die? Here's twenty thousand Cornish men will know the reason why!' He was a bishop jailed by James II.",
+     "definitionFit": "Cornwall's anthem has twenty thousand men vowing that this imprisoned bishop shall not die."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "immortal"
+    }
+   }
   },
   {
    "number": 5,
@@ -140,7 +293,34 @@
     "text": "A science for men of vision",
     "enumeration": "6"
    },
-   "solution": "OPTICS"
+   "solution": "OPTICS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A science for men of vision",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A science for men of vision",
+       "at": 0,
+       "note": "vision here is eyesight, not foresight"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Men of vision' suggests far-sighted leaders, but the science is simply the one concerned with light and sight.",
+     "definitionFit": "This branch of physics studies light and how we see."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "vision"
+    }
+   }
   },
   {
    "number": 6,
@@ -154,7 +334,33 @@
     "text": "Stone statesman",
     "enumeration": "4"
    },
-   "solution": "GLAD"
+   "solution": "GLAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stone statesman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stone statesman",
+       "at": 0,
+       "note": "put the first word on the end of what you want and you have a Victorian prime minister"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Add 'stone' to the answer and you get Gladstone, four times prime minister under Queen Victoria.",
+     "definitionFit": "Followed by 'stone', it completes the name of Queen Victoria's Liberal prime minister."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stone"
+    }
+   }
   },
   {
    "number": 7,
@@ -167,6 +373,33 @@
    "clue": {
     "text": "Meath (anag.)",
     "enumeration": "5"
+   },
+   "solution": "THAME",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 7,
+       "note": "short for anagram, an open instruction to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Meath",
+       "at": 0,
+       "note": "all five letters, taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue has no definition, only letters to rearrange. Meath is an Irish county; Thame is a town in Oxfordshire, England."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -180,6 +413,34 @@
    "clue": {
     "text": "Every dog has his day, but this is a vegetarian's",
     "enumeration": "8"
+   },
+   "solution": "MEATLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Every dog has his day, but this is a vegetarian's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Every dog has his day, but this is a vegetarian's",
+       "at": 0,
+       "note": "what word before 'day' names one that would suit someone who eats only plants?"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The proverb gives dogs their day; a vegetarian's would be a meatless day, a familiar idea under wartime rationing.",
+     "definitionFit": "A day without flesh on the menu, common under rationing, is one that suits a plant eater."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "day"
+    }
    }
   },
   {
@@ -194,7 +455,35 @@
     "text": "In the Laval ancestry",
     "enumeration": "7"
    },
-   "solution": "VALANCE"
+   "solution": "VALANCE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "what you want is contained within the run of letters that follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Laval ancestry",
+       "at": 3,
+       "note": "the letters run across the gap between the last two words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something in the family tree of the Lavals, a name known in 1944 from the French politician.",
+     "walkthrough": "The clue has no definition: 'In' says to look inside 'Laval ancestry'. A valance is a short curtain, as round a bed frame."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ancestry"
+    }
+   }
   },
   {
    "number": 10,
@@ -205,10 +494,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "Not one of those associated of with ale",
+    "text": "Not one of those associated with ale",
     "enumeration": "7"
    },
-   "solution": "TEACAKE"
+   "solution": "TEACAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not one of those associated with ale",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not one of those associated with ale",
+       "at": 0,
+       "note": "think of the phrase that pairs beer with something baked, then of one that goes with a milder drink"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The stock phrase is 'cakes and ale', from Twelfth Night. A teacake, a British currant bun eaten toasted, goes with a different drink.",
+     "definitionFit": "Cakes are proverbially paired with beer, but this bun by its name belongs to another drink."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "associated"
+    }
+   }
   },
   {
    "number": 11,
@@ -222,7 +538,33 @@
     "text": "Can't see sun (anag.)",
     "enumeration": "10"
    },
-   "solution": "SUSTENANCE"
+   "solution": "SUSTENANCE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 15,
+       "note": "short for anagram, an open instruction to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Can't see sun",
+       "at": 0,
+       "note": "all ten letters, taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue has no definition, only letters to rearrange. Sustenance is nourishment."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -236,7 +578,29 @@
     "text": "A material not judged by eye alone",
     "enumeration": "4"
    },
-   "solution": "FELT"
+   "solution": "FELT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A material",
+      "at": 0,
+      "meaning": "a cloth made of matted wool, used for hats"
+     },
+     {
+      "text": "not judged by eye alone",
+      "at": 11,
+      "meaning": "examined with the fingers as well as looked at"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two definitions join into one sensible remark about testing cloth; the second is a past participle.",
+     "definitionFit": "The noun is a pressed woollen cloth; the past participle means touched, so assessed by hand as well as sight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "judged"
+    }
+   }
   },
   {
    "number": 13,
@@ -247,10 +611,44 @@
    },
    "length": 4,
    "clue": {
-    "text": "Russia'sagriculturallimit",
+    "text": "Russia's agricultural limit",
     "enumeration": "4"
    },
-   "solution": "URAL"
+   "solution": "URAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Russia's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "limit",
+       "at": 22,
+       "note": "a limit is the far edge, so only the closing stretch is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "agricultural",
+       "at": 9,
+       "note": "its closing letters are a word in themselves"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a boundary to how far Russia can farm.",
+     "walkthrough": "'limit' points to the end of 'agricultural'. The whole clue also hints at the Urals, the mountains bounding European Russia.",
+     "definitionFit": "A mountain range and a river of this name belong to that country."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "limit"
+    }
+   }
   },
   {
    "number": 14,
@@ -264,7 +662,34 @@
     "text": "Eating leaves-but which kind ?",
     "enumeration": "8"
    },
-   "solution": "BROWSING"
+   "solution": "BROWSING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eating leaves-but which kind",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Eating leaves-but which kind",
+       "at": 0,
+       "note": "leaves grow on trees and are also pages, and one verb covers what deer do to the first and readers to the second"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Deer browse on foliage; readers browse through the leaves of a book, so the clue asks which is meant.",
+     "definitionFit": "Animals feed on foliage this way, and people in bookshops sample pages."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "leaves"
+    }
+   }
   },
   {
    "number": 14,
@@ -278,7 +703,34 @@
     "text": "An opening for trade",
     "enumeration": "8"
    },
-   "solution": "BACKDOOR"
+   "solution": "BACKDOOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An opening for trade",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An opening for trade",
+       "at": 0,
+       "note": "an actual entrance to a house, the one that delivery people were expected to use"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a business opportunity, but the opening is a real one: tradesmen calling at a house were sent round to the rear.",
+     "definitionFit": "Delivery men and other tradesmen traditionally entered a house by the rear entrance."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "opening"
+    }
+   }
   },
   {
    "number": 15,
@@ -296,7 +748,34 @@
    "group": [
     "15-down",
     "27-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not where they ride the high horse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not where they ride the high horse",
+       "at": 0,
+       "note": "take 'high' as tall, and think of islands known for a very small pony"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "To be on your high horse is to be haughty, but here 'high' is literal: Shetland, the islands north of Scotland, is famous for tiny ponies.",
+     "definitionFit": "These Scottish islands are known for tiny ponies, so nobody there is mounted on a tall animal."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "high"
+    }
+   }
   },
   {
    "number": 16,
@@ -310,7 +789,32 @@
     "text": "He wrote \"Urn Burial\"",
     "enumeration": "6"
    },
-   "solution": "BROWNE"
+   "solution": "BROWNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He wrote \"Urn Burial\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He wrote \"Urn Burial\"",
+       "at": 0,
+       "note": "a plain question of knowledge: a seventeenth-century Norwich doctor and essayist"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no trick: Sir Thomas Browne published 'Urn Burial', on ancient funeral customs, in 1658.",
+     "definitionFit": "Sir Thomas, a Norwich physician, was the author of that 1658 essay on funeral customs."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -330,7 +834,34 @@
      }
     ]
    },
-   "solution": "WHITEWINE"
+   "solution": "WHITEWINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "By inference the sort of liquor that may be looked on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "By inference the sort of liquor that may be looked on",
+       "at": 0,
+       "note": "the Bible warns against looking on one colour of drink, so another colour must be allowed"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Proverbs 23 says 'Look not thou upon the wine when it is red'. The inference is that white wine is safe to look at.",
+     "definitionFit": "Proverbs forbids gazing at the red kind, so the other colour is presumably permitted."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "inference"
+    }
+   }
   },
   {
    "number": 18,
@@ -344,7 +875,34 @@
     "text": "Noah was in the dark as to the possibilities of this, of course",
     "enumeration": "8"
    },
-   "solution": "ARCLIGHT"
+   "solution": "ARCLIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Noah was in the dark as to the possibilities of this, of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Noah was in the dark as to the possibilities of this, of course",
+       "at": 0,
+       "note": "a bright electric lamp, unknown in the Bible, whose name sounds as if it belonged on Noah's vessel"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "An arc light is an electric lamp, and 'arc' sounds like Noah's ark. 'In the dark' means both ignorant and unlit.",
+     "definitionFit": "An electric lamp Noah could not have known, though its name sounds like a lamp for his boat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dark"
+    }
+   }
   },
   {
    "number": 19,
@@ -358,7 +916,35 @@
     "text": "Chop allowed",
     "enumeration": "6"
    },
-   "solution": "CUTLET"
+   "solution": "CUTLET",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Chop",
+       "at": 0,
+       "gives": "CUT",
+       "note": "to chop something is to cut it"
+      },
+      {
+       "words": "allowed",
+       "at": 5,
+       "gives": "LET",
+       "note": "to have allowed something is to have let it happen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of meat is permitted, as under wartime rationing.",
+     "walkthrough": "Both words are needed for the wordplay, so no definition is left over, but a cutlet happens to be a small chop of meat too."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Chop"
+    }
+   }
   },
   {
    "number": 20,
@@ -372,7 +958,33 @@
     "text": "Umbrellas partly rolled",
     "enumeration": "8"
    },
-   "solution": "BROLLIES"
+   "solution": "BROLLIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Umbrellas partly rolled",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Umbrellas partly rolled",
+       "at": 0,
+       "note": "the everyday British name for these, a word with 'roll' inside it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Brolly is British slang for an umbrella, and the letters of 'roll' are part of the word, so it is 'partly rolled'.",
+     "definitionFit": "British slang shortens the rain shelter's name, and its spelling happens to contain 'roll'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rolled"
+    }
+   }
   },
   {
    "number": 21,
@@ -386,7 +998,34 @@
     "text": "The tee rather than the tea is his concern",
     "enumeration": "6"
    },
-   "solution": "CADDIE"
+   "solution": "CADDIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The tee rather than the tea is his concern",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The tee rather than the tea is his concern",
+       "at": 0,
+       "note": "a golfer's helper, whose name sounds like a box for tea leaves"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A tea caddy is a box for tea; spelt with -IE, the word is the person who carries a golfer's clubs.",
+     "definitionFit": "A golfer's bag carrier attends at the tee, unlike the similar-sounding box for tea leaves."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tea"
+    }
+   }
   },
   {
    "number": 22,
@@ -400,7 +1039,30 @@
     "text": "The land-girl does what the land lady lets her",
     "enumeration": "4"
    },
-   "solution": "DIGS"
+   "solution": "DIGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The land-girl does",
+      "at": 0,
+      "meaning": "land girls were women doing wartime farm work, such as turning the soil"
+     },
+     {
+      "text": "what the land lady lets her",
+      "at": 19,
+      "meaning": "rented rooms, in British slang"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Lets' reads as 'permits', but the landlady is renting out rooms. Land girls did farm work in wartime Britain.",
+     "definitionFit": "The verb means turns over soil, as a farm worker would; the noun is British slang for lodgings."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lets"
+    }
+   }
   },
   {
    "number": 23,
@@ -414,7 +1076,34 @@
     "text": "Found up a gum-tree in Malay",
     "enumeration": "5"
    },
-   "solution": "GUTTA"
+   "solution": "GUTTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Found up a gum-tree in Malay",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Found up a gum-tree in Malay",
+       "at": 0,
+       "note": "to be up a gum tree is to be stuck, but here it is a real tree and its sap"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Up a gum tree' is British slang for being in a fix. Here it is literal: gutta, as in gutta-percha, is a rubbery gum from Malayan trees.",
+     "definitionFit": "The rubbery sap of Malayan trees, best known in the compound with 'percha'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "gum-tree"
+    }
+   }
   },
   {
    "number": 24,
@@ -428,7 +1117,34 @@
     "text": "Once won a campaign, now to gain it one must win a campaign",
     "enumeration": "10"
    },
-   "solution": "PARLIAMENT"
+   "solution": "PARLIAMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Once won a campaign, now to gain it one must win a campaign",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Once won a campaign, now to gain it one must win a campaign",
+       "at": 0,
+       "note": "the first campaign was fought with armies in the 1640s, the second is fought with votes"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Parliament beat Charles I in the English Civil War; today a candidate enters it by winning an election campaign.",
+     "definitionFit": "This body beat the king in the English Civil War, and members now enter it through elections."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "campaign"
+    }
+   }
   },
   {
    "number": 25,
@@ -442,7 +1158,34 @@
     "text": "Found hiding in crannies",
     "enumeration": "5"
    },
-   "solution": "ANNIE"
+   "solution": "ANNIE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Found hiding in",
+       "at": 0,
+       "note": "something is concealed inside, so look within what comes next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "crannies",
+       "at": 16,
+       "note": "the name sits inside this word, in order"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone or something has been discovered lurking in small cracks.",
+     "walkthrough": "The clue has no definition: the words 'Found hiding in' simply send you inside 'crannies' for a woman's name."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -456,7 +1199,34 @@
     "text": "Bridge for cricket",
     "enumeration": "5"
    },
-   "solution": "TRENT"
+   "solution": "TRENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bridge for cricket",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bridge for cricket",
+       "at": 0,
+       "note": "the first word completes the name of a Test match ground in Nottingham"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Bridge looks like a card game swapped for cricket, but Trent Bridge is a famous cricket ground in Nottingham, England.",
+     "definitionFit": "Placed before Bridge it names the Nottingham ground where Test matches are played."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bridge"
+    }
+   }
   },
   {
    "number": 27,
@@ -483,7 +1253,40 @@
     "text": "Out on guard",
     "enumeration": "7"
    },
-   "solution": "OUTWARD"
+   "solution": "OUTWARD",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 4,
+       "note": "on means attached to, so one piece is joined to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Out",
+       "at": 0
+      },
+      {
+       "words": "guard",
+       "at": 7,
+       "gives": "WARD",
+       "note": "ward is an old word for a guard, as in 'watch and ward'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sentry is away from base on watch.",
+     "walkthrough": "The clue has no definition beyond its wordplay: 'on' joins the parts, though 'Out' also hints at the meaning."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
+   }
   },
   {
    "number": 29,
@@ -497,7 +1300,32 @@
     "text": "The soldier's early tea",
     "enumeration": "7"
    },
-   "solution": "GUNFIRE"
+   "solution": "GUNFIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The soldier's early tea",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The soldier's early tea",
+       "at": 0,
+       "note": "army slang for the cup served before the first parade, named after the noise of battle"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It is army slang, not a pun: 'gunfire' is the tea given to British troops first thing in the morning.",
+     "definitionFit": "British army slang gives this name to the cup served to troops before dawn duties."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
@@ -517,7 +1345,34 @@
      }
     ]
    },
-   "solution": "LANDSETTLEMENT"
+   "solution": "LANDSETTLEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One hopes for it after an earthquake",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One hopes for it after an earthquake",
+       "at": 0,
+       "note": "a phrase for planting people on farms, taken instead as the ground itself calming down"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Land settlement is a scheme for placing people on farms; after a quake you would hope that the land itself settles.",
+     "definitionFit": "Once the tremors stop, people want the ground to become still again."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "earthquake"
+    }
+   }
   }
  ]
 }
