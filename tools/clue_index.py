@@ -125,7 +125,6 @@ REPRINTS = {
 # their copies are the same puzzle by design, not a page under a wrong id.
 SYNDICATED = {
     frozenset(pair): why for pair, why in (
-        (("times-25205", "times-25451"), "the Times of 2012-07-03, re-run on 2013-04-17 with five clues rewritten (7 across HOB became HUB)"),
         (("canberra", "times"), "the Canberra Times reprinted the Times's cryptic in the 1970s"),
     )
 }
