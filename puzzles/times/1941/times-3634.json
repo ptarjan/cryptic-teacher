@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-08",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "MICHAELMASDAISY",
    "1-down": "MARBLEHALLS",
@@ -46,8 +46,18 @@
    "24-across": "LICTOR",
    "24-down": "LEA",
    "26-across": "ATLANTICCHARTER"
+  },
+  "looked": {
+   "12-across": {
+    "answer": "ASKAFAVOUR",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -67,7 +77,36 @@
      }
     ]
    },
-   "solution": "MICHAELMASDAISY"
+   "solution": "MICHAELMASDAISY",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "September",
+       "at": 0,
+       "gives": "MICHAELMAS",
+       "note": "the feast of St Michael falls on 29 September, so the month points to its name"
+      },
+      {
+       "words": "cycling bride",
+       "at": 10,
+       "gives": "DAISY",
+       "note": "the girl of the music-hall song who is asked to marry and ride 'a bicycle made for two'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman rides off to her autumn wedding on a bicycle.",
+     "walkthrough": "The clue has no definition: the two pieces together name an autumn-flowering aster. The bride is Daisy Bell from the old music-hall song."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "bride"
+    }
+   }
   },
   {
    "number": 1,
@@ -87,7 +126,34 @@
      }
     ]
    },
-   "solution": "MARBLEHALLS"
+   "solution": "MARBLEHALLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bunn's ambitious dream dwelling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bunn's ambitious dream dwelling",
+       "at": 0,
+       "note": "Alfred Bunn wrote the words of Balfe's opera The Bohemian Girl, with a song about dreaming of living somewhere grand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Bunn has grand ideas about a perfect home.",
+     "walkthrough": "Alfred Bunn was the librettist of The Bohemian Girl (1843); its best-known song begins 'I dreamt I dwelt', which the clue's last two words echo.",
+     "definitionFit": "Bunn's lyric opens 'I dreamt that I dwelt in' these, a palatial home for a girl raised by gypsies."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dream"
+    }
+   }
   },
   {
    "number": 2,
@@ -101,7 +167,35 @@
     "text": "This is not hard; often in fact the nearest thing to a sitter",
     "enumeration": "7"
    },
-   "solution": "CUSHION"
+   "solution": "CUSHION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is not hard; often in fact the nearest thing to a sitter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This is not hard; often in fact the nearest thing to a sitter",
+       "at": 0,
+       "note": "a sitter is slang for something easy, but here it is a person in a chair and 'hard' is about touch"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A task is easy, almost impossible to get wrong.",
+     "walkthrough": "In British slang a sitter is an easy chance, such as a simple catch. Here it is someone sitting, and what is nearest to that person is soft.",
+     "definitionFit": "It is soft, and on a chair it lies directly beneath the person sitting."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sitter"
+    }
+   }
   },
   {
    "number": 3,
@@ -115,7 +209,35 @@
     "text": "An objection that won't quite hold water as it stands",
     "enumeration": "4"
    },
-   "solution": "ABUT"
+   "solution": "ABUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An objection that won't quite hold water as it stands",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An objection that won't quite hold water as it stands",
+       "at": 0,
+       "note": "an objection often starts with one conjunction; spelt with one more letter, that word is a cask for rainwater"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's argument against a plan is not entirely sound.",
+     "walkthrough": "The article and the objector's favourite word run together. 'Won't quite hold water' is literal: one more T would give a butt, the British word for a rain barrel.",
+     "definitionFit": "Split after its first letter it names a protest, and it falls one T short of a water barrel."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "water"
+    }
+   }
   },
   {
    "number": 4,
@@ -129,7 +251,35 @@
     "text": "A' sort of sleeping dog policy",
     "enumeration": "12"
    },
-   "solution": "LAISSEZFAIRE"
+   "solution": "LAISSEZFAIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A' sort of sleeping dog policy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A' sort of sleeping dog policy",
+       "at": 0,
+       "note": "the proverb says to let sleeping dogs lie, so this is a policy of leaving things alone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is some kind of plan for dealing with dozing hounds.",
+     "walkthrough": "The proverb 'let sleeping dogs lie' is the key: the policy is one of not interfering, named in French.",
+     "definitionFit": "The French phrase for non-interference, 'let people do as they like', matches the advice to let sleeping dogs lie."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dog"
+    }
+   }
   },
   {
    "number": 5,
@@ -143,7 +293,35 @@
     "text": "Describing a naked burner perhaps",
     "enumeration": "10"
    },
-   "solution": "DISMANTLED"
+   "solution": "DISMANTLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Describing a naked burner perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Describing a naked burner perhaps",
+       "at": 0,
+       "note": "a gas burner usually wears a fragile glowing cover that shares its name with a cloak; this one has lost it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gives an account of an unclothed arsonist.",
+     "walkthrough": "The burner is a gas lamp, not a person. Its mantle, the mesh that glows around the flame, has been removed, so the everyday word for 'taken apart' is read literally.",
+     "definitionFit": "A gas lamp whose mantle has been taken off has a bare flame, and could be described this way."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "naked"
+    }
+   }
   },
   {
    "number": 6,
@@ -157,7 +335,37 @@
     "text": "It sounds like a hard alternative",
     "enumeration": "7"
    },
-   "solution": "IRONORE"
+   "solution": "IRONORE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "IRONORE",
+     "indicators": [
+      {
+       "text": "It sounds like",
+       "at": 0,
+       "note": "what follows is to be taken by ear, not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a hard alternative",
+       "at": 15,
+       "gives": "IRONOR",
+       "note": "hard is iron, as in an iron will, and 'or' is the word that offers an alternative"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone seems to be facing a difficult choice.",
+     "walkthrough": "There is no definition. The last syllable is the conjunction 'or', which 'sounds like' ORE."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hard"
+    }
+   }
   },
   {
    "number": 7,
@@ -171,7 +379,38 @@
     "text": "As from yeast",
     "enumeration": "3"
    },
-   "solution": "YET"
+   "solution": "YET",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 3,
+       "note": "one thing taken from another is subtracted, so letters come out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "yeast",
+       "at": 8
+      },
+      {
+       "words": "As",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something behaves as though it came out of yeast.",
+     "walkthrough": "There is no definition. 'As' is meant as two letters, and 'from' removes them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "As"
+    }
+   }
   },
   {
    "number": 8,
@@ -185,7 +424,42 @@
     "text": "Eastern told to bat, by a notorious monk",
     "enumeration": "8"
    },
-   "solution": "RASPUTIN"
+   "solution": "RASPUTIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a notorious monk",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Eastern",
+       "at": 0,
+       "gives": "RAS",
+       "note": "a ras is a prince or headland in Ethiopian or Arabic, so the word is of eastern origin"
+      },
+      {
+       "words": "told to bat",
+       "at": 8,
+       "gives": "PUTIN",
+       "note": "in cricket, a side sent to bat first by the opposing captain has been 'put in'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Oriental cricketer is ordered to the crease by an infamous cleric.",
+     "walkthrough": "'Told to bat' is cricket: the captain who wins the toss may make the other side bat first. RAS is a loose fit for 'Eastern', being an eastern title.",
+     "definitionFit": "The Siberian mystic who held sway over the last Tsar's family was infamous, and was popularly called the Mad Monk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "bat"
+    }
+   }
   },
   {
    "number": 9,
@@ -199,7 +473,11 @@
     "text": "Cortes \"and all his men",
     "enumeration": "6"
    },
-   "solution": "ESCORT"
+   "solution": "ESCORT",
+   "annotationWithheld": {
+    "why": "Cortes \"and all his men: ESCORT is an anagram (or a cycling) of CORTES, but no word in the clue signals it; the rest, a Keats quotation, can only be the definition.",
+    "clue": "Cortes \"and all his men"
+   }
   },
   {
    "number": 10,
@@ -223,7 +501,35 @@
      }
     ]
    },
-   "solution": "FACETHEMUSIC"
+   "solution": "FACETHEMUSIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sir Henry Wood habitually does without embarrassment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sir Henry Wood habitually does without embarrassment",
+       "at": 0,
+       "note": "Wood was a conductor, so think which way he stands to work; for others the same phrase means accepting blame"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A famous conductor regularly goes about his business with no shame.",
+     "walkthrough": "Sir Henry Wood conducted London's Promenade Concerts. Most people who do this are in trouble; a conductor does it literally, with the players in front of him.",
+     "definitionFit": "A conductor stands looking at the orchestra; the idiom normally means to accept unpleasant consequences, hence the embarrassment."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "embarrassment"
+    }
+   }
   },
   {
    "number": 11,
@@ -237,7 +543,42 @@
     "text": "She might become a land girl",
     "enumeration": "4"
    },
-   "solution": "LOIS"
+   "solution": "LOIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "girl",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "She might become a",
+       "at": 0,
+       "note": "to become something else is to change form, so the letters may be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "land",
+       "at": 19,
+       "gives": "SOIL",
+       "note": "land in the sense of ground or earth is soil"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman may go off to do wartime farm work.",
+     "walkthrough": "A land girl was a woman doing farm work in wartime Britain, but the phrase splits: 'might become' rearranges SOIL into the girl's name.",
+     "definitionFit": "It is a female first name, and crosswords often define one with no more than this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "land"
+    }
+   }
   },
   {
    "number": 12,
@@ -260,6 +601,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ASKAFAVOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some thus make a request at committee rooms on election day",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Some thus make a request at committee rooms on election day",
+       "at": 0,
+       "note": "supporters calling at a party's local office want a rosette in its colours, and that badge shares its name with a kindness"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Voters call at a party's local office on polling day wanting something.",
+     "walkthrough": "Committee rooms are a British party's local campaign offices. The badge handed out there, a ribbon or rosette, is called a favour, so the everyday phrase becomes literal.",
+     "definitionFit": "The phrase means to request a kindness; here what is requested is a rosette, also called by that name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "request"
+    }
    }
   },
   {
@@ -274,7 +644,35 @@
     "text": "Singer with pipe accompaniment",
     "enumeration": "11"
    },
-   "solution": "REEDWARBLER"
+   "solution": "REEDWARBLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Singer with pipe accompaniment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Singer with pipe accompaniment",
+       "at": 0,
+       "note": "the singer is a bird, and the plant it lives among was cut to make rustic pipes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vocalist performs while somebody plays a wind instrument.",
+     "walkthrough": "The singer is a bird. Its name starts with the waterside plant from which simple pipes were made, and ends with a word for one who sings.",
+     "definitionFit": "This songbird nests among the marsh plants from which pipes are made."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Singer"
+    }
+   }
   },
   {
    "number": 14,
@@ -294,7 +692,42 @@
      }
     ]
    },
-   "solution": "BATTERDOWN"
+   "solution": "BATTERDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fell",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Yorkshire pudding",
+       "at": 18,
+       "gives": "BATTER",
+       "note": "this English side dish is baked from a mix of flour, eggs and milk called batter"
+      },
+      {
+       "words": "cheaper",
+       "at": 10,
+       "gives": "DOWN",
+       "note": "when something gets cheaper, its price is down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tripped, all for a bargain portion of the roast-beef side dish.",
+     "walkthrough": "'Fell' looks like the past of 'fall', but is the verb for knocking something over. Yorkshire pudding is the baked side dish eaten with roast beef in England.",
+     "definitionFit": "To fell something is to knock it to the ground, as repeated heavy blows do to a door."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Fell"
+    }
+   }
   },
   {
    "number": 15,
@@ -308,7 +741,11 @@
     "text": "Who uses this, eh? Ann",
     "enumeration": "5"
    },
-   "solution": "HENNA"
+   "solution": "HENNA",
+   "annotationWithheld": {
+    "why": "Who uses this, eh? Ann: HENNA is EH + ANN rearranged (or each turned round), but no word in the clue signals either; 'Who uses this' only defines.",
+    "clue": "Who uses this, eh? Ann"
+   }
   },
   {
    "number": 16,
@@ -322,7 +759,32 @@
     "text": "Meet Rex (anag.)",
     "enumeration": "7"
    },
-   "solution": "EXTREME"
+   "solution": "EXTREME",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 10,
+       "note": "short for anagram, the plain label telling the solver to rearrange"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Meet Rex",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is bare fodder and a label, with no definition."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -336,7 +798,33 @@
     "text": "A name of Mrs. Barbauld's",
     "enumeration": "7"
    },
-   "solution": "LETITIA"
+   "solution": "LETITIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A name of Mrs. Barbauld's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A name of Mrs. Barbauld's",
+       "at": 0,
+       "note": "Mrs Barbauld was an English poet and children's author (1743-1825); her middle name is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asking what the writer Mrs Barbauld was called.",
+     "walkthrough": "A straight piece of literary knowledge: the poet and essayist Anna Barbauld had a middle name, and 'A name' hints that it is not the first one.",
+     "definitionFit": "The poet and essayist was christened Anna with this as her middle name."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -350,7 +838,32 @@
     "text": "Coal pit (anag.)",
     "enumeration": "7"
    },
-   "solution": "TOPICAL"
+   "solution": "TOPICAL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 10,
+       "note": "short for anagram, the plain label telling the solver to rearrange"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Coal pit",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is bare fodder and a label, with no definition."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -364,7 +877,54 @@
     "text": "The War Office turns back after the finish",
     "enumeration": "5"
    },
-   "solution": "ENDOW"
+   "solution": "ENDOW",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 26,
+       "note": "one thing after another comes later, so this fixes which piece goes second"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the finish",
+       "at": 32,
+       "gives": "END",
+       "note": "the finish of something is its end"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns back",
+         "at": 15,
+         "note": "to turn back is to face the other way, so letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The War Office",
+         "at": 0,
+         "gives": "WO",
+         "note": "WO abbreviates War Office, the British department that once ran the army"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The army's administrators change their minds once everything is over.",
+     "walkthrough": "No part of the clue defines the answer, which means to provide with a gift of money. The War Office was the British government department in charge of the army, usually known by its initials."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
+   }
   },
   {
    "number": 20,
@@ -378,7 +938,35 @@
     "text": "A master of drill who executes sudden pincer movements often after a gas attack",
     "enumeration": "7"
    },
-   "solution": "DENTIST"
+   "solution": "DENTIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A master of drill who executes sudden pincer movements often after a gas attack",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A master of drill who executes sudden pincer movements often after a gas attack",
+       "at": 0,
+       "note": "the drill is a tool, the pincers pull something out, and the gas is there to dull the pain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fearsome army commander launches lightning encirclements once the enemy has been gassed.",
+     "walkthrough": "Every military term is surgical: the drill makes holes, the pincers extract, and the gas is the anaesthetic. In a 1941 paper the war reading came first.",
+     "definitionFit": "This practitioner drills teeth, and pulls them with forceps once the patient has been given gas."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drill"
+    }
+   }
   },
   {
    "number": 21,
@@ -392,7 +980,35 @@
     "text": "Davies on the road to fame?",
     "enumeration": "10"
    },
-   "solution": "SUPERTRAMP"
+   "solution": "SUPERTRAMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Davies on the road to fame?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Davies on the road to fame?",
+       "at": 0,
+       "note": "the Welsh poet W. H. Davies lived as a vagrant and made his name with an autobiography about it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Davies is on his way to becoming celebrated.",
+     "walkthrough": "'On the road' is literal: W. H. Davies was a wandering vagrant, and The Autobiography of a Super-Tramp (1908) made him famous.",
+     "definitionFit": "The poet W. H. Davies gave himself this label in the title of his 1908 autobiography."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "road"
+    }
+   }
   },
   {
    "number": 22,
@@ -406,7 +1022,34 @@
     "text": "A singular example of pre eminence",
     "enumeration": "4"
    },
-   "solution": "ONER"
+   "solution": "ONER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A singular example of pre eminence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A singular example of pre eminence",
+       "at": 0,
+       "note": "singular means both remarkable and single, and the slang word wanted is built on the number for a single thing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody stands out above all others.",
+     "walkthrough": "'Singular' works twice: remarkable, and only one. The answer is dated British slang for an outstanding person or thing.",
+     "definitionFit": "In old slang this is a person or thing that is outstanding or unique of its kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "singular"
+    }
+   }
   },
   {
    "number": 23,
@@ -420,7 +1063,37 @@
     "text": "It would be a swindle to sell one this out of order",
     "enumeration": "4"
    },
-   "solution": "PUPA"
+   "solution": "PUPA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out of order",
+       "at": 39,
+       "note": "not in the proper sequence, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It would be a swindle to sell one this",
+       "at": 0,
+       "gives": "APUP",
+       "note": "to swindle someone is to 'sell them a pup', a British idiom for passing off something worthless"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It would be dishonest to sell somebody a thing that does not work.",
+     "walkthrough": "There is no definition. 'Out of order' looks like 'broken', but it rearranges A PUP, what a British swindler proverbially sells you."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 24,
@@ -434,7 +1107,35 @@
     "text": "The original Fascist",
     "enumeration": "6"
    },
-   "solution": "LICTOR"
+   "solution": "LICTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The original Fascist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The original Fascist",
+       "at": 0,
+       "note": "Fascism took its name from the fasces, the bundle of rods and an axe; the man who carried it in ancient Rome is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone was the very first follower of Mussolini.",
+     "walkthrough": "Mussolini wants to be the first thought, but 'original' goes back to ancient Rome and the fasces from which Fascism took its name.",
+     "definitionFit": "This Roman officer carried the fasces before a magistrate, so was literally a fasces man long before Mussolini."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Fascist"
+    }
+   }
   },
   {
    "number": 24,
@@ -448,7 +1149,42 @@
     "text": "Mead or beer perhaps",
     "enumeration": "3"
    },
-   "solution": "LEA"
+   "solution": "LEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mead",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 13,
+       "note": "perhaps suggests one possibility among others, so the letters may fall in another arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "beer",
+       "at": 8,
+       "gives": "ALE",
+       "note": "ale is a kind of beer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody considers which old-fashioned alcoholic drink to have.",
+     "walkthrough": "Beside 'beer', 'Mead' looks like the honey drink, but it is the poetic word for a meadow. 'Perhaps' rearranges ALE.",
+     "definitionFit": "Both are poetic words for a meadow or stretch of grassland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mead"
+    }
+   }
   },
   {
    "number": 25,
@@ -462,7 +1198,32 @@
     "text": "Liar's cue (anag.)",
     "enumeration": "8"
    },
-   "solution": "ESCURIAL"
+   "solution": "ESCURIAL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "short for anagram, the plain label telling the solver to rearrange"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Liar's cue",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is bare fodder and a label, with no definition. The answer is an older English spelling of the Escorial, the Spanish royal palace and monastery near Madrid."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -482,7 +1243,35 @@
      }
     ]
    },
-   "solution": "ATLANTICCHARTER"
+   "solution": "ATLANTICCHARTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Historic record of agreement in the main",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Historic record of agreement in the main",
+       "at": 0,
+       "note": "the main is the sea, so this is a document of agreement drawn up aboard ship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old document shows that people mostly agreed.",
+     "walkthrough": "'In the main' looks like 'mostly', but the main is the open sea. Churchill and Roosevelt met on warships off Newfoundland in August 1941, the year of this puzzle.",
+     "definitionFit": "Churchill and Roosevelt's joint declaration of war aims was agreed at sea in 1941 and named after that ocean."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "main"
+    }
+   }
   }
  ]
 }
