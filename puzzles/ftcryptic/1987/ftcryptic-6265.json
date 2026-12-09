@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-08",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed; printed-crossing fills: 23-across",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "RAMPAGE",
    "1-down": "ROSEBUD",
@@ -49,8 +49,18 @@
    "26-across": "PETAL",
    "27-across": "SILICON",
    "28-across": "EMPEROR"
+  },
+  "looked": {
+   "15-across": {
+    "answer": "MARKETDAY",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,7 +74,42 @@
     "text": "Butter paper seen in storm",
     "enumeration": "7"
    },
-   "solution": "RAMPAGE"
+   "solution": "RAMPAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "storm",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Butter",
+       "at": 0,
+       "gives": "RAM",
+       "note": "a ram butts with its horns, so it is one who butts"
+      },
+      {
+       "words": "paper",
+       "at": 7,
+       "gives": "PAGE",
+       "note": "a sheet of paper in a book is a page"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Greasy wrapping paper is spotted blowing about in bad weather.",
+     "walkthrough": "'Butter' is not the dairy spread but an animal that butts. 'Storm' is a verb: to charge about in a fury.",
+     "definitionFit": "To storm about is to rush around violently and furiously, as a mob on the loose does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Butter"
+    }
+   }
   },
   {
    "number": 1,
@@ -78,7 +123,35 @@
     "text": "Early flower often spoiled by nippers",
     "enumeration": "7"
    },
-   "solution": "ROSEBUD"
+   "solution": "ROSEBUD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Early flower often spoiled by nippers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Early flower often spoiled by nippers",
+       "at": 0,
+       "note": "the flower is at an early stage, not yet open, when it may be nipped by frost or fingers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Small children often ruin a bloom that comes out at the start of spring.",
+     "walkthrough": "'Early' means not yet open rather than early in the year, and 'nippers', British slang for children, are things that nip it in the bud.",
+     "definitionFit": "It is a bloom before it opens, the stage at which things are proverbially nipped."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "nippers"
+    }
+   }
   },
   {
    "number": 2,
@@ -92,7 +165,40 @@
     "text": "Vegetable providing chap with an excuse",
     "enumeration": "9"
    },
-   "solution": "MANGETOUT"
+   "solution": "MANGETOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vegetable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "chap",
+       "at": 20,
+       "gives": "MAN",
+       "note": "chap is British informal for a man"
+      },
+      {
+       "words": "an excuse",
+       "at": 30,
+       "gives": "GETOUT",
+       "note": "a get-out is an excuse for avoiding something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is let off something thanks to a piece of greenery.",
+     "walkthrough": "Mangetout is the British name for the snow pea, eaten pod and all; it is French for 'eat all'.",
+     "definitionFit": "It is a kind of pea that is cooked and eaten whole, pod included."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -106,7 +212,35 @@
     "text": "Way out of a union meeting",
     "enumeration": "5"
    },
-   "solution": "AISLE"
+   "solution": "AISLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Way out of a union meeting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Way out of a union meeting",
+       "at": 0,
+       "note": "the union is a marriage, and the meeting is the gathering in church, which the couple leave by this passage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone looks for the exit from a gathering of trade unionists.",
+     "walkthrough": "The union is not a trade union but a marriage, and the couple walk out along the passage between the pews.",
+     "definitionFit": "Newlyweds leave the church along this passage between the pews, once they have been united."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "union"
+    }
+   }
   },
   {
    "number": 4,
@@ -120,7 +254,40 @@
     "text": "Material some alter perhaps — in vain?",
     "enumeration": "9"
    },
-   "solution": "ELASTOMER"
+   "solution": "ELASTOMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Material",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps — in vain",
+       "at": 20,
+       "note": "perhaps suggests one possible outcome, and in vain an effort that goes wrong, so the letters fall in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "some alter",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people try to take in a piece of cloth, possibly without success.",
+     "walkthrough": "'Alter' looks like an instruction, but it is part of the fodder: SOME ALTER is rearranged, as 'perhaps — in vain' suggests.",
+     "definitionFit": "It is any rubbery substance that springs back to shape after being stretched."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "alter"
+    }
+   }
   },
   {
    "number": 5,
@@ -134,7 +301,31 @@
     "text": "Acrobat drained on the bars?",
     "enumeration": "7"
    },
-   "solution": "TUMBLER"
+   "solution": "TUMBLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Acrobat",
+      "at": 0,
+      "meaning": "a gymnast who performs somersaults and rolls"
+     },
+     {
+      "text": "drained on the bars?",
+      "at": 8,
+      "meaning": "a drinking glass, which customers empty at the counter of a pub"
+     }
+    ],
+    "explanation": {
+     "surface": "A gymnast is exhausted after a routine on the parallel bars.",
+     "walkthrough": "The bars look like gymnastic apparatus, but they are in pubs, and what is drained there is a glass.",
+     "definitionFit": "A circus performer who somersaults has this name, and so does a straight-sided drinking glass emptied in a pub."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bars"
+    }
+   }
   },
   {
    "number": 5,
@@ -148,7 +339,55 @@
     "text": "Welsh family badly routed. (English lost)",
     "enumeration": "5"
    },
-   "solution": "TUDOR"
+   "solution": "TUDOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Welsh family",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "badly",
+       "at": 13,
+       "note": "badly means in a faulty way, so the letters end up out of order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "lost",
+         "at": 36,
+         "note": "what is lost is no longer there, so a letter has to go"
+        }
+       ],
+       "parts": [
+        {
+         "words": "routed",
+         "at": 19
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Welsh clan is heavily beaten in battle, but so are the English.",
+     "walkthrough": "'Lost' takes E, for English, out of ROUTED, and 'badly' rearranges the remaining ROUTD.",
+     "definitionFit": "The royal house of Henry VIII and Elizabeth I came from a Welsh line in Anglesey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "routed"
+    }
+   }
   },
   {
    "number": 6,
@@ -162,7 +401,35 @@
     "text": "Said to be mail-order repository for the cloth",
     "enumeration": "9"
    },
-   "solution": "MONASTERY"
+   "solution": "MONASTERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Said to be mail-order repository for the cloth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Said to be mail-order repository for the cloth",
+       "at": 0,
+       "note": "mail said aloud is male, so this is the home of a male order, and the cloth means the clergy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A warehouse is rumoured to store fabrics sold by post.",
+     "walkthrough": "'Mail-order', when said, is 'male order', a religious community of men; 'the cloth' is the clergy, not fabric.",
+     "definitionFit": "It houses a religious order of men, and the cloth is a traditional name for the clergy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cloth"
+    }
+   }
   },
   {
    "number": 7,
@@ -176,7 +443,57 @@
     "text": "Subsequently stirred tea with both hands?",
     "enumeration": "5"
    },
-   "solution": "LATER"
+   "solution": "LATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Subsequently",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "both hands",
+       "at": 30,
+       "gives": "L",
+       "note": "L is the abbreviation for left, one of the two hands"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "stirred",
+         "at": 13,
+         "note": "stirring mixes things up, so the letters go into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tea",
+         "at": 21
+        }
+       ]
+      },
+      {
+       "words": "both hands",
+       "at": 30,
+       "gives": "R",
+       "note": "R is the abbreviation for right, the other hand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Afterwards somebody gripped the spoon with two hands to mix a cuppa.",
+     "walkthrough": "'Stirred' rearranges TEA into ATE, with the left and right hands placed one on each side of it.",
+     "definitionFit": "Both are adverbs meaning afterwards, at some time after the one mentioned."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hands"
+    }
+   }
   },
   {
    "number": 8,
@@ -190,7 +507,48 @@
     "text": "Fugitive character in landing-strip",
     "enumeration": "7"
    },
-   "solution": "RUNAWAY"
+   "solution": "RUNAWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fugitive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "one part goes within another, splitting it open"
+      }
+     ],
+     "parts": [
+      {
+       "words": "landing-strip",
+       "at": 22,
+       "gives": "RUNWAY",
+       "note": "planes come down on a runway"
+      },
+      {
+       "words": "character",
+       "at": 9,
+       "gives": "A",
+       "note": "a character is a letter of the alphabet, here its first"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody on the run is hiding at an airfield.",
+     "walkthrough": "The character is no shady person but a single letter, A, which 'in' places inside RUNWAY.",
+     "definitionFit": "A fugitive is somebody who has fled, for example from home or the law."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "character"
+    }
+   }
   },
   {
    "number": 9,
@@ -204,7 +562,34 @@
     "text": "No words for such works of Mendelssohn",
     "enumeration": "5"
    },
-   "solution": "SONGS"
+   "solution": "SONGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No words for such works of Mendelssohn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No words for such works of Mendelssohn",
+       "at": 0,
+       "note": "Mendelssohn wrote a famous set of piano pieces whose title says they lack lyrics"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mendelssohn's music is so fine that it leaves the listener speechless.",
+     "walkthrough": "The phrase sounds like speechless praise, but it is literal: Mendelssohn's 'Songs Without Words' are lyrical pieces for solo piano.",
+     "definitionFit": "Mendelssohn's piano collection is titled 'Songs Without Words', pieces that would normally have lyrics but do not."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "words"
+    }
+   }
   },
   {
    "number": 10,
@@ -218,7 +603,40 @@
     "text": "Former PM putting on weight",
     "enumeration": "9"
    },
-   "solution": "ADDINGTON"
+   "solution": "ADDINGTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Former PM",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "putting on",
+       "at": 10,
+       "gives": "ADDING",
+       "note": "to put something on is to add it, so this is the -ing form of that"
+      },
+      {
+       "words": "weight",
+       "at": 21,
+       "gives": "TON",
+       "note": "a ton is a unit of weight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A retired prime minister is getting fatter.",
+     "walkthrough": "Henry Addington was British prime minister from 1801 to 1804.",
+     "definitionFit": "Henry Addington led the British government from 1801 to 1804, between Pitt the Younger's two terms."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -232,7 +650,36 @@
     "text": "Guardsman going for the rump?",
     "enumeration": "9"
    },
-   "solution": "BEEFEATER"
+   "solution": "BEEFEATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Guardsman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BEEF EATER",
+     "parts": [
+      {
+       "words": "going for the rump",
+       "at": 10,
+       "note": "rump is a cut of steak, so this describes someone who tucks into that meat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier makes a lunge at somebody's behind.",
+     "walkthrough": "The rump is a steak, not a bottom, and to go for it is to choose it from the menu. A Beefeater is a ceremonial guard at the Tower of London.",
+     "definitionFit": "The Yeomen Warders who guard the Tower of London have this popular nickname."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rump"
+    }
+   }
   },
   {
    "number": 12,
@@ -246,7 +693,42 @@
     "text": "Cromwellian defects sent back in packing-material",
     "enumeration": "5"
    },
-   "solution": "STRAW"
+   "solution": "STRAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "packing-material",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "sent back",
+       "at": 20,
+       "note": "something sent back travels the other way, so the letters are read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cromwellian defects",
+       "at": 0,
+       "gives": "WARTS",
+       "note": "Oliver Cromwell is said to have told his portrait painter to show him 'warts and all'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Faulty goods from Cromwell's time are returned in their original wrapping.",
+     "walkthrough": "Cromwell, who ruled England in the 1650s, asked to be painted 'warts and all'; 'sent back' turns WARTS round.",
+     "definitionFit": "Dried stalks of grain were commonly stuffed round china and other fragile goods in crates."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "defects"
+    }
+   }
   },
   {
    "number": 13,
@@ -260,7 +742,29 @@
     "text": "Reductions in pearls",
     "enumeration": "5"
    },
-   "solution": "DROPS"
+   "solution": "DROPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reductions",
+      "at": 0,
+      "meaning": "falls in price, level or number"
+     },
+     {
+      "text": "pearls",
+      "at": 14,
+      "meaning": "small round beads, as of dew or as hung from an ear"
+     }
+    ],
+    "explanation": {
+     "surface": "Jewellery is on offer at sale prices.",
+     "definitionFit": "Falls in price or temperature are reductions; small rounded globules, or gems hung as pendants, are pearls."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Reductions"
+    }
+   }
   },
   {
    "number": 14,
@@ -273,6 +777,61 @@
    "clue": {
     "text": "Language of Olympic finalists someday possibly",
     "enumeration": "9"
+   },
+   "solution": "SAMOYEDIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Language",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "possibly",
+         "at": 38,
+         "note": "possibly suggests one arrangement out of several, so the letters may be reordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "someday",
+         "at": 30
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finalists",
+         "at": 20,
+         "note": "finalists are those that come at the end, so the closing letters are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Olympic",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Athletes who reach an Olympic final may one day share a tongue.",
+     "walkthrough": "'Possibly' rearranges SOMEDAY into SAMOYED, and the 'finalists' of 'Olympic' are its last two letters, IC.",
+     "definitionFit": "It is a group of Uralic tongues spoken by the Samoyed peoples of northern Siberia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "finalists"
+    }
    }
   },
   {
@@ -292,6 +851,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "MARKETDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Time for some square-dealing?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Time for some square-dealing?",
+       "at": 0,
+       "note": "the square is the open space in a town centre, and the dealing is buying and selling at stalls there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is high time somebody did business honestly.",
+     "walkthrough": "Square dealing normally means fair play. Here the square is the one in the middle of a town, where traders set up stalls once or twice a week.",
+     "definitionFit": "Traders deal from stalls in the town square on this particular date each week."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "square-dealing"
+    }
    }
   },
   {
@@ -312,7 +900,34 @@
      }
     ]
    },
-   "solution": "RINGFENCE"
+   "solution": "RINGFENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bookies'enclosure?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bookies'enclosure?",
+       "at": 0,
+       "note": "bookmakers at a racecourse are known collectively by the name of the place they stand, here pictured as having a barrier round it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "At a British racecourse the bookmakers are called 'the ring', so the barrier round them would be a RING FENCE.",
+     "definitionFit": "It is a barrier that encircles an area completely, and the ring is also racing's word for bookmakers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "enclosure"
+    }
+   }
   },
   {
    "number": 17,
@@ -325,7 +940,52 @@
    "clue": {
     "text": "Painter of scenery on a hill"
    },
-   "solution": "DECORATOR"
+   "solution": "DECORATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Painter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 19,
+       "note": "in a down answer, one part sits on top of the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "scenery",
+       "at": 11,
+       "gives": "DECOR",
+       "note": "decor can mean the scenery and furnishings of a stage"
+      },
+      {
+       "words": "a",
+       "at": 22
+      },
+      {
+       "words": "hill",
+       "at": 24,
+       "gives": "TOR",
+       "note": "a tor is a rocky hill, as on Dartmoor in south-west England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A landscape artist works at a viewpoint high up.",
+     "walkthrough": "The painter turns out to work on walls rather than landscapes.",
+     "definitionFit": "It is somebody who paints and papers the rooms of houses for a living."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Painter"
+    }
+   }
   },
   {
    "number": 18,
@@ -339,7 +999,30 @@
     "text": "Shrew here in logs lashed together —",
     "enumeration": "9"
    },
-   "solution": "CATAMARAN"
+   "solution": "CATAMARAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shrew",
+      "at": 0,
+      "meaning": "an old colloquial name for a quarrelsome woman"
+     },
+     {
+      "text": "logs lashed together",
+      "at": 14,
+      "meaning": "originally a raft of tree trunks tied side by side, from a Tamil word for tied wood"
+     }
+    ],
+    "explanation": {
+     "surface": "A small furry animal is sheltering in a bundle of timber.",
+     "walkthrough": "The shrew is not the animal but a bad-tempered woman, an old slang sense of CATAMARAN. The dash runs the sentence on into the next clue.",
+     "definitionFit": "Dictionaries give both an old sense, a quarrelsome woman, and the original sense, a raft of tied timber."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shrew"
+    }
+   }
   },
   {
    "number": 18,
@@ -353,7 +1036,63 @@
     "text": "This wine is endless delight after tea",
     "enumeration": "7"
    },
-   "solution": "CHABLIS"
+   "solution": "CHABLIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This wine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 29,
+       "note": "this gives the order, with one part following another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tea",
+       "at": 35,
+       "gives": "CHA",
+       "note": "cha, or char, is British slang for tea"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endless",
+         "at": 13,
+         "note": "something endless has no end, so a final letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "delight",
+         "at": 21,
+         "gives": "BLISS",
+         "note": "bliss is perfect delight"
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nothing beats a glass of this once the tea things are cleared away.",
+     "walkthrough": "'Endless' takes the last S from BLISS, and 'after' puts BLIS behind CHA.",
+     "definitionFit": "It is a dry white from the northern part of Burgundy in France."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "endless"
+    }
+   }
   },
   {
    "number": 19,
@@ -367,7 +1106,61 @@
     "text": "- craft you first chat about",
     "enumeration": "5"
    },
-   "solution": "YACHT"
+   "solution": "YACHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "craft",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first",
+         "at": 12,
+         "note": "only the initial letter is wanted, the one that comes at the front"
+        }
+       ],
+       "parts": [
+        {
+         "words": "you",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 23,
+         "note": "about can mean here and there, so the letters are scattered into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "chat",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Continuing from the clue before, it is the boat you begin by discussing.",
+     "walkthrough": "'First' takes the Y of 'you', and 'about' rearranges CHAT into ACHT. The dash only continues the previous clue's sentence.",
+     "definitionFit": "Craft is a general word for a boat, and this is a sailing one used for pleasure or racing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 20,
@@ -381,7 +1174,30 @@
     "text": "Film extract of Uncle Sam's caravan",
     "enumeration": "7"
    },
-   "solution": "TRAILER"
+   "solution": "TRAILER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Film extract",
+      "at": 0,
+      "meaning": "a set of clips shown in advance to advertise a movie"
+     },
+     {
+      "text": "Uncle Sam's caravan",
+      "at": 16,
+      "meaning": "what Americans call the towed holiday home that the British call a caravan"
+     }
+    ],
+    "explanation": {
+     "surface": "It is a movie clip showing a mobile home that belongs to Uncle Sam.",
+     "walkthrough": "Uncle Sam stands for the United States, so you want the American word for what the British call a caravan.",
+     "definitionFit": "Clips advertising a coming movie have this name, which is also the American word for a British caravan."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Uncle"
+    }
+   }
   },
   {
    "number": 21,
@@ -395,7 +1211,29 @@
     "text": "Make request direct",
     "enumeration": "5"
    },
-   "solution": "APPLY"
+   "solution": "APPLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make request",
+      "at": 0,
+      "meaning": "to put in formally for something, such as a job or a grant"
+     },
+     {
+      "text": "direct",
+      "at": 13,
+      "meaning": "to bring one's mind or energy to bear on a task"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Direct' looks like an adverb, but it is a verb, as in directing your mind to a problem.",
+     "definitionFit": "You put in a formal request for a job, and you direct or devote your mind to a task."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "direct"
+    }
+   }
   },
   {
    "number": 22,
@@ -409,7 +1247,30 @@
     "text": "List of doctors in jury",
     "enumeration": "5"
    },
-   "solution": "PANEL"
+   "solution": "PANEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "List of doctors",
+      "at": 0,
+      "meaning": "in Britain, the register of physicians who treated patients under the old National Insurance scheme"
+     },
+     {
+      "text": "jury",
+      "at": 19,
+      "meaning": "a group of people chosen to give a verdict"
+     }
+    ],
+    "explanation": {
+     "surface": "Several medical people have been called up to serve in court.",
+     "walkthrough": "The medical sense is British: before the National Health Service, insured patients chose from a list of doctors called the panel.",
+     "definitionFit": "British insurance doctors were once listed on one, and the group chosen to judge a case is another."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "List"
+    }
+   }
   },
   {
    "number": 23,
@@ -423,7 +1284,40 @@
     "text": "Care if tea is split in this establishment?",
     "enumeration": "9"
    },
-   "solution": "CAFETERIA"
+   "solution": "CAFETERIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this establishment",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is split",
+       "at": 12,
+       "note": "something split is broken up, so the letters come apart and go into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Care if tea",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Would anyone mind if the pot of tea were divided between customers here?",
+     "walkthrough": "'Is split' breaks up CARE IF TEA. The rest of the clue helps the definition, since this establishment is one that serves tea.",
+     "definitionFit": "It is a self-service restaurant, the sort of establishment where tea is drunk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "split"
+    }
+   }
   },
   {
    "number": 23,
@@ -437,7 +1331,41 @@
     "text": "Take in firm Buddhist sect",
     "enumeration": "5"
    },
-   "solution": "COZEN"
+   "solution": "COZEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "firm",
+       "at": 8,
+       "gives": "CO",
+       "note": "CO is the abbreviation for company, a business firm"
+      },
+      {
+       "words": "Buddhist sect",
+       "at": 13,
+       "gives": "ZEN",
+       "note": "Zen is a school of Buddhism"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Give shelter to a strict religious group.",
+     "walkthrough": "'Take in' means to deceive, not to shelter or absorb, and 'firm' is a business rather than an adjective.",
+     "definitionFit": "To take somebody in is to cheat or deceive them, which is what this old-fashioned verb means."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "firm"
+    }
+   }
   },
   {
    "number": 24,
@@ -457,7 +1385,40 @@
      }
     ]
    },
-   "solution": "TOPUP"
+   "solution": "TOPUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bring wages to satisfactory level",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Circus-tent",
+       "at": 0,
+       "gives": "TOP",
+       "note": "the main tent of a circus is the big top"
+      },
+      {
+       "words": "erected",
+       "at": 12,
+       "gives": "UP",
+       "note": "a tent that has been erected is up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "With the big tent standing, it is time to pay the circus hands properly.",
+     "walkthrough": "The circus tent is usually the 'big top'; here it is just TOP.",
+     "definitionFit": "To add to somebody's pay until it is enough is to supplement it in this way."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -477,7 +1438,53 @@
      }
     ]
    },
-   "solution": "LONGDOZEN"
+   "solution": "LONGDOZEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "can be unlucky",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 15,
+       "note": "this tells you the order, with one part standing ahead of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Extended",
+       "at": 0,
+       "gives": "LONG",
+       "note": "something extended in time or length is long"
+      },
+      {
+       "words": "sleep",
+       "at": 9,
+       "gives": "DOZE",
+       "note": "to doze is to sleep lightly"
+      },
+      {
+       "words": "noon",
+       "at": 22,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lie-in that lasts all morning may bring misfortune.",
+     "walkthrough": "The whole phrase invites you to think of lying in bed, but 'can be unlucky' is the definition: a long dozen is thirteen.",
+     "definitionFit": "It means thirteen, a number that superstitious people think brings bad luck."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "unlucky"
+    }
+   }
   },
   {
    "number": 26,
@@ -491,7 +1498,40 @@
     "text": "Broken plate shows floral design",
     "enumeration": "5"
    },
-   "solution": "PETAL"
+   "solution": "PETAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "floral design",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Broken",
+       "at": 0,
+       "note": "something broken is in pieces, so the letters are put together in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "plate",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A smashed piece of crockery has a flower pattern on it.",
+     "walkthrough": "'Broken' rearranges the letters of PLATE.",
+     "definitionFit": "Each leaf-like part of a bloom has this name, and it is a typical shape in flowery patterns."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plate"
+    }
+   }
   },
   {
    "number": 27,
@@ -505,7 +1545,35 @@
     "text": "Producer of \"Chips with Everything\"?",
     "enumeration": "7"
    },
-   "solution": "SILICON"
+   "solution": "SILICON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Producer of \"Chips with Everything\"?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Producer of \"Chips with Everything\"?",
+       "at": 0,
+       "note": "the chips are microchips, found in almost every device, and what is wanted is the stuff they are made from"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody stages the Arnold Wesker play 'Chips with Everything'.",
+     "walkthrough": "'Chips with Everything' is a 1962 play by Arnold Wesker, but these chips are electronic, and the producer is the element they are made of.",
+     "definitionFit": "This element is the raw material of microchips, which now turn up in nearly everything."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Chips"
+    }
+   }
   },
   {
    "number": 28,
@@ -519,7 +1587,31 @@
     "text": "Concerto for flapper in black and white?",
     "enumeration": "7"
    },
-   "solution": "EMPEROR"
+   "solution": "EMPEROR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Concerto",
+      "at": 0,
+      "meaning": "the nickname of Beethoven's fifth and last for piano"
+     },
+     {
+      "text": "flapper in black and white?",
+      "at": 13,
+      "meaning": "the largest kind of penguin, a black and white bird that flaps its flippers"
+     }
+    ],
+    "explanation": {
+     "surface": "A piece of music is played for a 1920s girl in a monochrome outfit.",
+     "walkthrough": "The flapper is not a fashionable young woman of the 1920s but a penguin, with black and white plumage and flapping flippers.",
+     "definitionFit": "Beethoven's Piano Concerto No. 5 has this nickname, which is also that of the largest penguin."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flapper"
+    }
+   }
   }
  ]
 }
