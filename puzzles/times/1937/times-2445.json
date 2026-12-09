@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-30",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "28 entries, 60 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "OPHELIA",
    "1-down": "ORCHIDS",
@@ -46,8 +46,18 @@
    "6-down": "NIBBLERS",
    "9-across": "CANTERBURYBELLS",
    "12-down": "HALFCASTES"
+  },
+  "looked": {
+   "16-across": {
+    "answer": "MANTEUFFEL",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +71,33 @@
     "text": "Found drowned",
     "enumeration": "7"
    },
-   "solution": "OPHELIA"
+   "solution": "OPHELIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Found drowned",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Found drowned",
+       "at": 0,
+       "note": "a coroner's verdict on a body in the water, here pointing to a tragic heroine of Shakespeare"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase sounds like an inquest verdict; in Hamlet, the prince's rejected sweetheart goes mad and is found dead in a brook.",
+     "definitionFit": "Hamlet's sweetheart, driven mad by grief, falls into a brook and dies there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Found"
+    }
+   }
   },
   {
    "number": 1,
@@ -75,7 +111,11 @@
     "text": "They don't with a monocle in politics mouthful",
     "enumeration": "7"
    },
-   "solution": "ORCHIDS"
+   "solution": "ORCHIDS",
+   "annotationWithheld": {
+    "why": "Held as 'They don't with a monocle in politics mouthful': words of neighbouring clues have run in ('don't', 'with a monocle', 'mouthful') and the printed clue for ORCHIDS cannot be recovered",
+    "clue": "They don't with a monocle in politics mouthful"
+   }
   },
   {
    "number": 2,
@@ -99,7 +139,11 @@
      }
     ]
    },
-   "solution": "HENGISTANDHORSA"
+   "solution": "HENGISTANDHORSA",
+   "annotationWithheld": {
+    "why": "Held as 'They put Kent on acquiescence three the map (three words)': the stray words 'acquiescence three' from 7-down have run into the clue",
+    "clue": "They put Kent on acquiescence three the map (three words)"
+   }
   },
   {
    "number": 3,
@@ -113,7 +157,32 @@
     "text": "Adherents",
     "enumeration": "6"
    },
-   "solution": "LIEGES"
+   "solution": "LIEGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Adherents",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Adherents",
+       "at": 0,
+       "note": "followers who are bound in loyalty to a lord"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain one-word definition, so the crossing letters have to do the rest.",
+     "definitionFit": "In feudal times these were vassals, sworn followers of an overlord."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -127,7 +196,11 @@
     "text": "Baby's head is saintly",
     "enumeration": "4"
    },
-   "solution": "ABBS"
+   "solution": "ABBS",
+   "annotationWithheld": {
+    "why": "Held as 'Baby's head is saintly': the answer points to St Abb's Head, a Scottish headland, but nothing in 'Baby's' as held gives ABBS and no anagram or deletion word is printed, so the clue looks misread",
+    "clue": "Baby's head is saintly"
+   }
   },
   {
    "number": 5,
@@ -141,7 +214,45 @@
     "text": "A suggestion of arboreal rabbit skin",
     "enumeration": "7"
    },
-   "solution": "CONIFER"
+   "solution": "CONIFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "arboreal",
+      "at": 16,
+      "note": "the adjective 'of trees' stands loosely here for something that is a tree"
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CONIFER",
+     "indicators": [
+      {
+       "text": "A suggestion of",
+       "at": 0,
+       "note": "a suggestion is only a hint of the real thing, so the words are matched by how they sound"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rabbit skin",
+       "at": 25,
+       "gives": "CONEYFUR",
+       "note": "coney is an old word for a rabbit, and its skin is sold as coney fur"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a hint about the pelt of some rabbit that lives up in the trees.",
+     "walkthrough": "'A suggestion of' signals that 'coney fur' only sounds like the answer. 'Arboreal' is an adjective, but it has to stand for a tree.",
+     "definitionFit": "Pines and firs are trees, so anything of this kind is a matter of woods and forests."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "arboreal"
+    }
+   }
   },
   {
    "number": 5,
@@ -155,7 +266,33 @@
     "text": "Snob",
     "enumeration": "10"
    },
-   "solution": "CORDWAINER"
+   "solution": "CORDWAINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Snob",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Snob",
+       "at": 0,
+       "note": "not a social climber here: an old slang word for someone who makes or mends shoes"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The everyday sense is a social climber; the older slang sense is a shoemaker.",
+     "definitionFit": "Both are old names for a shoemaker, one slang and one from the leather of Cordoba."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Snob"
+    }
+   }
   },
   {
    "number": 6,
@@ -169,7 +306,11 @@
     "text": "They don't take a monocle",
     "enumeration": "8"
    },
-   "solution": "NIBBLERS"
+   "solution": "NIBBLERS",
+   "annotationWithheld": {
+    "why": "Held as 'They don't take a monocle': 'monocle' belongs to a neighbouring clue, and the last word that should define NIBBLERS (probably the stray 'mouthful' in 1-down) is missing",
+    "clue": "They don't take a monocle"
+   }
   },
   {
    "number": 7,
@@ -193,7 +334,34 @@
      }
     ]
    },
-   "solution": "FALLINGINTOLINE"
+   "solution": "FALLINGINTOLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Barrack-square acquiescence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Barrack-square acquiescence",
+       "at": 0,
+       "note": "soldiers on parade obey an order to take their places, and the same phrase is used for agreeing with others"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Soldiers drill on the barrack square; the phrase for getting into formation also means conforming.",
+     "definitionFit": "The phrase describes troops forming up on parade, and also anyone who conforms."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "acquiescence"
+    }
+   }
   },
   {
    "number": 8,
@@ -207,7 +375,32 @@
     "text": "Ingress (anag.)",
     "enumeration": "7"
    },
-   "solution": "RESIGNS"
+   "solution": "RESIGNS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 9,
+       "note": "short for anagram, the plainest way to ask for the letters to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ingress",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue has no definition: 'anag.' asks for a word made from the letters of INGRESS."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -227,7 +420,30 @@
      }
     ]
    },
-   "solution": "CANTERBURYBELLS"
+   "solution": "CANTERBURYBELLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flowers",
+      "at": 0,
+      "meaning": "garden plants with blue or white blooms, a kind of campanula"
+     },
+     {
+      "text": "heard at the end of pilgrimage",
+      "at": 8,
+      "meaning": "the ringing that would greet Chaucer's travellers when they reached the cathedral"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Chaucer's pilgrims were bound for the shrine in Canterbury Cathedral, in Kent, where bells would ring out.",
+     "definitionFit": "It is a campanula grown in gardens, and also what rings from the cathedral where Chaucer's pilgrims were going."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Flowers"
+    }
+   }
   },
   {
    "number": 10,
@@ -241,7 +457,39 @@
     "text": "I order them",
     "enumeration": "6"
    },
-   "solution": "IBIDEM"
+   "solution": "IBIDEM",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 0
+      },
+      {
+       "words": "order",
+       "at": 2,
+       "gives": "BID",
+       "note": "to bid someone is to order or command them"
+      },
+      {
+       "words": "them",
+       "at": 8,
+       "gives": "EM",
+       "note": "'em is the clipped, informal form of them"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue has no definition: the answer is the Latin for 'in the same place', used in footnotes, cut up into a short English sentence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 11,
@@ -255,7 +503,11 @@
     "text": "Measure in the ket lady birds music of the moment engage ment",
     "enumeration": "8"
    },
-   "solution": "SWELLING"
+   "solution": "SWELLING",
+   "annotationWithheld": {
+    "why": "Held as 'Measure in the ket lady birds music of the moment engage ment': pieces of 23-across ('ket', 'lady birds', 'engage') have run in; ELL in SWING is clear, but any definition of SWELLING is lost",
+    "clue": "Measure in the ket lady birds music of the moment engage ment"
+   }
   },
   {
    "number": 12,
@@ -269,7 +521,11 @@
     "text": "These people of mixed origin don't saintly suggest the complete angler",
     "enumeration": "10"
    },
-   "solution": "HALFCASTES"
+   "solution": "HALFCASTES",
+   "annotationWithheld": {
+    "why": "Held as 'These people of mixed origin don't saintly suggest the complete angler': the stray word 'saintly' from 4-down has run into the clue",
+    "clue": "These people of mixed origin don't saintly suggest the complete angler"
+   }
   },
   {
    "number": 13,
@@ -283,7 +539,32 @@
     "text": "Position",
     "enumeration": "4"
    },
-   "solution": "SITE"
+   "solution": "SITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Position",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Position",
+       "at": 0,
+       "note": "the place where something stands or is to be built"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain one-word definition, so the crossing letters have to do the rest.",
+     "definitionFit": "Both words name the place where something stands, such as a building."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -297,7 +578,32 @@
     "text": "Gas, fair sex! (anag.)",
     "enumeration": "10"
    },
-   "solution": "SAXIFRAGES"
+   "solution": "SAXIFRAGES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 16,
+       "note": "short for anagram, the plainest way to ask for the letters to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gas, fair sex",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue has no definition: 'anag.' asks for the letters of GAS FAIR SEX to be rearranged. The answer is a group of rock plants."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -311,7 +617,32 @@
     "text": "Turncoat",
     "enumeration": "8"
    },
-   "solution": "RENEGADE"
+   "solution": "RENEGADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turncoat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Turncoat",
+       "at": 0,
+       "note": "someone who deserts one side or faith for another"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain one-word definition, so the crossing letters have to do the rest.",
+     "definitionFit": "Each is a deserter, someone who abandons a cause to join its enemies."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -324,6 +655,34 @@
    "clue": {
     "text": "Did the French look on him as a devil of a fellow?",
     "enumeration": "10"
+   },
+   "solution": "MANTEUFFEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Did the French look on him as a devil of a fellow?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Did the French look on him as a devil of a fellow",
+       "at": 0,
+       "note": "a Prussian general who fought the French in 1870, whose surname suggests a fellow and then the German for devil"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Edwin von Manteuffel led Prussian armies against France in 1870-71. His name looks like MAN (a fellow) with Teufel, the German for devil.",
+     "definitionFit": "This Prussian commander invaded France in 1870, and his surname suggests a man and Teufel, German for devil."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "devil"
+    }
    }
   },
   {
@@ -338,7 +697,33 @@
     "text": "It's taken from the music-hall",
     "enumeration": "7"
    },
-   "solution": "MUSICAL"
+   "solution": "MUSICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's taken from the music-hall",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's taken from the music-hall",
+       "at": 0,
+       "note": "a kind of show that borrowed its songs and dances from the old British variety stage"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Music-hall was British variety theatre, whose songs and turns fed a later kind of show. Its name, short of an H and an L, also spells the answer.",
+     "definitionFit": "This song-and-dance show grew partly out of British variety theatre."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "taken"
+    }
+   }
   },
   {
    "number": 17,
@@ -352,7 +737,33 @@
     "text": "Pins back",
     "enumeration": "4"
    },
-   "solution": "SNIP"
+   "solution": "SNIP",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 5,
+       "note": "going back means travelling in the opposite direction, so letters are read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pins",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue has no definition: 'back' turns PINS round. The phrase looks like a verb, as in pinning back one's ears."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pins"
+    }
+   }
   },
   {
    "number": 18,
@@ -366,7 +777,34 @@
     "text": "The police must have known how to handle potatoes",
     "enumeration": "7"
    },
-   "solution": "PEELERS"
+   "solution": "PEELERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The police must have known how to handle potatoes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The police must have known how to handle potatoes",
+       "at": 0,
+       "note": "an old nickname for British policemen also describes people who take the skins off vegetables"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Early British policemen were nicknamed after Sir Robert Peel, who founded London's force; the nickname also suits anyone preparing potatoes.",
+     "definitionFit": "Sir Robert Peel's policemen took their nickname from him, and it also names people who skin vegetables."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "handle"
+    }
+   }
   },
   {
    "number": 19,
@@ -380,7 +818,11 @@
     "text": "Once a magistrate music hall",
     "enumeration": "6"
    },
-   "solution": "CONSUL"
+   "solution": "CONSUL",
+   "annotationWithheld": {
+    "why": "Held as 'Once a magistrate music hall': the stray words 'music hall' from 16-down have run into the clue",
+    "clue": "Once a magistrate music hall"
+   }
   },
   {
    "number": 20,
@@ -394,7 +836,32 @@
     "text": "Famous for gin",
     "enumeration": "8"
    },
-   "solution": "SCHIEDAM"
+   "solution": "SCHIEDAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Famous for gin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Famous for gin",
+       "at": 0,
+       "note": "a Dutch town near Rotterdam known for its distilleries"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A piece of general knowledge: the Dutch town gave its name to the gin distilled there.",
+     "definitionFit": "This Dutch town beside Rotterdam is the home of Hollands, or genever."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -408,7 +875,11 @@
     "text": "Cataract described grimage two in great detail by words",
     "enumeration": "6"
    },
-   "solution": "LODORE"
+   "solution": "LODORE",
+   "annotationWithheld": {
+    "why": "Held as 'Cataract described grimage two in great detail by words': the stray words 'grimage two' and 'words' from 9-across have run in, and the poet's name after 'by' (Southey) is lost",
+    "clue": "Cataract described grimage two in great detail by words"
+   }
   },
   {
    "number": 22,
@@ -422,7 +893,32 @@
     "text": "\"So, hush, I will give you this — to keep\" (Robert Browning)",
     "enumeration": "4"
    },
-   "solution": "LEAF"
+   "solution": "LEAF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "So, hush, I will give you this — to keep",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "So, hush, I will give you this — to keep\" (Robert Browning)",
+       "at": 1,
+       "note": "a line from the poem Evelyn Hope with one word left out: the speaker puts a piece of a plant in a dead girl's hand"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A quotation to complete, from Browning's 'Evelyn Hope': the mourner shuts something from a plant inside the dead girl's hand.",
+     "definitionFit": "It is the word missing from Browning's line in 'Evelyn Hope', the keepsake closed in the dead girl's hand."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -436,7 +932,48 @@
     "text": "Automobile market ladybirds temporarily engage",
     "enumeration": "15"
    },
-   "solution": "CARMARTHENSHIRE"
+   "solution": "CARMARTHENSHIRE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Automobile",
+       "at": 0,
+       "gives": "CAR",
+       "note": "an automobile is a motor car"
+      },
+      {
+       "words": "market",
+       "at": 11,
+       "gives": "MART",
+       "note": "a mart is a market"
+      },
+      {
+       "words": "ladybirds",
+       "at": 18,
+       "gives": "HENS",
+       "note": "not insects: read as lady birds, female birds"
+      },
+      {
+       "words": "temporarily engage",
+       "at": 28,
+       "gives": "HIRE",
+       "note": "to hire someone is to take them on for a time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A motor show has insects busy for a while.",
+     "walkthrough": "The clue has no definition: the pieces in order spell a county in Wales. 'Ladybirds' must be split into 'lady birds'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ladybirds"
+    }
+   }
   },
   {
    "number": 24,
@@ -450,7 +987,32 @@
     "text": "Enslave (anag.)",
     "enumeration": "7"
    },
-   "solution": "LEAVENS"
+   "solution": "LEAVENS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 9,
+       "note": "short for anagram, the plainest way to ask for the letters to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Enslave",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue has no definition: 'anag.' asks for a word made from the letters of ENSLAVE."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -464,7 +1026,11 @@
     "text": "They own the anag",
     "enumeration": "7"
    },
-   "solution": "FULLERS"
+   "solution": "FULLERS",
+   "annotationWithheld": {
+    "why": "Held as 'They own the anag': the clue is cut short and garbled, with a stray 'anag' from 24-across, and the words that should lead to FULLERS are missing",
+    "clue": "They own the anag"
+   }
   }
  ]
 }
