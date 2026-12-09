@@ -15,8 +15,80 @@
   "gridOrigin": "reconstructed"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 2 answers the paper printed",
+  "printed": {
+   "1-down": "NEST",
+   "2-down": "GYROSCOPE"
+  },
+  "looked": {
+   "5-down": {
+    "answer": "DETESTS",
+    "sure": 98,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "HOARD",
+    "sure": 97,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "BLEAKHOUSE",
+    "sure": 98,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "ASSESSES",
+    "sure": 90,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "TROMMEL",
+    "sure": 95,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "MOORLAND",
+    "sure": 98,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "CINEMAS",
+    "sure": 97,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "CONTEND",
+    "sure": 98,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "EQUAL",
+    "sure": 99,
+    "flag": false
+   },
+   "26-down": {
+    "answer": "FANG",
+    "sure": 97,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "QUEENANNE",
+    "sure": 97,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "EXAM",
+    "sure": 88,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +101,53 @@
    "clue": {
     "text": "Hades is confused after dark",
     "enumeration": "10"
+   },
+   "solution": "NIGHTSHADE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 18,
+       "note": "after says this part comes later in the order than its neighbour"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dark",
+       "at": 24,
+       "gives": "NIGHT",
+       "note": "the dark is the night, the hours without sun"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is confused",
+         "at": 6,
+         "note": "something confused is muddled, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Hades",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The god of the underworld loses his bearings once the light has gone.",
+     "walkthrough": "The clue has no definition: the wordplay alone names the poisonous plant. 'is confused' makes SHADE, and 'after' tells you where it goes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hades"
+    }
    }
   },
   {
@@ -43,7 +162,34 @@
     "text": "Indirectly sent",
     "enumeration": "4"
    },
-   "solution": "NEST"
+   "solution": "NEST",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Indirectly",
+       "at": 0,
+       "note": "going by a roundabout route, so the letters do not arrive in their straight order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sent",
+       "at": 11,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue has no definition, as early Times clues sometimes do not: 'Indirectly' rearranges SENT and that is all."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sent"
+    }
+   }
   },
   {
    "number": 2,
@@ -57,7 +203,33 @@
     "text": "So go, Percy (anag.)",
     "enumeration": "9"
    },
-   "solution": "GYROSCOPE"
+   "solution": "GYROSCOPE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 14,
+       "note": "the printed label for an anagram, telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "So go, Percy",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A bare anagram with no definition: 'anag.' rearranges SO GO PERCY into the spinning device."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -70,6 +242,45 @@
    "clue": {
     "text": "Rough weather doesn't fully develop in the vale",
     "enumeration": "5"
+   },
+   "solution": "TEMPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the vale",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "doesn't fully develop",
+       "at": 14,
+       "note": "something that stops before it is complete is left without its ending"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rough weather",
+       "at": 0,
+       "gives": "TEMPEST",
+       "note": "a tempest is a violent storm"
+      },
+      {
+       "gives": "ST"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A storm brewing in a valley never quite breaks.",
+     "walkthrough": "'doesn't fully develop' stops TEMPEST before its final ST.",
+     "definitionFit": "Tempe is a valley in Thessaly, Greece, praised by the poets as Apollo's haunt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "develop"
+    }
    }
   },
   {
@@ -83,6 +294,57 @@
    "clue": {
     "text": "The disposal of a hand is not quite completed",
     "enumeration": "7"
+   },
+   "solution": "HANDSEL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 13,
+       "note": "of ties the two parts together, one belonging to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a hand",
+       "at": 16,
+       "gives": "HAND",
+       "note": "taken as written, without its article"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "is not quite completed",
+         "at": 23,
+         "note": "a word not quite completed stops one letter short of its end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The disposal",
+         "at": 0,
+         "gives": "SELL",
+         "note": "to dispose of goods is to sell them"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A card player has almost finished playing out the cards.",
+     "walkthrough": "There is no definition: the whole clue is wordplay for an old word for a good-luck gift. 'is not quite completed' cuts SELL to SEL."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hand"
+    }
    }
   },
   {
@@ -96,6 +358,32 @@
    "clue": {
     "text": "Loathes",
     "enumeration": "7"
+   },
+   "solution": "DETESTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Loathes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Loathes",
+       "at": 0,
+       "note": "a plain synonym clue: to feel intense dislike"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A single-word synonym clue with no wordplay; the crossing letters choose between the possible words.",
+     "definitionFit": "Both verbs mean hates intensely."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -109,6 +397,11 @@
    "clue": {
     "text": "A rather bonny the",
     "enumeration": "4"
+   },
+   "solution": "CHUB",
+   "annotationWithheld": {
+    "why": "'A rather bonny the': the OCR clue ends mid-phrase, with a stray 'the' and the noun apparently missing; CHUB fits the crossings but the clue as held is incomplete",
+    "clue": "A rather bonny the"
    }
   },
   {
@@ -122,6 +415,32 @@
    "clue": {
     "text": "Store",
     "enumeration": "5"
+   },
+   "solution": "HOARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Store",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Store",
+       "at": 0,
+       "note": "a plain synonym clue: a stock put by for later, or to put one by"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A single-word synonym clue with no wordplay; the crossing letters choose between the possible words.",
+     "definitionFit": "A supply laid up and kept back, often secretly."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -141,6 +460,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BLEAKHOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a desirable property, it would seem, but the \"builder\" sold it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a desirable property, it would seem, but the \"builder\" sold it",
+       "at": 0,
+       "note": "the builder is the novelist Dickens, whose book carries the name of a cheerless home and sold well"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The quotation marks round 'builder' give it away: he constructed a novel, and the property's name is its title.",
+     "definitionFit": "Dickens's 1850s novel is named after a home that sounds grim and exposed, yet readers bought it eagerly."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "property"
+    }
    }
   },
   {
@@ -154,6 +501,11 @@
    "clue": {
     "text": "It probably avoids hand is not quite sitting on its tail completed",
     "enumeration": "8"
+   },
+   "solution": "TERRAPIN",
+   "annotationWithheld": {
+    "why": "'It probably avoids hand is not quite sitting on its tail completed': the words 'hand is not quite' and 'completed' ran in from 4 down's clue, more letters than a misread can drop",
+    "clue": "It probably avoids hand is not quite sitting on its tail completed"
    }
   },
   {
@@ -167,6 +519,11 @@
    "clue": {
     "text": "An old place of Shirley",
     "enumeration": "5"
+   },
+   "solution": "SARUM",
+   "annotationWithheld": {
+    "why": "'An old place of Shirley': the words 'of Shirley' seem to have run in from elsewhere (22 across cites Shirley) and do not fit SARUM",
+    "clue": "An old place of Shirley"
    }
   },
   {
@@ -186,6 +543,11 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NOTREDAME",
+   "annotationWithheld": {
+    "why": "'The cockney church': NOTRE DAME fits every crossing and 'church', but nothing in the clue as held makes it 'cockney'",
+    "clue": "The cockney church (two words)"
    }
   },
   {
@@ -199,6 +561,34 @@
    "clue": {
     "text": "She donkeys?",
     "enumeration": "8"
+   },
+   "solution": "ASSESSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She donkeys?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She donkeys?",
+       "at": 0,
+       "note": "take the other name for a donkey, give it the feminine ending that 'lioness' has, and make it plural"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The joke is a made-up feminine plural, on the pattern of lionesses, which happens to spell an everyday verb.",
+     "definitionFit": "The verb meaning evaluates looks like a feminine plural: ass, with -ess added as in lioness, then -es."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "donkeys"
+    }
    }
   },
   {
@@ -212,6 +602,34 @@
    "clue": {
     "text": "Drake turned",
     "enumeration": "5"
+   },
+   "solution": "RADEK",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "turned",
+       "at": 6,
+       "note": "turned means changed round, so the letters take new positions"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Drake",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue has no definition: 'turned' rearranges DRAKE into Karl Radek, the Bolshevik politician prominent in the 1920s and 1930s."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Drake"
+    }
    }
   },
   {
@@ -225,6 +643,33 @@
    "clue": {
     "text": "A suet quest (anag.)",
     "enumeration": "10"
+   },
+   "solution": "STATUESQUE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 14,
+       "note": "the printed label for an anagram, telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A suet quest",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A bare anagram with no definition: 'anag.' rearranges A SUET QUEST."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -238,6 +683,33 @@
    "clue": {
     "text": "Screen",
     "enumeration": "7"
+   },
+   "solution": "TROMMEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Screen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Screen",
+       "at": 0,
+       "note": "a plain definition clue: think of a sieve for grading material, not a partition or a film"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A one-word definition with no wordplay: the screen is the kind used in mining.",
+     "definitionFit": "It is a revolving cylindrical sieve used to sort crushed ore or coal by size."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Screen"
+    }
    }
   },
   {
@@ -251,6 +723,34 @@
    "clue": {
     "text": "Here Othello should feel at home",
     "enumeration": "8"
+   },
+   "solution": "MOORLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Here Othello should feel at home",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Here Othello should feel at home",
+       "at": 0,
+       "note": "Shakespeare calls him by his people's name, so look for open country that seems to be named after them"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Othello is the Moor of Venice; a Moor's own country would share its name with a stretch of heath.",
+     "definitionFit": "Othello is a Moor, so wild heathery upland is, by its name, his people's territory."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Othello"
+    }
    }
   },
   {
@@ -264,6 +764,75 @@
    "clue": {
     "text": "If one takes A.R.P. the wrong way one gets soon in a muddle about it",
     "enumeration": "7"
+   },
+   "solution": "SOPRANO",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "one gets",
+       "at": 34,
+       "note": "this introduces the result of putting the parts together"
+      },
+      {
+       "text": "about it",
+       "at": 60,
+       "note": "about means surrounding, so one part goes round the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "in a muddle",
+         "at": 48,
+         "note": "things in a muddle are out of order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "soon",
+         "at": 43,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "If one takes",
+         "at": 0,
+         "note": "this tells you to pick something up and treat it in the manner that follows"
+        },
+        {
+         "text": "the wrong way",
+         "at": 20,
+         "note": "going the wrong way means being read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A.R.P.",
+         "at": 13,
+         "gives": "ARP",
+         "note": "taken as written; it stood for Air Raid Precautions"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Anyone who mishandles air raid precautions is quickly confused by them.",
+     "walkthrough": "No definition: the wordplay alone names the singer. A.R.P. was Britain's wartime Air Raid Precautions service; 'in a muddle' makes SONO, which 'about it' opens up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -277,6 +846,33 @@
    "clue": {
     "text": "Lido alarm (anag.)",
     "enumeration": "9"
+   },
+   "solution": "ARMADILLO",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "the printed label for an anagram, telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lido alarm",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A bare anagram with no definition: 'anag.' rearranges LIDO ALARM into the armoured animal."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -290,6 +886,11 @@
    "clue": {
     "text": "Timber sword?",
     "enumeration": "7"
+   },
+   "solution": "TREFOIL",
+   "annotationWithheld": {
+    "why": "'Timber sword?': TREFOIL suggests TREE + FOIL, but nothing in the clue drops the second E of TREE",
+    "clue": "Timber sword?"
    }
   },
   {
@@ -303,6 +904,11 @@
    "clue": {
     "text": "Fasten round half london' a score",
     "enumeration": "7"
+   },
+   "solution": "LATENCE",
+   "annotationWithheld": {
+    "why": "'Fasten round half london' a score': a stray 'london'' has run in from 26 down's clue, more letters than a misread can drop (LACE round TEN)",
+    "clue": "Fasten round half london' a score"
    }
   },
   {
@@ -316,6 +922,34 @@
    "clue": {
     "text": "Where there has long been a blackout",
     "enumeration": "7"
+   },
+   "solution": "CINEMAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where there has long been a blackout",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where there has long been a blackout",
+       "at": 0,
+       "note": "think of public places kept dark for the audience since well before the war"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In October 1939 'blackout' meant the new wartime ban on showing lights; these buildings had always put theirs out.",
+     "definitionFit": "Film theatres dimmed their lights for every showing long before wartime rules darkened the streets."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blackout"
+    }
    }
   },
   {
@@ -329,6 +963,32 @@
    "clue": {
     "text": "\"Let's —— no more, Love, Strive nor weep\" (Brown)",
     "enumeration": "7"
+   },
+   "solution": "CONTEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Let's —— no more, Love, Strive nor weep\" (Brown)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Let's —— no more, Love, Strive nor weep\" (Brown)",
+       "at": 0,
+       "note": "a quotation with a word left out; the poem is Robert Browning's A Woman's Last Word"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A quotation to complete: the opening of Robert Browning's 'A Woman's Last Word', the poet's name cut short in the clue.",
+     "definitionFit": "The missing verb means quarrel, matching 'strive' in Browning's next line."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -342,6 +1002,32 @@
    "clue": {
     "text": "\"And in the dust be — made, With the poor crooked scythe and spade\" (Shirley)",
     "enumeration": "5"
+   },
+   "solution": "EQUAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"And in the dust be — made, With the poor crooked scythe and spade\" (Shirley)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"And in the dust be — made, With the poor crooked scythe and spade\" (Shirley)",
+       "at": 0,
+       "note": "a quotation with a word left out; James Shirley's poem says death treats kings and labourers alike"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A quotation to complete, from James Shirley's 'The glories of our blood and state'.",
+     "definitionFit": "Death levels king and labourer, so in Shirley's verse sceptre and spade end on the same footing."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -355,6 +1041,42 @@
    "clue": {
     "text": "A mule among scholars",
     "enumeration": "5"
+   },
+   "solution": "ULEMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "scholars",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 7,
+       "note": "among suggests things mingled together, so the letters are mixed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A mule",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stubborn beast has wandered into a gathering of learned people.",
+     "walkthrough": "'among' is a loose mixing signal: it mingles the letters of A MULE.",
+     "definitionFit": "A collective noun for the body of Muslim experts in theology and sacred law."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "mule"
+    }
    }
   },
   {
@@ -368,6 +1090,11 @@
    "clue": {
     "text": "The cockney doesn't find it soft in the Royal Tank Corps",
     "enumeration": "8"
+   },
+   "solution": "TANKARDS",
+   "annotationWithheld": {
+    "why": "'The cockney doesn't find it soft in the Royal Tank Corps': TANK + 'ARD (hard, cockney) leaves the final S of TANKARDS with no clue word",
+    "clue": "The cockney doesn't find it soft in the Royal Tank Corps"
    }
   },
   {
@@ -381,6 +1108,39 @@
    "clue": {
     "text": "A share in secret",
     "enumeration": "5"
+   },
+   "solution": "APART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in secret",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "share",
+       "at": 2,
+       "gives": "PART",
+       "note": "a share is a portion of the whole"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is quietly given a cut of the proceeds.",
+     "definitionFit": "To take someone aside from the others is to speak with them privately."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "share"
+    }
    }
   },
   {
@@ -394,6 +1154,35 @@
    "clue": {
     "text": "London's was white",
     "enumeration": "4"
+   },
+   "solution": "FANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "London's was white",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "London's was white",
+       "at": 0,
+       "note": "the London here is the American novelist Jack, and the colour begins one of his titles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The capital city, or something in it, used to be white.",
+     "walkthrough": "London is Jack London the author, not the city; his wolf-dog novel is 'White' followed by this word.",
+     "definitionFit": "Jack London wrote the 1906 novel White Fang, about a wolf-dog."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "London's"
+    }
    }
   },
   {
@@ -413,6 +1202,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "QUEENANNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pope's tea-drinker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pope's tea-drinker",
+       "at": 0,
+       "note": "the Pope is Alexander, the poet, who wrote of a monarch sometimes taking counsel and sometimes tea"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Alexander Pope is the poet, and the line is from 'The Rape of the Lock': 'Dost sometimes counsel take, and sometimes tea'.",
+     "definitionFit": "In The Rape of the Lock, Alexander Pope addresses 'great Anna', the British monarch, who takes tea at Hampton Court."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Pope's"
+    }
    }
   },
   {
@@ -426,6 +1243,11 @@
    "clue": {
     "text": "Wherein to see a the wrong way one sail",
     "enumeration": "5"
+   },
+   "solution": "AILSA",
+   "annotationWithheld": {
+    "why": "'Wherein to see a the wrong way one sail': the words 'the wrong way one' ran in from 17 across's clue, more letters than a misread can drop (A SAIL rearranged)",
+    "clue": "Wherein to see a the wrong way one sail"
    }
   },
   {
@@ -439,6 +1261,34 @@
    "clue": {
     "text": "Short study, probably following upon long study",
     "enumeration": "4"
+   },
+   "solution": "EXAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Short study, probably following upon long study",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Short study, probably following upon long study",
+       "at": 0,
+       "note": "the clipped form of a word for a close inspection, and the ordeal that comes after months of work"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Short' means abbreviated: the full word is examination, itself a study of something, and also the test that ends a course.",
+     "definitionFit": "The abbreviation of examination, the test sat after a long period of learning."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Short"
+    }
    }
   },
   {
@@ -452,6 +1302,11 @@
    "clue": {
     "text": "What the wearer of long been a black a tin hat requires to out be, perhaps",
     "enumeration": "10"
+   },
+   "solution": "HEADSTRONG",
+   "annotationWithheld": {
+    "why": "'What the wearer of long been a black a tin hat requires to out be, perhaps': the words 'long been a black' and 'out' ran in from 21 across's clue, more letters than a misread can drop",
+    "clue": "What the wearer of long been a black a tin hat requires to out be, perhaps"
    }
   }
  ]
