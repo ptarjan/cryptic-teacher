@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "30 entries, 56 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "COUNTERPOISE",
    "2-down": "OTHERWISE",
@@ -46,8 +46,18 @@
    "27-across": "NOYES",
    "28-across": "ETHNOLOGY",
    "29-across": "SALLEAMANGER"
+  },
+  "looked": {
+   "8-down": {
+    "answer": "FOLDS",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +71,36 @@
     "text": "The shopper's aplomb ?",
     "enumeration": "12"
    },
-   "solution": "COUNTERPOISE"
+   "solution": "COUNTERPOISE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The shopper's",
+       "at": 0,
+       "gives": "COUNTER",
+       "note": "the place in a shop where a customer stands to be served"
+      },
+      {
+       "words": "aplomb",
+       "at": 14,
+       "gives": "POISE",
+       "note": "aplomb is calm self-possession, or composure"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A customer keeps wonderfully calm while out buying things.",
+     "walkthrough": "Nothing in the clue defines the whole, which is a balancing weight: the two halves are simply put together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "shopper's"
+    }
+   }
   },
   {
    "number": 2,
@@ -75,7 +114,36 @@
     "text": "Alternative for a Yorkshire emblem",
     "enumeration": "9"
    },
-   "solution": "OTHERWISE"
+   "solution": "OTHERWISE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Alternative for",
+       "at": 0,
+       "note": "an alternative is a different version, so the letters take a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a Yorkshire emblem",
+       "at": 16,
+       "gives": "WHITEROSE",
+       "note": "the white rose is the badge of the English county of Yorkshire"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Yorkshire is considering a new badge to replace the old one.",
+     "walkthrough": "'Alternative for' signals an anagram, but the letters to rearrange, WHITE ROSE, are not printed: the emblem has to be named first."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Alternative"
+    }
+   }
   },
   {
    "number": 3,
@@ -89,7 +157,32 @@
     "text": "The Golden Dustman",
     "enumeration": "5"
    },
-   "solution": "NODDY"
+   "solution": "NODDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Golden Dustman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The Golden Dustman",
+       "at": 0,
+       "note": "a nickname in Dickens for Mr Boffin, who inherits a fortune made from dust heaps; his first name is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The reference is to Our Mutual Friend, where Nicodemus Boffin goes by a short form of his first name.",
+     "definitionFit": "Boffin, the character in Our Mutual Friend nicknamed for his dust-heap fortune, is familiarly called by this name."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -103,7 +196,60 @@
     "text": "Set a name upside down, it comes out like that",
     "enumeration": "8"
    },
-   "solution": "EMANATES"
+   "solution": "EMANATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "comes out",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "upside down",
+       "at": 11,
+       "note": "in a down light, turning the letters over makes them read from bottom to top"
+      },
+      {
+       "text": "like that",
+       "at": 37,
+       "note": "this points back to the turning over just described: that is how the result appears"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Set",
+         "at": 0,
+         "note": "taken as written"
+        },
+        {
+         "words": "a",
+         "at": 4
+        },
+        {
+         "words": "name",
+         "at": 6,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone prints a name the wrong way up and it appears exactly so.",
+     "walkthrough": "'upside down' suits a down entry: SET A NAME is read upwards as one run, and 'like that' refers back to it.",
+     "definitionFit": "Something that issues or flows from a source is coming out of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Set"
+    }
+   }
   },
   {
    "number": 5,
@@ -117,7 +263,30 @@
     "text": "Old soldier certainly intended to kill",
     "enumeration": "6"
    },
-   "solution": "PISTOL"
+   "solution": "PISTOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old soldier",
+      "at": 0,
+      "meaning": "a swaggering comrade of Falstaff in Shakespeare, whose rank is 'Ancient', an old form of ensign"
+     },
+     {
+      "text": "certainly intended to kill",
+      "at": 12,
+      "meaning": "a small firearm is made for killing"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Old' plays on the Shakespearean character's rank of Ancient, which meant ensign or standard-bearer rather than aged.",
+     "definitionFit": "Ancient Pistol is the braggart soldier in Henry V, and a handgun is a weapon designed to be lethal."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Old"
+    }
+   }
   },
   {
    "number": 6,
@@ -131,7 +300,35 @@
     "text": "Unfit Korea",
     "enumeration": "9"
    },
-   "solution": "ILLCHOSEN"
+   "solution": "ILLCHOSEN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Unfit",
+       "at": 0,
+       "gives": "ILL",
+       "note": "someone unfit is unwell"
+      },
+      {
+       "words": "Korea",
+       "at": 6,
+       "gives": "CHOSEN",
+       "note": "a historical name for the country, used while it was under Japanese rule"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Asian country is in no condition for something.",
+     "walkthrough": "Korea was officially called Chosen under Japanese rule, as it was when this puzzle appeared. 'Unfit' also hints at the sense of the whole."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Korea"
+    }
+   }
   },
   {
    "number": 7,
@@ -145,7 +342,33 @@
     "text": "Recruits do",
     "enumeration": "5"
    },
-   "solution": "ENROL"
+   "solution": "ENROL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Recruits do",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Recruits do",
+       "at": 0,
+       "note": "what new members do when they join up and have their names put on the list"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Recruits' looks like a verb at first; it is the noun, and the question is what those people do.",
+     "definitionFit": "New soldiers or members sign up, putting their names on the register."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "do"
+    }
+   }
   },
   {
    "number": 8,
@@ -159,7 +382,32 @@
     "text": "Now -the lily all her sweetness up \"(Tennyson)",
     "enumeration": "5"
    },
-   "solution": "FOLDS"
+   "solution": "FOLDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Now -the lily all her sweetness up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Now -the lily all her sweetness up",
+       "at": 0,
+       "note": "a line of Tennyson's verse with its verb left out where the dash stands"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The dash after 'Now' marks the missing word of a line from 'Now sleeps the crimson petal' in Tennyson's The Princess.",
+     "definitionFit": "Tennyson's lily closes its petals at night, and this is the verb missing from his line."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -172,6 +420,46 @@
    "clue": {
     "text": "Top cards set upside down",
     "enumeration": "7"
+   },
+   "solution": "ACESTES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Top cards",
+       "at": 0,
+       "gives": "ACES",
+       "note": "the highest cards in each suit"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upside down",
+         "at": 14,
+         "note": "in a down light, turning letters over makes them read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "set",
+         "at": 10,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The best cards in the pack have been laid the wrong way up.",
+     "walkthrough": "'upside down' turns only SET, to give TES. Nothing defines the whole, the Sicilian king who welcomes Aeneas in Virgil."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    }
    }
   },
   {
@@ -186,7 +474,32 @@
     "text": "Ida hops in (anag.)",
     "enumeration": "9"
    },
-   "solution": "OPHIDIANS"
+   "solution": "OPHIDIANS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "short for anagram, telling you outright to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ida hops in",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue offers only letters to rearrange; the result is a word for snakes."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -200,7 +513,32 @@
     "text": "Words and music",
     "enumeration": "5"
    },
-   "solution": "LYRIC"
+   "solution": "LYRIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Words and music",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Words and music",
+       "at": 0,
+       "note": "verse that is written to be sung, or that has the quality of song"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The term covers both sides: the words of a song, and poetry fit for singing to the lyre.",
+     "definitionFit": "A poem meant for singing joins verse with melody."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -214,7 +552,33 @@
     "text": "Three up at the sixteenth",
     "enumeration": "5"
    },
-   "solution": "DORMY"
+   "solution": "DORMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Three up at the sixteenth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Three up at the sixteenth",
+       "at": 0,
+       "note": "a golf match in which one side leads by as many holes as are left to play"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The setting is match-play golf: standing on the sixteenth tee, three holes remain, so a player three up cannot lose.",
+     "definitionFit": "In golf it describes a player leading by exactly the number of holes remaining, so safe from defeat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 13,
@@ -228,7 +592,32 @@
     "text": "Lean hopes (anag.)",
     "enumeration": "9"
    },
-   "solution": "ANOPHELES"
+   "solution": "ANOPHELES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "short for anagram, telling you outright to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lean hopes",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue offers only letters to rearrange; the result is the mosquito that carries malaria."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -242,7 +631,30 @@
     "text": "Its final consonant is as stated",
     "enumeration": "7"
    },
-   "solution": "SINGLET"
+   "solution": "SINGLET",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SINGLE T",
+     "parts": [
+      {
+       "words": "Its final consonant is as stated",
+       "at": 0,
+       "note": "the word describes its own last letter, saying how many of it there are"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A language teacher remarks on how a word ends.",
+     "walkthrough": "Split the word before its last letter and it states that it ends in just one T. Nothing defines the garment itself."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stated"
+    }
+   }
   },
   {
    "number": 15,
@@ -256,7 +668,34 @@
     "text": "A' deal in real estate for the canary",
     "enumeration": "9"
    },
-   "solution": "GROUNDSEL"
+   "solution": "GROUNDSEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A' deal in real estate for the canary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A' deal in real estate for the canary",
+       "at": 0,
+       "note": "a weed fed to cage birds, whose name sounds like a sale of land"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The canary is no property buyer: it eats this weed, and the name suggests land changing hands.",
+     "definitionFit": "This common weed is a traditional treat for caged birds, and its name suggests selling land."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "deal"
+    }
+   }
   },
   {
    "number": 16,
@@ -270,7 +709,34 @@
     "text": "A suggestion of ambition in church",
     "enumeration": "6"
    },
-   "solution": "ASPIRE"
+   "solution": "ASPIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A suggestion of ambition in church",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A suggestion of ambition in church",
+       "at": 0,
+       "note": "part of a church that points to heaven, with its article, reads as a verb of ambition"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Split after the first letter, the verb names the tall pointed part of a church, always reaching higher.",
+     "definitionFit": "To have high ambitions is to do this, and the same letters describe a pointed steeple."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "church"
+    }
+   }
   },
   {
    "number": 17,
@@ -284,7 +750,34 @@
     "text": "An order which would put the laundress on her mettle, so to speak",
     "enumeration": "9"
    },
-   "solution": "IRONSTONE"
+   "solution": "IRONSTONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An order which would put the laundress on her mettle, so to speak",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An order which would put the laundress on her mettle, so to speak",
+       "at": 0,
+       "note": "an impossible command to press something very hard; 'mettle' also sounds like the stuff got from an ore"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "As two words it commands her to press rock. 'so to speak' lets 'mettle' be heard as metal, since the whole is an ore.",
+     "definitionFit": "This ore yields metal, and split in two it tells a washerwoman to press a rock."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mettle"
+    }
+   }
   },
   {
    "number": 18,
@@ -298,7 +791,44 @@
     "text": "It sounds as if the slug caused, the tree pain",
     "enumeration": "7"
    },
-   "solution": "TREPANG"
+   "solution": "TREPANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the slug",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "TREPANG",
+     "indicators": [
+      {
+       "text": "It sounds as if",
+       "at": 0,
+       "note": "what follows is to be taken by ear, not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "caused, the tree pain",
+       "at": 25,
+       "gives": "TREEPANG",
+       "note": "a pang is a pain, so this is a pang felt by a tree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A garden pest has been hurting a tree.",
+     "walkthrough": "The slug lives in the sea, not the garden. 'It sounds as if' means the tree's pang is heard, so one E goes.",
+     "definitionFit": "This is the sea slug, or sea cucumber, eaten as a delicacy in China."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "slug"
+    }
+   }
   },
   {
    "number": 19,
@@ -311,6 +841,49 @@
    "clue": {
     "text": "Place in which are concealed a master of foxhounds and Women's Auxiliary Air Force personnel",
     "enumeration": "8"
+   },
+   "solution": "SWAFFHAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in which are concealed",
+       "at": 6,
+       "note": "the letters are disguised by being mixed up, so they cannot be seen at once"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a master of foxhounds",
+       "at": 29,
+       "gives": "MFH",
+       "note": "MFH is the standard abbreviation for the person in charge of a hunt"
+      },
+      {
+       "words": "Women's Auxiliary Air Force personnel",
+       "at": 55,
+       "gives": "WAAFS",
+       "note": "members of this British wartime service were known by its initials, as Waafs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A huntsman and some wartime servicewomen are hiding somewhere.",
+     "walkthrough": "'in which are concealed' suggests a hidden word, but it signals an anagram: MFH and WAAFS are mixed to make a Norfolk town.",
+     "definitionFit": "It is a market town in Norfolk, in the east of England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "concealed"
+    }
    }
   },
   {
@@ -325,7 +898,33 @@
     "text": "A talkative Greek",
     "enumeration": "6"
    },
-   "solution": "RHETOR"
+   "solution": "RHETOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A talkative Greek",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A talkative Greek",
+       "at": 0,
+       "note": "a teacher or practitioner of public speaking in ancient Greece"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Greek is an ancient one, talkative by profession.",
+     "definitionFit": "In ancient Greece this was an orator or a teacher of oratory."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "talkative"
+    }
+   }
   },
   {
    "number": 21,
@@ -339,7 +938,30 @@
     "text": "Inflated son",
     "enumeration": "7"
    },
-   "solution": "SWINDON"
+   "solution": "SWINDON",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "S WIND ON",
+     "parts": [
+      {
+       "words": "Inflated son",
+       "at": 0,
+       "note": "to inflate is to fill with air, so the word 'son' has moving air blown inside it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boy is puffed up with pride.",
+     "walkthrough": "SON is pumped up with WIND after its first letter. Nothing defines the whole, a railway town in the west of England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Inflated"
+    }
+   }
   },
   {
    "number": 22,
@@ -353,7 +975,34 @@
     "text": "Double-decker",
     "enumeration": "6"
    },
-   "solution": "BIREME"
+   "solution": "BIREME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Double-decker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Double-decker",
+       "at": 0,
+       "note": "not a bus but an ancient galley with two banks of oars"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A British reader thinks of a two-storey bus; the two levels here hold rowers.",
+     "definitionFit": "This ancient galley had two tiers of oarsmen, one above the other."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Double-decker"
+    }
+   }
   },
   {
    "number": 23,
@@ -367,7 +1016,38 @@
     "text": "Yesterday's sitter? Sounds like it",
     "enumeration": "5"
    },
-   "solution": "SATYR"
+   "solution": "SATYR",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SATYR",
+     "indicators": [
+      {
+       "text": "Sounds like it",
+       "at": 20,
+       "note": "the word is taken by ear and spelt differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Yesterday's sitter",
+       "at": 0,
+       "gives": "SATTER",
+       "note": "one who sits is a sitter, so one who did so in the past is made from 'sat' in the same way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone thinks they recognise the model who posed the day before.",
+     "walkthrough": "'Yesterday's' puts the sitter in the past tense, the invented word SATTER, and 'Sounds like it' turns it into the woodland god."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sitter"
+    }
+   }
   },
   {
    "number": 24,
@@ -381,7 +1061,42 @@
     "text": "Obvious friction in court",
     "enumeration": "9"
    },
-   "solution": "PLAINTIFF"
+   "solution": "PLAINTIFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in court",
+      "at": 17,
+      "note": "a place standing for a person found there"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Obvious",
+       "at": 0,
+       "gives": "PLAIN",
+       "note": "something obvious is clear or evident"
+      },
+      {
+       "words": "friction",
+       "at": 8,
+       "gives": "TIFF",
+       "note": "friction between people is a quarrel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two parties at a trial clearly do not get on.",
+     "walkthrough": "The definition says only where the person is to be found, bringing a case.",
+     "definitionFit": "The person who brings a lawsuit is one of the parties before the judge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "friction"
+    }
+   }
   },
   {
    "number": 25,
@@ -394,6 +1109,40 @@
    "clue": {
     "text": "Amy like a boy",
     "enumeration": "5"
+   },
+   "solution": "AMYAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a boy",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Amy",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "like",
+       "at": 4,
+       "gives": "AS",
+       "note": "like can mean in the same way that"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl called Amy is something of a tomboy.",
+     "walkthrough": "'like' seems to compare Amy with a boy, but it supplies letters. The name belongs to the hero of Kingsley's Westward Ho!",
+     "definitionFit": "It is a male first name, as borne by Leigh in Charles Kingsley's Westward Ho!"
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "like"
+    }
    }
   },
   {
@@ -408,7 +1157,33 @@
     "text": "He called on his hands to speak for him",
     "enumeration": "5"
    },
-   "solution": "CASCA"
+   "solution": "CASCA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He called on his hands to speak for him",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He called on his hands to speak for him",
+       "at": 0,
+       "note": "a conspirator in Shakespeare's Julius Caesar, who cries 'Speak, hands, for me!'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The hands are not workmen: they hold the dagger, and this man is first to stab Caesar.",
+     "definitionFit": "In Julius Caesar this conspirator strikes first, with the words 'Speak, hands, for me!'"
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hands"
+    }
+   }
   },
   {
    "number": 26,
@@ -422,7 +1197,32 @@
     "text": "The song Keats heard was heard also by emperor and him",
     "enumeration": "5"
    },
-   "solution": "CLOWN"
+   "solution": "CLOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The song Keats heard was heard also by emperor and him",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The song Keats heard was heard also by emperor and him",
+       "at": 0,
+       "note": "the nightingale's song in Keats's ode, heard in ancient days by an emperor and one other"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'him' is the missing half of the pair in Keats's Ode to a Nightingale, the rustic named beside the emperor.",
+     "definitionFit": "Keats says the nightingale was heard by high and low, a ruler and this peasant."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -436,7 +1236,36 @@
     "text": "He answers at least two questions",
     "enumeration": "5"
    },
-   "solution": "NOYES"
+   "solution": "NOYES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "NO YES",
+     "parts": [
+      {
+       "words": "answers at least two questions",
+       "at": 3,
+       "note": "two opposite replies side by side, which must belong to different questions"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An exam candidate does the minimum required of them.",
+     "walkthrough": "One question cannot be given both replies, so there must be two. 'He' is Alfred, the English poet who wrote The Highwayman.",
+     "definitionFit": "The man meant is Alfred, the English poet of The Highwayman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "answers"
+    }
+   }
   },
   {
    "number": 28,
@@ -450,7 +1279,34 @@
     "text": "This is not the concern of the Jockey Club",
     "enumeration": "9"
    },
-   "solution": "ETHNOLOGY"
+   "solution": "ETHNOLOGY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is not the concern of the Jockey Club",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This is not the concern of the Jockey Club",
+       "at": 0,
+       "note": "a study of races, but of the human kind"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Jockey Club governs British horse racing, so races are its business; those studied here are peoples.",
+     "definitionFit": "It is the science of human races, where the Club's races are run by horses."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "concern"
+    }
+   }
   },
   {
    "number": 29,
@@ -474,7 +1330,70 @@
      }
     ]
    },
-   "solution": "SALLEAMANGER"
+   "solution": "SALLEAMANGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 18,
+       "note": "one piece takes on another, so they stand side by side"
+      },
+      {
+       "text": "with",
+       "at": 40,
+       "note": "with means accompanied by, so the next piece is added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "little Sarah",
+       "at": 5,
+       "gives": "SAL",
+       "note": "a short form of the name Sarah"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "a confused",
+         "at": 24,
+         "note": "something confused is in disorder, so letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "meal",
+         "at": 35,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "anger",
+       "at": 45,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bewildered, furious little girl sits down to eat.",
+     "walkthrough": "'takes' and 'with' join the parts, and 'confused' rearranges MEAL as LEAM. 'Here' is the French-named dining room, where a meal is taken.",
+     "definitionFit": "Here means in this place, a dining room, borrowed from French, where Sarah has her food."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "confused"
+    }
+   }
   }
  ]
 }
