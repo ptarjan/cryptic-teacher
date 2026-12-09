@@ -424,6 +424,11 @@ Q.PATH.write_text(Q.dump([{"id": "nw-1#1a", "reason": _mis, "tried": True, "trie
                           {"id": "nw-1#2a", "reason": _mis, "tried": True, "tries": 1}]))
 check("the sweep over old rows holds the ones with tries and a hint with no target",
       Q.settle_no_target(lambda pid: _nw) == ["nw-1#1a"] and {r["id"] for r in Q.load_all() if r.get("cause")} == {"nw-1#1a"})
+_base = Q.dump([{"id": "nw-1#1a", "reason": _mis, "tried": True, "tries": 1, "cause": Q.NO_TARGET_CAUSE}])
+_burn = Q.dump([{"id": "nw-1#1a", "reason": _mis, "tried": True, "tries": 2, "tried_code": "x"}])
+check("a burn tree's older copy of a settled row keeps the cause when spliced over it",
+      json.loads(Q.splice(_base, _burn, "nw-1")) == [{"id": "nw-1#1a", "reason": _mis, "tried": True, "tries": 2,
+                                                       "tried_code": "x", "cause": Q.NO_TARGET_CAUSE}])
 Q.PATH = tmp / "shape_reannotate.json"
 
 print("FAILED" if fails else "shape queue: all pass")

@@ -1402,11 +1402,16 @@ def splice(base, donor, pid):
         return r["id"].partition("#")[0] == pid
     b, d = json.loads(base or "[]"), json.loads(donor or "[]")
     others = {r["id"] for r in b if not ours(r)}
+    # A row master settled for good (NO_TARGET_CAUSE) keeps it when a burn tree's older copy of the row,
+    # tried again meanwhile, is spliced over it: the settle must not be undone by a push that predates it.
+    held = {r["id"] for r in b if ours(r) and r.get("cause") == NO_TARGET_CAUSE}
     after, anchor = {}, None
     for r in d:
         if not ours(r):
             anchor = r["id"] if r["id"] in others else anchor
         else:
+            if r["id"] in held and not r.get("cause"):
+                r = {**r, "cause": NO_TARGET_CAUSE}
             after.setdefault(anchor, []).append(r)
     out = list(after.get(None, []))
     for r in b:
@@ -1424,10 +1429,8 @@ if __name__ == "__main__":
     elif len(sys.argv) == 3 and sys.argv[1] == "--release":
         print("\n".join(release(sys.argv[2])))
     elif sys.argv[1:] == ["--settle-no-target"]:
-        import puzzle_paths
-        import validate_annotations
-        print("\n".join(settle_no_target(
-            lambda pid: validate_annotations.read_puzzle_file(puzzle_paths.resolve_puzzle(pid)))))
+        paths, V = importlib.import_module("puzzle_paths"), importlib.import_module("validate_annotations")
+        print("\n".join(settle_no_target(lambda pid: V.read_puzzle_file(paths.resolve_puzzle(pid)))))
     elif sys.argv[1:] == ["--causes"]:
         import collections
         for c, n in sorted(collections.Counter(r["cause"] for r in load_all() if r.get("cause")).items()):
