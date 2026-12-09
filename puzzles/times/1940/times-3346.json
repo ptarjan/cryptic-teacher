@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-28",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "ALTERNATIVES",
    "1-down": "ARAUCARIA",
@@ -46,8 +46,23 @@
    "25-across": "NOSTRIL",
    "26-down": "SIR",
    "27-across": "CASHANDCARRY"
+  },
+  "looked": {
+   "11-across": {
+    "answer": "ROCKS",
+    "sure": 99,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "ROAST",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +76,36 @@
     "text": "Change the oysters, please",
     "enumeration": "12"
    },
-   "solution": "ALTERNATIVES"
+   "solution": "ALTERNATIVES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Change",
+       "at": 0,
+       "gives": "ALTER",
+       "note": "to change something is to alter it"
+      },
+      {
+       "words": "the oysters, please",
+       "at": 7,
+       "gives": "NATIVES",
+       "note": "natives are oysters reared in British waters, the sort a diner asks for by that name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner politely sends back the shellfish and asks for another plate.",
+     "walkthrough": "No word defines the answer. British-reared oysters are called natives, so the diner's order supplies both halves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "oysters"
+    }
+   }
   },
   {
    "number": 1,
@@ -75,7 +119,34 @@
     "text": "This genus is enough to puzzle a monkey",
     "enumeration": "9"
    },
-   "solution": "ARAUCARIA"
+   "solution": "ARAUCARIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This genus is enough to puzzle a monkey",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This genus is enough to puzzle a monkey",
+       "at": 0,
+       "note": "the last words point to the popular name of a spiky evergreen tree"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The genus looks like a group of animals; 'puzzle a monkey' points to the monkey puzzle tree.",
+     "definitionFit": "The monkey puzzle, a Chilean conifer too spiny to climb easily, belongs to this genus."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "puzzle"
+    }
+   }
   },
   {
    "number": 2,
@@ -89,7 +160,33 @@
     "text": "Jack's the boy !",
     "enumeration": "3"
    },
-   "solution": "TAR"
+   "solution": "TAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jack's the boy !",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Jack's the boy",
+       "at": 0,
+       "note": "Jack is a nickname for a sailor, and another sailor's nickname goes with it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Jack' is not just any lad: it is the naval nickname, which takes this word as its surname.",
+     "definitionFit": "Jack is the traditional first name for a sailor, and this is an old word for one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Jack's"
+    }
+   }
   },
   {
    "number": 3,
@@ -103,7 +200,32 @@
     "text": "Bitterness",
     "enumeration": "7"
    },
-   "solution": "RANCOUR"
+   "solution": "RANCOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bitterness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bitterness",
+       "at": 0,
+       "note": "a plain definition: lasting ill will or spite"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: the clue is a plain synonym.",
+     "definitionFit": "Deep, lasting resentment is bitterness of feeling."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -117,7 +239,34 @@
     "text": "Much in evidence at stag parties",
     "enumeration": "7"
    },
-   "solution": "ANTLERS"
+   "solution": "ANTLERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Much in evidence at stag parties",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Much in evidence at stag parties",
+       "at": 0,
+       "note": "take the stags as real deer, and think what shows above a herd of them"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A stag party is a bridegroom's men-only celebration; here it is a gathering of male deer.",
+     "definitionFit": "A gathering of male deer would show a great many branched horns."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stag"
+    }
+   }
   },
   {
    "number": 5,
@@ -131,7 +280,32 @@
     "text": "Fearlessness",
     "enumeration": "11"
    },
-   "solution": "INTREPIDITY"
+   "solution": "INTREPIDITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fearlessness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fearlessness",
+       "at": 0,
+       "note": "a plain definition: great boldness or courage"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: the clue is a plain synonym.",
+     "definitionFit": "Bold courage that nothing can shake is the state of having no fear."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -145,7 +319,34 @@
     "text": "No longer a high voice",
     "enumeration": "5"
    },
-   "solution": "EXALT"
+   "solution": "EXALT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "No longer",
+       "at": 0,
+       "gives": "EX",
+       "note": "ex- marks what someone used to be, such as an ex-wife"
+      },
+      {
+       "words": "a high voice",
+       "at": 10,
+       "gives": "ALT",
+       "note": "alt is a musical term for the high notes above the treble stave"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A singer has lost the top notes, perhaps a choirboy whose voice has broken.",
+     "walkthrough": "No word defines the answer, which means to raise or praise: the two pieces alone give it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -158,6 +359,42 @@
    "clue": {
     "text": "Al Capone has lost face",
     "enumeration": "4"
+   },
+   "solution": "SCAR",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "has lost",
+       "at": 10,
+       "note": "something lost is gone, so letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Al Capone",
+       "at": 0,
+       "gives": "SCARFACE",
+       "note": "the Chicago gangster was nicknamed Scarface"
+      },
+      {
+       "words": "face",
+       "at": 19,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Chicago gangster has been publicly humiliated.",
+     "walkthrough": "No word defines the answer. Capone's nickname came from knife wounds on his cheek; 'has lost' takes FACE off SCARFACE and leaves only the mark."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "face"
+    }
    }
   },
   {
@@ -172,7 +409,34 @@
     "text": "This subject suggests that art is looking up",
     "enumeration": "8"
    },
-   "solution": "SKYSCAPE"
+   "solution": "SKYSCAPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This subject suggests that art is looking up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This subject suggests that art is looking up",
+       "at": 0,
+       "note": "the painter really is gazing upwards, at what is overhead"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'looking up' seems to mean improving; taken literally, it is the direction the artist faces.",
+     "definitionFit": "A painting of clouds and heavens needs an artist who looks upwards."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "looking"
+    }
+   }
   },
   {
    "number": 9,
@@ -186,7 +450,55 @@
     "text": "It sounds as if the Shah hides a feeling of annoyance under a smiling exterior.",
     "enumeration": "7"
    },
-   "solution": "CHAGRIN"
+   "solution": "CHAGRIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a feeling of annoyance",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "CHA",
+       "indicators": [
+        {
+         "text": "It sounds as if",
+         "at": 0,
+         "note": "what follows is taken by its sound in speech, not its spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the Shah hides",
+         "at": 16,
+         "gives": "SHAH",
+         "note": "the Shah was the ruler of Persia; his hiding is only part of the story"
+        }
+       ]
+      },
+      {
+       "words": "under a smiling exterior",
+       "at": 54,
+       "gives": "GRIN",
+       "note": "a grin is a smile worn on the face, under which feelings can be kept"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The ruler of Persia conceals his irritation behind a cheerful face.",
+     "walkthrough": "'It sounds as if' gives CHA from SHAH. The definition stands in the middle of the clue, between the two pieces that cover it.",
+     "definitionFit": "Vexation or mortification at a disappointment goes by this word, borrowed from French."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Shah"
+    }
+   }
   },
   {
    "number": 10,
@@ -200,7 +512,41 @@
     "text": "Two birds for one",
     "enumeration": "7"
    },
-   "solution": "TITLARK"
+   "solution": "TITLARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Two birds",
+       "at": 0,
+       "gives": "TIT",
+       "note": "the first of the pair is a tit, a small songbird"
+      },
+      {
+       "words": "Two birds",
+       "at": 0,
+       "gives": "LARK",
+       "note": "the second of the pair is a lark, which sings as it soars"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bargain or a swap: a pair of birds offered for a single one.",
+     "walkthrough": "'one' means one bird: joining the names of two birds makes the name of a third, another word for a pipit.",
+     "definitionFit": "The 'one' is one bird: the meadow pipit, a small brown songbird, goes by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 11,
@@ -211,8 +557,34 @@
    },
    "length": 5,
    "clue": {
-    "text": "If all their sand 'were pearl, The water nectar, and the pure gold\" (Shakespeare)",
+    "text": "\"If all their sand were pearl, The water nectar, and the — pure gold\" (Shakespeare)",
     "enumeration": "5"
+   },
+   "solution": "ROCKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"If all their sand were pearl, The water nectar, and the — pure gold\" (Shakespeare)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If all their sand were pearl, The water nectar, and the — pure gold\" (Shakespeare)",
+       "at": 1,
+       "note": "a line of verse with one word missing: after the sand and the water, the third thing found at the seaside"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The lines are Valentine's in The Two Gentlemen of Verona, comparing Silvia to the wealth of twenty seas.",
+     "definitionFit": "Valentine's speech in The Two Gentlemen of Verona turns the stones of twenty seas to gold; this is the missing word."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -233,7 +605,30 @@
      }
     ]
    },
-   "solution": "SAFETYMATCH"
+   "solution": "SAFETYMATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It sounds like a dull marriage",
+      "at": 0,
+      "meaning": "a wedded union without any danger or excitement"
+     },
+     {
+      "text": "it ought to be striking",
+      "at": 39,
+      "meaning": "a small stick made to be struck on its own box for a light"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'striking' looks like 'impressive', the opposite of dull; it is what you do to get a flame.",
+     "definitionFit": "A union with no risk in it would be dull; the same words name a stick struck on its box to make a flame."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "striking"
+    }
+   }
   },
   {
    "number": 13,
@@ -247,7 +642,42 @@
     "text": "Does 'a poetaster always produce these ? Yes!",
     "enumeration": "9"
    },
-   "solution": "OPERETTAS"
+   "solution": "OPERETTAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does 'a poetaster always produce these ? Yes!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "produce",
+       "at": 25,
+       "note": "to produce is to turn out something new from the material given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "poetaster",
+       "at": 8
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone asks whether a bad poet invariably turns out such things, and is told yes.",
+     "walkthrough": "A poetaster is a writer of bad verse. The letters of that word, by way of 'produce', always turn into 'these'.",
+     "definitionFit": "Light musical plays are known for feeble verses, the sort of thing a bad poet might well turn out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "produce"
+    }
+   }
   },
   {
    "number": 14,
@@ -261,7 +691,34 @@
     "text": "Lit by the R.A.F. on the other side of the Channel",
     "enumeration": "9"
    },
-   "solution": "PORTFIRES"
+   "solution": "PORTFIRES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lit by the R.A.F. on the other side of the Channel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lit by the R.A.F. on the other side of the Channel",
+       "at": 0,
+       "note": "think what British bombers set going in 1940 in the harbours of occupied France"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In 1940 the R.A.F. bombed harbours such as Calais and Boulogne where the German invasion fleet lay. The word really means a slow match for setting off guns or fireworks.",
+     "definitionFit": "Bombing the French harbours sets them ablaze; as one word it names a fuse for lighting guns or fireworks."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Lit"
+    }
+   }
   },
   {
    "number": 14,
@@ -275,7 +732,32 @@
     "text": "The dictator's malady",
     "enumeration": "8"
    },
-   "solution": "PARANOIA"
+   "solution": "PARANOIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The dictator's malady",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The dictator's malady",
+       "at": 0,
+       "note": "the mental trouble of a ruler who sees plots and enemies everywhere"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a jibe at the tyrants of 1940: the malady is of the mind.",
+     "definitionFit": "Delusions of grandeur and persecution are the mental disorder associated with tyrants."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -289,7 +771,34 @@
     "text": "E.M. Forster made a passage thither",
     "enumeration": "5"
    },
-   "solution": "INDIA"
+   "solution": "INDIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "E.M. Forster made a passage thither",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "E.M. Forster made a passage thither",
+       "at": 0,
+       "note": "the passage is in the title of the novelist's best-known book, published in 1924"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'made a passage' suggests a sea voyage; it is the writing of a novel.",
+     "definitionFit": "Forster's 1924 novel is A Passage to this country."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "passage"
+    }
+   }
   },
   {
    "number": 16,
@@ -303,7 +812,32 @@
     "text": "Hit, my dear! (anag.)",
     "enumeration": "9"
    },
-   "solution": "DIATHERMY"
+   "solution": "DIATHERMY",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 15,
+       "note": "the usual short form of anagram, telling you to rearrange"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hit, my dear",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "No word defines the answer, a medical treatment that heats the body's tissues by electric current."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -318,7 +852,33 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "ROAST"
+   "solution": "ROAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sort of change from boiled",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A sort of change from boiled",
+       "at": 0,
+       "note": "think of the dinner table, and another way the joint of meat might be cooked"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'sort of change' makes 'boiled' look like letters to rearrange; it is simply a change of menu.",
+     "definitionFit": "Beef or mutton cooked in the oven makes a change from meat cooked in water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
+   }
   },
   {
    "number": 18,
@@ -331,6 +891,40 @@
    "clue": {
     "text": "This paradoxically is her fate",
     "enumeration": "9"
+   },
+   "solution": "SHERIFATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "paradoxically",
+       "at": 5,
+       "note": "a paradox turns things upside down, so the letters are put in a contrary order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is her fate",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman's destiny turns out to be a contradiction.",
+     "walkthrough": "'This' only points at the answer, the office of a sherif, a Muslim prince. The paradox is that a man's rank should be 'her' fate.",
+     "definitionFit": "The clue only points at the word, which is the rank or domain of a Muslim prince such as Mecca's."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "paradoxically"
+    }
    }
   },
   {
@@ -345,7 +939,41 @@
     "text": "A hat suitable for T.T. noses",
     "enumeration": "7"
    },
-   "solution": "STETSON"
+   "solution": "STETSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A hat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "suitable for",
+       "at": 6,
+       "note": "what is suitable can be made to fit, so the letters are adapted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "T.T. noses",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Teetotallers' noses, which are not red from drink, get headgear to suit them.",
+     "walkthrough": "'T.T.' is short for teetotal; 'suitable for' says its two letters and those of 'noses' can be fitted together anew.",
+     "definitionFit": "The wide-brimmed headgear of the American cowboy is named after its maker."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "suitable"
+    }
+   }
   },
   {
    "number": 19,
@@ -359,7 +987,33 @@
     "text": "Hitler has got this idea all wrong!",
     "enumeration": "7"
    },
-   "solution": "EUGENIC"
+   "solution": "EUGENIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hitler has got this idea all wrong!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hitler has got this idea all wrong!",
+       "at": 0,
+       "note": "the idea concerns the breeding of better human stock, which the Nazis took up"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'all wrong' looks like a signal to rearrange letters; it is only a comment on Nazi race policy.",
+     "definitionFit": "The Nazis seized on the notion of improving a population by selective breeding, which this adjective describes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wrong"
+    }
+   }
   },
   {
    "number": 20,
@@ -373,7 +1027,32 @@
     "text": "Charles V and the Protestants made peace here in 1532",
     "enumeration": "9"
    },
-   "solution": "NUREMBERG"
+   "solution": "NUREMBERG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Charles V and the Protestants made peace here in 1532",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Charles V and the Protestants made peace here in 1532",
+       "at": 0,
+       "note": "a plain history question: a Bavarian city where the Emperor gave the Lutherans a truce"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no trick: this is general knowledge about the Reformation in Germany.",
+     "definitionFit": "The religious peace of 1532 between the Emperor and the Lutheran princes takes its name from this Bavarian city."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -387,7 +1066,48 @@
     "text": "Give the graduate a potent drink to make him dance",
     "enumeration": "5"
    },
-   "solution": "RUMBA"
+   "solution": "RUMBA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dance",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Give",
+       "at": 0,
+       "note": "giving one thing to another puts the two together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a potent drink",
+       "at": 18,
+       "gives": "RUM",
+       "note": "rum is a strong spirit made from sugar cane"
+      },
+      {
+       "words": "the graduate",
+       "at": 5,
+       "gives": "BA",
+       "note": "a BA is a Bachelor of Arts, someone with a degree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ply a university man with strong liquor and he will take to the floor.",
+     "walkthrough": "'Give' hands RUM to the BA, with the drink going first.",
+     "definitionFit": "This is a lively Cuban step, fashionable in ballrooms of the 1930s."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 22,
@@ -401,7 +1121,34 @@
     "text": "Swift but mannerless beast",
     "enumeration": "5"
    },
-   "solution": "YAHOO"
+   "solution": "YAHOO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swift but mannerless beast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Swift but mannerless beast",
+       "at": 0,
+       "note": "the first word is not about speed: it is the author of Gulliver's Travels"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Swift' heads the clue so that its capital is disguised: it is Jonathan Swift, not a fast animal.",
+     "definitionFit": "In Gulliver's Travels, Jonathan Swift invented a race of filthy brutes in human shape with this name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Swift"
+    }
+   }
   },
   {
    "number": 23,
@@ -415,7 +1162,11 @@
     "text": "Slow birds",
     "enumeration": "4"
    },
-   "solution": "OWLS"
+   "solution": "OWLS",
+   "annotationWithheld": {
+    "why": "'Slow birds': OWLS is an anagram of 'slow' defined by 'birds', but the clue prints no anagram indicator",
+    "clue": "Slow birds"
+   }
   },
   {
    "number": 24,
@@ -429,7 +1180,34 @@
     "text": "Evidently not outsiders",
     "enumeration": "7"
    },
-   "solution": "INMATES"
+   "solution": "INMATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Evidently not outsiders",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Evidently not outsiders",
+       "at": 0,
+       "note": "people who are kept indoors, as in a prison or an asylum"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'outsiders' suggests long-odds horses or people who do not belong; take it literally as those who are outside.",
+     "definitionFit": "People confined in a prison or institution are inside it, so they cannot be outside."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "outsiders"
+    }
+   }
   },
   {
    "number": 25,
@@ -443,7 +1221,34 @@
     "text": "Breathing space",
     "enumeration": "7"
    },
-   "solution": "NOSTRIL"
+   "solution": "NOSTRIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Breathing space",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Breathing space",
+       "at": 0,
+       "note": "not a pause for rest but an actual gap that air passes through"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The idiom means a pause; taken literally it is an opening in the face.",
+     "definitionFit": "Air is drawn in through this opening in the nose, so it is literally a space for breathing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "space"
+    }
+   }
   },
   {
    "number": 26,
@@ -457,7 +1262,45 @@
     "text": "- Begin to rise up'",
     "enumeration": "3"
    },
-   "solution": "SIR"
+   "solution": "SIR",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 16,
+       "note": "in a down clue, up means written from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Begin to",
+         "at": 2,
+         "note": "to begin something is to do only its opening part, so take the start"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rise",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to start getting to their feet.",
+     "walkthrough": "No word defines the answer. 'Begin to' takes RIS, the opening of 'rise', and 'up' turns it over in this down entry."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -481,7 +1324,47 @@
      }
     ]
    },
-   "solution": "CASHANDCARRY"
+   "solution": "CASHANDCARRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "American policy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the Treasury",
+       "at": 19,
+       "gives": "CASH",
+       "note": "the Treasury is the department that deals with cash"
+      },
+      {
+       "words": "and",
+       "at": 32,
+       "note": "taken as written"
+      },
+      {
+       "words": "the Ministry of Transport",
+       "at": 36,
+       "gives": "CARRY",
+       "note": "to transport things is to carry them, so that is this ministry's work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two British government departments are run on lines borrowed from the United States.",
+     "walkthrough": "Each British ministry is boiled down to its job. The policy of 1939 let warring nations buy American goods if they paid at once and shipped them themselves.",
+     "definitionFit": "From 1939 the United States sold goods to nations at war only if they paid at once and shipped them themselves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Transport"
+    }
+   }
   }
  ]
 }
