@@ -174,6 +174,8 @@ grep -q "start u1" <<<"$out" && grep -q "start u2" <<<"$out" || fail "two slots 
 grep -q "start u3" <<<"$out" && fail "a third unit started with both trees taken: $out"
 log="$tmp/repo/slots.log"
 # `running` is what the burn asks before buying a puzzle the nightly has in flight.
+# The tick returns before the unit it spawned has taken its lock, so wait for that.
+for _ in $(seq 50); do q running slots u1 && break; sleep 0.1; done
 q running slots u1 || fail "running: a unit holding its lock was said not to run"
 q running slots u3 && fail "running: a unit that never started was said to run"
 for _ in $(seq 600); do [ "$(grep -c 'end: rc=0' "$log" 2>/dev/null)" = 2 ] && break; sleep 0.2; done
