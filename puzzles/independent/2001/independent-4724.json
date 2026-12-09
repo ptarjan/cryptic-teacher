@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
+  "model": "opus",
   "date": "2026-12-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 19 answers the paper printed",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 19 answers the paper printed",
   "printed": {
    "1-down": "ARREARS",
    "2-down": "LACTATE",
@@ -40,8 +40,18 @@
    "26-across": "ADAPTER",
    "27-across": "SNEAKER",
    "28-across": "ENTERAL"
+  },
+  "looked": {
+   "12-across": {
+    "answer": "ARSON",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -54,6 +64,41 @@
    "clue": {
     "text": "Captivates with ornamental laurels",
     "enumeration": "7"
+   },
+   "solution": "ALLURES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Captivates",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "ornamental",
+       "at": 16,
+       "note": "ornamental suggests worked into a decorative pattern, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "laurels",
+       "at": 27,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone charms everyone by wearing a decorative wreath.",
+     "walkthrough": "'ornamental' looks like a plain description of the wreath but is the anagram signal.",
+     "definitionFit": "To captivate someone is to charm or entice them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ornamental"
+    }
    }
   },
   {
@@ -68,7 +113,34 @@
     "text": "They're outstanding!",
     "enumeration": "7"
    },
-   "solution": "ARREARS"
+   "solution": "ARREARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They're outstanding!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They're outstanding!",
+       "at": 0,
+       "note": "outstanding in the sense of money still owed, not of being excellent"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The exclamation sounds like praise, but a bill can be outstanding too.",
+     "definitionFit": "Debts that are overdue are said to be outstanding."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "outstanding"
+    }
+   }
   },
   {
    "number": 2,
@@ -82,7 +154,48 @@
     "text": "Salt and flavour covering tripe",
     "enumeration": "7"
    },
-   "solution": "LACTATE"
+   "solution": "LACTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Salt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "covering",
+       "at": 17,
+       "note": "covering means wrapping round the outside of something"
+      }
+     ],
+     "parts": [
+      {
+       "words": "flavour",
+       "at": 9,
+       "gives": "LACE",
+       "note": "to lace a drink is to flavour it with spirits"
+      },
+      {
+       "words": "tripe",
+       "at": 26,
+       "gives": "TAT",
+       "note": "tripe and tat are both words for rubbish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Seasoning is sprinkled over a dish of stomach lining.",
+     "walkthrough": "The cookery is all decoy: a chemist's salt, 'tripe' as rubbish, and 'covering' wrapping LACE round TAT.",
+     "definitionFit": "In chemistry it is a salt of the acid found in sour milk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tripe"
+    }
+   }
   },
   {
    "number": 3,
@@ -95,6 +208,50 @@
    "clue": {
     "text": "Fix split top of table",
     "enumeration": "5"
+   },
+   "solution": "RIVET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fix",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "split",
+       "at": 4,
+       "gives": "RIVE",
+       "note": "to rive is to tear or split apart"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "top of",
+         "at": 10,
+         "note": "in a down clue the top of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "table",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mend a tabletop that has cracked.",
+     "definitionFit": "To fasten metal plates with a pin is to fix them firmly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "split"
+    }
    }
   },
   {
@@ -109,7 +266,29 @@
     "text": "Vetting broadcast",
     "enumeration": "9"
    },
-   "solution": "SCREENING"
+   "solution": "SCREENING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vetting",
+      "at": 0,
+      "meaning": "checking people for suitability or illness"
+     },
+     {
+      "text": "broadcast",
+      "at": 8,
+      "meaning": "the showing of a programme on television"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'broadcast' is a noun here.",
+     "definitionFit": "Vetting candidates is screening them, and a broadcast of a film on television is a screening."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "broadcast"
+    }
+   }
   },
   {
    "number": 5,
@@ -122,6 +301,41 @@
    "clue": {
     "text": "Very good prices for copies",
     "enumeration": "7"
+   },
+   "solution": "PIRATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "copies",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Very good",
+       "at": 0,
+       "gives": "PI",
+       "note": "pi is short for pious, so holy or 'very good' in crosswords"
+      },
+      {
+       "words": "prices",
+       "at": 10,
+       "gives": "RATES",
+       "note": "prices charged are rates"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Duplicates are on sale at bargain rates.",
+     "walkthrough": "'copies' reads as a noun but is a verb here: duplicates illegally.",
+     "definitionFit": "Someone who reproduces films or music without permission is doing this; read it as a verb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "copies"
+    }
    }
   },
   {
@@ -136,7 +350,29 @@
     "text": "Police trap works",
     "enumeration": "5"
    },
-   "solution": "PLANT"
+   "solution": "PLANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Police trap",
+      "at": 0,
+      "meaning": "evidence or a person secretly placed to catch or frame a suspect"
+     },
+     {
+      "text": "works",
+      "at": 12,
+      "meaning": "a factory, as in gasworks"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'works' looks like a verb, as if the sting succeeds; it is a noun for a factory.",
+     "definitionFit": "Something placed by police to incriminate a suspect is a plant, and so is an industrial works."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "works"
+    }
+   }
   },
   {
    "number": 6,
@@ -149,6 +385,52 @@
    "clue": {
     "text": "Stopped putting burden on editor",
     "enumeration": "9"
+   },
+   "solution": "REFRAINED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stopped",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "putting",
+       "at": 8,
+       "note": "putting says a piece is to be placed somewhere"
+      },
+      {
+       "text": "on",
+       "at": 23,
+       "note": "in a down clue, on means standing above what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "burden",
+       "at": 16,
+       "gives": "REFRAIN",
+       "note": "the burden of a song is its chorus"
+      },
+      {
+       "words": "editor",
+       "at": 26,
+       "gives": "ED"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Colleagues no longer pile work on the head of the newspaper.",
+     "walkthrough": "'burden' is an old word for a song's chorus, and 'putting' and 'on' set it above ED in this down entry.",
+     "definitionFit": "Someone who held back from doing something stopped themselves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "burden"
+    }
    }
   },
   {
@@ -163,7 +445,59 @@
     "text": "Relish cavorting in Costa Blanca's extremes",
     "enumeration": "7"
    },
-   "solution": "TABASCO"
+   "solution": "TABASCO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Relish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "cavorting",
+       "at": 7,
+       "note": "cavorting is prancing about, so the letters dance into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Costa",
+       "at": 20,
+       "note": "taken as written"
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "extremes",
+         "at": 35,
+         "note": "the extremes of a word are its first and last letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Blanca's",
+         "at": 26,
+         "gives": "BLANCA",
+         "note": "taken as written, without the possessive ending"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Enjoy frolicking at the far ends of a Spanish holiday coast.",
+     "walkthrough": "'Relish' looks like a verb but is a condiment. 'cavorting' mixes COSTA with B and A, the 'extremes' of Blanca.",
+     "definitionFit": "It is a hot pepper sauce, a relish for food."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Relish"
+    }
+   }
   },
   {
    "number": 8,
@@ -177,7 +511,42 @@
     "text": "Police unit seen through new eyes, possibly?",
     "enumeration": "7"
    },
-   "solution": "SWEENEY"
+   "solution": "SWEENEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Police unit seen",
+      "at": 0,
+      "note": "seen because the unit was watched by viewers in a television series"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 35,
+       "note": "possibly says this is one arrangement the letters could take"
+      }
+     ],
+     "parts": [
+      {
+       "words": "new eyes",
+       "at": 25,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody takes a fresh look at a branch of the constabulary.",
+     "walkthrough": "The name is rhyming slang: Sweeney Todd for London's Flying Squad. 'new' looks like the anagram signal but is fodder; 'possibly' does that job.",
+     "definitionFit": "It is the nickname of the Flying Squad, London's robbery detectives, and their 1970s television drama."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "new"
+    }
+   }
   },
   {
    "number": 9,
@@ -191,7 +560,48 @@
     "text": "Gadabout on fringes of City rally",
     "enumeration": "7"
    },
-   "solution": "RECOVER"
+   "solution": "RECOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rally",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "on fringes of",
+       "at": 9,
+       "note": "being on the fringes means standing round the outside of something"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gadabout",
+       "at": 0,
+       "gives": "ROVER",
+       "note": "a gadabout wanders around, as a rover does"
+      },
+      {
+       "words": "City",
+       "at": 23,
+       "gives": "EC",
+       "note": "EC is the postcode area of the City of London, its financial district"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pleasure-seeker hovers at the edge of an urban demonstration.",
+     "walkthrough": "'fringes of City' tempts you to take C and Y; instead 'on fringes of' puts ROVER round the outside of EC, the London postcode.",
+     "definitionFit": "A patient who rallies is getting better after an illness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fringes"
+    }
+   }
   },
   {
    "number": 10,
@@ -205,7 +615,50 @@
     "text": "A fine fellow, talented and genial",
     "enumeration": "7"
    },
-   "solution": "AFFABLE"
+   "solution": "AFFABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "genial",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "fine",
+       "at": 2,
+       "gives": "F",
+       "note": "F is the abbreviation for fine, as on pencils"
+      },
+      {
+       "words": "fellow",
+       "at": 7,
+       "gives": "F",
+       "note": "F is the abbreviation for fellow, a member of a learned society"
+      },
+      {
+       "words": "talented",
+       "at": 15,
+       "gives": "ABLE",
+       "note": "a talented person is able"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A character reference for a gifted and friendly man.",
+     "definitionFit": "Both words describe someone friendly and easy to talk to."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fine"
+    }
+   }
   },
   {
    "number": 11,
@@ -219,7 +672,62 @@
     "text": "A percentage paid to clinch new dwelling",
     "enumeration": "9"
    },
-   "solution": "APARTMENT"
+   "solution": "APARTMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dwelling",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "percentage",
+       "at": 2,
+       "gives": "PART",
+       "note": "a percentage is a share or portion of a whole"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "to clinch",
+         "at": 18,
+         "note": "to clinch is to grip tightly, so one piece holds another inside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "paid",
+         "at": 13,
+         "gives": "MET",
+         "note": "a bill that has been paid has been met"
+        },
+        {
+         "words": "new",
+         "at": 28,
+         "gives": "N"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A buyer hands over a deposit to secure a home.",
+     "walkthrough": "'to clinch' wants to mean secure a deal; it makes MET hold N.",
+     "definitionFit": "A flat is a home, so a place to dwell."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clinch"
+    }
+   }
   },
   {
    "number": 12,
@@ -232,6 +740,34 @@
    "clue": {
     "text": "Match result?",
     "enumeration": "5"
+   },
+   "solution": "ARSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Match result?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Match result?",
+       "at": 0,
+       "note": "the match is the kind you strike, and the result is a crime"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The sporting score is a decoy: this match is struck to light a fire.",
+     "definitionFit": "Deliberately setting fire to a building may be the outcome of striking a match."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Match"
+    }
    }
   },
   {
@@ -246,7 +782,41 @@
     "text": "Quiet with spirit in bar",
     "enumeration": "5"
    },
-   "solution": "SHELF"
+   "solution": "SHELF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bar",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Quiet",
+       "at": 0,
+       "gives": "SH",
+       "note": "'sh' is what you say to ask for quiet"
+      },
+      {
+       "words": "spirit",
+       "at": 11,
+       "gives": "ELF",
+       "note": "an elf is a spirit of folklore"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sits silently in a pub with a strong drink.",
+     "walkthrough": "Neither the spirit nor the bar has anything to do with drinking.",
+     "definitionFit": "A sandbank or ledge of rock under the sea can be called either."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spirit"
+    }
+   }
   },
   {
    "number": 14,
@@ -259,6 +829,11 @@
    "clue": {
     "text": "Retrospective exhibition? gained",
     "enumeration": "9"
+   },
+   "solution": "FLASHBACK",
+   "annotationWithheld": {
+    "why": "Held as 'Retrospective exhibition? gained': 'gained' is a stray word run in from the next column, with no scan to show the printed clue.",
+    "clue": "Retrospective exhibition? gained"
    }
   },
   {
@@ -273,7 +848,54 @@
     "text": "Catalogue will show gold unknown coin for a start",
     "enumeration": "9"
    },
-   "solution": "INVENTORY"
+   "solution": "INVENTORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Catalogue",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "for a start",
+       "at": 38,
+       "note": "this says which piece comes at the beginning"
+      }
+     ],
+     "parts": [
+      {
+       "words": "coin",
+       "at": 33,
+       "gives": "INVENT",
+       "note": "to coin a word is to make it up"
+      },
+      {
+       "words": "gold",
+       "at": 20,
+       "gives": "OR",
+       "note": "or is gold in heraldry"
+      },
+      {
+       "words": "unknown",
+       "at": 25,
+       "gives": "Y",
+       "note": "Y is a letter for an unknown quantity in algebra"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An auction list opens with a mysterious gold coin.",
+     "walkthrough": "'coin' looks like the gold object but is a verb, and 'for a start' moves it to the front.",
+     "definitionFit": "An itemised list of goods or stock goes by either name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "coin"
+    }
+   }
   },
   {
    "number": 16,
@@ -287,7 +909,11 @@
     "text": "Apt ode I've composed Singh, for recording",
     "enumeration": "9"
    },
-   "solution": "VIDEOTAPE"
+   "solution": "VIDEOTAPE",
+   "annotationWithheld": {
+    "why": "Held as 'Apt ode I've composed Singh, for recording': 'Singh,' is a stray word run in from the next column, with no scan to show the printed clue.",
+    "clue": "Apt ode I've composed Singh, for recording"
+   }
   },
   {
    "number": 17,
@@ -301,7 +927,48 @@
     "text": "Repeatedly debited, getting a load in debt",
     "enumeration": "9"
    },
-   "solution": "RECHARGED"
+   "solution": "RECHARGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Repeatedly debited",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "getting",
+       "at": 20,
+       "note": "getting means acquiring, so one piece takes another inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in debt",
+       "at": 35,
+       "gives": "RED",
+       "note": "an account in debt is in the red"
+      },
+      {
+       "words": "a load",
+       "at": 28,
+       "gives": "CHARGE",
+       "note": "a load of explosive or electricity is a charge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Money keeps being taken from an account until its owner owes a fortune.",
+     "walkthrough": "'getting' makes RED take in CHARGE; 'a load' gives no separate A.",
+     "definitionFit": "To debit someone is to bill them, and doing it once more is billing them again."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "load"
+    }
+   }
   },
   {
    "number": 17,
@@ -314,6 +981,41 @@
    "clue": {
     "text": "River creatures-rats?",
     "enumeration": "7"
+   },
+   "solution": "ROTTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rats",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "River",
+       "at": 0,
+       "gives": "R",
+       "note": "R is the map abbreviation for river"
+      },
+      {
+       "words": "creatures",
+       "at": 6,
+       "gives": "OTTERS",
+       "note": "otters are an example of creatures, hinted at by the river"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Are the animals living by the water rodents?",
+     "walkthrough": "The rats are people who behave badly, not rodents.",
+     "definitionFit": "Both are old-fashioned insults for contemptible people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rats"
+    }
    }
   },
   {
@@ -325,10 +1027,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "Break up scrap with the \"th Parisian",
+    "text": "Break up scrap with the Parisian",
     "enumeration": "7"
    },
-   "solution": "CRUMBLE"
+   "solution": "CRUMBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Break up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "scrap",
+       "at": 9,
+       "gives": "CRUMB",
+       "note": "a scrap of bread is a crumb"
+      },
+      {
+       "words": "the Parisian",
+       "at": 20,
+       "gives": "LE",
+       "note": "le is how a Parisian says 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stop a fight with someone from Paris.",
+     "walkthrough": "'scrap' looks like a fight but is a small piece.",
+     "definitionFit": "Both mean to fall into small pieces."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "scrap"
+    }
+   }
   },
   {
    "number": 19,
@@ -341,6 +1077,46 @@
    "clue": {
     "text": "Fantasy evoked by Ecstasy in drink",
     "enumeration": "5"
+   },
+   "solution": "DREAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fantasy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drink",
+       "at": 29,
+       "gives": "DRAM",
+       "note": "a dram is a small measure of whisky"
+      },
+      {
+       "words": "Ecstasy",
+       "at": 18,
+       "gives": "E",
+       "note": "E is the drug ecstasy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spiked drink brings on hallucinations.",
+     "definitionFit": "Each is something imagined, often a cherished hope."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -354,6 +1130,11 @@
    "clue": {
     "text": "One who puts up with game, English clergyman",
     "enumeration": "7"
+   },
+   "solution": "ERECTOR",
+   "annotationWithheld": {
+    "why": "Held as 'One who puts up with game, English clergyman': 'game,' is a stray word run in from the next column, with no scan to show the printed clue.",
+    "clue": "One who puts up with game, English clergyman"
    }
   },
   {
@@ -368,7 +1149,65 @@
     "text": "Fog on lake penetrated by sun and wind",
     "enumeration": "7"
    },
-   "solution": "MISTRAL"
+   "solution": "MISTRAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wind",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "penetrated by",
+       "at": 12,
+       "note": "to be penetrated is to have something pushed inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "on",
+         "at": 4,
+         "note": "in a down clue, on means standing above what follows"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Fog",
+         "at": 0,
+         "gives": "MIST",
+         "note": "fog is a thick form of mist"
+        },
+        {
+         "words": "lake",
+         "at": 7,
+         "gives": "L"
+        }
+       ]
+      },
+      {
+       "words": "sun",
+       "at": 26,
+       "gives": "RA",
+       "note": "Ra is the Egyptian sun god"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sunshine and a breeze break through the haze over the water.",
+     "walkthrough": "The weather report runs sun and wind together, but the wind is the definition. 'on' sets MIST above L, and 'penetrated by' lets RA in between.",
+     "definitionFit": "It is the cold northerly that blows through southern France."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sun"
+    }
+   }
   },
   {
    "number": 22,
@@ -382,7 +1221,29 @@
     "text": "Move -i.e. dash",
     "enumeration": "5"
    },
-   "solution": "TOUCH"
+   "solution": "TOUCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Move",
+      "at": 0,
+      "meaning": "to affect someone's feelings"
+     },
+     {
+      "text": "dash",
+      "at": 11,
+      "meaning": "a tiny amount, as of salt or lemon"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Both words suggest rushing about, and 'i.e.' encourages that; one is emotional and the other is a small quantity.",
+     "definitionFit": "A sad story can move or touch you, and a dash of vinegar is a touch of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dash"
+    }
+   }
   },
   {
    "number": 23,
@@ -395,6 +1256,41 @@
    "clue": {
     "text": "Pint-sized quality drink with head",
     "enumeration": "9"
+   },
+   "solution": "SHORTNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pint-sized quality",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "drink",
+       "at": 19,
+       "gives": "SHORT",
+       "note": "a short is a small measure of spirits, as opposed to a long drink"
+      },
+      {
+       "words": "head",
+       "at": 30,
+       "gives": "NESS",
+       "note": "a ness is a headland, as in Orford Ness"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fine beer in a pint glass with froth on top.",
+     "walkthrough": "The beer picture hides a headland in 'head'; 'Pint-sized' means small.",
+     "definitionFit": "A pint-sized person is small, so this is the quality of not being tall."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -408,6 +1304,11 @@
    "clue": {
     "text": "Unqualified to change Thorpe course",
     "enumeration": "5"
+   },
+   "solution": "SHEER",
+   "annotationWithheld": {
+    "why": "Held as 'Unqualified to change Thorpe course': 'Thorpe' is a stray word run in from the next column, with no scan to show the printed clue.",
+    "clue": "Unqualified to change Thorpe course"
    }
   },
   {
@@ -421,6 +1322,11 @@
    "clue": {
     "text": "Property's sound? shooter Roofless",
     "enumeration": "5"
+   },
+   "solution": "TRAIT",
+   "annotationWithheld": {
+    "why": "Held as 'Property's sound? shooter Roofless': 'shooter' is a stray word run in from the next column, with no scan to show the printed clue.",
+    "clue": "Property's sound? shooter Roofless"
    }
   },
   {
@@ -435,7 +1341,41 @@
     "text": "Willingly take measure to invigorate",
     "enumeration": "7"
    },
-   "solution": "EMBRACE"
+   "solution": "EMBRACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Willingly take",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "measure",
+       "at": 15,
+       "gives": "EM",
+       "note": "an em is a printer's unit of width"
+      },
+      {
+       "words": "to invigorate",
+       "at": 23,
+       "gives": "BRACE",
+       "note": "bracing sea air invigorates"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gladly swallows a tonic to perk themselves up.",
+     "walkthrough": "'take measure' looks like one action, but the definition stops between the words.",
+     "definitionFit": "To accept an idea or opportunity eagerly is to take it willingly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "measure"
+    }
+   }
   },
   {
    "number": 26,
@@ -449,7 +1389,59 @@
     "text": "Vaguely read about fitting an electrical device",
     "enumeration": "7"
    },
-   "solution": "ADAPTER"
+   "solution": "ADAPTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an electrical device",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 13,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Vaguely",
+         "at": 0,
+         "note": "vaguely means in no clear form, so the letters are loosely rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "read",
+         "at": 8,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "fitting",
+       "at": 19,
+       "gives": "APT",
+       "note": "a fitting remark is an apt one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone skims the instructions for wiring up an appliance.",
+     "walkthrough": "'fitting' looks like a verb of installation but is an adjective. 'Vaguely' turns READ into ADER, which 'about' puts round APT.",
+     "definitionFit": "It is a plug that lets an appliance use a different socket."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fitting"
+    }
+   }
   },
   {
    "number": 27,
@@ -463,7 +1455,49 @@
     "text": "Grass adhering to HM's shoe",
     "enumeration": "7"
    },
-   "solution": "SNEAKER"
+   "solution": "SNEAKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shoe",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "adhering to",
+       "at": 6,
+       "note": "adhering means sticking, so the pieces are joined together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Grass",
+       "at": 0,
+       "gives": "SNEAK",
+       "note": "British slang: to grass is to inform on someone"
+      },
+      {
+       "words": "HM's",
+       "at": 18,
+       "gives": "ER",
+       "note": "Her Majesty is ER, Elizabeth Regina, queen when the clue was set"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Queen has a bit of lawn stuck to her footwear.",
+     "walkthrough": "'Grass' is an informer in British slang, not lawn, and 'adhering to' simply joins the pieces.",
+     "definitionFit": "It is the American name for a trainer, a kind of sports footwear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Grass"
+    }
+   }
   },
   {
    "number": 28,
@@ -477,7 +1511,47 @@
     "text": "Log, one left in canal",
     "enumeration": "7"
    },
-   "solution": "ENTERAL"
+   "solution": "ENTERAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in canal",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Log",
+       "at": 0,
+       "gives": "ENTER",
+       "note": "to log data is to record or key it in"
+      },
+      {
+       "words": "one",
+       "at": 5,
+       "gives": "A",
+       "note": "one as the indefinite article: 'a hundred' is 'one hundred'"
+      },
+      {
+       "words": "left",
+       "at": 9,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single piece of timber remains floating in a waterway.",
+     "walkthrough": "The canal is the alimentary one, the gut, and 'Log' is a verb.",
+     "definitionFit": "A medical adjective for things within the intestine, part of the alimentary canal."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "canal"
+    }
+   }
   }
  ]
 }
