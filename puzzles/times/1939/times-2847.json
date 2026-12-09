@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 62 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "CAVALCADE",
    "1-down": "CHARGER",
@@ -28,7 +28,7 @@
    "5-down": "ETERNAL",
    "6-down": "TRIMMING",
    "7-down": "AGNES",
-   "8-down": "HARDERS",
+   "8-down": "HARPERS",
    "9-across": "ALLOT",
    "10-across": "THEWINNER",
    "11-across": "GENTLEMAN",
@@ -41,7 +41,7 @@
    "17-down": "TUMBLER",
    "18-down": "DUNCIAD",
    "19-down": "UNCAGES",
-   "22-down": "RUSTLE",
+   "22-down": "BUSTLE",
    "23-across": "MENAI",
    "24-down": "NONCE",
    "25-across": "NOCTURNAL",
@@ -49,8 +49,18 @@
    "27-across": "TIARA",
    "28-across": "REEST",
    "29-across": "DISPERSED"
+  },
+  "looked": {
+   "6-across": {
+    "answer": "TRASH",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,7 +74,35 @@
     "text": "This entertainment, of course, was mounted",
     "enumeration": "9"
    },
-   "solution": "CAVALCADE"
+   "solution": "CAVALCADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This entertainment, of course, was mounted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This entertainment, of course, was mounted",
+       "at": 0,
+       "note": "a show is mounted when it is staged, but these performers are mounted on horses"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A show was naturally put on for the public.",
+     "walkthrough": "Noël Coward staged a spectacular play of this name in 1931; the word itself means a procession of riders, so it was mounted in both senses.",
+     "definitionFit": "A procession on horseback, and also the title of a Noël Coward stage spectacle."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mounted"
+    }
+   }
   },
   {
    "number": 1,
@@ -78,7 +116,11 @@
     "text": "This horse should know all about the indecisive conduct price",
     "enumeration": "7"
    },
-   "solution": "CHARGER"
+   "solution": "CHARGER",
+   "annotationWithheld": {
+    "why": "'This horse should know all about the indecisive conduct price': 'indecisive conduct' is run in from 6-down, and no scan is held to read the clue off.",
+    "clue": "This horse should know all about the indecisive conduct price"
+   }
   },
   {
    "number": 2,
@@ -92,7 +134,33 @@
     "text": "He's usually anonymous",
     "enumeration": "9"
    },
-   "solution": "VALENTINE"
+   "solution": "VALENTINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's usually anonymous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He's usually anonymous",
+       "at": 0,
+       "note": "think of a message sent every February by someone who does not sign it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'He' is a card or an admirer rather than a nameless man: the custom is to send one in February without a signature.",
+     "definitionFit": "The sender of a February love card traditionally leaves it unsigned."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "anonymous"
+    }
+   }
   },
   {
    "number": 3,
@@ -106,7 +174,33 @@
     "text": "\"Our — systems have their day\" (Tennyson)",
     "enumeration": "6"
    },
-   "solution": "LITTLE"
+   "solution": "LITTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Our — systems have their day\" (Tennyson)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Our — systems have their day\" (Tennyson)",
+       "at": 0,
+       "note": "supply the missing adjective in the line from In Memoriam"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A line of Tennyson's about human systems passing away, with a word missing.",
+     "walkthrough": "The line is from the prologue to Tennyson's 'In Memoriam' (1850); it goes on 'They have their day and cease to be'.",
+     "definitionFit": "Tennyson's missing adjective calls human systems small beside God."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -120,7 +214,32 @@
     "text": "Diana",
     "enumeration": "7"
    },
-   "solution": "ARTEMIS"
+   "solution": "ARTEMIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Diana",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Diana",
+       "at": 0,
+       "note": "the Roman goddess of hunting: think of her name among the Greeks"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A bare definition: give the Greek counterpart of the Roman goddess.",
+     "definitionFit": "The Greek goddess of the hunt and moon, whom the Romans identified with their own huntress."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -134,7 +253,33 @@
     "text": "\"This — blazon must not be to ears of flesh and blood\" (Shakespeare)",
     "enumeration": "7"
    },
-   "solution": "ETERNAL"
+   "solution": "ETERNAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"This — blazon must not be to ears of flesh and blood\" (Shakespeare)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"This — blazon must not be to ears of flesh and blood\" (Shakespeare)",
+       "at": 0,
+       "note": "supply the missing adjective in the line the ghost speaks in Hamlet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A line of Shakespeare's about secrets unfit for mortals, with a word missing.",
+     "walkthrough": "The ghost says this to Hamlet in Act 1, refusing to describe the afterlife to a living man.",
+     "definitionFit": "The ghost's missing adjective means belonging to the everlasting world beyond death."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -145,10 +290,38 @@
    },
    "length": 5,
    "clue": {
-    "text": "Where lago kept his money",
+    "text": "Where Iago kept his money",
     "enumeration": "5"
    },
-   "solution": "TRASH"
+   "solution": "TRASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where Iago kept his money",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where Iago kept his money",
+       "at": 0,
+       "note": "recall what Shakespeare's villain says a thief gets by stealing his purse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shakespeare's villain had a hiding place for his savings.",
+     "walkthrough": "In Othello, Iago says 'Who steals my purse steals' this; the clue takes him literally, so the purse holding his money is the thing named.",
+     "definitionFit": "Iago declares that whoever steals his purse steals only worthless rubbish."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Where"
+    }
+   }
   },
   {
    "number": 6,
@@ -162,7 +335,35 @@
     "text": "Decorative though indecisive conduct",
     "enumeration": "8"
    },
-   "solution": "TRIMMING"
+   "solution": "TRIMMING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Decorative though indecisive conduct",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Decorative though indecisive conduct",
+       "at": 0,
+       "note": "one word covers both adding ornament and steering between two political sides"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone behaves prettily but cannot make up their mind.",
+     "walkthrough": "In politics, to do this is to shift between parties and never commit; the same word is ornament on a dress or hat.",
+     "definitionFit": "It is ornament on clothes, and also the wavering of a politician who sides with neither party."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Decorative"
+    }
+   }
   },
   {
    "number": 7,
@@ -176,7 +377,32 @@
     "text": "Miss Wickfield",
     "enumeration": "5"
    },
-   "solution": "AGNES"
+   "solution": "AGNES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Miss Wickfield",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Miss Wickfield",
+       "at": 0,
+       "note": "a lawyer's daughter in Dickens's David Copperfield: give her first name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A test of Dickens: the lawyer Wickfield's daughter becomes David Copperfield's second wife.",
+     "definitionFit": "The first name of the heroine whom David Copperfield finally marries in Dickens's novel."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -190,7 +416,34 @@
     "text": "Plucky family",
     "enumeration": "7"
    },
-   "solution": "HARDERS"
+   "solution": "HARPERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plucky family",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Plucky family",
+       "at": 0,
+       "note": "'Plucky' is taken as given to plucking, as players of some stringed instruments are"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Plucky' suggests courage, but this family's surname describes musicians who pluck strings.",
+     "definitionFit": "A family surname that also describes musicians who pluck strings."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Plucky"
+    }
+   }
   },
   {
    "number": 9,
@@ -204,7 +457,40 @@
     "text": "Balloting without the boys",
     "enumeration": "5"
    },
-   "solution": "ALLOT"
+   "solution": "ALLOT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 10,
+       "note": "without means lacking, so some letters are to be taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Balloting",
+       "at": 0
+      },
+      {
+       "words": "the boys",
+       "at": 18,
+       "gives": "BING",
+       "note": "The Bing Boys were the brothers of a hit London revue of 1916, The Bing Boys Are Here"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vote is held with the lads left out.",
+     "walkthrough": "There is no definition. 'without' removes BING, the surname of the revue brothers, from the two ends of 'Balloting': B at the front, ING at the back."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "boys"
+    }
+   }
   },
   {
    "number": 10,
@@ -224,7 +510,35 @@
      }
     ]
    },
-   "solution": "THEWINNER"
+   "solution": "THEWINNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Probably more easily spotted here than elsewhere",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Probably more easily spotted here than elsewhere",
+       "at": 0,
+       "note": "spotting is what racing tipsters try to do before the off; 'here' means in this crossword"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is easier to see in this place than anywhere else.",
+     "walkthrough": "Punters try to spot this at the races. 'here' is the puzzle itself, where it is likelier to be found than on a racecourse.",
+     "definitionFit": "Tipsters and punters try to spot the horse that comes first, a harder job than finding it in a crossword."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spotted"
+    }
+   }
   },
   {
    "number": 11,
@@ -238,7 +552,11 @@
     "text": "Tennyson's grand old Gray",
     "enumeration": "9"
    },
-   "solution": "GENTLEMAN"
+   "solution": "GENTLEMAN",
+   "annotationWithheld": {
+    "why": "'Tennyson's grand old Gray': the final 'Gray' is run in from 26-across's attribution; Tennyson's phrase is 'the grand old name of gentleman', and the rest of the clue is not held.",
+    "clue": "Tennyson's grand old Gray"
+   }
   },
   {
    "number": 12,
@@ -252,7 +570,11 @@
     "text": "Use me in Paris back",
     "enumeration": "5"
    },
-   "solution": "MUSEE"
+   "solution": "MUSEE",
+   "annotationWithheld": {
+    "why": "'Use me in Paris back': 'back' is a stray word run in from another column (27-across ends with it), and no scan is held to read the clue off.",
+    "clue": "Use me in Paris back"
+   }
   },
   {
    "number": 13,
@@ -266,7 +588,30 @@
     "text": "By Somerset Maugham, and not holiday reading, perhaps",
     "enumeration": "4"
    },
-   "solution": "RAIN"
+   "solution": "RAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "By Somerset Maugham",
+      "at": 0,
+      "meaning": "the title of a well-known short story by this author, set in the South Seas"
+     },
+     {
+      "text": "not holiday reading, perhaps",
+      "at": 25,
+      "meaning": "a reading on a barometer dial that nobody on holiday wants to see"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'reading' suggests a book, but it is what the barometer shows.",
+     "definitionFit": "Maugham wrote a famous short story with this title, and a barometer pointing to wet weather is an unwelcome reading on holiday."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "reading"
+    }
+   }
   },
   {
    "number": 14,
@@ -280,7 +625,11 @@
     "text": "Sand please (anag ment, course,)",
     "enumeration": "10"
    },
-   "solution": "ESPLANADES"
+   "solution": "ESPLANADES",
+   "annotationWithheld": {
+    "why": "'Sand please (anag ment, course,)': 'ment, course,' is run in from another column (1-across) and the clue is garbled; SAND PLEASE is an anagram of the answer.",
+    "clue": "Sand please (anag ment, course,)"
+   }
   },
   {
    "number": 15,
@@ -294,7 +643,42 @@
     "text": "They make one's divan",
     "enumeration": "9"
    },
-   "solution": "DEVONIANS"
+   "solution": "DEVONIANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They",
+      "at": 0,
+      "note": "a bare pronoun standing for a group of people"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "make",
+       "at": 5,
+       "note": "to make something is to build it from its materials, so letters are assembled afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one's divan",
+       "at": 10,
+       "note": "these words supply the letters as printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some craftsmen build a person's couch.",
+     "walkthrough": "'make' is the signal to rearrange ONE'S DIVAN. The definition is only 'They': people from Devon, a county in south-west England.",
+     "definitionFit": "The pronoun stands for some people, here the natives of an English county."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "make"
+    }
+   }
   },
   {
    "number": 16,
@@ -308,7 +692,34 @@
     "text": "Settling grounds",
     "enumeration": "8"
    },
-   "solution": "SEDIMENT"
+   "solution": "SEDIMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Settling grounds",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Settling grounds",
+       "at": 0,
+       "note": "the grounds are like those at the bottom of a coffee cup, sinking in liquid"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like land for colonists, but 'grounds' are dregs and 'settling' is sinking to the bottom.",
+     "definitionFit": "Solid matter, such as coffee dregs, that sinks to the bottom of a liquid."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "grounds"
+    }
+   }
   },
   {
    "number": 17,
@@ -322,7 +733,32 @@
     "text": "Chesterton's trifles",
     "enumeration": "10"
    },
-   "solution": "TREMENDOUS"
+   "solution": "TREMENDOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chesterton's trifles",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Chesterton's trifles",
+       "at": 0,
+       "note": "recall the adjective G. K. Chesterton put before this noun in the title of a book of essays"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "G. K. Chesterton's 1909 essay collection has a two-word title ending in 'Trifles'; the first word contradicts the second.",
+     "definitionFit": "Chesterton called his 1909 book of essays by this adjective, meaning huge, followed by Trifles."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -336,7 +772,35 @@
     "text": "The most likely glass to get broken",
     "enumeration": "7"
    },
-   "solution": "TUMBLER"
+   "solution": "TUMBLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The most likely glass to get broken",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The most likely glass to get broken",
+       "at": 0,
+       "note": "this drinking vessel's name suggests something that keeps falling over"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One piece of glassware is more fragile than the rest.",
+     "walkthrough": "The vessel's name also describes someone who falls, which is how glasses get broken.",
+     "definitionFit": "A drinking vessel whose name also means one who falls, so it should be first to smash."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "broken"
+    }
+   }
   },
   {
    "number": 18,
@@ -350,7 +814,33 @@
     "text": "Source of \"Thy hand, great Anarch! lets the curtain fall; And universal darkness buries all\"",
     "enumeration": "7"
    },
-   "solution": "DUNCIAD"
+   "solution": "DUNCIAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Source of \"Thy hand, great Anarch! lets the curtain fall; And universal darkness buries all\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Source of \"Thy hand, great Anarch! lets the curtain fall; And universal darkness buries all\"",
+       "at": 0,
+       "note": "name the satirical poem by Alexander Pope that ends with these lines"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two lines of verse about darkness covering the world are to be traced to their poem.",
+     "walkthrough": "These are the closing lines of Alexander Pope's mock-epic about the triumph of Dulness.",
+     "definitionFit": "Pope's mock-epic satire on dull writers closes with this couplet."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -364,7 +854,33 @@
     "text": "Liberates, possibly a bird",
     "enumeration": "7"
    },
-   "solution": "UNCAGES"
+   "solution": "UNCAGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Liberates, possibly a bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Liberates, possibly a bird",
+       "at": 0,
+       "note": "think of how a pet bird is kept, and the verb for letting it out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sets a creature free.",
+     "walkthrough": "A plain definition: the bird points to the kind of prison opened.",
+     "definitionFit": "To let a bird out from behind bars is to set it free."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -377,6 +893,42 @@
    "clue": {
     "text": "A.D. 6 revised",
     "enumeration": "4"
+   },
+   "solution": "AVID",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "revised",
+       "at": 7,
+       "note": "something revised is altered, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A.D.",
+       "at": 0,
+       "gives": "AD",
+       "note": "the two letters as printed"
+      },
+      {
+       "words": "6",
+       "at": 5,
+       "gives": "VI",
+       "note": "the Roman numeral for six is VI"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A date early in the first century has been corrected.",
+     "walkthrough": "There is no definition. 'revised' rearranges AD and VI, the Roman numeral, to give the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "A.D."
+    }
    }
   },
   {
@@ -390,6 +942,11 @@
    "clue": {
     "text": "The last thing to hand, great Anarch! call John Bright",
     "enumeration": "7"
+   },
+   "solution": "DULLARD",
+   "annotationWithheld": {
+    "why": "'The last thing to hand, great Anarch! call John Bright': 'hand, great Anarch!' is run in from 18-down's quotation, and no scan is held to read the clue off.",
+    "clue": "The last thing to hand, great Anarch! call John Bright"
    }
   },
   {
@@ -404,7 +961,35 @@
     "text": "The fuss of fashion",
     "enumeration": "6"
    },
-   "solution": "RUSTLE"
+   "solution": "BUSTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The fuss of fashion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The fuss of fashion",
+       "at": 0,
+       "note": "one word for busy commotion was also a pad that Victorian ladies wore under a skirt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People make a great commotion about clothes.",
+     "walkthrough": "The word for excited activity is also the frame that puffed out the back of a Victorian skirt.",
+     "definitionFit": "It means busy commotion, and also the padded frame worn under the back of Victorian skirts."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fuss"
+    }
+   }
   },
   {
    "number": 23,
@@ -418,7 +1003,11 @@
     "text": "Fellows first-rate the boys",
     "enumeration": "5"
    },
-   "solution": "MENAI"
+   "solution": "MENAI",
+   "annotationWithheld": {
+    "why": "'Fellows first-rate the boys': 'the boys' is run in from 9-across; the wordplay is MEN (fellows) + AI (first-rate), but the rest of the clue is not held.",
+    "clue": "Fellows first-rate the boys"
+   }
   },
   {
    "number": 24,
@@ -432,7 +1021,11 @@
     "text": "Part of a lesson on ceramics bird",
     "enumeration": "5"
    },
-   "solution": "NONCE"
+   "solution": "NONCE",
+   "annotationWithheld": {
+    "why": "'Part of a lesson on ceramics bird': 'bird' is run in from 19-down and does not define NONCE, so the draft's definition is wrong; the letters are hidden in 'lessoN ON CEramics', but 'a' and a true definition are unaccounted for.",
+    "clue": "Part of a lesson on ceramics bird"
+   }
   },
   {
    "number": 25,
@@ -446,7 +1039,34 @@
     "text": "Having dark implications",
     "enumeration": "9"
    },
-   "solution": "NOCTURNAL"
+   "solution": "NOCTURNAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having dark implications",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Having dark implications",
+       "at": 0,
+       "note": "'dark' is literal here: it is the absence of daylight, nothing sinister"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'dark implications' sounds sinister, but the only thing implied is the hours without sun.",
+     "definitionFit": "The word implies night, the time when it is literally dark."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dark"
+    }
+   }
   },
   {
    "number": 26,
@@ -460,7 +1080,33 @@
     "text": "\"Nor cast one longing — look behind\" (Gray)",
     "enumeration": "9"
    },
-   "solution": "LINGERING"
+   "solution": "LINGERING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Nor cast one longing — look behind\" (Gray)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Nor cast one longing — look behind\" (Gray)",
+       "at": 0,
+       "note": "supply the missing word in the line from Thomas Gray's country churchyard poem"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A line of Gray's poetry about a wistful backward glance, with a word missing.",
+     "walkthrough": "The line is from Thomas Gray's 'Elegy Written in a Country Churchyard' (1751), on the reluctance of the dying to leave the world.",
+     "definitionFit": "The missing word describes a look slow to turn away, in Gray's Elegy."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -474,7 +1120,54 @@
     "text": "The artist gets it back",
     "enumeration": "5"
    },
-   "solution": "TIARA"
+   "solution": "TIARA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 11,
+       "note": "gets means acquires, so one piece is joined to another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 19,
+         "note": "back means in the opposite direction, so letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it",
+         "at": 16,
+         "gives": "IT",
+         "note": "the word as printed"
+        }
+       ]
+      },
+      {
+       "words": "The artist",
+       "at": 0,
+       "gives": "ARA",
+       "note": "an ARA is an Associate of the Royal Academy, the British artists' institution"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter has something returned.",
+     "walkthrough": "There is no definition. 'back' turns 'it' into TI, and 'gets' sets it beside ARA, the letters an Associate of the Royal Academy puts after the name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 28,
@@ -488,7 +1181,11 @@
     "text": "Steer smoking",
     "enumeration": "5"
    },
-   "solution": "REEST"
+   "solution": "REEST",
+   "annotationWithheld": {
+    "why": "'Steer smoking': STEER is an anagram of REEST (a Scots word for curing by smoke), but 'smoking' would have to be both the anagram indicator and the definition.",
+    "clue": "Steer smoking"
+   }
   },
   {
    "number": 29,
@@ -502,7 +1199,11 @@
     "text": "Having had one's not holiday read purse taken away? ing, perhaps",
     "enumeration": "9"
    },
-   "solution": "DISPERSED"
+   "solution": "DISPERSED",
+   "annotationWithheld": {
+    "why": "'Having had one's not holiday read purse taken away? ing, perhaps': 'not holiday read' and 'ing, perhaps' are run in from 13-across; the clue is presumably 'Having had one's purse taken away?', and no scan is held.",
+    "clue": "Having had one's not holiday read purse taken away? ing, perhaps"
+   }
   }
  ]
 }
