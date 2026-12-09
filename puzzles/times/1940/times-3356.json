@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-16",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "30 entries, 54 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "RIBBANDS",
    "1-down": "RUMOUR",
@@ -47,8 +47,28 @@
    "27-across": "GERANIUM",
    "28-across": "LUSTRE",
    "29-across": "MORTMAIN"
+  },
+  "looked": {
+   "4-down": {
+    "answer": "DRIP",
+    "sure": 85,
+    "flag": false
+   },
+   "11-down": {
+    "answer": "PENNIES",
+    "sure": 97,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "CHEERFUL",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,7 +82,36 @@
     "text": "Frivolities which might conceivably be mistaken for cholera belts",
     "enumeration": "8"
    },
-   "solution": "RIBBANDS"
+   "solution": "RIBBANDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frivolities",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "RIB BANDS",
+     "parts": [
+      {
+       "words": "which might conceivably be mistaken for cholera belts",
+       "at": 12,
+       "note": "a cholera belt was a strip of flannel worn round the trunk to ward off disease, so split the word to name strips that go round that part of the body"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some silly accessories look rather like the flannel belts soldiers wore against cholera.",
+     "walkthrough": "The old spelling with an A lets the word split in two. Cholera belts were flannel strips wound round the midriff, once issued to British troops in hot countries.",
+     "definitionFit": "An old spelling of ribbons, the fancy trimmings that stand for frivolous finery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "belts"
+    }
+   }
   },
   {
    "number": 1,
@@ -76,7 +125,39 @@
     "text": "Unconfirmed tidings made of drink belonging to us",
     "enumeration": "6"
    },
-   "solution": "RUMOUR"
+   "solution": "RUMOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unconfirmed tidings",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "drink",
+       "at": 28,
+       "gives": "RUM",
+       "note": "rum is a spirit distilled from sugar cane"
+      },
+      {
+       "words": "belonging to us",
+       "at": 34,
+       "gives": "OUR",
+       "note": "our is the possessive for what is ours"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gossip grows out of the liquor we own.",
+     "definitionFit": "Hearsay is news passed round before anyone has verified it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -90,7 +171,34 @@
     "text": "What naturally to expect from an upstart",
     "enumeration": "6"
    },
-   "solution": "BOUNCE"
+   "solution": "BOUNCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What naturally to expect from an upstart",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What naturally to expect from an upstart",
+       "at": 0,
+       "note": "an upstart is a pushy newcomer, full of swagger, and also sounds like something that springs up"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "An upstart is a cocky newcomer, whose swagger goes by this name; and something that starts up does this like a ball.",
+     "definitionFit": "Slang for brash swagger, the manner of a pushy newcomer, and also an upward spring."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "upstart"
+    }
+   }
   },
   {
    "number": 3,
@@ -104,7 +212,41 @@
     "text": "An equestrian step",
     "enumeration": "7"
    },
-   "solution": "ASTRIDE"
+   "solution": "ASTRIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "equestrian",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An",
+       "at": 0,
+       "gives": "A",
+       "note": "an is the indefinite article, here in its other form, a"
+      },
+      {
+       "words": "step",
+       "at": 14,
+       "gives": "STRIDE",
+       "note": "a stride is a long step"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A horse or its rider performs a pace from the riding school.",
+     "walkthrough": "The definition sits between the two pieces, and the whole clue also hints at the rider's leg thrown over the horse.",
+     "definitionFit": "On horseback, a rider sits with a leg on each side."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "step"
+    }
+   }
   },
   {
    "number": 4,
@@ -117,6 +259,34 @@
    "clue": {
     "text": "It's on tap, probably",
     "enumeration": "4"
+   },
+   "solution": "DRIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's on tap, probably",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's on tap, probably",
+       "at": 0,
+       "note": "'on tap' usually means beer ready to pour; here something small hangs literally from the end of a leaky one"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'On tap' makes you think of beer; take it literally, as the bead of water on a leaking tap.",
+     "definitionFit": "A bead of water hangs from a tap with a worn washer."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tap"
+    }
    }
   },
   {
@@ -131,7 +301,31 @@
     "text": "Poetic measure",
     "enumeration": "6"
    },
-   "solution": "IAMBIC"
+   "solution": "IAMBIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poetic measure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Poetic measure",
+       "at": 0,
+       "note": "a plain definition: a metre of verse built on a short syllable followed by a long one"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It names the metre of Shakespeare's pentameters, a weak beat followed by a strong one."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -145,7 +339,46 @@
     "text": "The Cockney footpad's favourite town?",
     "enumeration": "7"
    },
-   "solution": "ANDOVER"
+   "solution": "ANDOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "town",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Cockney",
+       "at": 4,
+       "note": "a Londoner of this kind drops aitches in speech, so one is lost"
+      }
+     ],
+     "parts": [
+      {
+       "words": "footpad's favourite",
+       "at": 12,
+       "gives": "HANDOVER",
+       "note": "a footpad is a highway robber on foot, whose favourite words are 'hand over!'"
+      },
+      {
+       "gives": "H"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A London mugger has a best-loved place to live.",
+     "walkthrough": "A footpad robbed travellers on foot, demanding 'hand over'; 'Cockney' drops the H, since East Londoners leave it unsaid. The town is in Hampshire, southern England.",
+     "definitionFit": "A market settlement in Hampshire, in the south of England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "favourite"
+    }
+   }
   },
   {
    "number": 7,
@@ -165,7 +398,34 @@
      }
     ]
    },
-   "solution": "BATHCHAP"
+   "solution": "BATHCHAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The attendant at the Hammam?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The attendant at the Hammam?",
+       "at": 0,
+       "note": "a hammam is a Turkish establishment for steaming and washing, and the attendant is a fellow who works there"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The answer is really a cut of meat, cured pig's cheek named after an English city; the clue reads it as a man working at a Turkish wash-house.",
+     "definitionFit": "Really a cured pig's cheek, read whimsically as the fellow who serves in a Turkish wash-house."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "attendant"
+    }
+   }
   },
   {
    "number": 8,
@@ -179,7 +439,30 @@
     "text": "Don't be so interested ?",
     "enumeration": "8"
    },
-   "solution": "CARELESS"
+   "solution": "CARELESS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "CARE LESS",
+     "parts": [
+      {
+       "words": "Don't be so interested",
+       "at": 0,
+       "note": "an order to mind about something to a smaller degree; split the word in two to hear it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone nosy is told to take less notice.",
+     "walkthrough": "There is no separate definition: the adjective for a slapdash person, split in two, becomes a command to be not so concerned."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "interested"
+    }
+   }
   },
   {
    "number": 9,
@@ -193,7 +476,34 @@
     "text": "The prophet had to admit it had that \"come hither look \"",
     "enumeration": "8"
    },
-   "solution": "MOUNTAIN"
+   "solution": "MOUNTAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The prophet had to admit it had that \"come hither look \"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The prophet had to admit it had that \"come hither look \"",
+       "at": 0,
+       "note": "the prophet is Mahomet, who in the proverb had to go to the thing that would not come to him"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The 'come hither look' suggests a flirt, but it is what drew the prophet over: in the proverb the thing would not come to Mahomet, so Mahomet went to it.",
+     "definitionFit": "In the proverb Mahomet goes to it because it will not come, as though it had beckoned."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hither"
+    }
+   }
   },
   {
    "number": 10,
@@ -207,7 +517,56 @@
     "text": "He rode back round it",
     "enumeration": "6"
    },
-   "solution": "EDITOR"
+   "solution": "EDITOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 13,
+       "note": "round means encircling, so one piece is wrapped about another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 8,
+         "note": "back means in the opposite direction, so what it points at is read from its end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rode",
+         "at": 3
+        }
+       ]
+      },
+      {
+       "words": "it",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A horseman made the return journey by circling something on the way.",
+     "walkthrough": "'back' makes EDOR and 'round' opens it up. 'He' is all the definition there is: a person in a job, not the horseman the surface suggests.",
+     "definitionFit": "A bare pronoun for a person, here the one who runs a newspaper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rode"
+    }
+   }
   },
   {
    "number": 11,
@@ -221,7 +580,32 @@
     "text": "From heaven in the popular song",
     "enumeration": "7"
    },
-   "solution": "PENNIES"
+   "solution": "PENNIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "From heaven in the popular song",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "From heaven in the popular song",
+       "at": 0,
+       "note": "name the small coins that fall like rain in the 1936 Bing Crosby hit"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The song is Bing Crosby's hit of 1936, in which small coins fall from heaven whenever it rains.",
+     "definitionFit": "The coins that come down with the rain in Bing Crosby's 1936 hit."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -235,7 +619,34 @@
     "text": "If the youngster goes to sea he changes his nature",
     "enumeration": "6"
    },
-   "solution": "URCHIN"
+   "solution": "URCHIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If the youngster goes to sea he changes his nature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If the youngster goes to sea he changes his nature",
+       "at": 0,
+       "note": "a word for a ragged child which, with 'sea' put before it, becomes a spiny creature"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Goes to sea' sounds like joining the navy; it means putting the word 'sea' in front, which turns a mischievous child into a spiny marine animal.",
+     "definitionFit": "A street child on land, but a prickly shellfish-like animal once 'sea' is attached."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sea"
+    }
+   }
   },
   {
    "number": 13,
@@ -249,7 +660,34 @@
     "text": "Such as one gets in the neck",
     "enumeration": "8"
    },
-   "solution": "CERVICAL"
+   "solution": "CERVICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such as one gets in the neck",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such as one gets in the neck",
+       "at": 0,
+       "note": "to get it in the neck is to be punished, but take it literally, as anatomy: an adjective for the bones found there"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The idiom 'get it in the neck' means to be punished; here the neck is simply a part of the body, and the answer is its medical adjective.",
+     "definitionFit": "The medical adjective for that part of the spine, as in vertebrae between skull and shoulders."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "gets"
+    }
+   }
   },
   {
    "number": 14,
@@ -263,7 +701,32 @@
     "text": "Another poetic measure",
     "enumeration": "7"
    },
-   "solution": "STROPHE"
+   "solution": "STROPHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Another poetic measure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Another poetic measure",
+       "at": 0,
+       "note": "a plain definition: a section of a Greek choral ode, sung as the chorus moved one way"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Another' refers to the earlier clue 'Poetic measure'.",
+     "definitionFit": "A stanza of a Greek ode, so a unit of verse."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -277,7 +740,34 @@
     "text": "One — hundred -per cent, people?",
     "enumeration": "12"
    },
-   "solution": "CENTENARIANS"
+   "solution": "CENTENARIANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One — hundred -per cent, people?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One — hundred -per cent, people?",
+       "at": 0,
+       "note": "people who have scored the full hundred, counted in years"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'One-hundred-per-cent' suggests people who are wholly sound; the hundred is their age.",
+     "definitionFit": "They have lived a full century, so each has reached the hundred mark."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hundred"
+    }
+   }
   },
   {
    "number": 16,
@@ -291,7 +781,32 @@
     "text": "\"From the ways of men Cut off \"(Milton)",
     "enumeration": "8"
    },
-   "solution": "CHEERFUL"
+   "solution": "CHEERFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"From the ways of men Cut off \"(Milton)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"From the ways of men Cut off \"(Milton)",
+       "at": 0,
+       "note": "a line from Paradise Lost, where the blind poet misses human company; supply the happy adjective left out before 'ways'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line is from Book 3 of Paradise Lost, where Milton laments blindness; the missing adjective stands before 'ways'.",
+     "definitionFit": "The adjective Milton gives to the happy human life that blindness shuts off."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -305,7 +820,48 @@
     "text": "Shortly in fish for musical instruments",
     "enumeration": "8"
    },
-   "solution": "BASSOONS"
+   "solution": "BASSOONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "musical instruments",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in means within, so one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fish",
+       "at": 11,
+       "gives": "BASS",
+       "note": "bass is a food fish of sea or river"
+      },
+      {
+       "words": "Shortly",
+       "at": 0,
+       "gives": "SOON",
+       "note": "shortly means soon, before long"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Before long someone will be searching about for things to play.",
+     "walkthrough": "'in' puts one piece inside the other. 'Shortly' suggests an abbreviation, but it means before long.",
+     "definitionFit": "Deep-voiced woodwinds of the orchestra."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shortly"
+    }
+   }
   },
   {
    "number": 18,
@@ -329,7 +885,30 @@
      }
     ]
    },
-   "solution": "HEARTTOHEART"
+   "solution": "HEARTTOHEART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Confidentially",
+      "at": 0,
+      "meaning": "in an intimate, candid way, as two close friends talk"
+     },
+     {
+      "text": "following suit, so to speak",
+      "at": 15,
+      "meaning": "in whist or bridge, answering a card led with another of the same red suit"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Following suit' usually means copying someone; here it is literal card play, laying one card of a red suit on another.",
+     "definitionFit": "Intimate talk is conducted this way; and at cards it pictures one red card played in reply to another."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "suit"
+    }
+   }
   },
   {
    "number": 19,
@@ -343,7 +922,33 @@
     "text": "Coach",
     "enumeration": "7"
    },
-   "solution": "TRAINER"
+   "solution": "TRAINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coach",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Coach",
+       "at": 0,
+       "note": "a plain definition: one who prepares athletes or boxers, not a vehicle"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The coach is a person who prepares athletes, not a carriage.",
+     "definitionFit": "Either word names the person who prepares an athlete or team."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Coach"
+    }
+   }
   },
   {
    "number": 20,
@@ -363,7 +968,34 @@
      }
     ]
    },
-   "solution": "RIOTACT"
+   "solution": "RIOTACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This, no doubt, is read with difficulty to an 'uninterested audience",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This, no doubt, is read with difficulty to an 'uninterested audience",
+       "at": 0,
+       "note": "the audience is an unruly mob, and what is read is the law ordering it to disperse"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The bored audience is really a mob: in Britain a magistrate had to read out this 1715 law to order a disorderly crowd to disperse.",
+     "definitionFit": "The 1715 British law proclaimed aloud to a mob, hardly a listening crowd."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "audience"
+    }
+   }
   },
   {
    "number": 21,
@@ -377,7 +1009,36 @@
     "text": "She dismisses the singer",
     "enumeration": "6"
    },
-   "solution": "GODIVA"
+   "solution": "GODIVA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "GO DIVA",
+     "parts": [
+      {
+       "words": "dismisses the singer",
+       "at": 4,
+       "note": "the two words tell a prima donna to leave"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman sends a vocalist away.",
+     "walkthrough": "'She' is only a pronoun; the wordplay names her, the lady who rode naked through Coventry, an English city.",
+     "definitionFit": "A bare pronoun for a woman, here the legendary naked rider of Coventry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dismisses"
+    }
+   }
   },
   {
    "number": 22,
@@ -391,7 +1052,34 @@
     "text": "He doesn't necessarily valet a cricketer",
     "enumeration": "6"
    },
-   "solution": "BATMAN"
+   "solution": "BATMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He doesn't necessarily valet a cricketer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He doesn't necessarily valet a cricketer",
+       "at": 0,
+       "note": "an army officer's personal servant, whose job title sounds as if he looked after a player's equipment"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In the British army this is an officer's servant; the first half of the title is also what a cricketer hits the ball with.",
+     "definitionFit": "An army officer's valet, though the title sounds like a servant to cricketers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cricketer"
+    }
+   }
   },
   {
    "number": 23,
@@ -405,7 +1093,34 @@
     "text": "Then as we change",
     "enumeration": "8"
    },
-   "solution": "ENSWATHE"
+   "solution": "ENSWATHE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "change",
+       "at": 11,
+       "note": "to change is to alter, so the letters are put into a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Then as we",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody begins a remark about what follows as people alter.",
+     "walkthrough": "The clue has no definition: 'change' rearranges THEN AS WE into a word meaning to wrap up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
+   }
   },
   {
    "number": 24,
@@ -419,7 +1134,34 @@
     "text": "She was fruity",
     "enumeration": "6"
    },
-   "solution": "POMONA"
+   "solution": "POMONA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She was fruity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She was fruity",
+       "at": 0,
+       "note": "a female from Roman myth, the goddess in charge of orchards"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Fruity' suggests a saucy woman; here it is literal, for the Roman goddess of fruit trees.",
+     "definitionFit": "The Roman goddess of orchards, whose name comes from the Latin for apple."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fruity"
+    }
+   }
   },
   {
    "number": 25,
@@ -433,7 +1175,34 @@
     "text": "The originator, perhaps, of hot rhythm",
     "enumeration": "4"
    },
-   "solution": "NERO"
+   "solution": "NERO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The originator, perhaps, of hot rhythm",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The originator, perhaps, of hot rhythm",
+       "at": 0,
+       "note": "hot rhythm is jazz, but here the heat is a city on fire while an emperor plays the fiddle"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Hot rhythm' is jazz; the heat here is from burning Rome, while the emperor is said to have fiddled.",
+     "definitionFit": "The emperor who fiddled while Rome burned, so music amid the flames."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hot"
+    }
+   }
   },
   {
    "number": 26,
@@ -447,7 +1216,32 @@
     "text": "Words and threats shall be the war that Henry means to use\" (Shakespeare)",
     "enumeration": "6"
    },
-   "solution": "FROWNS"
+   "solution": "FROWNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Words and threats shall be the war that Henry means to use\" (Shakespeare)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Words and threats shall be the war that Henry means to use\" (Shakespeare)",
+       "at": 0,
+       "note": "a quotation from Henry VI, Part 3 with its first weapon missing: angry looks"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line is King Henry's in Henry VI, Part 3, refusing to make a shambles of the parliament house; the word left out comes before 'words'.",
+     "definitionFit": "The missing word lists scowls first among the king's bloodless weapons."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -461,7 +1255,32 @@
     "text": "She picked this piece of flower\" (Browning)",
     "enumeration": "8"
    },
-   "solution": "GERANIUM"
+   "solution": "GERANIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She picked this piece of flower\" (Browning)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She picked this piece of flower\" (Browning)",
+       "at": 0,
+       "note": "a quotation from Robert Browning's poem Evelyn Hope: name the red potted plant beside her bed"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In Browning's Evelyn Hope, the dead girl had plucked a piece of this plant's flower, which is now dying in its glass.",
+     "definitionFit": "The bloom in Browning's Evelyn Hope, a familiar window-box plant."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -475,7 +1294,31 @@
     "text": "Brilliance",
     "enumeration": "6"
    },
-   "solution": "LUSTRE"
+   "solution": "LUSTRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brilliance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Brilliance",
+       "at": 0,
+       "note": "a plain definition: shine or sheen, as on silk or polished metal"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both words mean a bright shine, and by extension splendour."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -489,7 +1332,34 @@
     "text": "Not, as little Tommy thought, referring to an expired employee",
     "enumeration": "8"
    },
-   "solution": "MORTMAIN"
+   "solution": "MORTMAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not, as little Tommy thought, referring to an expired employee",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not, as little Tommy thought, referring to an expired employee",
+       "at": 0,
+       "note": "a legal term from the French for 'dead hand', which a child might take as a deceased workman"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The legal term comes from the French for 'dead hand' and concerns land held for ever by a church or corporation. Tommy takes 'hand' to mean a worker.",
+     "definitionFit": "Law French for 'dead hand', perpetual ownership by a corporation, which Tommy misreads as a late workman."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "employee"
+    }
+   }
   }
  ]
 }
