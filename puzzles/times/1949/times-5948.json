@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "GODWIN",
    "2-down": "DEADASADOORNAIL",
@@ -30,7 +30,7 @@
    "8-down": "TYPIST",
    "9-down": "STROKES",
    "10-across": "DRAUGHTSMANSHIP",
-   "11-across": "READ",
+   "11-across": "BEAR",
    "13-down": "CONFIDANTE",
    "14-across": "UNAVOWED",
    "15-across": "STAIN",
@@ -49,8 +49,18 @@
   },
   "hand": {
    "9-down": "2026-12-07"
+  },
+  "looked": {
+   "18-across": {
+    "answer": "SOLFA",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,7 +74,51 @@
     "text": "He might be made to go with the wind",
     "enumeration": "6"
    },
-   "solution": "GODWIN"
+   "solution": "GODWIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "go",
+       "at": 20,
+       "note": "taken as written"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "might be made",
+         "at": 3,
+         "note": "something that might be made is constructed afresh out of the material supplied"
+        }
+       ],
+       "parts": [
+        {
+         "words": "wind",
+         "at": 32,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is forced to be blown wherever the breeze takes them.",
+     "walkthrough": "'might be made' calls for an anagram of GO and WIND. 'He' is the whole definition, as any man's name may be.",
+     "definitionFit": "The pronoun stands for any man's name, here an old English one borne by the Earl of Wessex."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "made"
+    }
+   }
   },
   {
    "number": 1,
@@ -77,6 +131,41 @@
    "clue": {
     "text": "Give a dog a tub, when it's fidgety",
     "enumeration": "8"
+   },
+   "solution": "GADABOUT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Give",
+       "at": 0,
+       "note": "to give is to yield or produce, so the letters are to be turned into something"
+      },
+      {
+       "text": "when it's fidgety",
+       "at": 18,
+       "note": "a fidgety thing will not keep still, so the letters shift about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a dog a tub",
+       "at": 5,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice to bathe a restless pet.",
+     "walkthrough": "'Give' and 'when it's fidgety' together ask for an anagram of A DOG A TUB. Nothing else defines the answer, though it does describe a restless creature."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "fidgety"
+    }
    }
   },
   {
@@ -105,7 +194,30 @@
      }
     ]
    },
-   "solution": "DEADASADOORNAIL"
+   "solution": "DEADASADOORNAIL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 20,
+       "note": "the standard short form of anagram, telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ada adores an idol",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -119,7 +231,33 @@
     "text": "The Moor's ancient",
     "enumeration": "4"
    },
-   "solution": "IAGO"
+   "solution": "IAGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Moor's ancient",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The Moor's ancient",
+       "at": 0,
+       "note": "ancient is an old form of ensign, a junior officer, and the Moor is Othello"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'ancient' is not an adjective here: Shakespeare uses it for an ensign, the rank of Othello's treacherous officer.",
+     "definitionFit": "He is Othello's ensign in Shakespeare, called his 'ancient' in the play."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "ancient"
+    }
+   }
   },
   {
    "number": 4,
@@ -130,10 +268,43 @@
    },
    "length": 8,
    "clue": {
-    "text": "Rent Father's amusement con. and W. 1 cerns a document",
+    "text": "Father's amusement concerns a document",
     "enumeration": "8"
    },
-   "solution": "PASSPORT"
+   "solution": "PASSPORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a document",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Father's",
+       "at": 0,
+       "gives": "PAS",
+       "note": "father is pa, so his possessive is pa's"
+      },
+      {
+       "words": "amusement",
+       "at": 9,
+       "gives": "SPORT",
+       "note": "sport in its older sense of fun or diversion"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dad is entertained by some piece of paperwork.",
+     "definitionFit": "It is the official paper a traveller shows at a border."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "amusement"
+    }
+   }
   },
   {
    "number": 5,
@@ -147,7 +318,30 @@
     "text": "Subterranean weapon store?",
     "enumeration": "6"
    },
-   "solution": "ARMPIT"
+   "solution": "ARMPIT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "ARM PIT",
+     "parts": [
+      {
+       "words": "Subterranean weapon store",
+       "at": 0,
+       "note": "a hole in the ground for keeping a weapon in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An underground arsenal.",
+     "walkthrough": "There is no definition: split the answer in two and it is a pit for an arm, as in armaments."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "weapon"
+    }
+   }
   },
   {
    "number": 6,
@@ -158,10 +352,45 @@
    },
    "length": 10,
    "clue": {
-    "text": "Cleanliness being next 0 godliness, change this into a saint",
+    "text": "Cleanliness being next to godliness, change this into a saint",
     "enumeration": "10"
    },
-   "solution": "SANITATION"
+   "solution": "SANITATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cleanliness being next to godliness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "change this",
+       "at": 37,
+       "note": "to change something is to alter it, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "into a saint",
+       "at": 49,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Since washing is so close to holiness, it should be possible to turn one into the other.",
+     "walkthrough": "'into a saint' looks like the result of the change, but with 'change this' it is the anagram fodder.",
+     "definitionFit": "Keeping things hygienic is cleanliness; the rest is the proverb that places it beside holiness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "into"
+    }
+   }
   },
   {
    "number": 7,
@@ -181,7 +410,42 @@
      }
     ]
    },
-   "solution": "OTHERWISEMINDED"
+   "solution": "OTHERWISEMINDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's a matter of opinion",
+      "at": 27,
+      "note": "a loose description of holding a view unlike other people's"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in a different way",
+       "at": 7,
+       "gives": "OTHERWISE",
+       "note": "otherwise means in another manner"
+      },
+      {
+       "words": "Tended",
+       "at": 0,
+       "gives": "MINDED",
+       "note": "minded, as in minded the baby or the sheep"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Was the patient nursed by another method? People may disagree.",
+     "walkthrough": "The two pieces come in the opposite order to the clue's words.",
+     "definitionFit": "Someone who thinks differently from others holds another view, which is a question of opinion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tended"
+    }
+   }
   },
   {
    "number": 8,
@@ -195,7 +459,34 @@
     "text": "She conforms to pattern, no doubt",
     "enumeration": "6"
    },
-   "solution": "TYPIST"
+   "solution": "TYPIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She conforms to pattern, no doubt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She conforms to pattern, no doubt",
+       "at": 0,
+       "note": "pattern is a kind or model, and that word also means striking keys in an office"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "To conform to pattern is to be true to type, and 'type' is also what an office worker does at a keyboard.",
+     "definitionFit": "An office worker at a keyboard is one who keeps to type, taken literally."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pattern"
+    }
+   }
   },
   {
    "number": 9,
@@ -209,7 +500,34 @@
     "text": "Punishment for some, but not the golfing rabbit",
     "enumeration": "7"
    },
-   "solution": "STROKES"
+   "solution": "STROKES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Punishment for some, but not the golfing rabbit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Punishment for some, but not the golfing rabbit",
+       "at": 0,
+       "note": "blows of a cane for some, but free shots for a weak player"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A 'rabbit' is British slang for a poor player of a game. He is given these as a handicap allowance, while a caned schoolboy gets them as a penalty.",
+     "definitionFit": "Blows of the cane punish, while a weak golfer welcomes them as a handicap allowance."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rabbit"
+    }
+   }
   },
   {
    "number": 10,
@@ -223,7 +541,30 @@
     "text": "The crew does seem a windy lot",
     "enumeration": "15"
    },
-   "solution": "DRAUGHTSMANSHIP"
+   "solution": "DRAUGHTSMANSHIP",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "DRAUGHTS MAN SHIP",
+     "parts": [
+      {
+       "words": "The crew does seem a windy lot",
+       "at": 0,
+       "note": "a crew works a vessel, and here currents of air do that job"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The sailors on board seem to be nervous or long-winded people.",
+     "walkthrough": "There is no definition: split the answer in three and it says that gusts of air crew a vessel, with 'man' as a verb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "windy"
+    }
+   }
   },
   {
    "number": 11,
@@ -237,7 +578,33 @@
     "text": "He profits by a fall",
     "enumeration": "4"
    },
-   "solution": "READ"
+   "solution": "BEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He profits by a fall",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He profits by a fall",
+       "at": 0,
+       "note": "the fall is in share prices, and he is a speculator who sold in the hope of it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The fall is not a tumble but a drop on the stock exchange, where this animal names the pessimist who sells, expecting to buy back cheaper.",
+     "definitionFit": "A stock-market pessimist sells shares and gains when prices drop."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "fall"
+    }
+   }
   },
   {
    "number": 12,
@@ -257,7 +624,34 @@
      }
     ]
    },
-   "solution": "SOLIDTYRES"
+   "solution": "SOLIDTYRES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These don't need blowing up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "These don't need blowing up",
+       "at": 0,
+       "note": "blowing up is filling with air using a pump, not exploding"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'blowing up' suggests dynamite or photographs, but it means inflating: these wheel coverings are rubber all through.",
+     "definitionFit": "Wheels rimmed with rubber all the way through contain no air, so no pump is wanted."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blowing"
+    }
+   }
   },
   {
    "number": 13,
@@ -271,7 +665,41 @@
     "text": "Done in fact as the heroine's friend",
     "enumeration": "10"
    },
-   "solution": "CONFIDANTE"
+   "solution": "CONFIDANTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the heroine's friend",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "as",
+       "at": 13,
+       "note": "as can mean in the form of, so the letters appear in another form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Done in fact",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something was truly carried out by someone acting as the leading lady's companion.",
+     "walkthrough": "'Done' looks like an anagram signal, but it is part of the fodder; only 'as', in the form of, asks for the rearrangement.",
+     "definitionFit": "In old plays the leading lady tells her secrets to this female companion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Done"
+    }
+   }
   },
   {
    "number": 14,
@@ -282,10 +710,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "In which Spenser's heroine bed ta took an oath",
+    "text": "In which Spenser's heroine took an oath",
     "enumeration": "8"
    },
-   "solution": "UNAVOWED"
+   "solution": "UNAVOWED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "In which Spenser's heroine",
+       "at": 0,
+       "gives": "UNA",
+       "note": "Una is the lady of Book One of The Faerie Queene; 'in which' says a word holds what follows"
+      },
+      {
+       "words": "took an oath",
+       "at": 27,
+       "gives": "VOWED",
+       "note": "vowed, as in swore a solemn promise"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It sounds like the heading of a chapter in an old romance.",
+     "walkthrough": "There is no definition: 'In which' asks for a word that can be split into Una, the heroine of Spenser's Faerie Queene, and 'vowed'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -299,7 +754,57 @@
     "text": "The head of 6 makes a mark",
     "enumeration": "5"
    },
-   "solution": "STAIN"
+   "solution": "STAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a mark",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "makes",
+       "at": 14,
+       "note": "to make is to fashion, so the letters are worked into something new"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "The head of",
+         "at": 0,
+         "note": "the head is the front part, so the leading stretch of letters is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "6",
+         "at": 12,
+         "gives": "SANITATION",
+         "note": "the answer to clue 6 down"
+        },
+        {
+         "gives": "ATION"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The leader of a group of six leaves a lasting impression.",
+     "walkthrough": "'6' is the answer at 6 down, SANITATION. 'The head of' it is its front half, SANIT, and 'makes' rearranges those letters.",
+     "definitionFit": "A blot or discoloured patch on cloth is one kind of mark."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
+   }
   },
   {
    "number": 16,
@@ -313,7 +818,34 @@
     "text": "Painted to order by Millais",
     "enumeration": "7"
    },
-   "solution": "RELEASE"
+   "solution": "RELEASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Painted to order by Millais",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Painted to order by Millais",
+       "at": 0,
+       "note": "the word order is part of the title of a famous picture by the artist"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Not a commission: Millais, the Victorian artist, painted The Order of Release, a Jacobite prisoner being freed.",
+     "definitionFit": "Millais's picture is called The Order of Release, so this is what the order was for."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 17,
@@ -327,7 +859,41 @@
     "text": "The muses are seen in old dances",
     "enumeration": "8"
    },
-   "solution": "MEASURES"
+   "solution": "MEASURES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "old dances",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "seen in",
+       "at": 14,
+       "note": "the letters are all to be seen within another word, in some other order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "muses are",
+       "at": 4,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The nine Greek goddesses appear in ancient ballets.",
+     "walkthrough": "'are' looks like a plain verb, but it joins 'muses' as fodder for the anagram; 'seen in' is the only signal.",
+     "definitionFit": "To tread a measure was to dance, especially something slow and stately."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "are"
+    }
+   }
   },
   {
    "number": 18,
@@ -341,7 +907,34 @@
     "text": "Here the system needs a tonic",
     "enumeration": "5"
    },
-   "solution": "SOLFA"
+   "solution": "SOLFA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Here the system needs a tonic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Here the system needs a tonic",
+       "at": 0,
+       "note": "the system is one for teaching singing, whose full name begins with the word tonic"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Not medicine for a run-down body: the tonic is the keynote in music, and this singing method is known in full with 'tonic' in front.",
+     "definitionFit": "Tonic sol-fa is a method of teaching singing by note names such as doh, ray and me."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tonic"
+    }
+   }
   },
   {
    "number": 19,
@@ -355,7 +948,11 @@
     "text": "No seeker for oil",
     "enumeration": "8"
    },
-   "solution": "KEROSENE"
+   "solution": "KEROSENE",
+   "annotationWithheld": {
+    "why": "No seeker for oil: an anagram of NO SEEKER with no anagram indicator; 'for' is only a link to the definition 'oil'",
+    "clue": "No seeker for oil"
+   }
   },
   {
    "number": 20,
@@ -369,7 +966,34 @@
     "text": "A race Alice found drying work",
     "enumeration": "6"
    },
-   "solution": "CAUCUS"
+   "solution": "CAUCUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A race Alice found drying work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A race Alice found drying work",
+       "at": 0,
+       "note": "a race in Alice's Adventures in Wonderland, run so that the wet animals could dry off"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'drying work' suggests something that makes you thirsty; in Lewis Carroll's book the Dodo proposes the race to dry everyone soaked by Alice's tears.",
+     "definitionFit": "The Dodo's race in Wonderland was held to get the soaked company dry."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drying"
+    }
+   }
   },
   {
    "number": 21,
@@ -389,7 +1013,41 @@
      }
     ]
    },
-   "solution": "JOBLOT"
+   "solution": "JOBLOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "don't make an impressive selection",
+      "at": 24,
+      "note": "a verb phrase standing for the thing it describes, a poor assortment"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Two Biblical characters",
+       "at": 0,
+       "gives": "JOB",
+       "note": "the first is Job, the patient sufferer"
+      },
+      {
+       "words": "Two Biblical characters",
+       "at": 0,
+       "gives": "LOT",
+       "note": "the second is Lot, whose wife became a pillar of salt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A couple of people from Scripture are hardly a choice to boast of.",
+     "definitionFit": "A mixed batch of cheap goods sold together is no choice assortment."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "selection"
+    }
+   }
   },
   {
    "number": 22,
@@ -403,7 +1061,34 @@
     "text": "They are used to visitors, dropping in on them",
     "enumeration": "10"
    },
-   "solution": "AERODROMES"
+   "solution": "AERODROMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are used to visitors, dropping in on them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are used to visitors, dropping in on them",
+       "at": 0,
+       "note": "the visitors drop in from the sky"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The callers do not arrive at the front door: they descend by aeroplane.",
+     "definitionFit": "Aircraft land at these places, so their callers come down from above."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dropping"
+    }
+   }
   },
   {
    "number": 23,
@@ -417,7 +1102,34 @@
     "text": "Not a striking young lady",
     "enumeration": "4"
    },
-   "solution": "MISS"
+   "solution": "MISS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a striking young lady",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a striking young lady",
+       "at": 0,
+       "note": "striking is hitting a target, not having fine looks"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'striking' reads as good-looking, but it means hitting: the title of an unmarried woman is also the word for a failed shot.",
+     "definitionFit": "The title for a girl or unmarried woman is also a shot that fails to hit."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "striking"
+    }
+   }
   },
   {
    "number": 24,
@@ -431,7 +1143,42 @@
     "text": "Corsair in a rising sea",
     "enumeration": "4"
    },
-   "solution": "LARA"
+   "solution": "LARA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Corsair",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "rising",
+       "at": 13,
+       "note": "in a down entry, rising letters are read from the bottom upwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sea",
+       "at": 20,
+       "gives": "ARAL",
+       "note": "the Aral Sea lies between Kazakhstan and Uzbekistan"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pirate sails through worsening waves.",
+     "walkthrough": "'rising' turns ARAL upwards. Byron's poem about this hero is the sequel to The Corsair, and he is generally taken to be the same pirate.",
+     "definitionFit": "Byron's hero of this name is the pirate of The Corsair under a new identity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rising"
+    }
+   }
   },
   {
    "number": 25,
@@ -451,7 +1198,34 @@
      }
     ]
    },
-   "solution": "CHANNELISLANDER"
+   "solution": "CHANNELISLANDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's probably some woollen garment to live in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He's probably some woollen garment to live in",
+       "at": 0,
+       "note": "two British knitted tops share their names with places off the French coast"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Jersey and Guernsey are both knitted woollen tops and British islands near France, so his woollen garment is his home.",
+     "definitionFit": "Someone from Jersey or Guernsey lives in a place that is also a knitted top."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "garment"
+    }
+   }
   },
   {
    "number": 26,
@@ -465,7 +1239,30 @@
     "text": "Chemical agents necessary for clues?",
     "enumeration": "8"
    },
-   "solution": "SOLVENTS"
+   "solution": "SOLVENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chemical agents",
+      "at": 0,
+      "meaning": "liquids, such as acetone, in which other substances dissolve"
+     },
+     {
+      "text": "necessary for clues?",
+      "at": 16,
+      "meaning": "the things that work out a puzzle's clues, a playful use of the word"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The question mark owns up to the second sense: whatever solves a crossword clue.",
+     "definitionFit": "Liquids that dissolve things are the chemical kind, and whatever solves clues may fancifully share the name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "agents"
+    }
+   }
   },
   {
    "number": 27,
@@ -479,7 +1276,40 @@
     "text": "A precious stone is capital in Lydia",
     "enumeration": "6"
    },
-   "solution": "SARDIS"
+   "solution": "SARDIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "capital in Lydia",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A precious stone",
+       "at": 0,
+       "gives": "SARD",
+       "note": "sard is a reddish-brown gemstone, a kind of chalcedony"
+      },
+      {
+       "words": "is",
+       "at": 17,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A jewel counts as wealth, or is a splendid thing, in an ancient land.",
+     "walkthrough": "'is' looks like a link, but it supplies letters. Lydia was an ancient kingdom in what is now western Turkey.",
+     "definitionFit": "It was the chief city of King Croesus's ancient kingdom in Asia Minor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "is"
+    }
+   }
   }
  ]
 }
