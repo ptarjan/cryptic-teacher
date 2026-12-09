@@ -1015,7 +1015,7 @@
   // (tools/see_clue.py). `ann` carries only that clue's printed text, `seeAt` (code-point spans of
   // this light's number in it) and this light's own answer: never the other clue's answer. The
   // rungs reuse the definition and walkthrough keys, so the labels stay one per key.
-  function seeClueSteps(ann) {
+  function seeClueSteps(ann, LABELS) {
     const raw = String(ann.seeClueText || "");
     const text = CTQuotes.curl(raw).length === raw.length ? CTQuotes.curl(raw) : raw;
     const spans = (ann.seeAt || []).map(([a, b]) => [cpToIdx(raw, a), cpToIdx(raw, b)]).sort((x, y) => x[0] - y[0]);
@@ -1057,23 +1057,6 @@
   // Build the rungs this particular clue deserves. Each rung: {key, label, html}.
   function ladderSteps(ann, clue) {
     if (!ann) return [];
-    if (ann.seeClue) return seeClueSteps(ann);
-    const t = ann.type || [];
-    const isDD = t.includes("double_definition");
-    const isCD = t.includes("cryptic_definition");
-    const isLit = t.includes("and_lit");
-    const isPic = t.includes("rebus");
-    const inds = ann.indicators || [];
-    const defs = ann.definitions || [];
-    const blocks = buildingBlocks(ann);
-    // A preamble that swaps wordplay between clues: the wordplay's words (and their `at`) are the
-    // source clue's, whose own definition belongs to another answer.
-    const wclue = ann.wordplayClue != null ? ann.wordplayClue : clue;
-    const srcNote = ann.wordplaySource
-      ? `<p class="wp-source">The wordplay for this answer is printed in the clue of ${esc(ann.wordplaySource.replace("-across", "A").replace("-down", "D"))}: “${escClue(ann.wordplayClue || "")}” (the preamble swaps wordplay between clues).</p>`
-      : "";
-    const steps = [];
-
     // Every rung is NAMED for the question it asks, never for the answer it is
     // about to give, because the unbought rungs' names are on screen the whole
     // time — that is how you choose which to buy. A name that carries its type
@@ -1100,6 +1083,23 @@
       blocks: "The building blocks",
       walkthrough: "Full walkthrough"
     };
+    if (ann.seeClue) return seeClueSteps(ann, LABELS);
+    const t = ann.type || [];
+    const isDD = t.includes("double_definition");
+    const isCD = t.includes("cryptic_definition");
+    const isLit = t.includes("and_lit");
+    const isPic = t.includes("rebus");
+    const inds = ann.indicators || [];
+    const defs = ann.definitions || [];
+    const blocks = buildingBlocks(ann);
+    // A preamble that swaps wordplay between clues: the wordplay's words (and their `at`) are the
+    // source clue's, whose own definition belongs to another answer.
+    const wclue = ann.wordplayClue != null ? ann.wordplayClue : clue;
+    const srcNote = ann.wordplaySource
+      ? `<p class="wp-source">The wordplay for this answer is printed in the clue of ${esc(ann.wordplaySource.replace("-across", "A").replace("-down", "D"))}: “${escClue(ann.wordplayClue || "")}” (the preamble swaps wordplay between clues).</p>`
+      : "";
+    const steps = [];
+
     // Only the dominant family: a headline names one mechanism. The others a
     // compound type is made of still grade right on this rung's quiz
     // (familyAsk), so a solver who names any of them is not marked wrong.

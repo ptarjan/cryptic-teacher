@@ -15,8 +15,10 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) =>
 const cpToIdx = (s, at) => [...s].slice(0, at).join("").length;
 const CTQuotes = { curl: (s) => s.replace(/"/g, "”") };
 const LABELS = { definition: "Where is the definition?", walkthrough: "Walk me through it" };
-const seeClueSteps = new Function("esc", "cpToIdx", "CTQuotes", "LABELS",
-  src.slice(from, to) + "\nreturn seeClueSteps;")(esc, cpToIdx, CTQuotes, LABELS);
+const lifted = new Function("esc", "cpToIdx", "CTQuotes",
+  src.slice(from, to) + "\nreturn seeClueSteps;")(esc, cpToIdx, CTQuotes);
+// LABELS as an argument, as ladderSteps passes it: the app has no LABELS in scope here.
+const seeClueSteps = (ann) => lifted(ann, LABELS);
 
 let failures = 0;
 const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!ok) failures++; };
