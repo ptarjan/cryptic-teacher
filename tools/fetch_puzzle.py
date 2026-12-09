@@ -1200,7 +1200,6 @@ def write_puzzle_file(path, puzzle, generator=None, dry_run=False):
     puzzle = drop_stale_annotations(puzzle, *written)
     # The count a scan reader left on a clue's words goes; no filer's reading keeps it (enumeration.left_count).
     puzzle = mend_left_counts(puzzle)
-    puzzle = label_words.mended(puzzle)
     # A puzzle built fresh from a page names only its url; the file's own
     # source says when it was acquired, and re-fetching it does not change
     # that. The old answers' origin is carried under whatever solutions the
@@ -1229,6 +1228,9 @@ def write_puzzle_file(path, puzzle, generator=None, dry_run=False):
     # rather than in each tool that writes one. See
     # provenance.stamp.
     puzzle = provenance.stamp(puzzle, generator)
+    # The label words a scan's reader left at the head of a linked leader's clue go. After the stamp: a puzzle
+    # filed fresh names its channel only there, and cut before it, nothing was cut (nation-697, nation-599).
+    puzzle = label_words.mended(puzzle)
     # An OCR channel's clue is written with punctuation's certain mends made
     # ("by.clever", "''" for '"'), whoever read it; what is left is refused
     # below (puzzle_integrity.check_new_punctuation).

@@ -10,6 +10,7 @@ import subprocess
 import definitions
 import enumeration
 import groups
+import label_words
 import provenance
 from fetch_puzzle import clue_words, corrected_clue, has_words, leaders_named, source_clue, SOURCE_CLUE_WRONG
 from groups import entry_id
@@ -451,6 +452,12 @@ def check_clue_unchanged(puzzle, path, errors):
         now = enumeration.printed(e["clue"])
         if (e.get("annotation") is None or entry_id(e) not in was
                 or clue_words(was[entry_id(e)]) == clue_words(now)):
+            continue
+        # The linking head a scan's reader left on a leader's clue ("And down ...") comes off on every
+        # write (label_words.mended), so the clue a session read with it is the same clue without it.
+        # Only that head: every other word must stand.
+        if ((e.get("group") or [None])[0] == entry_id(e) and (cut := label_words.cut(was[entry_id(e)])) is not None
+                and clue_words(cut) == clue_words(now)):
             continue
         filed = corrected_clue(puzzle.get("id"), entry_id(e))
         ocr = (puzzle.get("source") or {}).get("retrievedFrom") in provenance.OCR_CHANNELS
