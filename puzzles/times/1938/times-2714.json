@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "29 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "29 entries, 48 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "WELLINGTONS",
    "2-down": "ENTER",
@@ -47,8 +47,18 @@
    "27-across": "ULTIMATUMS",
    "28-across": "USED",
    "29-across": "PLANETARIUM"
+  },
+  "looked": {
+   "7-down": {
+    "answer": "BATHETIC",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,7 +72,11 @@
     "text": "No doubt his political opponents mountaineering said he was too big for them",
     "enumeration": "11"
    },
-   "solution": "WELLINGTONS"
+   "solution": "WELLINGTONS",
+   "annotationWithheld": {
+    "why": "Clue as held: 'No doubt his political opponents mountaineering said he was too big for them'. The word 'mountaineering' is stray, run in from 16 across, and no scan crop is available.",
+    "clue": "No doubt his political opponents mountaineering said he was too big for them"
+   }
   },
   {
    "number": 2,
@@ -76,7 +90,32 @@
     "text": "Stage direction",
     "enumeration": "5"
    },
-   "solution": "ENTER"
+   "solution": "ENTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stage direction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stage direction",
+       "at": 0,
+       "note": "an instruction in a play's script telling an actor to come on"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight definition with no wordplay, as old Times puzzles allowed.",
+     "definitionFit": "Scripts print this word to tell an actor to come on."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -90,7 +129,48 @@
     "text": "The crossing is in long in Scotland for a boxer",
     "enumeration": "8"
    },
-   "solution": "LANGFORD"
+   "solution": "LANGFORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a boxer",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is in",
+       "at": 13,
+       "note": "a loose way of saying the parts are found together; here they simply stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "long in Scotland",
+       "at": 19,
+       "gives": "LANG",
+       "note": "lang is the Scots word for long, as in Auld Lang Syne"
+      },
+      {
+       "words": "The crossing",
+       "at": 0,
+       "gives": "FORD",
+       "note": "a ford is a shallow place where a river can be crossed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A prizefighter faces a lengthy crossing somewhere in Scotland.",
+     "walkthrough": "'is in' suggests a container, but the pieces only sit next to each other. Sam Langford was a Canadian heavyweight of the early twentieth century.",
+     "definitionFit": "Sam Langford was a famous Canadian-born heavyweight fighter of the early 1900s."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crossing"
+    }
+   }
   },
   {
    "number": 4,
@@ -104,7 +184,33 @@
     "text": "Musical money",
     "enumeration": "4"
    },
-   "solution": "NOTE"
+   "solution": "NOTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Musical money",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Musical money",
+       "at": 0,
+       "note": "one word names both a single sound in a tune and a piece of paper currency"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The two words point to two senses of the same thing, one from a tune and one from a wallet.",
+     "definitionFit": "A single sound in a melody shares its name with a piece of paper currency."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Musical"
+    }
+   }
   },
   {
    "number": 5,
@@ -118,7 +224,34 @@
     "text": "Sea-going dove",
     "enumeration": "6"
    },
-   "solution": "TURTLE"
+   "solution": "TURTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sea-going dove",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sea-going dove",
+       "at": 0,
+       "note": "one word names both a shelled reptile that swims the oceans and, in older English, a cooing bird"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The bird's short name, familiar from 'the voice of the...' in the Song of Solomon, is also that of a marine reptile.",
+     "definitionFit": "The marine reptile with a shell shares its name with a kind of cooing bird."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "dove"
+    }
+   }
   },
   {
    "number": 6,
@@ -132,7 +265,32 @@
     "text": "Like the night-watchman's task",
     "enumeration": "9"
    },
-   "solution": "NOCTURNAL"
+   "solution": "NOCTURNAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like the night-watchman's task",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like the night-watchman's task",
+       "at": 0,
+       "note": "a plain description: the guard works while everyone else sleeps"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A nearly straight definition with no wordplay: ask when the guard does the job.",
+     "definitionFit": "The guard's work is done in the hours of darkness."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -145,6 +303,34 @@
    "clue": {
     "text": "Like an anticlimax in the Pump Room?",
     "enumeration": "8"
+   },
+   "solution": "BATHETIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like an anticlimax in the Pump Room?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like an anticlimax in the Pump Room?",
+       "at": 0,
+       "note": "an adjective for a fall from the grand to the trivial, which begins with the name of the spa city where the Pump Room stands"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Pump Room is where visitors took the spa waters in Bath, an English city; its name opens the adjective for an anticlimax.",
+     "definitionFit": "Bathos is a drop from the lofty to the trivial, and the Pump Room is in the city of Bath."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Pump"
+    }
    }
   },
   {
@@ -159,7 +345,33 @@
     "text": "A catch in musketry",
     "enumeration": "4"
    },
-   "solution": "SERE"
+   "solution": "SERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A catch in musketry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A catch in musketry",
+       "at": 0,
+       "note": "the part of a gun's lock that holds the hammer back until the trigger is pulled"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The catch is a real piece of a gun, not a snag; the part is more often spelt with an A.",
+     "definitionFit": "It is an old spelling of 'sear', the part of a gunlock that holds the hammer cocked."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "catch"
+    }
+   }
   },
   {
    "number": 9,
@@ -173,7 +385,30 @@
     "text": "Pigs' favourite part of the ship",
     "enumeration": "4"
    },
-   "solution": "MAST"
+   "solution": "MAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pigs' favourite",
+      "at": 0,
+      "meaning": "fallen acorns and beech nuts, which swine love to eat"
+     },
+     {
+      "text": "part of the ship",
+      "at": 16,
+      "meaning": "the tall upright pole that carries the sails"
+     }
+    ],
+    "explanation": {
+     "surface": "Pigs on board have a spot on the ship they like best.",
+     "walkthrough": "The whole clue reads as one phrase about pigs at sea; split it after 'favourite' to get two separate meanings.",
+     "definitionFit": "Acorns and beech nuts used as pig food share a name with the pole holding a ship's sails."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "favourite"
+    }
+   }
   },
   {
    "number": 10,
@@ -187,7 +422,35 @@
     "text": "For opening a Shelley volume?",
     "enumeration": "10"
    },
-   "solution": "NUTCRACKER"
+   "solution": "NUTCRACKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For opening a Shelley volume?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "For opening a Shelley volume?",
+       "at": 0,
+       "note": "hear the poet's name as an adjective, 'shelly': something with a hard case that has to be forced open"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone opens a book of poems by Percy Bysshe Shelley.",
+     "walkthrough": "Shelley looks like the poet, but the pun is on 'shelly', having a shell.",
+     "definitionFit": "The tool breaks into a hard-cased kernel, a 'shelly' object rather than a book of verse."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Shelley"
+    }
+   }
   },
   {
    "number": 11,
@@ -201,7 +464,11 @@
     "text": "Like anybody else a fresh if changed",
     "enumeration": "7"
    },
-   "solution": "SHERIFF"
+   "solution": "SHERIFF",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Like anybody else a fresh if changed'. The anagram 'fresh if changed' is sound, but 'Like anybody else a' is stray or garbled text, and no scan crop is available.",
+    "clue": "Like anybody else a fresh if changed"
+   }
   },
   {
    "number": 12,
@@ -215,7 +482,34 @@
     "text": "The solution isn't clear",
     "enumeration": "7"
    },
-   "solution": "CLOUDED"
+   "solution": "CLOUDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The solution isn't clear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The solution isn't clear",
+       "at": 0,
+       "note": "a solution can be a liquid with something dissolved in it, and this one cannot be seen through"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The solution sounds like a puzzle's answer; think of chemistry instead.",
+     "definitionFit": "A liquid that has turned murky has lost its transparency."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "solution"
+    }
+   }
   },
   {
    "number": 13,
@@ -229,7 +523,42 @@
     "text": "Mark of a wound next to nothing",
     "enumeration": "5"
    },
-   "solution": "OSCAR"
+   "solution": "OSCAR",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "next to",
+       "at": 16,
+       "note": "next to means beside, so the parts are set side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nothing",
+       "at": 24,
+       "gives": "O",
+       "note": "nothing is zero, written as the letter O"
+      },
+      {
+       "words": "Mark of a wound",
+       "at": 0,
+       "gives": "SCAR",
+       "note": "a scar is the mark a healed wound leaves"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wound has left only the faintest trace.",
+     "walkthrough": "'next to nothing' looks like 'hardly anything', but it puts the mark beside a zero. There is no definition; the result is a man's name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
+   }
   },
   {
    "number": 14,
@@ -243,7 +572,41 @@
     "text": "Two decorations for a place in Devon",
     "enumeration": "9"
    },
-   "solution": "STARCROSS"
+   "solution": "STARCROSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a place in Devon",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Two decorations",
+       "at": 0,
+       "gives": "STAR",
+       "note": "a star is a medal or badge of honour, as in the Bronze Star"
+      },
+      {
+       "words": "Two decorations",
+       "at": 0,
+       "gives": "CROSS",
+       "note": "a cross is a medal for bravery, as in the Victoria Cross"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somewhere in Devon is being given a pair of ornaments or medals.",
+     "walkthrough": "The decorations are medals. The place is a small village on the Exe estuary in Devon, a county of south-west England.",
+     "definitionFit": "It is a village on the west bank of the Exe estuary, south of Exeter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "decorations"
+    }
+   }
   },
   {
    "number": 15,
@@ -257,7 +620,11 @@
     "text": "Air portal (anag task.)",
     "enumeration": "9"
    },
-   "solution": "RAPTORIAL"
+   "solution": "RAPTORIAL",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Air portal (anag task.)'. The anagram of 'Air portal' is sound, but 'task' is stray, run in from 6 down, and no scan crop is available.",
+    "clue": "Air portal (anag task.)"
+   }
   },
   {
    "number": 16,
@@ -271,7 +638,44 @@
     "text": "The dean's gone mountaineering",
     "enumeration": "5"
    },
-   "solution": "ANDES"
+   "solution": "ANDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mountaineering",
+      "at": 16,
+      "note": "the clue's word is an activity, but it only points loosely at a range of peaks"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "gone",
+       "at": 11,
+       "note": "gone can mean gone astray or to pieces, so the letters lose their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dean's",
+       "at": 4,
+       "gives": "DEANS",
+       "note": "the letters of dean's, with the apostrophe ignored"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The head cleric of a cathedral has left on a climbing holiday.",
+     "walkthrough": "'gone' signals the anagram of DEANS. The definition is loose, as in many old clues: the activity stands for the place where it is done.",
+     "definitionFit": "The South American range is a place for climbing peaks, so the activity hints at it loosely."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "gone"
+    }
+   }
   },
   {
    "number": 17,
@@ -285,7 +689,32 @@
     "text": "Short-poems'",
     "enumeration": "8"
    },
-   "solution": "ECLOGUES"
+   "solution": "ECLOGUES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Short-poems'",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Short-poems'",
+       "at": 0,
+       "note": "a plain definition: brief pastoral verses, such as those Virgil wrote about shepherds"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight definition with no wordplay, as old Times puzzles allowed.",
+     "definitionFit": "Virgil's ten brief pastoral pieces of verse are the best-known examples."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -299,7 +728,33 @@
     "text": "Housekeeping used to provide against it",
     "enumeration": "8"
    },
-   "solution": "MACASSAR"
+   "solution": "MACASSAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Housekeeping used to provide against it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Housekeeping used to provide against it",
+       "at": 0,
+       "note": "a hair oil that stained chair backs, so householders draped cloths over them with a name beginning 'anti-'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'against' is the prefix 'anti-': Victorian chair backs wore a protective cloth, the antimacassar, to keep gentlemen's hair oil off.",
+     "definitionFit": "Homes once had antimacassars, cloths that kept this hair oil off the furniture."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "provide"
+    }
+   }
   },
   {
    "number": 19,
@@ -313,7 +768,32 @@
     "text": "Opportunity",
     "enumeration": "5"
    },
-   "solution": "SCOPE"
+   "solution": "SCOPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opportunity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Opportunity",
+       "at": 0,
+       "note": "a plain definition: room or freedom to act"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight definition with no wordplay, as old Times puzzles allowed.",
+     "definitionFit": "Room for improvement or action is the chance to do something."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -327,7 +807,32 @@
     "text": "All' pearls (anag.)",
     "enumeration": "9"
    },
-   "solution": "PARALLELS"
+   "solution": "PARALLELS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "the abbreviation for anagram, telling you outright to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "All' pearls",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A bare anagram with no definition, as old Times puzzles allowed; only the letters and the crossings help."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -341,7 +846,11 @@
     "text": "You'll find me capsized in the down",
     "enumeration": "6"
    },
-   "solution": "REMAIN"
+   "solution": "REMAIN",
+   "annotationWithheld": {
+    "why": "Clue as held: 'You'll find me capsized in the down'. The clue is cut short (probably 'downpour', for EM in RAIN), and no scan crop gives the rest.",
+    "clue": "You'll find me capsized in the down"
+   }
   },
   {
    "number": 22,
@@ -355,7 +864,11 @@
     "text": "Urban demand of the Cockney high",
     "enumeration": "7"
    },
-   "solution": "ANDOVER"
+   "solution": "ANDOVER",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Urban demand of the Cockney high'. The clue is cut short at 'high' (probably 'highwayman', whose Cockney demand is 'and over'), and no scan crop gives the rest.",
+    "clue": "Urban demand of the Cockney high"
+   }
   },
   {
    "number": 23,
@@ -369,7 +882,33 @@
     "text": "Invalid",
     "enumeration": "4"
    },
-   "solution": "NULL"
+   "solution": "NULL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Invalid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Invalid",
+       "at": 0,
+       "note": "a plain definition: having no legal force, like a void contract"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight definition with no wordplay; it is the adjective, not a sick person.",
+     "definitionFit": "Something with no legal force is void, as a contract or marriage may be."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Invalid"
+    }
+   }
   },
   {
    "number": 24,
@@ -383,7 +922,11 @@
     "text": "Fresh changed god to impel from Rabelais",
     "enumeration": "7"
    },
-   "solution": "PANURGE"
+   "solution": "PANURGE",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Fresh changed god to impel from Rabelais'. PAN + URGE fits 'god to impel from Rabelais', but 'Fresh changed' is stray, run in from 11 across, and no scan crop is available.",
+    "clue": "Fresh changed god to impel from Rabelais"
+   }
   },
   {
    "number": 25,
@@ -397,7 +940,40 @@
     "text": "Rub in W",
     "enumeration": "5"
    },
-   "solution": "URUBU"
+   "solution": "URUBU",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 4,
+       "note": "in means one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "W",
+       "at": 7,
+       "gives": "UU",
+       "note": "the letter's name is 'double U', so it gives a pair of Us"
+      },
+      {
+       "words": "Rub",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "W is called 'double U', so it supplies the two outer letters. There is no definition; the result is a South American black vulture."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "W"
+    }
+   }
   },
   {
    "number": 26,
@@ -411,7 +987,28 @@
     "text": "Sculpture's bankrupt",
     "enumeration": "4"
    },
-   "solution": "BUST"
+   "solution": "BUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sculpture",
+      "at": 0,
+      "meaning": "a carved head and shoulders"
+     },
+     {
+      "text": "bankrupt",
+      "at": 12,
+      "meaning": "ruined, having run out of money"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The 's looks like a possessive but is a link, 'is', between two meanings.",
+     "definitionFit": "A carved head and shoulders shares its name with the slang for being out of money."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -425,7 +1022,34 @@
     "text": "Statesmen say 22 in these",
     "enumeration": "10"
    },
-   "solution": "ULTIMATUMS"
+   "solution": "ULTIMATUMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Statesmen say 22 in these",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Statesmen say 22 in these",
+       "at": 0,
+       "note": "said in a Cockney accent, 22 across is an order to surrender something; these are the final demands that carry it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "22 across is ANDOVER, which without its dropped aitch is 'hand over'.",
+     "definitionFit": "Final demands from one government to another insist that something be surrendered."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "22"
+    }
+   }
   },
   {
    "number": 28,
@@ -439,7 +1063,33 @@
     "text": "Employed",
     "enumeration": "4"
    },
-   "solution": "USED"
+   "solution": "USED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Employed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Employed",
+       "at": 0,
+       "note": "a plain definition: put to work or put into service"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight definition with no wordplay, as old Times puzzles allowed.",
+     "definitionFit": "A tool that has been put to work or made service of fits either word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Employed"
+    }
+   }
   },
   {
    "number": 29,
@@ -453,7 +1103,32 @@
     "text": "Orrery",
     "enumeration": "11"
    },
-   "solution": "PLANETARIUM"
+   "solution": "PLANETARIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Orrery",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Orrery",
+       "at": 0,
+       "note": "a plain definition: a clockwork model of the solar system, named after an Earl of Orrery"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight definition with no wordplay, as old Times puzzles allowed.",
+     "definitionFit": "Each is a model showing how the bodies of the solar system move round the sun."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
