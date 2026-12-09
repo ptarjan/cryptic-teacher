@@ -3272,7 +3272,7 @@ def misread_lights(puzzle):
 
 
 def redo_apart(requests=(), lights=misread_lights):
-    """The redo puzzles that need not wait for a re-read of their scan: a redo writes only the clues
+    """The redo and partly hinted puzzles that need not wait for a re-read of their scan: a redo writes only the clues
     it owes, so it waits when one of those (or a light linked to it) is in doubt, not when another
     clue of the puzzle is. A re-read asked for any other reason (`requests`) may be about any clue,
     and holds its puzzle. 12-05: 16 of the 39 hints due a redo waited on a clue that was not theirs."""
@@ -3281,11 +3281,14 @@ def redo_apart(requests=(), lights=misread_lights):
     import shape_queue
     held = {r["id"] for r in requests if not set(r["why"]) <= {"printedClue", "clueCutShort"}}
     out = set()
-    for pid in shape_queue.puzzle_ids() - held:
+    # A partly hinted puzzle owes only its blank clues too (12-09: independent-2682 12A, whose hint a
+    # reread of the answer dropped, sat blank behind a re-read of another clue): so a request's puzzle
+    # is looked at as well. One with no hint at all is "None: the run takes the whole puzzle" below.
+    for pid in (shape_queue.puzzle_ids() | {r["id"] for r in requests}) - held:
         try:
             puzzle = json.loads(puzzle_paths.find_listed(pid).read_text(encoding="utf-8"))
             due = annotate_check.to_write(puzzle, None)
-        except (AttributeError, OSError, ValueError, SystemExit):
+        except (AttributeError, KeyError, TypeError, OSError, ValueError, SystemExit):
             continue
         if not due:     # None: the run takes the whole puzzle
             continue

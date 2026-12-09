@@ -384,8 +384,20 @@ def reapply(o, a, b, fixes=None):
             return puzzle_schema.order(a), notes
         raise Conflict("every annotation the replayed side wrote")
     lost += lost_withheld
-    notes += [f"{k}: annotation dropped, origin's clue words or answer differ" for k in lost]
+    notes += [dropped_note(k, merged, b) for k in lost]
     return merged, notes
+
+
+def dropped_note(key, merged, b):
+    """The note for a light whose replayed annotation was dropped: both answers (the session's, then origin's) and,
+    when the clue words differ, both texts. The burn log (tools/burn_log.py) says it in a line of its own, so a
+    puzzle that "wrote 30 hints" and shipped 29 is not silent."""
+    ours = {entry_key(e): e for e in b.get("entries") or [] if isinstance(e, dict)}.get(key) or {}
+    theirs = {entry_key(e): e for e in merged.get("entries") or [] if isinstance(e, dict)}.get(key) or {}
+    why = f" (session {ours.get('solution') or '-'}, origin {theirs.get('solution') or '-'}"
+    if clue_text(ours) != clue_text(theirs):
+        why += f"; clue words differ: session '{clue_text(ours)}', origin '{clue_text(theirs)}'"
+    return f"{key[0]}-{key[1]}: annotation dropped, origin's clue words or answer differ{why})"
 
 
 def _reread_under_annotation(o, a, merged, b, notes):

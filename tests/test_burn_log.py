@@ -80,6 +80,10 @@ check(B.limit_note("usage pace", False, "memory 9.0 GB available less 4 GB kept 
       "only a memory limit carries the memory numbers")
 
 check(bare(run(["committed Annotate azed-2702"])), ["✓ azed-2702 wrote hints"], "annotate commit")
+check(bare(run(["reapply_annotation: puzzles/independent/1995/independent-2682.json: 12-across: annotation dropped, "
+                "origin's clue words or answer differ (session AFRICANDER, origin AFRIKANDER)"])),
+      ["✂ independent-2682 12-across hint dropped on replay (session AFRICANDER, origin AFRIKANDER), left blank for the next run"],
+      "a hint dropped on replay is said with both answers")
 check(bare(run(["committed Backfill wordplay.anaLoneEdge for azed-2581"])),
       ["✓ azed-2581 re-shaped anagram of a lone edge letter"], "backfill commit")
 check(bare(run(["  [azed-2581] bag of 4 puzzles, 6 clues: wordplay.anaLoneEdge — with: a-1 b-2 c-3 "])),

@@ -420,6 +420,7 @@ print("solutions:", m["solutions"])
 print("solutions:", [x.get("solution") for x in m["entries"]])
 print("annotated:", [(x.get("annotation") or {}).get("by") for x in m["entries"]])
 print("noted:", sorted(int(n[1]) for n in notes if "annotation dropped, origin" in n and "answer differ" in n))
+print("both answers:", [n for n in notes if n.startswith("2-down: annotation dropped")])
 # the ordinary merge: origin settled 2-down to another answer than the annotated one
 o2 = {"id": "x-9", "entries": [e(1, "AB", "One"), e(2, "CD", "Two")]}
 a2 = {"id": "x-9", "entries": [e(1, "AB", "One"), e(2, "EF", "Two")]}
@@ -432,6 +433,7 @@ check "a replay keeps origin's solutions record and annotates only the answer it
 solutions: ['AB', 'CD', None, 'GH']
 annotated: ['r', None, None, None]
 noted: [2, 3, 4]
+both answers: [\"2-down: annotation dropped, origin's clue words or answer differ (session XX, origin CD)\"]
 merge: [('r', 'AB'), (None, 'EF')]"
 
 # telegraph-15592 (12-09): origin filled a light by program (wrong, on a misread printed answer) while the burn solved

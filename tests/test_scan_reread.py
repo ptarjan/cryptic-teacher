@@ -171,6 +171,13 @@ check("a redo of another clue does not wait", {pid}, apart("4-across"))
 check("a redo of the doubted clue waits", set(), apart("4-across", "1-across"))
 check("so does one of a clue linked to it", set(), apart("3-across"))
 check("a re-read asked for another reason holds the puzzle", set(), apart("4-across", why="pushConflict"))
+# A partly hinted puzzle is no redo: its blank clues alone are due, so it too goes on while another clue is re-read.
+shape_queue.puzzle_ids = lambda: set()
+check("a partly hinted puzzle with another clue in doubt does not wait", {pid}, apart("4-across"))
+check("a partly hinted puzzle whose blank clue is in doubt waits", set(), apart("1-across"))
+AC.to_write = lambda p, before: None
+check("a puzzle with no hint yet takes the whole run and waits", set(),
+      P.redo_apart([{"id": pid, "why": ["printedClue"]}], lambda p: {"1-across"}))
 if fails:
     print("test_scan_reread: failed")
     sys.exit(1)

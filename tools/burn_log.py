@@ -647,6 +647,11 @@ class Log:
             sha, self.restart = self.restart, None
             self.said_status = (None, None)  # the next width line, or the one known, restates it
             return [self.out(now, "──", f"restarted on {sha}, {m.group(1)} runs carried on")] + self.status(now, force=True)
+        m = re.match(r"^reapply_annotation: \S*?/" + PUZZLE + r"\.json: (\d+-(?:across|down)): annotation dropped, "
+                     r"origin's clue words or answer differ(?: \((.*)\))?$", line)
+        if m:  # push_puzzle_commit's replay onto a re-read: the hint of a light whose answer or clue changed is dropped
+            return [self.out(now, "✂", f"{m.group(1)} {m.group(2)} hint dropped on replay"
+                             + (f" ({clip(m.group(3))})" if m.group(3) else "") + ", left blank for the next run")]
         m = re.match(r"^committed (.*)$", line)
         if m:
             msg = m.group(1)
