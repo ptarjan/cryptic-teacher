@@ -2883,12 +2883,13 @@ def sitemaps(idx, pages=()):
 # ------------------------------------------------------- homepage crawl links
 
 CURRENT_DAYS = 21      # a paper whose newest puzzle is older is not under "Latest puzzles"
+MONTHLY_DAYS = {"azed": 75, "genius": 75, "timesclub": 75}   # a monthly's, answers a month behind it
 
 
 def homepage_latest(idx, today):
     """Each paper's newest puzzle, for the homepage, and the papers with none.
 
-    A current paper (newest puzzle within CURRENT_DAYS) gets a line: its
+    A current paper (newest puzzle within CURRENT_DAYS, or a monthly's MONTHLY_DAYS) gets a line: its
     name links its series page, its number opens the solver, and a small
     "answers" link reaches the answer page, as an archive row does. The rest
     (books, finished archives, papers fallen behind) are one line of series links. Every series page
@@ -2896,12 +2897,11 @@ def homepage_latest(idx, today):
     how a crawler finds them; the sitemap alone is a weak signal.
     """
     lines, others = [], []
-    cut = today - timedelta(days=CURRENT_DAYS)
     for s, years in listings(idx).items():
         hub = f'<a href="{site_url(series_path(s))}">{esc(series_label(s))}</a>'
         p = next(iter(years.values()))[0]
         day = None if series_meta.is_book(s) else series_meta.puzzle_day(p)
-        if not day or day < cut:
+        if not day or day < today - timedelta(days=MONTHLY_DAYS.get(s, CURRENT_DAYS)):
             others.append(hub)
             continue
         setter = p.get("setter") or ""
