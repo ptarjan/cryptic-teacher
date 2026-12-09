@@ -15,8 +15,41 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "CORPORATION",
+    "sure": 98,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "RESIGNED",
+    "sure": 98,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "ORDER",
+    "sure": 98,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "POSED",
+    "sure": 97,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "DISBELIEF",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +62,31 @@
    "clue": {
     "text": "The fat part of town council?",
     "enumeration": "11"
+   },
+   "solution": "CORPORATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The fat part",
+      "at": 0,
+      "meaning": "a humorous old word for a large paunch"
+     },
+     {
+      "text": "town council",
+      "at": 16,
+      "meaning": "the elected body that governs a British town"
+     }
+    ],
+    "explanation": {
+     "surface": "A rude remark about which councillors are the stout ones.",
+     "walkthrough": "Both halves define the same word: in older British usage it names a pot belly as well as the mayor and councillors.",
+     "definitionFit": "Corporation is jocular British English for a paunch, and also the municipal authority running a borough."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "part"
+    }
    }
   },
   {
@@ -42,6 +100,45 @@
    "clue": {
     "text": "Ability to outdo a large town",
     "enumeration": "8"
+   },
+   "solution": "CAPACITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ability",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "outdo",
+       "at": 11,
+       "gives": "CAP",
+       "note": "to go one better than, as with a story or joke"
+      },
+      {
+       "words": "a",
+       "at": 17,
+       "note": "taken as written"
+      },
+      {
+       "words": "large town",
+       "at": 19,
+       "gives": "CITY",
+       "note": "an urban place bigger than most"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Having the talent to beat a whole borough.",
+     "definitionFit": "Both mean the power to do something, as in a capacity for hard work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outdo"
+    }
    }
   },
   {
@@ -55,6 +152,29 @@
    "clue": {
     "text": "Calmly submitted and left office",
     "enumeration": "8"
+   },
+   "solution": "RESIGNED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Calmly submitted",
+      "at": 0,
+      "meaning": "accepting something unpleasant without a fight"
+     },
+     {
+      "text": "left office",
+      "at": 21,
+      "meaning": "gave up a job or official post"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Left office' is giving up a post, not going home for the day.",
+     "definitionFit": "Someone resigned to fate has accepted it quietly; a minister who resigned quit the post."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "office"
+    }
    }
   },
   {
@@ -68,6 +188,34 @@
    "clue": {
     "text": "Arrange to command class",
     "enumeration": "5"
+   },
+   "solution": "ORDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arrange",
+      "at": 0,
+      "meaning": "to put things in a sequence"
+     },
+     {
+      "text": "command",
+      "at": 11,
+      "meaning": "to tell someone to do something"
+     },
+     {
+      "text": "class",
+      "at": 19,
+      "meaning": "a rank or group, as in biology or society"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "There are three definitions in a row, with no other wordplay.",
+     "definitionFit": "To order is to sort things or to instruct people; an order is also a category, as in biology."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "class"
+    }
    }
   },
   {
@@ -81,6 +229,57 @@
    "clue": {
     "text": "A mixed tribe with monarch as mediator",
     "enumeration": "7"
+   },
+   "solution": "ARBITER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mediator",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixed",
+         "at": 2,
+         "note": "things mixed are stirred together, so the letters change order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tribe",
+         "at": 8,
+         "note": "taken as written, as the letters to rearrange"
+        }
+       ]
+      },
+      {
+       "words": "monarch",
+       "at": 19,
+       "gives": "R",
+       "note": "R stands for Rex or Regina, king or queen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diverse people has its king act as peacemaker.",
+     "walkthrough": "'Mixed' describes the tribe's make-up on the surface, but it is the anagram signal, giving RBITE.",
+     "definitionFit": "Both are people who stand between two sides and settle a dispute."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mixed"
+    }
    }
   },
   {
@@ -94,6 +293,48 @@
    "clue": {
     "text": "Examine a beetle perhaps with soft inside",
     "enumeration": "7"
+   },
+   "solution": "INSPECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Examine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 35,
+       "note": "one piece is put within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a beetle perhaps",
+       "at": 8,
+       "gives": "INSECT",
+       "note": "perhaps marks an example, so this is the wider class of six-legged creatures"
+      },
+      {
+       "words": "soft",
+       "at": 30,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, meaning quiet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A naturalist studies a bug with a squashy middle.",
+     "walkthrough": "'Soft' is not squashy but the musical instruction P.",
+     "definitionFit": "Both mean to look closely at something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "soft"
+    }
    }
   },
   {
@@ -107,6 +348,51 @@
    "clue": {
     "text": "No riotous upheaval could be famous",
     "enumeration": "9"
+   },
+   "solution": "NOTORIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "famous",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "No",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upheaval",
+         "at": 11,
+         "note": "an upheaval is a violent disturbance, so the letters are thrown about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "riotous",
+         "at": 3,
+         "note": "taken as written, as the letters to rearrange"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "No wild uprising is likely to make history.",
+     "walkthrough": "'Riotous' looks like an anagram signal, but it is the material: 'upheaval' turns it into TORIOUS.",
+     "definitionFit": "Widely known, though usually for something bad; the clue leaves that shade out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "riotous"
+    }
    }
   },
   {
@@ -121,10 +407,45 @@
     "text": "Sailor with brown Scottish cloth",
     "enumeration": "6"
    },
+   "solution": "TAR",
    "group": [
     "7-across",
     "28-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scottish cloth",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sailor",
+       "at": 0,
+       "gives": "TAR",
+       "note": "an old slang name for a seaman"
+      },
+      {
+       "words": "brown",
+       "at": 12,
+       "gives": "TAN",
+       "note": "a light shade, or the colour sunbathers want"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman is carrying some drab fabric from the Highlands.",
+     "walkthrough": "'Brown' wants to describe the cloth; it belongs to the wordplay instead.",
+     "definitionFit": "Tartan is the checked woollen fabric that kilts are made from."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "brown"
+    }
+   }
   },
   {
    "number": 7,
@@ -137,6 +458,59 @@
    "clue": {
     "text": "Attempt to get about one pound for a hat",
     "enumeration": "6"
+   },
+   "solution": "TRILBY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a hat",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to get about",
+       "at": 8,
+       "note": "about means around, so one piece goes round the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Attempt",
+       "at": 0,
+       "gives": "TRY",
+       "note": "to have a go at something"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 21,
+         "gives": "I",
+         "note": "I is the Roman numeral for 1"
+        },
+        {
+         "words": "pound",
+         "at": 25,
+         "gives": "LB",
+         "note": "LB is the abbreviation for the pound weight"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hard-up seller hopes for roughly a quid for some headgear.",
+     "walkthrough": "The pound is a weight here, not money, and 'to get about' means to go around.",
+     "definitionFit": "The trilby is a soft felt kind with a narrow brim and dented crown."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pound"
+    }
    }
   },
   {
@@ -150,6 +524,48 @@
    "clue": {
     "text": "Speaking with anger, soldier made telephone call outside",
     "enumeration": "6"
+   },
+   "solution": "RAGING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Speaking with anger",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 49,
+       "note": "one piece stands around the other, enclosing it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "made telephone call",
+       "at": 29,
+       "gives": "RANG",
+       "note": "phoned someone, in British usage"
+      },
+      {
+       "words": "soldier",
+       "at": 21,
+       "gives": "GI",
+       "note": "a GI is an American private"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A furious trooper goes out to use the phone box.",
+     "walkthrough": "'Outside' is not where the call was made: it makes the call's letters surround the soldier.",
+     "definitionFit": "Someone who is ranting and storming is talking in fury."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outside"
+    }
    }
   },
   {
@@ -161,8 +577,31 @@
    },
    "length": 5,
    "clue": {
-    "text": "Assumed an altitude and puzzled",
+    "text": "Assumed an attitude and puzzled",
     "enumeration": "5"
+   },
+   "solution": "POSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Assumed an attitude",
+      "at": 0,
+      "meaning": "held a position, as a model does for an artist"
+     },
+     {
+      "text": "puzzled",
+      "at": 24,
+      "meaning": "baffled someone, as a hard question does"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Attitude' here is a bodily posture, not a frame of mind.",
+     "definitionFit": "A model who posed took up a posture; a problem that posed someone perplexed them, an old sense of the verb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "attitude"
+    }
    }
   },
   {
@@ -176,6 +615,47 @@
    "clue": {
     "text": "Being outside badger's home could be obsessive",
     "enumeration": "9"
+   },
+   "solution": "BESETTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "obsessive",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 6,
+       "note": "one thing is placed around the other, enclosing it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Being",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "badger's home",
+       "at": 14,
+       "gives": "SETT",
+       "note": "a badger's burrow is called a sett"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hanging around by a badger's burrow might become a fixation.",
+     "walkthrough": "'Being' looks like a plain verb, but its letters are used: 'outside' wraps BEING around the burrow.",
+     "definitionFit": "A besetting thought or sin is one that constantly troubles a person and will not leave the mind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Being"
+    }
    }
   },
   {
@@ -187,8 +667,43 @@
    },
    "length": 9,
    "clue": {
-    "text": "I get crate modified but it could be a flag",
+    "text": "I get crate modified but it could be a fag",
     "enumeration": "9"
+   },
+   "solution": "CIGARETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it could be a fag",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "modified",
+       "at": 12,
+       "note": "something modified is altered, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I get crate",
+       "at": 0,
+       "note": "the letters to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a box altered, though doing so may be a chore.",
+     "walkthrough": "'Fag' reads as a tedious job, but in British slang it is a smoke.",
+     "definitionFit": "Fag is everyday British slang for a smoke made of tobacco rolled in paper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fag"
+    }
    }
   },
   {
@@ -202,6 +717,40 @@
    "clue": {
     "text": "Bird to steal in",
     "enumeration": "5"
+   },
+   "solution": "ROBIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "steal",
+       "at": 8,
+       "gives": "ROB",
+       "note": "to take what belongs to someone else"
+      },
+      {
+       "words": "in",
+       "at": 14,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird for slipping quietly indoors.",
+     "walkthrough": "'Steal in' reads as creeping inside, but the two words are separate pieces.",
+     "definitionFit": "The robin is the small red-breasted songbird seen in gardens."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "steal"
+    }
    }
   },
   {
@@ -215,6 +764,48 @@
    "clue": {
     "text": "One who walks with merchant round the east",
     "enumeration": "7"
+   },
+   "solution": "TREADER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who walks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 28,
+       "note": "going round something means surrounding it, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "merchant",
+       "at": 19,
+       "gives": "TRADER",
+       "note": "someone who buys and sells goods"
+      },
+      {
+       "words": "the east",
+       "at": 34,
+       "gives": "E",
+       "note": "E is the compass abbreviation for east"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hiker accompanies a tradesman on a tour of the Orient.",
+     "walkthrough": "'Round the east' sounds like a journey, but 'round' is the container.",
+     "definitionFit": "To tread is to step or go on foot, so a treader is a person doing that."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -228,6 +819,28 @@
    "clue": {
     "text": "Atheism or just incredulity",
     "enumeration": "9"
+   },
+   "solution": "DISBELIEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Atheism",
+      "at": 0,
+      "meaning": "having no faith in any god"
+     },
+     {
+      "text": "just incredulity",
+      "at": 11,
+      "meaning": "simply being unable to accept that something is true"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The same word serves for lacking religion and for plain astonishment.",
+     "definitionFit": "Lack of faith in God is one kind of disbelief; being unable to credit what one hears is the other."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -241,6 +854,59 @@
    "clue": {
     "text": "Sound the horn to go forwards and backwards",
     "enumeration": "4"
+   },
+   "solution": "TOOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sound the horn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "go forwards and",
+       "at": 18,
+       "note": "the first copy runs in its normal direction"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to",
+       "at": 15,
+       "note": "taken as written"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backwards",
+         "at": 34,
+         "note": "the second copy is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 15,
+         "gives": "TO",
+         "note": "the same little word used a second time"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver is hooting before shunting the car to and fro.",
+     "walkthrough": "'To' is not just grammar: it is the word that goes forwards (TO) and then 'backwards' (OT).",
+     "definitionFit": "To toot is to give a short blast on a car's hooter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "to"
+    }
    }
   },
   {
@@ -254,6 +920,46 @@
    "clue": {
     "text": "He gets old railway line to supply staff and coxswain",
     "enumeration": "8"
+   },
+   "solution": "HELMSMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "coxswain",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "He",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "old railway line",
+       "at": 8,
+       "gives": "LMS",
+       "note": "LMS was the London, Midland and Scottish Railway, a British company until 1948"
+      },
+      {
+       "words": "to supply staff",
+       "at": 25,
+       "gives": "MAN",
+       "note": "to provide the crew or workers for something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man persuades a defunct rail company to lend him a crew and a cox.",
+     "walkthrough": "The railway is the London, Midland and Scottish, one of Britain's big companies before nationalisation.",
+     "definitionFit": "A coxswain steers a boat, which is the job of the person at the helm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "staff"
+    }
    }
   },
   {
@@ -273,6 +979,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WHITELIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "well-meant story",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Unblemished",
+       "at": 0,
+       "gives": "WHITE",
+       "note": "pure and spotless, like fresh snow"
+      },
+      {
+       "words": "general situation",
+       "at": 12,
+       "gives": "LIE",
+       "note": "how things are placed, as in the ... of the land"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A military commander with a spotless record, or a kindly tale.",
+     "walkthrough": "'General' is an adjective, not an officer.",
+     "definitionFit": "It is a harmless untruth told to spare someone's feelings; 'story' is a nursery word for a fib."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "story"
+    }
    }
   },
   {
@@ -286,6 +1027,40 @@
    "clue": {
     "text": "You and me and the newsman are by no means in mint condition",
     "enumeration": "4"
+   },
+   "solution": "USED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "by no means in mint condition",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "You and me",
+       "at": 0,
+       "gives": "US",
+       "note": "the pronoun covering both of us"
+      },
+      {
+       "words": "the newsman",
+       "at": 15,
+       "gives": "ED",
+       "note": "ED is short for editor, who runs a newspaper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people and a journalist admit they are all looking rather worn.",
+     "definitionFit": "Something second-hand is no longer brand new or pristine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "newsman"
+    }
    }
   },
   {
@@ -298,6 +1073,71 @@
    "length": 7,
    "clue": {
     "text": "Note speedster initially got into gear and turned corner"
+   },
+   "solution": "DOGSEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "turned corner",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Note",
+       "at": 0,
+       "gives": "DO",
+       "note": "do (or doh) is the first note of the musical scale"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "got into",
+         "at": 25,
+         "note": "what has got into something is now inside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gear",
+         "at": 34,
+         "gives": "GEAR",
+         "note": "taken as written"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "initially",
+           "at": 15,
+           "note": "initially means at the start, so only the opening letter is used"
+          }
+         ],
+         "parts": [
+          {
+           "words": "speedster",
+           "at": 5
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "spelling": "DOG'S EAR",
+    "explanation": {
+     "surface": "Watch how the racing driver changed down and went round the bend.",
+     "walkthrough": "The corner belongs to a page, not a road. 'Initially' gives the S of speedster, and 'got into' puts it inside GEAR.",
+     "definitionFit": "It is the folded-down edge of a book's page, made to keep one's place."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "corner"
+    }
    }
   },
   {
@@ -309,8 +1149,55 @@
    },
    "length": 7,
    "clue": {
-    "text": "Implore to lake south easterly direction in wood",
+    "text": "Implore to take south easterly direction in wood",
     "enumeration": "7"
+   },
+   "solution": "BESEECH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Implore",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to take",
+       "at": 8,
+       "note": "to take something is to receive it, so one piece holds another"
+      },
+      {
+       "text": "in",
+       "at": 41,
+       "note": "one piece is placed within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wood",
+       "at": 44,
+       "gives": "BEECH",
+       "note": "a pale hardwood used for furniture"
+      },
+      {
+       "words": "south easterly direction",
+       "at": 16,
+       "gives": "SE",
+       "note": "SE is the compass abbreviation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Walkers are begged to head south-east through the trees.",
+     "walkthrough": "'Wood' looks like a forest, but it is timber; 'to take' and 'in' put the compass bearing inside it.",
+     "definitionFit": "Both verbs mean to beg someone earnestly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wood"
+    }
    }
   },
   {
@@ -324,6 +1211,59 @@
    "clue": {
     "text": "Railways going to race French island could be frail",
     "enumeration": "7"
+   },
+   "solution": "BRITTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "frail",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Railways",
+       "at": 0,
+       "gives": "BR",
+       "note": "BR stood for British Rail, the former national train company"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "going to",
+         "at": 9,
+         "note": "what goes to a place ends up in it, so one piece enters another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "French island",
+         "at": 23,
+         "gives": "ILE",
+         "note": "ile is the French word for an island"
+        },
+        {
+         "words": "race",
+         "at": 18,
+         "gives": "TT",
+         "note": "the TT is the motorcycle race on the Isle of Man"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Trains bound for a contest on an isle off Brittany may be rickety.",
+     "walkthrough": "'Going to' is a loose container signal. The race is the Isle of Man's motorcycle event, and the railways are Britain's former national network.",
+     "definitionFit": "Both mean weak and easily broken."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "race"
+    }
    }
   },
   {
@@ -335,8 +1275,50 @@
    },
    "length": 6,
    "clue": {
-    "text": "Reprimand favourite follow…,n vehicle",
+    "text": "Reprimand favourite following vehicle",
     "enumeration": "6"
+   },
+   "solution": "CARPET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reprimand",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 20,
+       "note": "the piece named before it comes second in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vehicle",
+       "at": 30,
+       "gives": "CAR",
+       "note": "a motor for the family"
+      },
+      {
+       "words": "favourite",
+       "at": 10,
+       "gives": "PET",
+       "note": "a specially indulged person, like a teacher's preferred pupil"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's darling is told off for chasing after a motor.",
+     "walkthrough": "'Following' puts the favourite after the vehicle.",
+     "definitionFit": "To carpet someone, in British informal use, is to call them in for a telling-off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "favourite"
+    }
    }
   },
   {
@@ -349,6 +1331,47 @@
    "length": 6,
    "clue": {
     "text": "Convict with nothing on in pool"
+   },
+   "solution": "LAGOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pool",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Convict",
+       "at": 0,
+       "gives": "LAG",
+       "note": "a lag is British slang for a prisoner, as in old lag"
+      },
+      {
+       "words": "nothing",
+       "at": 13,
+       "gives": "O",
+       "note": "O looks like a zero"
+      },
+      {
+       "words": "on",
+       "at": 21,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A naked prisoner is having a swim.",
+     "walkthrough": "'Nothing on' reads as naked, but it is two pieces: O and ON.",
+     "definitionFit": "Each is a body of still water, the answer's being cut off from the sea by a reef or sandbank."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "on"
+    }
    }
   },
   {
@@ -362,6 +1385,40 @@
    "clue": {
     "text": "Rouse oneself for a festival",
     "enumeration": "5"
+   },
+   "solution": "AWAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rouse oneself",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 18,
+       "note": "taken as written"
+      },
+      {
+       "words": "festival",
+       "at": 20,
+       "gives": "WAKE",
+       "note": "in northern England a wake, or wakes week, was an annual local holiday"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gets up early for a day of celebration.",
+     "walkthrough": "The festival is an old one: a wake was an English parish's yearly holiday, not only a gathering after a death.",
+     "definitionFit": "Both mean to come out of sleep."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "festival"
+    }
    }
   },
   {
@@ -373,8 +1430,60 @@
    },
    "length": 9,
    "clue": {
-    "text": "Guilt about! the French dolor and bird",
+    "text": "Guilt about the French doctor and bird",
     "enumeration": "9"
+   },
+   "solution": "GUILLEMOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bird",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about can mean around, so one piece encloses the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Guilt",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "the French",
+         "at": 12,
+         "gives": "LE",
+         "note": "LE is a French word for the"
+        },
+        {
+         "words": "doctor",
+         "at": 23,
+         "gives": "MO",
+         "note": "MO is short for medical officer"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Remorse over a Parisian physician and some girl.",
+     "walkthrough": "'The French doctor' reads as one person but is two separate pieces, and 'about' means around, not concerning.",
+     "definitionFit": "The guillemot is a black-and-white seabird that nests on cliffs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -388,6 +1497,47 @@
    "clue": {
     "text": "Learner dined with ringleader afterwards",
     "enumeration": "5"
+   },
+   "solution": "LATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "afterwards",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Learner",
+       "at": 0,
+       "gives": "L",
+       "note": "L is the sign on a British learner driver's car"
+      },
+      {
+       "words": "dined",
+       "at": 8,
+       "gives": "ATE",
+       "note": "had a meal"
+      },
+      {
+       "words": "ringleader",
+       "at": 19,
+       "gives": "R",
+       "note": "the leader, or first letter, of 'ring'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "After the lesson, the pupil had supper with the gang's boss.",
+     "walkthrough": "'Ringleader' splits in two: the leader of 'ring' is its first letter.",
+     "definitionFit": "Both mean at a subsequent time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ringleader"
+    }
    }
   },
   {
@@ -401,6 +1551,40 @@
    "clue": {
     "text": "Supply scripture and be economical",
     "enumeration": "9"
+   },
+   "solution": "PROVIDENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "economical",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Supply",
+       "at": 0,
+       "gives": "PROVIDE",
+       "note": "to furnish or make available"
+      },
+      {
+       "words": "scripture",
+       "at": 7,
+       "gives": "NT",
+       "note": "NT is short for New Testament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice to hand out Bibles without spending too much.",
+     "definitionFit": "A thrifty person puts money by for the future."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Supply"
+    }
    }
   },
   {
@@ -414,6 +1598,48 @@
    "clue": {
     "text": "Indian gets a thousand in the end",
     "enumeration": "5"
+   },
+   "solution": "TAMIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "one piece goes inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the end",
+       "at": 26,
+       "gives": "TAIL",
+       "note": "the rear part, as of an animal or a queue"
+      },
+      {
+       "words": "a thousand",
+       "at": 12,
+       "gives": "M",
+       "note": "M is the Roman numeral for 1,000"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man from Delhi finally receives a large sum.",
+     "walkthrough": "'In the end' reads as 'finally', but 'in' is the container and 'the end' the word it goes into.",
+     "definitionFit": "Tamils are a people of southern India and Sri Lanka, so this is one example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "end"
+    }
    }
   },
   {
@@ -426,7 +1652,8 @@
    "length": 3,
    "clue": {
     "text": "See 7"
-   }
+   },
+   "solution": "TAN"
   },
   {
    "number": 29,
@@ -439,6 +1666,52 @@
    "clue": {
     "text": "Ancestor having broken cane shows clemency",
     "enumeration": "11"
+   },
+   "solution": "FORBEARANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "clemency",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ancestor",
+       "at": 0,
+       "gives": "FORBEAR",
+       "note": "a variant spelling of forebear, a person one descends from"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 16,
+         "note": "something broken is in pieces, so the letters are put together differently"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cane",
+         "at": 23,
+         "note": "taken as written, as the letters to rearrange"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stern forefather snaps the stick and shows mercy.",
+     "walkthrough": "'Broken' rearranges CANE to ANCE. The ancestor is more often spelt with an extra E, but the shorter form is also in dictionaries.",
+     "definitionFit": "Both mean mercy or patient restraint towards someone who could be punished."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "broken"
+    }
    }
   }
  ]
