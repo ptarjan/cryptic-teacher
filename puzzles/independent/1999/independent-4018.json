@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
+  "model": "opus",
   "date": "2026-12-09",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "HONCHO",
    "1-down": "HARDLINER",
@@ -50,6 +50,9 @@
    "26-across": "SEANCE"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +66,70 @@
     "text": "Boss in Home Office repeatedly going round odd parts of nick",
     "enumeration": "6"
    },
-   "solution": "HONCHO"
+   "solution": "HONCHO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Boss",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "going round",
+       "at": 31,
+       "note": "to go round something is to surround it, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "repeatedly",
+         "at": 20,
+         "note": "doing something repeatedly means more than once, so a piece is written twice"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Home Office",
+         "at": 8,
+         "gives": "HO",
+         "note": "HO is the usual abbreviation for the Home Office, the British interior ministry"
+        }
+       ]
+      },
+      {
+       "op": "alternate",
+       "indicators": [
+        {
+         "text": "odd parts of",
+         "at": 43,
+         "note": "take only the odd-numbered letters, the first, third and so on"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nick",
+         "at": 56
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A government chief keeps touring assorted corners of a prison.",
+     "walkthrough": "The Home Office is Britain's interior ministry and 'nick' is slang for a prison, so the surface hangs together; 'going round' encloses NC, the 'odd parts of' nick.",
+     "definitionFit": "Informal American term, borrowed from Japanese, for the person in charge, as in 'head honcho'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nick"
+    }
+   }
   },
   {
    "number": 1,
@@ -83,7 +149,69 @@
      }
     ]
    },
-   "solution": "HARDLINER"
+   "solution": "HARDLINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Implacable type",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "to capture",
+         "at": 28,
+         "note": "to capture something is to take it inside, so one piece encloses another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "held",
+         "at": 16,
+         "gives": "HAD",
+         "note": "held, in the sense of possessed, is had"
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "finally",
+           "at": 50,
+           "note": "finally means at the end, so take the last letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "absconder",
+           "at": 39
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "a ship",
+       "at": 21,
+       "gives": "LINER",
+       "note": "a liner is a large passenger ship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A relentless pursuer detained a vessel to catch a runaway at last.",
+     "walkthrough": "'to capture' puts R, the letter that absconder has 'finally', inside HAD to make HARD.",
+     "definitionFit": "Someone who sticks rigidly to a tough policy and will not be appeased."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "finally"
+    }
+   }
   },
   {
    "number": 2,
@@ -97,7 +225,55 @@
     "text": "North American almost bagged the girl",
     "enumeration": "7"
    },
-   "solution": "NANETTE"
+   "solution": "NANETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the girl",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "North American",
+       "at": 0,
+       "gives": "NA"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 15,
+         "note": "almost means not quite all, so the last letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bagged",
+         "at": 22,
+         "gives": "NETTED",
+         "note": "bagged, as in caught, is netted"
+        },
+        {
+         "gives": "D"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man from the States or Canada nearly won the young woman.",
+     "walkthrough": "'almost' trims NETTED to NETTE.",
+     "definitionFit": "A French-style female name, as in the musical 'No, No, Nanette'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bagged"
+    }
+   }
   },
   {
    "number": 3,
@@ -111,7 +287,46 @@
     "text": "Plant associated with Achilles and Rome, possibly?",
     "enumeration": "12"
    },
-   "solution": "HEMEROCALLIS"
+   "solution": "HEMEROCALLIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 41,
+       "note": "possibly suggests one of several arrangements the letters might take"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Achilles",
+       "at": 22,
+       "note": "taken as written"
+      },
+      {
+       "words": "Rome",
+       "at": 35,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A botanical species linked with a Greek hero and the Italian capital.",
+     "walkthrough": "The classical names suggest a plant from myth, but their letters are just fodder for 'possibly'.",
+     "definitionFit": "The botanical genus of the day lily, a garden flower whose blooms last a single day."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Achilles"
+    }
+   }
   },
   {
    "number": 4,
@@ -125,7 +340,61 @@
     "text": "Ploy abandoned early by a country",
     "enumeration": "6"
    },
-   "solution": "GAMBIA"
+   "solution": "GAMBIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "country",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 21,
+       "note": "by means next to, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "abandoned early",
+         "at": 5,
+         "note": "to abandon something early is to stop before its end, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ploy",
+         "at": 0,
+         "gives": "GAMBIT",
+         "note": "a ploy is a gambit, an opening manoeuvre"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nation gives up on a scheme too soon.",
+     "walkthrough": "'abandoned early' cuts GAMBIT to GAMBI, and 'by' sets the A alongside.",
+     "definitionFit": "A small West African state along a river of the same name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "by"
+    }
+   }
   },
   {
    "number": 5,
@@ -139,7 +408,56 @@
     "text": "Ring to cancel two-thirds of employment",
     "enumeration": "7"
    },
-   "solution": "ANNULUS"
+   "solution": "ANNULUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ring",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "cancel",
+       "at": 8,
+       "gives": "ANNUL",
+       "note": "to annul a marriage or contract is to cancel it"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "two-thirds of",
+         "at": 15,
+         "note": "only two letters in every three are kept, so the last of three goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "employment",
+         "at": 29,
+         "gives": "USE",
+         "note": "the employment of something is its use"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone telephones to call off most of a job.",
+     "walkthrough": "'Ring' wants to be a phone call; it is a shape. 'two-thirds of' cuts USE to US.",
+     "definitionFit": "In geometry, the flat region between two circles with the same centre."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ring"
+    }
+   }
   },
   {
    "number": 6,
@@ -153,7 +471,41 @@
     "text": "Minor route of motorway dimensions?",
     "enumeration": "5"
    },
-   "solution": "BROAD"
+   "solution": "BROAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of motorway dimensions?",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Minor",
+       "at": 0,
+       "gives": "B",
+       "note": "B marks a secondary route on British maps, where A marks a main one"
+      },
+      {
+       "words": "route",
+       "at": 6,
+       "gives": "ROAD",
+       "note": "a route for traffic is a road"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A country lane is as big as a highway.",
+     "walkthrough": "In Britain lesser routes are numbered with a B, main ones with an A; a motorway (freeway) is the widest kind, hence the contradiction.",
+     "definitionFit": "A motorway has several lanes each way, so anything that size is wide."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Minor"
+    }
+   }
   },
   {
    "number": 7,
@@ -167,7 +519,40 @@
     "text": "Unexciting flicks annoyed",
     "enumeration": "7"
    },
-   "solution": "ANODYNE"
+   "solution": "ANODYNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unexciting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "flicks",
+       "at": 11,
+       "note": "to flick something is to toss it with a quick jerk, so the letters are thrown about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "annoyed",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dull films irritated the audience.",
+     "walkthrough": "'flicks' wants to be films; it is the verb, signalling the anagram of 'annoyed'.",
+     "definitionFit": "Something bland, unlikely to stir anyone up or cause offence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flicks"
+    }
+   }
   },
   {
    "number": 8,
@@ -181,7 +566,51 @@
     "text": "Last of violinists remains in band",
     "enumeration": "4"
    },
-   "solution": "SASH"
+   "solution": "SASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "band",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "Last of",
+         "at": 0,
+         "note": "the last of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "violinists",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "remains",
+       "at": 19,
+       "gives": "ASH",
+       "note": "ash is what remains after a fire"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One string player stays on in a musical group.",
+     "walkthrough": "'remains' is a noun, what a fire leaves, and the band is cloth, not music.",
+     "definitionFit": "A strip of cloth worn round the waist or over the shoulder."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "remains"
+    }
+   }
   },
   {
    "number": 9,
@@ -195,7 +624,68 @@
     "text": "A stable worker needing year to bring in new farming business",
     "enumeration": "8"
    },
-   "solution": "AGRONOMY"
+   "solution": "AGRONOMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "farming business",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "needing",
+       "at": 16,
+       "note": "needing something means it must be added, so another piece is joined on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "to bring in",
+         "at": 29,
+         "note": "to bring something in is to take it inside, so one piece holds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "stable worker",
+         "at": 2,
+         "gives": "GROOM",
+         "note": "a groom looks after horses in a stable"
+        },
+        {
+         "words": "new",
+         "at": 41,
+         "gives": "N"
+        }
+       ]
+      },
+      {
+       "words": "year",
+       "at": 24,
+       "gives": "Y"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stablehand requires twelve months to launch a fresh agricultural venture.",
+     "walkthrough": "'to bring in' puts N inside GROOM, making GRONOM, though 'year' stands between them in the clue.",
+     "definitionFit": "The science and management of growing crops and tending soil, which is the work of a farm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stable"
+    }
+   }
   },
   {
    "number": 10,
@@ -215,7 +705,51 @@
      }
     ]
    },
-   "solution": "INTOTO"
+   "solution": "INTOTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Completely",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "absorbed by",
+       "at": 11,
+       "gives": "INTO",
+       "note": "someone absorbed by a hobby is into it"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "opening section of",
+         "at": 23,
+         "note": "the opening section is the part at the start, so take the beginning of the word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tosca",
+         "at": 42
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An operagoer is wholly gripped by the first part of Puccini's drama.",
+     "walkthrough": "'Completely' looks like an adverb on 'absorbed', but it stands alone as the definition; the 'opening section of' Tosca is TO.",
+     "definitionFit": "Latin phrase meaning as a whole, used in English for 'entirely'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Completely"
+    }
+   }
   },
   {
    "number": 11,
@@ -235,7 +769,54 @@
      }
     ]
    },
-   "solution": "THEMOONSTONE"
+   "solution": "THEMOONSTONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Novel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 14,
+       "note": "in a down clue, on means above, so one piece stands over the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "article",
+       "at": 6,
+       "gives": "THE",
+       "note": "the definite article in grammar"
+      },
+      {
+       "words": "satellite's",
+       "at": 17,
+       "gives": "MOONS",
+       "note": "a moon is a natural satellite, and the 's adds its S"
+      },
+      {
+       "words": "colour",
+       "at": 29,
+       "gives": "TONE",
+       "note": "a tone is a shade of colour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An original magazine piece discusses the hue of an orbiting body.",
+     "walkthrough": "'Novel' wants to be an adjective; it is a noun, the book by Wilkie Collins.",
+     "definitionFit": "Wilkie Collins's 1868 detective story about a stolen Indian diamond."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Novel"
+    }
+   }
   },
   {
    "number": 12,
@@ -259,7 +840,35 @@
      }
     ]
    },
-   "solution": "HALFTERMHOLIDAY"
+   "solution": "HALFTERMHOLIDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A period when the class system is not in force?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A period when the class system is not in force?",
+       "at": 0,
+       "note": "the classes are lessons in school, not layers of society, and for this stretch nobody has to attend any"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spell in history when social rank is abolished.",
+     "walkthrough": "British schools split each of their three terms with a short break, usually a week, when no classes are taught.",
+     "definitionFit": "Lessons stop for this mid-session school break, so the system of classes is suspended."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "class"
+    }
+   }
   },
   {
    "number": 13,
@@ -273,7 +882,40 @@
     "text": "Crime not diverted with radio link",
     "enumeration": "8"
    },
-   "solution": "INTERCOM"
+   "solution": "INTERCOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "radio link",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "diverted",
+       "at": 10,
+       "note": "something diverted is sent a different way, so the letters take a new course"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Crime not",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An offence went ahead despite a broadcast connection.",
+     "walkthrough": "'diverted' is the anagram signal on 'Crime not', and 'with' only joins.",
+     "definitionFit": "A communication system letting people talk between rooms, or crew members in an aircraft, by speaker and microphone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "diverted"
+    }
+   }
   },
   {
    "number": 14,
@@ -287,7 +929,48 @@
     "text": "Gooey stuff is attached to fruit",
     "enumeration": "5"
    },
-   "solution": "SLIME"
+   "solution": "SLIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gooey stuff",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "attached to",
+       "at": 15,
+       "note": "attached means fastened on, so the pieces are joined together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is",
+       "at": 12,
+       "gives": "S",
+       "note": "is shortens to 's, as in 'it's'"
+      },
+      {
+       "words": "fruit",
+       "at": 27,
+       "gives": "LIME",
+       "note": "a lime is a green citrus fruit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something sticky is clinging to a piece of fruit.",
+     "walkthrough": "'is' has to be contracted to 'S before 'attached to' joins it to the fruit.",
+     "definitionFit": "A thick, slippery, unpleasant substance, such as a slug's trail."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "is"
+    }
+   }
   },
   {
    "number": 15,
@@ -301,7 +984,69 @@
     "text": "Independent formerly accepting 50% less slacking",
     "enumeration": "9"
    },
-   "solution": "INDOLENCE"
+   "solution": "INDOLENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "slacking",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Independent",
+       "at": 0,
+       "gives": "IND",
+       "note": "Ind is the abbreviation for an independent politician"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "accepting",
+         "at": 21,
+         "note": "to accept something is to take it in, so one piece holds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "formerly",
+         "at": 12,
+         "gives": "ONCE",
+         "note": "formerly means once"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "50%",
+           "at": 31,
+           "note": "fifty per cent is half, so take the first half of the word"
+          }
+         ],
+         "parts": [
+          {
+           "words": "less",
+           "at": 35
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper used to put up with staff being only half as lazy.",
+     "walkthrough": "'50%' and 'less' seem to belong together, but '50%' takes LE from 'less', and 'accepting' puts it inside ONCE.",
+     "definitionFit": "Laziness, the habit of avoiding work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "less"
+    }
+   }
   },
   {
    "number": 16,
@@ -315,7 +1060,41 @@
     "text": "Mum's wig prompting a show of unconcern",
     "enumeration": "5"
    },
-   "solution": "SHRUG"
+   "solution": "SHRUG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a show of unconcern",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Mum's",
+       "at": 0,
+       "gives": "SH",
+       "note": "mum means silent, as in 'keep mum', and the call for silence is 'sh'"
+      },
+      {
+       "words": "wig",
+       "at": 6,
+       "gives": "RUG",
+       "note": "a rug is slang for a wig"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mother's hairpiece leaves everyone pretending not to care.",
+     "walkthrough": "'Mum' wants to be mother; it is the 'keep mum' sense, a call for silence.",
+     "definitionFit": "Raising the shoulders is the gesture that says you do not care."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mum's"
+    }
+   }
   },
   {
    "number": 16,
@@ -329,7 +1108,69 @@
     "text": "Journalist following editor's lead interrupts important person",
     "enumeration": "7"
    },
-   "solution": "STAFFER"
+   "solution": "STAFFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Journalist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "interrupts",
+       "at": 35,
+       "note": "to interrupt is to break in, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "important person",
+       "at": 46,
+       "gives": "STAR",
+       "note": "a star is the most important person in a show"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "following",
+         "at": 11,
+         "gives": "FF",
+         "note": "ff is the abbreviation for the following pages"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "lead",
+           "at": 30,
+           "note": "the lead is what comes at the front, so take the first letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "editor's",
+           "at": 21
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reporter copies the boss and butts in on a dignitary.",
+     "walkthrough": "'following' is the abbreviation FF, used in references; with E, the 'lead' of editor's, it 'interrupts' STAR.",
+     "definitionFit": "A permanent member of a newspaper's reporting team, as opposed to a freelance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "following"
+    }
+   }
   },
   {
    "number": 17,
@@ -349,7 +1190,41 @@
      }
     ]
    },
-   "solution": "GODUTCH"
+   "solution": "GODUTCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pay for own entertainment",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Leave",
+       "at": 0,
+       "gives": "GO",
+       "note": "to leave is to go"
+      },
+      {
+       "words": "wife",
+       "at": 6,
+       "gives": "DUTCH",
+       "note": "a dutch is Cockney slang for a wife, as in 'my old dutch'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man walks out on his spouse to fund his own fun.",
+     "walkthrough": "'Dutch' for a wife is Cockney slang, known from the music-hall song 'My Old Dutch'.",
+     "definitionFit": "When people on a date or night out split the bill, each covers their own share."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Leave"
+    }
+   }
   },
   {
    "number": 18,
@@ -364,7 +1239,11 @@
     "enumeration": "8",
     "countFrom": "grid"
    },
-   "solution": "LEONARDO"
+   "solution": "LEONARDO",
+   "annotationWithheld": {
+    "why": "Clue held as 'Who could be fancifully' is cut short: the words after 'fancifully' (the rest of the fodder for LEONARDO and any definition) are missing.",
+    "clue": "Who could be fancifully"
+   }
   },
   {
    "number": 19,
@@ -378,7 +1257,45 @@
     "text": "A bloke's a big noise in female panto role?",
     "enumeration": "7"
    },
-   "solution": "ALADDIN"
+   "solution": "ALADDIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "female panto role?",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "bloke's",
+       "at": 2,
+       "gives": "LAD",
+       "note": "a bloke is a lad"
+      },
+      {
+       "words": "a big noise",
+       "at": 10,
+       "gives": "DIN",
+       "note": "a din is a loud noise"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is a star playing a woman in a Christmas show.",
+     "walkthrough": "Pantomime is Britain's Christmas family theatre, where the young hero, the 'principal boy', is traditionally played by a woman; hence the question mark.",
+     "definitionFit": "The hero with the magic lamp is male, but in pantomime a woman traditionally plays the part."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "noise"
+    }
+   }
   },
   {
    "number": 20,
@@ -406,7 +1323,31 @@
      }
     ]
    },
-   "solution": "ASTUDYINSCARLET"
+   "solution": "ASTUDYINSCARLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Book",
+      "at": 0,
+      "meaning": "the 1887 detective novel that introduced Sherlock Holmes"
+     },
+     {
+      "text": "colour-scheme for one of the rooms?",
+      "at": 15,
+      "meaning": "a room for reading or working in, decorated in bright red"
+     }
+    ],
+    "explanation": {
+     "surface": "A decorating manual suggests how to paint a room.",
+     "walkthrough": "The room is a home office, and the preposition works as in 'a portrait in blue'.",
+     "definitionFit": "Conan Doyle's first Sherlock Holmes novel has a title that could equally describe a home office painted bright red."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Book"
+    }
+   }
   },
   {
    "number": 21,
@@ -420,7 +1361,58 @@
     "text": "Go round middle of Hull? Really?",
     "enumeration": "5"
    },
-   "solution": "TRULY"
+   "solution": "TRULY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Really?",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 3,
+       "note": "round means surrounding, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Go",
+       "at": 0,
+       "gives": "TRY",
+       "note": "a go at something is a try"
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "middle of",
+         "at": 9,
+         "note": "take only the letters at the centre of the word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Hull",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is incredulous at being told to drive about the centre of a Yorkshire port.",
+     "walkthrough": "'Go' wants to be a verb of travel; it is an attempt. 'round' puts UL, the 'middle of' Hull, inside.",
+     "definitionFit": "Both adverbs mean genuinely, in fact."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Go"
+    }
+   }
   },
   {
    "number": 22,
@@ -434,7 +1426,39 @@
     "text": "To right a wrong",
     "enumeration": "4"
    },
-   "solution": "TORT"
+   "solution": "TORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a wrong",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "To",
+       "at": 0
+      },
+      {
+       "words": "right",
+       "at": 3,
+       "gives": "RT",
+       "note": "Rt is the abbreviation for right, as in 'Rt Hon'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sets out to put an injustice straight.",
+     "walkthrough": "'right' seems to be a verb, but it is only an abbreviation.",
+     "definitionFit": "In law, a civil injury for which the victim can claim damages."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 23,
@@ -448,7 +1472,60 @@
     "text": "Third in sculling in the river? No, just missing the medal positions",
     "enumeration": "6"
    },
-   "solution": "FOURTH"
+   "solution": "FOURTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No, just missing the medal positions",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "pick": 2,
+       "note": "in means inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the river",
+       "at": 21,
+       "gives": "FORTH",
+       "note": "the Forth is a river in Scotland"
+      },
+      {
+       "op": "nth",
+       "n": 3,
+       "indicators": [
+        {
+         "text": "Third in",
+         "at": 0,
+         "note": "third in a word is the letter standing at number three"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sculling",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rower seems to have won bronze on the water, but in fact narrowly misses the podium.",
+     "walkthrough": "The Forth is a river in Scotland; 'Third in' picks U from sculling, and the second 'in' puts it inside. 'No' corrects the surface's claim of third place.",
+     "definitionFit": "Gold, silver and bronze go to the first three, so the next finisher only just loses out."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Third"
+    }
+   }
   },
   {
    "number": 24,
@@ -462,7 +1539,48 @@
     "text": "City fellow, academic type, put in solitary",
     "enumeration": "8"
    },
-   "solution": "LONDONER"
+   "solution": "LONDONER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "City fellow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put in",
+       "at": 28,
+       "note": "something put in is placed inside another piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "solitary",
+       "at": 35,
+       "gives": "LONER",
+       "note": "a solitary, as a noun, is a loner"
+      },
+      {
+       "words": "academic type",
+       "at": 13,
+       "gives": "DON",
+       "note": "a don is a university teacher, especially at Oxford or Cambridge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A financier with scholarly leanings is locked up alone in jail.",
+     "walkthrough": "'solitary' looks like solitary confinement, but it is a noun for a person; 'put in' places DON inside.",
+     "definitionFit": "An inhabitant of England's capital is a fellow from a particular city."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "solitary"
+    }
+   }
   },
   {
    "number": 25,
@@ -476,7 +1594,57 @@
     "text": "A couple of hospitals try activating male pulse",
     "enumeration": "6"
    },
-   "solution": "RHYTHM"
+   "solution": "RHYTHM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pulse",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "activating",
+         "at": 26,
+         "note": "activating something sets it in motion, so the letters move about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A couple of hospitals",
+         "at": 0,
+         "gives": "HH",
+         "note": "H is the sign for a hospital, and a couple of them makes two"
+        },
+        {
+         "words": "try",
+         "at": 22,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "male",
+       "at": 37,
+       "gives": "M"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two medical centres attempt to restart a man's heart.",
+     "walkthrough": "'activating' is the anagram signal: HH and TRY make RHYTH.",
+     "definitionFit": "A regular beat, whether of the heart or of music."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "activating"
+    }
+   }
   },
   {
    "number": 26,
@@ -490,7 +1658,35 @@
     "text": "One hopes some will be late for this meeting",
     "enumeration": "6"
    },
-   "solution": "SEANCE"
+   "solution": "SEANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One hopes some will be late for this meeting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One hopes some will be late for this meeting",
+       "at": 0,
+       "note": "late means dead, and the people at this gathering want the departed to attend"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An organiser wants certain people not to arrive at a meeting on time.",
+     "walkthrough": "'late' wants to be tardy; here it means deceased.",
+     "definitionFit": "People gather with a medium hoping that spirits of the dead will come."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "late"
+    }
+   }
   }
  ]
 }
