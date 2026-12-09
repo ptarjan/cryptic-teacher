@@ -2090,6 +2090,12 @@ def waits(days, today):
         if STAGES[i][0] == "queued" and (progress.rate(read, READING_DAYS) or 0) < 1:
             fell = 0   # not being read now: last week's pace says nothing
         out.append(0 if n <= 0 else n / fell if fell >= 1 else None)
+    # Need hints is refilled as puzzles get answers, so it stays level while hints
+    # are written: it empties when both queues have been hinted.
+    _, solved, filed = at_stages(progress.nested_totals(days[today]))[:3]
+    pace = progress.steady_rate([(d, c[0]) for d, c in hist], PACE_DAYS) or 0
+    if solved > 0 and pace >= 1:
+        out[1] = max((solved + filed) / pace, out[2] or 0)
     return out
 
 

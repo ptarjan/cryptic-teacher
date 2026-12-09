@@ -204,6 +204,9 @@ assert f"{want[1] + want[2]:,} of the {sum(want[:3]):,} puzzles on the site stil
 # Dates: a queue that fell 10 a day from 50 is 5 days off, one that grew has none.
 fall = {f"2026-10-0{i}": {"times": [200, None, 100, 50 + i * 10, 50, 150, 10 + i]} for i in (1, 2)}
 assert B.waits(fall, "2026-10-02") == [0, None, 3.0, None, 88.0], B.waits(fall, "2026-10-02")
+# Need hints stays level while answers feed it: it is done when both queues are hinted.
+level = {f"2026-10-0{i}": {"times": [200, None, 100, 60 + i * 10, 50 + i * 10, 150, 10]} for i in (1, 2)}
+assert B.waits(level, "2026-10-02")[:3] == [0, 3.0, 2.0], B.waits(level, "2026-10-02")
 assert "{" not in html.split("<main", 1)[1].split("</main>")[0], "an unfilled placeholder"
 # Scans to read has a date only while the last READING_DAYS read some: a week's fall
 # followed by days that grew (the reader on other work) is "no date yet", while a
