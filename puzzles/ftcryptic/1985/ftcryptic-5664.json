@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-08",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "FLATFISH",
    "1-down": "FISCAL",
@@ -46,8 +46,28 @@
    "26-across": "INDUS",
    "27-across": "EPONYM",
    "28-across": "BEGGARLY"
+  },
+  "looked": {
+   "3-down": {
+    "answer": "FATHEROFHISTORY",
+    "sure": 97,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "WINDOWGARDENING",
+    "sure": 96,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "OBELI",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +81,41 @@
     "text": "Shallow angle of skate, for example",
     "enumeration": "8"
    },
-   "solution": "FLATFISH"
+   "solution": "FLATFISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "skate, for example",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Shallow",
+       "at": 0,
+       "gives": "FLAT",
+       "note": "something shallow has little depth, like a flat dish"
+      },
+      {
+       "words": "angle",
+       "at": 8,
+       "gives": "FISH",
+       "note": "to angle is to fish with a rod and line"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ice skate is held at a low tilt to the rink.",
+     "walkthrough": "'Angle' is a verb here, and the skate is a sea creature, not footwear.",
+     "definitionFit": "The skate is a sea creature related to the ray, with a broad body that lies on the seabed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "angle"
+    }
+   }
   },
   {
    "number": 1,
@@ -75,7 +129,40 @@
     "text": "Calif's change from public revenue",
     "enumeration": "6"
    },
-   "solution": "FISCAL"
+   "solution": "FISCAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from public revenue",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "change",
+       "at": 8,
+       "note": "to change something is to alter it, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Calif's",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "California's small coins come out of the taxpayers' money.",
+     "walkthrough": "'Change' looks like coins; it rearranges CALIFS, the 's included.",
+     "definitionFit": "The adjective describes what concerns the state treasury and its taxes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
+   }
   },
   {
    "number": 2,
@@ -89,7 +176,34 @@
     "text": "Area designed for taking off of Wellingtons?",
     "enumeration": "9"
    },
-   "solution": "AERODROME"
+   "solution": "AERODROME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Area designed for taking off of Wellingtons?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Area designed for taking off of Wellingtons?",
+       "at": 0,
+       "note": "these are not boots being removed but wartime bombers leaving the ground"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Wellingtons are rubber boots in Britain, so the clue suggests a porch; the Wellington was also a British bomber of the Second World War.",
+     "definitionFit": "Wellington bombers took off from an airfield, for which this is an old British word."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Wellingtons"
+    }
+   }
   },
   {
    "number": 3,
@@ -112,6 +226,28 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FATHEROFHISTORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Title of Herodotus",
+      "at": 0,
+      "meaning": "the honorary name Cicero gave the ancient Greek writer"
+     },
+     {
+      "text": "original archivist",
+      "at": 20,
+      "meaning": "the first person to keep records of the past, and so the founder of the subject"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two halves point at the same man: the name he is known by, and what earned it.",
+     "definitionFit": "Cicero called the Greek writer by this name, as the first to record past events systematically."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -126,7 +262,50 @@
     "text": "Set of spoons right for a godfather?",
     "enumeration": "7"
    },
-   "solution": "SPONSOR"
+   "solution": "SPONSOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a godfather?",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Set of",
+         "at": 0,
+         "note": "to set things is to arrange them, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "spoons",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "words": "right",
+       "at": 14,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A box of spoons makes a suitable christening present from a godparent.",
+     "walkthrough": "'Set of' looks like a collection; it rearranges SPOONS into SPONSO. Spoons are a traditional christening gift.",
+     "definitionFit": "At a christening, a godparent makes promises for the child and is known by this church term."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Set"
+    }
+   }
   },
   {
    "number": 5,
@@ -140,7 +319,44 @@
     "text": "Get a bandage — the saw slipped",
     "enumeration": "6"
    },
-   "solution": "SWATHE"
+   "solution": "SWATHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bandage",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "slipped",
+       "at": 24,
+       "note": "something that has slipped is out of its proper place, so the letters are out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the",
+       "at": 16
+      },
+      {
+       "words": "saw",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An accident with a saw has someone calling for first aid.",
+     "walkthrough": "'Slipped' looks like the accident itself; it is the signal to rearrange THE SAW.",
+     "definitionFit": "Both are strips of cloth wound round a wound or limb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "slipped"
+    }
+   }
   },
   {
    "number": 6,
@@ -159,6 +375,34 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "WINDOWGARDENING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Light horticulture?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Light horticulture?",
+       "at": 0,
+       "note": "not easy work with plants, but plants grown where a 'light', a pane or opening in a wall, lets in the sun"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Light' suggests undemanding; in architecture a light is an opening that lets in the day.",
+     "definitionFit": "Growing plants in boxes on a sill is horticulture at a 'light', the architect's term for a glazed opening."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Light"
+    }
    }
   },
   {
@@ -173,7 +417,41 @@
     "text": "Double point for this twist",
     "enumeration": "5"
    },
-   "solution": "TWINE"
+   "solution": "TWINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this twist",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Double",
+       "at": 0,
+       "gives": "TWIN",
+       "note": "a person's double is like their twin"
+      },
+      {
+       "words": "point",
+       "at": 7,
+       "gives": "E",
+       "note": "E is east, one of the points of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clever turn in a game is worth twice the score.",
+     "walkthrough": "'Double point' suggests scoring; the point is on a compass.",
+     "definitionFit": "As verbs both mean to wind strands round each other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 8,
@@ -187,7 +465,44 @@
     "text": "Visionary power of eight? Yes, potentially!",
     "enumeration": "8"
    },
-   "solution": "EYESIGHT"
+   "solution": "EYESIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Visionary power",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "potentially",
+       "at": 31,
+       "note": "what something could potentially be is what its letters might turn into"
+      }
+     ],
+     "parts": [
+      {
+       "words": "eight",
+       "at": 19
+      },
+      {
+       "words": "Yes",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether the number eight has prophetic force, and is told that it might.",
+     "walkthrough": "'Visionary' suggests a prophet; here it is simply about vision. 'Potentially' rearranges EIGHT YES.",
+     "definitionFit": "Vision is the ability to see, so the power of vision is the sense itself."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Visionary"
+    }
+   }
   },
   {
    "number": 9,
@@ -201,7 +516,35 @@
     "text": "Where plank-walker goes to sin",
     "enumeration": "6"
    },
-   "solution": "OFFEND"
+   "solution": "OFFEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sin",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "OFF END",
+     "parts": [
+      {
+       "words": "Where plank-walker goes",
+       "at": 0,
+       "note": "a pirate's victim walks along the plank and drops into the sea from its far tip"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pirate's victim is heading somewhere to do wrong.",
+     "walkthrough": "Someone made to walk the plank goes OFF the END of it.",
+     "definitionFit": "To do wrong by breaking a moral law or a rule."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 10,
@@ -215,7 +558,41 @@
     "text": "Street furrow in Peacock's Walk",
     "enumeration": "5"
    },
-   "solution": "STRUT"
+   "solution": "STRUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Peacock's Walk",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Street",
+       "at": 0,
+       "gives": "ST",
+       "note": "St is the usual abbreviation in addresses"
+      },
+      {
+       "words": "furrow",
+       "at": 7,
+       "gives": "RUT",
+       "note": "a rut is a furrow worn in the ground by wheels"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A road called Peacock's Walk has a groove worn in it.",
+     "walkthrough": "The capital letters make Peacock's Walk look like a place; it is the way the bird walks.",
+     "definitionFit": "A proud, showy way of walking, as the bird does with its tail on display."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Walk"
+    }
+   }
   },
   {
    "number": 11,
@@ -229,7 +606,28 @@
     "text": "Nasty attack",
     "enumeration": "9"
    },
-   "solution": "OFFENSIVE"
+   "solution": "OFFENSIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nasty",
+      "at": 0,
+      "meaning": "an adjective: unpleasant or insulting"
+     },
+     {
+      "text": "attack",
+      "at": 6,
+      "meaning": "a noun: a military push against the enemy"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two words read as one phrase, but each defines the answer alone, first as an adjective and then as a noun.",
+     "definitionFit": "A nasty remark gives insult, and an army's attack is a campaign launched against the enemy."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -243,7 +641,34 @@
     "text": "Letter-opener?",
     "enumeration": "9"
    },
-   "solution": "ADDRESSEE"
+   "solution": "ADDRESSEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Letter-opener?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Letter-opener?",
+       "at": 0,
+       "note": "not the paper knife, but the person whose name is on the envelope"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A letter-opener is normally a knife; here it is a person.",
+     "definitionFit": "The person a letter is sent to is the one who should open it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Letter-opener"
+    }
+   }
   },
   {
    "number": 13,
@@ -257,7 +682,34 @@
     "text": "Daggers drawn",
     "enumeration": "5"
    },
-   "solution": "OBELI"
+   "solution": "OBELI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Daggers drawn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Daggers drawn",
+       "at": 0,
+       "note": "not weapons pulled from their sheaths, but the printer's reference marks, put on paper with a pen"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'At daggers drawn' means openly hostile; here the daggers are the marks (†) used for footnotes, drawn in ink.",
+     "definitionFit": "An obelus is the dagger-shaped mark † in print, and this is its Latin plural."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drawn"
+    }
+   }
   },
   {
    "number": 14,
@@ -271,7 +723,30 @@
     "text": "Perhaps gild the bloom",
     "enumeration": "6"
    },
-   "solution": "COLOUR"
+   "solution": "COLOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perhaps gild",
+      "at": 0,
+      "meaning": "to gild is to cover with gold, one example of giving something a new hue"
+     },
+     {
+      "text": "the bloom",
+      "at": 13,
+      "meaning": "the rosy flush on a healthy cheek"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone thinks of painting a flower with gold, as in gilding the lily.",
+     "walkthrough": "The bloom suggests gilding the lily, but it is the glow in someone's face.",
+     "definitionFit": "Gilding something tints it gold, and the bloom in someone's cheeks is their healthy pinkness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bloom"
+    }
+   }
   },
   {
    "number": 15,
@@ -285,7 +760,34 @@
     "text": "Is it caught on a lead?",
     "enumeration": "7"
    },
-   "solution": "DOGFISH"
+   "solution": "DOGFISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is it caught on a lead?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is it caught on a lead?",
+       "at": 0,
+       "note": "the lead suggests a pet out for a walk, while being caught suggests something from the sea"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A lead is the British word for a leash, so a sea creature named after a pet might be expected to be caught on one.",
+     "definitionFit": "It is a small shark that is caught at sea, and the first part of its name suggests a pet kept on a leash."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lead"
+    }
+   }
   },
   {
    "number": 16,
@@ -299,7 +801,43 @@
     "text": "Self-confessed calumniator, we hear, this Norseman",
     "enumeration": "9"
    },
-   "solution": "ICELANDER"
+   "solution": "ICELANDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this Norseman",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ICELANDER",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 28,
+       "note": "what we hear is taken by its sound, not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Self-confessed calumniator",
+       "at": 0,
+       "gives": "ISLANDER",
+       "note": "a calumniator tells harmful lies about others, and one who confesses to it says 'I slander'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that a Scandinavian admits to spreading lies about people.",
+     "walkthrough": "A calumniator owning up would say 'I slander', run together here as ISLANDER; 'we hear' gives the sound.",
+     "definitionFit": "The Norse settled the island whose people these are, so one of them is of Norse stock."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 17,
@@ -318,6 +856,40 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "OFFSTAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not being seen by spectators",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Averse to",
+       "at": 0,
+       "gives": "OFF",
+       "note": "if you are off something you have lost your liking for it, as in 'off my food'"
+      },
+      {
+       "words": "theatre",
+       "at": 10,
+       "gives": "STAGE",
+       "note": "the stage is the theatre as a profession or art"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who dislikes plays keeps away from the audience.",
+     "walkthrough": "The full stop at the end is a misprinted ellipsis, leading on to another clue about the theatre.",
+     "definitionFit": "An actor waiting in the wings is out of the audience's sight."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -332,7 +904,28 @@
     "text": "Student less fatigued",
     "enumeration": "7"
    },
-   "solution": "FRESHER"
+   "solution": "FRESHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Student",
+      "at": 0,
+      "meaning": "a British university's name for someone in their first year"
+     },
+     {
+      "text": "less fatigued",
+      "at": 8,
+      "meaning": "the comparative of an adjective meaning rested and lively"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The phrase reads as one rested student, but the noun and the comparative each define the answer.",
+     "definitionFit": "A British first-year undergraduate, and also a word for being more rested and energetic."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -346,7 +939,49 @@
     "text": "… theatre-company carrying weight in Derbyshire",
     "enumeration": "6"
    },
-   "solution": "REPTON"
+   "solution": "REPTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Derbyshire",
+      "at": 34,
+      "note": "a phrase of place, standing for somewhere found in that English county"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "carrying",
+       "at": 18,
+       "note": "to carry something is to have it along with you, so one piece has another attached"
+      }
+     ],
+     "parts": [
+      {
+       "words": "theatre-company",
+       "at": 2,
+       "gives": "REP",
+       "note": "rep is short for repertory, a company staging a series of plays"
+      },
+      {
+       "words": "weight",
+       "at": 27,
+       "gives": "TON",
+       "note": "a ton is a unit of weight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A troupe of actors has influence in an English county.",
+     "walkthrough": "'Carrying weight' means having influence on the surface. Repton is a village in the English county of Derbyshire, known for its public school.",
+     "definitionFit": "It is a village in that English county, with a well-known boarding school."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "weight"
+    }
+   }
   },
   {
    "number": 20,
@@ -357,10 +992,44 @@
    },
    "length": 6,
    "clue": {
-    "text": "Silvermarsh-grass made compact",
+    "text": "Silver marsh-grass made compact",
     "enumeration": "6"
    },
-   "solution": "AGREED"
+   "solution": "AGREED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "made compact",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Silver",
+       "at": 0,
+       "gives": "AG",
+       "note": "Ag is the chemical symbol for silver, from Latin argentum"
+      },
+      {
+       "words": "marsh-grass",
+       "at": 7,
+       "gives": "REED",
+       "note": "a reed is a tall grass growing in wet ground"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A silvery plant of the wetlands has been squashed down.",
+     "walkthrough": "'Compact' looks like squashed small; here it is the noun meaning a treaty.",
+     "definitionFit": "A compact is a pact or contract, so people who have made one have come to terms."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "compact"
+    }
+   }
   },
   {
    "number": 20,
@@ -374,7 +1043,44 @@
     "text": "Done any prescription for pain-killer?",
     "enumeration": "7"
    },
-   "solution": "ANODYNE"
+   "solution": "ANODYNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pain-killer",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "prescription",
+       "at": 9,
+       "note": "a prescription is a recipe for making something up, so the letters are mixed afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Done",
+       "at": 0
+      },
+      {
+       "words": "any",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doctor is asked whether they have written out a slip for a drug to ease pain.",
+     "walkthrough": "'Prescription' is a recipe for mixing DONE ANY.",
+     "definitionFit": "The word, from Greek for 'without pain', is used for a drug that soothes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "prescription"
+    }
+   }
   },
   {
    "number": 21,
@@ -388,7 +1094,31 @@
     "text": "Knitted garment that is lower",
     "enumeration": "6"
    },
-   "solution": "JERSEY"
+   "solution": "JERSEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Knitted garment",
+      "at": 0,
+      "meaning": "a woollen pullover"
+     },
+     {
+      "text": "lower",
+      "at": 24,
+      "meaning": "said like 'mower': an animal that lows, or moos"
+     }
+    ],
+    "explanation": {
+     "surface": "A woollen top hangs further down than it should.",
+     "walkthrough": "'Lower' looks like a comparative; it is an animal that lows, a breed of dairy cow.",
+     "definitionFit": "A woollen pullover, and also a breed of dairy cow, which makes the sound called lowing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lower"
+    }
+   }
   },
   {
    "number": 22,
@@ -402,7 +1132,29 @@
     "text": "Borderline teams?",
     "enumeration": "5"
    },
-   "solution": "SIDES"
+   "solution": "SIDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Borderline",
+      "at": 0,
+      "meaning": "the edges of a shape or a field; one border here stands for several edges"
+     },
+     {
+      "text": "teams",
+      "at": 11,
+      "meaning": "groups playing against each other in a match"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Borderline' looks like an adjective for teams that barely qualify; it is a noun for edges.",
+     "definitionFit": "The edges form the border of a figure, and opposing teams in a match go by the same word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Borderline"
+    }
+   }
   },
   {
    "number": 23,
@@ -416,7 +1168,44 @@
     "text": "Tot Id order — the same again",
     "enumeration": "5"
    },
-   "solution": "DITTO"
+   "solution": "DITTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the same again",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "order",
+       "at": 7,
+       "note": "to order things is to arrange them, so the letters are put into a sequence"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tot",
+       "at": 0
+      },
+      {
+       "words": "Id",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinker at the bar asks for another measure of the same spirit.",
+     "walkthrough": "'Order' suggests a drink at the bar ('I'd', a 'tot' of rum); it rearranges TOT ID.",
+     "definitionFit": "The word, or its mark in a list, saves repeating what was just said."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 24,
@@ -430,7 +1219,30 @@
     "text": "Sort of concert at the front",
     "enumeration": "9"
    },
-   "solution": "PROMENADE"
+   "solution": "PROMENADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of concert",
+      "at": 0,
+      "meaning": "one where part of the audience stands, as at the BBC's summer season in London's Albert Hall"
+     },
+     {
+      "text": "at the front",
+      "at": 16,
+      "meaning": "the paved walk found along a British seafront"
+     }
+    ],
+    "explanation": {
+     "surface": "Troops on the battle line are being entertained with music.",
+     "walkthrough": "'The front' suggests a war zone; it is the seafront of a British resort. The concerts are the London Proms.",
+     "definitionFit": "The London Proms are concerts with standing listeners, and a resort's seafront has a paved walk with the same name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "front"
+    }
+   }
   },
   {
    "number": 25,
@@ -444,7 +1256,43 @@
     "text": "Study of stray moon, off course?",
     "enumeration": "9"
    },
-   "solution": "ASTRONOMY"
+   "solution": "ASTRONOMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Study",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "off course",
+       "at": 21,
+       "note": "something off course has left its proper path, so the letters stray from their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stray",
+       "at": 9
+      },
+      {
+       "words": "moon",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Scientists are researching a moon that has wandered from its orbit.",
+     "walkthrough": "The whole clue hints at the subject, though only 'Study' defines it. 'Off course' rearranges STRAY MOON.",
+     "definitionFit": "It is a branch of science, the field of research into stars, planets and moons."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -458,7 +1306,45 @@
     "text": "Effortless work in great river",
     "enumeration": "5"
    },
-   "solution": "INDUS"
+   "solution": "INDUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "great river",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Effortless",
+       "at": 0,
+       "note": "read as 'effort-less': a word for an effort is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "work",
+       "at": 11,
+       "gives": "INDUSTRY",
+       "note": "industry is work, or hard work in general"
+      },
+      {
+       "gives": "TRY"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finds it easy to labour in a large waterway.",
+     "walkthrough": "'Effortless' splits as effort-less: an effort is a TRY, and INDUSTRY loses it.",
+     "definitionFit": "It is one of Asia's longest waterways, flowing from Tibet through Pakistan to the Arabian Sea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Effortless"
+    }
+   }
   },
   {
    "number": 27,
@@ -472,7 +1358,48 @@
     "text": "See 'em embracing young horse — Black Bess, for instance…",
     "enumeration": "6"
    },
-   "solution": "EPONYM"
+   "solution": "EPONYM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Black Bess, for instance",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embracing",
+       "at": 8,
+       "note": "to embrace is to put your arms round, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "'em",
+       "at": 4,
+       "gives": "EM",
+       "note": "the shortened 'them' as printed, without its apostrophe"
+      },
+      {
+       "words": "young horse",
+       "at": 18,
+       "gives": "PONY",
+       "note": "a pony is a small horse, loosely taken as a young one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are hugging a foal, which is like the highwayman Dick Turpin's mare.",
+     "walkthrough": "Black Bess, the mare of the English highwayman Dick Turpin, seems to be there as a horse; it is the name that counts.",
+     "definitionFit": "Dick Turpin's mare gave its name to a Victorian serial and to English pubs, so it is a name-giver."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bess"
+    }
+   }
   },
   {
    "number": 28,
@@ -486,7 +1413,67 @@
     "text": ". first at Bath, horse in early being worthless",
     "enumeration": "8"
    },
-   "solution": "BEGGARLY"
+   "solution": "BEGGARLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "worthless",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first at",
+         "at": 2,
+         "note": "this points to what comes at the start of a word, its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Bath",
+         "at": 11
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 23,
+         "note": "one piece is placed inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "early",
+         "at": 26
+        },
+        {
+         "words": "horse",
+         "at": 17,
+         "gives": "GG",
+         "note": "gee-gee is a British child's word for a horse, written GG"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A horse that won at Bath races arrives early and turns out to be no good.",
+     "walkthrough": "The English city of Bath has a racecourse, so 'first at Bath' suggests a winning horse; 'first at' only picks an opening letter, and 'in' is a container signal.",
+     "definitionFit": "Both can mean miserably poor or mean, as in a contemptibly small sum."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "first"
+    }
+   }
   }
  ]
 }
