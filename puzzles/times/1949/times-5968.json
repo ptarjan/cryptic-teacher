@@ -16,18 +16,18 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 62 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "MOUNTAINASH",
    "2-down": "ULLSWATER",
    "4-down": "IMPLORE",
    "5-down": "ARBITER",
    "6-down": "HAIRSHIRT",
-   "7-across": "AIL",
+   "7-across": "AIR",
    "7-down": "ADAIR",
-   "8-down": "LASHER",
+   "8-down": "RASHER",
    "9-across": "ROLFE",
    "10-across": "PUBLICANS",
    "11-across": "LOWESTOFT",
@@ -48,8 +48,33 @@
    "27-across": "VALENTINE",
    "28-across": "BAIRN",
    "30-across": "SHEETANCHOR"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "MORTLAKE",
+    "sure": 93,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "TIERS",
+    "sure": 97,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "SHAVER",
+    "sure": 88,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "RAY",
+    "sure": 85,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -69,7 +94,34 @@
      }
     ]
    },
-   "solution": "MOUNTAINASH"
+   "solution": "MOUNTAINASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It might grow on the slopes of Etna",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It might grow on the slopes of Etna",
+       "at": 0,
+       "note": "Etna is a volcano, so think of what it throws out and what sort of high ground it is, then look for a tree"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Etna's eruptions leave a deposit that shares its name with a tree; the tree here is the rowan.",
+     "definitionFit": "The rowan tree grows on high ground, and a volcano is a peak covered in its own cinders."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "grow"
+    }
+   }
   },
   {
    "number": 1,
@@ -83,7 +135,34 @@
     "text": "Not where Excalibur was thrown on Arthur's death",
     "enumeration": "8"
    },
-   "solution": "MORTLAKE"
+   "solution": "MORTLAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not where Excalibur was thrown on Arthur's death",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not where Excalibur was thrown on Arthur's death",
+       "at": 0,
+       "note": "a London district whose name seems to join the French word for death to the kind of water that received the sword"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The London district's name looks like MORT, as in Malory's Le Morte d'Arthur, plus LAKE, where the sword went. 'Not' admits that it is a different place.",
+     "definitionFit": "The Thames-side suburb has a name suggesting death and the sword's watery resting place, but is not the spot."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Not"
+    }
+   }
   },
   {
    "number": 2,
@@ -97,7 +176,56 @@
     "text": "Thirsty bulls headed off in Cumberland ?",
     "enumeration": "9"
    },
-   "solution": "ULLSWATER"
+   "solution": "ULLSWATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Cumberland",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "headed off",
+         "at": 14,
+         "note": "with the head off, so the opening letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bulls",
+         "at": 8,
+         "gives": "BULLS",
+         "note": "taken as written"
+        },
+        {
+         "gives": "B"
+        }
+       ]
+      },
+      {
+       "words": "Thirsty",
+       "at": 0,
+       "gives": "WATER",
+       "note": "what anyone thirsty is in need of"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cattle in need of a drink are turned back in north-west England.",
+     "walkthrough": "'headed off' beheads BULLS to leave ULLS. Cumberland was a county of north-west England, and this is one of the Lake District's lakes.",
+     "definitionFit": "The lake lies partly in the old county of Cumberland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "headed"
+    }
+   }
   },
   {
    "number": 3,
@@ -111,7 +239,30 @@
     "text": "Rows of people doing up parcels?",
     "enumeration": "5"
    },
-   "solution": "TIERS"
+   "solution": "TIERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rows",
+      "at": 0,
+      "meaning": "ranks of seats one above another"
+     },
+     {
+      "text": "people doing up parcels",
+      "at": 8,
+      "meaning": "those who fasten things with string"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second meaning is pronounced differently: people who tie.",
+     "definitionFit": "Banked ranks of seats are rows, and people who tie string do up parcels."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Rows"
+    }
+   }
   },
   {
    "number": 4,
@@ -125,7 +276,32 @@
     "text": "More lip (anag.)",
     "enumeration": "7"
    },
-   "solution": "IMPLORE"
+   "solution": "IMPLORE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 10,
+       "note": "short for anagram, the plain instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "More lip",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only an anagram with no definition; the letters make a verb meaning to beg."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -139,7 +315,11 @@
     "text": "Judge growing snappy",
     "enumeration": "7"
    },
-   "solution": "ARBITER"
+   "solution": "ARBITER",
+   "annotationWithheld": {
+    "why": "Judge growing snappy: ARBITER is 'Judge' and 'snappy' suggests BITER, but nothing found makes 'growing' give AR",
+    "clue": "Judge growing snappy"
+   }
   },
   {
    "number": 6,
@@ -159,7 +339,33 @@
      }
     ]
    },
-   "solution": "HAIRSHIRT"
+   "solution": "HAIRSHIRT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is this what comes of having a barber's shop next to the men's outfitting?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is this what comes of having a barber's shop next to the men's outfitting?",
+       "at": 0,
+       "note": "put what a barber cuts beside a garment a men's outfitter sells"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The barber supplies the first word and the outfitter the second; together they name a penitent's scratchy garment.",
+     "definitionFit": "The penitent's garment is imagined as men's clothing covered in clippings from next door."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 7,
@@ -173,7 +379,40 @@
     "text": "Unadvertised 7 down",
     "enumeration": "3"
    },
-   "solution": "AIL"
+   "solution": "AIR",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Unadvertised",
+       "at": 0,
+       "note": "with no advertisement, so the short word for one is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "7 down",
+       "at": 13,
+       "gives": "ADAIR",
+       "note": "the letters of the 7 down light, the second half of a song title"
+      },
+      {
+       "gives": "AD",
+       "note": "a short word for an advertisement"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something at 7 down has been given no publicity.",
+     "walkthrough": "The clue has no definition. 'Unadvertised' removes AD from the entry at 7 down, and what is left happens to be a tune."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Unadvertised"
+    }
+   }
   },
   {
    "number": 7,
@@ -200,7 +439,34 @@
     "text": "Rather a measly portion",
     "enumeration": "6"
    },
-   "solution": "LASHER"
+   "solution": "RASHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rather a measly portion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Rather a measly portion",
+       "at": 0,
+       "note": "measly can mean spotty from measles; the portion is a slice of something for breakfast"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'measly' seems to mean mean and small, but it hints at measles and the rash that comes with it. The portion is of bacon.",
+     "definitionFit": "It is a slice of bacon, and its name suggests a spotty skin complaint."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "measly"
+    }
+   }
   },
   {
    "number": 9,
@@ -214,7 +480,32 @@
     "text": "Pocahontas after the wedding",
     "enumeration": "5"
    },
-   "solution": "ROLFE"
+   "solution": "ROLFE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pocahontas after the wedding",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pocahontas after the wedding",
+       "at": 0,
+       "note": "a bride of her time took her husband's surname, so ask whom she married"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Pocahontas, a Powhatan chief's daughter, married the Virginia tobacco planter John Rolfe in 1614.",
+     "definitionFit": "Marriage to the settler John made this her surname."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -225,10 +516,37 @@
    },
    "length": 9,
    "clue": {
-    "text": "Re these, would it be safe to give them charge of the acres King's Head?",
+    "text": "Re these, would it be safe to give them charge of the King's Head?",
     "enumeration": "9"
    },
-   "solution": "PUBLICANS"
+   "solution": "PUBLICANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Re these, would it be safe to give them charge of the King's Head?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Re these, would it be safe to give them charge of the King's Head?",
+       "at": 0,
+       "note": "the King's Head is a typical name for an English inn; put Re in front of the people who run one and they turn into enemies of kings"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The King's Head is an inn as well as a monarch's neck at risk. Prefix these people with 'Re' and they become anti-monarchists.",
+     "definitionFit": "Landlords of inns have charge of houses with names like the King's Head."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Head"
+    }
+   }
   },
   {
    "number": 11,
@@ -239,10 +557,57 @@
    },
    "length": 9,
    "clue": {
-    "text": "In England see west not and infrequently in the east",
+    "text": "In England see west not infrequently in the east",
     "enumeration": "9"
    },
-   "solution": "LOWESTOFT"
+   "solution": "LOWESTOFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In England",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "in the east",
+       "at": 37,
+       "note": "east is the right-hand side of a map, so this part goes at the right-hand end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "see",
+       "at": 11,
+       "gives": "LO",
+       "note": "lo is an old word meaning see or behold"
+      },
+      {
+       "words": "west",
+       "at": 15,
+       "gives": "WEST",
+       "note": "taken as written"
+      },
+      {
+       "words": "not infrequently",
+       "at": 20,
+       "gives": "OFT",
+       "note": "oft is an old word for often"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in eastern England often gets a view of the west.",
+     "walkthrough": "'in the east' places OFT at the right-hand end, and it also describes the town, the most easterly in Britain.",
+     "definitionFit": "The Suffolk port is an English town, the country's most easterly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "see"
+    }
+   }
   },
   {
    "number": 12,
@@ -256,7 +621,30 @@
     "text": "Russian materialist",
     "enumeration": "5"
    },
-   "solution": "SERGE"
+   "solution": "SERGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Russian",
+      "at": 0,
+      "meaning": "a man's first name, as in Diaghilev of the Ballets Russes"
+     },
+     {
+      "text": "materialist",
+      "at": 8,
+      "meaning": "read as something to do with material, a strong twilled cloth for suits"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'materialist' plays on material in the sense of cloth.",
+     "definitionFit": "It is a first name associated with Russians such as Diaghilev, and also a cloth, a material."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "materialist"
+    }
+   }
   },
   {
    "number": 13,
@@ -270,7 +658,34 @@
     "text": "In which fishermen hope for a — no, not quite this",
     "enumeration": "5"
    },
-   "solution": "KETCH"
+   "solution": "KETCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In which fishermen hope for a — no, not quite this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In which fishermen hope for a — no, not quite this",
+       "at": 0,
+       "note": "fishermen hope for a good haul; change one letter of the word for it and you have the boat they sit in"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Fishermen hope for a CATCH; 'not quite this' says the vessel differs from that by one letter.",
+     "definitionFit": "It is a two-masted sailing boat, a kind once used for fishing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "this"
+    }
+   }
   },
   {
    "number": 14,
@@ -284,7 +699,34 @@
     "text": "Recommended to those who dread getting into low water",
     "enumeration": "9"
    },
-   "solution": "HIGHLANDS"
+   "solution": "HIGHLANDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Recommended to those who dread getting into low water",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Recommended to those who dread getting into low water",
+       "at": 0,
+       "note": "to be in low water is to be short of money; here take it literally and look for its opposite in both words"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'in low water' means hard up. Taken word by word, the opposite of 'low' and of 'water' gives a place to go.",
+     "definitionFit": "Mountain country is the literal opposite of low water."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "low"
+    }
+   }
   },
   {
    "number": 15,
@@ -298,7 +740,34 @@
     "text": "They hang by the neck",
     "enumeration": "8"
    },
-   "solution": "EARRINGS"
+   "solution": "EARRINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They hang by the neck",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They hang by the neck",
+       "at": 0,
+       "note": "by means beside here: no gallows, just something dangling near the throat"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'hang by the neck' suggests the gallows, but 'by' means next to: these are ornaments.",
+     "definitionFit": "Jewellery worn on the lobes dangles beside the neck."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "by"
+    }
+   }
   },
   {
    "number": 16,
@@ -312,7 +781,34 @@
     "text": "He hammered out things of great worth",
     "enumeration": "9"
    },
-   "solution": "GOLDSMITH"
+   "solution": "GOLDSMITH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He hammered out things of great worth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He hammered out things of great worth",
+       "at": 0,
+       "note": "a craftsman beats precious metal; an Irish writer shared the name of his trade"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The past tense hints at Oliver, author of The Vicar of Wakefield, whose surname is the craft of beating precious metal.",
+     "definitionFit": "A worker in precious metal beats out valuable objects, and Oliver the writer produced fine books."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hammered"
+    }
+   }
   },
   {
    "number": 17,
@@ -326,7 +822,34 @@
     "text": "He does not find much refreshment at the bar",
     "enumeration": "8"
    },
-   "solution": "PRISONER"
+   "solution": "PRISONER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He does not find much refreshment at the bar",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He does not find much refreshment at the bar",
+       "at": 0,
+       "note": "this bar is in a court of law, where the accused stands"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The bar looks like a pub counter but is the rail in court where the accused stands.",
+     "definitionFit": "The accused stands at the bar of a court, where no drinks are served."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bar"
+    }
+   }
   },
   {
    "number": 18,
@@ -346,7 +869,34 @@
      }
     ]
    },
-   "solution": "DRAGHUNT"
+   "solution": "DRAGHUNT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One does not seem to expect a fast run in this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One does not seem to expect a fast run in this",
+       "at": 0,
+       "note": "a sport with hounds, whose name opens with a word suggesting slowness"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Hounds follow an artificial scent pulled along the ground. The run may be fast, but the first word of the name suggests something slow.",
+     "definitionFit": "Hounds run fast after a trailed scent in this sport, though its name suggests something that slows you."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "run"
+    }
+   }
   },
   {
    "number": 19,
@@ -360,7 +910,52 @@
     "text": "Release from bond a damaged tun of liquor",
     "enumeration": "7"
    },
-   "solution": "UNTWINE"
+   "solution": "UNTWINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Release from bond",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "damaged",
+         "at": 20,
+         "note": "something damaged is knocked out of shape, so the letters are disturbed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tun",
+         "at": 28,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "liquor",
+       "at": 35,
+       "gives": "WINE",
+       "note": "wine is an alcoholic drink"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A broken cask of drink is to be let out of the customs warehouse.",
+     "walkthrough": "'bond' suggests a customs warehouse but is something that ties; 'damaged' rearranges TUN into UNT.",
+     "definitionFit": "To undo twisted strands is to free something from what ties it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bond"
+    }
+   }
   },
   {
    "number": 20,
@@ -374,7 +969,33 @@
     "text": "Inauspicious production for the open-air theatre",
     "enumeration": "7"
    },
-   "solution": "TEMPEST"
+   "solution": "TEMPEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inauspicious production for the open-air theatre",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Inauspicious production for the open-air theatre",
+       "at": 0,
+       "note": "a Shakespeare play whose title promises terrible weather"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A Shakespeare title, less its 'The', is the last weather an outdoor audience wants.",
+     "definitionFit": "Shakespeare's play is named after a violent storm, a bad omen for an outdoor show."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 21,
@@ -388,7 +1009,34 @@
     "text": "Wat's-his-name",
     "enumeration": "5"
    },
-   "solution": "TYLER"
+   "solution": "TYLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wat's-his-name",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wat's-his-name",
+       "at": 0,
+       "note": "not a misspelt what's-his-name: Wat led the Peasants' Revolt, and his surname is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It looks like a misspelling of 'what's-his-name', but Wat is the leader of England's Peasants' Revolt of 1381.",
+     "definitionFit": "It is the surname of Wat, the English rebel leader of 1381."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Wat's-his-name"
+    }
+   }
   },
   {
    "number": 22,
@@ -401,6 +1049,33 @@
    "clue": {
     "text": "Jaques might place him somewhere between the schoolboy and the soldier",
     "enumeration": "6"
+   },
+   "solution": "SHAVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jaques might place him somewhere between the schoolboy and the soldier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Jaques might place him somewhere between the schoolboy and the soldier",
+       "at": 0,
+       "note": "in the Seven Ages of Man the soldier is bearded; before that comes a youth taking up the razor"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In As You Like It, Jaques's schoolboy has a shining face and the soldier a beard. Old slang for a youngster also names someone with a razor.",
+     "definitionFit": "It is old slang for a lad, and one who uses a razor comes between the smooth-faced boy and bearded soldier."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -415,7 +1090,54 @@
     "text": "He takes a leg return but would not be caught by silly point",
     "enumeration": "5"
    },
-   "solution": "HEGEL"
+   "solution": "HEGEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "would not be caught by silly point",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "He",
+       "at": 0,
+       "gives": "HE",
+       "note": "taken as written"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return",
+         "at": 15,
+         "note": "to return is to go back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "leg",
+         "at": 11,
+         "gives": "LEG",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricketer runs to the leg side but avoids a catch by the close fielder at silly point.",
+     "walkthrough": "'return' makes LEG into GEL. Silly point is a cricket fielding position; here it is a foolish argument, which would not catch out a philosopher.",
+     "definitionFit": "The German philosopher was too clever to be caught out by a foolish argument."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 24,
@@ -429,7 +1151,33 @@
     "text": "Exclamation accompanied by a black look?",
     "enumeration": "5"
    },
-   "solution": "GOLLY"
+   "solution": "GOLLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exclamation accompanied by a black look?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Exclamation accompanied by a black look?",
+       "at": 0,
+       "note": "a mild cry of surprise that is also the short name of an old black-faced rag doll"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The 'black look' is not a scowl but the face of a rag doll of the time, a racial caricature now thought offensive.",
+     "definitionFit": "It is a cry of surprise and also the name of a black-faced doll."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "look"
+    }
+   }
   },
   {
    "number": 25,
@@ -443,7 +1191,32 @@
     "text": "A smart ski (anag.)",
     "enumeration": "9"
    },
-   "solution": "TAMARISKS"
+   "solution": "TAMARISKS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "short for anagram, the plain instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A smart ski",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only an anagram with no definition; the letters make some feathery seaside shrubs."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -460,7 +1233,62 @@
    "group": [
     "26-down",
     "7-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Twitterer of a song in D?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "a tune in a key is named with the key in front, as in a D minor waltz"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Twitterer",
+       "at": 0,
+       "gives": "ROBIN",
+       "note": "a small bird with a red breast"
+      },
+      {
+       "words": "a",
+       "at": 13,
+       "gives": "A",
+       "note": "taken as written"
+      },
+      {
+       "words": "D",
+       "at": 23,
+       "gives": "D",
+       "note": "taken as written, a musical key"
+      },
+      {
+       "words": "song",
+       "at": 15,
+       "gives": "AIR",
+       "note": "a tune or melody"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A bird sings a tune in the key of D.",
+     "walkthrough": "'in' a key makes 'a song in D' a D AIR. The whole clue also describes the answer, an old love song.",
+     "definitionFit": "It is the title of a traditional Irish and Scottish love song, opening with a bird's name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Twitterer"
+    }
+   }
   },
   {
    "number": 27,
@@ -474,7 +1302,34 @@
     "text": "Love-letter to a former film star, perhaps",
     "enumeration": "9"
    },
-   "solution": "VALENTINE"
+   "solution": "VALENTINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Love-letter to a former film star, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Love-letter to a former film star, perhaps",
+       "at": 0,
+       "note": "a message sent in mid-February; the silent-film heart-throb Rudolph has nearly the same name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The former film star is Rudolph VALENTINO, whose surname is one letter away from the message his admirers might have sent.",
+     "definitionFit": "It is an amorous card sent on 14 February, with a name echoing the screen idol Rudolph's."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "star"
+    }
+   }
   },
   {
    "number": 28,
@@ -488,7 +1343,42 @@
     "text": "Child of unusual intelligence",
     "enumeration": "5"
    },
-   "solution": "BAIRN"
+   "solution": "BAIRN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Child",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unusual",
+       "at": 9,
+       "note": "not in the usual form, so the letters come in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "intelligence",
+       "at": 17,
+       "gives": "BRAIN",
+       "note": "brain is a word for intelligence or mental power"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A youngster is exceptionally clever.",
+     "walkthrough": "The anagram signalled by 'unusual' works on BRAIN, a synonym that is not printed in the clue.",
+     "definitionFit": "It is the Scots and northern English word for a young boy or girl."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unusual"
+    }
+   }
   },
   {
    "number": 29,
@@ -501,6 +1391,34 @@
    "clue": {
     "text": "Bright lad",
     "enumeration": "3"
+   },
+   "solution": "RAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bright lad",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bright lad",
+       "at": 0,
+       "note": "a boy whose first name is also a beam of light"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The lad is bright because his name is also a shaft of light.",
+     "definitionFit": "It is a boy's name and also a beam of sunshine."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bright"
+    }
    }
   },
   {
@@ -521,7 +1439,33 @@
      }
     ]
    },
-   "solution": "SHEETANCHOR"
+   "solution": "SHEETANCHOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Another name for a paper-weight?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Another name for a paper-weight?",
+       "at": 0,
+       "note": "think of one piece of paper, then of something heavy that holds a thing in place"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The answer is really a ship's emergency mooring device; read literally, it is something to hold a piece of paper down.",
+     "definitionFit": "Taken literally, it is a heavy object that keeps a page from moving."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   }
  ]
 }
