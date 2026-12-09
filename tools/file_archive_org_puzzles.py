@@ -41624,8 +41624,13 @@ def drops_orphans(was, now, others):
     toks = lambda t: [m.group().lower() for m in CLUE_TOKEN.finditer(BROKEN_NOTE.sub(" ", CLUE_NOTE.sub(" ", t or "")))]
     old, new = toks(was), toks(now)
     kept = set(new).union(*[content_words(t) for t in others.values()])
+    ops = SequenceMatcher(None, old, new, autojunk=False).get_opcodes()
+    # HALVES_DROPPED: the two halves of a word another clue holds whole ("war-" / "ren" and its "warren") are not lost.
+    words = {w for t in others.values() for w in toks(t)}
+    gone = [w for op, i0, i1, _, _ in ops if op == "delete" for w in old[i0:i1]]
+    kept |= {x for a, b in zip(gone, gone[1:]) if a + b in words for x in (a, b)}
     return any(op == "delete" and any(w not in kept for w in content_words(" ".join(old[i0:i1])))
-               for op, i0, i1, _, _ in SequenceMatcher(None, old, new, autojunk=False).get_opcodes())
+               for op, i0, i1, _, _ in ops)
 
 
 def foreign_count(text, cells):
