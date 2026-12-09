@@ -15,8 +15,86 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "28 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "3-down": {
+    "answer": "YOUNEVERCANTELL",
+    "sure": 99,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "ROOTEDTOTHESPOT",
+    "sure": 99,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "PRISONER",
+    "sure": 99,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "THEISM",
+    "sure": 96,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "CAPTIVEAUDIENCE",
+    "sure": 99,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "POP",
+    "sure": 99,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "FOPPERY",
+    "sure": 96,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "PAYCORPS",
+    "sure": 97,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "INK",
+    "sure": 98,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "CAMBER",
+    "sure": 98,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "ELIXIR",
+    "sure": 98,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "HITOUT",
+    "sure": 95,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "INSOMNIA",
+    "sure": 99,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "DISPEL",
+    "sure": 92,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +107,53 @@
    "clue": {
     "text": "Cunningly catches up with a rival of Athens",
     "enumeration": "6"
+   },
+   "solution": "SPARTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rival of Athens",
+      "at": 28,
+      "note": "another powerful city-state of ancient Greece"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 18,
+         "note": "in a down entry, up means reading towards the top, so backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Cunningly catches",
+         "at": 0,
+         "gives": "TRAPS",
+         "note": "to catch by cunning is what a hunter does: traps"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 26,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone slyly draws level with a competitor from the Greek capital.",
+     "walkthrough": "'catches up' reads as one phrase meaning draws level, but 'up' is separate: it turns TRAPS into SPART.",
+     "definitionFit": "The two Greek city-states fought each other in the Peloponnesian War."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -42,6 +167,41 @@
    "clue": {
     "text": "A toast made with port is",
     "enumeration": "6"
+   },
+   "solution": "PROSIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A toast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "made with",
+       "at": 8,
+       "note": "something made with ingredients has them mixed into a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "port is",
+       "at": 18,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Glasses are raised, filled with fortified wine.",
+     "walkthrough": "'is' at the end looks like a verb left hanging, but it belongs with 'port' in the letters to be mixed by 'made with'.",
+     "definitionFit": "It is the German drinking salutation, Latin for 'may it do you good', said as glasses are raised."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "is"
+    }
    }
   },
   {
@@ -69,6 +229,33 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "YOUNEVERCANTELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When his captive prepared to split the apple maybe it was what Gessler thought Shaw wrote!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When his captive prepared to split the apple maybe it was what Gessler thought Shaw wrote!",
+       "at": 0,
+       "note": "the title of a Bernard Shaw play doubles as a remark addressed to the Swiss crossbowman, doubting that he will manage the shot"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Gessler was the tyrant who made William Tell shoot an apple off his son's head. Put a comma before the last word of Shaw's title and it becomes a taunt to Tell by name.",
+     "definitionFit": "Shaw's comedy of 1897 has this title, and with a comma it tells the archer he will always miss."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -82,6 +269,11 @@
    "clue": {
     "text": "South African cards dance in the Hungarian style",
     "enumeration": "7"
+   },
+   "solution": "CSARDAS",
+   "annotationWithheld": {
+    "why": "South African cards dance in the Hungarian style: SA + CARDS is an anagram of CSARDAS, but 'dance' is the only anagram indicator and is also the definition's noun, so one word does two jobs",
+    "clue": "South African cards dance in the Hungarian style"
    }
   },
   {
@@ -109,6 +301,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ROOTEDTOTHESPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fearfully attached to the soil?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fearfully attached to the soil?",
+       "at": 0,
+       "note": "a phrase for someone too frightened to move, taken as if they were a plant in the ground"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Attached to the soil' suggests a farmer who loves the land, but the attachment is a plant's, and 'Fearfully' is literal: frozen with fright.",
+     "definitionFit": "Someone paralysed by fright cannot move, as if planted where they stand."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "attached"
+    }
    }
   },
   {
@@ -120,8 +340,51 @@
    },
    "length": 8,
    "clue": {
-    "text": "Beastly doctor interrupted by tough guys of 'violent character",
+    "text": "Beastly doctor interrupted by tough guys of violent character",
     "enumeration": "8"
+   },
+   "solution": "VEHEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of violent character",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "interrupted by",
+       "at": 15,
+       "note": "something interrupted is broken into, so another piece cuts into it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Beastly doctor",
+       "at": 0,
+       "gives": "VET",
+       "note": "a doctor for beasts is a vet"
+      },
+      {
+       "words": "tough guys",
+       "at": 30,
+       "gives": "HEMEN",
+       "note": "he-men are tough, very masculine guys"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nasty physician is disturbed at work by brutal thugs.",
+     "walkthrough": "'Beastly' seems to insult the doctor, but it means 'of beasts': an animal doctor.",
+     "definitionFit": "It describes intense force of feeling, and originally of action, as in a fierce protest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Beastly"
+    }
    }
   },
   {
@@ -135,6 +398,44 @@
    "clue": {
     "text": "Mediterranean islander-he's quite capable, we hear!",
     "enumeration": "8"
+   },
+   "solution": "CORSICAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mediterranean islander",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CORSICAN",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 43,
+       "note": "what we hear is taken by its sound rather than its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "he's quite capable",
+       "at": 23,
+       "gives": "COURSEHECAN",
+       "note": "a casual way to say so is \"'course he can\", with the H dropped"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Word reaches us of a competent fellow from Malta or Crete.",
+     "walkthrough": "'we hear' sounds like gossip, but asks for a sound: \"'course 'e can\", with a dropped H, as a casual reply about his ability.",
+     "definitionFit": "Napoleon's birthplace is a French island in that sea, and this is the name for its people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hear"
+    }
    }
   },
   {
@@ -148,6 +449,48 @@
    "clue": {
     "text": "Forged promissory note held by a London football club",
     "enumeration": "8"
+   },
+   "solution": "SPURIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Forged",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "held by",
+       "at": 23,
+       "note": "what is held is gripped on both sides, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a London football club",
+       "at": 31,
+       "gives": "SPURS",
+       "note": "Spurs is the nickname of Tottenham Hotspur"
+      },
+      {
+       "words": "promissory note",
+       "at": 7,
+       "gives": "IOU",
+       "note": "a written promise to pay is an IOU"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A football club in the capital has a fake financial document.",
+     "walkthrough": "'Forged' seems to describe the note, but it stands alone as the definition. Spurs is the everyday name of Tottenham Hotspur, the north London team.",
+     "definitionFit": "Something counterfeit is not genuine, as with a false document or claim."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Forged"
+    }
    }
   },
   {
@@ -161,6 +504,60 @@
    "clue": {
     "text": "Reactionary tyrant about to leave a New World state",
     "enumeration": "6"
+   },
+   "solution": "OREGON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a New World state",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 19,
+       "note": "about can mean around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Reactionary",
+         "at": 0,
+         "note": "a reactionary wants to go backwards, so the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tyrant",
+         "at": 12,
+         "gives": "NERO",
+         "note": "Nero was a tyrannical Roman emperor"
+        }
+       ]
+      },
+      {
+       "words": "to leave",
+       "at": 25,
+       "gives": "GO",
+       "note": "to leave is to go"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A right-wing dictator is on the point of fleeing his American country.",
+     "walkthrough": "'about to' reads as 'on the point of', but the words split: 'about' is the container. 'Reactionary' turns NERO into OREN.",
+     "definitionFit": "It is one of the United States, on the Pacific coast of America."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -174,6 +571,41 @@
    "clue": {
     "text": "A jollification that spells trouble",
     "enumeration": "3"
+   },
+   "solution": "ADO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "trouble",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "words": "jollification",
+       "at": 2,
+       "gives": "DO",
+       "note": "a do is a party, in British slang"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A party looks certain to end badly.",
+     "walkthrough": "'spells trouble' is the idiom for 'means trouble is coming', but here the first two words literally spell it. A 'do' is British slang for a party.",
+     "definitionFit": "It means fuss or bother, as in Shakespeare's 'Much ... About Nothing'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spells"
+    }
    }
   },
   {
@@ -187,6 +619,34 @@
    "clue": {
     "text": "It's presumably not from choice he's become a cellist!",
     "enumeration": "8"
+   },
+   "solution": "PRISONER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's presumably not from choice he's become a cellist!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's presumably not from choice he's become a cellist!",
+       "at": 0,
+       "note": "a cellist is read here as someone who lives in a cell, and unwillingly"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A cellist plays the cello, but here the word is taken apart: someone whose place is a cell, and who did not choose it.",
+     "definitionFit": "Someone locked in a jail cell is there against their will."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cellist"
+    }
    }
   },
   {
@@ -200,6 +660,34 @@
    "clue": {
     "text": "Religion of those who are addicted to pot?",
     "enumeration": "6"
+   },
+   "solution": "THEISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Religion of those who are addicted to pot?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Religion of those who are addicted to pot?",
+       "at": 0,
+       "note": "a belief in God shares its spelling with a medical word for drinking too much tea, so the pot is a teapot"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'pot' suggests cannabis, but it is a teapot: an old medical word for tea addiction is spelt the same as the word for belief in God.",
+     "definitionFit": "Belief in a god is one meaning; the other, from the Latin name for tea, is illness from drinking too much of it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pot"
+    }
    }
   },
   {
@@ -219,6 +707,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CAPTIVEAUDIENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Enthralled listeners?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Enthralled listeners?",
+       "at": 0,
+       "note": "a thrall is a slave, so enthralled can mean imprisoned as well as fascinated"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Enthralled' means fascinated, but literally made a thrall, or slave: these listeners cannot leave.",
+     "definitionFit": "The stock phrase is for people who have to hear a speaker because they cannot get away."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Enthralled"
+    }
    }
   },
   {
@@ -232,6 +748,30 @@
    "clue": {
     "text": "Dad goes like the weasel!",
     "enumeration": "3"
+   },
+   "solution": "POP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dad",
+      "at": 0,
+      "meaning": "an informal word for a father"
+     },
+     {
+      "text": "goes like the weasel!",
+      "at": 4,
+      "meaning": "what the weasel does in the nursery rhyme; the rhyme uses the plain verb with no S"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half points to a British nursery rhyme whose refrain says what the weasel does.",
+     "definitionFit": "It is a familiar word for a father, and the weasel's action in the rhyme's refrain '... goes the weasel'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "goes"
+    }
    }
   },
   {
@@ -245,6 +785,32 @@
    "clue": {
     "text": "Ridiculous affectation",
     "enumeration": "7"
+   },
+   "solution": "FOPPERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ridiculous affectation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ridiculous affectation",
+       "at": 0,
+       "note": "a straight description of the behaviour of a dandy, vain about clothes and manners"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: the clue simply describes a dandy's vanity.",
+     "definitionFit": "A fop is a man absurdly vain about dress and manners, and this is how he behaves."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -268,6 +834,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ONAVISIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Calling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "distress",
+       "at": 19,
+       "note": "distress is an upset state, so the letters are upset"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to Siva in",
+       "at": 8,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Hindu in trouble cries out to a god for help.",
+     "walkthrough": "'Calling to' looks like a prayer, but 'to' belongs with the letters that 'distress' upsets, and the calling is done at someone's door.",
+     "definitionFit": "To call on friends is to drop in and see them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Calling"
+    }
    }
   },
   {
@@ -279,7 +880,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "It's up to them to see that militancy doesn't 20 unrewarded",
+    "text": "It's up to them to see that militancy doesn't go unrewarded",
     "enumeration": "3,5",
     "separators": [
      {
@@ -287,6 +888,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PAYCORPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's up to them to see that militancy doesn't go unrewarded",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's up to them to see that militancy doesn't go unrewarded",
+       "at": 0,
+       "note": "militancy is read here as soldiering, and its reward is the wages"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'militancy' suggests strikers and protesters, but it is military service, and the British Army had a unit to hand out its wages.",
+     "definitionFit": "This unit of the British Army saw that soldiers received their wages."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "militancy"
+    }
    }
   },
   {
@@ -300,6 +929,47 @@
    "clue": {
     "text": "A way about in the normal course of events",
     "enumeration": "7"
+   },
+   "solution": "ROUTINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the normal course of events",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about can mean around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A way",
+       "at": 0,
+       "gives": "ROUTE",
+       "note": "a route is a way to travel"
+      },
+      {
+       "words": "in",
+       "at": 12,
+       "gives": "IN"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is usually some means of getting around.",
+     "walkthrough": "'in' looks like part of 'in the normal course of events', but it is the piece that goes inside, with 'about' as the container.",
+     "definitionFit": "Things done in the usual, regular order follow a set pattern."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -313,6 +983,34 @@
    "clue": {
     "text": "What one needs to write fluently",
     "enumeration": "3"
+   },
+   "solution": "INK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What one needs to write fluently",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What one needs to write fluently",
+       "at": 0,
+       "note": "fluently is taken in its literal sense, flowing like a liquid"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'fluently' suggests a writer's easy style, but it comes from the Latin for flowing: the need is for a liquid.",
+     "definitionFit": "A pen needs this fluid to flow onto the page."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fluently"
+    }
    }
   },
   {
@@ -326,6 +1024,52 @@
    "clue": {
     "text": "A dim sort of colour held in high regard",
     "enumeration": "7"
+   },
+   "solution": "ADMIRED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "held in high regard",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "sort of",
+         "at": 6,
+         "note": "to sort things is to put them in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A dim",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "colour",
+       "at": 14,
+       "gives": "RED",
+       "note": "red is a colour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dull shade is greatly valued.",
+     "walkthrough": "'sort of' sounds like 'a kind of', but 'sort' is the signal to reorder A DIM into ADMI.",
+     "definitionFit": "Someone held in high regard is looked up to and respected."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sort"
+    }
    }
   },
   {
@@ -345,6 +1089,51 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MARYLANDCHICKEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what it might buy at an American restaurant",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "gets confused",
+       "at": 8,
+       "note": "things that get confused are jumbled out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Marilyn",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "check",
+       "at": 27,
+       "note": "taken as written"
+      },
+      {
+       "words": "and",
+       "at": 33,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Marilyn Monroe muddles the bill and her order in a diner.",
+     "walkthrough": "'and' looks like a joining word, but its letters are needed for 'gets confused' to mix. 'it' in the definition is the check, American for a bill or cheque.",
+     "definitionFit": "It is a fried poultry dish named after an eastern US state, so a likely order there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "and"
+    }
    }
   },
   {
@@ -358,6 +1147,33 @@
    "clue": {
     "text": "The arch across the road?",
     "enumeration": "6"
+   },
+   "solution": "CAMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The arch across the road?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The arch across the road?",
+       "at": 0,
+       "note": "the arch is not a bridge overhead but the slight curve of the surface from side to side"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'arch' suggests a bridge over the traffic, but it is the gentle hump of the surface itself, made so that rain drains to the sides.",
+     "definitionFit": "A road surface is built slightly higher in the middle than at the edges, and this names that curve."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "arch"
+    }
    }
   },
   {
@@ -371,6 +1187,33 @@
    "clue": {
     "text": "Drink that was never found to give added vitality",
     "enumeration": "6"
+   },
+   "solution": "ELIXIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drink that was never found to give added vitality",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Drink that was never found to give added vitality",
+       "at": 0,
+       "note": "the drink is the potion that alchemists sought in vain, meant to prolong life"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'never found to give' reads like a failed test of a tonic, but the drink itself was never found: alchemists searched for it.",
+     "definitionFit": "Alchemists looked in vain for a potion that would prolong life for ever."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "found"
+    }
    }
   },
   {
@@ -390,6 +1233,29 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HITOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go for runs at cricket",
+      "at": 0,
+      "meaning": "a batter in cricket who plays aggressively, aiming to score fast"
+     },
+     {
+      "text": "lose a point at tennis?",
+      "at": 26,
+      "meaning": "to send the ball beyond the lines of the court"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The same stroke is bold in cricket, where the batter swings hard to score runs, and a mistake in tennis, where the ball lands past the line.",
+     "definitionFit": "A batter swinging hard to score does this; a tennis player who does it puts the ball over the line."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -403,6 +1269,34 @@
    "clue": {
     "text": "Reason for not being able to get off at night",
     "enumeration": "8"
+   },
+   "solution": "INSOMNIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reason for not being able to get off at night",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Reason for not being able to get off at night",
+       "at": 0,
+       "note": "to get off here means to fall asleep, not to leave a vehicle or a job"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'get off' suggests leaving a bus or a night shift, but in British speech to 'get off' at night is to fall asleep.",
+     "definitionFit": "This complaint keeps people awake, so they cannot drop off in bed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "off"
+    }
    }
   },
   {
@@ -416,6 +1310,52 @@
    "clue": {
     "text": "Incorrectly do right about turn?",
     "enumeration": "3"
+   },
+   "solution": "ERR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Incorrectly do",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turn",
+       "at": 27,
+       "note": "to turn is to face the other way, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "right",
+         "at": 15,
+         "gives": "R"
+        },
+        {
+         "words": "about",
+         "at": 21,
+         "gives": "RE",
+         "note": "re means about, concerning"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier on parade gets a drill movement wrong.",
+     "walkthrough": "'right about turn' is a drill command, but each word works alone: R and RE, then 'turn' reverses RRE. The definition puts its words in unusual order for 'do incorrectly'.",
+     "definitionFit": "To do a thing incorrectly is to make a mistake."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -427,8 +1367,32 @@
    },
    "length": 6,
    "clue": {
-    "text": "To eliminate gloom become dissipate",
+    "text": "To eliminate gloom become dissipated",
     "enumeration": "6"
+   },
+   "solution": "DISPEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To eliminate gloom",
+      "at": 0,
+      "meaning": "to drive dark feelings or darkness away"
+     },
+     {
+      "text": "become dissipated",
+      "at": 19,
+      "meaning": "to scatter and vanish, as mist does"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'dissipated' suggests a life of drink and debauchery as the cure for gloom, but here it just means scattered.",
+     "definitionFit": "One drives away gloom, doubts or fears; used without an object, it is to scatter and disappear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dissipated"
+    }
    }
   },
   {
@@ -442,6 +1406,40 @@
    "clue": {
     "text": "Mysterious assortment of coteries",
     "enumeration": "8"
+   },
+   "solution": "ESOTERIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mysterious",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "assortment of",
+       "at": 11,
+       "note": "an assortment is a mixture, so the letters are mixed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "coteries",
+       "at": 25,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A range of secretive little cliques.",
+     "definitionFit": "Knowledge understood only by a small inner circle seems obscure to everyone else."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "assortment"
+    }
    }
   }
  ]
