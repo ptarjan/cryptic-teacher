@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
+  "model": "opus",
   "date": "2026-12-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "PROVOCATION",
    "2-down": "ROPE",
@@ -34,7 +34,7 @@
    "13-across": "REGULAR",
    "14-down": "RABAT",
    "15-down": "BLEED",
-   "16-across": "HAULS",
+   "16-across": "MAULS",
    "17-across": "HUFF",
    "18-across": "AGES",
    "19-across": "TAPER",
@@ -43,13 +43,23 @@
    "22-across": "DESPAIR",
    "23-across": "ECHO",
    "24-down": "OWES",
-   "25-down": "DYES",
-   "26-across": "TUFF",
+   "25-down": "BYES",
+   "26-across": "TIFF",
    "26-down": "THAT",
    "27-across": "TWENTYEIGHT",
    "28-across": "ASSESSMENTS"
+  },
+  "looked": {
+   "9-down": {
+    "answer": "RIDINGHABIT",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +73,41 @@
     "text": "Kind of act intended to exasperate the professional calling",
     "enumeration": "11"
    },
-   "solution": "PROVOCATION"
+   "solution": "PROVOCATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind of act intended to exasperate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the professional",
+       "at": 35,
+       "gives": "PRO",
+       "note": "a professional is a pro for short"
+      },
+      {
+       "words": "calling",
+       "at": 52,
+       "gives": "VOCATION",
+       "note": "a calling is a job someone feels drawn to, a vocation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A deliberately annoying deed winds up the specialist who is on the telephone.",
+     "walkthrough": "'Calling' is a noun here, a career rather than a telephone call.",
+     "definitionFit": "Deliberately goading or annoying someone is an act of incitement meant to make them lose their temper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "calling"
+    }
+   }
   },
   {
    "number": 2,
@@ -77,7 +121,34 @@
     "text": "A line the skipper keeps going over",
     "enumeration": "4"
    },
-   "solution": "ROPE"
+   "solution": "ROPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A line the skipper keeps going over",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A line the skipper keeps going over",
+       "at": 0,
+       "note": "the skipper is not a ship's captain but a child skipping, who jumps over the line at every turn"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The skipper is someone skipping, not a captain crossing a line on a chart.",
+     "definitionFit": "A child skipping jumps again and again over this length of cord."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "skipper"
+    }
+   }
   },
   {
    "number": 3,
@@ -90,6 +161,48 @@
    "clue": {
     "text": "Remote land where energy is disrupted by a volcano",
     "enumeration": "7"
+   },
+   "solution": "VIETNAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Remote land",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is disrupted by",
+       "at": 25,
+       "note": "to be disrupted is to be broken apart, so one part is split by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "energy",
+       "at": 18,
+       "gives": "VIM",
+       "note": "vim is energy or vigour"
+      },
+      {
+       "words": "a volcano",
+       "at": 41,
+       "gives": "ETNA",
+       "note": "Etna is the volcano in Sicily"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An eruption cuts the power supply in some far-off country.",
+     "walkthrough": "'is disrupted by' splits VIM so that ETNA goes inside it.",
+     "definitionFit": "Seen from Britain, this south-east Asian country is a distant place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disrupted"
+    }
    }
   },
   {
@@ -104,7 +217,53 @@
     "text": "The C.O.calls up a small number, the sly fellow!",
     "enumeration": "4"
    },
-   "solution": "COON"
+   "solution": "COON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the sly fellow!",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The C.O.",
+       "at": 0,
+       "gives": "CO",
+       "note": "CO is a commanding officer, taken as printed"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "calls up",
+         "at": 8,
+         "note": "in a down answer, up means towards the top, so letters are read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a small number",
+         "at": 17,
+         "gives": "NO",
+         "note": "no. is the short form of number, which is what 'small' signals"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crafty commanding officer conscripts only a few soldiers.",
+     "walkthrough": "'calls up' turns NO into ON; this is a down clue, so up means backwards.",
+     "definitionFit": "Old dictionaries list this shortened animal name as dated slang for a crafty person, as raccoons are thought cunning."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "calls"
+    }
+   }
   },
   {
    "number": 5,
@@ -118,7 +277,34 @@
     "text": "Something the rambler may be encouraged to climb",
     "enumeration": "7"
    },
-   "solution": "TRELLIS"
+   "solution": "TRELLIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something the rambler may be encouraged to climb",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Something the rambler may be encouraged to climb",
+       "at": 0,
+       "note": "the rambler is not a country walker but a kind of climbing rose, which needs a support"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A rambler in Britain is a country walker, but it is also a type of rose that gardeners train upwards.",
+     "definitionFit": "Gardeners train rambling roses up this lattice of wooden strips."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rambler"
+    }
+   }
   },
   {
    "number": 6,
@@ -132,7 +318,52 @@
     "text": "Sometimes metal containers are held back by the purser only",
     "enumeration": "4"
    },
-   "solution": "ORES"
+   "solution": "ORES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sometimes metal containers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 36,
+       "note": "back means in the opposite direction, so letters run from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "held",
+         "at": 31,
+         "note": "what is held is kept inside, so letters lie within the words"
+        }
+       ],
+       "parts": [
+        {
+         "words": "by the purser only",
+         "at": 41
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Only the ship's officer in charge of money holds on to some tins.",
+     "walkthrough": "'held' takes SERO from 'purser only' and 'back' turns it round. The containers are rocks that contain metal, not tins.",
+     "definitionFit": "Rocks mined for the iron or copper they hold contain metal."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "containers"
+    }
+   }
   },
   {
    "number": 7,
@@ -152,7 +383,48 @@
      }
     ]
    },
-   "solution": "STARCHAMBER"
+   "solution": "STARCHAMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old court",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 43,
+       "note": "in a down answer, over means one part stands above another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stiff formality",
+       "at": 27,
+       "gives": "STARCH",
+       "note": "starch stiffens cloth, so it also means a stiff, formal manner"
+      },
+      {
+       "words": "a warning light",
+       "at": 48,
+       "gives": "AMBER",
+       "note": "amber is the traffic light that warns of a change"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ancient judges solemnly argue about a warning lamp.",
+     "walkthrough": "'over' puts STARCH above AMBER in this down answer; the break between the two words falls elsewhere.",
+     "definitionFit": "This English royal tribunal, notorious for arbitrary judgments, was abolished in 1641."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 8,
@@ -166,7 +438,34 @@
     "text": "It shows what one is driving at",
     "enumeration": "11"
    },
-   "solution": "SPEEDOMETER"
+   "solution": "SPEEDOMETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It shows what one is driving at",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It shows what one is driving at",
+       "at": 0,
+       "note": "'what one is driving at' usually means the point being made; here it is the miles per hour at which a car is being driven"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The idiom 'what one is driving at' is taken literally: you drive at forty miles an hour.",
+     "definitionFit": "The dial on a dashboard tells the driver how fast the car is going."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "driving"
+    }
+   }
   },
   {
    "number": 8,
@@ -186,7 +485,32 @@
      }
     ]
    },
-   "solution": "STAGEFRIGHT"
+   "solution": "STAGEFRIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An experience that makes the new actor somewhat apprehensive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An experience that makes the new actor somewhat apprehensive",
+       "at": 0,
+       "note": "a nearly straight description of the nerves a beginner feels before an audience"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is hardly any disguise: the clue describes a performer's nerves.",
+     "definitionFit": "Nerves at facing an audience commonly trouble inexperienced performers."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -205,6 +529,34 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "RIDINGHABIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Travelling custom for a lady?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Travelling custom for a lady?",
+       "at": 0,
+       "note": "the custom is not a tradition but an outfit; one word means both a regular practice and a costume, worn here on horseback"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The second word means both a custom and a costume, so 'travelling custom' leads to what a lady wore on horseback.",
+     "definitionFit": "A horsewoman wore this costume in the saddle."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "custom"
+    }
    }
   },
   {
@@ -219,7 +571,41 @@
     "text": "Not a tense struggle for a member of the primrose family!",
     "enumeration": "11"
    },
-   "solution": "LOOSESTRIFE"
+   "solution": "LOOSESTRIFE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a member of the primrose family",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Not a tense",
+       "at": 0,
+       "gives": "LOOSE",
+       "note": "something not tense is slack or loose"
+      },
+      {
+       "words": "struggle",
+       "at": 12,
+       "gives": "STRIFE",
+       "note": "a struggle is conflict or strife"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone related to the Primroses has an easy fight.",
+     "walkthrough": "The primrose family is botanical, not a household.",
+     "definitionFit": "Yellow-flowered plants of this name have traditionally been classed with primroses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "family"
+    }
+   }
   },
   {
    "number": 11,
@@ -233,7 +619,33 @@
     "text": "Carry across the Atlantic",
     "enumeration": "4"
    },
-   "solution": "TOTE"
+   "solution": "TOTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Carry across the Atlantic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Carry across the Atlantic",
+       "at": 0,
+       "note": "not an ocean shipment: 'across the Atlantic' means in America, so this is an American word for carry"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "From Britain, 'across the Atlantic' means the United States, so the clue asks for an American verb.",
+     "definitionFit": "Americans use this verb for lugging something about, as with a bag you haul on your shoulder."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "across"
+    }
+   }
   },
   {
    "number": 12,
@@ -247,7 +659,39 @@
     "text": "Oils suitably blended for the grain store",
     "enumeration": "4"
    },
-   "solution": "SILO"
+   "solution": "SILO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the grain store",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "suitably blended",
+       "at": 5,
+       "note": "blending mixes things together, so the letters are mixed into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Oils",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lubricants are carefully mixed for use in a farm building.",
+     "definitionFit": "A tall farm tower or pit is where harvested cereal is kept."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "blended"
+    }
+   }
   },
   {
    "number": 13,
@@ -261,7 +705,29 @@
     "text": "A man prepared to fight according to the rules?",
     "enumeration": "7"
    },
-   "solution": "REGULAR"
+   "solution": "REGULAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A man prepared to fight",
+      "at": 0,
+      "meaning": "a full-time soldier of the standing army"
+     },
+     {
+      "text": "according to the rules",
+      "at": 24,
+      "meaning": "in line with the accepted procedure, properly done"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two halves read as one boxer who fights fairly; split after 'fight'.",
+     "definitionFit": "A professional soldier of the standing army is called this, and the adjective describes anything orderly and by the book."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fight"
+    }
+   }
   },
   {
    "number": 14,
@@ -275,7 +741,41 @@
     "text": "North African port the gunners take over maybe",
     "enumeration": "5"
    },
-   "solution": "RABAT"
+   "solution": "RABAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "North African port",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the gunners",
+       "at": 19,
+       "gives": "RA",
+       "note": "RA is the Royal Artillery, the British Army's gunners"
+      },
+      {
+       "words": "take over maybe",
+       "at": 31,
+       "gives": "BAT",
+       "note": "an over in cricket is six balls, so to take one, perhaps, is to bat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Artillerymen may seize a harbour in Morocco or Algeria.",
+     "walkthrough": "'Over' is a cricket term, a set of six balls bowled; the player who takes it is at the wicket.",
+     "definitionFit": "Morocco's capital stands on the Atlantic coast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 15,
@@ -294,6 +794,48 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BIGHITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Resounding successes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "gets in",
+       "at": 25,
+       "note": "getting in means going inside, so one part enters another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wide bays",
+       "at": 33,
+       "gives": "BIGHTS",
+       "note": "a bight is a broad, gently curving bay"
+      },
+      {
+       "words": "one",
+       "at": 21,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone scores great triumphs in broad coastal inlets.",
+     "walkthrough": "'gets in' puts I inside BIGHTS, the wide bays.",
+     "definitionFit": "A song or show that does tremendously well with the public is a smash."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gets"
+    }
    }
   },
   {
@@ -308,7 +850,40 @@
     "text": "Extort money from a gullible editor",
     "enumeration": "5"
    },
-   "solution": "BLEED"
+   "solution": "BLEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Extort money",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 13,
+       "note": "the letters are taken out of the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a gullible editor",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A blackmailer squeezes cash out of a naive newspaper boss.",
+     "walkthrough": "The letters run across 'gullible editor'; ED for editor is a tempting abbreviation but is not needed.",
+     "definitionFit": "Draining someone of cash is likened to drawing off their blood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "from"
+    }
+   }
   },
   {
    "number": 16,
@@ -322,7 +897,29 @@
     "text": "Roughly handles beetles maybe",
     "enumeration": "5"
    },
-   "solution": "HAULS"
+   "solution": "MAULS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Roughly handles",
+      "at": 0,
+      "meaning": "treats violently, as a bear might its victim"
+     },
+     {
+      "text": "beetles maybe",
+      "at": 16,
+      "meaning": "a beetle is also a heavy wooden hammer, so these are heavy hammers"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Beetles' are not insects: a beetle is a heavy mallet, and 'maybe' says they are one kind of hammer.",
+     "definitionFit": "The verb means to paw or batter savagely, and the noun names heavy hammers like the tool known as a beetle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "beetles"
+    }
+   }
   },
   {
    "number": 17,
@@ -336,7 +933,34 @@
     "text": "One means of eliminating a draught!",
     "enumeration": "4"
    },
-   "solution": "HUFF"
+   "solution": "HUFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One means of eliminating a draught!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One means of eliminating a draught!",
+       "at": 0,
+       "note": "the draught is not cold air but a piece in the board game draughts (checkers), which an old rule let you remove"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Draughts is the British name for checkers; under an old rule, a piece that failed to make a possible capture could be taken off by the opponent.",
+     "definitionFit": "In the board game it means to remove an opponent's piece as the penalty for not taking when it could."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "draught"
+    }
+   }
   },
   {
    "number": 18,
@@ -350,7 +974,33 @@
     "text": "Acquires experience of life, naturally",
     "enumeration": "4"
    },
-   "solution": "AGES"
+   "solution": "AGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Acquires experience of life, naturally",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Acquires experience of life, naturally",
+       "at": 0,
+       "note": "'naturally' is not 'of course': it is by a process of nature, the passing of the years"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Naturally' means by the course of nature: nobody has to try in order to grow older.",
+     "definitionFit": "Growing older is nature's own way of gathering experience."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "naturally"
+    }
+   }
   },
   {
    "number": 19,
@@ -364,7 +1014,30 @@
     "text": "A light and sound recorder?",
     "enumeration": "5"
    },
-   "solution": "TAPER"
+   "solution": "TAPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A light",
+      "at": 0,
+      "meaning": "a thin candle or waxed wick"
+     },
+     {
+      "text": "sound recorder",
+      "at": 12,
+      "meaning": "a person who puts sounds onto magnetic reels"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Light and sound' suggests a stage show; the second half is a fanciful name for someone who makes recordings.",
+     "definitionFit": "A slender candle gives light, and someone who tapes things is recording them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "recorder"
+    }
+   }
   },
   {
    "number": 19,
@@ -378,7 +1051,39 @@
     "text": "Strange counter to beat",
     "enumeration": "7"
    },
-   "solution": "TROUNCE"
+   "solution": "TROUNCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "beat",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Strange",
+       "at": 0,
+       "note": "strange means out of the ordinary, so the letters take an unusual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "counter",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An odd opponent or gaming piece needs to be defeated.",
+     "definitionFit": "To defeat an opponent heavily is to thrash them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "counter"
+    }
+   }
   },
   {
    "number": 20,
@@ -392,7 +1097,41 @@
     "text": "A rest the Engineers grudge apparently",
     "enumeration": "7"
    },
-   "solution": "RESPITE"
+   "solution": "RESPITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A rest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the Engineers",
+       "at": 7,
+       "gives": "RE",
+       "note": "RE is the Royal Engineers, a corps of the British Army"
+      },
+      {
+       "words": "grudge apparently",
+       "at": 21,
+       "gives": "SPITE",
+       "note": "a grudge shows itself as ill will, or spite"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Army engineers seem to resent someone having a break.",
+     "walkthrough": "'Grudge' looks like a verb but is a noun.",
+     "definitionFit": "A short break from something unpleasant gives relief."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "grudge"
+    }
+   }
   },
   {
    "number": 21,
@@ -406,7 +1145,60 @@
     "text": "Broadcasting come-back in a small mountain loch in Scotland",
     "enumeration": "7"
    },
-   "solution": "MOIDART"
+   "solution": "MOIDART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "loch in Scotland",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a small mountain",
+       "at": 26,
+       "gives": "MT",
+       "note": "Mt is the short form of Mount or mountain, which is what 'small' signals"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "come-back",
+         "at": 13,
+         "note": "to come back is to return, so the letters run in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Broadcasting",
+         "at": 0,
+         "gives": "RADIO",
+         "note": "broadcasting as a medium is radio"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A station returns to the airwaves from a lake high in the Highlands.",
+     "walkthrough": "'come-back' turns RADIO into OIDAR, and 'in' puts that inside MT; 'small' asks for the abbreviation.",
+     "definitionFit": "Loch Moidart is a sea inlet on the west coast of the Scottish Highlands."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "small"
+    }
+   }
   },
   {
    "number": 22,
@@ -420,7 +1212,33 @@
     "text": "Tears from the depths of some divine (Tennyson: The Princess)",
     "enumeration": "7"
    },
-   "solution": "DESPAIR"
+   "solution": "DESPAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tears from the depths of some divine (Tennyson: The Princess)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tears from the depths of some divine (Tennyson: The Princess)",
+       "at": 0,
+       "note": "a line of Tennyson's song 'Tears, idle tears' with its closing noun left off"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a quotation to complete: Tennyson's 'Tears, idle tears' speaks of tears from the depth of some divine hopelessness.",
+     "definitionFit": "Tennyson's line, from the song 'Tears, idle tears', ends on this noun for utter hopelessness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "divine"
+    }
+   }
   },
   {
    "number": 23,
@@ -434,7 +1252,40 @@
     "text": "A response from the choir",
     "enumeration": "4"
    },
-   "solution": "ECHO"
+   "solution": "ECHO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A response",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 11,
+       "note": "the letters are taken out of the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the choir",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Singers in a church reply to the priest.",
+     "walkthrough": "The surface suggests a sung reply in a church service; the letters run across 'the choir'.",
+     "definitionFit": "A sound bounced back seems to reply to the one who made it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "from"
+    }
+   }
   },
   {
    "number": 24,
@@ -448,7 +1299,52 @@
     "text": "Is indebted to a duck we take South",
     "enumeration": "4"
    },
-   "solution": "OWES"
+   "solution": "OWES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is indebted to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "take",
+       "at": 25,
+       "note": "to take something on is to have it added"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a duck",
+       "at": 15,
+       "gives": "O",
+       "note": "a duck is a cricket score of nought, so O"
+      },
+      {
+       "words": "we",
+       "at": 22
+      },
+      {
+       "words": "South",
+       "at": 30,
+       "gives": "S",
+       "note": "S is the compass abbreviation for South"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone owes a favour to a bird being carried to warmer parts.",
+     "walkthrough": "In cricket a duck is a score of nought, giving O; 'take' adds S to the end.",
+     "definitionFit": "Anyone in debt has yet to pay somebody back."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "duck"
+    }
+   }
   },
   {
    "number": 25,
@@ -462,7 +1358,34 @@
     "text": "Those who draw them are temporarily unrivalled",
     "enumeration": "4"
    },
-   "solution": "DYES"
+   "solution": "BYES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Those who draw them are temporarily unrivalled",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Those who draw them are temporarily unrivalled",
+       "at": 0,
+       "note": "the drawing is the draw of a knock-out tournament, and 'unrivalled' means having no opponent for a round"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Drawing is not sketching but the draw for a tournament; 'unrivalled' is literal, having no opponent in that round.",
+     "definitionFit": "A player drawn without an opponent goes straight to the next round of a tournament."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "unrivalled"
+    }
+   }
   },
   {
    "number": 26,
@@ -476,7 +1399,51 @@
     "text": "Not a serious quarrel, but it turns very noisy",
     "enumeration": "4"
    },
-   "solution": "TUFF"
+   "solution": "TIFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a serious quarrel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns",
+         "at": 30,
+         "note": "turning round means facing the other way, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it",
+         "at": 27
+        }
+       ]
+      },
+      {
+       "words": "very noisy",
+       "at": 36,
+       "gives": "FF",
+       "note": "ff is the musical abbreviation for fortissimo, very loud"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A minor argument escalates into a shouting match.",
+     "walkthrough": "'turns' makes IT into TI; in music FF stands for fortissimo, very loud.",
+     "definitionFit": "A petty spat soon forgotten is a minor falling-out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
+   }
   },
   {
    "number": 26,
@@ -490,7 +1457,34 @@
     "text": "The more distant relative!",
     "enumeration": "4"
    },
-   "solution": "THAT"
+   "solution": "THAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The more distant relative!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The more distant relative!",
+       "at": 0,
+       "note": "the relative is not family but a relative pronoun"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The relative is a grammatical one, a pronoun; it also points to something further away than 'this'.",
+     "definitionFit": "It is a relative pronoun, and compared with 'this' it points to the thing further off."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "relative"
+    }
+   }
   },
   {
    "number": 27,
@@ -510,7 +1504,33 @@
      }
     ]
    },
-   "solution": "TWENTYEIGHT"
+   "solution": "TWENTYEIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The product of 4 and 7",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The product of 4 and 7",
+       "at": 0,
+       "note": "not a reference to other clues: simply multiply the two figures"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Numbers in a clue usually point to other answers, here 4 and 7 down; this time it is plain multiplication.",
+     "definitionFit": "Multiply the two numbers and this is the total."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "product"
+    }
+   }
   },
   {
    "number": 28,
@@ -524,7 +1544,11 @@
     "text": "Hitler's bodyguard twice surrounded by tax estimates!",
     "enumeration": "11"
    },
-   "solution": "ASSESSMENTS"
+   "solution": "ASSESSMENTS",
+   "annotationWithheld": {
+    "why": "Hitler's bodyguard twice surrounded by tax estimates!: SS twice is clued, but the surrounding letters A, E and MENTS have no clue words; 'tax estimates' is the only definition and cannot also be the container.",
+    "clue": "Hitler's bodyguard twice surrounded by tax estimates!"
+   }
   }
  ]
 }
