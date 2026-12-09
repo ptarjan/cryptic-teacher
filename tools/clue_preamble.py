@@ -245,13 +245,27 @@ def sentence(text):
     return len(words) >= PRE_WORDS and 2 * len(lower) > len(words)
 
 
+def clue_block(head, grid_windows):
+    """(x0, x1) the clue block the heading `head` ((y0, y1, x0, x1, text)) stands in, or None: from the left edge of the clue
+    window its left edge is in to the furthest edge a word may end at in the windows that open at that window's top (a
+    window's third element: the columns under a grid are windows of one top, the first allowed to run to the last's edge).
+    PREAMBLE_BLOCK: the window of the column alone ended at the gutter, so a note printed over both columns (ending past it)
+    was no line "inside the window" and every such note was dropped by the live read, though cached() and the tests, which
+    are given the whole clue box, read it (FT No 7,386, 6 November 1990, Gale HS2302346369)."""
+    mine = next((w for w in grid_windows if len(w) >= 4 and w[0] - 5 <= head[2] < w[1]), None)
+    if mine is None:
+        return None
+    same = [w[2] for w in grid_windows if len(w) >= 4 and w[3] == mine[3] and w[2] is not None]
+    return mine[0], max([mine[1], *same])
+
+
 def preamble(readers, grid_windows):
     """The page's printed instruction (a string) or None. `readers` {reader: (words, columns)}: each reader's boxes
     and its columns() output ([[(y0, y1, x0, x1, text)]]); `grid_windows` the clue windows' (x0, x1, ...)."""
     texts, fams = [], []
     for name, (words, cols) in readers.items():
         head = next((ln for col in cols for ln in col if re.match(r"\W*ACROSS\W*$", ln[4], re.IGNORECASE)), None)
-        win = head and next(((w[0], w[1]) for w in grid_windows if len(w) >= 4 and w[0] - 5 <= head[2] < w[1]), None)
+        win = head and clue_block(head, grid_windows)
         if not win:
             continue
         rows = stack_over(words, head, win)

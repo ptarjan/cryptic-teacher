@@ -109,6 +109,12 @@ WIN7 = [(2380, 3260, 3260, 2965)]
 over = {"en5": (E7, [[H7]]), "ch": (C7, [[H7]]), "times": (T7, [[H7]])}
 want = "The ten starred clues have no definitions but their solutions are all of a kind."
 check("note over both columns, heading centred", cp.preamble(over, WIN7) == want, cp.preamble(over, WIN7))
+# the live read's windows are the columns', split at the gutter, each word allowed to end by the last column's edge: the note
+# printed over both columns is read all the same (FT No 7,386: the first column's window alone cut it at the gutter)
+COLS7 = [(2380, 2870, 3260, 2965), (2870, 3260, 3260, 2965)]
+check("note over both columns, the live read's column windows", cp.preamble(over, COLS7) == want, cp.preamble(over, COLS7))
+check("a window of another top is not the block", cp.clue_block(H7, [(2380, 2870, 2900, 2965), (2870, 3260, 3260, 100)]) == (2380, 2900),
+      cp.clue_block(H7, [(2380, 2870, 2900, 2965), (2870, 3260, 3260, 100)]))
 check("clue block's left edge ignores the advertisement's figures", cp.clue_left(E7, H7, 27) == 2524, cp.clue_left(E7, H7, 27))
 # the same page without the note, and with the note shifted off the clues' left edge: nothing filed
 no_note = {k: ([w for w in v[0] if w[1] >= 3769], v[1]) for k, v in over.items()}
