@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-02",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "HOMELY",
    "1-down": "HALFMAST",
@@ -48,8 +48,28 @@
    "31-across": "TROLLS",
    "20-down": "OFFENCE",
    "18-down": "CREEPERS"
+  },
+  "looked": {
+   "8-down": {
+    "answer": "GREASE",
+    "sure": 77,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "CLAIMS",
+    "sure": 93,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "CRUCIBLES",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +83,51 @@
     "text": "It's plain you'll find me in sacred surroundings",
     "enumeration": "6"
    },
-   "solution": "HOMELY"
+   "solution": "HOMELY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plain",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "you'll find",
+       "at": 11,
+       "note": "you'll find tells the solver that one piece turns up within another"
+      },
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in puts one piece inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sacred surroundings",
+       "at": 29,
+       "gives": "HOLY",
+       "note": "sacred means holy, and these letters do the surrounding"
+      },
+      {
+       "words": "me",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speaker says they can obviously be found in a church.",
+     "walkthrough": "'It's plain' sounds like 'it's obvious', but plain describes looks or style.",
+     "definitionFit": "Something simple and unpretentious, or a face without beauty, is called either word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plain"
+    }
+   }
   },
   {
    "number": 1,
@@ -77,7 +141,11 @@
     "text": "A flag in this position seems to have used",
     "enumeration": "8"
    },
-   "solution": "HALFMAST"
+   "solution": "HALFMAST",
+   "annotationWithheld": {
+    "why": "Clue held as 'A flag in this position seems to have used': the end is cut off (the words saying what has been used, presumably about half the pole), and there is no scan.",
+    "clue": "A flag in this position seems to have used"
+   }
   },
   {
    "number": 2,
@@ -91,7 +159,34 @@
     "text": "Whimsical grubs",
     "enumeration": "7"
    },
-   "solution": "MAGGOTS"
+   "solution": "MAGGOTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whimsical grubs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Whimsical grubs",
+       "at": 0,
+       "note": "an insect larva's name is also an old word for an odd fancy, so these grubs are whims as well"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Whimsical' points to an old second sense of the insect word: a strange fancy or caprice.",
+     "definitionFit": "They are fly larvae, and in old use the same word meant whims or fancies."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Whimsical"
+    }
+   }
   },
   {
    "number": 3,
@@ -105,7 +200,11 @@
     "text": "Not much but you can tell it words",
     "enumeration": "6"
    },
-   "solution": "LITTLE"
+   "solution": "LITTLE",
+   "annotationWithheld": {
+    "why": "Clue held as 'Not much but you can tell it words': words are missing before 'words' (probably 'in other', making the anagram indicator for TELL IT), and there is no scan to confirm them.",
+    "clue": "Not much but you can tell it words"
+   }
   },
   {
    "number": 4,
@@ -119,7 +218,48 @@
     "text": "This bird throws some light on the heather",
     "enumeration": "8"
    },
-   "solution": "STARLING"
+   "solution": "STARLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 28,
+       "note": "on sets one piece against the next, side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "throws some light",
+       "at": 10,
+       "gives": "STAR",
+       "note": "a star is a thing that throws some light"
+      },
+      {
+       "words": "the heather",
+       "at": 31,
+       "gives": "LING",
+       "note": "ling is a common kind of heather"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A glowing bird illuminates a moor.",
+     "walkthrough": "'throws some light' describes a thing in the night sky rather than an action, so read it as 'what throws some light'.",
+     "definitionFit": "It is a common songbird with glossy, speckled dark plumage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "throws"
+    }
+   }
   },
   {
    "number": 5,
@@ -130,10 +270,32 @@
    },
    "length": 4,
    "clue": {
-    "text": "Creait for bedding",
+    "text": "Credit for bedding",
     "enumeration": "4"
    },
-   "solution": "TICK"
+   "solution": "TICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Credit",
+      "at": 0,
+      "meaning": "informal British word for buying now and paying later"
+     },
+     {
+      "text": "bedding",
+      "at": 11,
+      "meaning": "the cloth case that holds a mattress's or pillow's stuffing"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "In British slang, goods bought on credit are bought 'on tick'.",
+     "definitionFit": "Buying on credit is buying on tick, and the same word names a mattress cover."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bedding"
+    }
+   }
   },
   {
    "number": 6,
@@ -147,7 +309,49 @@
     "text": "It's cruel to be without a girl",
     "enumeration": "8"
    },
-   "solution": "RUTHLESS"
+   "solution": "RUTHLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cruel",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to be",
+       "at": 11,
+       "note": "to be joins the two pieces, one beside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a girl",
+       "at": 25,
+       "gives": "RUTH",
+       "note": "Ruth is a girl's name"
+      },
+      {
+       "words": "without",
+       "at": 17,
+       "gives": "LESS",
+       "note": "without is what the suffix -less means"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Life is harsh for a man with no girlfriend.",
+     "walkthrough": "The suffix meaning 'without' goes on the end of the girl's name.",
+     "definitionFit": "Both describe someone who shows no pity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "girl"
+    }
+   }
   },
   {
    "number": 7,
@@ -161,7 +365,29 @@
     "text": "Lean condition",
     "enumeration": "7"
    },
-   "solution": "INCLINE"
+   "solution": "INCLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lean",
+      "at": 0,
+      "meaning": "a verb here: to slope or tilt"
+     },
+     {
+      "text": "condition",
+      "at": 5,
+      "meaning": "a verb here: to dispose someone towards a way of thinking"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The pair looks like a thin state of health, but both words are verbs.",
+     "definitionFit": "To lean is to slope, and to condition people is to dispose their minds a certain way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lean"
+    }
+   }
   },
   {
    "number": 8,
@@ -174,6 +400,34 @@
    "clue": {
     "text": "This paint is only used for exterior decoration",
     "enumeration": "6"
+   },
+   "solution": "GREASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This paint is only used for exterior decoration",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This paint is only used for exterior decoration",
+       "at": 0,
+       "note": "the exterior being decorated is an actor's face, not a house"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a job for a house painter; the word wanted goes before 'paint' to name stage make-up.",
+     "definitionFit": "Actors' make-up is called greasepaint, and it decorates only the skin."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "exterior"
+    }
    }
   },
   {
@@ -194,7 +448,29 @@
      }
     ]
    },
-   "solution": "DEANSWIFT"
+   "solution": "DEANSWIFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Satirist",
+      "at": 0,
+      "meaning": "the clergyman who wrote Gulliver's Travels, named with his church title"
+     },
+     {
+      "text": "of the Turf",
+      "at": 9,
+      "meaning": "the Turf is horse racing, and a popular Edwardian racehorse bore the satirist's name"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "A racehorse well loved in Britain in the 1900s was named after the author of Gulliver's Travels, who ran St Patrick's Cathedral in Dublin.",
+     "definitionFit": "Jonathan Swift, satirist, was Dean of St Patrick's in Dublin; a famous Edwardian racehorse was named after him."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Turf"
+    }
+   }
   },
   {
    "number": 10,
@@ -208,7 +484,34 @@
     "text": "He gets what is willingly given",
     "enumeration": "7"
    },
-   "solution": "LEGATEE"
+   "solution": "LEGATEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He gets what is willingly given",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He gets what is willingly given",
+       "at": 0,
+       "note": "'willingly' hides a will: the gift is made by someone's last testament"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'willingly' is the pun: the gift comes by means of a will.",
+     "definitionFit": "Someone left money or property in a will receives a bequest."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "willingly"
+    }
+   }
   },
   {
    "number": 11,
@@ -222,7 +525,33 @@
     "text": "In the quick though quick at the ends",
     "enumeration": "7"
    },
-   "solution": "CUTICLE"
+   "solution": "CUTICLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In the quick though quick at the ends",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In the quick though quick at the ends",
+       "at": 0,
+       "note": "the quick is the tender flesh by a nail, and the ends are those of the fingers"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'quick' is not speed: it is the sensitive flesh around a fingernail, and the ends are fingertips.",
+     "definitionFit": "It is the skin edging a fingernail, close to the tender flesh at the fingers' tips."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quick"
+    }
+   }
   },
   {
    "number": 12,
@@ -236,7 +565,34 @@
     "text": "Morocco?",
     "enumeration": "8"
    },
-   "solution": "MOORLAND"
+   "solution": "MOORLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Morocco?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Morocco?",
+       "at": 0,
+       "note": "think of the people Othello came from, and of this as their country"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The question mark warns of a pun: split the word for heath in two and it names the country of North Africa's people.",
+     "definitionFit": "Morocco is the Moors' country, so a heath's name can be read as describing it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Morocco"
+    }
+   }
   },
   {
    "number": 13,
@@ -249,6 +605,32 @@
    "clue": {
     "text": "Demands",
     "enumeration": "6"
+   },
+   "solution": "CLAIMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Demands",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Demands",
+       "at": 0,
+       "note": "a plain one-word definition: things asked for as a right"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "One word and no wordplay: this is a straight synonym, as early Times puzzles allowed.",
+     "definitionFit": "Each is a request for something as one's right, such as a pay rise."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -263,7 +645,34 @@
     "text": "They have a refining influence",
     "enumeration": "9"
    },
-   "solution": "CRUCIBLES"
+   "solution": "CRUCIBLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They have a refining influence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They have a refining influence",
+       "at": 0,
+       "note": "the refining is done to metal by heat, not to manners"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'refining' suggests polite society, but it is the purifying of metals.",
+     "definitionFit": "Metals are melted and purified in these heatproof pots."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "refining"
+    }
+   }
   },
   {
    "number": 15,
@@ -277,7 +686,34 @@
     "text": "Plaint of the debilitated seamstress?",
     "enumeration": "4"
    },
-   "solution": "SOSO"
+   "solution": "SOSO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plaint of the debilitated seamstress?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Plaint of the debilitated seamstress?",
+       "at": 0,
+       "note": "a worker in poor shape says how they feel, and it sounds like their endless task repeated"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Feeling only middling, the seamstress gives a reply that sounds like 'sew, sew', their job.",
+     "definitionFit": "Someone not very well says they are only so-so, which sounds like 'sew, sew'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Plaint"
+    }
+   }
   },
   {
    "number": 16,
@@ -291,7 +727,34 @@
     "text": "Thrustful fellows",
     "enumeration": "9"
    },
-   "solution": "SWORDSMEN"
+   "solution": "SWORDSMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thrustful fellows",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Thrustful fellows",
+       "at": 0,
+       "note": "these fellows thrust with a blade, rather than being pushy"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Thrustful' suggests ambitious types, but the thrusts are a fencer's.",
+     "definitionFit": "Fencers thrust with their blades, so they are literally full of thrusts."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Thrustful"
+    }
+   }
   },
   {
    "number": 17,
@@ -305,7 +768,55 @@
     "text": "Royalty under upset beds",
     "enumeration": "8"
    },
-   "solution": "STOCKING"
+   "solution": "STOCKING",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "under",
+       "at": 8,
+       "note": "in a down entry, the piece that is under comes lower, so later"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 14,
+         "note": "upset means turned upside down, so in a down entry the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "beds",
+         "at": 20,
+         "gives": "COTS",
+         "note": "cots are small beds"
+        }
+       ]
+      },
+      {
+       "words": "Royalty",
+       "at": 0,
+       "gives": "KING",
+       "note": "a king is an example of royalty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Kings and queens are hiding beneath overturned furniture.",
+     "walkthrough": "There is no definition: 'upset' turns COTS into STOC, and 'under' places the monarch below it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 18,
@@ -319,7 +830,27 @@
     "text": "Birds or plants",
     "enumeration": "8"
    },
-   "solution": "CREEPERS"
+   "solution": "CREEPERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Birds",
+      "at": 0,
+      "meaning": "small birds that work their way up tree trunks"
+     },
+     {
+      "text": "plants",
+      "at": 9,
+      "meaning": "plants, such as ivy, that climb walls"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Treecreepers are small trunk-climbing birds, and ivy is a climbing plant of that name."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -339,7 +870,11 @@
      }
     ]
    },
-   "solution": "VOLTEFACE"
+   "solution": "VOLTEFACE",
+   "annotationWithheld": {
+    "why": "Clue held as 'Not what is meant by turning the other roundings check': the stray 'roundings' ran in from 1-across's 'surroundings' (the clue should end 'turning the other cheek'), and there is no scan.",
+    "clue": "Not what is meant by turning the other roundings check (two words)"
+   }
   },
   {
    "number": 20,
@@ -353,7 +888,33 @@
     "text": "Rank in \"Hamlet\"",
     "enumeration": "7"
    },
-   "solution": "OFFENCE"
+   "solution": "OFFENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rank in \"Hamlet\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Rank in \"Hamlet\"",
+       "at": 0,
+       "note": "rank means foul-smelling: think what King Claudius says is rank as he tries to pray"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Rank' looks like a title at court, but it recalls Claudius at prayer: 'O, my offence is rank, it smells to heaven'.",
+     "definitionFit": "Claudius, confessing the murder in Shakespeare's play, calls his crime 'rank'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Rank"
+    }
+   }
   },
   {
    "number": 21,
@@ -367,7 +928,42 @@
     "text": "The stoic is no longer sunburnt",
     "enumeration": "4"
    },
-   "solution": "SPAR"
+   "solution": "SPAR",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "is no longer",
+       "at": 10,
+       "note": "what is no longer there has gone, so some letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The stoic",
+       "at": 0,
+       "gives": "SPARTAN",
+       "note": "a Spartan is someone who bears hardship without complaint"
+      },
+      {
+       "words": "sunburnt",
+       "at": 23,
+       "gives": "TAN",
+       "note": "tan is the colour of skin browned by the sun"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tough character's holiday colour has faded.",
+     "walkthrough": "There is no definition: 'is no longer' removes TAN from SPARTAN."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stoic"
+    }
+   }
   },
   {
    "number": 22,
@@ -381,7 +977,36 @@
     "text": "Trap that suggests a decline in box-office receipts",
     "enumeration": "7"
    },
-   "solution": "PITFALL"
+   "solution": "PITFALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trap",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "PIT FALL",
+     "parts": [
+      {
+       "words": "that suggests a decline in box-office receipts",
+       "at": 5,
+       "note": "the pit is the cheap seating in a theatre, and a decline is a drop"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something catches out a theatre whose ticket takings are dropping.",
+     "walkthrough": "The pit was the seating behind the stalls in a British theatre, so a drop there means fewer tickets sold.",
+     "definitionFit": "Both name a hidden danger, originally a covered hole for catching animals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "decline"
+    }
+   }
   },
   {
    "number": 23,
@@ -395,7 +1020,11 @@
     "text": "This is what does it",
     "enumeration": "6"
    },
-   "solution": "HOGGED"
+   "solution": "HOGGED",
+   "annotationWithheld": {
+    "why": "Clue held as 'This is what does it': words are evidently missing (nothing in it points to HOGGED; perhaps a road-hog clue), and there is no scan.",
+    "clue": "This is what does it"
+   }
   },
   {
    "number": 24,
@@ -409,7 +1038,34 @@
     "text": "He has winning ways",
     "enumeration": "6"
    },
-   "solution": "VICTOR"
+   "solution": "VICTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He has winning ways",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He has winning ways",
+       "at": 0,
+       "note": "winning means coming first or beating a foe, not charming"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'winning ways' usually means charm; here the winning is literal.",
+     "definitionFit": "Someone who comes out on top in a contest wins it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "winning"
+    }
+   }
   },
   {
    "number": 25,
@@ -423,7 +1079,32 @@
     "text": "Duty",
     "enumeration": "6"
    },
-   "solution": "OFFICE"
+   "solution": "OFFICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Duty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Duty",
+       "at": 0,
+       "note": "a plain one-word definition: a task or function that goes with a post"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "One word and no wordplay: this is a straight synonym, as early Times puzzles allowed.",
+     "definitionFit": "Each can mean the function or service belonging to a post, as in 'the office of host'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -437,7 +1118,41 @@
     "text": "The spirit is in the basin",
     "enumeration": "8"
    },
-   "solution": "ABSINTHE"
+   "solution": "ABSINTHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The spirit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is in",
+       "at": 11,
+       "note": "is in says all the letters wanted are to be found there, in some other order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the basin",
+       "at": 17,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ghost, or perhaps some liquor, is lurking in a washbowl.",
+     "walkthrough": "'is in' is a loose anagram signal, typical of early Times puzzles: every letter is in 'the basin', to be rearranged.",
+     "definitionFit": "It is a strong green liquor flavoured with wormwood and aniseed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spirit"
+    }
+   }
   },
   {
    "number": 27,
@@ -450,6 +1165,11 @@
    "clue": {
     "text": "With me it indicates office receipts",
     "enumeration": "4"
+   },
+   "solution": "DEAR",
+   "annotationWithheld": {
+    "why": "Clue held as 'With me it indicates office receipts': the stray 'office receipts' ran in from 22-down, and the clue's own ending (perhaps 'surprise', for 'dear me') is lost; there is no scan.",
+    "clue": "With me it indicates office receipts"
    }
   },
   {
@@ -464,7 +1184,34 @@
     "text": "Overheard in Cannon Street?",
     "enumeration": "7"
    },
-   "solution": "GUNFIRE"
+   "solution": "GUNFIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Overheard in Cannon Street?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Overheard in Cannon Street?",
+       "at": 0,
+       "note": "take the London street's name literally: what noise would the weapon make there?"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Cannon Street is a real street in the City of London; read as a street of cannons, it would be noisy.",
+     "definitionFit": "Cannons make the noise of shooting, heard by anyone passing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Cannon"
+    }
+   }
   },
   {
    "number": 29,
@@ -478,7 +1225,33 @@
     "text": "Dearest (anag.)",
     "enumeration": "7"
    },
-   "solution": "ESTRADE"
+   "solution": "ESTRADE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 9,
+       "note": "short for anagram: the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dearest",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition: the word wanted is a low platform or dais."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
@@ -492,7 +1265,34 @@
     "text": "Many get into deep water by using them",
     "enumeration": "8"
    },
-   "solution": "DREDGERS"
+   "solution": "DREDGERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Many get into deep water by using them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Many get into deep water by using them",
+       "at": 0,
+       "note": "the deep water is literal: these vessels scoop out a channel so that many ships can pass"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'get into deep water' normally means run into trouble; here ships reach water that has been made deep.",
+     "definitionFit": "These vessels clear mud from a harbour bed, giving ships deep water to enter."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "deep"
+    }
+   }
   },
   {
    "number": 31,
@@ -506,7 +1306,29 @@
     "text": "Fishing sprites",
     "enumeration": "6"
    },
-   "solution": "TROLLS"
+   "solution": "TROLLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fishing",
+      "at": 0,
+      "meaning": "drawing a baited line through the water; the clue's form differs, so read it as 'goes fishing'"
+     },
+     {
+      "text": "sprites",
+      "at": 8,
+      "meaning": "supernatural beings of Scandinavian folklore"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first half is loose: to troll is to fish with a line drawn behind a boat.",
+     "definitionFit": "To troll is to fish by trailing a line, and the beings are from Norse legend."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fishing"
+    }
+   }
   }
  ]
 }
