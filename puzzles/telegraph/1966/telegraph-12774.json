@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
+  "model": "opus",
   "date": "2026-12-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "CARTESIANS",
    "2-down": "ACID",
@@ -50,8 +50,18 @@
    "27-across": "LEAVEALONE",
    "28-across": "AMIS",
    "29-across": "DEBUTANTES"
+  },
+  "looked": {
+   "25-down": {
+    "answer": "BARB",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +75,49 @@
     "text": "They philosophise, so are kind of well placed in the Civil Service!",
     "enumeration": "10"
    },
-   "solution": "CARTESIANS"
+   "solution": "CARTESIANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They philosophise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "placed in",
+       "at": 39,
+       "note": "to be placed in something is to sit inside it, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Civil Service",
+       "at": 49,
+       "gives": "CS",
+       "note": "CS is the usual abbreviation for the Civil Service"
+      },
+      {
+       "words": "kind of well",
+       "at": 26,
+       "gives": "ARTESIAN",
+       "note": "an artesian well is one whose water rises under natural pressure"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Thinkers turn out to be comfortably situated as government officials.",
+     "walkthrough": "'Well placed' reads as one phrase, comfortably situated; split it, because the well is a water source and 'placed in' puts it inside the abbreviation.",
+     "definitionFit": "Followers of Descartes belong to a school of thought, so philosophising is what they do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "well"
+    }
+   }
   },
   {
    "number": 2,
@@ -79,7 +131,53 @@
     "text": "A century I'd put on, sharp",
     "enumeration": "4"
    },
-   "solution": "ACID"
+   "solution": "ACID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sharp",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "put on",
+       "at": 14,
+       "note": "to put on is to add, so one piece is placed on top of another in a down clue"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "words": "century",
+       "at": 2,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred"
+      },
+      {
+       "words": "I'd",
+       "at": 10,
+       "gives": "ID",
+       "note": "taken as written, without the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A batsman recalls swiftly adding a hundred runs.",
+     "walkthrough": "'Sharp' looks like an adverb meaning quickly, but it describes a taste. A century is a hundred runs in cricket.",
+     "definitionFit": "Lemons and vinegar have a sour taste, with a bite to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sharp"
+    }
+   }
   },
   {
    "number": 3,
@@ -93,7 +191,40 @@
     "text": "Part of Switzerland somewhat erratic in organisation",
     "enumeration": "6"
    },
-   "solution": "TICINO"
+   "solution": "TICINO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of Switzerland",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "somewhat",
+       "at": 20,
+       "note": "somewhat means to some extent, so only a portion of the words is used"
+      }
+     ],
+     "parts": [
+      {
+       "words": "erratic in organisation",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One region of the Swiss nation is run in a rather haphazard way.",
+     "walkthrough": "'Erratic' tempts you to rearrange letters; they are already in order.",
+     "definitionFit": "The Italian-speaking canton in the south of the country, which contains Lugano."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "erratic"
+    }
+   }
   },
   {
    "number": 4,
@@ -107,7 +238,48 @@
     "text": "Tiny automatic firer put outside to counteract bitterness",
     "enumeration": "7"
    },
-   "solution": "SWEETEN"
+   "solution": "SWEETEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to counteract bitterness",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put outside",
+       "at": 21,
+       "note": "what is put outside surrounds something else, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "automatic firer",
+       "at": 5,
+       "gives": "STEN",
+       "note": "the Sten was a British submachine gun of the Second World War"
+      },
+      {
+       "words": "Tiny",
+       "at": 0,
+       "gives": "WEE",
+       "note": "wee is a Scots word for very small"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A miniature machine gun is left outdoors to calm resentment.",
+     "walkthrough": "'Bitterness' reads as ill feeling, but it is the taste.",
+     "definitionFit": "Adding sugar takes away a bitter taste."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bitterness"
+    }
+   }
   },
   {
    "number": 5,
@@ -121,7 +293,54 @@
     "text": "Skills initially brought up in 6 down",
     "enumeration": "4"
    },
-   "solution": "ARTS"
+   "solution": "ARTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Skills",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "brought up",
+       "at": 17,
+       "note": "in a down clue, something brought up is read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 7,
+         "note": "initially means at the beginning, so only the opening letters are used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "6 down",
+         "at": 31,
+         "gives": "STRAITS",
+         "note": "the solution to that clue supplies the letters"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody learned certain abilities when very young.",
+     "walkthrough": "'Initially' takes STRA, the opening of the answer at 6 down, and 'brought up' turns it upwards.",
+     "definitionFit": "Crafts or accomplishments that are learned by practice, as in the martial kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "brought"
+    }
+   }
   },
   {
    "number": 6,
@@ -135,7 +354,59 @@
     "text": "Distress one starts about the wrong way",
     "enumeration": "7"
    },
-   "solution": "STRAITS"
+   "solution": "STRAITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Distress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 20,
+       "note": "about can mean around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "the wrong way",
+         "at": 26,
+         "note": "going the wrong way means running in the opposite direction to normal"
+        }
+       ],
+       "parts": [
+        {
+         "words": "starts",
+         "at": 13,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 9,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Trouble comes to someone who begins by setting off in a bad direction.",
+     "walkthrough": "'The wrong way' turns STARTS into STRATS, which goes 'about' the I.",
+     "definitionFit": "To be in dire need or difficulty is to be in these, as in 'dire' ones."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "starts"
+    }
+   }
   },
   {
    "number": 7,
@@ -149,7 +420,32 @@
     "text": "Where clashed and thundered unthinkable wings round an star\" (Chesterton: The House of Christmas)",
     "enumeration": "10"
    },
-   "solution": "INCREDIBLE"
+   "solution": "INCREDIBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where clashed and thundered unthinkable wings round an star\" (Chesterton: The House of Christmas)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where clashed and thundered unthinkable wings round an star\" (Chesterton: The House of Christmas)",
+       "at": 0,
+       "note": "a quotation with one word missing before 'star': an adjective close in meaning to 'unthinkable'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a quotation to complete, with the blank falling between 'an' and 'star'. Chesterton's line matches the star's adjective with 'unthinkable' wings.",
+     "definitionFit": "It completes Chesterton's line on the Nativity, describing the star of Bethlehem as beyond belief."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -163,7 +459,41 @@
     "text": "Though possibly odd in a home, quite rightly part of a woman's life",
     "enumeration": "10"
    },
-   "solution": "MAIDENHOOD"
+   "solution": "MAIDENHOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quite rightly part of a woman's life",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Though possibly",
+       "at": 0,
+       "note": "possibly says the letters might be arranged another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "odd in a home",
+       "at": 16,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some feature of female existence is proper, even if it seems strange about the house.",
+     "walkthrough": "'Odd' often signals a rearrangement itself; here it is among the letters, and 'possibly' is the signal.",
+     "definitionFit": "The time before marriage, when a woman is still a girl or a virgin, is one stage she lives through."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "odd"
+    }
+   }
   },
   {
    "number": 9,
@@ -177,7 +507,52 @@
     "text": "Old ruler one can reorder",
     "enumeration": "4"
    },
-   "solution": "INCA"
+   "solution": "INCA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old ruler",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one",
+       "at": 10,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "reorder",
+         "at": 18,
+         "note": "to reorder is to put into a different sequence, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "can",
+         "at": 14,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient measuring stick or monarch that somebody is able to buy again.",
+     "walkthrough": "'Reorder' rearranges CAN to NCA.",
+     "definitionFit": "The emperors of Peru before the Spanish conquest bore this title."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reorder"
+    }
+   }
   },
   {
    "number": 10,
@@ -191,7 +566,29 @@
     "text": "Type of rifle regarded as capital by…",
     "enumeration": "10"
    },
-   "solution": "WINCHESTER"
+   "solution": "WINCHESTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Type of rifle",
+      "at": 0,
+      "meaning": "an American repeating firearm, famous in the Wild West"
+     },
+     {
+      "text": "regarded as capital by…",
+      "at": 14,
+      "meaning": "the clue runs on into the next one: the English city from which that Saxon king ruled"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Capital' looks like 'excellent', but it is a seat of government. The sentence finishes in 11 across, whose king had his capital here.",
+     "definitionFit": "It names both the repeating firearm of the American West and the Hampshire city that was the chief seat of the kings of Wessex."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 11,
@@ -205,7 +602,42 @@
     "text": "… the king derived from 24 across",
     "enumeration": "6"
    },
-   "solution": "ALFRED"
+   "solution": "ALFRED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the king",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "derived from",
+       "at": 11,
+       "note": "to be derived from something is to be made out of it, so its letters are reworked"
+      }
+     ],
+     "parts": [
+      {
+       "words": "24 across",
+       "at": 24,
+       "gives": "FARDEL",
+       "note": "the solution to that clue supplies the letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch is descended from something found elsewhere in the puzzle.",
+     "walkthrough": "'Derived from' rearranges FARDEL, the answer at 24 across, so that one is needed first.",
+     "definitionFit": "The ninth-century ruler of Wessex, said to have burnt the cakes, is the best known Saxon monarch."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "derived"
+    }
+   }
   },
   {
    "number": 12,
@@ -219,7 +651,49 @@
     "text": "Was moody and cross in retirement?",
     "enumeration": "7"
    },
-   "solution": "BROODED"
+   "solution": "BROODED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Was moody",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "to be in something is to be inside it, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "retirement",
+       "at": 23,
+       "gives": "BED",
+       "note": "to retire is to go to bed at night"
+      },
+      {
+       "words": "cross",
+       "at": 14,
+       "gives": "ROOD",
+       "note": "a rood is a crucifix, especially one in a church"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody became sulky and irritable after giving up work.",
+     "walkthrough": "'Cross' pairs with 'moody' as bad temper, but it is a crucifix; retirement is turning in for the night, not a pension.",
+     "definitionFit": "Someone who dwelt gloomily on their troubles was in a dark mood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cross"
+    }
+   }
   },
   {
    "number": 12,
@@ -243,7 +717,33 @@
      }
     ]
    },
-   "solution": "BREAKOFDAY"
+   "solution": "BREAKOFDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Naturally, it brings a glimmer of light to us all",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Naturally, it brings a glimmer of light to us all",
+       "at": 0,
+       "note": "'naturally' means by way of nature, and the glimmer is real light in the sky"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Naturally' seems to mean 'of course', and the glimmer of light to be hope or understanding; both are literal, nature's own first light.",
+     "definitionFit": "Dawn is when the first faint sunlight appears for everybody."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Naturally"
+    }
+   }
   },
   {
    "number": 13,
@@ -267,7 +767,41 @@
      }
     ]
    },
-   "solution": "ONTHETRAIL"
+   "solution": "ONTHETRAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "doing the work of a scout",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mistakenly",
+       "at": 13,
+       "note": "mistakenly means wrongly, so the letters are in the wrong order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Not a Hitler",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who is no dictator has been given a boy scout's duties in error.",
+     "definitionFit": "A scout follows tracks, pursuing a quarry by the signs it leaves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "mistakenly"
+    }
+   }
   },
   {
    "number": 14,
@@ -281,7 +815,34 @@
     "text": "They don't merely say they're performers!",
     "enumeration": "5"
    },
-   "solution": "DOERS"
+   "solution": "DOERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They don't merely say they're performers!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They don't merely say they're performers",
+       "at": 0,
+       "note": "people of action rather than talk: they perform deeds, not plays"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Performers' suggests the stage, but these people perform deeds: they act where others only talk.",
+     "definitionFit": "People of action carry things out instead of just talking about them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "performers"
+    }
+   }
   },
   {
    "number": 15,
@@ -301,7 +862,34 @@
      }
     ]
    },
-   "solution": "STANDIN"
+   "solution": "STANDIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He may deputise when he's not sitting out!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He may deputise when he's not sitting out",
+       "at": 0,
+       "note": "take the opposite of 'sitting' and the opposite of 'out', and you have a substitute"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Not sitting out' is turned round word by word: not sitting but upright, not out but in.",
+     "definitionFit": "A substitute takes another person's place, which is to deputise."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sitting"
+    }
+   }
   },
   {
    "number": 15,
@@ -315,7 +903,49 @@
     "text": "A page in snow-shoes does a bit of light training, maybe",
     "enumeration": "5"
    },
-   "solution": "SKIPS"
+   "solution": "SKIPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "does a bit of light training, maybe",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "to be in something is to be inside it, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "snow-shoes",
+       "at": 10,
+       "gives": "SKIS",
+       "note": "skis are worn on the feet for travelling over snow"
+      },
+      {
+       "words": "A page",
+       "at": 0,
+       "gives": "P",
+       "note": "p is the abbreviation for page"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young attendant dressed for winter takes some gentle exercise.",
+     "walkthrough": "The page looks like a boy attendant, but it is a leaf of a book, abbreviated.",
+     "definitionFit": "Jumping over a rope is a typical gentle exercise, as boxers know."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "page"
+    }
+   }
   },
   {
    "number": 16,
@@ -329,7 +959,48 @@
     "text": "Out-of-the-way places regarded by Americans as all right in small numbers",
     "enumeration": "5"
    },
-   "solution": "NOOKS"
+   "solution": "NOOKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Out-of-the-way places",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 57,
+       "note": "to be in something is to be inside it, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "small numbers",
+       "at": 60,
+       "gives": "NOS",
+       "note": "nos is the short form of numbers, 'small' meaning abbreviated"
+      },
+      {
+       "words": "regarded by Americans as all right",
+       "at": 22,
+       "gives": "OK",
+       "note": "OK is the American expression for all right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A few remote spots meet with approval from American visitors.",
+     "walkthrough": "'Small numbers' suggests only a few; 'small' really says the word is abbreviated.",
+     "definitionFit": "Secluded corners and recesses are tucked away from the main path."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "small"
+    }
+   }
   },
   {
    "number": 17,
@@ -343,7 +1014,34 @@
     "text": "Is (to some extent, at least) a self-filler!",
     "enumeration": "4"
    },
-   "solution": "EATS"
+   "solution": "EATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is (to some extent, at least) a self-filler!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is (to some extent, at least) a self-filler",
+       "at": 0,
+       "note": "a self-filler was a fountain pen; here it is a person putting something into their own stomach"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A self-filler is a kind of fountain pen, but this one fills themselves with food; 'to some extent' allows for stopping short of full.",
+     "definitionFit": "Someone who takes food is filling their own stomach."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "self-filler"
+    }
+   }
   },
   {
    "number": 18,
@@ -357,7 +1055,40 @@
     "text": "The middle of the brook running through Saragossa",
     "enumeration": "4"
    },
-   "solution": "EBRO"
+   "solution": "EBRO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "running through Saragossa",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "The middle of",
+       "at": 0,
+       "note": "the middle of something is its inner part, so the outside letters are ignored"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the brook",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We stand at the centre of a small stream in a Spanish city.",
+     "walkthrough": "The brook is not itself the stream wanted: it lends its letters, and a much larger river is what runs through the city.",
+     "definitionFit": "Saragossa, in north-east Spain, stands on this great river."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "brook"
+    }
+   }
   },
   {
    "number": 19,
@@ -371,7 +1102,34 @@
     "text": "It might well be the result of plotting",
     "enumeration": "5"
    },
-   "solution": "GRAPH"
+   "solution": "GRAPH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It might well be the result of plotting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It might well be the result of plotting",
+       "at": 0,
+       "note": "the plotting is of points on squared paper, not of conspirators"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Plotting' suggests conspiracy, but here it is marking points against two axes.",
+     "definitionFit": "Marking points on axes and joining them produces this kind of diagram."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "plotting"
+    }
+   }
   },
   {
    "number": 19,
@@ -385,7 +1143,34 @@
     "text": "But if the salmon is suspect it won't be!",
     "enumeration": "7"
    },
-   "solution": "GRILLED"
+   "solution": "GRILLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But if the salmon is suspect it won't be!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But if the salmon is suspect it won't be",
+       "at": 0,
+       "note": "a police suspect is given this treatment, but a fish that smells doubtful is not"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A suspect is usually questioned hard by the police; the same word is a way to cook fish, and a suspect salmon goes in the bin instead.",
+     "definitionFit": "Cooked under the heat or interrogated: one happens to good salmon, the other to a suspect."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "suspect"
+    }
+   }
   },
   {
    "number": 20,
@@ -399,7 +1184,48 @@
     "text": "Award held by wounded man",
     "enumeration": "7"
    },
-   "solution": "HUMBERT"
+   "solution": "HUMBERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "man",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "held by",
+       "at": 6,
+       "note": "what is held by something sits within its grip, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wounded",
+       "at": 14,
+       "gives": "HURT",
+       "note": "someone wounded is hurt"
+      },
+      {
+       "words": "Award",
+       "at": 0,
+       "gives": "MBE",
+       "note": "the MBE, Member of the Order of the British Empire, is a British honour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An injured soldier possesses a medal.",
+     "walkthrough": "'Wounded man' wants to be one phrase; 'wounded' is wordplay, and 'man' alone asks for a male name.",
+     "definitionFit": "A male forename, borne by the narrator of Nabokov's Lolita and by kings of Italy in its Italian form."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "man"
+    }
+   }
   },
   {
    "number": 21,
@@ -413,7 +1239,48 @@
     "text": "Their job is to guard strongholds containing the Queen",
     "enumeration": "7"
    },
-   "solution": "KEEPERS"
+   "solution": "KEEPERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Their job is to guard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "containing",
+       "at": 34,
+       "note": "to contain something is to have it inside, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "strongholds",
+       "at": 22,
+       "gives": "KEEPS",
+       "note": "a keep is the strongest tower of a castle"
+      },
+      {
+       "words": "the Queen",
+       "at": 45,
+       "gives": "ER",
+       "note": "ER stands for Elizabeth Regina, the late Queen's cipher"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sentries protect the fortresses where the monarch lives.",
+     "walkthrough": "'To guard strongholds' reads as one job; break it after 'guard'.",
+     "definitionFit": "Custodians, as in zoos, prisons or museums, look after and protect what is in their charge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "strongholds"
+    }
+   }
   },
   {
    "number": 22,
@@ -427,7 +1294,33 @@
     "text": "Stop operating for a time",
     "enumeration": "7"
    },
-   "solution": "SUSPEND"
+   "solution": "SUSPEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stop operating for a time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stop operating for a time",
+       "at": 0,
+       "note": "halt something temporarily, meaning to let it start again later"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The surface could be an order to a surgeon or a factory; it is almost a straight definition.",
+     "definitionFit": "To halt a service or activity temporarily, rather than end it for good, is to leave it hanging."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "operating"
+    }
+   }
   },
   {
    "number": 23,
@@ -441,7 +1334,53 @@
     "text": "Dad gets nothing back for this kind of material",
     "enumeration": "6"
    },
-   "solution": "POPLIN"
+   "solution": "POPLIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this kind of material",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Dad",
+       "at": 0,
+       "gives": "POP",
+       "note": "pop is an informal word for father"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 17,
+         "note": "back says that something is read in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nothing",
+         "at": 9,
+         "gives": "NIL",
+         "note": "nil is a score of nothing"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Father returns some cloth and receives no refund.",
+     "walkthrough": "'Back' turns NIL into LIN.",
+     "definitionFit": "A strong corded fabric, often of cotton, used for shirts and dresses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 24,
@@ -455,7 +1394,34 @@
     "text": "The burden of the past",
     "enumeration": "6"
    },
-   "solution": "FARDEL"
+   "solution": "FARDEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The burden of the past",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The burden of the past",
+       "at": 0,
+       "note": "an old word for a load; Hamlet asks who would bear such things"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase suggests guilt or history weighing on us; 'of the past' just says that the word for a burden is an archaic one.",
+     "definitionFit": "Archaic word for a bundle or load, known from Hamlet's 'To be or not to be' speech."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "past"
+    }
+   }
   },
   {
    "number": 25,
@@ -468,6 +1434,29 @@
    "clue": {
     "text": "A point that may penetrate a swift horse.",
     "enumeration": "4"
+   },
+   "solution": "BARB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A point that may penetrate",
+      "at": 0,
+      "meaning": "the sharp backward-facing tip on an arrow or fish hook"
+     },
+     {
+      "text": "a swift horse",
+      "at": 27,
+      "meaning": "a fast breed from North Africa"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue reads straight on, as though the point pierced the animal; split it after 'penetrate'.",
+     "definitionFit": "It is the sharp part of a hook or arrow, and also the fast breed of mount from Barbary in North Africa."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "penetrate"
+    }
    }
   },
   {
@@ -482,7 +1471,33 @@
     "text": "… the minimum number of times!",
     "enumeration": "4"
    },
-   "solution": "ONCE"
+   "solution": "ONCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the minimum number of times!",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "the minimum number of times",
+       "at": 2,
+       "note": "if a thing happens at all, this is how often it must at least have happened"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The dots suggest a run-on from the clue before, but nothing is needed from it.",
+     "definitionFit": "Anything that happens at all must happen on a single occasion at least."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "times"
+    }
+   }
   },
   {
    "number": 27,
@@ -502,7 +1517,39 @@
      }
     ]
    },
-   "solution": "LEAVEALONE"
+   "solution": "LEAVEALONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Don't disturb",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A holiday",
+       "at": 0,
+       "gives": "LEAVE",
+       "note": "leave is time off from work or service"
+      },
+      {
+       "words": "by oneself",
+       "at": 10,
+       "gives": "ALONE",
+       "note": "on one's own, with nobody else there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone taking a solitary break wants no interruptions.",
+     "definitionFit": "To let a person or thing be is to refrain from bothering it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -516,7 +1563,41 @@
     "text": "The early part of the day is for a modern novelist",
     "enumeration": "4"
    },
-   "solution": "AMIS"
+   "solution": "AMIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a modern novelist",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The early part of the day",
+       "at": 0,
+       "gives": "AM",
+       "note": "a.m. marks the hours before noon"
+      },
+      {
+       "words": "is",
+       "at": 26,
+       "gives": "IS",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A contemporary author keeps the mornings for writing.",
+     "walkthrough": "'Is' looks like a mere joining verb, but it is spelt out in the answer.",
+     "definitionFit": "Kingsley, author of Lucky Jim, and his son Martin both wrote twentieth-century fiction."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "is"
+    }
+   }
   },
   {
    "number": 29,
@@ -530,7 +1611,41 @@
     "text": "Unusually astute bend for newcomers into society",
     "enumeration": "10"
    },
-   "solution": "DEBUTANTES"
+   "solution": "DEBUTANTES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "newcomers into society",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Unusually",
+       "at": 0,
+       "note": "in an unusual manner, so the letters take an unfamiliar order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "astute bend",
+       "at": 10,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A remarkably clever turn is made for people just joining a community.",
+     "walkthrough": "'Society' is fashionable high society: in Britain, young women were formally presented at court.",
+     "definitionFit": "Young women making their first formal appearance in fashionable circles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "society"
+    }
+   }
   }
  ]
 }
