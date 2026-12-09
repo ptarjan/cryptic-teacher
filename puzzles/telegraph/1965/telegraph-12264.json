@@ -15,8 +15,58 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
+  "printed": {
+   "2-down": "POTSHERD",
+   "4-down": "STYLIST",
+   "5-down": "STIFLE",
+   "6-down": "ANTHEA",
+   "7-down": "WELLDONE",
+   "9-across": "TENDER",
+   "12-across": "REVELS",
+   "13-across": "SHERATON",
+   "14-down": "HOST",
+   "15-across": "OTTO",
+   "16-down": "TINE",
+   "17-across": "HOUDINI",
+   "18-down": "OKLAHOMA",
+   "19-across": "SHARPER",
+   "20-down": "HORNPIPE",
+   "21-down": "ROLLEDUP",
+   "22-across": "NATO",
+   "23-down": "ATTRACT",
+   "24-across": "CLARINET",
+   "25-down": "ROTATE",
+   "27-across": "RELISH",
+   "28-down": "SORTED",
+   "29-across": "SHOTOVER",
+   "30-across": "POETRY",
+   "31-across": "EMETIC"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "INTIME",
+    "sure": 98,
+    "flag": false
+   },
+   "8-across": {
+    "answer": "INNOCENT",
+    "sure": 99,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "LEFTHALF",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -35,6 +85,29 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "INTIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How the band should play",
+      "at": 0,
+      "meaning": "musicians ought to keep to the beat together"
+     },
+     {
+      "text": "eventually",
+      "at": 25,
+      "meaning": "sooner or later, once enough months or years have gone by"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Players who keep to the beat stay together, and something that happens eventually happens as the months pass."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "eventually"
+    }
    }
   },
   {
@@ -49,7 +122,34 @@
     "text": "A bit of an old crock, maybe!",
     "enumeration": "8"
    },
-   "solution": "POTSHERD"
+   "solution": "POTSHERD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bit of an old crock, maybe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A bit of an old crock, maybe",
+       "at": 0,
+       "note": "crock is slang for a worn-out person or car, but here it is an earthenware jar, and the bit is what an archaeologist digs up"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Old crock' suggests a decrepit person or car, but a crock is also an earthenware jar.",
+     "definitionFit": "Archaeologists use this name for a broken fragment of ancient earthenware."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "crock"
+    }
+   }
   },
   {
    "number": 3,
@@ -62,6 +162,58 @@
    "clue": {
     "text": "English poet presenting a strange sonnet about New York",
     "enumeration": "8"
+   },
+   "solution": "TENNYSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "English poet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 41,
+       "note": "about can mean surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "strange",
+         "at": 26,
+         "note": "strange means odd or out of the ordinary, so the letters take an unfamiliar order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sonnet",
+         "at": 34
+        }
+       ]
+      },
+      {
+       "words": "New York",
+       "at": 47,
+       "gives": "NY",
+       "note": "NY is the postal abbreviation for New York"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet from England offers an odd fourteen-line poem about an American city.",
+     "walkthrough": "'strange' rearranges SONNET into TENSON, and 'about' sets that round NY. 'About' looks like the poem's subject but is the container.",
+     "definitionFit": "Alfred, Lord Tennyson was Poet Laureate in Victorian times."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -76,7 +228,48 @@
     "text": "Elegant writer putting pen to catalogue",
     "enumeration": "7"
    },
-   "solution": "STYLIST"
+   "solution": "STYLIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Elegant writer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 27,
+       "note": "one thing is put to another, so the parts are set next to each other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pen",
+       "at": 23,
+       "gives": "STY",
+       "note": "a pen for pigs is a sty"
+      },
+      {
+       "words": "catalogue",
+       "at": 30,
+       "gives": "LIST",
+       "note": "a catalogue is a list of items"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A refined author starts writing in a catalogue.",
+     "walkthrough": "The 'pen' looks like the writer's tool but is the pigs' enclosure; 'to' only joins the two parts.",
+     "definitionFit": "An author noted for polished, graceful prose is called this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pen"
+    }
+   }
   },
   {
    "number": 5,
@@ -90,7 +283,40 @@
     "text": "Equine joint that confuses itself",
     "enumeration": "6"
    },
-   "solution": "STIFLE"
+   "solution": "STIFLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Equine joint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "confuses",
+       "at": 18,
+       "note": "to confuse is to muddle or mix up, so the letters lose their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "itself",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Part of a horse's leg gets itself into a muddle.",
+     "walkthrough": "'confuses' rearranges the letters of 'itself'. The joint is better known to riders than to most solvers.",
+     "definitionFit": "On a horse's hind leg this joint corresponds to the human knee."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "confuses"
+    }
+   }
   },
   {
    "number": 6,
@@ -104,7 +330,54 @@
     "text": "All three varieties of article go to one girl",
     "enumeration": "6"
    },
-   "solution": "ANTHEA"
+   "solution": "ANTHEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one girl",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "go to",
+       "at": 31,
+       "note": "the parts go to make up the whole, so they are run together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "All three varieties of article",
+       "at": 0,
+       "gives": "AN",
+       "note": "English grammar has three articles, and this is the indefinite one used before a vowel"
+      },
+      {
+       "words": "All three varieties of article",
+       "at": 0,
+       "gives": "THE",
+       "note": "the definite article of English grammar"
+      },
+      {
+       "words": "All three varieties of article",
+       "at": 0,
+       "gives": "A",
+       "note": "the indefinite article used before a consonant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single girl receives goods of every kind in stock.",
+     "walkthrough": "The 'article' sounds like an object for sale but is the grammatical kind, and English has just three; 'go to' joins them.",
+     "definitionFit": "A female given name, of Greek origin, meaning flowery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   },
   {
    "number": 7,
@@ -124,7 +397,41 @@
      }
     ]
    },
-   "solution": "WELLDONE"
+   "solution": "WELLDONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nice work",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Spring",
+       "at": 0,
+       "gives": "WELL",
+       "note": "a well is a source of water, as a spring is"
+      },
+      {
+       "words": "over",
+       "at": 7,
+       "gives": "DONE",
+       "note": "something that is over is finished, or done"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "With the season ended, somebody gets congratulated.",
+     "walkthrough": "'Spring' looks like the season or a leap; it is a source of water. The definition is an exclamation of praise.",
+     "definitionFit": "Both are said to congratulate somebody on a job."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spring"
+    }
+   }
   },
   {
    "number": 8,
@@ -137,6 +444,29 @@
    "clue": {
     "text": "Blameless promoter of the Fourth Crusade",
     "enumeration": "8"
+   },
+   "solution": "INNOCENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blameless",
+      "at": 0,
+      "meaning": "free of guilt"
+     },
+     {
+      "text": "promoter of the Fourth Crusade",
+      "at": 10,
+      "meaning": "the pope, third of his name, who called the expedition in 1198"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue reads as one phrase about a faultless crusader, but the second part names a medieval pope.",
+     "definitionFit": "Someone without guilt is blameless, and the third pope of the name launched the Fourth Crusade."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Blameless"
+    }
    }
   },
   {
@@ -151,7 +481,29 @@
     "text": "An offer for a small vessel, perhaps",
     "enumeration": "6"
    },
-   "solution": "TENDER"
+   "solution": "TENDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An offer",
+      "at": 0,
+      "meaning": "a formal bid for a contract"
+     },
+     {
+      "text": "a small vessel, perhaps",
+      "at": 13,
+      "meaning": "a boat that ferries people or supplies to a larger ship"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue reads as a bid to buy a boat, but the boat is a second definition.",
+     "definitionFit": "A contractor's bid is one sense, and a boat that serves a larger ship is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "offer"
+    }
+   }
   },
   {
    "number": 10,
@@ -164,6 +516,40 @@
    "clue": {
     "text": "Kind of hut from which a platoon is sent overseas",
     "enumeration": "6"
+   },
+   "solution": "NISSEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind of hut",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "from which",
+       "at": 12,
+       "note": "the solution is to be taken out from the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a platoon is sent overseas",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Soldiers leave their hut to serve abroad.",
+     "walkthrough": "'from which' marks the run inside 'platoon is sent'. The hut is the wartime shelter of curved corrugated iron.",
+     "definitionFit": "The prefabricated half-cylinder military shelter is named after the engineer Peter Nissen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "from"
+    }
    }
   },
   {
@@ -175,7 +561,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "The player who couldn't eat ill his dinner?",
+    "text": "The player who couldn't eat all his dinner?",
     "enumeration": "4-4",
     "separators": [
      {
@@ -183,6 +569,30 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "LEFTHALF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The player",
+      "at": 0,
+      "meaning": "someone in a football or hockey team"
+     },
+     {
+      "text": "who couldn't eat all his dinner",
+      "at": 11,
+      "meaning": "fifty per cent of the meal was still on the plate"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The player is in an old football or hockey line-up, behind the forwards on one side. Read as a plain statement, the same words say what became of the dinner.",
+     "definitionFit": "It is an old football position, and a diner who couldn't finish might have abandoned fifty per cent of the meal."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "player"
+    }
    }
   },
   {
@@ -197,7 +607,48 @@
     "text": "Makes merry with the first lady embraced by a famous novelist!",
     "enumeration": "6"
    },
-   "solution": "LEVELS"
+   "solution": "REVELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Makes merry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embraced by",
+       "at": 32,
+       "note": "to be embraced is to be held within something's arms, so one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a famous novelist",
+       "at": 44,
+       "gives": "RLS",
+       "note": "RLS is Robert Louis Stevenson, author of Treasure Island"
+      },
+      {
+       "words": "the first lady",
+       "at": 17,
+       "gives": "EVE",
+       "note": "Eve was the first woman in the Bible"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A president's wife parties in the arms of a well-known author.",
+     "walkthrough": "'The first lady' suggests the White House but is biblical; 'embraced by' puts EVE inside the initials by which Robert Louis Stevenson is known.",
+     "definitionFit": "Someone who carouses or celebrates noisily makes merry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lady"
+    }
+   }
   },
   {
    "number": 13,
@@ -211,7 +662,42 @@
     "text": "It could be another's reaction against Chippendale",
     "enumeration": "8"
    },
-   "solution": "SHERATON"
+   "solution": "SHERATON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "reaction against Chippendale",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It could be",
+       "at": 0,
+       "note": "what follows could turn into something else, so its letters may be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "another's",
+       "at": 12,
+       "gives": "ANOTHERS",
+       "note": "taken as written, with the S included"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody else may be objecting to a style of furniture.",
+     "walkthrough": "'It could be' rearranges ANOTHERS. Chippendale and the answer are both eighteenth-century English furniture makers, the later one much plainer in style.",
+     "definitionFit": "This designer's light neoclassical furniture followed, and contrasted with, the ornate Chippendale style."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "another's"
+    }
+   }
   },
   {
    "number": 14,
@@ -225,7 +711,29 @@
     "text": "He entertains an enormous number of people",
     "enumeration": "4"
    },
-   "solution": "HOST"
+   "solution": "HOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He entertains",
+      "at": 0,
+      "meaning": "someone who receives guests"
+     },
+     {
+      "text": "an enormous number of people",
+      "at": 14,
+      "meaning": "a multitude, or an army in older English"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue reads as one sentence about a popular performer, but it splits after 'entertains'.",
+     "definitionFit": "A person who receives guests entertains them, and the same word is an old term for a multitude."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "entertains"
+    }
+   }
   },
   {
    "number": 15,
@@ -239,7 +747,51 @@
     "text": "Fragrant essence to turn to",
     "enumeration": "4"
    },
-   "solution": "OTTO"
+   "solution": "OTTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fragrant essence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 20,
+         "note": "to turn is to go round the other way, so what it acts on is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 17,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "to",
+       "at": 25,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pleasant perfume one might resort to.",
+     "walkthrough": "'turn' makes the first 'to' into OT, and the second 'to' stays as it is.",
+     "definitionFit": "It is another spelling of attar, the perfumed oil distilled from roses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 16,
@@ -253,7 +805,40 @@
     "text": "A point taken from a tournament in Egypt",
     "enumeration": "4"
    },
-   "solution": "TINE"
+   "solution": "TINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A point",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "taken from",
+       "at": 8,
+       "note": "something taken from a place is lifted out of it, so the letters are lifted from the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a tournament in Egypt",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A score is won at a sporting contest in Cairo.",
+     "walkthrough": "The point suggests a score, but it is a sharp one; 'taken from' marks the run across 'tournament in Egypt'.",
+     "definitionFit": "Each sharp prong of a fork or antler is one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 17,
@@ -267,7 +852,34 @@
     "text": "He was bound to provide entertainment before making one of his celebrated getaways!",
     "enumeration": "7"
    },
-   "solution": "HOUDINI"
+   "solution": "HOUDINI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He was bound to provide entertainment before making one of his celebrated getaways",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He was bound to provide entertainment before making one of his celebrated getaways",
+       "at": 0,
+       "note": "'bound' looks like 'obliged', but this showman was literally tied up, and the getaways were his act"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Bound to' reads as 'certain to', but the man was tied up in ropes and chains as part of his stage act.",
+     "definitionFit": "Harry Houdini was the escapologist who got free of ropes, chains and handcuffs before audiences."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bound"
+    }
+   }
   },
   {
    "number": 18,
@@ -281,7 +893,29 @@
     "text": "A well known musical state",
     "enumeration": "8"
    },
-   "solution": "OKLAHOMA"
+   "solution": "OKLAHOMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A well known musical",
+      "at": 0,
+      "meaning": "a Rodgers and Hammerstein show of 1943"
+     },
+     {
+      "text": "state",
+      "at": 21,
+      "meaning": "one of the fifty in the USA, north of Texas"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Musical' looks like an adjective describing 'state', but it is a noun, a stage show.",
+     "definitionFit": "The Rodgers and Hammerstein show takes its name from the American state where it is set."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "musical"
+    }
+   }
   },
   {
    "number": 19,
@@ -295,7 +929,33 @@
     "text": "How than a serpent's tooth it is To have a thankless child!\" (King Lear)",
     "enumeration": "7"
    },
-   "solution": "SHARPER"
+   "solution": "SHARPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How than a serpent's tooth it is To have a thankless child",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How than a serpent's tooth it is To have a thankless child!\" (King Lear)",
+       "at": 0,
+       "note": "a Shakespeare quotation with one word missing after 'How', a comparison that suits a fang"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "King Lear complains about an ungrateful daughter.",
+     "walkthrough": "This is a quotation with a word left out after 'How'. Lear says it in Act 1 of the play, cursing his daughter Goneril.",
+     "definitionFit": "Shakespeare's line needs a comparative adjective: ingratitude cuts more keenly than a fang."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -309,7 +969,48 @@
     "text": "Two different instruments join in the dance",
     "enumeration": "8"
    },
-   "solution": "HORNPIPE"
+   "solution": "HORNPIPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the dance",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "join in",
+       "at": 26,
+       "note": "to join is to connect, so the parts are linked together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Two different instruments",
+       "at": 0,
+       "gives": "HORN",
+       "note": "a horn is a brass wind instrument"
+      },
+      {
+       "words": "Two different instruments",
+       "at": 0,
+       "gives": "PIPE",
+       "note": "a pipe is a simple wind instrument"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pair of musicians take part in a dance.",
+     "walkthrough": "'join in' looks like taking part, but it only links the two instruments.",
+     "definitionFit": "It is a lively solo step traditionally performed by sailors."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "join"
+    }
+   }
   },
   {
    "number": 21,
@@ -329,7 +1030,29 @@
      }
     ]
    },
-   "solution": "ROLLEDUP"
+   "solution": "ROLLEDUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Came along casually",
+      "at": 0,
+      "meaning": "arrived in an informal way, as at a party"
+     },
+     {
+      "text": "to describe the city man's umbrella",
+      "at": 20,
+      "meaning": "a description of the tightly furled umbrella a London businessman carried"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The city man is a worker in London's financial district, by tradition wearing a bowler hat and carrying a neatly furled umbrella.",
+     "definitionFit": "It is informal for arrived, and it describes a furled umbrella such as a London banker carried."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "describe"
+    }
+   }
   },
   {
    "number": 22,
@@ -343,7 +1066,40 @@
     "text": "Its aim is to defend democracy from China to Peru",
     "enumeration": "4"
    },
-   "solution": "NATO"
+   "solution": "NATO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its aim is to defend democracy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 31,
+       "note": "the letters are drawn from the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "China to Peru",
+       "at": 36
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some body protects free government right across the world.",
+     "walkthrough": "'from China to Peru', a phrase of Dr Johnson's, looks like a worldwide range; 'from' marks the run that crosses the words.",
+     "definitionFit": "The North Atlantic alliance was founded in 1949 to protect Western democracies."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "from"
+    }
+   }
   },
   {
    "number": 23,
@@ -357,7 +1113,53 @@
     "text": "An abstainer with little right to do what opposites may well do",
     "enumeration": "7"
    },
-   "solution": "ATTRACT"
+   "solution": "ATTRACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what opposites may well do",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An",
+       "at": 0,
+       "gives": "A",
+       "note": "the indefinite article in its other form"
+      },
+      {
+       "words": "abstainer",
+       "at": 3,
+       "gives": "TT",
+       "note": "TT is short for teetotal, so it stands for someone who does not drink"
+      },
+      {
+       "words": "little right",
+       "at": 18,
+       "gives": "R",
+       "note": "R is the abbreviation of right, 'little' meaning cut short"
+      },
+      {
+       "words": "to do",
+       "at": 31,
+       "gives": "ACT",
+       "note": "to do something is to act"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A non-drinker has hardly any entitlement to behave as opposites do.",
+     "walkthrough": "'Little right' sounds like scant entitlement, but it is the abbreviation. 'To do' belongs with the wordplay, not the definition.",
+     "definitionFit": "The proverb says this of opposites, as with the poles of magnets."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 24,
@@ -371,7 +1173,47 @@
     "text": "Red wine brought round in a wood-wind",
     "enumeration": "8"
    },
-   "solution": "CLARINET"
+   "solution": "CLARINET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a wood-wind",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "brought round",
+       "at": 9,
+       "note": "one part is brought so as to go round another, enclosing it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Red wine",
+       "at": 0,
+       "gives": "CLARET",
+       "note": "claret is red wine from Bordeaux"
+      },
+      {
+       "words": "in",
+       "at": 23,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drinks are served, oddly, inside a musical instrument.",
+     "walkthrough": "'brought round' looks like serving drinks, but it puts CLARET round IN, a word that looks like mere grammar.",
+     "definitionFit": "The single-reed instrument belongs to the woodwind section of an orchestra."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 25,
@@ -385,7 +1227,59 @@
     "text": "Go round or back over a famous gallery",
     "enumeration": "6"
    },
-   "solution": "ROTATE"
+   "solution": "ROTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go round",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 17,
+       "note": "in a down entry, one part stands above another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 12,
+         "note": "going back means travelling the opposite way, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "or",
+         "at": 9,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "a famous gallery",
+       "at": 22,
+       "gives": "TATE",
+       "note": "the Tate is an art gallery in London"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor wanders about, or returns, above a well-known art collection.",
+     "walkthrough": "'back' turns 'or' into RO, and 'over' sets it above TATE, the London art gallery, in a down entry.",
+     "definitionFit": "Anything that turns on an axis goes round."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
+   }
   },
   {
    "number": 26,
@@ -398,6 +1292,35 @@
    "clue": {
     "text": "Perfectly good starter?",
     "enumeration": "6"
+   },
+   "solution": "NOVICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "starter",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "NO VICE",
+     "parts": [
+      {
+       "words": "Perfectly good",
+       "at": 0,
+       "note": "someone perfectly good has not a single bad habit"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Starter' suggests the first course of a meal, but it is a person just beginning. A perfectly good person would have no bad habits at all.",
+     "definitionFit": "Someone just starting at an activity is a beginner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "starter"
+    }
    }
   },
   {
@@ -412,7 +1335,28 @@
     "text": "A condiment to get pleasure out of",
     "enumeration": "6"
    },
-   "solution": "RELISH"
+   "solution": "RELISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A condiment",
+      "at": 0,
+      "meaning": "a spicy sauce or pickle eaten with food"
+     },
+     {
+      "text": "to get pleasure out of",
+      "at": 12,
+      "meaning": "to enjoy something greatly"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue reads as one phrase about an enjoyable sauce, but it splits into a noun and a verb.",
+     "definitionFit": "The noun is a spicy pickle served with food, and the verb means to enjoy."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -426,7 +1370,40 @@
     "text": "Ordered out of Dorset",
     "enumeration": "6"
    },
-   "solution": "SORTED"
+   "solution": "SORTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ordered",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out of",
+       "at": 8,
+       "note": "something made out of a material is formed by reworking it, so letters are reworked"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dorset",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is told to leave an English county.",
+     "walkthrough": "'Ordered' looks like a command to leave, but it means arranged; 'out of' rearranges the letters of Dorset, a county in south-west England.",
+     "definitionFit": "Things put into a proper arrangement have been ordered."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ordered"
+    }
+   }
   },
   {
    "number": 29,
@@ -440,7 +1417,30 @@
     "text": "Shaw character who aimed too high?",
     "enumeration": "8"
    },
-   "solution": "SHOTOVER"
+   "solution": "SHOTOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shaw character",
+      "at": 0,
+      "meaning": "the old sea captain in the play Heartbreak House"
+     },
+     {
+      "text": "who aimed too high",
+      "at": 15,
+      "meaning": "fired so that the bullet passed above the target"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The character is the elderly captain in Bernard Shaw's play Heartbreak House. Split into two words, the name says what a marksman with too high an aim did.",
+     "definitionFit": "The captain is in Heartbreak House, and a marksman aiming too high would have fired above the target."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "aimed"
+    }
+   }
   },
   {
    "number": 30,
@@ -454,7 +1454,11 @@
     "text": "Metrical composition which gets three points finally",
     "enumeration": "6"
    },
-   "solution": "POETRY"
+   "solution": "POETRY",
+   "annotationWithheld": {
+    "why": "\"Metrical composition which gets three points finally\": TRY is the three points (old rugby scoring) at the end, but nothing in the clue gives POE unless 'Metrical composition' is both the definition and POEM",
+    "clue": "Metrical composition which gets three points finally"
+   }
   },
   {
    "number": 31,
@@ -468,7 +1472,53 @@
     "text": "It's a sickening thing to quote me the wrong way!",
     "enumeration": "6"
    },
-   "solution": "EMETIC"
+   "solution": "EMETIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's a sickening thing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "the wrong way",
+       "at": 35,
+       "note": "something facing the wrong way is back to front, so letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "quote",
+         "at": 26,
+         "gives": "CITE",
+         "note": "to quote a source is to cite it"
+        },
+        {
+         "words": "me",
+         "at": 32,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is disgusted at being misquoted.",
+     "walkthrough": "'the wrong way' suggests misquoting, but it turns CITE ME back to front. 'Sickening' is meant literally.",
+     "definitionFit": "It is a medicine that makes the patient vomit."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sickening"
+    }
+   }
   },
   {
    "number": 32,
@@ -481,6 +1531,48 @@
    "clue": {
     "text": "Takes suitable remedies around",
     "enumeration": "8"
+   },
+   "solution": "CAPTURES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Takes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 24,
+       "note": "what goes around something encloses it, so one part holds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "remedies",
+       "at": 15,
+       "gives": "CURES",
+       "note": "remedies are cures"
+      },
+      {
+       "words": "suitable",
+       "at": 6,
+       "gives": "APT",
+       "note": "something suitable is apt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody carries the right medicines from place to place.",
+     "walkthrough": "'around' puts CURES outside APT. 'Takes' looks like carrying or swallowing, but it is seizing.",
+     "definitionFit": "To seize a chess piece or a town is to take it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Takes"
+    }
    }
   }
  ]
