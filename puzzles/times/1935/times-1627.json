@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-01",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "SEASONG",
    "1-down": "SIRRAH",
@@ -49,8 +49,23 @@
    "28-across": "NINES",
    "29-across": "GERMANE",
    "30-across": "ALABAMA"
+  },
+  "looked": {
+   "3-down": {
+    "answer": "OCTOROON",
+    "sure": 93,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "ERIN",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,7 +79,41 @@
     "text": "Prolong the season musically",
     "enumeration": "7"
    },
-   "solution": "SEASONG"
+   "solution": "SEASONG",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Prolong the",
+       "at": 0,
+       "note": "to prolong something is to make it longer, so an extra piece goes on the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "season",
+       "at": 12,
+       "note": "taken as written"
+      },
+      {
+       "words": "musically",
+       "at": 19,
+       "gives": "G",
+       "note": "G is a note of the musical scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A concert society keeps its programme of performances running a little longer.",
+     "walkthrough": "'Prolong the' lengthens SEASON by a note, G. The result, a sea-song, is itself something musical, though no word of the clue defines it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "musically"
+    }
+   }
   },
   {
    "number": 1,
@@ -78,7 +127,35 @@
     "text": "Tweed' is rising",
     "enumeration": "6"
    },
-   "solution": "SIRRAH"
+   "solution": "SIRRAH",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "is rising",
+       "at": 7,
+       "note": "something rising goes up, so in a down entry it is read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tweed'",
+       "at": 0,
+       "gives": "HARRIS",
+       "note": "Harris tweed is the cloth woven in the Outer Hebrides of Scotland"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Tweed looks like the Scottish river in flood, but it is the cloth, HARRIS, which 'is rising' turns upwards. No word defines the result, an old contemptuous form of address."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rising"
+    }
+   }
   },
   {
    "number": 2,
@@ -92,7 +169,42 @@
     "text": "Circuitous elevenses",
     "enumeration": "6"
    },
-   "solution": "AMBITS"
+   "solution": "AMBITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Circuitous",
+      "at": 0,
+      "note": "an adjective where the answer is a noun, so read it as having to do with circuits"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "elevenses",
+       "at": 11,
+       "gives": "AM",
+       "note": "the British mid-morning snack is eaten before noon, so a.m."
+      },
+      {
+       "words": "elevenses",
+       "at": 11,
+       "gives": "BITS",
+       "note": "a snack is a few bits to eat"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Elevenses is the British mid-morning snack, whimsically 'a.m. bits'.",
+     "definitionFit": "An ambit is a circuit or boundary, so the plural is loosely what something circuitous follows."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "elevenses"
+    }
+   }
   },
   {
    "number": 3,
@@ -106,7 +218,33 @@
     "text": "Black and white mix",
     "enumeration": "8"
    },
-   "solution": "OCTOROON"
+   "solution": "OCTOROON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Black and white mix",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Black and white mix",
+       "at": 0,
+       "note": "the mixture is one of ancestry, in a dated term for a person with one black great-grandparent"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The colours suggest paint or a drink, but they are racial. The term, now considered offensive, is for someone of one-eighth black ancestry.",
+     "definitionFit": "A dated and now offensive term for a person whose ancestry is one-eighth African and otherwise European."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mix"
+    }
+   }
   },
   {
    "number": 4,
@@ -117,10 +255,46 @@
    },
    "length": 4,
    "clue": {
-    "text": "So dangerous 8 yet so comfortable upside down",
+    "text": "So dangerous yet so comfortable upside down",
     "enumeration": "4"
    },
-   "solution": "GUNS"
+   "solution": "GUNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "So dangerous",
+      "at": 0,
+      "note": "an adjective where the answer is a noun: things that are so dangerous"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "upside down",
+       "at": 32,
+       "note": "what is upside down in a down entry is read from the bottom up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "so comfortable",
+       "at": 17,
+       "gives": "SNUG",
+       "note": "snug means warm and comfortable"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something perilous turns out to be cosy once it is turned over.",
+     "walkthrough": "'upside down' turns SNUG over, which gives the dangerous things.",
+     "definitionFit": "Firearms are things that can kill, so they are dangerous."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "comfortable"
+    }
+   }
   },
   {
    "number": 5,
@@ -134,7 +308,32 @@
     "text": "\"For he to-day that sheds his blood with me Shall be my — \" (Shakespeare)",
     "enumeration": "7"
    },
-   "solution": "BROTHER"
+   "solution": "BROTHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"For he to-day that sheds his blood with me Shall be my — \" (Shakespeare)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "For he to-day that sheds his blood with me Shall be my — \" (Shakespeare)",
+       "at": 1,
+       "note": "a line from the king's speech before Agincourt in Henry V, with its last word left for the solver"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain quotation to complete, from the St Crispin's Day speech in Henry V: 'we few, we happy few, we band of brothers'.",
+     "definitionFit": "King Henry promises his soldiers kinship in battle: whoever bleeds beside him at Agincourt becomes family."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -154,7 +353,11 @@
      }
     ]
    },
-   "solution": "BIGGINHILL"
+   "solution": "BIGGINHILL",
+   "annotationWithheld": {
+    "why": "Held as 'Large drink on an game eminence in Kent': the word 'game' is stray, run in from another clue (13 down has 'card game'). Without it: BIG GIN on HILL.",
+    "clue": "Large drink on an game eminence in Kent (two words)"
+   }
   },
   {
    "number": 6,
@@ -168,7 +371,39 @@
     "text": "Shouting unhushed",
     "enumeration": "6"
    },
-   "solution": "OUTING"
+   "solution": "OUTING",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "unhushed",
+       "at": 9,
+       "note": "to hush is to say 'sh!', so losing the hush means losing those letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Shouting",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "gives": "SH",
+       "note": "the sound made to hush someone"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'unhushed' takes away the hush, SH, from 'Shouting'. No word defines the result, a pleasure trip."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "unhushed"
+    }
+   }
   },
   {
    "number": 7,
@@ -181,6 +416,37 @@
    "clue": {
     "text": "They sound like distinguished physicians",
     "enumeration": "8"
+   },
+   "solution": "HOARDERS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "HOARDERS",
+     "indicators": [
+      {
+       "text": "They sound like",
+       "at": 0,
+       "note": "the wanted word is heard as another that is spelt differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "distinguished physicians",
+       "at": 16,
+       "gives": "HORDERS",
+       "note": "Lord Horder was a famous British doctor of the 1930s, physician to the royal family; more than one are Horders"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people have the voices of eminent doctors.",
+     "walkthrough": "Lord Horder, royal physician when this clue was set in 1935, supplies the surname. 'They sound like' gives its homophone, people who store things up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
    }
   },
   {
@@ -195,7 +461,32 @@
     "text": "Vibrating",
     "enumeration": "8"
    },
-   "solution": "RESONANT"
+   "solution": "RESONANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vibrating",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Vibrating",
+       "at": 0,
+       "note": "a plain definition: think of a sound that keeps ringing"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight definition with no wordplay, common in crosswords of the 1930s.",
+     "definitionFit": "A body that echoes or keeps ringing does so because it trembles in sympathy with a sound."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -209,7 +500,42 @@
     "text": "Force back a perverse root",
     "enumeration": "5"
    },
-   "solution": "REBUT"
+   "solution": "REBUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Force back",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "a perverse",
+       "at": 11,
+       "note": "perverse means turned the wrong way, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "root",
+       "at": 22,
+       "gives": "TUBER",
+       "note": "a tuber, such as a potato, is loosely a root vegetable"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener struggles to push a stubborn root back into the ground.",
+     "walkthrough": "'perverse' turns TUBER the wrong way. 'Force back' could pass for the turning instruction, but it is the definition.",
+     "definitionFit": "The old sense is to repel or drive off an attack, as an argument is nowadays repelled."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 10,
@@ -223,7 +549,33 @@
     "text": "Patchings (anag.)",
     "enumeration": "9"
    },
-   "solution": "NIGHTCAPS"
+   "solution": "NIGHTCAPS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 11,
+       "note": "the printed label is short for anagram, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Patchings",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A bare anagram, marked 'anag.', with no definition: rearranging PATCHINGS gives the drinks, or the headgear, taken at bedtime."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -237,7 +589,35 @@
     "text": "Croats at play",
     "enumeration": "6"
    },
-   "solution": "ACTORS"
+   "solution": "ACTORS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "at play",
+       "at": 7,
+       "note": "things at play are moving about freely, so the letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Croats",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'at play' rearranges CROATS. It also hints at the result, people at work in a play."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "play"
+    }
+   }
   },
   {
    "number": 12,
@@ -257,7 +637,35 @@
      }
     ]
    },
-   "solution": "LIONSDEN"
+   "solution": "LIONSDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scene of heroic tonsorial achievement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Scene of heroic tonsorial achievement",
+       "at": 0,
+       "note": "tonsorial means to do with barbers; a proverb about courage uses a word for facial hair as a verb"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A barber has pulled off a magnificent haircut somewhere.",
+     "walkthrough": "To 'beard the lion in his den' is to confront a powerful person on home ground. The clue takes 'beard' as barber's work.",
+     "definitionFit": "Bearding the beast at home is the proverbial brave deed, and this is the place where it happens."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tonsorial"
+    }
+   }
   },
   {
    "number": 13,
@@ -277,7 +685,11 @@
      }
     ]
    },
-   "solution": "FOOTBRIDGE"
+   "solution": "FOOTBRIDGE",
+   "annotationWithheld": {
+    "why": "Held as 'Is this a card game in which there are two words': garbled. 'words' is run in from another clue's '(two words)' and the real ending after 'two' is lost.",
+    "clue": "Is this a card game in which there are two words"
+   }
   },
   {
    "number": 14,
@@ -291,7 +703,11 @@
     "text": "Rambling Miss Per",
     "enumeration": "7"
    },
-   "solution": "DOROTHY"
+   "solution": "DOROTHY",
+   "annotationWithheld": {
+    "why": "Held as 'Rambling Miss Per': the clue is cut short. The answer needs the rambling rose Dorothy Perkins, so the rest of the surname ('kins') seems lost, more letters than an OCR repair allows.",
+    "clue": "Rambling Miss Per"
+   }
   },
   {
    "number": 15,
@@ -304,6 +720,34 @@
    "clue": {
     "text": "Greenland?",
     "enumeration": "4"
+   },
+   "solution": "ERIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Greenland?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Greenland?",
+       "at": 0,
+       "note": "not the Arctic island: split the word and think of a land famous for being green"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The question mark warns that this is not the Arctic island: it is a green land, Ireland, the Emerald Isle, under its poetic name.",
+     "definitionFit": "This is the poetic name of Ireland, the Emerald Isle, known for its lush grass."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Greenland?"
+    }
    }
   },
   {
@@ -318,7 +762,43 @@
     "text": "Throw fish at chess",
     "enumeration": "8"
    },
-   "solution": "CASTLING"
+   "solution": "CASTLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at chess",
+      "at": 11,
+      "note": "the definition says only where it happens: a move made in the game is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Throw",
+       "at": 0,
+       "gives": "CAST",
+       "note": "to cast is to throw"
+      },
+      {
+       "words": "fish",
+       "at": 6,
+       "gives": "LING",
+       "note": "ling is a long-bodied sea fish related to cod"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is hurling fish at a chess match.",
+     "walkthrough": "'at chess' looks like the target of the throw, but it is the definition.",
+     "definitionFit": "It is the special move in which the king and a rook both shift in a single turn."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "at"
+    }
+   }
   },
   {
    "number": 17,
@@ -332,7 +812,29 @@
     "text": "Paradoxical way for me to declare my propriety.",
     "enumeration": "8"
    },
-   "solution": "IMPROPER"
+   "solution": "IMPROPER",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IM PROPER",
+     "parts": [
+      {
+       "words": "Paradoxical way for me to declare my propriety",
+       "at": 0,
+       "note": "a claim in the first person to be correct in behaviour, which becomes its own opposite when the words are closed up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has an odd, self-contradictory way of claiming to be respectable.",
+     "walkthrough": "'I'm proper', declared as one word, says the reverse of what is meant: that is the paradox."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 18,
@@ -346,7 +848,11 @@
     "text": "Great snakes! This is one of them flight",
     "enumeration": "8"
    },
-   "solution": "ANACONDA"
+   "solution": "ANACONDA",
+   "annotationWithheld": {
+    "why": "Held as 'Great snakes! This is one of them flight': the last word 'flight' is stray, run in from 23 down ('after an early flight').",
+    "clue": "Great snakes! This is one of them flight"
+   }
   },
   {
    "number": 19,
@@ -360,7 +866,35 @@
     "text": "All the Psalms end musically like this",
     "enumeration": "4"
    },
-   "solution": "ALMS"
+   "solution": "ALMS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "end musically like this",
+       "at": 15,
+       "note": "this says how something finishes, so only its closing letters are wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "All the Psalms",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Every psalm sung in church finishes with the same musical phrase.",
+     "walkthrough": "'end musically like this' asks for the closing letters of 'Psalms'; church music is only the picture, and no word defines the charitable gifts they spell."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "musically"
+    }
+   }
   },
   {
    "number": 20,
@@ -374,7 +908,42 @@
     "text": "Where to find an hotel in Ireland",
     "enumeration": "7"
    },
-   "solution": "ATHLONE"
+   "solution": "ATHLONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Ireland",
+      "at": 23,
+      "note": "the definition says only that the place lies there; a town is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Where to find",
+       "at": 0,
+       "note": "what follows has to be looked for in the result, so its letters are placed differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an hotel",
+       "at": 14,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller asks where one might stay while touring Ireland.",
+     "walkthrough": "'Where to find' is a loose anagram signal: the Irish town's name is a place where the letters of AN HOTEL can all be found.",
+     "definitionFit": "It is a town on the River Shannon, in the middle of the Irish Republic."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hotel"
+    }
+   }
   },
   {
    "number": 21,
@@ -388,7 +957,34 @@
     "text": "A leg-clasp",
     "enumeration": "6"
    },
-   "solution": "FIBULA"
+   "solution": "FIBULA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A leg-clasp",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A leg-clasp",
+       "at": 0,
+       "note": "one word names both a bone of the lower leg and an ancient brooch or clasp"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It looks like a garter. Split at the hyphen, it points to the leg bone and the Roman brooch that share one Latin name.",
+     "definitionFit": "The outer bone below the knee takes its Latin name from a brooch, so it belongs to both halves."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "leg-clasp"
+    }
+   }
   },
   {
    "number": 22,
@@ -402,7 +998,35 @@
     "text": "In some circumstances apparently the price of pork or chicken",
     "enumeration": "6"
    },
-   "solution": "GUINEA"
+   "solution": "GUINEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In some circumstances apparently the price of pork or chicken",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In some circumstances apparently the price of pork or chicken",
+       "at": 0,
+       "note": "think of an old British sum of money that stands in front of both a pig and a fowl in animal names"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopper wonders what the butcher is charging for meat.",
+     "walkthrough": "A guinea was an old British coin worth 21 shillings. Guinea-pig and guinea-fowl sound like a pig and a bird priced at one each.",
+     "definitionFit": "The old sum of 21 shillings precedes pig and fowl in their names, as though it were a price tag."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "price"
+    }
+   }
   },
   {
    "number": 23,
@@ -416,7 +1040,11 @@
     "text": "He was engaged in salvage after an early is one of them flight",
     "enumeration": "6"
    },
-   "solution": "ELISHA"
+   "solution": "ELISHA",
+   "annotationWithheld": {
+    "why": "Held as 'He was engaged in salvage after an early is one of them flight': 'is one of them' is stray, run in from 18 down. The clue should read '... after an early flight', of the prophet who took up Elijah's mantle.",
+    "clue": "He was engaged in salvage after an early is one of them flight"
+   }
   },
   {
    "number": 24,
@@ -430,7 +1058,35 @@
     "text": "Dogged troops, no doubt",
     "enumeration": "8"
    },
-   "solution": "TERRIERS"
+   "solution": "TERRIERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dogged troops, no doubt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dogged troops, no doubt",
+       "at": 0,
+       "note": "dogged is meant both as tenacious and as having to do with dogs; the troops are British part-time soldiers with a canine nickname"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stubbornly determined soldiers are fighting on.",
+     "walkthrough": "Britain's Territorial Army, its part-time volunteer force, was nicknamed the Terriers, so its soldiers are 'dogged' in two ways.",
+     "definitionFit": "It is the nickname of Territorial Army volunteers as well as a group of tenacious canine breeds."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Dogged"
+    }
+   }
   },
   {
    "number": 25,
@@ -444,7 +1100,35 @@
     "text": "Part of a contractual obligation",
     "enumeration": "6"
    },
-   "solution": "ACTUAL"
+   "solution": "ACTUAL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Part of a",
+       "at": 0,
+       "note": "only a portion is wanted, so a run of consecutive letters is taken"
+      }
+     ],
+     "parts": [
+      {
+       "words": "contractual obligation",
+       "at": 10,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One of the duties somebody agreed to in signing a contract.",
+     "walkthrough": "'Part of a' takes the last six letters of 'contractual'; 'obligation' only completes the legal picture, and no word defines the result."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Part"
+    }
+   }
   },
   {
    "number": 26,
@@ -458,7 +1142,40 @@
     "text": "Listless visionary",
     "enumeration": "4"
    },
-   "solution": "IDEA"
+   "solution": "IDEA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Listless",
+       "at": 0,
+       "note": "split as list-less, it says to do without the letters of list"
+      }
+     ],
+     "parts": [
+      {
+       "words": "visionary",
+       "at": 9,
+       "gives": "IDEALIST",
+       "note": "a visionary is an idealist, a dreamer"
+      },
+      {
+       "gives": "LIST",
+       "note": "named by the first part of the clue's first word"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Listless' is not lethargic but list-less: IDEALIST without LIST. No word defines what remains."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Listless"
+    }
+   }
   },
   {
    "number": 27,
@@ -472,7 +1189,30 @@
     "text": "As a battered boxer",
     "enumeration": "9"
    },
-   "solution": "IMPOUNDED"
+   "solution": "IMPOUNDED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IM POUNDED",
+     "parts": [
+      {
+       "words": "As a battered boxer",
+       "at": 0,
+       "note": "what a fighter who has taken heavy punches might say of himself"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody looks as bruised as a fighter after a bad bout.",
+     "walkthrough": "The beaten boxer would say 'I'm pounded'. No word defines the result, meaning shut up in a pound or confiscated."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "boxer"
+    }
+   }
   },
   {
    "number": 28,
@@ -486,7 +1226,11 @@
     "text": "Limit of sartorial serial achievement attainment",
     "enumeration": "5"
    },
-   "solution": "NINES"
+   "solution": "NINES",
+   "annotationWithheld": {
+    "why": "Held as 'Limit of sartorial serial achievement attainment': garbled, with 'serial' and 'achievement' or 'attainment' apparently stray words from the OCR. The sense (dressed up to the nines) needs only 'Limit of sartorial attainment'.",
+    "clue": "Limit of sartorial serial achievement attainment"
+   }
   },
   {
    "number": 29,
@@ -500,7 +1244,41 @@
     "text": "A Teutonic letter is relevant",
     "enumeration": "7"
    },
-   "solution": "GERMANE"
+   "solution": "GERMANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "relevant",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A Teutonic",
+       "at": 0,
+       "gives": "GERMAN",
+       "note": "Teutonic means German"
+      },
+      {
+       "words": "letter",
+       "at": 11,
+       "gives": "E",
+       "note": "any letter of the alphabet may be meant, and here it is E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's correspondence from Berlin bears on the matter in hand.",
+     "walkthrough": "The 'letter' looks like something posted, but it is one of the alphabet, and the clue leaves open which.",
+     "definitionFit": "Both adjectives describe something closely connected with the subject under discussion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
+   }
   },
   {
    "number": 30,
@@ -514,7 +1292,48 @@
     "text": "In the manner of two degrees in America",
     "enumeration": "7"
    },
-   "solution": "ALABAMA"
+   "solution": "ALABAMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in America",
+      "at": 29,
+      "note": "the definition says only where the place is; a state is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "In the manner of",
+       "at": 0,
+       "gives": "ALA",
+       "note": "à la is French for in the manner of"
+      },
+      {
+       "words": "two degrees",
+       "at": 17,
+       "gives": "BA",
+       "note": "a BA is a Bachelor of Arts degree"
+      },
+      {
+       "words": "two degrees",
+       "at": 17,
+       "gives": "MA",
+       "note": "an MA is a Master of Arts degree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is done the way a pair of university qualifications are taken in the United States.",
+     "walkthrough": "The degrees are university ones, a bachelor's and a master's in arts, not temperature or angle.",
+     "definitionFit": "It is a southern state of the USA, with Montgomery as its capital."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "degrees"
+    }
+   }
   }
  ]
 }
