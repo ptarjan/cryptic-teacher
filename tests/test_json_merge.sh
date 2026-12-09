@@ -419,7 +419,7 @@ m, notes = J.reapply(o, a, b)
 print("solutions:", m["solutions"])
 print("solutions:", [x.get("solution") for x in m["entries"]])
 print("annotated:", [(x.get("annotation") or {}).get("by") for x in m["entries"]])
-print("noted:", sorted(int(n[1]) for n in notes if "annotation dropped, origin" in n and "answer differ" in n))
+print("noted:", sorted(int(n.split("-")[0]) for n in notes if "annotation dropped, origin" in n and "answer differ" in n))
 print("both answers:", [n for n in notes if n.startswith("2-down: annotation dropped")])
 # the ordinary merge: origin settled 2-down to another answer than the annotated one
 o2 = {"id": "x-9", "entries": [e(1, "AB", "One"), e(2, "CD", "Two")]}

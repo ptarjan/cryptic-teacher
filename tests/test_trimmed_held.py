@@ -47,6 +47,8 @@ check("a word broken in two is no stub", False, fa.fuller_reading("Out of place 
 check("two held words read as one", False, fa.fuller_reading("Before the circle is complete a wait finishes the song.", "Before the circle is complete await finishes the song.", {}))
 check("a neighbour's line laid in", False, fa.fuller_reading(
     "China town.", "China town, to find bred in the.", {"17-down": "Not what one likes to find bred in the bone."}))
+check("a capitalised neighbour word laid in mid-clue", False, fa.fuller_reading(
+    "In this way rob another kind of rubber", "In this way rob another kind Peel of rubber", {}))
 check("a stray figure", False, fa.fuller_reading("Take shelter here.", "Take shelter here. 2", {}))
 check("a notice row is the notice alone, for columns() to drop", [fa.NOTICE], [l[4] for l in fa.merge_rows(
     [(10, 30, 0, 100, "The nine hundred and tenth"), (12, 32, 120, 300, fa.NOTICE)])])

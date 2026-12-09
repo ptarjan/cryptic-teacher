@@ -41855,6 +41855,7 @@ def fuller_reading(was, now, others, printed=()):
         return False
     a = [m.group().lower() for m in CLUE_TOKEN.finditer(BROKEN_NOTE.sub(" ", CLUE_NOTE.sub(" ", was)))]
     b = [m.group().lower() for m in CLUE_TOKEN.finditer(BROKEN_NOTE.sub(" ", CLUE_NOTE.sub(" ", now)))]
+    capped = [m.group() for m in CLUE_TOKEN.finditer(BROKEN_NOTE.sub(" ", CLUE_NOTE.sub(" ", now)))]
     names = {m.group().lower() for m in CLUE_TOKEN.finditer(now) if len(m.group()) >= 3 and m.group()[:1].isupper() and m.group()[1:].islower()}
     gained, changed = [], False
     for op, i0, i1, j0, j1 in SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
@@ -41866,6 +41867,8 @@ def fuller_reading(was, now, others, printed=()):
             return False  # a list's heading ("DOWN") ahead of the clue is the page's furniture
         if op == "delete":
             return False
+        if op == "insert" and j0 > 0 and any(len(w) > 1 and w[:1].isupper() for w in capped[j0:j1]):
+            return False  # a capitalised word laid in mid-clue is the neighbouring column's line start ("kind Peel of rubber"), as ft_cut_restored holds
         if op == "replace":
             used = []
             for h in a[i0:i1]:
