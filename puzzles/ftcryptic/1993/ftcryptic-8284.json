@@ -18,6 +18,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +34,30 @@
     "text": "Brush the suit",
     "enumeration": "6"
    },
-   "solution": "ACTION"
+   "solution": "ACTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brush",
+      "at": 0,
+      "meaning": "a brush here is a skirmish, a short spell of fighting"
+     },
+     {
+      "text": "the suit",
+      "at": 6,
+      "meaning": "a suit here is a case brought to a court of law"
+     }
+    ],
+    "explanation": {
+     "surface": "An instruction to a valet to clean someone's clothes.",
+     "walkthrough": "The clue looks like one order about clothes care; 'Brush' is really a noun, and the suit is a lawsuit.",
+     "definitionFit": "A brush with the enemy is a spell of combat, and a suit is a legal proceeding."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "suit"
+    }
+   }
   },
   {
    "number": 1,
@@ -45,7 +71,53 @@
     "text": "Succeeding in getting sillier by the day!",
     "enumeration": "5"
    },
-   "solution": "AFTER"
+   "solution": "AFTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Succeeding",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "in getting",
+       "at": 11,
+       "note": "this says the next word is what you would arrive at, not what you start with"
+      },
+      {
+       "text": "by",
+       "at": 30,
+       "note": "by puts something extra alongside, so the fuller word must lose it again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sillier",
+       "at": 22,
+       "gives": "DAFTER",
+       "note": "sillier means dafter"
+      },
+      {
+       "words": "the day",
+       "at": 33,
+       "gives": "D",
+       "note": "D is the abbreviation for day"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is triumphing at becoming more foolish each passing day.",
+     "walkthrough": "The wordplay runs backwards: 'in getting' and 'by' say the answer would become DAFTER if D were put beside it, so take the D away. 'Succeeding' is following, not triumphing.",
+     "definitionFit": "To succeed someone is to follow them, so what is succeeding comes later."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Succeeding"
+    }
+   }
   },
   {
    "number": 2,
@@ -56,10 +128,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "I take part in the exchanges or invective",
+    "text": "I take part in the exchanges of invective",
     "enumeration": "7"
    },
-   "solution": "TIRADES"
+   "solution": "TIRADES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "invective",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "take part in",
+       "at": 2,
+       "note": "to take part in something is to be inside it, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the exchanges",
+       "at": 15,
+       "gives": "TRADES",
+       "note": "exchanges are trades, or swaps"
+      },
+      {
+       "words": "I",
+       "at": 0,
+       "gives": "I",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker joins in a slanging match.",
+     "definitionFit": "Invective is abusive, angry speech, which is what long furious rants consist of."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "exchanges"
+    }
+   }
   },
   {
    "number": 3,
@@ -83,7 +195,70 @@
      }
     ]
    },
-   "solution": "ONTHERISE"
+   "solution": "ONTHERISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Going up, yes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 31,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wrong",
+         "at": 25,
+         "note": "wrong means not in the right order, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one's",
+         "at": 19,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "spiralling",
+         "at": 43,
+         "note": "spiralling means whirling round, so letters are sent into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "their",
+         "at": 37,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone concedes that things are climbing but denies that they are out of control.",
+     "walkthrough": "'wrong' rearranges ONES to ONSE, 'spiralling' rearranges THEIR to THERI, and 'about' wraps the first round the second.",
+     "definitionFit": "Prices that are going up are increasing or climbing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 4,
@@ -97,7 +272,59 @@
     "text": "Can break free to get out, which is bad",
     "enumeration": "6"
    },
-   "solution": "RANCID"
+   "solution": "RANCID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bad",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to get out",
+       "at": 15,
+       "note": "getting out is taken as being on the outside, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "free",
+       "at": 10,
+       "gives": "RID",
+       "note": "to free someone of something is to rid them of it"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "break",
+         "at": 4,
+         "note": "to break something is to disturb its order, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Can",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is able to escape from captivity, which is unwelcome news.",
+     "walkthrough": "'break' rearranges CAN to ANC, and 'to get out' puts RID outside it.",
+     "definitionFit": "Butter that has gone bad is stale and foul-smelling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Can"
+    }
+   }
   },
   {
    "number": 5,
@@ -111,7 +338,41 @@
     "text": "A desire to be with one",
     "enumeration": "5"
    },
-   "solution": "ALONG"
+   "solution": "ALONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with one",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A",
+       "note": "taken as written"
+      },
+      {
+       "words": "desire",
+       "at": 2,
+       "gives": "LONG",
+       "note": "to desire something is to long for it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone yearns for another person's company.",
+     "walkthrough": "'desire' reads as a noun after 'A', but it is the verb.",
+     "definitionFit": "To bring a friend with one is to have them accompanying you: the same adverb as in 'come with'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "desire"
+    }
+   }
   },
   {
    "number": 6,
@@ -125,7 +386,34 @@
     "text": "What the slow eater needs, to put a spurt on?",
     "enumeration": "7"
    },
-   "solution": "CATCHUP"
+   "solution": "CATCHUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the slow eater needs, to put a spurt on?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What the slow eater needs, to put a spurt on?",
+       "at": 0,
+       "note": "a diner lagging behind has to speed up, and an old spelling of a table sauce, which comes out in a spurt, sounds just the thing"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "To 'put a spurt on' is to go faster, as a lagging diner must; the same letters are an old spelling of ketchup, which spurts on to the food.",
+     "definitionFit": "A person lagging behind at table must go faster to draw level, and ketchup has this older spelling."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spurt"
+    }
+   }
   },
   {
    "number": 7,
@@ -139,7 +427,59 @@
     "text": "A lost stray, indeed unhappy",
     "enumeration": "9"
    },
-   "solution": "DESOLATED"
+   "solution": "DESOLATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unhappy",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in says one piece goes within another, once its word is split in two"
+      }
+     ],
+     "parts": [
+      {
+       "words": "deed",
+       "at": 16,
+       "gives": "DEED",
+       "note": "taken as written"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "stray",
+         "at": 7,
+         "note": "to stray is to wander from your place, so letters move about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A lost",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lost dog or cat is miserable.",
+     "walkthrough": "'indeed' has to be split as 'in deed': 'stray' rearranges A LOST to SOLAT, which goes in DEED.",
+     "definitionFit": "A person left wretched and forlorn is deeply unhappy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stray"
+    }
+   }
   },
   {
    "number": 8,
@@ -153,7 +493,65 @@
     "text": "Repeat it time and time again when I'm gone",
     "enumeration": "7"
    },
-   "solution": "ITERATE"
+   "solution": "ITERATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Repeat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "it",
+       "at": 7,
+       "gives": "IT",
+       "note": "taken as written"
+      },
+      {
+       "words": "time",
+       "at": 10,
+       "gives": "ERA",
+       "note": "a long stretch of time is an era"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "gone",
+         "at": 39,
+         "note": "gone means no longer there, so letters are taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "time again",
+         "at": 19,
+         "gives": "TIME",
+         "note": "the word time, used once more, this time as written"
+        },
+        {
+         "words": "I'm",
+         "at": 35,
+         "gives": "IM",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person asks for something to be said over and over after they have left.",
+     "walkthrough": "The first 'time' gives a synonym, but the second is used as written: with IM 'gone' it leaves TE.",
+     "definitionFit": "To repeat something is to do or say it over again, as a computer loop does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gone"
+    }
+   }
   },
   {
    "number": 9,
@@ -167,7 +565,41 @@
     "text": "Do try -it is a competition",
     "enumeration": "7"
    },
-   "solution": "CONTEST"
+   "solution": "CONTEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a competition",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Do",
+       "at": 0,
+       "gives": "CON",
+       "note": "to do someone, in slang, is to con or swindle them"
+      },
+      {
+       "words": "try",
+       "at": 3,
+       "gives": "TEST",
+       "note": "to try something is to test it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urged to make an effort because there is a prize at stake.",
+     "walkthrough": "'Do try' reads as encouragement, but the words are separate verbs, 'Do' being slang for cheat.",
+     "definitionFit": "A competition is an event in which rivals try to win."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Do"
+    }
+   }
   },
   {
    "number": 10,
@@ -181,7 +613,41 @@
     "text": "Make anti-music",
     "enumeration": "9"
    },
-   "solution": "CONSTRAIN"
+   "solution": "CONSTRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "anti",
+       "at": 5,
+       "gives": "CON",
+       "note": "someone who is anti is against, or con, as in pros and cons"
+      },
+      {
+       "words": "music",
+       "at": 10,
+       "gives": "STRAIN",
+       "note": "a strain is a passage of music"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "none",
+     "walkthrough": "'Make' is the verb as in 'you can't make me', not create; the hyphen in 'anti-music' has to be ignored.",
+     "definitionFit": "To make someone do something is to force or compel them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Make"
+    }
+   }
   },
   {
    "number": 11,
@@ -201,7 +667,34 @@
      }
     ]
    },
-   "solution": "CRADLESONG"
+   "solution": "CRADLESONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rock music?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Rock music?",
+       "at": 0,
+       "note": "rock here is what a parent does to send a baby to sleep, not a style of guitar band"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Guitars and drums are the false trail: the rocking is done gently, to a baby.",
+     "definitionFit": "A lullaby is the music sung while rocking a baby to sleep."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Rock"
+    }
+   }
   },
   {
    "number": 12,
@@ -215,7 +708,29 @@
     "text": "Claimed to have been kept captive",
     "enumeration": "4"
    },
-   "solution": "HELD"
+   "solution": "HELD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Claimed",
+      "at": 0,
+      "meaning": "claimed here means maintained as an opinion, as in 'they claimed it was true'"
+     },
+     {
+      "text": "kept captive",
+      "at": 21,
+      "meaning": "kept captive means detained or imprisoned"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The whole clue reads as one statement about a hostage, but it is two meanings joined by 'to have been'.",
+     "definitionFit": "To claim that something is so is to maintain it, and a captive is kept or detained."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Claimed"
+    }
+   }
   },
   {
    "number": 13,
@@ -229,7 +744,52 @@
     "text": "As far as \"It's swing music he's famous for\"",
     "enumeration": "5"
    },
-   "solution": "TOSTI"
+   "solution": "TOSTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "music he's famous for",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "As far as",
+       "at": 0,
+       "gives": "TO",
+       "note": "as far as a place means to that place"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "swing",
+         "at": 16,
+         "note": "to swing is to move about, so letters change places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "It's",
+         "at": 11,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fan debates whether a musician is known for playing swing.",
+     "walkthrough": "'swing music' has to be split: 'swing' rearranges ITS to STI, and 'music' starts the definition.",
+     "definitionFit": "Paolo Tosti was an Italian-born composer famous for his songs, such as 'Goodbye!'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "swing"
+    }
+   }
   },
   {
    "number": 13,
@@ -243,7 +803,76 @@
     "text": "See it again in the stars: \"Devious woman who will betray you\"",
     "enumeration": "9"
    },
-   "solution": "TRAITRESS"
+   "solution": "TRAITRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "woman who will betray you",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "See",
+       "at": 0,
+       "note": "see tells you to look for one piece sitting among others"
+      },
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in says one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Devious",
+         "at": 28,
+         "note": "devious means winding or not straight, so letters are put out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the stars",
+         "at": 16,
+         "gives": "STARS",
+         "note": "stars, taken as written"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "it",
+         "at": 4,
+         "gives": "IT",
+         "note": "taken as written"
+        },
+        {
+         "words": "again",
+         "at": 7,
+         "gives": "RE",
+         "note": "re- is the prefix meaning again"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A horoscope warns once more of a scheming female.",
+     "walkthrough": "'Devious' belongs to the wordplay, not the woman: it rearranges STARS to TRASS, and 'See' and 'in' put IT and RE inside.",
+     "definitionFit": "A female traitor is one who will betray those who trust her."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Devious"
+    }
+   }
   },
   {
    "number": 14,
@@ -257,7 +886,36 @@
     "text": "What they do at a dog parlour that makes news",
     "enumeration": "8"
    },
-   "solution": "SNIPPETS"
+   "solution": "SNIPPETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "news",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SNIP PETS",
+     "parts": [
+      {
+       "words": "What they do at a dog parlour",
+       "at": 0,
+       "note": "a dog parlour is a grooming salon, where animals kept at home have their fur trimmed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something going on at a canine grooming salon has hit the headlines.",
+     "walkthrough": "A dog parlour is a grooming salon, so read the letters as two words describing the work there.",
+     "definitionFit": "Small scraps of information are often scraps of news."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "makes"
+    }
+   }
   },
   {
    "number": 15,
@@ -271,7 +929,64 @@
     "text": "Prompt, whereas the news channels take an awful time about",
     "enumeration": "9"
    },
-   "solution": "IMMEDIATE"
+   "solution": "IMMEDIATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prompt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "take",
+       "at": 34,
+       "note": "take has one piece acquiring another around it"
+      },
+      {
+       "text": "about",
+       "at": 53,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "awful",
+         "at": 42,
+         "note": "awful means in a bad state, so letters are put out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "time",
+         "at": 48,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "the news channels",
+       "at": 16,
+       "gives": "MEDIA",
+       "note": "news channels are part of the media"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is quick, while broadcasters are terribly slow.",
+     "walkthrough": "'awful' rearranges TIME to IMTE, and 'take' with 'about' has MEDIA wear it on the outside.",
+     "definitionFit": "A prompt reply comes at once, with no delay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Prompt"
+    }
+   }
   },
   {
    "number": 16,
@@ -285,7 +1000,59 @@
     "text": "Back and win a bundle through \"My Mac\"",
     "enumeration": "8"
    },
-   "solution": "RAINWEAR"
+   "solution": "RAINWEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "My Mac",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "through",
+       "at": 22,
+       "note": "through means from one side to the other, so one piece passes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Back",
+       "at": 0,
+       "gives": "REAR",
+       "note": "the back of something is its rear"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "bundle",
+         "at": 15,
+         "note": "to bundle things is to throw them together untidily, so letters are mixed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "win a",
+         "at": 9,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gambler places a bet on a computer and makes a fortune.",
+     "walkthrough": "'bundle' rearranges WIN A to AINW, which goes 'through' REAR. The Mac is no computer: in Britain a mac is a mackintosh, a waterproof coat.",
+     "definitionFit": "A mac, short for mackintosh, is a British waterproof coat, an example of wet-weather clothing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mac"
+    }
+   }
   },
   {
    "number": 17,
@@ -299,7 +1066,64 @@
     "text": "Denied the information was up to date, wrongly",
     "enumeration": "7"
    },
-   "solution": "NEGATED"
+   "solution": "NEGATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Denied",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "was up",
+         "at": 23,
+         "note": "in a down entry, up means the piece is read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the information",
+         "at": 7,
+         "gives": "GEN",
+         "note": "gen is British slang for information"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wrongly",
+         "at": 39,
+         "note": "wrongly means not in the right order, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "date",
+         "at": 33,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone falsely says that the facts are out of date.",
+     "walkthrough": "'up to date' has to be split: 'was up' turns GEN to NEG, and 'wrongly' rearranges DATE to ATED.",
+     "definitionFit": "To deny a statement is to say the opposite, making it negative."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 18,
@@ -313,7 +1137,48 @@
     "text": "Thought to be, at first, confused",
     "enumeration": "5"
    },
-   "solution": "MUSED"
+   "solution": "MUSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thought",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "at first",
+       "at": 15,
+       "note": "this says some letters would stand at the front, so they come off the front of the fuller word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "confused",
+       "at": 25,
+       "gives": "BEMUSED",
+       "note": "someone confused is bemused"
+      },
+      {
+       "words": "be",
+       "at": 11,
+       "gives": "BE",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone was initially believed to be muddled.",
+     "walkthrough": "The wordplay runs backwards: put BE 'at first' and you would have BEMUSED, so take BE off. 'confused' looks like an anagram signal but is not.",
+     "definitionFit": "A person who thought quietly about something pondered it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "confused"
+    }
+   }
   },
   {
    "number": 19,
@@ -333,7 +1198,51 @@
      }
     ]
    },
-   "solution": "SPLITON"
+   "solution": "SPLITON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "inform",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "sealed",
+       "at": 5,
+       "note": "sealed means closed up together, so the letters are treated as a single lot"
+      },
+      {
+       "text": "prepared",
+       "at": 17,
+       "note": "to prepare things is to get them into a new state, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lips",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "not",
+       "at": 13,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A suspect keeps quiet and refuses to tell on anyone.",
+     "walkthrough": "'not prepared' has to be split: LIPS and NOT, 'sealed' into one lot, are 'prepared' in a new order.",
+     "definitionFit": "In British slang, to tell tales about someone to the authorities is to inform."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "prepared"
+    }
+   }
   },
   {
    "number": 20,
@@ -347,7 +1256,42 @@
     "text": "Animal that has potential killers in retreat",
     "enumeration": "4"
    },
-   "solution": "STAG"
+   "solution": "STAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Animal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "in retreat",
+       "at": 34,
+       "note": "to retreat is to go back, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "potential killers",
+       "at": 16,
+       "gives": "GATS",
+       "note": "gats is old gangster slang for guns, which may kill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A creature has put its would-be predators to flight.",
+     "walkthrough": "'potential killers' suggests predators, but they are guns: 'in retreat' turns GATS round.",
+     "definitionFit": "A male deer is one example of an animal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "killers"
+    }
+   }
   },
   {
    "number": 21,
@@ -367,7 +1311,34 @@
      }
     ]
    },
-   "solution": "BLINDALLEY"
+   "solution": "BLINDALLEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Can't it see it's going nowhere?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Can't it see it's going nowhere?",
+       "at": 0,
+       "note": "something sightless by name that leads to no destination"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The question sounds like exasperation; take 'Can't see' as lacking sight and 'going nowhere' as a lane with no way out.",
+     "definitionFit": "A dead end is a lane that goes nowhere, and its name says it lacks sight."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "see"
+    }
+   }
   },
   {
    "number": 21,
@@ -381,7 +1352,48 @@
     "text": "Complain about the French cricket player",
     "enumeration": "5"
    },
-   "solution": "BLEAT"
+   "solution": "BLEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Complain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 9,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cricket player",
+       "at": 26,
+       "gives": "BAT",
+       "note": "in cricket a bat can be the player who bats"
+      },
+      {
+       "words": "the French",
+       "at": 15,
+       "gives": "LE",
+       "note": "le is the French word for the"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone moans about a sportsperson from France.",
+     "walkthrough": "'French' looks tied to the player, but goes with 'the'; 'about' puts BAT round LE.",
+     "definitionFit": "To complain in a whining way is to make a noise like a sheep's."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 22,
@@ -395,7 +1407,51 @@
     "text": "Evil, heartless and a beast",
     "enumeration": "5"
    },
-   "solution": "ELAND"
+   "solution": "ELAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a beast",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "heartless",
+         "at": 6,
+         "note": "heartless means with the middle missing, leaving only the ends"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Evil",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "and",
+       "at": 16,
+       "gives": "AND",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A description of a cruel brute.",
+     "walkthrough": "'and' looks like a joining word but supplies letters; 'heartless' leaves EL.",
+     "definitionFit": "This large African antelope is an example of a beast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "beast"
+    }
+   }
   },
   {
    "number": 23,
@@ -409,7 +1465,48 @@
     "text": "Having caught the germ, was furious",
     "enumeration": "7"
    },
-   "solution": "SEETHED"
+   "solution": "SEETHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "was furious",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Having caught",
+       "at": 0,
+       "note": "to have caught something is to hold it, so one piece has another inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "germ",
+       "at": 18,
+       "gives": "SEED",
+       "note": "a germ is a seed, as in wheat germ"
+      },
+      {
+       "words": "the",
+       "at": 14,
+       "gives": "THE",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone was very angry about picking up an illness.",
+     "walkthrough": "The germ is the sort that sprouts, not the sort that makes you ill; 'Having caught' puts THE inside SEED.",
+     "definitionFit": "A person who was furious was boiling with rage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "germ"
+    }
+   }
   },
   {
    "number": 24,
@@ -420,13 +1517,56 @@
    },
    "length": 7,
    "clue": {
-    "text": "Mean, twisitng the tail and rather liking it",
-    "enumeration": "7",
-    "asPrinted": [
-     "twisitng"
-    ]
+    "text": "Mean, twisting the tail and rather liking it",
+    "enumeration": "7"
    },
-   "solution": "PARTIAL"
+   "solution": "PARTIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rather liking it",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Mean",
+       "at": 0,
+       "gives": "PAR",
+       "note": "a mean is an average, or par"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "twisting",
+         "at": 6,
+         "note": "twisting bends things out of shape, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the tail",
+         "at": 15,
+         "gives": "TAIL",
+         "note": "tail, taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cruel person enjoys hurting an animal.",
+     "walkthrough": "'Mean' is the average, not cruel; 'twisting' rearranges TAIL to TIAL.",
+     "definitionFit": "To be fond of something, say cake, is to rather like it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mean"
+    }
+   }
   },
   {
    "number": 25,
@@ -440,7 +1580,48 @@
     "text": "Escort to quarters, as is proper",
     "enumeration": "6"
    },
-   "solution": "SEDATE"
+   "solution": "SEDATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "proper",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 7,
+       "note": "one piece is brought up to another and joined to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "quarters",
+       "at": 10,
+       "gives": "SE",
+       "note": "S and E, south and east, are two quarters of the compass"
+      },
+      {
+       "words": "Escort",
+       "at": 0,
+       "gives": "DATE",
+       "note": "an escort for an evening out is a date"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An officer is correctly shown to their lodgings.",
+     "walkthrough": "The quarters are compass points, not lodgings; DATE, the escort, is joined 'to' them.",
+     "definitionFit": "Dignified, decorous behaviour is proper behaviour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quarters"
+    }
+   }
   },
   {
    "number": 26,
@@ -454,7 +1635,42 @@
     "text": "Checked back to find the weight",
     "enumeration": "6"
    },
-   "solution": "REINED"
+   "solution": "REINED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Checked",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back to find",
+       "at": 8,
+       "note": "back says what you find is to be read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the weight",
+       "at": 21,
+       "gives": "DENIER",
+       "note": "denier is a unit of weight for the fineness of yarn"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone returned to learn how heavy a thing was.",
+     "walkthrough": "'back to find' turns round DENIER, a yarn weight best known from tights. 'Checked' means held back, not verified.",
+     "definitionFit": "A horse that is checked is held back or restrained by its rider."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Checked"
+    }
+   }
   }
  ]
 }
