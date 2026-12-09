@@ -16,8 +16,48 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "28 entries, 52 crossings, 0 conflicts, agrees with the 20 answers the paper printed",
+  "printed": {
+   "1-across": "SEASHORE",
+   "1-down": "SIMPLE",
+   "2-down": "ASTRAY",
+   "3-down": "HOLING",
+   "5-across": "STOCKS",
+   "7-down": "CONSTANT",
+   "8-down": "SERENADE",
+   "9-across": "MUTILATE",
+   "11-across": "LEANNESS",
+   "12-across": "LISTEN",
+   "15-down": "PRISONER",
+   "17-down": "ADHERENT",
+   "18-across": "REDADMIRAL",
+   "19-down": "CORONA",
+   "20-down": "VARIES",
+   "21-down": "STRAIN",
+   "22-across": "SCALES",
+   "23-across": "IGNORANT",
+   "24-across": "NAILED",
+   "26-across": "ROTATE"
+  },
+  "looked": {
+   "4-down": {
+    "answer": "ROTISSERIE",
+    "sure": 98,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "JOINER",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +71,40 @@
     "text": "Beach shoes are quite wrong here!",
     "enumeration": "8"
    },
-   "solution": "SEASHORE"
+   "solution": "SEASHORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beach",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "quite wrong here",
+       "at": 16,
+       "note": "what is quite wrong is out of order, so the letters need putting in a new sequence"
+      }
+     ],
+     "parts": [
+      {
+       "words": "shoes are",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has turned up in flip-flops where they are badly out of place.",
+     "walkthrough": "'Beach shoes' reads as one item, but the two words part company: 'quite wrong here' rearranges the letters of 'shoes are'.",
+     "definitionFit": "Both name the strip of land at the edge of the ocean."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Beach"
+    }
+   }
   },
   {
    "number": 1,
@@ -45,7 +118,58 @@
     "text": "It's foolish making up lies about a politician",
     "enumeration": "6"
    },
-   "solution": "SIMPLE"
+   "solution": "SIMPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "foolish",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 28,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "making up",
+         "at": 13,
+         "note": "making up is composing something afresh, so the letters are put together anew"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lies",
+         "at": 23
+        }
+       ]
+      },
+      {
+       "words": "a politician",
+       "at": 34,
+       "gives": "MP",
+       "note": "an MP is a member of parliament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Inventing slander against a member of parliament is unwise.",
+     "walkthrough": "'making up' recomposes the letters of 'lies' as SILE, and 'about' wraps them round the politician.",
+     "definitionFit": "A person of weak intellect was traditionally called this, as in the nursery rhyme's Simon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 2,
@@ -59,7 +183,44 @@
     "text": "A street light that's not in the right place",
     "enumeration": "6"
    },
-   "solution": "ASTRAY"
+   "solution": "ASTRAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not in the right place",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "street",
+       "at": 2,
+       "gives": "ST"
+      },
+      {
+       "words": "light",
+       "at": 9,
+       "gives": "RAY",
+       "note": "a ray is a beam of light"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The council has put a lamp post in the wrong spot.",
+     "walkthrough": "A street light is one object on the surface, but each of its words gives its own piece.",
+     "definitionFit": "Something that has wandered off course is away from where it ought to be."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "light"
+    }
+   }
   },
   {
    "number": 3,
@@ -73,7 +234,60 @@
     "text": "Boring swine holding up nothing",
     "enumeration": "6"
    },
-   "solution": "HOLING"
+   "solution": "HOLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Boring",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 13,
+       "note": "holding something means keeping it inside, so one part contains another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "swine",
+       "at": 7,
+       "gives": "HOG",
+       "note": "a hog is a pig"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 21,
+         "note": "in a down clue, up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nothing",
+         "at": 24,
+         "gives": "NIL",
+         "note": "nil means nothing, as in a football score"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dull and beastly fellow gets in nobody's way.",
+     "walkthrough": "'Boring' is drilling, not dull. 'holding up' splits: 'up' turns NIL into LIN, and 'holding' puts that inside HOG.",
+     "definitionFit": "To bore something is to drill or pierce it, making an opening through it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Boring"
+    }
+   }
   },
   {
    "number": 4,
@@ -86,6 +300,34 @@
    "clue": {
     "text": "Where chickens may be prepared by turns",
     "enumeration": "10"
+   },
+   "solution": "ROTISSERIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where chickens may be prepared by turns",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where chickens may be prepared by turns",
+       "at": 0,
+       "note": "'by turns' suggests one after another, but here it means by going round and round over heat"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'by turns' sounds like cooks or birds taking it in order; the birds are literally revolving.",
+     "definitionFit": "A rotisserie roasts poultry on a revolving spit, or is a shop that does so."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "turns"
+    }
    }
   },
   {
@@ -100,7 +342,27 @@
     "text": "Flowers can be an investment",
     "enumeration": "6"
    },
-   "solution": "STOCKS"
+   "solution": "STOCKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flowers",
+      "at": 0,
+      "meaning": "fragrant garden plants also known as gillyflowers"
+     },
+     {
+      "text": "an investment",
+      "at": 15,
+      "meaning": "shares or securities bought for profit, taken together as one holding"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Stocks are scented garden blooms, and also the securities traded on an exchange."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -113,6 +375,47 @@
    "clue": {
     "text": "Hot — up-to the-minute — about right",
     "enumeration": "8"
+   },
+   "solution": "TROPICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 25,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "up-to the-minute",
+       "at": 6,
+       "gives": "TOPICAL",
+       "note": "something topical concerns current events"
+      },
+      {
+       "words": "right",
+       "at": 31,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The very latest fashionable thing is more or less correct.",
+     "walkthrough": "'about right' reads as 'roughly correct', but 'about' wraps one word round the letter for right. 'Hot' means warm weather, not fashionable.",
+     "definitionFit": "The climate near the equator is torrid, and weather like it is called by this word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -124,10 +427,35 @@
    },
    "length": 8,
    "clue": {
-    "text": "\"Were man bat — he were perfect\" (Shakespeare)",
+    "text": "\"Were man but — he were perfect\" (Shakespeare)",
     "enumeration": "8"
    },
-   "solution": "CONSTANT"
+   "solution": "CONSTANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Were man but — he were perfect\" (Shakespeare)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Were man but — he were perfect\" (Shakespeare)",
+       "at": 0,
+       "note": "a line spoken by Proteus in The Two Gentlemen of Verona, with a word for faithful missing at the dash"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A quotation with a gap: near the end of The Two Gentlemen of Verona, fickle Proteus admits that faithfulness is all a man lacks.",
+     "definitionFit": "The missing word describes a steadfast lover; the line runs 'were man but constant, he were perfect'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -141,7 +469,48 @@
     "text": "Sing, quite untroubled about the puff called for",
     "enumeration": "8"
    },
-   "solution": "SERENADE"
+   "solution": "SERENADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 23,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "quite untroubled",
+       "at": 6,
+       "gives": "SERENE",
+       "note": "someone serene is calm and untroubled"
+      },
+      {
+       "words": "the puff called for",
+       "at": 29,
+       "gives": "AD",
+       "note": "a puff is a piece of promotion, so the thing needed is an ad"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A singer performs without worrying about the breath it demands.",
+     "walkthrough": "The puff sounds like breath for singing, but it is publicity; 'called for' only says it is needed, and 'about' wraps SERENE round it.",
+     "definitionFit": "A lover who performs a song beneath a window does this to the beloved."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "puff"
+    }
+   }
   },
   {
    "number": 9,
@@ -155,7 +524,66 @@
     "text": "Greek character joining the Italian in the art gallery to do some damage",
     "enumeration": "8"
    },
-   "solution": "MUTILATE"
+   "solution": "MUTILATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to do some damage",
+      "at": 55
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "joining",
+       "at": 16,
+       "note": "joining puts one part next to another, end to end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Greek character",
+       "at": 0,
+       "gives": "MU",
+       "note": "mu is a letter of the Greek alphabet"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 36,
+         "note": "in says that one part is placed within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the art gallery",
+         "at": 39,
+         "gives": "TATE",
+         "note": "the Tate is a famous group of British art galleries"
+        },
+        {
+         "words": "the Italian",
+         "at": 24,
+         "gives": "IL",
+         "note": "il is an Italian word for 'the'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Greek and an Italian team up inside a gallery to vandalise the place.",
+     "walkthrough": "The two vandals are not people: the Greek is a letter, and 'the Italian' is the Italian word for 'the', which 'in' puts inside TATE to make TILATE.",
+     "definitionFit": "To maim or disfigure something is to inflict harm on it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "character"
+    }
+   }
   },
   {
    "number": 10,
@@ -168,6 +596,34 @@
    "clue": {
     "text": "Working man likely to be in a union?",
     "enumeration": "6"
+   },
+   "solution": "JOINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Working man likely to be in a union?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Working man likely to be in a union?",
+       "at": 0,
+       "note": "a woodworker whose trade name also suggests someone who readily signs up as a member"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The union is a trade union on the surface, but the tradesman's name itself says that he becomes a member, as well as that he fits timber together.",
+     "definitionFit": "A joiner is a skilled woodworker, and literally a person who joins things, such as a trade union."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "union"
+    }
    }
   },
   {
@@ -182,7 +638,47 @@
     "text": "Svelte appearance of a girl staying in less",
     "enumeration": "8"
    },
-   "solution": "LEANNESS"
+   "solution": "LEANNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Svelte appearance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "staying in",
+       "at": 28,
+       "note": "something staying in remains inside, so one part is kept within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "less",
+       "at": 39,
+       "note": "taken as written"
+      },
+      {
+       "words": "a girl",
+       "at": 21,
+       "gives": "ANNE",
+       "note": "Anne is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A slim young woman goes out less often and looks trim for it.",
+     "walkthrough": "'staying in less' reads as going out more, but 'staying in' puts the girl's name inside the actual word 'less'.",
+     "definitionFit": "Someone svelte is slim, with little fat on the body."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "less"
+    }
+   }
   },
   {
    "number": 12,
@@ -196,7 +692,45 @@
     "text": "Pay attention when the sovereign is cross!",
     "enumeration": "6"
    },
-   "solution": "LISTEN"
+   "solution": "LISTEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pay attention",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the sovereign",
+       "at": 19,
+       "gives": "L",
+       "note": "a sovereign is a British gold coin worth one pound, and L stands for pound"
+      },
+      {
+       "words": "is",
+       "at": 33
+      },
+      {
+       "words": "cross",
+       "at": 36,
+       "gives": "TEN",
+       "note": "a cross is X, the Roman numeral for ten"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Be alert when the monarch is in a bad temper.",
+     "walkthrough": "The sovereign is a coin rather than a monarch, and 'cross' is a mark rather than a mood: X, read as a Roman number.",
+     "definitionFit": "To give your ear to a speaker is to heed what is said."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sovereign"
+    }
+   }
   },
   {
    "number": 13,
@@ -209,6 +743,49 @@
    "clue": {
     "text": "Men putting the squeeze on many, among the aliens",
     "enumeration": "10"
+   },
+   "solution": "STRANGLERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Men putting the squeeze on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 33,
+       "note": "among means in the midst of, so one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the aliens",
+       "at": 39,
+       "gives": "STRANGERS",
+       "note": "aliens are foreigners, people unknown here"
+      },
+      {
+       "words": "many",
+       "at": 27,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty, a large number"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Extortionists are pressuring lots of people in a foreign community.",
+     "walkthrough": "The squeeze is on the throat rather than the wallet, and the definition stops before 'many', which is a Roman numeral.",
+     "definitionFit": "Killers of this kind throttle their victims by compressing the neck."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "squeeze"
+    }
    }
   },
   {
@@ -222,6 +799,48 @@
    "clue": {
     "text": "Held in check, so fell behind others",
     "enumeration": "10"
+   },
+   "solution": "RESTRAINED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Held in check",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "behind",
+       "at": 23,
+       "note": "behind says that one part comes after another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "others",
+       "at": 30,
+       "gives": "REST",
+       "note": "the others are the rest, those remaining"
+      },
+      {
+       "words": "fell",
+       "at": 18,
+       "gives": "RAINED",
+       "note": "water that fell from the clouds rained"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody was kept back and so lagged the rest of the field.",
+     "walkthrough": "'fell behind' looks like one phrase for lagging, but it splits: 'fell' describes the weather, and 'behind' places it after the others.",
+     "definitionFit": "Someone kept under control or curbed is prevented from acting freely."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fell"
+    }
    }
   },
   {
@@ -236,7 +855,48 @@
     "text": "A detainee — one making enquiries about his child",
     "enumeration": "8"
    },
-   "solution": "PRISONER"
+   "solution": "PRISONER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A detainee",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 34,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one making enquiries",
+       "at": 13,
+       "gives": "PRIER",
+       "note": "a prier is a person who pries or asks nosy questions"
+      },
+      {
+       "words": "his child",
+       "at": 40,
+       "gives": "SON",
+       "note": "a son is a male child"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person in custody is asking for news of a child.",
+     "walkthrough": "'about' reads as 'concerning', but it wraps the nosy person round the child.",
+     "definitionFit": "Someone held in custody is kept in jail."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 16,
@@ -249,6 +909,46 @@
    "clue": {
     "text": "The dreamer giving some thought to a catalogue",
     "enumeration": "8"
+   },
+   "solution": "IDEALIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The dreamer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 32,
+       "note": "to shows one part being given to, or joined with, another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "some thought",
+       "at": 19,
+       "gives": "IDEA",
+       "note": "an idea is a thought"
+      },
+      {
+       "words": "a catalogue",
+       "at": 35,
+       "gives": "LIST",
+       "note": "a catalogue is a list of items"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A head-in-the-clouds person ponders a brochure.",
+     "definitionFit": "A person who pursues visions of perfection, however impractical, is often called this."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -263,7 +963,40 @@
     "text": "He daren't appear to be a supporter",
     "enumeration": "8"
    },
-   "solution": "ADHERENT"
+   "solution": "ADHERENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a supporter",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "appear",
+       "at": 11,
+       "note": "to appear is to take on a look, so the letters show themselves in another form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "He daren't",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A timid person is afraid to be seen backing a cause.",
+     "walkthrough": "'appear' is a mild anagram signal for the letters of 'He daren't'.",
+     "definitionFit": "A follower of a party or belief sticks to it and backs it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "appear"
+    }
+   }
   },
   {
    "number": 18,
@@ -283,7 +1016,41 @@
      }
     ]
    },
-   "solution": "REDADMIRAL"
+   "solution": "REDADMIRAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flier",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A coloured",
+       "at": 0,
+       "gives": "RED",
+       "note": "red is an example of a colour"
+      },
+      {
+       "words": "seaman",
+       "at": 11,
+       "gives": "ADMIRAL",
+       "note": "an admiral is a senior naval officer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is described as a sailor of some hue, or else as a pilot.",
+     "walkthrough": "The flier is an insect, not an airman.",
+     "definitionFit": "The red admiral is a butterfly, so it travels on wings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flier"
+    }
+   }
   },
   {
    "number": 19,
@@ -297,7 +1064,56 @@
     "text": "An old bird turning over a ring",
     "enumeration": "6"
    },
-   "solution": "CORONA"
+   "solution": "CORONA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a ring",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turning over",
+       "at": 12,
+       "note": "turning over means flipping round, so the letters run the opposite way"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "An",
+         "at": 0
+        },
+        {
+         "words": "old",
+         "at": 3,
+         "gives": "O"
+        },
+        {
+         "words": "bird",
+         "at": 7,
+         "gives": "ROC",
+         "note": "the roc is the giant bird of Arabian legend"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly bird, or old lady, fiddles with her jewellery.",
+     "walkthrough": "'turning over' acts on everything before it: AN, O and ROC together, read backwards.",
+     "definitionFit": "The glowing circle seen round the sun or moon is so called."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ring"
+    }
+   }
   },
   {
    "number": 20,
@@ -311,7 +1127,39 @@
     "text": "Disagrees with V-sign",
     "enumeration": "6"
    },
-   "solution": "VARIED"
+   "solution": "VARIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disagrees",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "V",
+       "at": 15
+      },
+      {
+       "words": "sign",
+       "at": 17,
+       "gives": "ARIES",
+       "note": "Aries is a sign of the zodiac"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone shows dissent with a rude two-fingered gesture.",
+     "walkthrough": "The V-sign, a rude two-fingered gesture in Britain, must be split at its hyphen: the letter V, then a sign of the zodiac.",
+     "definitionFit": "When one account differs from another, the two do not match."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "V-sign"
+    }
+   }
   },
   {
    "number": 21,
@@ -325,7 +1173,28 @@
     "text": "Strive to make music",
     "enumeration": "6"
    },
-   "solution": "STRAIN"
+   "solution": "STRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strive",
+      "at": 0,
+      "meaning": "make a great effort"
+     },
+     {
+      "text": "music",
+      "at": 15,
+      "meaning": "a melody or passage of a tune, often in the plural"
+     }
+    ],
+    "explanation": {
+     "surface": "A struggling composer or player works hard at the art.",
+     "definitionFit": "To strain is to exert yourself, and a strain is a snatch of melody."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -339,7 +1208,29 @@
     "text": "The balance mounts",
     "enumeration": "6"
    },
-   "solution": "SCALES"
+   "solution": "SCALES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The balance",
+      "at": 0,
+      "meaning": "a device for weighing things"
+     },
+     {
+      "text": "mounts",
+      "at": 12,
+      "meaning": "climbs, as one does a mountain"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The surface suggests a growing bank account; the balance is really a weighing machine.",
+     "definitionFit": "Scales are a weighing device, and someone who scales a peak climbs it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "balance"
+    }
+   }
   },
   {
    "number": 23,
@@ -353,7 +1244,40 @@
     "text": "No rating should be without proper training",
     "enumeration": "8"
    },
-   "solution": "IGNORANT"
+   "solution": "IGNORANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "without proper training",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "should be",
+       "at": 10,
+       "note": "saying how things should be implies they are not yet so, and the letters need setting right"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No rating",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Every ordinary sailor in the navy deserves decent instruction.",
+     "walkthrough": "A rating is an ordinary sailor in the British navy on the surface; here 'No rating' is just letters, rearranged by the slight signal 'should be'.",
+     "definitionFit": "Someone never taught a subject lacks knowledge of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rating"
+    }
+   }
   },
   {
    "number": 24,
@@ -367,7 +1291,48 @@
     "text": "Edward's got internal trouble fixed",
     "enumeration": "6"
    },
-   "solution": "NAILED"
+   "solution": "NAILED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fixed",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "got internal",
+       "at": 9,
+       "note": "to have got something internal is to hold it inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Edward's",
+       "at": 0,
+       "gives": "NED",
+       "note": "Ned is a short form of Edward"
+      },
+      {
+       "words": "trouble",
+       "at": 22,
+       "gives": "AIL",
+       "note": "to ail someone is to trouble them, as in 'what can ail thee?'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Edward's stomach complaint has been put right.",
+     "walkthrough": "'fixed' looks like cured, but it means fastened. 'got internal' puts the old verb for trouble inside Edward's nickname.",
+     "definitionFit": "Something fastened in place with metal spikes and a hammer is firmly secured."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fixed"
+    }
+   }
   },
   {
    "number": 25,
@@ -380,6 +1345,41 @@
    "clue": {
     "text": "She's excited in a store",
     "enumeration": "8"
+   },
+   "solution": "SENORITA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "excited",
+       "at": 6,
+       "note": "excited things are stirred up, so the letters are agitated into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in a store",
+       "at": 14
+      }
+     ]
+    },
+    "spelling": "SEÑORITA",
+    "explanation": {
+     "surface": "A keen shopper is thrilled to be let loose among the shelves.",
+     "walkthrough": "'She' is a very loose definition, pointing only to a female; 'excited' stirs the letters of 'in a store'.",
+     "definitionFit": "A señorita is a young unmarried Spanish woman, so the female pronoun can stand for one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "excited"
+    }
    }
   },
   {
@@ -394,7 +1394,59 @@
     "text": "Wheel to turn in class",
     "enumeration": "6"
    },
-   "solution": "ROTATE"
+   "solution": "ROTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wheel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in says that one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "class",
+       "at": 17,
+       "gives": "RATE",
+       "note": "class and rate both mean a grade, as in first-rate"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 9,
+         "note": "to turn something is to make it face the other way, so it is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 6,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wheel is there to be spun by pupils during a lesson.",
+     "walkthrough": "'to turn' is an instruction about the word 'to': reversed it is OT, and 'in' puts that inside RATE.",
+     "definitionFit": "As a verb, to wheel is to spin or turn around."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "to"
+    }
+   }
   },
   {
    "number": 27,
@@ -407,6 +1459,47 @@
    "clue": {
     "text": "A criminal who'll take chumps in",
     "enumeration": "8"
+   },
+   "solution": "ASSASSIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A criminal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "who'll take",
+       "at": 11,
+       "note": "taking something on means having it added at the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "chumps",
+       "at": 23,
+       "gives": "ASSASS",
+       "note": "a chump is an ass, and the plural calls for the word twice"
+      },
+      {
+       "words": "in",
+       "at": 30,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A con artist is going to fool some gullible people.",
+     "walkthrough": "'take in' suggests a swindler, but the crime is murder. 'chumps' gives one fool after another, and 'who'll take' adds IN.",
+     "definitionFit": "A hired or political killer is guilty of murder."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   }
  ]
