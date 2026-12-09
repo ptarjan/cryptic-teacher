@@ -19,6 +19,9 @@
   "model": "opus",
   "date": "2026-10-11",
   "check": "28 entries, 52 crossings, 0 conflicts",
+  "reopened": {
+   "14-across": "PERORATION"
+  },
   "looked": {
    "1-down": {
     "answer": "THRIFT",
@@ -48,7 +51,8 @@
    "14-across": {
     "answer": "DECORATION",
     "sure": 95,
-    "flag": true
+    "flag": true,
+    "now": "DECORATION"
    },
    "16-down": {
     "answer": "MICRODOT",
@@ -149,7 +153,6 @@
      "definitionFit": "A tide-race is a fast, turbulent stretch of tidal water, which is a strong current in the sea."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Current"
     }
@@ -189,7 +192,6 @@
      "definitionFit": "Thrift means economy with money, and it is also a low-growing coastal plant with pink flowers."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "growth"
@@ -244,7 +246,6 @@
      "definitionFit": "Drills are repeated exercises done for training, which is practice."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "malpractice"
@@ -298,7 +299,6 @@
      "definitionFit": "To recite is to repeat aloud from memory, going through a piece again word by word."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "form"
     }
@@ -338,7 +338,6 @@
      "definitionFit": "A chauffeuse is a woman employed to drive a car for someone else, the female form of chauffeur."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Escort"
@@ -377,7 +376,6 @@
      "definitionFit": "Strand is an old word for a shore or beach, and also a single fibre or thread of a rope or hair."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "tangle"
@@ -437,7 +435,6 @@
      "definitionFit": "A tea break is a short pause in work for a drink, which is an interval."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "mate"
     }
@@ -481,7 +478,6 @@
      "definitionFit": "Apple pie is a common dessert, and apple-pie order is an idiom for neat, exact arrangement."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "sweet"
@@ -530,7 +526,6 @@
      "definitionFit": "Derating is reducing or removing the local rates, the property tax, charged on a property."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "taxing"
@@ -578,7 +573,6 @@
      "definitionFit": "Gear means clothing or kit, and a raincoat is an item of rain gear."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "gear"
     }
@@ -631,7 +625,6 @@
      "definitionFit": "A pauper is a very poor person, someone with no money to live on."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "daily"
@@ -672,7 +665,6 @@
      "definitionFit": "Sir John Falstaff, the fat knight of Shakespeare's Henry IV plays, praises sack, a sherry-like wine, in a famous speech."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "sack"
@@ -726,7 +718,6 @@
      "definitionFit": "Ardent means passionate and eager, the same sense as keen when someone is enthusiastic."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "study"
@@ -774,7 +765,6 @@
      "definitionFit": "Motionless means not moving at all, which is what still means."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Still"
     }
@@ -792,31 +782,51 @@
     "text": "Star speech at last month's meeting",
     "enumeration": "10"
    },
-   "solution": "PERORATION",
+   "solution": "DECORATION",
    "annotation": {
     "definitions": [
      {
-      "text": "Star speech at last",
+      "text": "Star",
       "at": 0
      }
     ],
     "wordplay": {
-     "op": "cryptic",
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 12,
+       "note": "at means next to, so one part is placed against another"
+      },
+      {
+       "text": "meeting",
+       "at": 28,
+       "note": "things that are meeting come together, so the parts stand side by side"
+      }
+     ],
      "parts": [
       {
-       "words": "Star speech at last month's meeting",
-       "note": "surface reading: the main address given at the previous month's gathering; setter's reading: the showpiece passage that comes at the very end of a speech"
+       "words": "last month's",
+       "at": 15,
+       "gives": "DEC",
+       "note": "the last month of the year is December, shortened to Dec"
+      },
+      {
+       "words": "speech",
+       "at": 5,
+       "gives": "ORATION",
+       "note": "a formal speech is an oration"
       }
      ]
     },
     "explanation": {
-     "walkthrough": "The wordplay is not fully clear: 'Star speech at last' gives the meaning, and the answer also splits as PER (a, as in a month) and ORATION (speech).",
-     "definitionFit": "A peroration is the closing part of a formal speech, usually its most rousing and rhetorical passage."
+     "surface": "Somebody gave the outstanding talk at a gathering held a month ago.",
+     "walkthrough": "'Last month' suggests the previous month, but it is the year's final one. 'At' and 'meeting' set the speech against it, month first.",
+     "definitionFit": "A star is a medal or honour worn on the chest, such as the Bronze Star."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
-     "misdirectedWord": "Star"
+     "misdirectedWord": "last"
     }
    }
   },
@@ -871,7 +881,6 @@
      "definitionFit": "A springle is a snare for birds or small game, a dialect form of springe, worked by a bent stick."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Trap"
     }
@@ -911,7 +920,6 @@
      "definitionFit": "A microdot is a photograph shrunk to the size of a full stop, used by spies to pass secret documents."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Spot"
@@ -969,7 +977,6 @@
      "definitionFit": "To botanise is to go out collecting and studying plants, gathering the flora of a place."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Flora"
@@ -1016,7 +1023,6 @@
      "definitionFit": "A prison ship is an old vessel used to hold convicts, the floating jails once used alongside British prisons."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Fleet"
@@ -1055,7 +1061,6 @@
      "definitionFit": "A charge is a fee demanded, and also an amount of electricity carried by a body or a battery."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "price"
@@ -1108,7 +1113,6 @@
      "definitionFit": "Profit is the return on an investment, the money it earns over what was spent."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Return"
     }
@@ -1148,7 +1152,6 @@
      "definitionFit": "A census is an official count of a whole population, held at a set date."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "tell"
@@ -1195,7 +1198,6 @@
      "definitionFit": "An inroad is an advance into new territory, an entry made by pushing forward."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Mark's"
     }
@@ -1239,7 +1241,6 @@
      "definitionFit": "A one-horse town is small, poor and backward, so one-horse means insignificant or mean."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "nag"
@@ -1298,7 +1299,6 @@
      "definitionFit": "The godwit is a long-legged wading bird with a long, slightly upturned bill, common on mudflats."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "tail"
@@ -1346,7 +1346,6 @@
      "definitionFit": "Redrafts are fresh versions of a document, written again with changes, so revised copies."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "logs"
     }
@@ -1394,7 +1393,6 @@
      "definitionFit": "Esther is a woman's given name, from the biblical queen, so it is one name that could go in the blank."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "form"
@@ -1435,7 +1433,6 @@
      "definitionFit": "Asbestos is a fibrous mineral that resists heat and flame, once used widely for fireproofing."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "fired"
