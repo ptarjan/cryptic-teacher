@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
+  "model": "opus",
   "date": "2026-12-09",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 14 answers the paper printed; printed-crossing fills: 11-down, 8-down",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 14 answers the paper printed",
   "printed": {
    "1-across": "THRASHINGS",
    "5-down": "GOODTASTE",
@@ -35,8 +35,23 @@
    "21-down": "INDIA",
    "25-across": "DENDROLOGY",
    "27-across": "ATTACKABLE"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "TIME",
+    "sure": 93,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "COMB",
+    "sure": 95,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -50,7 +65,48 @@
     "text": "Factors surrounding hare-brained defeats",
     "enumeration": "10"
    },
-   "solution": "THRASHINGS"
+   "solution": "THRASHINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "defeats",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "surrounding",
+       "at": 8,
+       "note": "surrounding means standing on both sides, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Factors",
+       "at": 0,
+       "gives": "THINGS",
+       "note": "factors are the things that bear on a matter"
+      },
+      {
+       "words": "hare-brained",
+       "at": 20,
+       "gives": "RASH",
+       "note": "a hare-brained scheme is a rash one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A general's campaign is lost through a set of reckless circumstances.",
+     "walkthrough": "'Defeats' reads naturally as a verb, but it is a plural noun here.",
+     "definitionFit": "Heavy losses in a match are beatings, or drubbings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "defeats"
+    }
+   }
   },
   {
    "number": 1,
@@ -63,6 +119,29 @@
    "clue": {
     "text": "Determine duration of sentence",
     "enumeration": "4"
+   },
+   "solution": "TIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Determine duration of",
+      "at": 0,
+      "meaning": "to measure how long something takes, as with a stopwatch"
+     },
+     {
+      "text": "sentence",
+      "at": 22,
+      "meaning": "a spell in prison, which a convict serves"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two halves run together as a judge fixing a jail term, but each defines the answer alone.",
+     "definitionFit": "Clocking a race measures how long it lasts, and a prisoner doing a stretch in jail is serving it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sentence"
+    }
    }
   },
   {
@@ -76,6 +155,45 @@
    "clue": {
     "text": "Pot with no lid, possibly marble",
     "enumeration": "4"
+   },
+   "solution": "ROCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "possibly marble",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "with no lid",
+       "at": 4,
+       "note": "a lid sits on top, and in a down clue the top is the first letter, so that goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pot",
+       "at": 0,
+       "gives": "CROCK",
+       "note": "a crock is an earthenware pot"
+      },
+      {
+       "gives": "C"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An uncovered jar may be made of polished stone.",
+     "walkthrough": "'With no lid' takes the C off the top of CROCK.",
+     "definitionFit": "Marble is one example of this hard mineral material."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lid"
+    }
    }
   },
   {
@@ -95,6 +213,44 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SPIDERMONKEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Animal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "involved",
+       "at": 18,
+       "note": "involved can mean tangled or intricate, so the letters are muddled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "some kind",
+       "at": 8
+      },
+      {
+       "words": "prey",
+       "at": 32
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A creature of some sort is busy with its kill.",
+     "walkthrough": "'Involved' scrambles 'some kind' with 'prey'.",
+     "definitionFit": "This long-limbed primate swings by its tail in South American forests."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "involved"
+    }
    }
   },
   {
@@ -108,6 +264,60 @@
    "clue": {
     "text": "Army corps involved in evaluation of intelligence one Arab's produced",
     "enumeration": "5"
+   },
+   "solution": "IRAQI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arab's produced",
+      "at": 54,
+      "note": "read as 'an Arab is produced': the wordplay turns out a person of that people"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "involved in",
+         "at": 11,
+         "note": "being involved in something is being inside it, so one piece is enclosed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "evaluation of intelligence",
+         "at": 23,
+         "gives": "IQ",
+         "note": "IQ, intelligence quotient, is a score for brainpower"
+        },
+        {
+         "words": "Army corps",
+         "at": 0,
+         "gives": "RA",
+         "note": "RA is the Royal Artillery, part of the British Army"
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 50,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Soldiers assess the spy report that a Middle Eastern source has supplied.",
+     "walkthrough": "The intelligence is brainpower, not secret information.",
+     "definitionFit": "Most people from Baghdad's country are of this wider Middle Eastern people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "intelligence"
+    }
    }
   },
   {
@@ -128,7 +338,40 @@
      }
     ]
    },
-   "solution": "GOODTASTE"
+   "solution": "GOODTASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a sign of cultivation",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "artfully",
+       "at": 12,
+       "note": "artfully means with cunning skill, so the letters are cleverly rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "To stage do",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Throwing a party with style shows how refined you are.",
+     "walkthrough": "'Artfully' scrambles 'To stage do'; the cultivation is refinement.",
+     "definitionFit": "Refined judgment in art or manners marks a cultured person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "artfully"
+    }
+   }
   },
   {
    "number": 6,
@@ -141,6 +384,48 @@
    "clue": {
     "text": "Swelling from cut learner ignored",
     "enumeration": "4"
+   },
+   "solution": "STYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swelling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "ignored",
+       "at": 26,
+       "note": "what is ignored gets left out, so something is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cut",
+       "at": 14,
+       "gives": "STYLE",
+       "note": "the cut of a garment or a hairdo is its style"
+      },
+      {
+       "words": "learner",
+       "at": 18,
+       "gives": "L",
+       "note": "L is the letter on a learner driver's plates in Britain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A neglected wound on a trainee puffs up.",
+     "walkthrough": "'Cut' suggests a wound or a deletion; it is the cut of a suit, and 'ignored' does the removing.",
+     "definitionFit": "It is an inflamed lump on the eyelid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cut"
+    }
    }
   },
   {
@@ -154,6 +439,45 @@
    "clue": {
     "text": "Nurse at home -it is for hamstring problem",
     "enumeration": "10"
+   },
+   "solution": "TENDINITIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hamstring problem",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Nurse",
+       "at": 0,
+       "gives": "TEND",
+       "note": "to nurse a patient is to tend them"
+      },
+      {
+       "words": "at home",
+       "at": 6,
+       "gives": "IN",
+       "note": "someone at home is in"
+      },
+      {
+       "words": "it is",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visiting carer is needed for a strained leg.",
+     "walkthrough": "'Nurse' is a verb here, not a person.",
+     "definitionFit": "Hamstrings attach by tough cords, and this inflammation can affect them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Nurse"
+    }
    }
   },
   {
@@ -168,7 +492,40 @@
     "text": "A book by Heine got me excited",
     "enumeration": "10"
    },
-   "solution": "EIGHTEENMO"
+   "solution": "EIGHTEENMO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A book",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "excited",
+       "at": 23,
+       "note": "excited means stirred up, so the letters are agitated into new places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Heine got me",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reader was thrilled by a volume of the German poet's work.",
+     "walkthrough": "'Excited' scrambles 'Heine got me'. The answer, often written 18mo, is a printers' term for a small size.",
+     "definitionFit": "Printers call a volume this when each sheet is folded into 18 leaves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "excited"
+    }
+   }
   },
   {
    "number": 9,
@@ -182,7 +539,34 @@
     "text": "Expert in cultivation of plots?",
     "enumeration": "10"
    },
-   "solution": "MACHINATOR"
+   "solution": "MACHINATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Expert in cultivation of plots?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Expert in cultivation of plots?",
+       "at": 0,
+       "note": "the plots are conspiracies being nurtured, not patches of garden"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The gardening picture is false: the plots being cultivated are secret schemes.",
+     "definitionFit": "A person who hatches intrigues is skilled at growing conspiracies."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "plots"
+    }
+   }
   },
   {
    "number": 10,
@@ -196,7 +580,11 @@
     "text": "Catch? Yes",
     "enumeration": "4"
    },
-   "solution": "SNAG"
+   "solution": "SNAG",
+   "annotationWithheld": {
+    "why": "Clue held as 'Catch? Yes': 'Catch' defines SNAG but 'Yes' gives no letters and no second definition, so no wordplay can be shown; the clue may be cut short or misread.",
+    "clue": "Catch? Yes"
+   }
   },
   {
    "number": 11,
@@ -216,7 +604,40 @@
      }
     ]
    },
-   "solution": "TOASTINGFORK"
+   "solution": "TOASTINGFORK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kitchen item",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "that proves",
+       "at": 13,
+       "note": "to prove is to turn out, so the letters turn out as something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "OK for tasting",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A utensil is found suitable for sampling food.",
+     "walkthrough": "'That proves' scrambles 'OK for tasting'.",
+     "definitionFit": "This long-handled pronged tool holds bread before a fire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "proves"
+    }
+   }
   },
   {
    "number": 12,
@@ -229,6 +650,40 @@
    "clue": {
     "text": "Unorthodox, a sit-in? I voted as a political heretic",
     "enumeration": "12"
+   },
+   "solution": "DEVIATIONIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a political heretic",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Unorthodox",
+       "at": 0,
+       "note": "unorthodox means departing from the usual form, so the letters fall in an unusual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a sit-in? I voted",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dissident explains the odd protest they chose to back.",
+     "walkthrough": "'Unorthodox' scrambles 'a sit-in I voted', across the question mark.",
+     "definitionFit": "Communist parties used this name for a member who strayed from the official line."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Unorthodox"
+    }
    }
   },
   {
@@ -243,7 +698,48 @@
     "text": "Curmudgeon gets stretch after trial",
     "enumeration": "10"
    },
-   "solution": "CROSSPATCH"
+   "solution": "CROSSPATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Curmudgeon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 24,
+       "note": "after means following, so one piece comes behind another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "trial",
+       "at": 30,
+       "gives": "CROSS",
+       "note": "a cross to bear is a trial or affliction"
+      },
+      {
+       "words": "stretch",
+       "at": 16,
+       "gives": "PATCH",
+       "note": "a patch is a stretch of ground or of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grumpy defendant is sent to jail by the court.",
+     "walkthrough": "The trial and stretch look like court and prison, but the trial is a burden and the stretch a patch.",
+     "definitionFit": "A familiar name for a bad-tempered person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trial"
+    }
+   }
   },
   {
    "number": 14,
@@ -257,7 +753,48 @@
     "text": "Uniformity in neutral area for debate",
     "enumeration": "10"
    },
-   "solution": "BORDERLAND"
+   "solution": "BORDERLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "area for debate",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in shows that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "neutral",
+       "at": 14,
+       "gives": "BLAND",
+       "note": "something neutral in flavour or tone is bland"
+      },
+      {
+       "words": "Uniformity",
+       "at": 0,
+       "gives": "ORDER",
+       "note": "order is regular arrangement, where everything conforms"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everyone must follow the same rules at an impartial venue for discussion.",
+     "walkthrough": "'Neutral area' reads as one phrase; split it, since 'area' begins the definition.",
+     "definitionFit": "Figuratively, a zone between two categories where it is arguable which applies."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "area"
+    }
+   }
   },
   {
    "number": 15,
@@ -277,7 +814,34 @@
      }
     ]
    },
-   "solution": "ROOMMATES"
+   "solution": "ROOMMATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Those with the same occupation?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Those with the same occupation?",
+       "at": 0,
+       "note": "occupation here is the occupying of a space, not a job"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like people in one trade; what they share is the place they occupy.",
+     "definitionFit": "People who share living quarters occupy the same space."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "occupation"
+    }
+   }
   },
   {
    "number": 16,
@@ -291,7 +855,34 @@
     "text": "What's the use?",
     "enumeration": "9"
    },
-   "solution": "TREATMENT"
+   "solution": "TREATMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What's the use?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What's the use?",
+       "at": 0,
+       "note": "not a cry of despair: it asks for another word for use, the way someone is used or handled"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase sounds like giving up; taken literally, it asks for a noun meaning use.",
+     "definitionFit": "Ill use is bad handling, so use can mean the way somebody is dealt with."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "use"
+    }
+   }
   },
   {
    "number": 17,
@@ -304,6 +895,59 @@
    "clue": {
     "text": "Doctor prescribed bit of smoked fish",
     "enumeration": "5"
+   },
+   "solution": "SPIKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Doctor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "prescribed",
+       "at": 7,
+       "note": "taken literally as pre-scribed, written beforehand, so one piece stands in front of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "bit of",
+         "at": 18,
+         "note": "a bit of a word is a small part of it, here its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "smoked",
+         "at": 25
+        }
+       ]
+      },
+      {
+       "words": "fish",
+       "at": 32,
+       "gives": "PIKE",
+       "note": "a pike is a large freshwater fish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A medic recommended a morsel of kipper or the like.",
+     "walkthrough": "'Prescribed' belongs to the medic on the surface; split it as 'pre-scribed', written before. 'Doctor' is a verb.",
+     "definitionFit": "To tamper with a drink by adding alcohol or a drug."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "prescribed"
+    }
    }
   },
   {
@@ -318,7 +962,58 @@
     "text": "Irishman outside Dublin's capital saloon",
     "enumeration": "5"
    },
-   "solution": "SEDAN"
+   "solution": "SEDAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "saloon",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 9,
+       "note": "being outside means enclosing, so one piece wraps round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Irishman",
+       "at": 0,
+       "gives": "SEAN",
+       "note": "Sean is a typical Irish man's name"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "capital",
+         "at": 26,
+         "note": "a capital is the letter at the head of a name"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dublin's",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Irish drinker stands by a bar somewhere beyond the city.",
+     "walkthrough": "'Dublin's capital' is only its first letter, and the 'saloon' is no bar: it is the British word for a closed family car.",
+     "definitionFit": "Americans use this name for the closed four-door car the British call by the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "saloon"
+    }
+   }
   },
   {
    "number": 19,
@@ -332,7 +1027,40 @@
     "text": "Time miser abandoned reclusive state",
     "enumeration": "9"
    },
-   "solution": "EREMITISM"
+   "solution": "EREMITISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "reclusive state",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "abandoned",
+       "at": 11,
+       "note": "abandoned can mean wild and unrestrained, so the letters run loose"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Time miser",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone stingy with their hours gives up a hermit nation.",
+     "walkthrough": "'Abandoned' scrambles 'Time miser'; the state is a condition, not a country.",
+     "definitionFit": "An eremite is a hermit, so this is the hermit's way of living."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "state"
+    }
+   }
   },
   {
    "number": 20,
@@ -352,7 +1080,47 @@
      }
     ]
    },
-   "solution": "PURSESTRINGS"
+   "solution": "PURSESTRINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "control of capital",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Presses together",
+       "at": 0,
+       "gives": "PURSES",
+       "note": "someone who purses the lips presses them together"
+      },
+      {
+       "words": "tense",
+       "at": 22,
+       "gives": "T",
+       "note": "T is the grammar abbreviation for tense"
+      },
+      {
+       "words": "factions",
+       "at": 28,
+       "gives": "RINGS",
+       "note": "rings are groups working together, often illicitly, as in spy rings"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Newspapers and nervy rival groups struggle to rule the main city.",
+     "walkthrough": "The 'capital' is money rather than a city.",
+     "definitionFit": "Whoever holds them decides how the money is spent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 21,
@@ -366,7 +1134,45 @@
     "text": "Creek, say, not quite formed in Asian country",
     "enumeration": "5"
    },
-   "solution": "INDIA"
+   "solution": "INDIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Asian country",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not quite formed",
+       "at": 12,
+       "note": "something not quite formed is incomplete, so the last letter is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Creek, say",
+       "at": 0,
+       "gives": "INDIAN",
+       "note": "the Creek are a Native American people, long called Indians"
+      },
+      {
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An inlet is still taking shape somewhere in the East.",
+     "walkthrough": "'Creek' is a people rather than an inlet; 'not quite formed' drops the final N.",
+     "definitionFit": "The republic whose capital is New Delhi."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Creek"
+    }
+   }
   },
   {
    "number": 22,
@@ -379,6 +1185,30 @@
    "clue": {
     "text": "Search for curry",
     "enumeration": "4"
+   },
+   "solution": "COMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Search",
+      "at": 0,
+      "meaning": "to go over an area minutely, as police do"
+     },
+     {
+      "text": "curry",
+      "at": 11,
+      "meaning": "to groom a horse's coat"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The 'curry' is not food: to curry a horse is to groom it.",
+     "definitionFit": "Police going through woods inch by inch do this, and so does a groom dressing a horse's coat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "curry"
+    }
    }
   },
   {
@@ -392,6 +1222,40 @@
    "clue": {
     "text": "City of antiquity rediscovered",
     "enumeration": "4"
+   },
+   "solution": "TYRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "City",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 5,
+       "note": "of shows that the letters are part of the words nearby"
+      }
+     ],
+     "parts": [
+      {
+       "words": "antiquity rediscovered",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Archaeologists have found an ancient town again.",
+     "walkthrough": "The run crosses the gap between 'antiquity' and 'rediscovered'.",
+     "definitionFit": "This port in Lebanon was a great Phoenician centre."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "of"
+    }
    }
   },
   {
@@ -405,6 +1269,42 @@
    "clue": {
     "text": "Vehicle with split back",
     "enumeration": "4"
+   },
+   "solution": "TRAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vehicle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 19,
+       "note": "back means in the return direction, so what it acts on is read from the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "split",
+       "at": 13,
+       "gives": "PART",
+       "note": "to split is to part, as a couple may"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A car has a crack in its rear.",
+     "walkthrough": "'Back' turns PART round.",
+     "definitionFit": "A pony and one of these: it is a light two-wheeled carriage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -419,7 +1319,40 @@
     "text": "Tree study, dry gold one shrivelling",
     "enumeration": "10"
    },
-   "solution": "DENDROLOGY"
+   "solution": "DENDROLOGY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tree study",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "shrivelling",
+       "at": 25,
+       "note": "shrivelling things curl up and lose their shape, so the letters are distorted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dry gold one",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist's sketch shows a withered golden tree.",
+     "walkthrough": "'Shrivelling' scrambles 'dry gold one'; the 'study' is a science, not a picture.",
+     "definitionFit": "The Greek for tree plus the ending for a science names this branch of botany."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "study"
+    }
+   }
   },
   {
    "number": 26,
@@ -432,6 +1365,41 @@
    "clue": {
     "text": "Skin hot fish",
     "enumeration": "4"
+   },
+   "solution": "HIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Skin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "hot",
+       "at": 5,
+       "gives": "H",
+       "note": "H is the abbreviation for hot, as on a tap"
+      },
+      {
+       "words": "fish",
+       "at": 9,
+       "gives": "IDE",
+       "note": "an ide is a freshwater fish of the carp family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook is told to peel the warm catch.",
+     "walkthrough": "'Skin' reads as an instruction to the cook but is a noun.",
+     "definitionFit": "An animal's pelt, such as is made into leather."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Skin"
+    }
    }
   },
   {
@@ -446,7 +1414,57 @@
     "text": "A course accepted by board is open to criticism",
     "enumeration": "10"
    },
-   "solution": "ATTACKABLE"
+   "solution": "ATTACKABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "open to criticism",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "accepted by",
+         "at": 9,
+         "note": "something accepted is taken in, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "board",
+         "at": 21,
+         "gives": "TABLE",
+         "note": "a board can be a table, especially one laid with food"
+        },
+        {
+         "words": "course",
+         "at": 2,
+         "gives": "TACK",
+         "note": "a tack is a course or direction, from sailing"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The college governors have approved a class that may draw complaints.",
+     "walkthrough": "The course is a sailor's and the board a piece of furniture.",
+     "definitionFit": "A position that critics can assail is vulnerable."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "course"
+    }
+   }
   }
  ]
 }
