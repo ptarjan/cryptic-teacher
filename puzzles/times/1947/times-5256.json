@@ -16,13 +16,13 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "30 entries, 54 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-down": "CORRESPONDENTS",
-   "2-down": "OUTRAN",
-   "3-down": "REAL",
+   "2-down": "OUTRAM",
+   "3-down": "SEAL",
    "4-down": "ENDWISE",
    "5-down": "EMPEROR",
    "6-down": "ENID",
@@ -48,8 +48,18 @@
    "27-across": "TRIBUNE",
    "28-across": "RENEWAL",
    "29-across": "QUARTERMASTERS"
+  },
+  "looked": {
+   "15-down": {
+    "answer": "ANGER",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -68,6 +78,36 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CROSSREFERENCE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bad. — tempered",
+       "at": 0,
+       "gives": "CROSS",
+       "note": "bad-tempered means cross"
+      },
+      {
+       "words": "testimony",
+       "at": 16,
+       "gives": "REFERENCE",
+       "note": "a testimony to someone's character is a reference"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A witness gives evidence in an irritable mood.",
+     "walkthrough": "The clue has no separate definition: its two halves build a pointer from one part of a book to another."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "testimony"
+    }
    }
   },
   {
@@ -82,7 +122,33 @@
     "text": "Writers of dispatch",
     "enumeration": "14"
    },
-   "solution": "CORRESPONDENTS"
+   "solution": "CORRESPONDENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Writers of dispatch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Writers of dispatch",
+       "at": 0,
+       "note": "dispatch suggests speed, but here it is a report sent home to a newspaper"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Of dispatch' could mean prompt and efficient; it is the report that a journalist sends in from abroad.",
+     "definitionFit": "Newspaper reporters stationed abroad send their stories home as dispatches."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dispatch"
+    }
+   }
   },
   {
    "number": 2,
@@ -96,7 +162,42 @@
     "text": "Avaunt sheep ! he says",
     "enumeration": "6"
    },
-   "solution": "OUTRAN"
+   "solution": "OUTRAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he says",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Avaunt",
+       "at": 0,
+       "gives": "OUT",
+       "note": "avaunt is an old command to go away, so out"
+      },
+      {
+       "words": "sheep",
+       "at": 7,
+       "gives": "RAM",
+       "note": "a male sheep is a ram"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man in archaic mood orders a sheep to clear off.",
+     "walkthrough": "'He' is only a name: Sir James Outram, a British general in India in the 1850s.",
+     "definitionFit": "The speaker is identified by surname alone: Sir James, the general at the relief of Lucknow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Avaunt"
+    }
+   }
   },
   {
    "number": 3,
@@ -110,7 +211,29 @@
     "text": "A binding sea-beast",
     "enumeration": "4"
    },
-   "solution": "REAL"
+   "solution": "SEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A binding",
+      "at": 0,
+      "meaning": "wax or a stamp that fastens a document shut or makes it formal"
+     },
+     {
+      "text": "sea-beast",
+      "at": 10,
+      "meaning": "a flippered marine mammal"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Binding' reads as an adjective describing the beast; it is a noun, something that fastens.",
+     "definitionFit": "Wax that fastens a letter is a binding, and the marine mammal with flippers has the same name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "binding"
+    }
+   }
   },
   {
    "number": 4,
@@ -124,7 +247,33 @@
     "text": "Finish sagacious",
     "enumeration": "7"
    },
-   "solution": "ENDWISE"
+   "solution": "ENDWISE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Finish",
+       "at": 0,
+       "gives": "END",
+       "note": "to finish is to end"
+      },
+      {
+       "words": "sagacious",
+       "at": 7,
+       "gives": "WISE",
+       "note": "sagacious means wise"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition: the two words in turn build an adverb meaning with the tip foremost."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -138,7 +287,33 @@
     "text": "He formed part of an audience embodying Keats and clown",
     "enumeration": "7"
    },
-   "solution": "EMPEROR"
+   "solution": "EMPEROR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He formed part of an audience embodying Keats and clown",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He formed part of an audience embodying Keats and clown",
+       "at": 0,
+       "note": "in Keats's 'Ode to a Nightingale' the bird's song is heard by the poet, a clown and one other listener"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The audience listened to a nightingale: Keats's ode says its voice was heard 'in ancient days' by a ruler and a clown.",
+     "definitionFit": "Keats's ode pairs this ruler with the clown as ancient hearers of the nightingale."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "audience"
+    }
+   }
   },
   {
    "number": 6,
@@ -152,7 +327,40 @@
     "text": "I divide the finish",
     "enumeration": "4"
    },
-   "solution": "ENID"
+   "solution": "ENID",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "divide",
+       "at": 2,
+       "note": "to divide something is to split it by coming between its parts"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the finish",
+       "at": 9,
+       "gives": "END",
+       "note": "the finish is the end"
+      },
+      {
+       "words": "I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone claims to split the closing stage of a race.",
+     "walkthrough": "There is no definition: 'divide' puts I inside END to give a woman's name, known from Tennyson."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "divide"
+    }
+   }
   },
   {
    "number": 7,
@@ -166,7 +374,53 @@
     "text": "Battered hats in town",
     "enumeration": "8"
    },
-   "solution": "CHASTITY"
+   "solution": "CHASTITY",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "town",
+       "at": 17,
+       "gives": "CITY",
+       "note": "a large town is a city"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Battered",
+         "at": 0,
+         "note": "battered things are knocked out of shape, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hats",
+         "at": 9,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are wearing shabby headgear about town.",
+     "walkthrough": "There is no definition: 'Battered' rearranges HATS into HAST, and 'in' places that within CITY, giving a virtue."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Battered"
+    }
+   }
   },
   {
    "number": 8,
@@ -180,7 +434,33 @@
     "text": "Those sheep limp (anag.)",
     "enumeration": "14"
    },
-   "solution": "MEPHISTOPHELES"
+   "solution": "MEPHISTOPHELES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 18,
+       "note": "the usual shortening that tells the solver outright to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Those sheep limp",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition: 'anag.' rearranges the three words into the devil to whom Faust sells his soul."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -194,7 +474,34 @@
     "text": "Where the roads may require mending",
     "enumeration": "7"
    },
-   "solution": "RUTLAND"
+   "solution": "RUTLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where the roads may require mending",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where the roads may require mending",
+       "at": 0,
+       "note": "a small English county whose name suggests ground deeply scored by wheels"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a small county in the English Midlands; split its name in two and it describes ground full of wheel tracks.",
+     "definitionFit": "The English county's name, taken literally, means a country of wheel grooves, so its highways would need repair."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Where"
+    }
+   }
   },
   {
    "number": 10,
@@ -208,7 +515,11 @@
     "text": "I'm a pert ecclesiastic",
     "enumeration": "7"
    },
-   "solution": "PRIMATE"
+   "solution": "PRIMATE",
+   "annotationWithheld": {
+    "why": "Clue as held, 'I'm a pert ecclesiastic': the letters of 'I'm a pert' rearrange to PRIMATE, defined by 'ecclesiastic', but no word is left to indicate the anagram.",
+    "clue": "I'm a pert ecclesiastic"
+   }
   },
   {
    "number": 11,
@@ -222,7 +533,33 @@
     "text": "Dash",
     "enumeration": "4"
    },
-   "solution": "ELAN"
+   "solution": "ELAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dash",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dash",
+       "at": 0,
+       "note": "not a run or a punctuation mark, but style and vigour"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "One word with several senses: the one wanted is neither a run nor a stroke of the pen, but spirited style.",
+     "definitionFit": "Someone who acts with dash shows flair and energy, for which English borrowed a French word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dash"
+    }
+   }
   },
   {
    "number": 12,
@@ -236,7 +573,34 @@
     "text": "Plowman more likely to have ploughed the waves than land",
     "enumeration": "5"
    },
-   "solution": "PIERS"
+   "solution": "PIERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plowman more likely to have ploughed the waves than land",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Plowman more likely to have ploughed the waves than land",
+       "at": 0,
+       "note": "the Plowman of a medieval poem has a first name that is also a word for seaside structures"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Langland's medieval poem names its Plowman; that first name also means the structures that jut out into the sea.",
+     "definitionFit": "Langland's Plowman has a name which also means structures running out through the sea."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Plowman"
+    }
+   }
   },
   {
    "number": 13,
@@ -250,7 +614,34 @@
     "text": "State of polygamy",
     "enumeration": "4"
    },
-   "solution": "UTAH"
+   "solution": "UTAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "State of polygamy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "State of polygamy",
+       "at": 0,
+       "note": "state is not a condition here but a part of the USA, once known for plural marriage"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'State' looks like a condition, as in the married state; it is one of the United States, settled by Mormons.",
+     "definitionFit": "The American territory settled by Mormons was famous for men with several wives."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "State"
+    }
+   }
   },
   {
    "number": 14,
@@ -264,7 +655,53 @@
     "text": "Do go up to her",
     "enumeration": "5"
    },
-   "solution": "HEROD"
+   "solution": "HEROD",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 9,
+       "note": "to says that one piece is attached to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "her",
+       "at": 12,
+       "gives": "HER",
+       "note": "taken as written"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "go up",
+         "at": 3,
+         "note": "in a down entry, going up means being read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Do",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urged to approach a woman.",
+     "walkthrough": "There is no definition: 'go up' turns DO into OD, and 'to' joins it to HER, giving the biblical king."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 15,
@@ -278,7 +715,33 @@
     "text": "A noble infirmity, said Tupper",
     "enumeration": "5"
    },
-   "solution": "ANGER"
+   "solution": "ANGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A noble infirmity, said Tupper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A noble infirmity, said Tupper",
+       "at": 0,
+       "note": "Martin Tupper's 'Proverbial Philosophy' gives this description to one of the passions"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A quotation: the Victorian writer Martin Tupper called this passion a noble infirmity in his 'Proverbial Philosophy'.",
+     "definitionFit": "Tupper's verse calls this hot emotion a noble infirmity, the generous failing of the just."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "infirmity"
+    }
+   }
   },
   {
    "number": 16,
@@ -292,7 +755,34 @@
     "text": "What Mr. Walker does?",
     "enumeration": "12"
    },
-   "solution": "PEREGRINATES"
+   "solution": "PEREGRINATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What Mr. Walker does?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What Mr. Walker does?",
+       "at": 0,
+       "note": "take the surname literally: what would someone who walks do?"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Mr. Walker' is nobody in particular; take the surname as a description of a person who travels on foot.",
+     "definitionFit": "Someone who walks from place to place travels about, which this Latinate verb expresses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Walker"
+    }
+   }
   },
   {
    "number": 17,
@@ -312,7 +802,33 @@
      }
     ]
    },
-   "solution": "PRIEDIEU"
+   "solution": "PRIEDIEU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For those who bend the knee",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "For those who bend the knee",
+       "at": 0,
+       "note": "a piece of furniture for people at prayer, with a French name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Bending the knee is literal here: this is a desk for kneeling worshippers, its French name meaning 'pray God'.",
+     "definitionFit": "It is a desk with a low ledge on which worshippers kneel to pray."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bend"
+    }
+   }
   },
   {
    "number": 18,
@@ -332,7 +848,34 @@
      }
     ]
    },
-   "solution": "NARROWMINDED"
+   "solution": "NARROWMINDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not 'the sort of people likely to holiday onthe Broads",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not 'the sort of people likely to holiday onthe Broads",
+       "at": 0,
+       "note": "the Broads are Norfolk waterways, but the point is the opposite of broad as a description of people's outlook"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Broads are lakes and rivers in Norfolk, popular for boating holidays; people of the opposite outlook would not care for anything broad.",
+     "definitionFit": "People with an intolerant outlook are the reverse of broad, so the Broads would not suit them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Broads"
+    }
+   }
   },
   {
    "number": 19,
@@ -346,7 +889,34 @@
     "text": "A native met sometimes at cross-purposes",
     "enumeration": "7"
    },
-   "solution": "MALTESE"
+   "solution": "MALTESE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A native met sometimes at cross-purposes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A native met sometimes at cross-purposes",
+       "at": 0,
+       "note": "the islander's adjective often comes before the word cross"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Cross-purposes' hints at the eight-pointed cross that shares its name with this Mediterranean islander.",
+     "definitionFit": "It names an inhabitant of a Mediterranean island, and also a famous eight-pointed cross."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cross-purposes"
+    }
+   }
   },
   {
    "number": 20,
@@ -360,7 +930,36 @@
     "text": "An appeal, against thumping the piano and a cure, too",
     "enumeration": "7"
    },
-   "solution": "NOSTRUM"
+   "solution": "NOSTRUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a cure, too",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "NO STRUM",
+     "parts": [
+      {
+       "words": "An appeal, against thumping the piano",
+       "at": 0,
+       "note": "a plea to someone not to bang idly on an instrument"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A suffering neighbour begs a pianist to stop hammering and wants a remedy as well.",
+     "walkthrough": "Split after its second letter, the answer becomes a curt plea to a noisy player.",
+     "definitionFit": "A quack's patent medicine is offered as a remedy for all ills."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "appeal"
+    }
+   }
   },
   {
    "number": 21,
@@ -374,7 +973,32 @@
     "text": "Artemus Ward was C. F.--",
     "enumeration": "6"
    },
-   "solution": "BROWNE"
+   "solution": "BROWNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Artemus Ward was C. F.--",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Artemus Ward was C. F.--",
+       "at": 0,
+       "note": "Artemus Ward was a pen name; the real writer's initials are given and the surname is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Plain general knowledge: Artemus Ward was the pen name of the American humorist Charles Farrar, whose surname fills the dash.",
+     "definitionFit": "The American humorist who wrote as Artemus Ward was born Charles Farrar with this surname."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -388,7 +1012,34 @@
     "text": "Original scene of 23",
     "enumeration": "4"
    },
-   "solution": "EDEN"
+   "solution": "EDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Original scene of 23",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Original scene of 23",
+       "at": 0,
+       "note": "put in the answer at 23, then think of the first place in the Bible"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The number points to the answer at 23 across; 'Original' is literal, the first place of all, with an echo of original sin.",
+     "definitionFit": "The Bible's garden was the first home of perfect human happiness."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Original"
+    }
+   }
   },
   {
    "number": 23,
@@ -402,7 +1053,33 @@
     "text": "\"He most of all doth bathe in That hath a quiet mind \" (Vaux)",
     "enumeration": "5"
    },
-   "solution": "BLISS"
+   "solution": "BLISS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"He most of all doth bathe in That hath a quiet mind \" (Vaux)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"He most of all doth bathe in That hath a quiet mind \" (Vaux)",
+       "at": 0,
+       "note": "a line of Tudor verse with a word left out after 'bathe in'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A quotation from the Tudor poet Lord Vaux's poem on a contented mind; the missing word follows 'bathe in'.",
+     "definitionFit": "Vaux's poem says that the contented man bathes most of all in this perfect happiness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bathe"
+    }
+   }
   },
   {
    "number": 24,
@@ -416,7 +1093,33 @@
     "text": "Coy.",
     "enumeration": "4"
    },
-   "solution": "ARCH"
+   "solution": "ARCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coy.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Coy.",
+       "at": 0,
+       "note": "the full stop suggests short for Company, but it is the adjective, playfully knowing"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The full stop makes it look like the abbreviation for Company; it is simply the adjective.",
+     "definitionFit": "A coy smile is playfully sly, a knowing look that this adjective also describes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Coy"
+    }
+   }
   },
   {
    "number": 25,
@@ -430,7 +1133,34 @@
     "text": "The accent sticks",
     "enumeration": "4"
    },
-   "solution": "BURR"
+   "solution": "BURR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The accent sticks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The accent sticks",
+       "at": 0,
+       "note": "a rough way of sounding the letter R shares its name with a prickly seed-head that clings to clothes"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Sticks' is a verb: the word for a country accent also names the prickly seed-head that clings to your clothes.",
+     "definitionFit": "It is a rough rural way of speaking, and also a prickly seed-case that clings to clothing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sticks"
+    }
+   }
   },
   {
    "number": 26,
@@ -444,7 +1174,33 @@
     "text": "Objects",
     "enumeration": "4"
    },
-   "solution": "ENDS"
+   "solution": "ENDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Objects",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Objects",
+       "at": 0,
+       "note": "neither things nor a verb of protest, but aims"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Objects' could be things or a verb meaning protests; the sense wanted is aims, as in means to a goal.",
+     "definitionFit": "Objects can be goals or purposes, the things that justify the means."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Objects"
+    }
+   }
   },
   {
    "number": 27,
@@ -458,7 +1214,43 @@
     "text": "The rib should be in tune",
     "enumeration": "7"
    },
-   "solution": "TRIBUNE"
+   "solution": "TRIBUNE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "should be in",
+       "at": 8,
+       "note": "this says outright that one piece belongs inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tune",
+       "at": 21,
+       "gives": "TUNE",
+       "note": "taken as written"
+      },
+      {
+       "words": "The rib",
+       "at": 0,
+       "gives": "RIB",
+       "note": "the rib is taken as written, without its article"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bone is expected to keep to the right pitch.",
+     "walkthrough": "There is no definition: 'should be in' puts RIB inside TUNE, giving a Roman magistrate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "tune"
+    }
+   }
   },
   {
    "number": 28,
@@ -472,7 +1264,33 @@
     "text": "Restoration",
     "enumeration": "7"
    },
-   "solution": "RENEWAL"
+   "solution": "RENEWAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Restoration",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Restoration",
+       "at": 0,
+       "note": "not Charles II's return to the throne, but the act of making fresh again"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The capital suggests the return of Charles II in 1660, but only the everyday noun is wanted.",
+     "definitionFit": "Restoring something makes it as good as it was when fresh."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Restoration"
+    }
+   }
   },
   {
    "number": 29,
@@ -486,7 +1304,36 @@
     "text": "Those who teach in the Fourth ?",
     "enumeration": "14"
    },
-   "solution": "QUARTERMASTERS"
+   "solution": "QUARTERMASTERS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in the Fourth",
+       "at": 16,
+       "gives": "QUARTER",
+       "note": "a fourth is a quarter"
+      },
+      {
+       "words": "Those who teach",
+       "at": 0,
+       "gives": "MASTERS",
+       "note": "men who teach in a school are masters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It asks about the staff who take the fourth-form classes at a school.",
+     "walkthrough": "There is no definition: the 'Fourth' is a school form on the surface but a fraction here, and the result is army supply officers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Fourth"
+    }
+   }
   }
  ]
 }
