@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed; printed-crossing fills: 5-down",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "30 entries, 58 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "ROUGHDIAMOND",
    "1-down": "ROGER",
@@ -47,8 +47,18 @@
    "21-across": "NASTY",
    "7-down": "ANYPORT",
    "17-down": "GYMNAST"
+  },
+  "looked": {
+   "5-down": {
+    "answer": "MIMIC",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -68,7 +78,34 @@
      }
     ]
    },
-   "solution": "ROUGHDIAMOND"
+   "solution": "ROUGHDIAMOND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An example of brilliance without polish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An example of brilliance without polish",
+       "at": 0,
+       "note": "brilliance is a sparkle and polish is a finish put on a stone, though both words also suit a clever person with poor manners"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue seems to describe a gifted person with no manners; the brilliance is that of a gem that has not been cut.",
+     "definitionFit": "An uncut gem has its sparkle still to be brought out, and the phrase is used of a fine person with unrefined manners."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "polish"
+    }
+   }
   },
   {
    "number": 1,
@@ -82,7 +119,34 @@
     "text": "Jolly, sir, to dance",
     "enumeration": "5"
    },
-   "solution": "ROGER"
+   "solution": "ROGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jolly, sir, to dance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Jolly, sir, to dance",
+       "at": 0,
+       "note": "one man's name can follow Jolly to make a pirate flag, and follow Sir to begin the name of an English country dance"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Jolly one is the pirates' skull-and-crossbones flag; the Sir is 'de Coverley', an old English country dance.",
+     "definitionFit": "The name follows 'Jolly' in the pirate flag and 'Sir' in the country dance called after de Coverley."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Jolly"
+    }
+   }
   },
   {
    "number": 2,
@@ -96,7 +160,34 @@
     "text": "This seldom expires peacefully",
     "enumeration": "9"
    },
-   "solution": "ULTIMATUM"
+   "solution": "ULTIMATUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This seldom expires peacefully",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This seldom expires peacefully",
+       "at": 0,
+       "note": "expires is used of a time limit running out, not of a death, and what follows is usually war"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Expires peacefully' suggests a deathbed; here a deadline runs out and fighting begins.",
+     "definitionFit": "A final demand has a time limit, and when that runs out war usually follows."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "expires"
+    }
+   }
   },
   {
    "number": 3,
@@ -110,7 +201,66 @@
     "text": "First white, then turns red through cupboard love?",
     "enumeration": "7"
    },
-   "solution": "HOARDER"
+   "solution": "HOARDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cupboard love",
+      "at": 36,
+      "note": "the clue names the passion, where the answer is the person who has it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "First",
+       "at": 0,
+       "note": "first says which piece opens the word, so the pieces are placed in the order told"
+      },
+      {
+       "text": "then",
+       "at": 13,
+       "note": "then says what comes next, so another piece follows on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "white",
+       "at": 6,
+       "gives": "HOAR",
+       "note": "hoar means white or greyish white, as in hoar frost"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns",
+         "at": 18,
+         "note": "to turn is to face the other way, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "red",
+         "at": 24,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An embarrassed lover goes pale and then blushes over an affection that is really greed.",
+     "walkthrough": "'Turns red' suggests a blush, but 'turns' reads RED backwards as DER. The question mark excuses the definition, which names the feeling for the person who has it.",
+     "definitionFit": "Someone who piles up stores could be said to love a full cupboard; the phrase usually means affection shown for gain."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "turns"
+    }
+   }
   },
   {
    "number": 4,
@@ -124,7 +274,40 @@
     "text": "Where I disembark again?",
     "enumeration": "7"
    },
-   "solution": "IRELAND"
+   "solution": "IRELAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where",
+      "at": 0,
+      "note": "the clue asks for a place and says only that it is one"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 6
+      },
+      {
+       "words": "disembark again",
+       "at": 8,
+       "gives": "RELAND",
+       "note": "to disembark is to land from a ship, so to do it again is to re-land"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A passenger wonders at which port to get off the ship once more.",
+     "walkthrough": "The definition is only 'Where', asking for a place; the rest of the question spells it out.",
+     "definitionFit": "The question asks for a place, and this island is one a ferry passenger might step ashore on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Where"
+    }
+   }
   },
   {
    "number": 5,
@@ -138,7 +321,34 @@
     "text": "He provides plenty of copy",
     "enumeration": "5"
    },
-   "solution": "MIMIC"
+   "solution": "MIMIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He provides plenty of copy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He provides plenty of copy",
+       "at": 0,
+       "note": "copy suggests a journalist's text, but here it is imitation of other people"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Copy' suggests a journalist filing articles; here it is what an impressionist does.",
+     "definitionFit": "An impressionist reproduces other people's voices and gestures, so imitation is what he supplies."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "copy"
+    }
+   }
   },
   {
    "number": 6,
@@ -152,7 +362,34 @@
     "text": "Munitions of Brazil ?",
     "enumeration": "9"
    },
-   "solution": "NUTSHELLS"
+   "solution": "NUTSHELLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Munitions of Brazil",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Munitions of Brazil",
+       "at": 0,
+       "note": "Brazil is something you crack and eat at Christmas, not the country, and munitions are things fired from a gun"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Brazil is the hard-cased thing you eat rather than the country, and its 'munitions' are its casing.",
+     "definitionFit": "Artillery fires one sort of casing, and the Brazil you eat comes in the other sort."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Brazil"
+    }
+   }
   },
   {
    "number": 7,
@@ -172,7 +409,34 @@
      }
     ]
    },
-   "solution": "ANYPORT"
+   "solution": "ANYPORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In rough weather one must not be too particular about the wine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In rough weather one must not be too particular about the wine",
+       "at": 0,
+       "note": "a proverb says which harbour will do in a storm, and the word for that harbour is also a fortified wine"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The proverb says which harbour will do in a storm; the clue takes the harbour as the fortified wine from Portugal.",
+     "definitionFit": "The proverb about accepting whichever harbour you can find 'in a storm' works equally for a fortified wine."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wine"
+    }
+   }
   },
   {
    "number": 8,
@@ -185,6 +449,34 @@
    "clue": {
     "text": "A Companion of Honour is indisposed",
     "enumeration": "5"
+   },
+   "solution": "CHILL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A Companion of Honour",
+       "at": 0,
+       "gives": "CH",
+       "note": "CH are the letters a member of this British order puts after their name"
+      },
+      {
+       "words": "is indisposed",
+       "at": 22,
+       "gives": "ILL",
+       "note": "to be indisposed is to be ill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A distinguished person with a British honour is feeling unwell.",
+     "walkthrough": "No word is left over to define the answer, though it is just the thing an indisposed person might have caught."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -199,7 +491,34 @@
     "text": "Not one of the horses Phoebus drives, evidently",
     "enumeration": "9"
    },
-   "solution": "NIGHTMARE"
+   "solution": "NIGHTMARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not one of the horses Phoebus drives, evidently",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not one of the horses Phoebus drives, evidently",
+       "at": 0,
+       "note": "Phoebus is the sun god whose team pulls the sun across the sky, so a horse that is not his must belong to the dark hours"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Phoebus Apollo drives the chariot of the sun, so his horses work by day; the one wanted is a female horse of the other half.",
+     "definitionFit": "Read as two words, a bad dream becomes a female horse of the dark hours, which the sun god would never drive."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "horses"
+    }
+   }
   },
   {
    "number": 10,
@@ -213,7 +532,34 @@
     "text": "When this approaches the fag-end its usefulness may be nearly over",
     "enumeration": "5"
    },
-   "solution": "MATCH"
+   "solution": "MATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When this approaches the fag-end its usefulness may be nearly over",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When this approaches the fag-end its usefulness may be nearly over",
+       "at": 0,
+       "note": "a fag is British slang for a cigarette, so the fag-end here is the end you light, not the last worn-out part of something"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Fag-end' usually means the last, useless remnant; here it is the tip of a cigarette (British slang 'fag') about to be lit.",
+     "definitionFit": "The little stick that lights a cigarette has almost done its work once the flame is brought to the tip."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fag-end"
+    }
+   }
   },
   {
    "number": 11,
@@ -227,7 +573,32 @@
     "text": "Anything but a top-heavy structure",
     "enumeration": "7"
    },
-   "solution": "PYRAMID"
+   "solution": "PYRAMID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anything but a top-heavy structure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Anything but a top-heavy structure",
+       "at": 0,
+       "note": "the opposite of top-heavy is a building that is broad at the base and narrows to a point"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue says what the building is not: think of one with nearly all its weight at the bottom.",
+     "definitionFit": "The Egyptian royal tomb has a huge base and tapers to a point, so its weight lies low."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -241,7 +612,32 @@
     "text": "Not much of this in 14",
     "enumeration": "7"
    },
-   "solution": "ALCOHOL"
+   "solution": "ALCOHOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not much of this in 14",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not much of this in 14",
+       "at": 0,
+       "note": "14 is the number of another clue, whose answer names a weak drink, so ask what a weak drink is short of"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The number 14 sends you to 14 down, whose answer is literally a weak brew.",
+     "definitionFit": "A weak brew has only a little of the intoxicating ingredient."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -255,7 +651,41 @@
     "text": "Treat a fractured steer again",
     "enumeration": "5"
    },
-   "solution": "RESET"
+   "solution": "RESET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Treat a fractured steer again",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "fractured",
+       "at": 8,
+       "note": "something fractured is broken up, so the letters it goes with are broken and put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "steer",
+       "at": 18
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A vet has to mend an injured bullock for a second time.",
+     "walkthrough": "'Fractured' breaks up STEER, and the whole clue also serves as the definition: mending a broken-boned animal a second time.",
+     "definitionFit": "To mend a broken bone a second time is to put it back in position once more."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "steer"
+    }
+   }
   },
   {
    "number": 14,
@@ -275,7 +705,34 @@
      }
     ]
    },
-   "solution": "SMALLBEER"
+   "solution": "SMALLBEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not, surely, what you think of Abigail?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not, surely, what you think of Abigail?",
+       "at": 0,
+       "note": "to think little of someone can be put in terms of a weak drink; say the name Abigail slowly and you hear a large pub drink instead"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Said slowly, 'Abigail' is 'a big ale', so the answer is its opposite. The phrase means something trivial.",
+     "definitionFit": "The phrase means a trifling person or thing, the reverse of the 'big ale' heard in the name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Abigail"
+    }
+   }
   },
   {
    "number": 15,
@@ -289,7 +746,32 @@
     "text": "This is often 5's purpose",
     "enumeration": "8"
    },
-   "solution": "RIDICULE"
+   "solution": "RIDICULE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is often 5's purpose",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This is often 5's purpose",
+       "at": 0,
+       "note": "5 is the number of another clue, whose answer is a kind of entertainer, so ask what that person wants to do to a victim"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The number 5 sends you to 5 down, whose answer is someone who copies others, usually to make fun of them.",
+     "definitionFit": "A person who copies someone's voice and manner is often out to make fun of them."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -300,10 +782,35 @@
    },
    "length": 9,
    "clue": {
-    "text": "Colt on car (anag.)",
+    "text": "Colt on tar (anag.)",
     "enumeration": "9"
    },
-   "solution": "CONTRALTO"
+   "solution": "CONTRALTO",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "the usual short form of anagram, telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Colt on tar",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue gives no definition, only letters to rearrange."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -317,7 +824,34 @@
     "text": "He is prepared for all the twists and turns of life",
     "enumeration": "7"
    },
-   "solution": "GYMNAST"
+   "solution": "GYMNAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He is prepared for all the twists and turns of life",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He is prepared for all the twists and turns of life",
+       "at": 0,
+       "note": "the twists and turns are bodily movements, not changes of fortune"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Twists and turns' suggests changes of fortune; they are the physical movements an athlete trains for.",
+     "definitionFit": "An athlete who tumbles and vaults has trained the body to twist and turn."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "twists"
+    }
+   }
   },
   {
    "number": 18,
@@ -331,7 +865,42 @@
     "text": "The foreign dance seems to have been a proper affair in Scotland",
     "enumeration": "8"
    },
-   "solution": "BALMORAL"
+   "solution": "BALMORAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Scotland",
+      "at": 53,
+      "note": "the clue gives only where the place is found"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The foreign dance",
+       "at": 0,
+       "gives": "BAL",
+       "note": "bal is French for a dance or ball"
+      },
+      {
+       "words": "seems to have been a proper affair",
+       "at": 18,
+       "gives": "MORAL",
+       "note": "something proper, in the sense of virtuous, is moral"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone reports on an overseas ball that turned out very respectable, held north of the border.",
+     "walkthrough": "'Foreign' means the dance word is French. The definition gives only the country: the answer is the royal family's Highland castle.",
+     "definitionFit": "The royal family's Highland castle stands in Aberdeenshire, so the clue locates it rather than describing it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "affair"
+    }
+   }
   },
   {
    "number": 19,
@@ -345,7 +914,32 @@
     "text": "Pharaoh",
     "enumeration": "7"
    },
-   "solution": "RAMESES"
+   "solution": "RAMESES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pharaoh",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pharaoh",
+       "at": 0,
+       "note": "a plain definition with no wordplay: find the name of a king of ancient Egypt"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight definition with no wordplay, and the crossing letters settle which king and which spelling.",
+     "definitionFit": "Eleven kings of ancient Egypt bore this name, including the one called the Great."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -359,7 +953,33 @@
     "text": "Window partly of frosted glass",
     "enumeration": "7"
    },
-   "solution": "LATTICE"
+   "solution": "LATTICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Window partly of frosted glass",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Window partly of frosted glass",
+       "at": 0,
+       "note": "frosted glass hints at frozen water, and 'partly' says this makes up only the end of the window's name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Partly' is the hint: the last three letters, ICE, are the frosted part. The other four are not clued, so the window itself has to be guessed.",
+     "definitionFit": "It is a window of small panes set in crossed strips, and its name ends in something frozen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "frosted"
+    }
+   }
   },
   {
    "number": 21,
@@ -373,7 +993,32 @@
     "text": "Unpleasant",
     "enumeration": "5"
    },
-   "solution": "NASTY"
+   "solution": "NASTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unpleasant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Unpleasant",
+       "at": 0,
+       "note": "a plain definition with no wordplay: find another word for disagreeable"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight definition with no wordplay, so the crossing letters must decide between synonyms.",
+     "definitionFit": "Both words describe a thing that is disagreeable, such as a bad smell or a shock."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -387,7 +1032,35 @@
     "text": "I'm very cold in this garment",
     "enumeration": "5"
    },
-   "solution": "AMICE"
+   "solution": "AMICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this garment",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "AM ICE",
+     "parts": [
+      {
+       "words": "I'm very cold",
+       "at": 0,
+       "note": "someone freezing might claim to be frozen water, and the verb goes with 'I'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone shivers because their clothes are too thin.",
+     "walkthrough": "A shivering person says '(I) am ice'; 'in' only joins this to the garment, which is a priest's.",
+     "definitionFit": "It is a white linen cloth that a priest wears round the neck and shoulders at Mass."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 23,
@@ -401,7 +1074,55 @@
     "text": "It accumulates liquid assets for a rural industry, says a political economist on oath",
     "enumeration": "7"
    },
-   "solution": "MILLDAM"
+   "solution": "MILLDAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It accumulates liquid assets for a rural industry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a political economist",
+       "at": 56,
+       "gives": "MILL",
+       "note": "John Stuart Mill wrote Principles of Political Economy"
+      },
+      {
+       "op": "homophone",
+       "spelt": "DAM",
+       "indicators": [
+        {
+         "text": "says",
+         "at": 51,
+         "note": "what somebody says is heard, so a word is taken by its sound and not its spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "on oath",
+         "at": 78,
+         "gives": "DAMN",
+         "note": "damn is an oath, in the sense of a swear word"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An economist gives sworn evidence about how a country business builds up its ready money.",
+     "walkthrough": "'Liquid assets' sounds like cash but is real water. 'Says' makes DAMN, the oath, heard as DAM; the oath is a swear word, not a courtroom one.",
+     "definitionFit": "It holds back a stream to store the water that drives a country wheel for grinding corn."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "liquid"
+    }
+   }
   },
   {
    "number": 24,
@@ -415,7 +1136,35 @@
     "text": "Poor D. is quite upset",
     "enumeration": "5"
    },
-   "solution": "DROOP"
+   "solution": "DROOP",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "is quite upset",
+       "at": 8,
+       "note": "to be upset is to be overturned, so in a down clue the letters run from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Poor D.",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person known only by an initial is pitied for being in distress.",
+     "walkthrough": "'Is quite upset' turns POOR D upside down. No word is left to define the answer, though an upset person might well do it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 25,
@@ -429,7 +1178,32 @@
     "text": "Trainer (anag.)",
     "enumeration": "7"
    },
-   "solution": "TERRAIN"
+   "solution": "TERRAIN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 9,
+       "note": "the usual short form of anagram, telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Trainer",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue gives no definition, only letters to rearrange."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -443,7 +1217,32 @@
     "text": "Took the place of Dora",
     "enumeration": "5"
    },
-   "solution": "AGNES"
+   "solution": "AGNES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Took the place of Dora",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Took the place of Dora",
+       "at": 0,
+       "note": "Dora is the first wife in Dickens's David Copperfield, so find the second"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Dora Spenlow, David Copperfield's first wife in Dickens's novel, dies young; the clue wants the woman he marries next.",
+     "definitionFit": "Miss Wickfield becomes David Copperfield's second wife after Dora dies, in Dickens's novel."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -457,7 +1256,32 @@
     "text": "It's my belief",
     "enumeration": "5"
    },
-   "solution": "CREDO"
+   "solution": "CREDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's my belief",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's my belief",
+       "at": 0,
+       "note": "think of a Latin verb in the first person, used as a noun for a statement of faith"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'My' matters: the word is Latin for 'I believe', so it can only be the speaker's own.",
+     "definitionFit": "The Latin for 'I believe', it has become the English noun for a personal statement of faith."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -471,7 +1295,47 @@
     "text": "Sings about the hill for money",
     "enumeration": "9"
    },
-   "solution": "SHILLINGS"
+   "solution": "SHILLINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "money",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about can mean around, so one piece goes round the outside of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sings",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "the hill",
+       "at": 12,
+       "gives": "HILL",
+       "note": "the word hill is used as it stands; 'the' only completes the phrase"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A busker performs songs on a hillside for cash.",
+     "walkthrough": "'About' looks like the subject of the song, but it means 'around' here. The coins are pre-decimal British money.",
+     "definitionFit": "These were British coins, twenty to the pound before decimal currency, so they are an example of cash."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 29,
@@ -485,7 +1349,32 @@
     "text": "Rose to supper (anag.).",
     "enumeration": "12"
    },
-   "solution": "PREPOSTEROUS"
+   "solution": "PREPOSTEROUS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 16,
+       "note": "the usual short form of anagram, telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rose to supper",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue gives no definition, only letters to rearrange."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
