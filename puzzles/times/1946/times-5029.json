@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "CANONICALS",
    "1-down": "CAPACITY",
@@ -50,8 +50,23 @@
    "29-across": "MARASCHINO",
    "30-across": "RUTH",
    "31-across": "CHATELAINE"
+  },
+  "looked": {
+   "10-across": {
+    "answer": "BLOC",
+    "sure": 93,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "SETTER",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +80,58 @@
     "text": "Ecclesiastical aspect of a bent coin in waterways",
     "enumeration": "10"
    },
-   "solution": "CANONICALS"
+   "solution": "CANONICALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ecclesiastical aspect",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 37,
+       "note": "one part is placed within another, which closes round it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "waterways",
+       "at": 40,
+       "gives": "CANALS",
+       "note": "canals are man-made waterways"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "bent",
+         "at": 27,
+         "note": "something bent is out of its proper shape, so the letters are put out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "coin",
+         "at": 32
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A damaged coin lying in a canal has something churchy about it.",
+     "walkthrough": "'bent' suggests a damaged or crooked coin, but it scrambles the letters to ONIC, which 'in' then surrounds. The robes are the churchman's outward 'aspect'.",
+     "definitionFit": "A clergyman's official robes are his canonicals, and they give him his churchly look."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bent"
+    }
+   }
   },
   {
    "number": 1,
@@ -79,7 +145,30 @@
     "text": "How to give a whole town sporting colours",
     "enumeration": "8"
    },
-   "solution": "CAPACITY"
+   "solution": "CAPACITY",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "CAP A CITY",
+     "parts": [
+      {
+       "words": "How to give a whole town sporting colours",
+       "at": 0,
+       "note": "a British player picked for a team is awarded headgear in its colours; here everyone in a large town gets one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everyone in a town is to be honoured for playing sport.",
+     "walkthrough": "There is no definition. In British sport a player chosen for a team is capped, so doing it to a whole town is to CAP A CITY."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "colours"
+    }
+   }
   },
   {
    "number": 2,
@@ -93,7 +182,34 @@
     "text": "For a poetic child Scott rated Caledonia a suitable one",
     "enumeration": "5"
    },
-   "solution": "NURSE"
+   "solution": "NURSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For a poetic child Scott rated Caledonia a suitable one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "For a poetic child Scott rated Caledonia a suitable one",
+       "at": 0,
+       "note": "Sir Walter Scott's lines to Scotland, 'stern and wild', call it 'meet', or suitable, as someone who rears a child"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Walter Scott thought Scotland a good place for a young poet.",
+     "walkthrough": "It leans on Scott's 'Lay of the Last Minstrel': 'O Caledonia! stern and wild, / Meet nurse for a poetic child!', where 'meet' means suitable.",
+     "definitionFit": "Scott's poem calls Scotland a fit carer for an infant poet, using this very word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 3,
@@ -107,7 +223,43 @@
     "text": "No camouflaged duel",
     "enumeration": "6"
    },
-   "solution": "NODULE"
+   "solution": "NODULE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "No",
+       "at": 0
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "camouflaged",
+         "at": 3,
+         "note": "something camouflaged is disguised, so the letters appear in a different arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "duel",
+         "at": 15
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody is going to fight in secret.",
+     "walkthrough": "There is no definition of the small lump: NO is as printed, and 'camouflaged' disguises DUEL as DULE."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "camouflaged"
+    }
+   }
   },
   {
    "number": 4,
@@ -121,7 +273,35 @@
     "text": "In rowing it might prove useful when dealing with the locks",
     "enumeration": "7"
    },
-   "solution": "COXCOMB"
+   "solution": "COXCOMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In rowing it might prove useful when dealing with the locks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In rowing it might prove useful when dealing with the locks",
+       "at": 0,
+       "note": "the locks are hair, not river gates, so the thing is a grooming aid for the one who steers the boat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Oarsmen need some gadget to get through the gates on a river.",
+     "walkthrough": "'locks' are hair: the steersman, or COX, would tidy them with a COMB. The real word means a vain, foolish dandy.",
+     "definitionFit": "Split in two, the old word for a fop suggests a steersman's tool for tidying hair."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "locks"
+    }
+   }
   },
   {
    "number": 5,
@@ -135,7 +315,52 @@
     "text": "Exclamation on a rising stair",
     "enumeration": "7"
    },
-   "solution": "LARIATS"
+   "solution": "LARIATS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on a",
+       "at": 12,
+       "note": "in a down entry, being on something is standing above it, so this part comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Exclamation",
+       "at": 0,
+       "gives": "LA",
+       "note": "la! is an old-fashioned cry of surprise"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 17,
+         "note": "in a down entry, rising means reading upwards from the bottom"
+        }
+       ],
+       "parts": [
+        {
+         "words": "stair",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone cries out while climbing the steps.",
+     "walkthrough": "There is no definition of the cowboys' ropes. 'rising' turns STAIR upwards to RIATS, and 'on a' sets the old exclamation LA above it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rising"
+    }
+   }
   },
   {
    "number": 6,
@@ -149,7 +374,33 @@
     "text": "Nothing doing",
     "enumeration": "4"
    },
-   "solution": "IDLE"
+   "solution": "IDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nothing doing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Nothing doing",
+       "at": 0,
+       "note": "usually a blunt refusal, but turned about it describes someone who is doing nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase normally means 'certainly not'; here it is taken literally, of someone or something inactive.",
+     "definitionFit": "A person or machine with no work in hand is inactive, with nothing being done."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Nothing"
+    }
+   }
   },
   {
    "number": 7,
@@ -163,7 +414,41 @@
     "text": "A penny turns the union into frivolity",
     "enumeration": "9"
    },
-   "solution": "DALLIANCE"
+   "solution": "DALLIANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "frivolity",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A penny turns",
+       "at": 0,
+       "gives": "D",
+       "note": "d was the abbreviation for an old British penny, from Latin denarius, and adding it is what makes the change"
+      },
+      {
+       "words": "the union",
+       "at": 14,
+       "gives": "ALLIANCE",
+       "note": "an alliance is a union of parties or states"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tiny sum of money reduces a trade union to silliness.",
+     "walkthrough": "'turns' suggests reversal, but it only says that adding D, the pre-decimal British penny, changes the other word.",
+     "definitionFit": "Flirting and trifling away one's time is light-minded, unserious behaviour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
+   }
   },
   {
    "number": 8,
@@ -177,7 +462,30 @@
     "text": "Duty which one may cut out, it seems",
     "enumeration": "6"
    },
-   "solution": "EXCISE"
+   "solution": "EXCISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Duty",
+      "at": 0,
+      "meaning": "a tax charged on goods made and sold at home, such as alcohol and tobacco"
+     },
+     {
+      "text": "which one may cut out, it seems",
+      "at": 5,
+      "meaning": "as a verb, the same word means to remove by cutting, as a surgeon does"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Duty' looks like an obligation one might skip; it is a tax, and 'cut out' is the verb with the same spelling.",
+     "definitionFit": "It is a tax on home-produced goods, and as a verb it means to remove surgically."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Duty"
+    }
+   }
   },
   {
    "number": 9,
@@ -188,10 +496,38 @@
    },
    "length": 10,
    "clue": {
-    "text": "Most of the' long-tailed cat would have appealed to G. K. Chesterton",
+    "text": "Most of the long-tailed cat would have appealed to G. K. Chesterton",
     "enumeration": "10"
    },
-   "solution": "PARADOXURE"
+   "solution": "PARADOXURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Most of the long-tailed cat would have appealed to G. K. Chesterton",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Most of the long-tailed cat would have appealed to G. K. Chesterton",
+       "at": 0,
+       "note": "the long-tailed cat is a palm civet's odd name, and its first seven letters are the figure of speech Chesterton loved"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The writer G. K. Chesterton would have been fond of nearly all of a certain cat.",
+     "walkthrough": "'Most of' means the opening letters of the animal's name. They spell PARADOX, the device of apparent self-contradiction for which the essayist G. K. Chesterton was famous.",
+     "definitionFit": "It is a name for the palm civet, a catlike Asian animal with a very long tail."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Most"
+    }
+   }
   },
   {
    "number": 10,
@@ -204,6 +540,33 @@
    "clue": {
     "text": "A group of foreign politicians",
     "enumeration": "4"
+   },
+   "solution": "BLOC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A group of foreign politicians",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A group of foreign politicians",
+       "at": 0,
+       "note": "a word borrowed from French for an alliance of parties in a Continental parliament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some statesmen from abroad have gathered together.",
+     "walkthrough": "'foreign' is the help: the word came into English from French, for parties combining in Continental parliaments.",
+     "definitionFit": "The word names a combination of parties or states, first used of Continental parliaments."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -218,7 +581,35 @@
     "text": "Like other bulbs they do best in the dark",
     "enumeration": "5"
    },
-   "solution": "CORMS"
+   "solution": "CORMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like other bulbs they do best in the dark",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like other bulbs they do best in the dark",
+       "at": 0,
+       "note": "electric bulbs show best at night, and these garden ones thrive underground"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Light bulbs are at their most useful after nightfall.",
+     "walkthrough": "'bulbs' looks electric; these are the swollen underground stems of plants such as the crocus, which grow in dark soil.",
+     "definitionFit": "Crocuses and gladioli grow from these bulb-like stems, which thrive buried in the soil."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bulbs"
+    }
+   }
   },
   {
    "number": 12,
@@ -232,7 +623,35 @@
     "text": "Proverbially the biggest ones never get into it",
     "enumeration": "5"
    },
-   "solution": "CREEL"
+   "solution": "CREEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Proverbially the biggest ones never get into it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Proverbially the biggest ones never get into it",
+       "at": 0,
+       "note": "the biggest ones are fish, always the ones that got away, so think what an angler carries his catch in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some important people are famously never admitted somewhere.",
+     "walkthrough": "The clue never mentions fish: 'the biggest ones' are those in every angler's tale of the one that got away.",
+     "definitionFit": "It is the angler's wicker basket, which the legendary biggest fish always escapes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ones"
+    }
+   }
   },
   {
    "number": 13,
@@ -243,10 +662,38 @@
    },
    "length": 9,
    "clue": {
-    "text": "Suitable omnibus name for good Conservative 'speakers",
+    "text": "Suitable omnibus name for good Conservative speakers",
     "enumeration": "9"
    },
-   "solution": "ORATORIES"
+   "solution": "ORATORIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suitable omnibus name for good Conservative speakers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Suitable omnibus name for good Conservative speakers",
+       "at": 0,
+       "note": "an omnibus name carries two at once: a word for skilled speakers runs into the nickname of a British party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A collective title is wanted for the best talkers in the Conservative Party.",
+     "walkthrough": "'omnibus' means one word holding two: ORATOR overlapped with TORIES, the everyday name for Britain's Conservatives. The real word means places of prayer.",
+     "definitionFit": "Small chapels in reality, the word blends orator with Tories to label eloquent party members."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "omnibus"
+    }
+   }
   },
   {
    "number": 14,
@@ -260,7 +707,35 @@
     "text": "Place where inflation is a commonplace and flats are unpopular",
     "enumeration": "4"
    },
-   "solution": "TYRE"
+   "solution": "TYRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Place where inflation is a commonplace and flats are unpopular",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Place where inflation is a commonplace and flats are unpopular",
+       "at": 0,
+       "note": "the inflation is done with a pump and the flats are punctures; the same spelling is an ancient port"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In some town prices keep rising and nobody wants to live in an apartment.",
+     "walkthrough": "'inflation' and 'flats' suggest economics and housing, but both belong to a car wheel. 'Place' also hints at the ancient Phoenician port of the same spelling.",
+     "definitionFit": "The rubber round a wheel is pumped up and hated when punctured; the name is also a Phoenician city."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flats"
+    }
+   }
   },
   {
    "number": 15,
@@ -271,10 +746,33 @@
    },
    "length": 9,
    "clue": {
-    "text": "The right players for &. a gangster film",
+    "text": "The right players for a gangster film",
     "enumeration": "9"
    },
-   "solution": "ROUGHCAST"
+   "solution": "ROUGHCAST",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "ROUGH CAST",
+     "parts": [
+      {
+       "words": "The right players for a gangster film",
+       "at": 0,
+       "note": "the players are actors, and those playing gangsters ought to look like a tough lot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A director is choosing actors for a crime picture.",
+     "walkthrough": "There is no definition of the pebbly plaster used on outside walls: actors suited to playing thugs would be a ROUGH CAST."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "players"
+    }
+   }
   },
   {
    "number": 16,
@@ -288,7 +786,36 @@
     "text": "Humility below stairs",
     "enumeration": "9"
    },
-   "solution": "ABASEMENT"
+   "solution": "ABASEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Humility",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "A BASEMENT",
+     "parts": [
+      {
+       "words": "below stairs",
+       "at": 9,
+       "note": "the servants' quarters in a big house, on a floor under the ground"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The servants in the lower part of a great house are meek.",
+     "walkthrough": "'below stairs' is the British phrase for the servants' part of a house, which is found in A BASEMENT.",
+     "definitionFit": "Being brought low in one's own or others' eyes is a lowly, humbled condition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stairs"
+    }
+   }
   },
   {
    "number": 17,
@@ -302,7 +829,34 @@
     "text": "Musical palms",
     "enumeration": "5"
    },
-   "solution": "PSALM"
+   "solution": "PSALM",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Musical",
+       "at": 0,
+       "note": "as in musical chairs, where everyone changes places, so the letters swap seats"
+      }
+     ],
+     "parts": [
+      {
+       "words": "palms",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Musical' makes the letters of 'palms' change places, as in musical chairs, and also hints that the result is sung."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Musical"
+    }
+   }
   },
   {
    "number": 18,
@@ -316,7 +870,35 @@
     "text": "Flower unlike a rolling stone",
     "enumeration": "8"
    },
-   "solution": "MOSSROSE"
+   "solution": "MOSSROSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flower unlike a rolling stone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Flower unlike a rolling stone",
+       "at": 0,
+       "note": "the proverb says what a rolling stone never gathers; this bloom has some in its name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plant stays where it is, unlike a stone going downhill.",
+     "walkthrough": "A rolling stone gathers no moss, says the proverb; this garden flower has gathered it, as its name says.",
+     "definitionFit": "This bloom has a mossy growth on its stalk and calyx, which the proverbial stone lacks."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rolling"
+    }
+   }
   },
   {
    "number": 19,
@@ -330,7 +912,32 @@
     "text": "Latin soup (anag.)",
     "enumeration": "9"
    },
-   "solution": "PULSATION"
+   "solution": "PULSATION",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "short for anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Latin soup",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition: 'anag.' tells you outright to rearrange the other two words."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -350,7 +957,30 @@
      }
     ]
    },
-   "solution": "THEWASH"
+   "solution": "THEWASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Laundry",
+      "at": 0,
+      "meaning": "the household's dirty clothes and linen, or the job of cleaning them"
+     },
+     {
+      "text": "goes astern",
+      "at": 8,
+      "meaning": "what streams away behind a moving ship: its wake of churned water"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half is what goes astern: the disturbed water a ship leaves behind it.",
+     "definitionFit": "It is the week's dirty linen, and also the churned water that streams behind a ship."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "astern"
+    }
+   }
   },
   {
    "number": 21,
@@ -364,7 +994,30 @@
     "text": "What an enduring batsman might have been",
     "enumeration": "7"
    },
-   "solution": "OUTLAST"
+   "solution": "OUTLAST",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "OUT LAST",
+     "parts": [
+      {
+       "words": "What an enduring batsman might have been",
+       "at": 0,
+       "note": "a cricketer who stays in longest is dismissed after all his team-mates"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricketer who batted on and on is being described.",
+     "walkthrough": "In cricket a batsman stays in until dismissed, or out; the one who endures longest might be OUT LAST. 'enduring' hints at the one-word sense, to survive longer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "enduring"
+    }
+   }
   },
   {
    "number": 22,
@@ -379,7 +1032,30 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "HERO"
+   "solution": "HERO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brave fellow",
+      "at": 0,
+      "meaning": "a man admired for his courage"
+     },
+     {
+      "text": "she was",
+      "at": 13,
+      "meaning": "a woman of Greek legend, the priestess loved by Leander, who swam the Hellespont to her"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The surface seems to call a woman a brave fellow. 'she' is a separate person: the priestess in Greek legend whose lover Leander drowned swimming to her.",
+     "definitionFit": "A courageous man is one, and it was also the name of Leander's beloved in Greek myth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "she"
+    }
+   }
   },
   {
    "number": 23,
@@ -390,10 +1066,38 @@
    },
    "length": 6,
    "clue": {
-    "text": "If this is, the composer of the puzzle it is' evidently dogged as does it",
+    "text": "If this is the composer of the puzzle it is evidently dogged as does it",
     "enumeration": "6"
    },
-   "solution": "SETTER"
+   "solution": "SETTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If this is the composer of the puzzle it is evidently dogged as does it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If this is the composer of the puzzle it is evidently dogged as does it",
+       "at": 0,
+       "note": "the saying 'it's dogged as does it' praises persistence; here the one who makes the crossword shares a name with a dog"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Whoever made this crossword must have got there by sheer persistence.",
+     "walkthrough": "'It's dogged as does it' is an old saying that persistence succeeds. Crossword compilers share their name with a breed of gun dog, so 'dogged' is taken literally.",
+     "definitionFit": "The person who composes a crossword has the same name as a long-haired gun dog."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dogged"
+    }
+   }
   },
   {
    "number": 24,
@@ -407,7 +1111,11 @@
     "text": "Wash out ability in salesmanship",
     "enumeration": "6"
    },
-   "solution": "CANCEL"
+   "solution": "CANCEL",
+   "annotationWithheld": {
+    "why": "Wash out ability in salesmanship: 'ability in salesmanship' can only be 'can sell' said aloud, and the clue as printed has no homophone indicator",
+    "clue": "Wash out ability in salesmanship"
+   }
   },
   {
    "number": 25,
@@ -418,10 +1126,43 @@
    },
    "length": 9,
    "clue": {
-    "text": "Bort has a girl who might be forgetful",
+    "text": "Bert has a girl who might be forgetful",
     "enumeration": "9"
    },
-   "solution": "ETHELBERT"
+   "solution": "ETHELBERT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 5,
+       "note": "having something means it is joined on, so the parts stand together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a girl who might be forgetful",
+       "at": 9,
+       "gives": "ETHEL",
+       "note": "Ethel is a girl's name, and its letters might be rearranged as Lethe, the river of forgetfulness"
+      },
+      {
+       "words": "Bert",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bert's girlfriend may have a poor memory.",
+     "walkthrough": "There is no definition of the Saxon king's name. 'has' joins Bert to his girl, and 'might be forgetful' hints that ETHEL rearranges to Lethe, the underworld river of oblivion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "forgetful"
+    }
+   }
   },
   {
    "number": 26,
@@ -435,7 +1176,40 @@
     "text": "Chase them away",
     "enumeration": "5"
    },
-   "solution": "ACHES"
+   "solution": "ACHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chase them away",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "them away",
+       "at": 6,
+       "note": "driving things away scatters them from their places, so the letters are dispersed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Chase",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "walkthrough": "'them away' scatters the letters of 'Chase', and the whole clue also says what one wants to do with these pains.",
+     "definitionFit": "Dull pains are things a sufferer wants to drive off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Chase"
+    }
+   }
   },
   {
    "number": 27,
@@ -449,7 +1223,40 @@
     "text": "A hit I might make here",
     "enumeration": "5"
    },
-   "solution": "HAITI"
+   "solution": "HAITI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "here",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might make",
+       "at": 8,
+       "note": "what the letters could be made into is a fresh arrangement of them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A hit I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A performer hopes to be a success in this place.",
+     "walkthrough": "'might make' rearranges A HIT I, and 'here' is the place you arrive at.",
+     "definitionFit": "The Caribbean country is a place, so 'here' points to it as the location."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hit"
+    }
+   }
   },
   {
    "number": 28,
@@ -463,7 +1270,35 @@
     "text": "Not the vehicle of one's choice",
     "enumeration": "4"
    },
-   "solution": "TRAP"
+   "solution": "TRAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the vehicle of one's choice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the vehicle of one's choice",
+       "at": 0,
+       "note": "a light horse-drawn carriage shares its name with something nobody would choose to be in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is stuck with a car they did not want.",
+     "walkthrough": "The vehicle is a pony carriage. In the word's other sense, a snare, nobody gets into one willingly.",
+     "definitionFit": "It is a light two-wheeled carriage, and also a snare that no one enters by choice."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "vehicle"
+    }
+   }
   },
   {
    "number": 29,
@@ -477,7 +1312,32 @@
     "text": "A rich mason (anag.)",
     "enumeration": "10"
    },
-   "solution": "MARASCHINO"
+   "solution": "MARASCHINO",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 14,
+       "note": "short for anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A rich mason",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition: 'anag.' tells you outright to rearrange the other three words."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
@@ -491,7 +1351,33 @@
     "text": "\"Sick for home, she stood in tears amid the alien corn\" (Keats)",
     "enumeration": "4"
    },
-   "solution": "RUTH"
+   "solution": "RUTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Sick for home, she stood in tears amid the alien corn\" (Keats)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sick for home, she stood in tears amid the alien corn\" (Keats",
+       "at": 1,
+       "note": "a line from Ode to a Nightingale about a Moabite widow who gleaned in the fields of Boaz"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Keats pictures a homesick woman weeping in a foreign field.",
+     "walkthrough": "A straight quotation from Keats's 'Ode to a Nightingale': the woman is the Old Testament widow who followed Naomi to Bethlehem.",
+     "definitionFit": "She is the Moabite of the Bible, gleaning in a strange land, whom Keats imagines hearing the nightingale."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 31,
@@ -505,7 +1391,41 @@
     "text": "A little talk with the Lily Maid of Astolat",
     "enumeration": "10"
    },
-   "solution": "CHATELAINE"
+   "solution": "CHATELAINE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 14,
+       "note": "being with something means standing beside it, so the parts are set together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A little talk",
+       "at": 0,
+       "gives": "CHAT",
+       "note": "a chat is a short, friendly talk"
+      },
+      {
+       "words": "the Lily Maid of Astolat",
+       "at": 19,
+       "gives": "ELAINE",
+       "note": "Elaine, who dies of love for Lancelot in Tennyson's Idylls of the King"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a brief conversation with a heroine of Arthurian legend.",
+     "walkthrough": "There is no definition of the lady of the castle: 'with' simply joins the talk to Tennyson's 'Elaine the fair', the Lily Maid who loved Lancelot."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
