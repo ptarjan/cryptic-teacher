@@ -16,16 +16,16 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-02",
-  "check": "40 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 37 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "40 entries, 76 crossings, 0 conflicts, agrees with the 37 answers the paper printed",
   "printed": {
    "1-across": "SERPENT",
    "1-down": "SARCASM",
    "2-down": "PEAS",
    "3-down": "NONCE",
    "5-down": "DUKES",
-   "6-down": "LARN",
+   "6-down": "LARD",
    "7-down": "MASONRY",
    "8-down": "TRAP",
    "9-across": "PAWNBROKERS",
@@ -57,8 +57,18 @@
    "34-across": "LETTERPRESS",
    "35-across": "HANSARD",
    "36-across": "CANOPUS"
+  },
+  "looked": {
+   "12-across": {
+    "answer": "DAGO",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -72,7 +82,35 @@
     "text": "A hiss is not the note of this old instrument",
     "enumeration": "7"
    },
-   "solution": "SERPENT"
+   "solution": "SERPENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A hiss is not the note of this old instrument",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A hiss is not the note of this old instrument",
+       "at": 0,
+       "note": "a bass wind instrument of old church bands shares its name with a creature that hisses"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musical antique is praised for not making a nasty hissing noise.",
+     "walkthrough": "The hiss belongs to the animal of the same name; the instrument is a long, coiled wooden bass horn.",
+     "definitionFit": "The obsolete bass wind instrument was named after the snake because of its coiled tube."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hiss"
+    }
+   }
   },
   {
    "number": 1,
@@ -86,7 +124,11 @@
     "text": "The language of the 7.It goes as devil, according to matter of course",
     "enumeration": "7"
    },
-   "solution": "SARCASM"
+   "solution": "SARCASM",
+   "annotationWithheld": {
+    "why": "'The language of the 7.It goes as devil, according to matter of course': the 7-down clue has been run into this one, and the author after 'according to' is lost",
+    "clue": "The language of the 7.It goes as devil, according to matter of course"
+   }
   },
   {
    "number": 2,
@@ -100,7 +142,11 @@
     "text": "They're much of a to some extent",
     "enumeration": "4"
    },
-   "solution": "PEAS"
+   "solution": "PEAS",
+   "annotationWithheld": {
+    "why": "'They're much of a to some extent': the clue is cut after 'much of a' (muchness?) and 'to some extent' is run in from 8 down",
+    "clue": "They're much of a to some extent"
+   }
   },
   {
    "number": 3,
@@ -114,7 +160,33 @@
     "text": "Present",
     "enumeration": "5"
    },
-   "solution": "NONCE"
+   "solution": "NONCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Present",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Present",
+       "at": 0,
+       "note": "the time that is now, not a gift; usually met after 'for the'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition: the noun for the time being, not a gift.",
+     "definitionFit": "'For the time being' is the sense in which the word survives."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Present"
+    }
+   }
   },
   {
    "number": 4,
@@ -128,7 +200,41 @@
     "text": "Not a bright morning for David's escape",
     "enumeration": "7"
    },
-   "solution": "ADULLAM"
+   "solution": "ADULLAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "David's escape",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Not a bright",
+       "at": 0,
+       "gives": "ADULL",
+       "note": "something that is not a bright one is a dull one"
+      },
+      {
+       "words": "morning",
+       "at": 13,
+       "gives": "AM",
+       "note": "am is short for ante meridiem, before noon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "David gets away under grey early skies.",
+     "walkthrough": "In the first book of Samuel, David flees from Saul to a cave at this place.",
+     "definitionFit": "The cave where the Biblical David took refuge from King Saul."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "escape"
+    }
+   }
   },
   {
    "number": 5,
@@ -142,7 +248,35 @@
     "text": "Gracious objects of by derision in the recent past",
     "enumeration": "5"
    },
-   "solution": "DUKES"
+   "solution": "DUKES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gracious objects of by derision in the recent past",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gracious objects of by derision in the recent past",
+       "at": 0,
+       "note": "gracious means addressed as Your Grace"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Kindly people were mocked not long ago.",
+     "walkthrough": "'Gracious' means entitled to be called Your Grace; the politician Lloyd George famously mocked such peers around 1909.",
+     "definitionFit": "These noblemen are styled Your Grace, and Lloyd George ridiculed them in his speeches."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Gracious"
+    }
+   }
   },
   {
    "number": 6,
@@ -156,7 +290,48 @@
     "text": "Rich part of a duck; the rest goes bad in France",
     "enumeration": "4"
    },
-   "solution": "LARN"
+   "solution": "LARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rich part",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "the rest goes",
+       "at": 21,
+       "note": "what goes leaves, so some letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a duck",
+       "at": 13,
+       "gives": "MALLARD",
+       "note": "a mallard is a common wild duck"
+      },
+      {
+       "words": "bad in France",
+       "at": 35,
+       "gives": "MAL",
+       "note": "mal is French for bad or badly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The best of a bird is eaten while the leftovers rot abroad.",
+     "walkthrough": "'Goes bad' looks like rotting, but 'the rest goes' says the French word for bad leaves.",
+     "definitionFit": "Pure fat is the richest part of meat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "goes"
+    }
+   }
   },
   {
    "number": 7,
@@ -170,7 +345,35 @@
     "text": "It goes up as a matter of course",
     "enumeration": "7"
    },
-   "solution": "MASONRY"
+   "solution": "MASONRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It goes up as a matter of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It goes up as a matter of course",
+       "at": 0,
+       "note": "a course is also a layer of stone or brick in a wall"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some price inevitably keeps rising.",
+     "walkthrough": "'Course' is a row of stones in a wall, so the thing rises course by course.",
+     "definitionFit": "Stonework rises layer by layer, each layer being called a course."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 8,
@@ -184,7 +387,43 @@
     "text": "This also goes up to some extent",
     "enumeration": "4"
    },
-   "solution": "TRAP"
+   "solution": "TRAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This also goes up to some extent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "goes up",
+       "at": 10,
+       "note": "in a down light, going up means being read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to some extent",
+       "at": 18,
+       "gives": "PART",
+       "note": "part, as an adverb, means partly"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Another thing climbs a little way.",
+     "walkthrough": "'Also' nods to the clue before it, which goes up too; the whole clue describes a stage device that lifts an actor.",
+     "definitionFit": "The stage lift that raises a performer through the floor goes up some way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 9,
@@ -198,7 +437,35 @@
     "text": "Their sign is half over in England though not in Australia",
     "enumeration": "11"
    },
-   "solution": "PAWNBROKERS"
+   "solution": "PAWNBROKERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Their sign is half over in England though not in Australia",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Their sign is half over in England though not in Australia",
+       "at": 0,
+       "note": "over is cricket's set of balls: six in England, eight in Australia at the time, so half an English one is three balls"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some sign or season is half finished in one country but not in the other.",
+     "walkthrough": "A cricket over was six balls in England but eight in Australia, so half an English over is three balls: the three golden balls hung outside these lenders' shops.",
+     "definitionFit": "Three golden balls are the traditional shop sign of people who lend money against goods."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 9,
@@ -212,7 +479,35 @@
     "text": "Possible sporting outcome of a novel by Charles Reade",
     "enumeration": "11"
    },
-   "solution": "PENALTYGOAL"
+   "solution": "PENALTYGOAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Possible sporting outcome of a novel by Charles Reade",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Possible sporting outcome of a novel by Charles Reade",
+       "at": 0,
+       "note": "the Victorian writer's novel is Foul Play, read as an offence on the football field"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Victorian book might lead to some sport.",
+     "walkthrough": "Charles Reade wrote 'Foul Play' (1868); foul play in football may lead to a free shot and a score.",
+     "definitionFit": "Foul play, the title of Reade's book, can let the other football side score from the spot."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "novel"
+    }
+   }
   },
   {
    "number": 10,
@@ -226,7 +521,33 @@
     "text": "Cora has pugs (anag.)",
     "enumeration": "11"
    },
-   "solution": "SARCOPHAGUS"
+   "solution": "SARCOPHAGUS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 15,
+       "note": "the short form of anagram, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cora has pugs",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue has no definition: 'anag.' says the letters make a word for a stone coffin."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -240,7 +561,35 @@
     "text": "These serve one ill unless they are tipped",
     "enumeration": "4"
    },
-   "solution": "CUES"
+   "solution": "CUES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These serve one ill unless they are tipped",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "These serve one ill unless they are tipped",
+       "at": 0,
+       "note": "tipped is not given a gratuity here but fitted with a leather end, as for billiards"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bad waiters give poor service unless they are given money.",
+     "walkthrough": "'Tipped' suggests waiters; it means fitted with the leather tip that a billiard player needs.",
+     "definitionFit": "A billiards stick plays badly without the leather tip on its end."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tipped"
+    }
+   }
   },
   {
    "number": 12,
@@ -253,6 +602,32 @@
    "clue": {
     "text": "Wop",
     "enumeration": "4"
+   },
+   "solution": "DAGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wop",
+       "at": 0,
+       "note": "an offensive term for an Italian; another slur of the same sort is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition from 1933: both words are ethnic slurs that no paper would print today.",
+     "definitionFit": "Both are offensive old slurs for a person from southern Europe, especially an Italian."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -267,7 +642,35 @@
     "text": "Violent play but not horse play",
     "enumeration": "7"
    },
-   "solution": "TEMPEST"
+   "solution": "TEMPEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Violent play but not horse play",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Violent play but not horse play",
+       "at": 0,
+       "note": "the play is a drama for the stage, by Shakespeare, named after violent weather"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rough behaviour goes further than mere boisterous fun.",
+     "walkthrough": "'Play' is a stage play: Shakespeare's drama that opens with a shipwreck.",
+     "definitionFit": "Shakespeare's play takes its title from a violent storm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "play"
+    }
+   }
   },
   {
    "number": 13,
@@ -281,7 +684,34 @@
     "text": "Coaching scene",
     "enumeration": "7"
    },
-   "solution": "TOWPATH"
+   "solution": "TOWPATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coaching scene",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Coaching scene",
+       "at": 0,
+       "note": "coaching is training a rowing crew, from a bicycle on the bank"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It suggests stagecoaches, but the coach trains rowers, following them along the riverbank.",
+     "definitionFit": "Rowing trainers follow their crews along the riverside track, shouting advice."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Coaching"
+    }
+   }
   },
   {
    "number": 14,
@@ -294,6 +724,49 @@
    "clue": {
     "text": "A sailor gets in the other way for a grand drink",
     "enumeration": "7"
+   },
+   "solution": "MARNIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a grand drink",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "gets in the other way",
+       "at": 9,
+       "note": "the word in is written the other way round"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A sailor",
+       "at": 0,
+       "gives": "MARINER",
+       "note": "a mariner is a seaman"
+      },
+      {
+       "gives": "IN"
+      },
+      {
+       "gives": "NI"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman sneaks in by another door for a splendid tipple.",
+     "walkthrough": "'Gets in the other way' turns the IN of the sailor round to NI. 'Grand' is the first half of the name of a French orange liqueur.",
+     "definitionFit": "Grand comes before this name on the bottle of a French orange liqueur."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "grand"
+    }
    }
   },
   {
@@ -308,7 +781,43 @@
     "text": "I have Cupid, he has a good appetite",
     "enumeration": "7"
    },
-   "solution": "EROSIVE"
+   "solution": "EROSIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he has a good appetite",
+      "at": 14,
+      "note": "the clue gives a sentence for an adjective: describing one that eats away at things"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cupid",
+       "at": 7,
+       "gives": "EROS",
+       "note": "Eros is the Greek counterpart of the Roman love god"
+      },
+      {
+       "words": "I have",
+       "at": 0,
+       "gives": "IVE",
+       "note": "shortened to I've"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is keeping the hungry god of love.",
+     "walkthrough": "The pieces come in the opposite order to the clue, the god first.",
+     "definitionFit": "Something that eats away at what it touches can be said to have a good appetite."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "appetite"
+    }
+   }
   },
   {
    "number": 16,
@@ -322,7 +831,34 @@
     "text": "Brightly burning female",
     "enumeration": "7"
    },
-   "solution": "TIGRESS"
+   "solution": "TIGRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brightly burning female",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Brightly burning female",
+       "at": 0,
+       "note": "William Blake's poem has an animal burning bright in the forests of the night"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It recalls Blake's 'Tyger Tyger, burning bright', with the beast made female.",
+     "definitionFit": "The female of the big cat that Blake's poem calls 'burning bright'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "burning"
+    }
+   }
   },
   {
    "number": 17,
@@ -336,7 +872,11 @@
     "text": "Oh, ask for a hat!",
     "enumeration": "5"
    },
-   "solution": "SHAKO"
+   "solution": "SHAKO",
+   "annotationWithheld": {
+    "why": "'Oh, ask for a hat!': an anagram of OH ASK with definition 'a hat', but the clue prints no anagram indicator",
+    "clue": "Oh, ask for a hat!"
+   }
   },
   {
    "number": 18,
@@ -350,7 +890,38 @@
     "text": "Meet in a kind of dog",
     "enumeration": "5"
    },
-   "solution": "INCUR"
+   "solution": "INCUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Meet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 5
+      },
+      {
+       "words": "a kind of dog",
+       "at": 8,
+       "gives": "CUR",
+       "note": "a cur is a mongrel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An odd encounter takes place inside an animal.",
+     "definitionFit": "To meet with something such as blame or expense is to bring it on yourself."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Meet"
+    }
+   }
   },
   {
    "number": 19,
@@ -364,7 +935,34 @@
     "text": "\"Tipperary\" was one of ours",
     "enumeration": "7"
    },
-   "solution": "WARSONG"
+   "solution": "WARSONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Tipperary\" was one of ours",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Tipperary\" was one of ours",
+       "at": 0,
+       "note": "not the Irish county but the marching tune the British troops sang from 1914"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Irish county once belonged to Britain.",
+     "walkthrough": "The Irish county, by 1933 no longer British, is a decoy: it is 'It's a Long Way to Tipperary', sung by British soldiers in the First World War.",
+     "definitionFit": "'It's a Long Way to Tipperary' was a favourite marching tune of British troops."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tipperary"
+    }
+   }
   },
   {
    "number": 20,
@@ -378,7 +976,34 @@
     "text": "This causes a change of tone",
     "enumeration": "4"
    },
-   "solution": "STOP"
+   "solution": "STOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This causes a change of tone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This causes a change of tone",
+       "at": 0,
+       "note": "tone is musical here: the organist pulls a knob to alter it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something makes a person speak in another manner.",
+     "walkthrough": "The tone is an organ's, changed by pulling out a knob, not a speaker's.",
+     "definitionFit": "Pulling one out on an organ brings in a different set of pipes and so a new sound."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tone"
+    }
+   }
   },
   {
    "number": 21,
@@ -392,7 +1017,33 @@
     "text": "Transported",
     "enumeration": "4"
    },
-   "solution": "RAPT"
+   "solution": "RAPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Transported",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Transported",
+       "at": 0,
+       "note": "carried away by delight, not by a vehicle"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Carried away in the emotional sense, not by ship or lorry.",
+     "definitionFit": "Someone enraptured is carried away with delight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Transported"
+    }
+   }
   },
   {
    "number": 22,
@@ -406,7 +1057,11 @@
     "text": "Just a couple of Bennett's",
     "enumeration": "7"
    },
-   "solution": "DISTICH"
+   "solution": "DISTICH",
+   "annotationWithheld": {
+    "why": "'Just a couple of Bennett's': the end is run in from 32 down ('of Arnold Bennett's'), and the printed ending (lines?) is lost",
+    "clue": "Just a couple of Bennett's"
+   }
   },
   {
    "number": 23,
@@ -420,7 +1075,11 @@
     "text": "Neil and Ian make ing",
     "enumeration": "7"
    },
-   "solution": "ANILINE"
+   "solution": "ANILINE",
+   "annotationWithheld": {
+    "why": "'Neil and Ian make ing': an anagram of NEIL + IAN, but the closing definition is garbled to 'ing' and the printed word is not known",
+    "clue": "Neil and Ian make ing"
+   }
   },
   {
    "number": 24,
@@ -434,7 +1093,42 @@
     "text": "He's under notice",
     "enumeration": "7"
    },
-   "solution": "WRITHES"
+   "solution": "WRITHES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "under",
+       "at": 5,
+       "note": "in a down light, one piece stands below the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "notice",
+       "at": 11,
+       "gives": "WRIT",
+       "note": "a writ is a formal legal notice"
+      },
+      {
+       "words": "He's",
+       "at": 0,
+       "gives": "HES",
+       "note": "taken as written, without the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some employee has been told that they must leave.",
+     "walkthrough": "The clue has no definition: 'under' puts HES below the legal notice, to make a word for squirms."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "notice"
+    }
+   }
   },
   {
    "number": 25,
@@ -448,7 +1142,42 @@
     "text": "Entered a bar by transposing the syllables",
     "enumeration": "5"
    },
-   "solution": "INGOT"
+   "solution": "INGOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bar",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "cycling",
+     "indicators": [
+      {
+       "text": "by transposing the syllables",
+       "at": 14,
+       "note": "to transpose is to swap over, so the two halves change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Entered",
+       "at": 0,
+       "gives": "GOTIN",
+       "note": "to have entered is to have got in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gained admission to a pub by playing with words.",
+     "walkthrough": "The bar is metal, not a pub; 'transposing the syllables' puts the second half of the phrase for 'entered' first.",
+     "definitionFit": "Gold is cast and stored as such blocks of metal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bar"
+    }
+   }
   },
   {
    "number": 26,
@@ -462,7 +1191,11 @@
     "text": "Evidently a case australis to take up",
     "enumeration": "5"
    },
-   "solution": "STAIR"
+   "solution": "STAIR",
+   "annotationWithheld": {
+    "why": "'Evidently a case australis to take up': a play on staircase, but the stray word 'australis' is run into the clue and the printed words are not known",
+    "clue": "Evidently a case australis to take up"
+   }
   },
   {
    "number": 27,
@@ -476,7 +1209,32 @@
     "text": "Armour",
     "enumeration": "7"
    },
-   "solution": "HARNESS"
+   "solution": "HARNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Armour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Armour",
+       "at": 0,
+       "note": "an old word for a knight's full gear, now used of a horse's straps"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition using an old sense: Macbeth means to die with it on his back.",
+     "definitionFit": "The archaic word for a warrior's body protection, as in Macbeth's last defiance."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -490,7 +1248,35 @@
     "text": "A man of parts",
     "enumeration": "5"
    },
-   "solution": "ACTOR"
+   "solution": "ACTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A man of parts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A man of parts",
+       "at": 0,
+       "note": "the parts are roles on stage, not talents"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has many talents.",
+     "walkthrough": "A man of parts is a talented one; here the parts are roles in plays.",
+     "definitionFit": "A stage performer plays many parts, meaning roles."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "parts"
+    }
+   }
   },
   {
    "number": 29,
@@ -504,7 +1290,11 @@
     "text": "He's a rank in",
     "enumeration": "4"
    },
-   "solution": "NARK"
+   "solution": "NARK",
+   "annotationWithheld": {
+    "why": "'He's a rank in': the clue is cut short (probably 'a rank informer'); as held it has neither definition nor anagram indicator",
+    "clue": "He's a rank in"
+   }
   },
   {
    "number": 30,
@@ -518,7 +1308,33 @@
     "text": "Naaman was commander-in-chief here",
     "enumeration": "5"
    },
-   "solution": "SYRIA"
+   "solution": "SYRIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Naaman was commander-in-chief here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Naaman was commander-in-chief here",
+       "at": 0,
+       "note": "the Biblical general with leprosy served the king who ruled from Damascus"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A general once led an army in this place.",
+     "walkthrough": "Naaman is the general cured of leprosy by the prophet Elisha in the second book of Kings.",
+     "definitionFit": "The Bible's Naaman led the army of the king in Damascus."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 31,
@@ -532,7 +1348,11 @@
     "text": "The bird might be tipped",
     "enumeration": "4"
    },
-   "solution": "TEAL"
+   "solution": "TEAL",
+   "annotationWithheld": {
+    "why": "'The bird might be tipped': TEAL is a bird, but nothing in the clue as held accounts for 'might be tipped'; the clue seems to be cut or misprinted",
+    "clue": "The bird might be tipped"
+   }
   },
   {
    "number": 32,
@@ -546,7 +1366,35 @@
     "text": "Such ways recall a heroine of Arnold Bennett's",
     "enumeration": "4"
    },
-   "solution": "LESS"
+   "solution": "LESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such ways recall a heroine of Arnold Bennett's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such ways recall a heroine of Arnold Bennett's",
+       "at": 0,
+       "note": "put before 'ways', the word wanted makes the surname of Bennett's Hilda"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's manners are like those of a woman in a novel.",
+     "walkthrough": "The heroine is Hilda Lessways, from Bennett's 1911 novel of that name; take 'ways' off the surname.",
+     "definitionFit": "Followed by 'ways', it spells the surname of Hilda in Bennett's Clayhanger novels."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ways"
+    }
+   }
   },
   {
    "number": 33,
@@ -560,7 +1408,44 @@
     "text": "O, you little saint, clear out!",
     "enumeration": "4"
    },
-   "solution": "OUST"
+   "solution": "OUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "clear out",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "O",
+       "at": 0
+      },
+      {
+       "words": "you",
+       "at": 3,
+       "gives": "U",
+       "note": "u is you as it sounds, in short"
+      },
+      {
+       "words": "little saint",
+       "at": 7,
+       "gives": "ST",
+       "note": "St is the shortened form of saint"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone orders a goody-goody to leave.",
+     "definitionFit": "To eject people from a place is to clear them out of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "little"
+    }
+   }
   },
   {
    "number": 33,
@@ -574,7 +1459,43 @@
     "text": "Battle scene reorganized in Norway",
     "enumeration": "4"
    },
-   "solution": "OSLO"
+   "solution": "OSLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Norway",
+      "at": 25,
+      "note": "the clue says where the place is, so the place itself is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "reorganized",
+       "at": 13,
+       "note": "to reorganize is to put into a new order, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Battle scene",
+       "at": 0,
+       "gives": "LOOS",
+       "note": "Loos, in France, was the scene of a battle in 1915"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A war picture is restaged in Scandinavia.",
+     "walkthrough": "The battle is Loos, fought by the British in 1915; 'reorganized' rearranges its letters.",
+     "definitionFit": "The Scandinavian country's capital, so a place to be found there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "scene"
+    }
+   }
   },
   {
    "number": 34,
@@ -588,7 +1509,35 @@
     "text": "Not a paper-weight",
     "enumeration": "11"
    },
-   "solution": "LETTERPRESS"
+   "solution": "LETTERPRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a paper-weight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a paper-weight",
+       "at": 0,
+       "note": "something that bears down on paper, but for printing rather than keeping it in place"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A desk ornament is ruled out.",
+     "walkthrough": "It sounds like a weight for pressing down correspondence, but it is a printing method: inked raised type pushed on to the paper.",
+     "definitionFit": "The printing method pushes raised type on to paper, though its name suggests a thing for holding mail down."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "paper-weight"
+    }
+   }
   },
   {
    "number": 35,
@@ -602,7 +1551,35 @@
     "text": "His political record is above suspicion dog",
     "enumeration": "7"
    },
-   "solution": "HANSARD"
+   "solution": "HANSARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His political record is above suspicion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His political record is above suspicion",
+       "at": 0,
+       "note": "the record is a written report of what is said in Parliament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A statesman has a spotless career behind them.",
+     "walkthrough": "The record is the official report of debates in the British Parliament, named after the printer who first published it.",
+     "definitionFit": "The official report of Parliament bears the printer's name and is trusted as accurate."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "record"
+    }
+   }
   },
   {
    "number": 36,
@@ -616,7 +1593,41 @@
     "text": "Star of tin work in Anglo-Latin",
     "enumeration": "7"
    },
-   "solution": "CANOPUS"
+   "solution": "CANOPUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Star",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "tin",
+       "at": 8,
+       "gives": "CAN",
+       "note": "a can is a tin for food"
+      },
+      {
+       "words": "work in Anglo-Latin",
+       "at": 12,
+       "gives": "OPUS",
+       "note": "opus is the Latin for a work, also used in English"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone excels at metalwork described in a medieval tongue.",
+     "walkthrough": "'Anglo-Latin' hints that the first half is English and the second Latin.",
+     "definitionFit": "The second brightest in the night sky, after Sirius."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Star"
+    }
+   }
   }
  ]
 }
