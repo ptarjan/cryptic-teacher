@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-08",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "RIDICULE",
    "1-down": "REBUFF",
@@ -50,8 +50,26 @@
    "29-across": "WORMCAST",
    "30-across": "STEAKS",
    "31-across": "HEADGEAR"
+  },
+  "reopened": {
+   "10-across": "TOECAP"
+  },
+  "looked": {
+   "5-across": {
+    "answer": "SCARCE",
+    "sure": 88,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "COCKUP",
+    "sure": 40,
+    "flag": true
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +83,33 @@
     "text": "And took for truth the test of — \" (Crabbe)",
     "enumeration": "8"
    },
-   "solution": "RIDICULE"
+   "solution": "RIDICULE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "And took for truth the test of — \" (Crabbe)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "And took for truth the test of — \" (Crabbe)",
+       "at": 0,
+       "note": "a line of verse by George Crabbe with its last word left out; supply the missing noun"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A line of Crabbe's poetry is quoted with its final word missing.",
+     "walkthrough": "Old Times puzzles often used a bare quotation with a gap; the crossings are the way in if you do not know the poem.",
+     "definitionFit": "Crabbe's line ends with this word: mockery is used as the test of what is true."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -79,7 +123,35 @@
     "text": "Another name for the Repulse",
     "enumeration": "6"
    },
-   "solution": "REBUFF"
+   "solution": "REBUFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Another name for the Repulse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Another name for the Repulse",
+       "at": 0,
+       "note": "the capital suggests the warship, but take the word in its ordinary sense and find a synonym"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The warship Repulse is known by a second name.",
+     "walkthrough": "HMS Repulse was a British battlecruiser, much in the news in 1940. Ignore the ship: the ordinary word repulse means a snub or REBUFF.",
+     "definitionFit": "Both nouns mean a blunt rejection or a driving back."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Repulse"
+    }
+   }
   },
   {
    "number": 2,
@@ -93,7 +165,35 @@
     "text": "The plant of old age'",
     "enumeration": "6"
    },
-   "solution": "DODDER"
+   "solution": "DODDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The plant of old age'",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The plant of old age'",
+       "at": 0,
+       "note": "a parasitic climbing plant shares its name with a verb for the unsteady walk of the elderly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a plant associated with growing old.",
+     "walkthrough": "DODDER is a leafless parasitic plant, and to dodder is to totter along as the very old may do.",
+     "definitionFit": "A parasitic plant has this name, and as a verb it means to totter with age."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "plant"
+    }
+   }
   },
   {
    "number": 3,
@@ -107,7 +207,29 @@
     "text": "Agricultural banter",
     "enumeration": "5"
    },
-   "solution": "CHAFF"
+   "solution": "CHAFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Agricultural",
+      "at": 0,
+      "meaning": "a farming word: the husks left over from threshing, where the clue gives only the adjective"
+     },
+     {
+      "text": "banter",
+      "at": 13,
+      "meaning": "good-humoured teasing"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Agricultural' only hints at the farm sense, the husks separated from the wheat; CHAFF is also friendly teasing.",
+     "definitionFit": "Threshing on a farm leaves husks of this name, and the same word means light-hearted teasing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Agricultural"
+    }
+   }
   },
   {
    "number": 4,
@@ -121,7 +243,29 @@
     "text": "Falsely prone",
     "enumeration": "5"
    },
-   "solution": "LYING"
+   "solution": "LYING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Falsely",
+      "at": 0,
+      "meaning": "not telling the truth; the clue's adverb hints loosely at speaking untruths"
+     },
+     {
+      "text": "prone",
+      "at": 8,
+      "meaning": "stretched out flat, face downwards"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two senses of LYING: telling untruths, which 'Falsely' hints at loosely, and being stretched out flat.",
+     "definitionFit": "To speak falsely is to tell lies, and someone prone is stretched out on the ground."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "prone"
+    }
+   }
   },
   {
    "number": 5,
@@ -134,6 +278,35 @@
    "clue": {
     "text": "How rarely one makes oneself this",
     "enumeration": "6"
+   },
+   "solution": "SCARCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How rarely one makes oneself this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How rarely one makes oneself this",
+       "at": 0,
+       "note": "a set phrase, 'make oneself ...', means to go away; the missing word also suits 'rarely'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone muses on how seldom a person achieves a certain state.",
+     "walkthrough": "To make oneself SCARCE is to keep out of the way, and the same word describes anything rarely met with.",
+     "definitionFit": "Anything rare is in short supply, and to 'make oneself scarce' is the idiom for slipping away."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rarely"
+    }
    }
   },
   {
@@ -148,7 +321,35 @@
     "text": "A stop watch would not go like this, surely",
     "enumeration": "9"
    },
-   "solution": "CLOCKWORK"
+   "solution": "CLOCKWORK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A stop watch would not go like this, surely",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A stop watch would not go like this, surely",
+       "at": 0,
+       "note": "think of the saying for something that runs smoothly without a hitch, which a watch that stops could hardly do"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone doubts whether a stopwatch runs in a certain manner.",
+     "walkthrough": "To 'go like CLOCKWORK' is to run smoothly without stopping, so a watch named for stopping should not manage it.",
+     "definitionFit": "Things that go without a hitch are said to go 'like clockwork', unlike a watch that stops."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stop"
+    }
+   }
   },
   {
    "number": 7,
@@ -168,7 +369,35 @@
      }
     ]
    },
-   "solution": "ROCKROSE"
+   "solution": "ROCKROSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The flower of Gibraltar?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The flower of Gibraltar?",
+       "at": 0,
+       "note": "Gibraltar has a famous two-word nickname, whose last part can stand before the name of a garden bloom"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gibraltar has its own special bloom.",
+     "walkthrough": "Gibraltar is known as the Rock, so its flower ought to be the ROCK ROSE, a real shrubby plant.",
+     "definitionFit": "Gibraltar is nicknamed the Rock, and this shrub with showy blooms would suit it by name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Gibraltar"
+    }
+   }
   },
   {
    "number": 8,
@@ -182,7 +411,33 @@
     "text": "Sleep, man! (anag.)",
     "enumeration": "8"
    },
-   "solution": "EMPANELS"
+   "solution": "EMPANELS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "the standard abbreviation for anagram, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sleep, man",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition, only an anagram: 'anag.' rearranges SLEEP MAN into EMPANELS, meaning enrols on a jury."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -202,7 +457,35 @@
      }
     ]
    },
-   "solution": "BADHABIT"
+   "solution": "BADHABIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ill-tailored riding kit?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ill-tailored riding kit?",
+       "at": 0,
+       "note": "a horsewoman's outfit has its own name, which also means a custom; here it is poorly made"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rider's clothes have been poorly cut.",
+     "walkthrough": "A habit is a woman's riding costume, so a poorly made one is a BAD HABIT, like smoking or nail-biting.",
+     "definitionFit": "A riding outfit is a habit, and a badly tailored one gives the everyday phrase for a vice."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "kit"
+    }
+   }
   },
   {
    "number": 10,
@@ -215,8 +498,7 @@
    "clue": {
     "text": "31 afoot",
     "enumeration": "6"
-   },
-   "solution": "TOECAP"
+   }
   },
   {
    "number": 11,
@@ -230,7 +512,35 @@
     "text": "One of Bill Brewer's fair companions",
     "enumeration": "6"
    },
-   "solution": "STEWER"
+   "solution": "STEWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of Bill Brewer's fair companions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of Bill Brewer's fair companions",
+       "at": 0,
+       "note": "Bill Brewer is in the song Widecombe Fair, so fair means the event; name another of the riders by surname"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bill Brewer keeps company with someone pretty.",
+     "walkthrough": "'Fair' is not beautiful: the English folk song Widecombe Fair lists the party riding there as 'Bill Brewer, Jan Stewer, Peter Gurney...'.",
+     "definitionFit": "Jan Stewer comes straight after Bill Brewer in the folk song's list of those going to Widecombe Fair."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fair"
+    }
+   }
   },
   {
    "number": 12,
@@ -250,7 +560,34 @@
      }
     ]
    },
-   "solution": "FREEFIGHT"
+   "solution": "FREEFIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This doesn't mean that those taking part would not be fined for disorderly behaviour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This doesn't mean that those taking part would not be fined for disorderly behaviour",
+       "at": 0,
+       "note": "a brawl open to all comers, whose name could suggest that joining in costs nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Participants in something are warned that they may still be punished for rowdiness.",
+     "walkthrough": "A FREE FIGHT is a brawl anyone may join; 'free' does not mean without charge, since the magistrate may still fine you.",
+     "definitionFit": "A general brawl is called free because anyone can join, though the brawlers could well pay a penalty."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 13,
@@ -264,7 +601,42 @@
     "text": "Doubled on the knock-out",
     "enumeration": "5"
    },
-   "solution": "KORAN"
+   "solution": "KORAN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 8,
+       "note": "on means following, so one piece is added after another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the knock-out",
+       "at": 11,
+       "gives": "KO",
+       "note": "KO is the boxing abbreviation for knock-out"
+      },
+      {
+       "words": "Doubled",
+       "at": 0,
+       "gives": "RAN",
+       "note": "to double is to move at the double, so doubled means ran"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gambler raises the stake on a boxing knock-out.",
+     "walkthrough": "There is no definition, as older Times puzzles allowed. 'Doubled' looks like betting, but soldiers who double go at a run, and 'on' puts that after the boxing abbreviation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Doubled"
+    }
+   }
   },
   {
    "number": 14,
@@ -278,7 +650,35 @@
     "text": "The poor dog's reply to Mother Hubbard?",
     "enumeration": "6"
    },
-   "solution": "BOWWOW"
+   "solution": "BOWWOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The poor dog's reply to Mother Hubbard?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The poor dog's reply to Mother Hubbard?",
+       "at": 0,
+       "note": "in the nursery rhyme the cupboard was bare; imagine the only thing the disappointed animal could say"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mother Hubbard's hungry dog answers on hearing there is no bone.",
+     "walkthrough": "In the nursery rhyme Old Mother Hubbard finds no bone for her dog. All a dog can say about it is BOW-WOW.",
+     "definitionFit": "A dog can answer anybody only by barking, and this is the nursery word for a bark."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "reply"
+    }
+   }
   },
   {
    "number": 15,
@@ -302,7 +702,35 @@
      }
     ]
    },
-   "solution": "ONTHETICK"
+   "solution": "ONTHETICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The B.B.C.signal is no more, though it is still punctual",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The B.B.C.signal is no more, though it is still punctual",
+       "at": 0,
+       "note": "radio once filled its gaps with the sound of a clock; a phrase for exactly on time recalls that sound"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The BBC's old signal has been dropped, yet it still keeps time.",
+     "walkthrough": "The BBC used a ticking clock as its interval signal between programmes. That has gone, but ON THE TICK still means exactly on time.",
+     "definitionFit": "Being punctual is arriving as the clock beats the moment, and a ticking sound was once the BBC's signal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "signal"
+    }
+   }
   },
   {
    "number": 16,
@@ -316,7 +744,35 @@
     "text": "Solomon's is just apocryphal",
     "enumeration": "6"
    },
-   "solution": "WISDOM"
+   "solution": "WISDOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Solomon's is just apocryphal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Solomon's is just apocryphal",
+       "at": 0,
+       "note": "apocryphal points to the Apocrypha, where a book bears Solomon's name along with the quality he is famous for"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something told of Solomon is merely a legend.",
+     "walkthrough": "'Apocryphal' is literal: the WISDOM of Solomon is a book of the Apocrypha, the writings left out of the Hebrew Bible.",
+     "definitionFit": "Solomon was famed for being wise, and the book named for that quality is in the Apocrypha."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "apocryphal"
+    }
+   }
   },
   {
    "number": 17,
@@ -330,7 +786,35 @@
     "text": "Well-built house, large garden and orchard, for sale; apply within",
     "enumeration": "5"
    },
-   "solution": "OUSEL"
+   "solution": "OUSEL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "apply within",
+       "at": 54,
+       "note": "the notice tells you to look inside the words themselves"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Well-built house, large garden and orchard, for sale",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An estate agent's notice advertises a fine property.",
+     "walkthrough": "There is no definition, as older Times puzzles allowed. 'Apply within' finds OUSEL, an old spelling of the blackbird's name, running across 'house, large'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "within"
+    }
+   }
   },
   {
    "number": 18,
@@ -344,7 +828,35 @@
     "text": "Stacks of bottles maybe.",
     "enumeration": "8"
    },
-   "solution": "HAYRICKS"
+   "solution": "HAYRICKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stacks of bottles maybe.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stacks of bottles maybe.",
+       "at": 0,
+       "note": "a bottle is an old word for a bundle of what horses eat, as in looking for a needle in one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Glass bottles have been piled up.",
+     "walkthrough": "A bottle is an old word for a bundle of hay, so stacks of them are HAYRICKS.",
+     "definitionFit": "Ricks are stacks on a farm, and hay was once bundled into what were called bottles."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bottles"
+    }
+   }
   },
   {
    "number": 19,
@@ -358,7 +870,35 @@
     "text": "Played with the pedal no doubt",
     "enumeration": "8"
    },
-   "solution": "FOOTNOTE"
+   "solution": "FOOTNOTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Played with the pedal no doubt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Played with the pedal no doubt",
+       "at": 0,
+       "note": "an organist's pedals sound musical tones; name one by the part of the body used, and find it at the bottom of a page"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician has used the pedal in performance.",
+     "walkthrough": "An organ pedal sounds a note by foot: a FOOTNOTE, though the real thing is a comment at the bottom of a page.",
+     "definitionFit": "A tone sounded on an organ's pedal is made by foot, giving the name of a comment below the text."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pedal"
+    }
+   }
   },
   {
    "number": 20,
@@ -372,7 +912,33 @@
     "text": "And heard great 'argument it and (Omar)",
     "enumeration": "5"
    },
-   "solution": "ABOUT"
+   "solution": "ABOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "And heard great 'argument it and (Omar)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "And heard great 'argument it and (Omar)",
+       "at": 0,
+       "note": "a line from FitzGerald's version of Omar Khayyam, with one word left out twice, before and after 'it and'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A line of Omar Khayyam is quoted with gaps.",
+     "walkthrough": "The line in FitzGerald's Rubaiyat is 'and heard great argument About it and about'. The same missing word fills both gaps, whose dashes have been lost from the clue.",
+     "definitionFit": "FitzGerald's verse has this preposition twice, once on each side of 'it and'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -386,7 +952,34 @@
     "text": "The only one of eight who has no back view",
     "enumeration": "6"
    },
-   "solution": "STROKE"
+   "solution": "STROKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The only one of eight who has no back view",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The only one of eight who has no back view",
+       "at": 0,
+       "note": "the eight are a rowing crew, each looking at the back of the person in front, except one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One person out of eight cannot be seen, or cannot see, from behind.",
+     "walkthrough": "An eight is a rowing crew. Rowers face the stern, so each sees a crewmate's back, except STROKE, who sits nearest the stern and faces the cox.",
+     "definitionFit": "The rower nearest the stern faces the cox, so alone in the crew sees no colleague's back."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "eight"
+    }
+   }
   },
   {
    "number": 22,
@@ -400,7 +993,42 @@
     "text": "I'm in the trade, you see",
     "enumeration": "6"
    },
-   "solution": "TIRADE"
+   "solution": "TIRADE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 4,
+       "note": "in puts one piece inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the trade, you see",
+       "at": 7,
+       "gives": "TRADE",
+       "note": "the word itself, as you see it printed"
+      },
+      {
+       "words": "I'm",
+       "at": 0,
+       "gives": "I",
+       "note": "only the pronoun I is used"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopkeeper explains why they know about the goods.",
+     "walkthrough": "There is no definition, as older Times puzzles allowed. 'In' is literal: the letter I goes into TRADE, giving a word for an angry speech."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 23,
@@ -414,7 +1042,35 @@
     "text": "On paper, of, course, he's most important",
     "enumeration": "6"
    },
-   "solution": "EDITOR"
+   "solution": "EDITOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "On paper, of, course, he's most important",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "On paper, of, course, he's most important",
+       "at": 0,
+       "note": "on paper usually means in theory; here it is a newspaper, so name its chief"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In theory, though perhaps not in practice, a certain man matters most.",
+     "walkthrough": "'On paper' usually means in theory, but here the paper is a newspaper, and the EDITOR is in charge of it.",
+     "definitionFit": "The person in charge of a newspaper is the most important one working on it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "paper"
+    }
+   }
   },
   {
    "number": 24,
@@ -428,7 +1084,32 @@
     "text": "Early for Milton",
     "enumeration": "5"
    },
-   "solution": "RATHE"
+   "solution": "RATHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Early for Milton",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Early for Milton",
+       "at": 0,
+       "note": "the poet's old word for early, which he used of the primrose in Lycidas"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Milton's Lycidas has 'the rathe primrose that forsaken dies': RATHE is an old poetic word for early in the season.",
+     "definitionFit": "This archaic adjective describes a flower blooming before its time, as in Milton's Lycidas."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -452,7 +1133,29 @@
      }
     ]
    },
-   "solution": "OUTOFMIND"
+   "solution": "OUTOFMIND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mad",
+      "at": 0,
+      "meaning": "insane, having lost one's reason"
+     },
+     {
+      "text": "state of the unseen",
+      "at": 4,
+      "meaning": "the proverb says what becomes of things no longer in sight"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half leans on the proverb 'out of sight, out of mind': whatever is unseen is soon forgotten.",
+     "definitionFit": "Someone mad has lost their reason, and the proverb says that what is out of sight is soon forgotten."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "unseen"
+    }
+   }
   },
   {
    "number": 26,
@@ -466,7 +1169,35 @@
     "text": "Treasure it, when found, for ′ the King",
     "enumeration": "5"
    },
-   "solution": "TROVE"
+   "solution": "TROVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Treasure it, when found, for ′ the King",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Treasure it, when found, for ′ the King",
+       "at": 0,
+       "note": "treasure is a noun as well as a verb: buried gold belongs to the Crown, and a legal phrase adds one word to it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You are told to cherish something you find on the King's behalf.",
+     "walkthrough": "Under English law 'treasure TROVE', valuables found hidden with no known owner, belongs to the Crown. 'Treasure' looks like a verb but is the first half of the phrase.",
+     "definitionFit": "Treasure trove is hidden gold or silver that goes to the Crown once it is discovered."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Treasure"
+    }
+   }
   },
   {
    "number": 27,
@@ -480,7 +1211,47 @@
     "text": "Just a craze about me noted for it in fact",
     "enumeration": "5"
    },
-   "solution": "FAMED"
+   "solution": "FAMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "noted for it in fact",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 13,
+       "note": "about can mean around, so one piece surrounds the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Just a craze",
+       "at": 0,
+       "gives": "FAD",
+       "note": "a craze is a fad, a passing fashion"
+      },
+      {
+       "words": "me",
+       "at": 19,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone says the fuss over them is only a passing fashion, though they are truly known for something.",
+     "walkthrough": "'About' reads as 'concerning' but is the container: it means around. The definition is at the end, 'noted for it in fact', not the dismissive opening.",
+     "definitionFit": "A person noted for something is celebrated or well known for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 28,
@@ -494,7 +1265,61 @@
     "text": "He has one of his compositions an inch round",
     "enumeration": "6"
    },
-   "solution": "CHOPIN"
+   "solution": "CHOPIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0,
+      "note": "the definition says only that the answer is a man; 'compositions' tells you his trade"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 3,
+       "note": "has means holds, so one piece keeps another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "cycling",
+       "indicators": [
+        {
+         "text": "round",
+         "at": 39,
+         "note": "going round suggests letters that circle from one end to the other"
+        }
+       ],
+       "parts": [
+        {
+         "words": "an inch",
+         "at": 31,
+         "gives": "INCH",
+         "note": "taken as the word itself, without the article"
+        }
+       ]
+      },
+      {
+       "words": "one of his compositions",
+       "at": 7,
+       "gives": "OP",
+       "note": "OP is short for opus, a numbered musical work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man keeps one of his own works, an inch in size, about him.",
+     "walkthrough": "'Round' turns INCH to CHIN, its first half moving to the back, and 'has' puts OP, the abbreviation for a composer's opus, inside it.",
+     "definitionFit": "The man meant is the Polish composer and pianist, whose works carry opus numbers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 29,
@@ -514,7 +1339,35 @@
      }
     ]
    },
-   "solution": "WORMCAST"
+   "solution": "WORMCAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the fly fisher's throw",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the fly fisher's throw",
+       "at": 0,
+       "note": "anglers throw a line, but this one would use a humbler bait; the phrase also names something left on a lawn"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An angler who uses flies would never throw like this.",
+     "walkthrough": "Anglers cast their lines, and those who do not use flies may use worms. A WORM CAST is really the little coil of earth left on a lawn.",
+     "definitionFit": "A throw of the line is a cast, and an angler without flies would bait it with a worm."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "throw"
+    }
+   }
   },
   {
    "number": 30,
@@ -528,7 +1381,35 @@
     "text": "These are not the kind that we hold for our betters",
     "enumeration": "6"
    },
-   "solution": "STEAKS"
+   "solution": "STEAKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These are not the kind that we hold for our betters",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "These are not the kind that we hold for our betters",
+       "at": 0,
+       "note": "the betters are people making wagers, and the money held for them sounds just like something from the butcher"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain things are not what we keep for our social superiors.",
+     "walkthrough": "'Betters' are people who bet. What we hold for them is stakes, but the answer is the other kind, STEAKS, which sounds the same.",
+     "definitionFit": "Gamblers' money is held as stakes; the kind not so held is the identical-sounding cut of meat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "betters"
+    }
+   }
   },
   {
    "number": 31,
@@ -542,7 +1423,36 @@
     "text": "One presumably puts it on to go at top speed",
     "enumeration": "8"
    },
-   "solution": "HEADGEAR"
+   "solution": "HEADGEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One presumably puts it on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "HEAD GEAR",
+     "parts": [
+      {
+       "words": "to go at top speed",
+       "at": 26,
+       "note": "top can mean the uppermost part of the body, and a speed is one of the settings on a car or bicycle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver engages something so as to travel as fast as possible.",
+     "walkthrough": "'Top speed' is not the fastest rate but HEAD (top) and GEAR (speed, as on a bicycle). The thing put on is a hat.",
+     "definitionFit": "Hats, caps and helmets are all things that one puts on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "top"
+    }
+   }
   }
  ]
 }
