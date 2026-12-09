@@ -76,6 +76,10 @@ check("empty brackets laid in", True, fa.furniture_gained("Denied profits relief
 check("a stray star and a trailing backslash", [True, True], [fa.furniture_gained("Roused prison radical", "Roused prison radical * ride"),
                                                               fa.furniture_gained("Point to Dave's odd misses", "Point to Dave's odd misses feathers\\")])
 check("a capital word the held clue has too is no furniture", False, fa.furniture_gained("Boy on the BBC", "Boy on the BBC, say"))
+check("a word laid in beside the same word", False, fa.fuller_reading(
+    "No doubt the look-out of this cat", "No doubt the the look-out of this cat", {}))
+check("a word laid in beside the word it begins", False, fa.fuller_reading(
+    "Concert on island without a musical instrument", "Concert on island without a aa musical instrument", {}))
 check("a stray figure", False, fa.fuller_reading("Take shelter here.", "Take shelter here. 2", {}))
 check("a notice row is the notice alone, for columns() to drop", [fa.NOTICE], [l[4] for l in fa.merge_rows(
     [(10, 30, 0, 100, "The nine hundred and tenth"), (12, 32, 120, 300, fa.NOTICE)])])
