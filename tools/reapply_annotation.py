@@ -3,6 +3,7 @@
 tools/push_puzzle_commit.sh, when the 3-way replay conflicts.
 
     python3 tools/reapply_annotation.py PARENT BASE COMMIT TREE PATH...
+    python3 tools/reapply_annotation.py --origin-rows PARENT BASE COMMIT TREE PATH...
 
 The puzzle merge driver (tools/json_merge.py --puzzle) refuses a puzzle both
 sides changed in the same field differently: origin re-dated it, re-read a
@@ -19,6 +20,15 @@ annotation (a concurrent run did the same clue: 12-05 timesjumbo-445, annotated
 by the daily run and the burn at once). When that covers everything the commit
 annotated, the replay is dropped as already done, with no alert; the shared data
 rows of those lights (tools/data/*.json "<id>/<light>" keys) stay origin's too.
+
+A row goes with its light. A light that comes out with other clue words or
+another answer than the commit's (origin's stood) keeps origin's rows too:
+telegraph-15592 (12-09) landed the rows correcting TASK to TACK and PASTER to
+EASTER on a grid still holding TASK and PASTER, and CI went red. So where origin
+holds only a program's fill of the grid the commit solved whole, the commit's
+solve stands (json_merge.solve_over_fill). --origin-rows prints TREE with every
+row of the puzzles PATH... as origin has it, for a replay that leaves those
+puzzles out (push_puzzle_commit.sh partial_replay).
 
 TREE is merge-tree's conflicted result; PATH... its conflicted paths. Prints
 the settled tree, or exits 1 with nothing on stdout when a path is not a
@@ -48,14 +58,25 @@ def blob(rev, path):
         return None
 
 
-def origin_rows(parent, base, commit, tree, pid, done):
-    """{path: text} for the shared data tables the commit changed, with the rows
-    of the lights in `done` ("<pid>/<number>-<direction>" keys, as
+def answer_fixes(tree, parent, commit, pid):
+    """{light id: row} of puzzle `pid`'s rows in the source_answer_wrong shards
+    the commit changed, as merged into `tree`."""
+    out = {}
+    for path in git("diff-tree", "-r", "--name-only", "--no-commit-id", parent, commit,
+                    "--", "tools/data/source_answer_wrong/").split():
+        rows = blob(tree, path)
+        out.update({k.split("/", 1)[1]: v for k, v in (rows if isinstance(rows, dict) else {}).items()
+                    if k.startswith(f"{pid}/")})
+    return out
+
+
+def origin_rows(parent, base, commit, tree, theirs_key):
+    """{path: text} for the shared data tables the commit changed, with each row
+    whose key `theirs_key` picks ("<pid>/<number>-<direction>", as
     tools/data/source_clue_wrong/*.json holds them) put back as origin `base`
-    has them: those lights keep origin's annotation, so the rows that go with
-    its clue words stay origin's too (the table merge takes the replayed side's
-    row where both sides wrote one)."""
-    keys = {f"{pid}/{n}-{d}" for n, d in done}
+    has it: those lights are origin's, so the rows that go with them stay
+    origin's too (the table merge takes the replayed side's row where both
+    sides wrote one)."""
     out = {}
     changed = git("diff-tree", "-r", "--name-only", "--no-commit-id", parent, commit,
                   "--", "tools/data/").split()
@@ -70,24 +91,45 @@ def origin_rows(parent, base, commit, tree, pid, done):
         if not isinstance(ours, dict) or not isinstance(theirs, dict):
             continue
         fixed = dict(ours)
-        for k in keys & (set(ours) | set(theirs)):
+        moved = sorted(k for k in set(ours) | set(theirs)
+                       if theirs_key(k) and ours.get(k) != theirs.get(k))
+        for k in moved:
             if k in theirs:
                 fixed[k] = theirs[k]
             else:
                 fixed.pop(k, None)
-        if fixed != ours:
+        if moved:
             out[path] = json_merge.dump_lines(fixed)
-            print(f"reapply_annotation: {path}: kept origin's rows for "
-                  f"{', '.join(sorted(keys & (set(ours) | set(theirs))))}", file=sys.stderr)
+            print(f"reapply_annotation: {path}: kept origin's rows for {', '.join(moved)}", file=sys.stderr)
     return out
+
+
+def with_files(tree, rewrites):
+    """The id of `tree` with each {path: text} of `rewrites` written into it."""
+    with tempfile.TemporaryDirectory() as tmp:
+        env = {**os.environ, "GIT_INDEX_FILE": os.path.join(tmp, "index")}
+        git("read-tree", tree, env=env)
+        for path, text in rewrites.items():
+            sha = git("hash-object", "-w", "--stdin", stdin=text).strip()
+            git("update-index", "--cacheinfo", f"100644,{sha},{path}", env=env)
+        return git("write-tree", env=env).strip()
+
+
+def puzzle_id(path):
+    return os.path.basename(path)[:-5]
 
 
 def main(argv):
     if len(argv) < 5:
         print(__doc__, file=sys.stderr)
         return 1
+    if argv[0] == "--origin-rows":
+        parent, base, commit, tree, *paths = argv[1:]
+        pids = {puzzle_id(p) for p in paths}
+        print(with_files(tree, origin_rows(parent, base, commit, tree, lambda k: k.split("/", 1)[0] in pids)))
+        return 0
     parent, base, commit, tree, *paths = argv
-    rewrites = {}
+    rewrites, settled = {}, set()
     for path in paths:
         if not (path.startswith("puzzles/") and path.endswith(".json")):
             return 1
@@ -95,7 +137,8 @@ def main(argv):
         if a is None or b is None:
             return 1
         try:
-            merged, notes = json_merge.reapply(o or {}, a, b)
+            merged, notes = json_merge.reapply(
+                o or {}, a, b, answer_fixes(tree, parent, commit, puzzle_id(path)))
         except json_merge.Conflict as err:
             print(f"reapply_annotation: {path}: cannot re-apply ({err})", file=sys.stderr)
             return 1
@@ -110,17 +153,11 @@ def main(argv):
             print(f"reapply_annotation: {path}: annotation re-applied onto origin's file",
                   file=sys.stderr)
             rewrites[path] = json.dumps(merged, indent=1, ensure_ascii=False) + "\n"
-        done = json_merge.superseded(o or {}, a, b)
-        if done:
-            rewrites.update(origin_rows(parent, base, commit, tree,
-                                        os.path.basename(path)[:-5], done))
-    with tempfile.TemporaryDirectory() as tmp:
-        env = {**os.environ, "GIT_INDEX_FILE": os.path.join(tmp, "index")}
-        git("read-tree", tree, env=env)
-        for path, text in rewrites.items():
-            sha = git("hash-object", "-w", "--stdin", stdin=text).strip()
-            git("update-index", "--cacheinfo", f"100644,{sha},{path}", env=env)
-        print(git("write-tree", env=env).strip())
+        settled |= {f"{puzzle_id(path)}/{n}-{d}"
+                    for n, d in json_merge.superseded(o or {}, a, b) | json_merge.unlike(merged, b)}
+    if settled:
+        rewrites.update(origin_rows(parent, base, commit, tree, settled.__contains__))
+    print(with_files(tree, rewrites))
     return 0
 
 

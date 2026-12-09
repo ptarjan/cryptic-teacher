@@ -7080,17 +7080,23 @@ pf_real_fa = (ob_t.lights, f.checked_answers, f.crop_cell_probs)
 ob_t.lights = lambda grid: ob_lts
 f.checked_answers = lambda es, answers, grid, enums, info, crop, **k: (answers, {}, {})
 f.crop_cell_probs = lambda crop, grid: {}
-pf_es = [{"number": 1, "direction": "across", "solution": None, "clue": {"text": "Body in a story", "enumeration": "6"}},
+pf_es = [{"number": 1, "direction": "across", "solution": None, "clue": {"text": "Body in orbit", "enumeration": "6"}},
          {"number": 1, "direction": "down", "solution": "PIG", "clue": {"text": "Pet", "enumeration": "3"}},
          {"number": 3, "direction": "down", "solution": "ANT", "clue": {"text": "Insect", "enumeration": "3"}},
          {"number": 4, "direction": "down", "solution": "NO", "clue": {"text": "Refusal", "enumeration": "2"}},
          {"number": 5, "direction": "down", "solution": "EA", "clue": {"text": "Each, briefly", "enumeration": "2"}},
          {"number": 6, "direction": "down", "solution": "TO", "clue": {"text": "Towards", "enumeration": "2"}}]
+pf_real_ob = f.one_blank_word
+f.one_blank_word = lambda *a: None  # the only blank light's own route, which would take the word first, untagged
 for pf_ours, pf_want in ((frozenset(), {"1-across": "PLANET"}), (frozenset({"1-down", "3-down", "4-down"}), {})):
     pf_ans, pf_info = f.clue_solved_reads(pf_es, {}, {}, None, ob_enums, vf_crop, ours=pf_ours)
     check(f"clue_solved_reads takes the printed-crossing fit as ours and tags it (fitFills); a model-fill crossing "
           f"is not used: {sorted(pf_ours)}", (pf_want, ["1-across"] if pf_want else None),
           (pf_ans, pf_info.get("fitFills")))
+pf_es[0]["clue"]["text"] = "Body in a story"
+check("clue_solved_reads leaves a printed-crossing fit its clue does not back blank, crop or no crop", [{}, {}],
+      [f.clue_solved_reads(pf_es, {}, {}, None, ob_enums, pf_crop)[0] for pf_crop in (vf_crop, None)])
+f.one_blank_word = pf_real_ob
 ob_t.lights, f.checked_answers, f.crop_cell_probs = pf_real_fa
 ob_t.lemma_words, ob_t.corpus_words = pf_real
 ob_t._PRINTED_FIT.clear()

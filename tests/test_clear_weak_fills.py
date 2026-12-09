@@ -65,6 +65,22 @@ weak = C.weak_lights(t, standing=lambda *a: False)
 check("a PRINTED_FIT light is left where the others cross blanks", "2-down" not in weak and "1-down" in weak)
 new, _ = C.clear(t, {"1-down", "1-across"})
 check("the tag stays on a light that stands; a cleared light's tag goes", archive.fit_lights(new["solutions"]) == {"2-down"})
+# --fits: a printed-crossing fill its clue does not back goes with its withheld reason; a hinted or backed one stands,
+# and so does every answer the paper printed.
+u = puzzle(model=("TEN", "COW"))
+archive.set_fit_lights(u["solutions"], {"1-down", "2-down"})
+u["entries"][1]["annotationWithheld"] = {"why": "the clue gives another word", "clue": "clue 1"}
+real_backed = archive.fit_backed
+archive.fit_backed = lambda word, clue, pattern, enum: word == "TEN" and pattern == "T??"
+check("an unbacked fill is cleared, a backed one stands", set(C.unbacked_fits(u)) == {"1-down"})
+archive.fit_backed = lambda *a: False
+check("no fill backed: both go, never the printed light", set(C.unbacked_fits(u)) == {"1-down", "2-down"})
+u["entries"][2]["annotation"] = {"hint": "x"}
+check("a hinted fill stands", set(C.unbacked_fits(u)) == {"1-down"})
+new, _ = C.clear(u, {"1-down"})
+check("a cleared light's withheld reason goes with its answer", "annotationWithheld" not in new["entries"][1]
+      and new["entries"][1]["solution"] is None and new["entries"][0]["solution"] == "CAT")
+archive.fit_backed = real_backed
 archive.set_fit_lights(t["solutions"], set())
 check("no lights, no tag", archive.FIT_TAG not in t["solutions"]["check"])
 

@@ -326,7 +326,9 @@ partial_replay() {
       GIT_INDEX_FILE=$idx git update-index --force-remove -- "$p" || return 1
     fi
   done
-  GIT_INDEX_FILE=$idx git write-tree
+  # The left-out puzzles' rows of tools/data/ are left out with them.
+  ctree=$(GIT_INDEX_FILE=$idx git write-tree) || return 1
+  python3 "$here/reapply_annotation.py" --origin-rows "$parent" "$base" "$commit" "$ctree" "$@"
 }
 
 # blog_resolve <conflicted tree> <onto> <path>...: <onto>'s tree with the

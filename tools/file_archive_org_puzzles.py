@@ -18419,7 +18419,7 @@ def wordplay_reads(entries, answers, info, grid, enums, crop, crossed=True, ever
 
 #: solutions.model of a Times file whose blank lights clue_solved_reads filled: the answers are our solve
 #: of the clue, not the paper's print (provenance "model"; the paper's own in solutions.printed).
-CLUE_SOLVER = "clue-wordplay+wordnet"
+CLUE_SOLVER = provenance.CLUE_SOLVER
 
 
 def clue_solvable(held):
@@ -18440,6 +18440,16 @@ def one_blank_word(pattern, enum, clue):
     if word and t.definition_linked(word, clue) and word not in t.clue_words(clue):
         return word
     return None
+
+
+def fit_backed(word, clue, pattern, enum):
+    """Whether clue text `clue` backs `word`, the one word trove_solution_ocr.printed_fit leaves a light: WordNet links it
+    to the clue's definition, or the clue's wordplay spells it. The crossings and the lexicon are one source, which is
+    wrong where the true answer is a name or phrase the lexicon lacks or a printed crossing was misread. 12-09: of the 311
+    fills in puzzles hinted since, the annotator refused 63 (GLOCK for GROCK the clown, TOUR OPERATOR, SHAMPOOS for
+    SCORPION), 62 of them not backed so; r47's 0 wrong in 5,824 hid only answers the lexicon held."""
+    t = trove_solution_ocr
+    return bool(clue) and bool(t.definition_linked(word, clue) or wordplay_fit(clue, pattern, enum) == word)
 
 
 def our_lights(held):
@@ -18543,12 +18553,7 @@ def clue_solved_reads(entries, answers, info, grid, enums, crop, crossed=True, e
                 if word and said and said != word and len(said) == len(pattern) and said.isalpha() \
                         and all(p in ("?", c) for p, c in zip(pattern, said)):
                     word = None
-                # No classifier read the open letters (no crop): the crossings and the lexicon alone are one source, so the
-                # clue is the second one: its definition WordNet links to the word, or its wordplay spells it. 12-06, 40
-                # FT/Independent/Telegraph puzzles' blank lights: of 39 such fills 3 were wrong (ROUGH-HEW for ROUGH SEA,
-                # EXPANSION for EN PENSION, JERSEY COW), none of them defined or spelt by its clue.
-                if word and crop is None and not (clue.get(lid) and (t.definition_linked(word, clue[lid])
-                                                                     or wordplay_fit(clue[lid], pattern, enums.get(key)) == word)):
+                if word and not fit_backed(word, clue.get(lid), pattern, enums.get(key)):
                     word = None
                 if word:
                     fit.add(lid)
@@ -36728,8 +36733,10 @@ def _held_printed_fit(p):
                 letters[rc] = ch
     for e in blank:
         cells = lts.get((e.get("number"), e.get("direction")))
-        if cells and len(cells) >= WORDPLAY_MIN and t.printed_fit("".join(letters.get(rc, "?") for rc in cells),
-                                                                   (e.get("clue") or {}).get("enumeration")):
+        clue = e.get("clue") or {}
+        pattern = "".join(letters.get(rc, "?") for rc in cells or ())
+        word = t.printed_fit(pattern, clue.get("enumeration")) if len(pattern) >= WORDPLAY_MIN else None
+        if word and fit_backed(word, clue.get("text"), pattern, clue.get("enumeration")):
             return True
     return False
 

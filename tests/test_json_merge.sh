@@ -434,4 +434,47 @@ annotated: ['r', None, None, None]
 noted: [2, 3, 4]
 merge: [('r', 'AB'), (None, 'EF')]"
 
+# telegraph-15592 (12-09): origin filled a light by program (wrong, on a misread printed answer) while the burn solved
+# the whole grid and corrected the misread. The whole solve stands over the program's fill; without the correction's row,
+# or against a key or a hint of origin's, origin's record stands and unlike() names the lights whose rows go.
+fcheck() { python3 -c '
+import copy, sys
+sys.path.insert(0, sys.argv[1] + "/tools")
+import json_merge as J, provenance
+def e(n, sol, ann=None):
+    d = {"number": n, "direction": "down", "clue": {"text": f"Clue {n}"}}
+    if sol: d["solution"] = sol
+    if ann: d["annotation"] = {"by": ann}
+    return d
+o = {"id": "x-9", "solutions": {"origin": "published"}, "entries": [e(1, "TASK"), e(2, None), e(3, None)]}
+a = {"id": "x-9", "solutions": {"origin": "model", "model": provenance.CLUE_SOLVER, "printed": {"1-down": "TASK"}},
+     "entries": [e(1, "TASK"), e(2, "BAD"), e(3, None)]}
+b = {"id": "x-9", "solutions": {"origin": "model", "model": "m", "printed": {"1-down": "TACK"}},
+     "entries": [e(1, "TACK", "r"), e(2, "GOOD", "r"), e(3, "FINE", "r")]}
+row = {"1-down": ["TASK", "TACK", "why"]}
+def show(name, a, b, fixes):
+    m, _ = J.reapply(o, a, b, fixes)
+    print(name, m["solutions"]["model"] if "model" in m["solutions"] else "published",
+          [x.get("solution") for x in m["entries"]], [(x.get("annotation") or {}).get("by") for x in m["entries"]],
+          sorted(n for n, _ in J.unlike(m, b)))
+b2 = copy.deepcopy(b); b2["entries"][2]["solution"] = None; b2["entries"][2].pop("annotation")
+key = copy.deepcopy(a); key["solutions"] = {"origin": "published", "previousOrigin": "model"}; key["entries"][0]["solution"] = "TACK"
+hinted = copy.deepcopy(a); hinted["entries"][1]["annotation"] = {"by": "o"}
+hinted["entries"][0]["solution"] = hinted["solutions"]["printed"]["1-down"] = "TACK"
+show("solve over fill:", a, b, row)
+for name, x, y, f in (("no row:", a, b, {}), ("solve not whole:", a, b2, row)):
+    try:
+        show(name, x, y, f)
+    except J.Conflict as err:
+        print(name, "refused")
+show("origin has a key:", key, b, row)
+show("origin hinted its fill:", hinted, b, row)
+' "$ROOT"; }
+check "a whole solve stands over a program's fill, and no row is left for a light it did not land on" "$(fcheck)" \
+"solve over fill: m ['TACK', 'GOOD', 'FINE'] ['r', 'r', 'r'] []
+no row: refused
+solve not whole: refused
+origin has a key: published ['TACK', 'BAD', None] ['r', None, None] [2, 3]
+origin hinted its fill: clue-wordplay+wordnet ['TACK', 'BAD', None] ['r', 'o', None] [2, 3]"
+
 [ "$fails" = 0 ] && echo "json_merge: all checks passed" || { echo "json_merge: $fails FAILED"; exit 1; }

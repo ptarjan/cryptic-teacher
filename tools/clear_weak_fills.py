@@ -3,6 +3,7 @@
 
     python3 tools/clear_weak_fills.py            # count only
     python3 tools/clear_weak_fills.py --apply    # write
+    python3 tools/clear_weak_fills.py --fits times telegraph [--apply]   # the printed-crossing fills of these series
 
 A light of a file whose solutions.model is file_archive_org_puzzles.CLUE_SOLVER and that is outside solutions.printed
 and solutions.hand is ours. Where a cell of it is crossed by a light that is blank or ours too, no printed letter
@@ -13,6 +14,10 @@ another puzzle gave the same clue, or as the puzzle's only blank light; this cle
 have filled: every other route with a crossing not printed. An annotation of a cleared light goes with its answer.
 A file left with no light of ours loses its model detail (provenance.stamp makes it the paper's partial file); one
 left a light short is no longer fully answered.
+
+--fits clears instead the lights tagged as printed-crossing fills (file_archive_org_puzzles.FIT_TAG) that have no
+hint and that their clue does not back (fit_backed): a word the crossings and the lexicon alone gave. One a run
+hinted stands, the hint being the clue's word for it; one a run withheld goes, its reason with it, so it is solved again.
 """
 import argparse
 import copy
@@ -65,6 +70,26 @@ def weak_lights(puzzle, standing=None):
     return out
 
 
+def unbacked_fits(puzzle):
+    """{light: why} of the printed-crossing fills of `puzzle` with no hint that their clue does not back."""
+    import file_archive_org_puzzles as archive
+    sol = puzzle.get("solutions") or {}
+    fits = archive.fit_lights(sol) & archive.our_lights(puzzle)
+    if not fits:
+        return {}
+    firm = set(sol.get("printed") or ()) | set(sol.get("hand") or ())
+    letters = {rc: ch for e in puzzle["entries"] if entry_id(e) in firm and e.get("solution")
+               for rc, ch in zip(cells(e), e["solution"])}
+    out = {}
+    for e in puzzle["entries"]:
+        clue = e.get("clue") or {}
+        if entry_id(e) in fits and not e.get("annotation") and not archive.fit_backed(
+                e["solution"], clue.get("text"), "".join(letters.get(rc, "?") for rc in cells(e)),
+                clue.get("enumeration")):
+            out[entry_id(e)] = f"{e['solution']}: not backed by its clue"
+    return out
+
+
 def standing_route(text, enum, pattern, answer, puzzle_id):
     """Whether a route that needs no printed crossing gives `answer`: the same clue elsewhere, or an anagram."""
     import file_archive_org_puzzles as archive
@@ -87,6 +112,7 @@ def clear(puzzle, lights):
         if entry_id(e) in lights:
             if e.pop("annotation", None):
                 annotated.append(entry_id(e))
+            e.pop("annotationWithheld", None)  # it was about the answer going
             e["solution"] = None
     archive.set_fit_lights(new.get("solutions") or {}, archive.fit_lights(new.get("solutions") or {}) - set(lights))
     if not archive.our_lights(new):
@@ -98,15 +124,16 @@ def clear(puzzle, lights):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--apply", action="store_true", help="write the files (default: count only)")
+    ap.add_argument("--fits", nargs="+", metavar="SERIES", help="the unbacked printed-crossing fills of these series")
     args = ap.parse_args(argv)
     seen = cleared = whole_lost = 0
     annotated = []
-    for path in puzzle_paths.puzzle_files("times"):
+    for path in (p for s in args.fits or ["times"] for p in puzzle_paths.puzzle_files(s)):
         try:
             puzzle = read_puzzle_file(path)
         except (OSError, ValueError):
             continue
-        lights = weak_lights(puzzle)
+        lights = unbacked_fits(puzzle) if args.fits else weak_lights(puzzle)
         if not lights:
             continue
         seen += 1

@@ -282,6 +282,41 @@ def _under_origin_solutions(o, a, b):
     return {**b, "entries": out}
 
 
+def _answers_by_id(puzzle):
+    return {f"{e.get('number')}-{e.get('direction')}": e.get("solution")
+            for e in puzzle.get("entries") or [] if isinstance(e, dict)}
+
+
+def solve_over_fill(o, a, b, fixes):
+    """Origin's puzzle `a` with the solve of `b` in it (its `solutions` record and every answer), where all `a`
+    did to the answers since the base `o` is a program's fill of some blank lights (provenance.CLUE_SOLVER) and
+    `b` solved the whole grid; else None. telegraph-15592 (12-09): origin took two such fills, both wrong, while
+    the burn solved and hinted all 30 lights, and origin's record standing dropped 17 of them.
+
+    The paper's answers are origin's all the same: `b` must hold each one `a` lists as printed, as `a` has it or
+    as `b` corrected it, `fixes` {light id: [printed, corrected, ...]} naming it (its source_answer_wrong rows). A
+    light `a` hinted since the base must have `b`'s answer."""
+    import provenance
+    if not all(isinstance(x, dict) for x in (o, a, b)):
+        return None
+    ours, theirs = b.get("solutions") or {}, a.get("solutions") or {}
+    if (theirs.get("model") != provenance.CLUE_SOLVER or theirs == o.get("solutions")
+            or not ours.get("model") or ours["model"] == provenance.CLUE_SOLVER):
+        return None
+    mine, held = _answers_by_id(b), _answers_by_id(a)
+    printed = theirs.get("printed") or {}
+    if (set(mine) != set(held) or not all(mine.values()) or set(printed) != set(ours.get("printed") or {})
+            or theirs.get("hand") != ours.get("hand")):
+        return None
+    for lid, word in printed.items():
+        if mine.get(lid) != word and list((fixes or {}).get(lid) or ())[:2] != [word, mine.get(lid)]:
+            return None
+    if any(mine[f"{n}-{d}"] != held[f"{n}-{d}"] for n, d in new_annotations(o, a)):
+        return None
+    return {**a, "solutions": ours,
+            "entries": [{**e, "solution": mine[f"{e.get('number')}-{e.get('direction')}"]} for e in a["entries"]]}
+
+
 def new_annotations(o, b):
     """The lights whose annotation `b` wrote or changed from `o`."""
     olds = {entry_key(e): (e or {}).get("annotation") for e in (o or {}).get("entries") or []}
@@ -298,12 +333,17 @@ def new_withheld(o, b):
             and e["annotationWithheld"] != olds.get(entry_key(e))}
 
 
-def reapply(o, a, b):
-    """(merged puzzle, notes) with `b`'s annotation re-applied onto `a`; raises
+def reapply(o, a, b, fixes=None):
+    """(merged puzzle, notes) with `b`'s annotation re-applied onto `a`, a whole solve of `b`'s taking the place of
+    a program's fill (solve_over_fill, `fixes` the answer corrections `b` filed); raises
     Conflict when neither side annotated a light (so not ours to settle) or not one it annotated survives (origin re-read every clue it
     annotated, or dropped the lights)."""
     import puzzle_schema
     notes = []
+    solved = solve_over_fill(o, a, b, fixes)
+    if solved is not None:
+        notes.append("the replayed solve of the whole grid stands over origin's program fill")
+        a = solved
     merged = puzzle_schema.order(reapply_puzzle(o, a, b, notes))
     wanted = new_annotations(o, b)
     withheld = new_withheld(o, b)
@@ -364,6 +404,15 @@ def superseded(o, a, b):
     mine = new_annotations(o, a)
     return {k for k in list(new_annotations(o, b)) + list(new_withheld(o, b))
             if k in mine}
+
+
+def unlike(merged, b):
+    """The lights of `merged` whose clue words or answer are not as `b` has them: what `b` filed elsewhere about
+    such a light (its rows of tools/data/) describes a light `merged` does not hold."""
+    theirs = {entry_key(e): e for e in b.get("entries") or [] if isinstance(e, dict)}
+    return {entry_key(e) for e in merged.get("entries") or [] if isinstance(e, dict)
+            and (clue_text(e), e.get("solution")) != (clue_text(theirs.get(entry_key(e))),
+                                                      (theirs.get(entry_key(e)) or {}).get("solution"))}
 
 
 def clue_text(e):

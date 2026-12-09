@@ -58,8 +58,8 @@ es2 = [dict(es[0], clue={"text": "Unrepeated clue about a world", "enumeration":
 ans, info = f.clue_solved_reads(es2, {}, {}, None, enums, None, puzzle_id="ftcryptic-1")
 check("... a light no wordplay, repeat or one-fit solves stays blank, and the past-answer-by-classifier route is skipped",
       ({}, [], True), (ans, asked, "probs" not in asked))
-# The print's crossings and the lexicon alone (printed_fit) are one source: with no crop to read the open letters, a fill
-# needs its clue's definition to link to it (or its wordplay to spell it).
+# The print's crossings and the lexicon alone (printed_fit) are one source: a fill needs its clue's definition to link to
+# it (or its wordplay to spell it), with a crop as without (telegraph-15592: DATESTAMPS for "Hell-fire directive?").
 fit_real = (t.printed_fit, t.definition_linked, t.one_fit, f.wordplay_fit)
 t.printed_fit = lambda pattern, enum=None: "PLANET"
 t.one_fit = lambda pattern, enum=None, drop=(): None
