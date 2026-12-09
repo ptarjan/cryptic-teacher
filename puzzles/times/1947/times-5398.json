@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-08",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "BEAUTIFUL",
    "1-down": "BLADE",
@@ -52,6 +52,9 @@
    "29-across": "GOODLOSER"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -75,7 +78,32 @@
    "group": [
     "1-across",
     "5-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "William Watson entreated autumn to be less this or less this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "William Watson entreated autumn to be less this or less this",
+       "at": 0,
+       "note": "a quotation: the English poet wished the season were either not so lovely or not so short, and each 'this' is one adjective"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A quotation to recall: in Watson's poem 'Autumn' the poet begs the season to be one or the other, so the two adjectives are the two words.",
+     "definitionFit": "Watson's poem pleads 'O be less beautiful, or be less brief', so these adjectives fill the two gaps."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -89,7 +117,34 @@
     "text": "Sharp fellow",
     "enumeration": "5"
    },
-   "solution": "BLADE"
+   "solution": "BLADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sharp fellow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sharp fellow",
+       "at": 0,
+       "note": "an old word for a dashing young man, which is also the cutting part of a knife"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The old term for a dashing young man is also the part of a knife that is literally sharp.",
+     "definitionFit": "A blade was a gallant young man about town, and a knife's blade is its keen edge."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Sharp"
+    }
+   }
   },
   {
    "number": 2,
@@ -102,6 +157,41 @@
    "clue": {
     "text": "Fear confused with 14 across",
     "enumeration": "9"
+   },
+   "solution": "ABERFOYLE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "confused with",
+       "at": 5,
+       "note": "being confused with something means muddled up together, so the letters are mixed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fear",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "14 across",
+       "at": 19,
+       "gives": "BOYLE",
+       "note": "the solution at 14 across supplies these letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's dread has been muddled up with another clue.",
+     "walkthrough": "There is no definition: once 14 across gives BOYLE, its letters and FEAR, 'confused', make a village in the Trossachs in Scotland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fear"
+    }
    }
   },
   {
@@ -116,7 +206,41 @@
     "text": "They turn up smart",
     "enumeration": "5"
    },
-   "solution": "TRAMS"
+   "solution": "TRAMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turn up",
+       "at": 5,
+       "note": "in a down entry, turning something upwards reads its letters from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "smart",
+       "at": 13,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people arrive well dressed.",
+     "walkthrough": "'Turn up' seems to mean 'arrive', but it sends SMART up the column. 'They' is all the definition there is.",
+     "definitionFit": "The pronoun only tells you to expect a plural noun, here vehicles running on street rails."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 4,
@@ -130,7 +254,34 @@
     "text": "Unwelcome bed-fellow",
     "enumeration": "4"
    },
-   "solution": "LUMP"
+   "solution": "LUMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unwelcome bed-fellow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Unwelcome bed-fellow",
+       "at": 0,
+       "note": "not a person: something in a poor mattress that keeps the sleeper awake"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The bed-fellow is not a person; it is a fault in the mattress.",
+     "definitionFit": "A hard bulge in the mattress is something nobody wants to sleep beside."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bed-fellow"
+    }
+   }
   },
   {
    "number": 5,
@@ -157,7 +308,41 @@
     "text": "Boot-trees are made of them",
     "enumeration": "9"
    },
-   "solution": "BEETROOTS"
+   "solution": "BEETROOTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "them",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "are made of",
+       "at": 11,
+       "note": "being made of something means formed from the same material, here the same letters put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Boot-trees",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shoe-shapers are manufactured from a certain material.",
+     "walkthrough": "'Them' is all the definition there is; 'are made of' says BOOT-TREES, a boot-tree being a block that keeps a boot in shape, shares the letters.",
+     "definitionFit": "The pronoun only tells you to expect a plural noun, here red root vegetables."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "made"
+    }
+   }
   },
   {
    "number": 6,
@@ -171,7 +356,35 @@
     "text": "These might be got in Bond Street or Fetter Lane",
     "enumeration": "5"
    },
-   "solution": "IRONS"
+   "solution": "IRONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These might be got in Bond Street or Fetter Lane",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "These might be got in Bond Street or Fetter Lane",
+       "at": 0,
+       "note": "two London streets whose names suggest captivity: a bond and a fetter each restrain a prisoner"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some goods are on sale in two London shopping streets.",
+     "walkthrough": "Bond Street and Fetter Lane are real London streets, but 'bond' and 'fetter' both mean shackle, and that is what you would get there.",
+     "definitionFit": "Shackles on a prisoner are called irons, and bonds and fetters are just that."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bond"
+    }
+   }
   },
   {
    "number": 7,
@@ -185,7 +398,35 @@
     "text": "He's at the end of the line",
     "enumeration": "9"
    },
-   "solution": "FISHERMAN"
+   "solution": "FISHERMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's at the end of the line",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He's at the end of the line",
+       "at": 0,
+       "note": "the line is neither a queue nor a railway: it runs from a rod into the water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone stands last in a queue.",
+     "walkthrough": "The line looks like a queue or a railway, but it has a hook at its far end.",
+     "definitionFit": "An angler holds one end of the line, with the hook at the other."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "line"
+    }
+   }
   },
   {
    "number": 8,
@@ -199,7 +440,40 @@
     "text": "They might prove a snare",
     "enumeration": "6"
    },
-   "solution": "ARENAS"
+   "solution": "ARENAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might prove",
+       "at": 5,
+       "note": "something that might prove to be another thing could turn out that way once its letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a snare",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain unnamed things could turn out to be a trap.",
+     "walkthrough": "'They' is all the definition there is, a bare plural noun; the anagram of A SNARE, signalled by 'might prove', has to do the work.",
+     "definitionFit": "The pronoun only tells you to expect a plural noun, here sports grounds or amphitheatres."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "prove"
+    }
+   }
   },
   {
    "number": 9,
@@ -213,7 +487,35 @@
     "text": "They turn purple when winged",
     "enumeration": "8"
    },
-   "solution": "EMPERORS"
+   "solution": "EMPERORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They turn purple when winged",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They turn purple when winged",
+       "at": 0,
+       "note": "not people wounded in the arm and changing colour: think of a British butterfly whose name is a colour plus a ruler"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People change colour in pain when shot in the arm.",
+     "walkthrough": "'Winged' suggests being wounded, but it means having wings: the ruler who gains them is a butterfly, and its name then starts with 'purple'.",
+     "definitionFit": "With wings the rulers become purple emperors, a species of large British woodland butterfly."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "winged"
+    }
+   }
   },
   {
    "number": 10,
@@ -227,7 +529,48 @@
     "text": "In coral Diana has that warming look",
     "enumeration": "7"
    },
-   "solution": "CORDIAL"
+   "solution": "CORDIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that warming look",
+      "at": 19,
+      "note": "the noun phrase stands for an adjective: having a warm and friendly air"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "one part of the wordplay is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "coral",
+       "at": 3,
+       "note": "taken as written"
+      },
+      {
+       "words": "Diana",
+       "at": 9,
+       "gives": "DI",
+       "note": "Di is the usual short form of Diana"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Diana glows attractively when wearing pinkish orange.",
+     "walkthrough": "'In' seems to mean 'wearing', but it puts DI inside CORAL. The definition is loose: a warming look is a friendly one, and a warming drink fits too.",
+     "definitionFit": "A cordial look is warm and friendly, and a cordial is also a drink that warms the heart."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "In"
+    }
+   }
   },
   {
    "number": 11,
@@ -241,7 +584,32 @@
     "text": "Outpouring",
     "enumeration": "8"
    },
-   "solution": "EFFUSION"
+   "solution": "EFFUSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Outpouring",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Outpouring",
+       "at": 0,
+       "note": "a straight definition: a gush, whether of liquid or of unrestrained feeling"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain dictionary definition with no wordplay, as older Times puzzles sometimes have.",
+     "definitionFit": "Effusion comes from the Latin for pouring forth, and covers a gush of liquid or of emotion."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -255,7 +623,35 @@
     "text": "He evidently wasn't superstitious in the matter of days",
     "enumeration": "6"
    },
-   "solution": "CRUSOE"
+   "solution": "CRUSOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He evidently wasn't superstitious in the matter of days",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He evidently wasn't superstitious in the matter of days",
+       "at": 0,
+       "note": "a character from fiction who happily gave a companion the name of the weekday thought unlucky"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has no fear of unlucky dates.",
+     "walkthrough": "Friday is the traditionally unlucky day, yet this castaway named a companion after it.",
+     "definitionFit": "Robinson Crusoe named his island companion Friday, the weekday that superstition calls unlucky."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "days"
+    }
+   }
   },
   {
    "number": 13,
@@ -269,7 +665,45 @@
     "text": "South wind on here",
     "enumeration": "7"
    },
-   "solution": "SWINDON"
+   "solution": "SWINDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "here",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "South",
+       "at": 0,
+       "gives": "S",
+       "note": "S is the compass abbreviation for South"
+      },
+      {
+       "words": "wind",
+       "at": 6,
+       "note": "taken as written"
+      },
+      {
+       "words": "on",
+       "at": 11,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A breeze from the south is blowing in this place.",
+     "walkthrough": "'Here' says only that the answer is a place: Swindon is a railway town in Wiltshire, in south-west England.",
+     "definitionFit": "The word only points to a place, in this case a Wiltshire town famous for its railway works."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "here"
+    }
+   }
   },
   {
    "number": 14,
@@ -283,7 +717,35 @@
     "text": "As an investigator he may be said to have laid down the law",
     "enumeration": "5"
    },
-   "solution": "BOYLE"
+   "solution": "BOYLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As an investigator he may be said to have laid down the law",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "As an investigator he may be said to have laid down the law",
+       "at": 0,
+       "note": "the investigator is a scientist, and the law is one of physics, about the pressure and volume of gases"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A domineering detective tells everyone what to do.",
+     "walkthrough": "The investigator looks like a detective; the law is a scientific one, taught in every physics class.",
+     "definitionFit": "Robert Boyle was the chemist who formulated Boyle's law on the pressure and volume of a gas."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "law"
+    }
+   }
   },
   {
    "number": 14,
@@ -303,7 +765,31 @@
      }
     ]
    },
-   "solution": "BURNTCORK"
+   "solution": "BURNTCORK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Incendiarism in southern Ireland",
+      "at": 0,
+      "meaning": "fire-raising in a city or county at the south of that island would leave it in this state"
+     },
+     {
+      "text": "certainly makes for a dark outlook",
+      "at": 33,
+      "meaning": "the outlook is the look of a face: actors once blackened theirs with a charred bottle-stopper"
+     }
+    ],
+    "explanation": {
+     "surface": "Arson in the Irish Republic bodes ill for the future.",
+     "walkthrough": "'Outlook' seems to mean prospects; it is outward appearance, the face darkened with charred bottle-stopper as make-up.",
+     "definitionFit": "Arson in the Irish county would leave a burnt Cork, and the charred stopper was once stage make-up for darkening faces."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "outlook"
+    }
+   }
   },
   {
    "number": 15,
@@ -317,7 +803,47 @@
     "text": "Pure hate's, turned fluid",
     "enumeration": "9"
    },
-   "solution": "EUPHRATES"
+   "solution": "EUPHRATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fluid",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "turned",
+       "at": 13,
+       "note": "something turned has been changed about, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pure",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "hate's",
+       "at": 5,
+       "gives": "HATES",
+       "note": "taken as written, without the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's unmixed loathing has melted away.",
+     "walkthrough": "'Turned fluid' seems to be one phrase; 'turned' mixes PURE HATES and 'fluid' alone is the definition, a thing that flows.",
+     "definitionFit": "A river is flowing water, and this one runs through Iraq."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fluid"
+    }
+   }
   },
   {
    "number": 16,
@@ -337,7 +863,33 @@
      }
     ]
    },
-   "solution": "DEWPOND"
+   "solution": "DEWPOND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Natural example of E.W.S.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Natural example of E.W.S.",
+       "at": 0,
+       "note": "in wartime Britain E.W.S. on a sign marked an Emergency Water Supply, a tank for firefighters; this is nature's version"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A specimen of some initials is found in nature.",
+     "walkthrough": "E.W.S. was painted on British walls in the Second World War to mark an Emergency Water Supply; the puzzle dates from 1947.",
+     "definitionFit": "A dew pond is a hollow on the downs that holds water for livestock when other sources dry up."
+    },
+    "features": {
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 17,
@@ -351,7 +903,61 @@
     "text": "What is said back about people seems to be abusive",
     "enumeration": "9"
    },
-   "solution": "DIATRIBES"
+   "solution": "DIATRIBES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "seems to be abusive",
+      "at": 31,
+      "note": "the clue describes the plural noun rather than naming it: bitter verbal attacks"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 18,
+       "note": "in the sense of around: one part of the wordplay surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 13,
+         "note": "going back means the letters are read in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "What is said",
+         "at": 0,
+         "gives": "SAID",
+         "note": "gives the word said itself"
+        }
+       ]
+      },
+      {
+       "words": "people",
+       "at": 24,
+       "gives": "TRIBE",
+       "note": "a people, as a singular noun, is a tribe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gossip that gets back to its victims sounds insulting.",
+     "walkthrough": "'About' reads as 'concerning', but it means around: SAID turned 'back' is DIAS, which goes around TRIBE.",
+     "definitionFit": "Bitter verbal attacks are by nature full of insults."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 18,
@@ -365,7 +971,32 @@
     "text": "Elucidate",
     "enumeration": "7"
    },
-   "solution": "EXPLAIN"
+   "solution": "EXPLAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Elucidate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Elucidate",
+       "at": 0,
+       "note": "a straight definition: make something clear to another person"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain dictionary definition with no wordplay, as older Times puzzles sometimes have.",
+     "definitionFit": "Both verbs mean to make a matter clear to someone."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -379,7 +1010,47 @@
     "text": "This country becomes a health resort in the end",
     "enumeration": "5"
    },
-   "solution": "SPAIN"
+   "solution": "SPAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This country",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "the end",
+       "at": 40,
+       "note": "tells you which piece is placed last in the run"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a health resort",
+       "at": 21,
+       "gives": "SPA",
+       "note": "a spa is a resort with mineral springs"
+      },
+      {
+       "words": "in",
+       "at": 37,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nation finally turns into a place for taking the waters.",
+     "walkthrough": "'In the end' reads as 'finally', but it must be split: IN is the piece that goes at 'the end', after SPA.",
+     "definitionFit": "A European nation on the Iberian peninsula."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 20,
@@ -393,7 +1064,33 @@
     "text": "Diminishing lights",
     "enumeration": "6"
    },
-   "solution": "TAPERS"
+   "solution": "TAPERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Diminishing lights",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Diminishing lights",
+       "at": 0,
+       "note": "not lamps being dimmed: slender sources of light that narrow towards the top and shrink as they burn"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The same word as a verb means 'narrows' or 'lessens', which is why the lights are said to be diminishing.",
+     "definitionFit": "Tapers are thin wax candles, and to taper is to grow gradually smaller."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Diminishing"
+    }
+   }
   },
   {
    "number": 21,
@@ -407,7 +1104,34 @@
     "text": "Khaki-cloth",
     "enumeration": "5"
    },
-   "solution": "PADRE"
+   "solution": "PADRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Khaki-cloth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Khaki-cloth",
+       "at": 0,
+       "note": "not fabric: khaki stands for the army and the cloth is the clergy"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'The cloth' is a term for the clergy and khaki is army uniform, so this is a clergyman in the forces.",
+     "definitionFit": "An army chaplain is a man of the cloth who wears khaki."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Khaki-cloth"
+    }
+   }
   },
   {
    "number": 22,
@@ -421,7 +1145,59 @@
     "text": "Rows back in a pair to battle",
     "enumeration": "8"
    },
-   "solution": "BOSWORTH"
+   "solution": "BOSWORTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "battle",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "one part of the wordplay is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a pair",
+       "at": 13,
+       "gives": "BOTH",
+       "note": "two things taken together are both"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 5,
+         "note": "going back means the letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Rows",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people row a boat back to rejoin the fighting.",
+     "walkthrough": "'Rows' turned 'back' gives SWOR, and 'in' sets it within BOTH. Bosworth in 1485 was where Richard III of England died.",
+     "definitionFit": "Bosworth Field in 1485 ended the Wars of the Roses and put Henry Tudor on the throne."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rows"
+    }
+   }
   },
   {
    "number": 23,
@@ -435,7 +1211,35 @@
     "text": "It receives the common clay and determines the shape of things to come",
     "enumeration": "5"
    },
-   "solution": "WHEEL"
+   "solution": "WHEEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It receives the common clay and determines the shape of things to come",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It receives the common clay and determines the shape of things to come",
+       "at": 0,
+       "note": "the clay is not mankind but real clay, and the things to come are pots"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fate takes ordinary mortals and settles their future.",
+     "walkthrough": "'Common clay' usually means ordinary people and 'The Shape of Things to Come' is an H. G. Wells title; here both are literal, in a pottery.",
+     "definitionFit": "A potter throws clay on a spinning disc, which forms the pots."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "clay"
+    }
+   }
   },
   {
    "number": 24,
@@ -449,7 +1253,41 @@
     "text": "Where to change the cutter",
     "enumeration": "5"
    },
-   "solution": "HEWER"
+   "solution": "HEWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cutter",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to change",
+       "at": 6,
+       "note": "changing the letters means putting them in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Where",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sign tells workers the place to swap a blade.",
+     "walkthrough": "'Where' looks like a question of place, but it is the letters that are 'to change'.",
+     "definitionFit": "Someone who chops wood or coal is said to hew it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Where"
+    }
+   }
   },
   {
    "number": 25,
@@ -463,7 +1301,33 @@
     "text": "Mrs. Leo Hunter composed an ode to an expiring one",
     "enumeration": "4"
    },
-   "solution": "FROG"
+   "solution": "FROG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mrs. Leo Hunter composed an ode to an expiring one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mrs. Leo Hunter composed an ode to an expiring one",
+       "at": 0,
+       "note": "a literary reference: in The Pickwick Papers by Dickens this hostess recites a poem on a dying pond creature"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet writes verses to something dying.",
+     "walkthrough": "Mrs. Leo Hunter is the lion-hunting hostess in Dickens's The Pickwick Papers; you need to recall the subject of the poem she recites.",
+     "definitionFit": "The Pickwick Papers character wrote 'Ode to an Expiring Frog', a comic poem about the amphibian."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -483,7 +1347,33 @@
      }
     ]
    },
-   "solution": "OLDSTORY"
+   "solution": "OLDSTORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You've probably heard this one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You've probably heard this one",
+       "at": 0,
+       "note": "what a joke-teller says before a tale that has been going round for years"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A comedian apologises before telling a joke.",
+     "walkthrough": "The comedian's opening line serves as a description of any tale told too often.",
+     "definitionFit": "A familiar tale or stale joke is one most listeners have met before."
+    },
+    "features": {
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 27,
@@ -497,7 +1387,11 @@
     "text": "The first syllable of the sailor's name is confused in the second",
     "enumeration": "6"
    },
-   "solution": "BENBOW"
+   "solution": "BENBOW",
+   "annotationWithheld": {
+    "why": "Clue as held: 'The first syllable of the sailor's name is confused in the second'. BENBOW (Admiral Benbow) fits the crossings and 'sailor', but no reading of 'is confused in the second' gives BEN or BOW.",
+    "clue": "The first syllable of the sailor's name is confused in the second"
+   }
   },
   {
    "number": 28,
@@ -511,7 +1405,34 @@
     "text": "They bend in supplication",
     "enumeration": "5"
    },
-   "solution": "KNEES"
+   "solution": "KNEES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They bend in supplication",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They bend in supplication",
+       "at": 0,
+       "note": "not the people who beg or pray, but the joints that fold when they do"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Worshippers bow down as they plead.",
+     "walkthrough": "'They' seems to be people at prayer, but it is a part of the body.",
+     "definitionFit": "The leg joints fold when someone gets down to pray or beg."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "They"
+    }
+   }
   },
   {
    "number": 29,
@@ -531,7 +1452,35 @@
      }
     ]
    },
-   "solution": "GOODLOSER"
+   "solution": "GOODLOSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anybody who had caught a bad cold would like to be such a sportsman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Anybody who had caught a bad cold would like to be such a sportsman",
+       "at": 0,
+       "note": "a patient wants to be skilled at getting rid of an illness; a sportsman with the matching description takes defeat well"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sniffling patient envies a fit and healthy athlete.",
+     "walkthrough": "To lose a cold is to shake it off, so the patient would like to be good at it; in sport the phrase means someone gracious in defeat.",
+     "definitionFit": "A good loser accepts defeat gracefully, and a cold is something one wants to lose."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "caught"
+    }
+   }
   }
  ]
 }
