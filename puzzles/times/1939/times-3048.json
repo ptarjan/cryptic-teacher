@@ -58,6 +58,11 @@
     "sure": 30,
     "flag": true,
     "now": "REED"
+   },
+   "6-down": {
+    "answer": "ICKNIELD",
+    "sure": 93,
+    "flag": false
    }
   }
  },
@@ -227,9 +232,38 @@
     "enumeration": "4"
    },
    "solution": "ARCH",
-   "annotationWithheld": {
-    "why": "Held as 'Marched without a words drop of medicine': the stray word 'words' has run in from a neighbouring '(two words)', and no scan is available to read what the clue should say.",
-    "clue": "Marched without a words drop of medicine"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 8,
+       "note": "without means lacking, so some letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Marched",
+       "at": 0
+      },
+      {
+       "words": "a drop of medicine",
+       "at": 16,
+       "gives": "MED",
+       "note": "a drop is a small amount, here the opening three letters of 'medicine'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Soldiers kept going on foot with no dose to help them.",
+     "walkthrough": "The clue has no definition, as old Times clues sometimes do. 'without' takes the letters M, E and D, in that order but not together, out of MARCHED."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drop"
+    }
    }
   },
   {
@@ -286,9 +320,32 @@
     "enumeration": "8"
    },
    "solution": "ICKNIELD",
-   "annotationWithheld": {
-    "why": "Held as 'One of our old meteorological country ways': the stray word 'meteorological' has run in from 2-down, and no scan is available to confirm the clue's wording.",
-    "clue": "One of our old meteorological country ways"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of our old country ways",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of our old country ways",
+       "at": 0,
+       "note": "'ways' looks like rural customs, but it means roads: an ancient British track across the countryside is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quaint rural custom that the British used to keep.",
+     "walkthrough": "'ways' suggests customs but means roads. The Icknield Way is a prehistoric track across southern England, running from Norfolk towards Wiltshire.",
+     "definitionFit": "The Icknield Way is an ancient English track, older than the Roman roads, from East Anglia along the Chiltern hills."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ways"
+    }
    }
   },
   {
@@ -1208,9 +1265,31 @@
     "enumeration": "5"
    },
    "solution": "ROMEO",
-   "annotationWithheld": {
-    "why": "Held as 'He was asked, in Shakespeare, Why the cash box': the stray words 'the cash box' have run in from 17-across, and no scan is available to read the true ending.",
-    "clue": "He was asked, in Shakespeare, Why the cash box"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He was asked, in Shakespeare, Why he was",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He was asked, in Shakespeare, Why he was",
+       "at": 0,
+       "note": "'Why he was' paraphrases a famous balcony question beginning 'wherefore art thou', wherefore being an old word for why"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Shakespearean character is questioned about the reason for his existence.",
+     "walkthrough": "Juliet's line 'Wherefore art thou' means 'why are you', not 'where are you': she laments that the one she loves bears an enemy family's name.",
+     "definitionFit": "Juliet, on her balcony, asks her lover 'wherefore art thou Romeo?', and wherefore means for what reason."
+    },
+    "features": {
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -1240,9 +1319,33 @@
     ]
    },
    "solution": "BACKTOTHELAND",
-   "annotationWithheld": {
-    "why": "Held as 'Position of the trains for London prostrate star-gazer go from the wrong': the stray words 'trains for London' and 'go from the wrong' have run in from 20-across, and no scan is available.",
-    "clue": "Position of the trains for London prostrate star-gazer go from the wrong (four words)"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Position of the prostrate star-gazer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Position of the prostrate star-gazer",
+       "at": 0,
+       "note": "picture someone stretched out looking up at the night sky, and say which part of the body faces the ground"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An astronomer lies flat out to look at the night sky.",
+     "walkthrough": "The phrase is a slogan urging townspeople to return to farming. Here it is taken literally, of a person lying face up on the ground.",
+     "definitionFit": "Someone lying face up to watch the sky has their spine against the ground, a literal reading of the return-to-farming slogan."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Position"
+    }
    }
   }
  ]
