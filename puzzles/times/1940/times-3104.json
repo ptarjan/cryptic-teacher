@@ -15,8 +15,85 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "26 entries, 60 crossings, 0 conflicts, agrees with the 12 answers the paper printed",
+  "printed": {
+   "1-down": "DIARIST",
+   "3-down": "LACKING",
+   "5-down": "DOORMAN",
+   "10-across": "INITIAL",
+   "11-across": "NOMINEE",
+   "13-across": "TANIST",
+   "15-down": "FRESHER",
+   "19-down": "CHAFER",
+   "20-across": "HOTHEAD",
+   "21-across": "GUIPURE",
+   "23-across": "RESORTS",
+   "24-across": "CHALET"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "DEFILE",
+    "sure": 98,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "FOREIGNSTATIONS",
+    "sure": 95,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "SECONDTHOUGHTS",
+    "sure": 98,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "BUSINESSASUSUAL",
+    "sure": 98,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "TESTER",
+    "sure": 82,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "RAILWAYSIDINGS",
+    "sure": 98,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "ASRICHASCROESUS",
+    "sure": 99,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "STAFFS",
+    "sure": 95,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "OUTLAST",
+    "sure": 92,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "TRIUMPH",
+    "sure": 99,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "FROMHANDTOMOUTH",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +106,29 @@
    "clue": {
     "text": "Soil the pass",
     "enumeration": "6"
+   },
+   "solution": "DEFILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soil",
+      "at": 0,
+      "meaning": "as a verb, to dirty or pollute something"
+     },
+     {
+      "text": "the pass",
+      "at": 5,
+      "meaning": "a narrow way between hills, where troops must march in single file"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Soil' looks like a noun for earth, but it is a verb meaning to dirty; the pass is a narrow mountain gap.",
+     "definitionFit": "To defile a thing is to dirty it, and a defile is also a narrow gorge through mountains."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Soil"
+    }
    }
   },
   {
@@ -43,7 +143,34 @@
     "text": "A writer of the present day",
     "enumeration": "7"
    },
-   "solution": "DIARIST"
+   "solution": "DIARIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A writer of the present day",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A writer of the present day",
+       "at": 0,
+       "note": "not a modern author, but someone who writes about the day that is just passing"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Of the present day' suggests a contemporary author; here the day itself is the subject being written up.",
+     "definitionFit": "Someone keeping a journal, like Pepys, sets down each day's events as they happen."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "present"
+    }
+   }
   },
   {
    "number": 2,
@@ -62,6 +189,33 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FOREIGNSTATIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They can be heard at a distance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They can be heard at a distance",
+       "at": 0,
+       "note": "not loud noises, but broadcasters abroad that a wireless set can pick up"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue suggests something very loud; the sound is in fact carried by radio from another country.",
+     "definitionFit": "Radio broadcasters in other countries are picked up by listeners far away."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heard"
+    }
    }
   },
   {
@@ -76,7 +230,42 @@
     "text": "It is a lot of money to the monarch",
     "enumeration": "7"
    },
-   "solution": "LACKING"
+   "solution": "LACKING",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 21,
+       "note": "to can mean up against, so the next part is set beside this one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It is a lot of money",
+       "at": 0,
+       "gives": "LAC",
+       "note": "a lac (or lakh) is 100,000 rupees in India"
+      },
+      {
+       "words": "the monarch",
+       "at": 24,
+       "gives": "KING",
+       "note": "a king is a monarch"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Even royalty would consider this a large sum.",
+     "walkthrough": "'to' sets the Indian sum beside the ruler. There is no separate definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "to"
+    }
+   }
   },
   {
    "number": 4,
@@ -89,6 +278,42 @@
    "clue": {
     "text": "A wager on the team",
     "enumeration": "7"
+   },
+   "solution": "SIDEBET",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 8,
+       "note": "one thing on another is attached to it, so the pieces are joined end to end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the team",
+       "at": 11,
+       "gives": "SIDE",
+       "note": "a sports team is a side"
+      },
+      {
+       "words": "A wager",
+       "at": 0,
+       "gives": "BET",
+       "note": "a wager is a bet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is putting money on their team to win.",
+     "walkthrough": "No words are left over as a separate definition: 'on' attaches the wager to the end of the team."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
    }
   },
   {
@@ -108,6 +333,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SECONDTHOUGHTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They don't immediately come to mind",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They don't immediately come to mind",
+       "at": 0,
+       "note": "not things hard to remember, but ideas that arrive only after earlier ones"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue suggests something hard to recall; it means ideas that by their very name cannot be the earliest to arrive.",
+     "definitionFit": "Second thoughts are reconsiderations, so they arrive only after one's first ideas."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "immediately"
+    }
    }
   },
   {
@@ -122,7 +375,34 @@
     "text": "He knows all the ins and outs of the business",
     "enumeration": "7"
    },
-   "solution": "DOORMAN"
+   "solution": "DOORMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He knows all the ins and outs of the business",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He knows all the ins and outs of the business",
+       "at": 0,
+       "note": "take 'ins and outs' as people coming in and going out of the premises"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Ins and outs' normally means the fine details; here it is the comings and goings at the entrance.",
+     "definitionFit": "An attendant at the entrance sees everyone who enters or leaves the premises."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "outs"
+    }
+   }
   },
   {
    "number": 6,
@@ -145,6 +425,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BUSINESSASUSUAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How this slogan did make people carry on!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How this slogan did make people carry on!",
+       "at": 0,
+       "note": "think of the wartime notice in bombed shops, telling customers that trade continued"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Carry on' suggests making a fuss, but here it means keep going. The slogan was chalked up on British shops damaged in the Blitz of 1940.",
+     "definitionFit": "The phrase was a wartime motto displayed by traders, urging everyone to continue normally."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "carry"
+    }
    }
   },
   {
@@ -158,6 +466,34 @@
    "clue": {
     "text": "Place of trial for those who lie",
     "enumeration": "6"
+   },
+   "solution": "TESTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Place of trial for those who lie",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Place of trial for those who lie",
+       "at": 0,
+       "note": "those who lie are in bed, not telling untruths; the canopy above them has a name that suggests a trial or exam"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The liars in court are really people lying in bed. The canopy over a four-poster has a name that looks like something that puts you on trial.",
+     "definitionFit": "A tester is the canopy over a four-poster bed, where people lie, and the word also suggests testing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lie"
+    }
    }
   },
   {
@@ -177,6 +513,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "RAILWAYSIDINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sidelines",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sidelines",
+       "at": 0,
+       "note": "split the word into 'side' and 'lines', and take the lines as tracks for trains"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Sidelines are usually secondary jobs or the edges of a pitch; here they are tracks lying to the side of the main one.",
+     "definitionFit": "Trains are parked or shunted on sidings, which are tracks beside the main line."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Sidelines"
+    }
    }
   },
   {
@@ -204,6 +568,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ASRICHASCROESUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Lydian gold standard?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The Lydian gold standard?",
+       "at": 0,
+       "note": "not a currency system but a proverbial measure of wealth, named after a fabulously wealthy ancient king of Lydia"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A gold standard normally ties a currency to gold; here it is the simile by which great wealth is measured, its king having ruled Lydia in Asia Minor.",
+     "definitionFit": "King Croesus ruled Lydia and was famous for his gold, so the simile sets a standard for wealth."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "standard"
+    }
    }
   },
   {
@@ -218,7 +610,34 @@
     "text": "This comes literally first",
     "enumeration": "7"
    },
-   "solution": "INITIAL"
+   "solution": "INITIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This comes literally first",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This comes literally first",
+       "at": 0,
+       "note": "take 'literally' as 'in terms of letters': what stands at the front of a word or name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Literally' seems mere emphasis, but it means 'as regards letters'.",
+     "definitionFit": "The opening letter of a name is its initial, so among letters it leads."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "literally"
+    }
+   }
   },
   {
    "number": 11,
@@ -232,7 +651,52 @@
     "text": "One is disturbed about mine",
     "enumeration": "7"
    },
-   "solution": "NOMINEE"
+   "solution": "NOMINEE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 17,
+       "note": "about means around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is disturbed",
+         "at": 4,
+         "note": "something disturbed has been put out of order, so its letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "One",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "mine",
+       "at": 23,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is upset over something that belongs to me.",
+     "walkthrough": "'is disturbed' rearranges ONE as NOE, and 'about' wraps that round MINE. No separate definition is given."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 12,
@@ -245,6 +709,40 @@
    "clue": {
     "text": "Brown city figure",
     "enumeration": "7"
+   },
+   "solution": "TANAGRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "figure",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Brown",
+       "at": 0,
+       "gives": "TAN",
+       "note": "tan is a shade of brown"
+      },
+      {
+       "words": "city",
+       "at": 6,
+       "gives": "AGRA",
+       "note": "Agra is the Indian city of the Taj Mahal"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The figure is neither a number nor a shape, but a small terracotta statue named after the Greek town where many were dug up.",
+     "definitionFit": "Tanagra figurines are ancient Greek terracotta statuettes, so one of them is a small modelled figure."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "figure"
+    }
    }
   },
   {
@@ -259,7 +757,34 @@
     "text": "Not a sunbather, but a Celtic chief",
     "enumeration": "6"
    },
-   "solution": "TANIST"
+   "solution": "TANIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a sunbather, but a Celtic chief",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a sunbather, but a Celtic chief",
+       "at": 0,
+       "note": "the word for an elected heir of an Irish or Scottish chief looks like a made-up name for someone who goes brown in the sun"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The word looks like 'tan' with the ending of 'cyclist', as if it meant a keen sunbather; the clue warns you off that reading.",
+     "definitionFit": "Among the ancient Irish and Scottish Gaels, the tanist was the chief's elected successor; it only looks like someone devoted to tanning."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sunbather"
+    }
+   }
   },
   {
    "number": 14,
@@ -272,6 +797,34 @@
    "clue": {
     "text": "They are at County H.Q, no doubt",
     "enumeration": "6"
+   },
+   "solution": "STAFFS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are at County H.Q, no doubt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are at County H.Q, no doubt",
+       "at": 0,
+       "note": "groups of employees or officers work at a headquarters, and the same letters are the short form of an English county"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'County' does double work: the workers at headquarters also spell the usual abbreviation of Staffordshire, a county in the English Midlands.",
+     "definitionFit": "A headquarters has its staffs of officers or clerks, and Staffs is short for the county of Staffordshire."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "County"
+    }
    }
   },
   {
@@ -286,7 +839,29 @@
     "text": "Not so old a student",
     "enumeration": "7"
    },
-   "solution": "FRESHER"
+   "solution": "FRESHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not so old",
+      "at": 0,
+      "meaning": "more recent or newer, as of bread or news"
+     },
+     {
+      "text": "a student",
+      "at": 11,
+      "meaning": "in Britain, someone in the first year at university"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue reads as a young student, but it splits into a comparative adjective and a British word for a first-year undergraduate.",
+     "definitionFit": "Newer bread is fresher, and in Britain a fresher is a first-year undergraduate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "old"
+    }
+   }
   },
   {
    "number": 16,
@@ -299,6 +874,34 @@
    "clue": {
     "text": "The not-out batsman does, though he isn't",
     "enumeration": "7"
+   },
+   "solution": "OUTLAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The not-out batsman does, though he isn't",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The not-out batsman does, though he isn't",
+       "at": 0,
+       "note": "in cricket, the batsman not dismissed survives all his partners; split what he does in two and it says something he is not"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In cricket an innings ends with one batsman still not out. He survives the others, but split that verb in two, 'out' and 'last', and it describes the final man dismissed.",
+     "definitionFit": "To outlast others is to survive longer than they do, as an undefeated batsman survives his team-mates."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "isn't"
+    }
    }
   },
   {
@@ -312,6 +915,33 @@
    "clue": {
     "text": "One of Kipling's impostors",
     "enumeration": "7"
+   },
+   "solution": "TRIUMPH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of Kipling's impostors",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of Kipling's impostors",
+       "at": 0,
+       "note": "Kipling's poem 'If' tells you to treat two impostors just the same; one is Disaster"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A literary reference, not a fraudster: Kipling's poem 'If' speaks of meeting two opposites and treating 'those two impostors just the same'.",
+     "definitionFit": "In Kipling's 'If', success and Disaster are personified as the two deceivers to be treated alike."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "impostors"
+    }
    }
   },
   {
@@ -325,6 +955,48 @@
    "clue": {
     "text": "It is warm on the river for a drive",
     "enumeration": "7"
+   },
+   "solution": "TEESHOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a drive",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 11,
+       "note": "one thing on another is attached to it, so the pieces are joined end to end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the river",
+       "at": 14,
+       "gives": "TEES",
+       "note": "the Tees is a river in northern England"
+      },
+      {
+       "words": "It is warm",
+       "at": 0,
+       "gives": "HOT",
+       "note": "hot is very warm"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is fine weather for a car outing beside the river.",
+     "walkthrough": "The drive is in golf, not in a car. 'on' attaches the warm word to the end of the Tees, a river in northern England.",
+     "definitionFit": "In golf, a drive is the opening stroke of a hole, struck from the tee."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drive"
+    }
    }
   },
   {
@@ -339,7 +1011,34 @@
     "text": "An irritating insect",
     "enumeration": "6"
    },
-   "solution": "CHAFER"
+   "solution": "CHAFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An irritating insect",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An irritating insect",
+       "at": 0,
+       "note": "a kind of beetle whose name also suggests something that rubs the skin sore"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Irritating' does not describe the insect's habits: it plays on the beetle's name, which looks like 'one that chafes'.",
+     "definitionFit": "A chafer is a beetle such as the cockchafer, and to chafe is to irritate by rubbing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "irritating"
+    }
+   }
   },
   {
    "number": 20,
@@ -350,10 +1049,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "Onenick named ginger\" is not necessarily",
+    "text": "One nicknamed \"ginger\" is not necessarily",
     "enumeration": "7"
    },
-   "solution": "HOTHEAD"
+   "solution": "HOTHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One nicknamed \"ginger\" is not necessarily",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One nicknamed \"ginger\" is not necessarily",
+       "at": 0,
+       "note": "red hair suggests a fiery colour on top, and is popularly linked with a quick temper, though not always rightly"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Ginger' is a British nickname for a redhead, popularly supposed to be quick-tempered; the hair is fiery, but the person need not be. Ginger the spice is fiery too.",
+     "definitionFit": "A hothead is a fiery-tempered person, which redheads are reputed, not always fairly, to be."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ginger"
+    }
+   }
   },
   {
    "number": 21,
@@ -367,7 +1093,33 @@
     "text": "A sort of gimp",
     "enumeration": "7"
    },
-   "solution": "GUIPURE"
+   "solution": "GUIPURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sort of gimp",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A sort of gimp",
+       "at": 0,
+       "note": "gimp here is a dressmaker's trimming of stiffened cord or braid"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Close to a plain definition: the only difficulty is knowing 'gimp' as a needlework term.",
+     "definitionFit": "Guipure is a heavy lace, and the name is also used for a trimming made with corded thread."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gimp"
+    }
+   }
   },
   {
    "number": 22,
@@ -394,6 +1146,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FROMHANDTOMOUTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Among the well-mannered the limits of a yawn are very restricted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Among the well-mannered the limits of a yawn are very restricted",
+       "at": 0,
+       "note": "polite people cover a yawn, so think how far it travels; 'restricted' also suggests living on very little"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A polite yawner covers up, so the yawn spans only the tiny gap between two body parts. The same phrase describes living in very restricted circumstances.",
+     "definitionFit": "A polite yawn is stifled by covering the lips, and living from hand to mouth means having barely enough."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "limits"
+    }
    }
   },
   {
@@ -408,7 +1188,33 @@
     "text": "They are often associated with health",
     "enumeration": "7"
    },
-   "solution": "RESORTS"
+   "solution": "RESORTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are often associated with health",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are often associated with health",
+       "at": 0,
+       "note": "think of places people visit to recover or take the waters, whose name often follows the word 'health'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Associated with' is meant of words: the answer often follows 'health' in a set phrase for a spa or seaside town.",
+     "definitionFit": "Spas and seaside towns visited for the good of the body are called health resorts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "associated"
+    }
+   }
   },
   {
    "number": 24,
@@ -422,7 +1228,34 @@
     "text": "No residence for those who like flat life",
     "enumeration": "6"
    },
-   "solution": "CHALET"
+   "solution": "CHALET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No residence for those who like flat life",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No residence for those who like flat life",
+       "at": 0,
+       "note": "'flat' can mean level ground as well as an apartment, so think of a detached home among steep slopes"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In British English a flat is an apartment, but it also means level: this home is neither an apartment nor found on the plains.",
+     "definitionFit": "A chalet is a separate house in the Alps, so it suits lovers neither of apartments nor of level country."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flat"
+    }
+   }
   }
  ]
 }
