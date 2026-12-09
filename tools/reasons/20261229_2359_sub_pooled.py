@@ -13,7 +13,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "page whose clue window holds narrow print sub-columns that one reader's rows joined, read again with the cuts every reader's number clusters make"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder land_batch.sh stamps with the push time
+REREAD = "2026-12-09T21:29:00+00:00"  # placeholder land_batch.sh stamps with the push time
 PUZZLES = Path(__file__).resolve().parent.parent / "data" / "spliced_pieces_puzzles.json"
 NAMED = frozenset({"times-940", "times-1720", "times-909", "times-852"})
 
