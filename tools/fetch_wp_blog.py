@@ -56,6 +56,10 @@ class Blog:
     #: grid, and a post with no clue list is a post the parser would have to
     #: learn to reject — cheaper never to fetch it.
     categories: dict
+    #: What a comment row carries. A blog whose commenters are counted once a person asks for the name too.
+    comment_fields: str = "id,post,parent,date,content"
+    #: The month its comments walk starts at (the blog's first post, not the site's).
+    comments_from: date = date(2006, 10, 1)  # the oldest comment on timesforthetimes is 2006-10-31
 
     @property
     def cache(self):
@@ -84,7 +88,9 @@ BLOGS = {b.name: b for b in (
     Blog("bigdave44", "https://bigdave44.com/wp-json/wp/v2/",
          {43: "DT Cryptic Crosswords", 11: "Toughie Crosswords",
           71: "ST Cryptic Crosswords", 7625: "Sunday Toughie Crosswords",
-          24: "Saturday Hints", 26: "Sunday Hints", 7734: "Sunday Toughie Hints"}),
+          24: "Saturday Hints", 26: "Sunday Hints", 7734: "Sunday Toughie Hints"},
+         # Readers give their own stars in a comment ("2*/4*"), one person once: tools/enjoyment_gather.py.
+         comment_fields="id,post,parent,author_name,date,content", comments_from=date(2009, 1, 1)),
 )}
 
 #: Only the fields a parser or a grid needs. The API will otherwise send
@@ -108,10 +114,6 @@ def cached_ids(blog):
     return media_manifest.post_ids(blog.posts)
 
 
-COMMENT_FIELDS = "id,post,parent,date,content"
-COMMENTS_FROM = date(2006, 10, 1)  # the oldest comment is 2006-10-31
-
-
 def fetch_comments(blog):
     """Every comment on the blog, one file per calendar month, oldest first.
 
@@ -121,7 +123,7 @@ def fetch_comments(blog):
     after it are refetched."""
     blog.comments.mkdir(parents=True, exist_ok=True)
     have = sorted(media_manifest.comment_keys(blog.comments))
-    month = date.fromisoformat(have[-1] + "-01") if have else COMMENTS_FROM
+    month = date.fromisoformat(have[-1] + "-01") if have else blog.comments_from
     today = datetime.now(UTC).date()
     while month <= today:
         after = month.replace(month=month.month % 12 + 1,
@@ -130,7 +132,7 @@ def fetch_comments(blog):
         while True:
             url = (f"{blog.api}comments?per_page=100&page={page}&order=asc"
                    f"&orderby=date&after={month}T00:00:00&before={after}T00:00:00"
-                   f"&_fields={COMMENT_FIELDS}")
+                   f"&_fields={blog.comment_fields}")
             try:
                 got, headers = get(url)
             except urllib.error.HTTPError as e:

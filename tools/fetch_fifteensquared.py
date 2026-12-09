@@ -200,7 +200,7 @@ def fetch_comments(post_ids):
     never retries it and the error is permanent and silent.
     """
     have = cached_comment_ids()
-    todo = [i for i in sorted(post_ids) if i not in have]
+    todo = [i for i in (post_ids if isinstance(post_ids, list) else sorted(post_ids)) if i not in have]
     for i in range(0, len(todo), BATCH):
         batch = todo[i:i + BATCH]
         by_post = {p: [] for p in batch}
@@ -218,6 +218,16 @@ def fetch_comments(post_ids):
         got = sum(len(v) for v in by_post.values())
         print(f"  comments {i + len(batch)}/{len(todo)}  (+{got} in {pages} page(s))", flush=True)
     return len(todo)
+
+
+def category_post_ids(names, since):
+    """The cached posts of the categories `names` dated `since` (YYYY-MM-DD) or later, newest
+    first: what a comments-only run walks (the whole cache's comments are some 20,000 posts)."""
+    cats = cached_categories()
+    want = {cats[n] for n in names}
+    rows = media_manifest.posts(POSTS)
+    return sorted((i for i, r in rows.items() if want & set(r["categories"]) and r["date"][:10] >= since),
+                  key=lambda i: rows[i]["date"], reverse=True)
 
 
 def status():
@@ -258,10 +268,23 @@ def main():
                     help=f"only this category, repeatable "
                          f"({', '.join(CATEGORIES)})")
     ap.add_argument("--posts-only", action="store_true", help="skip comments")
+    ap.add_argument("--comments-of", action="append", metavar="NAME",
+                    help="comments only, for the cached posts of this category (repeatable), newest first; "
+                         "resumes where it stopped")
+    ap.add_argument("--since", default="2000-01-01", metavar="YYYY-MM-DD",
+                    help="with --comments-of: posts from this day on")
     args = ap.parse_args()
 
     if args.status:
         return status()
+
+    if args.comments_of:
+        unknown = [c for c in args.comments_of if c not in CATEGORIES]
+        if unknown:
+            raise SystemExit(f"--comments-of {', '.join(unknown)}: not one of {', '.join(CATEGORIES)}")
+        n = fetch_comments(category_post_ids(args.comments_of, args.since))
+        print(f"comments: fetched for {n} posts", flush=True)
+        return 0
 
     print(f"cache {CACHE}  (crawl delay {http_fetch.policy_for(BASE).delay}s, {PER_PAGE} records/request)",
           flush=True)
