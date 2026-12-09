@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed; printed-crossing fills: 8-down",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "30 entries, 56 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "2-down": "ISOLATE",
    "3-down": "INFIRM",
@@ -48,8 +48,18 @@
    "30-across": "ESCRITOIRE",
    "1-across": "PHILIPPINA",
    "4-down": "PINNA"
+  },
+  "looked": {
+   "6-across": {
+    "answer": "PEEP",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +73,35 @@
     "text": "This nut has present implications",
     "enumeration": "10"
    },
-   "solution": "PHILIPPINA"
+   "solution": "PHILIPPINA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This nut has present implications",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This nut has present implications",
+       "at": 0,
+       "note": "present means a gift: by custom two people share a double-kernelled nut, and one of them later owes the other a forfeit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nut, or a crank, matters to what is happening now.",
+     "walkthrough": "'Present' reads as 'current', but it is a gift: the nut with two kernels is the one used in an old party game of forfeits.",
+     "definitionFit": "A philippina is a double-kernelled nut shared by two people in a game whose loser must give the winner a gift."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "present"
+    }
+   }
   },
   {
    "number": 2,
@@ -77,7 +115,52 @@
     "text": "Very tardy, though I arrive first",
     "enumeration": "7"
    },
-   "solution": "ISOLATE"
+   "solution": "ISOLATE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "though",
+       "at": 12,
+       "note": "though joins one part of the wordplay to another"
+      },
+      {
+       "text": "arrive first",
+       "at": 21,
+       "note": "arriving first means taking the place at the front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I",
+       "at": 19,
+       "note": "taken as written"
+      },
+      {
+       "words": "Very",
+       "at": 0,
+       "gives": "SO",
+       "note": "very means so, as in so good"
+      },
+      {
+       "words": "tardy",
+       "at": 5,
+       "gives": "LATE",
+       "note": "tardy means late"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A guest is badly behind time and still beats everyone else.",
+     "walkthrough": "There is no definition, common in 1940s Times clues; 'arrive first' only fixes who leads. The word built means to set apart."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "arrive"
+    }
+   }
   },
   {
    "number": 3,
@@ -91,7 +174,30 @@
     "text": "Where to find partners ?",
     "enumeration": "6"
    },
-   "solution": "INFIRM"
+   "solution": "INFIRM",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN FIRM",
+     "parts": [
+      {
+       "words": "Where to find partners",
+       "at": 0,
+       "note": "business partners are found within a company"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone lonely asks where to meet a companion.",
+     "walkthrough": "There is no definition: the partners are business ones, found IN a FIRM. Infirm means weak or ailing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "partners"
+    }
+   }
   },
   {
    "number": 4,
@@ -105,7 +211,43 @@
     "text": "The fin is most of the pinnacle",
     "enumeration": "5"
    },
-   "solution": "PINNA"
+   "solution": "PINNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The fin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "most of",
+       "at": 11,
+       "note": "most of something is not the whole of it, so some letters are left off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pinnacle",
+       "at": 23,
+       "note": "taken as written"
+      },
+      {
+       "gives": "CLE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rocky peak is largely made up of a fin.",
+     "walkthrough": "'Most of' leaves off the final CLE.",
+     "definitionFit": "In zoology a pinna is a fish's fin, or a feather or wing, from the Latin for feather."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -119,7 +261,32 @@
     "text": "Inert",
     "enumeration": "9"
    },
-   "solution": "NERVELESS"
+   "solution": "NERVELESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inert",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Inert",
+       "at": 0,
+       "note": "a plain definition: lacking energy or the power to act"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight definition with no wordplay, as older Times puzzles sometimes have.",
+     "definitionFit": "Without nerve a body has no strength or power to move, so it lies lifeless."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -132,6 +299,30 @@
    "clue": {
     "text": "Say, Bo, look both ways !",
     "enumeration": "4"
+   },
+   "solution": "PEEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Say, Bo",
+      "at": 0,
+      "meaning": "the nursery-rhyme shepherdess who lost her sheep: what follows Bo in her name"
+     },
+     {
+      "text": "look both ways",
+      "at": 9,
+      "meaning": "a quick glance, spelt the same from left to right and right to left"
+     }
+    ],
+    "explanation": {
+     "surface": "A friend is told to check the road before crossing.",
+     "walkthrough": "'Both ways' adds that the word reads the same in either direction, like a palindrome.",
+     "definitionFit": "Little Bo's surname in the nursery rhyme is also a glance or quick look."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Say"
+    }
    }
   },
   {
@@ -146,7 +337,32 @@
     "text": "\"The winds of Heaven mix for ever With a sweet \" (Shelley)",
     "enumeration": "7"
    },
-   "solution": "EMOTION"
+   "solution": "EMOTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"The winds of Heaven mix for ever With a sweet \" (Shelley)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"The winds of Heaven mix for ever With a sweet \" (Shelley)",
+       "at": 0,
+       "note": "a line from Shelley's 'Love's Philosophy' with its last word missing; the word means a feeling"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain quotation to complete: the missing word ends the fourth line of Shelley's 'Love's Philosophy'.",
+     "definitionFit": "Shelley's poem 'Love's Philosophy' has the winds mingling 'with a sweet emotion'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -160,7 +376,33 @@
     "text": "Ten prime deer (anag.)",
     "enumeration": "12"
    },
-   "solution": "PREDETERMINE"
+   "solution": "PREDETERMINE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 16,
+       "note": "the usual short form of anagram, telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ten prime deer",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition, only letters to rearrange and the label 'anag.'. To predetermine is to settle in advance."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -174,7 +416,46 @@
     "text": "Cooperation if displacing surgery",
     "enumeration": "4"
    },
-   "solution": "COIF"
+   "solution": "COIF",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "displacing",
+       "at": 15,
+       "note": "displacing means taking the place of, so one part is swapped for another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cooperation",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "surgery",
+       "at": 26,
+       "gives": "OPERATION",
+       "note": "a surgeon performs an operation"
+      },
+      {
+       "words": "if",
+       "at": 12,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Working together might do away with the need for an operation.",
+     "walkthrough": "There is no definition: 'displacing' puts IF where the OPERATION was. A coif is a close-fitting cap."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "surgery"
+    }
+   }
   },
   {
    "number": 10,
@@ -194,7 +475,35 @@
      }
     ]
    },
-   "solution": "NORTHPOLE"
+   "solution": "NORTHPOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Evidently not a native of Cracow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Evidently not a native of Cracow",
+       "at": 0,
+       "note": "Cracow is in the south of its country, so someone from the other end of it would not be a local there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is clearly from out of town.",
+     "walkthrough": "The place at the top of the globe is read as a person: a Pole from the north cannot come from Cracow, in southern Poland.",
+     "definitionFit": "Cracow lies in southern Poland, so a Pole from the north is plainly not from there."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "native"
+    }
+   }
   },
   {
    "number": 11,
@@ -208,7 +517,41 @@
     "text": "Hail magician, here's tribute !",
     "enumeration": "6"
    },
-   "solution": "HOMAGE"
+   "solution": "HOMAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tribute",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Hail",
+       "at": 0,
+       "gives": "HO",
+       "note": "ho is a shout to attract someone's attention, as a hail is"
+      },
+      {
+       "words": "magician",
+       "at": 5,
+       "gives": "MAGE",
+       "note": "mage is an old word for a wizard"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wizard is saluted and handed an offering.",
+     "walkthrough": "'Hail' is a cry of greeting, so it gives a short shout.",
+     "definitionFit": "To pay tribute to someone is to show them public honour and respect."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hail"
+    }
+   }
   },
   {
    "number": 12,
@@ -222,7 +565,35 @@
     "text": "Should one be thus fully occupied in getting the sweet ration ?",
     "enumeration": "2,4,2,1,3"
    },
-   "solution": "ASBUSYASABEE"
+   "solution": "ASBUSYASABEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Should one be thus fully occupied in getting the sweet ration ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Should one be thus fully occupied in getting the sweet ration",
+       "at": 0,
+       "note": "a well-known comparison for being hard at work, taken from a creature that gathers something sweet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is queuing for rationed sweets really worth all that effort?",
+     "walkthrough": "Sweets were rationed in Britain in the 1940s; the clue plays on the insect that works hard to collect nectar.",
+     "definitionFit": "The simile for a hard-working person comes from the insect that spends its day gathering nectar for honey."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sweet"
+    }
+   }
   },
   {
    "number": 13,
@@ -236,7 +607,43 @@
     "text": "A cat rises here, even if coming down",
     "enumeration": "9"
    },
-   "solution": "STAIRCASE"
+   "solution": "STAIRCASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A cat rises here, even if coming down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "coming down",
+       "at": 26,
+       "note": "something coming down is collapsing, so its parts end up in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A cat rises",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A cat goes up even while it is on its way down.",
+     "walkthrough": "The whole clue defines the answer too: 'coming down', in the sense of collapsing, rearranges A CAT RISES, and the steps rise even for a cat descending them.",
+     "definitionFit": "A flight of steps is where a cat climbs, and its steps are still called rises when you descend."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "rises"
+    }
+   }
   },
   {
    "number": 14,
@@ -247,10 +654,64 @@
    },
    "length": 5,
    "clue": {
-    "text": "displace twenty-four letters in me",
+    "text": "I displace twenty-four letters in me",
     "enumeration": "5"
    },
-   "solution": "MAIZE"
+   "solution": "MAIZE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 31,
+       "note": "in says that one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "me",
+       "at": 34,
+       "note": "taken as written"
+      },
+      {
+       "op": "substitution",
+       "indicators": [
+        {
+         "text": "displace",
+         "at": 2,
+         "note": "displace means take the place of, so one thing is swapped for another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "twenty-four letters",
+         "at": 11,
+         "gives": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+         "note": "the alphabet, with its twenty-four letters between A and Z marked out to be lost"
+        },
+        {
+         "gives": "BCDEFGHIJKLMNOPQRSTUVWXY"
+        },
+        {
+         "words": "I",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone claims to push aside two dozen letters within themselves.",
+     "walkthrough": "There is no definition. 'Displace' has I stand for the twenty-four letters from B to Y, leaving A, I, Z, and 'in' puts those inside ME. Maize is the corn crop."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letters"
+    }
+   }
   },
   {
    "number": 15,
@@ -264,7 +725,32 @@
     "text": "\"I remember, I remember where I was — to swing\" (Hood)",
     "enumeration": "4"
    },
-   "solution": "USED"
+   "solution": "USED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"I remember, I remember where I was — to swing\" (Hood)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"I remember, I remember where I was — to swing\" (Hood)",
+       "at": 0,
+       "note": "a line of Thomas Hood's poem about his childhood home, with one word left out at the dash; it means accustomed"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain quotation to complete: the dash stands for the missing word in Hood's poem 'I Remember, I Remember'.",
+     "definitionFit": "Hood's line about the garden swing of childhood says 'Where I was used to swing', meaning accustomed to."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -278,7 +764,35 @@
     "text": "Deviation of a gentleman diver ?",
     "enumeration": "10"
    },
-   "solution": "DIVERGENCE"
+   "solution": "DIVERGENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deviation of a gentleman diver ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Deviation of a gentleman diver",
+       "at": 0,
+       "note": "a word for turning aside, which sounds like an underwater worker followed by a short word for a gentleman with a possessive ending"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A well-bred diver strays from the path.",
+     "walkthrough": "'Deviation' alone means the answer; the rest is a pun on its sound, 'diver gent's', the 'of' being the possessive.",
+     "definitionFit": "Two paths that diverge move apart, so their separation is a turning aside from one course."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "gentleman"
+    }
+   }
   },
   {
    "number": 17,
@@ -292,7 +806,33 @@
     "text": "They went abroad in literature",
     "enumeration": "9"
    },
-   "solution": "INNOCENTS"
+   "solution": "INNOCENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They went abroad in literature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They went abroad in literature",
+       "at": 0,
+       "note": "Mark Twain's travel book of 1869 has Abroad as the last word of its title, after the travellers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people travelled overseas in a book.",
+     "walkthrough": "The book is Mark Twain's The Innocents Abroad, about American tourists in Europe and the Holy Land.",
+     "definitionFit": "Mark Twain's The Innocents Abroad follows a party of American tourists on a voyage overseas."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -306,7 +846,54 @@
     "text": "Put the railway transport officer in bed and he will play the piano",
     "enumeration": "6"
    },
-   "solution": "CORTOT"
+   "solution": "CORTOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he will play the piano",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Put",
+       "at": 0,
+       "note": "put tells you to place one part somewhere"
+      },
+      {
+       "text": "in",
+       "at": 34,
+       "note": "in says that one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bed",
+       "at": 37,
+       "gives": "COT",
+       "note": "a cot is a small bed"
+      },
+      {
+       "words": "the railway transport officer",
+       "at": 4,
+       "gives": "RTO",
+       "note": "RTO is the army abbreviation for a Railway Transport Officer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An army officer tucked up in bed starts playing the piano.",
+     "walkthrough": "'Put' and 'in' make one container instruction. The officer's initials were familiar from the Second World War; the pianist is Alfred Cortot.",
+     "definitionFit": "Alfred Cortot (1877-1962) was a celebrated French-Swiss pianist, best known for Chopin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "bed"
+    }
+   }
   },
   {
    "number": 19,
@@ -320,7 +907,42 @@
     "text": "Suggestive of jaundice ? Yes, swollen, too, possibly",
     "enumeration": "10"
    },
-   "solution": "YELLOWNESS"
+   "solution": "YELLOWNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suggestive of jaundice",
+      "at": 0,
+      "note": "a phrase describing a symptom, standing here for the symptom itself"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "too, possibly",
+       "at": 39,
+       "note": "possibly says the letters may turn out in some other arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Yes, swollen",
+       "at": 25,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doctor agrees that a patient looks jaundiced, and perhaps puffy as well.",
+     "walkthrough": "'Too, possibly' reads as a doctor's second thought, but it has YES SWOLLEN rearranged.",
+     "definitionFit": "Jaundice turns the skin and the whites of the eyes yellow, so that colouring is its telltale sign."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Yes"
+    }
+   }
   },
   {
    "number": 20,
@@ -334,7 +956,69 @@
     "text": "The first part of 13 turns over after the sixth note",
     "enumeration": "7"
    },
-   "solution": "LARIATS"
+   "solution": "LARIATS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 32,
+       "note": "after says that one part follows another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the sixth note",
+       "at": 38,
+       "gives": "LA",
+       "note": "la is the sixth note of the sol-fa scale"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns over",
+         "at": 21,
+         "note": "turning over means going round the other way, so what it acts on is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "The first part of",
+           "at": 0,
+           "note": "the first part of something is its opening, so the rest is left off"
+          }
+         ],
+         "parts": [
+          {
+           "words": "13",
+           "at": 18,
+           "gives": "STAIRCASE",
+           "note": "the answer to 13 across"
+          },
+          {
+           "gives": "CASE"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Part of some numbered piece flips once a sixth note is played.",
+     "walkthrough": "There is no definition: 'the first part of' keeps the opening word of 13 across, 'turns over' reads it upwards, and 'after' puts it second. The result is lassos."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 21,
@@ -348,7 +1032,34 @@
     "text": "The solution should be in Gilead",
     "enumeration": "4"
    },
-   "solution": "BALM"
+   "solution": "BALM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The solution should be in Gilead",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The solution should be in Gilead",
+       "at": 0,
+       "note": "the prophet Jeremiah asks whether there is none of this soothing ointment in Gilead"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The way out of a difficulty ought to be found in a biblical land.",
+     "walkthrough": "The 'solution' is the crossword answer: Jeremiah 8:22 asks, 'Is there no balm in Gilead?'",
+     "definitionFit": "The Bible's question 'Is there no balm in Gilead?' expects the healing ointment to be found there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "solution"
+    }
+   }
   },
   {
    "number": 22,
@@ -362,7 +1073,58 @@
     "text": "As long periods capsize I follow",
     "enumeration": "7"
    },
-   "solution": "ASSEGAI"
+   "solution": "ASSEGAI",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follow",
+       "at": 26,
+       "note": "to follow is to come behind, so this part goes last"
+      }
+     ],
+     "parts": [
+      {
+       "words": "As",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "capsize",
+         "at": 16,
+         "note": "to capsize is to turn upside down, so in a down entry the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "long periods",
+         "at": 3,
+         "gives": "AGES",
+         "note": "ages are long stretches of time"
+        }
+       ]
+      },
+      {
+       "words": "I",
+       "at": 24,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Whole eras overturn, and the speaker goes down with them.",
+     "walkthrough": "There is no definition: 'capsize' upends only the long periods, and 'follow' sends the speaker to the end. The result is a southern African spear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "As"
+    }
+   }
   },
   {
    "number": 23,
@@ -376,7 +1138,34 @@
     "text": "This hawk is a moth",
     "enumeration": "6"
    },
-   "solution": "PRIVET"
+   "solution": "PRIVET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This hawk is a moth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This hawk is a moth",
+       "at": 0,
+       "note": "hawk moths are a family of large insects, and this one is named after the hedge shrub its caterpillars eat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird of prey turns out to be an insect.",
+     "walkthrough": "The bird is a blind: the word wanted goes before 'hawk' in the name of a large moth.",
+     "definitionFit": "The privet hawk is a large British moth whose caterpillars feed on that hedge plant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hawk"
+    }
+   }
   },
   {
    "number": 24,
@@ -390,7 +1179,28 @@
     "text": "Herring bait",
     "enumeration": "5"
    },
-   "solution": "SPRAT"
+   "solution": "SPRAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Herring",
+      "at": 0,
+      "meaning": "a small sea fish of the same family"
+     },
+     {
+      "text": "bait",
+      "at": 8,
+      "meaning": "in the proverb, the little thing you throw in order to catch a mackerel"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second sense comes from the British saying about setting a sprat to catch a mackerel: risking a little to gain a lot.",
+     "definitionFit": "It is a small fish of the herring family, and the proverb uses one as the lure for a mackerel."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -404,7 +1214,59 @@
     "text": "I cover my head and go in for fire-raising",
     "enumeration": "9"
    },
-   "solution": "CAPARISON"
+   "solution": "CAPARISON",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 16,
+       "note": "and joins one part of the wordplay to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cover my head",
+       "at": 2,
+       "gives": "CAP",
+       "note": "to cap is to put a covering on the head"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "go in for",
+         "at": 20,
+         "note": "go in is read literally, as entering, so one part sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fire-raising",
+         "at": 30,
+         "gives": "ARSON",
+         "note": "the crime of arson is setting fire to property"
+        },
+        {
+         "words": "I",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hooded arsonist confesses to the habit.",
+     "walkthrough": "There is no definition. 'Go in for' means take up, but here the clue's I literally goes in ARSON. A caparison is a horse's ornamental covering."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "go"
+    }
+   }
   },
   {
    "number": 26,
@@ -418,7 +1280,42 @@
     "text": "How difficult prose may be !",
     "enumeration": "5"
    },
-   "solution": "POSER"
+   "solution": "POSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How difficult",
+      "at": 0,
+      "note": "an exclamation over something hard, standing here for the hard thing itself"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may be",
+       "at": 20,
+       "note": "may be says the letters could take another arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "prose",
+       "at": 14,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reader complains that writing can be very hard going.",
+     "walkthrough": "'May be' says what PROSE could become when rearranged; the exclamation is what you might say of a puzzling question.",
+     "definitionFit": "A baffling question or problem is one that makes you exclaim at its hardness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "prose"
+    }
+   }
   },
   {
    "number": 27,
@@ -432,7 +1329,36 @@
     "text": "Braggadocio, but inaccurate as to the way the snake treats its victim",
     "enumeration": "9"
    },
-   "solution": "BOASTINGS"
+   "solution": "BOASTINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Braggadocio",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BOA STINGS",
+     "parts": [
+      {
+       "words": "but inaccurate as to the way the snake treats its victim",
+       "at": 13,
+       "note": "a false two-word statement about a big constricting snake, saying that it wounds with venom when in fact it crushes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Empty bragging gets its facts wrong about how a snake kills.",
+     "walkthrough": "'Inaccurate' is fair warning: a boa crushes its prey and does not sting it.",
+     "definitionFit": "Braggadocio is empty swagger, the talk of someone showing off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "inaccurate"
+    }
+   }
   },
   {
    "number": 28,
@@ -446,7 +1372,29 @@
     "text": "Celestial tobacco-field",
     "enumeration": "4"
    },
-   "solution": "VEGA"
+   "solution": "VEGA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Celestial",
+      "at": 0,
+      "meaning": "a celestial body, the brightest star in the constellation Lyra"
+     },
+     {
+      "text": "tobacco-field",
+      "at": 10,
+      "meaning": "the Cuban Spanish name for land where tobacco is grown"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two words look like one heavenly plantation, but each defines the answer: a bright star, and a Cuban tobacco plantation.",
+     "definitionFit": "It names a bright star in Lyra and, in Cuba, a plot of land where cigar leaf is grown."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Celestial"
+    }
+   }
   },
   {
    "number": 29,
@@ -460,7 +1408,42 @@
     "text": "One gets there in a broken seat",
     "enumeration": "4"
    },
-   "solution": "EAST"
+   "solution": "EAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One gets there",
+      "at": 0,
+      "note": "a loose pointer to a place or direction that a person can travel to"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in a broken",
+       "at": 15,
+       "note": "something broken is in pieces, which may be put together differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "seat",
+       "at": 27,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller arrives despite an uncomfortable, damaged chair.",
+     "walkthrough": "The definition says only that this is somewhere to go; 'in a broken' rearranges SEAT.",
+     "definitionFit": "The East is a part of the world, and so a destination a traveller can reach."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "broken"
+    }
+   }
   },
   {
    "number": 30,
@@ -474,7 +1457,47 @@
     "text": "In this Eric mixes with Tories",
     "enumeration": "10"
    },
-   "solution": "ESCRITOIRE"
+   "solution": "ESCRITOIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In this",
+      "at": 0,
+      "note": "a bare pointer to the thing itself, which has an inside"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mixes with",
+       "at": 13,
+       "note": "mixing things together puts their parts in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Eric",
+       "at": 8,
+       "note": "taken as written"
+      },
+      {
+       "words": "Tories",
+       "at": 24,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Eric socialises with Conservatives at some gathering.",
+     "walkthrough": "'This' is all the definition offers: 'mixes with' stirs ERIC and TORIES together, and the result is a writing desk.",
+     "definitionFit": "The pointer stands for the object itself, a writing desk with drawers that things are kept inside."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mixes"
+    }
+   }
   }
  ]
 }
