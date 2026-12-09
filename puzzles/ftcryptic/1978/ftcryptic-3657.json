@@ -15,8 +15,51 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "3-down": {
+    "answer": "RULER",
+    "sure": 98,
+    "flag": false
+   },
+   "5-across": {
+    "answer": "SCOTCH",
+    "sure": 99,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "TIRELESS",
+    "sure": 96,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "NURSE",
+    "sure": 98,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "SPAR",
+    "sure": 97,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "SOLVENT",
+    "sure": 99,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "LAYOFF",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +72,42 @@
    "clue": {
     "text": "Sign of snake seen on the Thames annually",
     "enumeration": "8"
+   },
+   "solution": "BOATRACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "seen on the Thames annually",
+      "at": 14,
+      "note": "describes a yearly sporting event on London's river"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "snake",
+       "at": 8,
+       "gives": "BOA",
+       "note": "a boa is a large constricting snake"
+      },
+      {
+       "words": "Sign",
+       "at": 0,
+       "gives": "TRACE",
+       "note": "a sign left behind is a trace"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Every year a snake is apparently spotted in London's river.",
+     "walkthrough": "The snake comes first, then its sign. The Thames event is the yearly rowing match between Oxford and Cambridge universities.",
+     "definitionFit": "Oxford and Cambridge rowing crews compete on London's river every spring."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sign"
+    }
    }
   },
   {
@@ -40,8 +119,43 @@
    },
    "length": 6,
    "clue": {
-    "text": "Happen to he tied in knots",
+    "text": "Happen to be tied in knots",
     "enumeration": "6"
+   },
+   "solution": "BETIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Happen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in knots",
+       "at": 18,
+       "note": "something in knots is tangled, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "be tied",
+       "at": 10,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone chances to be all tangled up.",
+     "walkthrough": "'Happen to be' reads as one phrase, but the definition stops after 'Happen'; 'in knots' scrambles BE TIED.",
+     "definitionFit": "An old word for befall, surviving in 'woe ... you'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "knots"
+    }
    }
   },
   {
@@ -55,6 +169,52 @@
    "clue": {
     "text": "Cut loose like a doctor with one foot",
     "enumeration": "6"
+   },
+   "solution": "ADRIFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cut loose",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 15
+      },
+      {
+       "words": "doctor",
+       "at": 17,
+       "gives": "DR",
+       "note": "DR is the written title of a doctor"
+      },
+      {
+       "words": "one",
+       "at": 29,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "foot",
+       "at": 33,
+       "gives": "FT",
+       "note": "FT is the abbreviation for the measure of length"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A one-legged medic breaks free.",
+     "walkthrough": "'Like' just compares the definition with what follows. The foot is a length of twelve inches.",
+     "definitionFit": "A boat cut from its moorings floats free."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "foot"
+    }
    }
   },
   {
@@ -68,6 +228,30 @@
    "clue": {
     "text": "Monarch who gives good measure",
     "enumeration": "5"
+   },
+   "solution": "RULER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Monarch",
+      "at": 0,
+      "meaning": "a king or queen governing a country"
+     },
+     {
+      "text": "who gives good measure",
+      "at": 8,
+      "meaning": "a straight-edged strip marked in inches"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Good measure' sounds like royal generosity, but the thing meant measures lengths. 'Who' keeps up the pretence of a person.",
+     "definitionFit": "A king or queen governs a country; a marked straight edge tells you an accurate length."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "measure"
+    }
    }
   },
   {
@@ -79,8 +263,48 @@
    },
    "length": 7,
    "clue": {
-    "text": "Ney that is right in sack",
+    "text": "Money that is right in sack",
     "enumeration": "7"
+   },
+   "solution": "CASHIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sack",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Money",
+       "at": 0,
+       "gives": "CASH",
+       "note": "cash is ready money"
+      },
+      {
+       "words": "that is",
+       "at": 6,
+       "gives": "IE",
+       "note": "i.e. is short for the Latin id est, that is"
+      },
+      {
+       "words": "right",
+       "at": 14,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Loot is sitting there in a bag.",
+     "walkthrough": "'Sack' looks like a bag of loot, but here it is a verb meaning to dismiss.",
+     "definitionFit": "To dismiss an officer from the army in disgrace."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sack"
+    }
    }
   },
   {
@@ -94,6 +318,28 @@
    "clue": {
     "text": "Quash for a drink",
     "enumeration": "6"
+   },
+   "solution": "SCOTCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quash",
+      "at": 0,
+      "meaning": "to put an end to, as with a rumour"
+     },
+     {
+      "text": "drink",
+      "at": 12,
+      "meaning": "a whisky from north of the border"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Quash' looks like the soft drink squash without its first letter, but it is simply a verb.",
+     "definitionFit": "To put paid to a rumour or plan, and also a whisky made in Scotland."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -113,6 +359,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "CHAINGANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Convicts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arrangement",
+       "at": 20,
+       "note": "an arrangement is a new ordering of the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a changing",
+       "at": 9,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plan that keeps shifting is finding people guilty.",
+     "walkthrough": "'Changing' looks like the anagram signal, but it is part of the fodder; 'arrangement' does the mixing of A CHANGING.",
+     "definitionFit": "Prisoners shackled together for outdoor labour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "changing"
+    }
    }
   },
   {
@@ -132,6 +413,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "TIGERNUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Food",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "feline",
+       "at": 9,
+       "gives": "TIGER",
+       "note": "a tiger is a big striped cat"
+      },
+      {
+       "words": "fool",
+       "at": 16,
+       "gives": "NUT",
+       "note": "a nut is a crazy or foolish person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something to eat for a silly cat.",
+     "walkthrough": "'Food for feline' suggests cat food, but the feline is a piece on its own.",
+     "definitionFit": "An edible tuber of a sedge, eaten as a sweet snack and used to make horchata."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "feline"
+    }
    }
   },
   {
@@ -145,6 +461,42 @@
    "clue": {
     "text": "Meet Arab people",
     "enumeration": "8"
+   },
+   "solution": "HORSEMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Meet",
+      "at": 0,
+      "note": "a noun here: a gathering of hunters, so the riders who make it up"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Arab",
+       "at": 5,
+       "gives": "HORSE",
+       "note": "an Arab is a breed of horse"
+      },
+      {
+       "words": "people",
+       "at": 10,
+       "gives": "MEN",
+       "note": "men can stand for people in general"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Get acquainted with some folk from the Middle East.",
+     "walkthrough": "'Meet' looks like a verb, but it is a British fox-hunting term for the assembly of riders before a hunt.",
+     "definitionFit": "A hunt's gathering is made up of riders in the saddle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Meet"
+    }
    }
   },
   {
@@ -156,8 +508,32 @@
    },
    "length": 8,
    "clue": {
-    "text": "Founding with energy but in for a rough ride.",
+    "text": "Bounding with energy but in for a rough ride.",
     "enumeration": "8"
+   },
+   "solution": "TIRELESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bounding with energy",
+      "at": 0,
+      "meaning": "never growing weary"
+     },
+     {
+      "text": "in for a rough ride",
+      "at": 25,
+      "meaning": "like a car with no rubber on its wheels"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second sense imagines a vehicle running on bare wheels, using the American spelling of 'tyre'.",
+     "definitionFit": "Someone who never flags has endless vigour; a car lacking rubber on its wheels would jolt badly."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ride"
+    }
    }
   },
   {
@@ -171,6 +547,11 @@
    "clue": {
     "text": "Fertilizing from garden",
     "enumeration": "6"
+   },
+   "solution": "DANGER",
+   "annotationWithheld": {
+    "why": "Held as 'Fertilizing from garden': the answer is an anagram of GARDEN, but the garbled 'Fertilizing' leaves no definition (perhaps 'Peril arising'), and there is no scan to read.",
+    "clue": "Fertilizing from garden"
    }
   },
   {
@@ -184,6 +565,40 @@
    "clue": {
     "text": "Instrument used in early recordings",
     "enumeration": "4"
+   },
+   "solution": "LYRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Instrument",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "used in",
+       "at": 11,
+       "note": "what is used in the words is found within them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "early recordings",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something musicians played on the first discs.",
+     "walkthrough": "The run crosses the join of the two words: earLY REcordings.",
+     "definitionFit": "A small harp-like thing played in ancient Greece."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "recordings"
+    }
    }
   },
   {
@@ -197,6 +612,11 @@
    "clue": {
     "text": "Instrument in class accepted by Girl",
     "enumeration": "9"
+   },
+   "solution": "DEFORMITY",
+   "annotationWithheld": {
+    "why": "Held as 'Instrument in class accepted by Girl': FORM inside DEITY needs something like 'Disfigurement' and 'God', so both the definition and the outer word are garbled, and there is no scan to read.",
+    "clue": "Instrument in class accepted by Girl"
    }
   },
   {
@@ -210,6 +630,28 @@
    "clue": {
     "text": "Bring up a shark",
     "enumeration": "5"
+   },
+   "solution": "NURSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bring up",
+      "at": 0,
+      "meaning": "to rear or tend a child"
+     },
+     {
+      "text": "shark",
+      "at": 11,
+      "meaning": "a slow bottom-dwelling fish of warm seas"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two senses simply sit side by side; the fish is a type often seen resting on reefs.",
+     "definitionFit": "To rear or suckle a child, and also the name of a sluggish reef-dwelling fish."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -223,6 +665,29 @@
    "clue": {
     "text": "Wood for box",
     "enumeration": "4"
+   },
+   "solution": "SPAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wood",
+      "at": 0,
+      "meaning": "a pole used in a ship's rigging"
+     },
+     {
+      "text": "box",
+      "at": 9,
+      "meaning": "to practise fighting with the fists"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Box' looks like a container, or the tree, but it is the fighting verb.",
+     "definitionFit": "A timber pole such as a mast, and also to fight in the ring for practice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "box"
+    }
    }
   },
   {
@@ -236,6 +701,41 @@
    "clue": {
     "text": "Weapon for fish workers",
     "enumeration": "9"
+   },
+   "solution": "PIKESTAFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weapon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fish",
+       "at": 11,
+       "gives": "PIKE",
+       "note": "a pike is a freshwater fish"
+      },
+      {
+       "words": "workers",
+       "at": 16,
+       "gives": "STAFF",
+       "note": "a company's workers are its staff"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Those who handle the catch are given something to fight with.",
+     "walkthrough": "'Fish workers' reads as people in the fish trade, but they are two separate pieces.",
+     "definitionFit": "The long wooden shaft of an infantryman's spear, or a spiked walking stick."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "workers"
+    }
    }
   },
   {
@@ -249,6 +749,40 @@
    "clue": {
     "text": "Time certain to produce a cancellation",
     "enumeration": "7"
+   },
+   "solution": "ERASURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cancellation",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Time",
+       "at": 0,
+       "gives": "ERA",
+       "note": "a long stretch of time is an era"
+      },
+      {
+       "words": "certain",
+       "at": 5,
+       "gives": "SURE",
+       "note": "someone certain is sure"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An hour fixed in advance is bound to cause something to be called off.",
+     "definitionFit": "Rubbing something out strikes it from the record, as scrapping it does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "certain"
+    }
    }
   },
   {
@@ -262,6 +796,44 @@
    "clue": {
     "text": "Eccentric sailor Norma left",
     "enumeration": "8"
+   },
+   "solution": "ABNORMAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eccentric",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "sailor",
+       "at": 10,
+       "gives": "AB",
+       "note": "AB is an able-bodied seaman"
+      },
+      {
+       "words": "Norma",
+       "at": 17
+      },
+      {
+       "words": "left",
+       "at": 23,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Norma walked out on an oddball seaman.",
+     "walkthrough": "'Left' looks like a verb for walking out, but it is the direction.",
+     "definitionFit": "Something eccentric departs from the usual pattern."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -281,6 +853,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "FEASTDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "holiday time",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may be",
+       "at": 11,
+       "note": "what may be is only a possibility, so the letters can take another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Daft as ye",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You can be as silly as you like on your break.",
+     "walkthrough": "'Daft' looks like the anagram signal, but it is fodder; 'may be' scrambles DAFT AS YE.",
+     "definitionFit": "A religious festival, such as a saint's, kept free of work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Daft"
+    }
    }
   },
   {
@@ -292,8 +899,54 @@
    },
    "length": 7,
    "clue": {
-    "text": "Wave seen right inside a large class vessel",
+    "text": "Wave seen right inside a large glass vessel",
     "enumeration": "7"
+   },
+   "solution": "BREAKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wave",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "seen",
+       "at": 5,
+       "note": "being seen somewhere tells you a piece appears in a given place"
+      },
+      {
+       "text": "inside",
+       "at": 16,
+       "note": "one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a large glass vessel",
+       "at": 23,
+       "gives": "BEAKER",
+       "note": "a beaker is a big drinking or laboratory glass"
+      },
+      {
+       "words": "right",
+       "at": 10,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Water swells within a big glass container.",
+     "walkthrough": "'Right' looks like an adverb strengthening 'inside', but it supplies R.",
+     "definitionFit": "A roller that crashes into foam on the shore."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -307,6 +960,41 @@
    "clue": {
     "text": "Scrap with Oriental in storm",
     "enumeration": "4"
+   },
+   "solution": "RAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "storm",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Scrap",
+       "at": 0,
+       "gives": "RAG",
+       "note": "a scrap of cloth is a rag"
+      },
+      {
+       "words": "Oriental",
+       "at": 11,
+       "gives": "E",
+       "note": "Oriental means eastern, abbreviated to E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fight with someone from the East breaks out in bad weather.",
+     "walkthrough": "'Scrap' looks like a fight, but it is a piece of cloth.",
+     "definitionFit": "Either word, as a verb, means to be violently angry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Scrap"
+    }
    }
   },
   {
@@ -320,6 +1008,51 @@
    "clue": {
     "text": "Gas turned to zero for a pudding",
     "enumeration": "4"
+   },
+   "solution": "SAGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pudding",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned",
+         "at": 4,
+         "note": "something turned faces the other way, so it is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Gas",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "zero",
+       "at": 14,
+       "gives": "O",
+       "note": "the figure nought looks like the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The cook switches off the stove to make a dessert.",
+     "walkthrough": "'Turned to zero' reads as one action on a cooker; 'turned' reverses GAS to SAG, and 'zero' adds O.",
+     "definitionFit": "A starch from palm trees, boiled with milk as an old-fashioned British school dessert."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turned"
+    }
    }
   },
   {
@@ -333,6 +1066,28 @@
    "clue": {
     "text": "Having money for dry-cleaning fluid",
     "enumeration": "7"
+   },
+   "solution": "SOLVENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having money",
+      "at": 0,
+      "meaning": "able to pay all one's debts"
+     },
+     {
+      "text": "dry-cleaning fluid",
+      "at": 17,
+      "meaning": "a liquid that dissolves grease"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue reads as having the price of a cleaning product, but the two halves are separate meanings.",
+     "definitionFit": "Able to pay one's debts, and also a chemical that dissolves stains."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -346,6 +1101,48 @@
    "clue": {
     "text": "Cut the grass around pub and fish",
     "enumeration": "6"
+   },
+   "solution": "MINNOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fish",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 14,
+       "note": "one piece goes on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cut the grass",
+       "at": 0,
+       "gives": "MOW",
+       "note": "to mow is to cut the grass"
+      },
+      {
+       "words": "pub",
+       "at": 21,
+       "gives": "INN",
+       "note": "an inn is a pub"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A day of mowing the lawn at the local, then angling.",
+     "walkthrough": "'Fish' looks like a verb, a second leisure activity, but it is a noun. 'Around' wraps MOW about INN.",
+     "definitionFit": "A tiny freshwater swimmer of the carp family."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fish"
+    }
    }
   },
   {
@@ -359,6 +1156,41 @@
    "clue": {
     "text": "Gamble and beam but be treacherous",
     "enumeration": "6"
+   },
+   "solution": "BETRAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "be treacherous",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Gamble",
+       "at": 0,
+       "gives": "BET",
+       "note": "to bet is to gamble"
+      },
+      {
+       "words": "beam",
+       "at": 11,
+       "gives": "RAY",
+       "note": "a ray is a beam of light"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Place a wager with a smile, while planning a double-cross.",
+     "walkthrough": "'Beam' looks like a broad smile, but it is a shaft of light.",
+     "definitionFit": "To break faith with someone who trusts you."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "beam"
+    }
    }
   },
   {
@@ -372,6 +1204,46 @@
    "clue": {
     "text": "Where there's water to drink or duck a little sister",
     "enumeration": "5"
+   },
+   "solution": "OASIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where there's water to drink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "duck",
+       "at": 32,
+       "gives": "O",
+       "note": "a duck is a batsman's score of nought in cricket, written O"
+      },
+      {
+       "words": "a",
+       "at": 37
+      },
+      {
+       "words": "little sister",
+       "at": 39,
+       "gives": "SIS",
+       "note": "a short form of sister is sis"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At the pool you may take a drink or push your young sibling under.",
+     "walkthrough": "'Duck' looks like a verb for pushing someone underwater; it is cricket's word for a score of nothing. 'Little' means the word is shortened.",
+     "definitionFit": "A fertile spot in the desert around a spring or well."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "duck"
+    }
    }
   },
   {
@@ -383,8 +1255,61 @@
    },
    "length": 9,
    "clue": {
-    "text": "Vehicle seen in storm needing cover",
+    "text": "Vehicle is seen in storm needing cover",
     "enumeration": "9"
+   },
+   "solution": "GALVANISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cover",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "seen in",
+       "at": 11,
+       "note": "being seen in a place means standing within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "storm",
+       "at": 19,
+       "gives": "GALE",
+       "note": "a gale is a violent wind"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Vehicle",
+         "at": 0,
+         "gives": "VAN",
+         "note": "a van is a delivery vehicle"
+        },
+        {
+         "words": "is",
+         "at": 8,
+         "gives": "IS",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A car caught in bad weather could do with shelter.",
+     "walkthrough": "'Cover' looks like shelter from the weather, but it is a verb. 'Seen in' places VAN and IS within GALE.",
+     "definitionFit": "To coat metal with a layer of zinc."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cover"
+    }
    }
   },
   {
@@ -398,6 +1323,47 @@
    "clue": {
     "text": "Question East and West obliquely",
     "enumeration": "5"
+   },
+   "solution": "ASKEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "obliquely",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Question",
+       "at": 0,
+       "gives": "ASK",
+       "note": "to question someone is to ask"
+      },
+      {
+       "words": "East",
+       "at": 9,
+       "gives": "E",
+       "note": "E is the compass abbreviation for East"
+      },
+      {
+       "words": "West",
+       "at": 18,
+       "gives": "W",
+       "note": "W is the compass abbreviation for West"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Interrogate both superpower blocs in a roundabout way.",
+     "walkthrough": "'East and West' suggests Cold War blocs or bridge players; only their compass letters count.",
+     "definitionFit": "Both can be adverbs meaning at a slant, not straight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Question"
+    }
    }
   },
   {
@@ -417,6 +1383,53 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "MADCAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hot-headed person",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returns",
+         "at": 7,
+         "note": "coming back means the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Mother",
+         "at": 0,
+         "gives": "DAM",
+         "note": "a dam is an animal's mother"
+        }
+       ]
+      },
+      {
+       "words": "to get the better of",
+       "at": 15,
+       "gives": "CAP",
+       "note": "to cap something is to outdo it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mum comes home to deal with someone bad-tempered.",
+     "walkthrough": "'Mother' tempts you to MA, but 'returns' turns DAM into MAD.",
+     "definitionFit": "A reckless, impulsive sort who acts without thinking."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "returns"
+    }
    }
   },
   {
@@ -430,6 +1443,11 @@
    "clue": {
     "text": "Park a thoroughfare to get a free trip",
     "enumeration": "8"
+   },
+   "solution": "RECKONER",
+   "annotationWithheld": {
+    "why": "Held as 'Park a thoroughfare to get a free trip', a misread copy of the clue for 30 across (STOW + A + WAY); this light's own clue is missing.",
+    "clue": "Park a thoroughfare to get a free trip"
    }
   },
   {
@@ -449,6 +1467,29 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "LAYOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stopping work",
+      "at": 0,
+      "meaning": "a spell when staff are sent home"
+     },
+     {
+      "text": "hedge",
+      "at": 17,
+      "meaning": "a bookmaker's way of spreading a risk by betting elsewhere"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Hedge' looks like a job for the gardener, but it is the betting verb.",
+     "definitionFit": "A suspension of employment; as a verb, what bookmakers do when passing part of a risky bet to others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hedge"
+    }
    }
   },
   {
@@ -462,6 +1503,46 @@
    "clue": {
     "text": "Pack a thoroughfare to get a free trip",
     "enumeration": "8"
+   },
+   "solution": "STOWAWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to get a free trip",
+      "at": 20,
+      "note": "the definition is loose: it gives the aim of the person meant, not the person"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Pack",
+       "at": 0,
+       "gives": "STOW",
+       "note": "to stow luggage is to pack it"
+      },
+      {
+       "words": "a",
+       "at": 5
+      },
+      {
+       "words": "thoroughfare",
+       "at": 7,
+       "gives": "WAY",
+       "note": "a way is a road or thoroughfare"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fill up the road and you will win a holiday.",
+     "walkthrough": "The definition states the purpose of the person rather than naming one: someone out to travel without paying.",
+     "definitionFit": "Someone hiding aboard a ship or plane travels without paying a fare."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pack"
+    }
    }
   }
  ]
