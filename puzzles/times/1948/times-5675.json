@@ -15,8 +15,63 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "34 entries, 62 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
+  "printed": {
+   "1-across": "THIEVES",
+   "1-down": "TORTOISE",
+   "2-down": "IDA",
+   "3-down": "VIENNA",
+   "4-down": "SETON",
+   "5-across": "REXINE",
+   "5-down": "REDLETTER",
+   "6-down": "XENOPHON",
+   "8-across": "EVE",
+   "9-down": "SCENE",
+   "10-across": "REAGENT",
+   "11-across": "DYNAMIC",
+   "12-across": "ORDINANCE",
+   "13-down": "DOUBLEDUMMY",
+   "14-across": "PREEN",
+   "15-across": "SOUL",
+   "16-across": "CARTHORSE",
+   "17-down": "ALERTNESS",
+   "18-down": "RETAINED",
+   "19-down": "ANCHISES",
+   "20-across": "BLUEBEARD",
+   "21-across": "EVEN",
+   "25-across": "TEREBINTH",
+   "26-down": "RACES",
+   "27-across": "ROMANCE",
+   "28-across": "CLEAVES",
+   "29-down": "VIE",
+   "30-across": "SEE",
+   "31-across": "HYADES",
+   "32-across": "SETTEES"
+  },
+  "looked": {
+   "7-down": {
+    "answer": "NUMBERSEVEN",
+    "sure": 93,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "SHORT",
+    "sure": 99,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "OBTEST",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -27,10 +82,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "This includes",
+    "text": "This includes 8",
     "enumeration": "7"
    },
-   "solution": "THIEVES"
+   "solution": "THIEVES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 5,
+       "note": "what includes something has it within, so one piece wraps round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "This",
+       "at": 0
+      },
+      {
+       "words": "8",
+       "at": 14,
+       "gives": "EVE",
+       "note": "8 is a cross-reference to the answer at 8 across, EVE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A list that takes in an item numbered eight.",
+     "walkthrough": "The number points to another answer in the grid; the clue has no definition, only wordplay, as was allowed in old puzzles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "8"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +132,55 @@
     "text": "To a Frenchman, this creature might suggest the wrong department",
     "enumeration": "8"
    },
-   "solution": "TORTOISE"
+   "solution": "TORTOISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To a Frenchman, this creature might suggest the wrong department",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "To a Frenchman",
+       "at": 0,
+       "note": "a French reader is imagined, so the words are to be understood in French"
+      },
+      {
+       "text": "this creature might suggest",
+       "at": 16,
+       "note": "the animal's name brings the pieces to mind when they stand together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the wrong",
+       "at": 44,
+       "gives": "TORT",
+       "note": "a wrong in French is 'tort'"
+      },
+      {
+       "words": "department",
+       "at": 54,
+       "gives": "OISE",
+       "note": "the Oise is a department of northern France, a French county"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A French official meets an animal that reminds them of being sent to the wrong office.",
+     "walkthrough": "The department is a French administrative area, not an office. 'To a Frenchman' says to read the animal's name as French words; the creature itself is left for the solver to name.",
+     "definitionFit": "A tortoise is a shelled animal whose name splits into French words for a wrong and a department."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "department"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +194,34 @@
     "text": "Only some of the candidates",
     "enumeration": "3"
    },
-   "solution": "IDA"
+   "solution": "IDA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Only some of",
+       "at": 0,
+       "note": "only some of the letters are wanted, a run taken from within"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the candidates",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Not everyone standing for election or sitting the exam.",
+     "walkthrough": "There is no definition: the name simply sits inside 'candidates'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "some"
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +235,28 @@
     "text": "Coup in bridge, gambit in chess",
     "enumeration": "6"
    },
-   "solution": "VIENNA"
+   "solution": "VIENNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coup in bridge",
+      "at": 0,
+      "meaning": "a named stroke in the card game: leading out an ace to strand a winner and squeeze an opponent"
+     },
+     {
+      "text": "gambit in chess",
+      "at": 16,
+      "meaning": "a named opening in which White brings out the queen's knight and then offers a pawn"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Both games name a move after the same European capital.",
+     "definitionFit": "The Vienna Coup is a bridge unblocking play that prepares a squeeze, and the Vienna Gambit is a chess opening."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -86,7 +270,43 @@
     "text": "Made up by commentators, down by surgeons",
     "enumeration": "5"
    },
-   "solution": "SETON"
+   "solution": "SETON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "down by surgeons",
+      "at": 25,
+      "note": "'made' carries over: read downwards, it is a thing surgeons make"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Made up",
+       "at": 0,
+       "note": "in a down entry, up means written from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "by commentators",
+       "at": 8,
+       "gives": "NOTES",
+       "note": "commentators on a text supply NOTES"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Commentators invent something and doctors belittle it.",
+     "walkthrough": "'Made up' says to read NOTES upwards in the grid; read down, the entry is an old surgical device.",
+     "definitionFit": "A seton is a thread passed under the skin by a doctor to keep a wound draining."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 5,
@@ -100,7 +320,34 @@
     "text": "Material refutation of those who say there's nothing like leather",
     "enumeration": "6"
    },
-   "solution": "REXINE"
+   "solution": "REXINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Material refutation of those who say there's nothing like leather",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Material refutation of those who say there's nothing like leather",
+       "at": 0,
+       "note": "'material' means cloth as well as important: a fabric made to resemble hide proves the proverb wrong"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'There's nothing like leather' is an old saying praising leather. Here 'like' means resembling, and the refutation is itself a material: a British trade name for imitation leather.",
+     "definitionFit": "Rexine was a coated cloth sold as imitation hide for seats and bookbinding, so something like leather does exist."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Material"
+    }
+   }
   },
   {
    "number": 5,
@@ -120,7 +367,34 @@
      }
     ]
    },
-   "solution": "REDLETTER"
+   "solution": "REDLETTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Call it a day and think yourself lucky",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Call it a day and think yourself lucky",
+       "at": 0,
+       "note": "'call it a day' is not to stop work: put the word 'day' after the phrase wanted and you have a happy date"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Call it a day' normally means stop working; here it tells you to add 'day' and get a fortunate occasion.",
+     "definitionFit": "A red-letter day is a memorable, happy one, from saints' days printed in that colour in calendars."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Call"
+    }
+   }
   },
   {
    "number": 6,
@@ -134,7 +408,34 @@
     "text": "He made history",
     "enumeration": "8"
    },
-   "solution": "XENOPHON"
+   "solution": "XENOPHON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He made history",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He made history",
+       "at": 0,
+       "note": "'made history' usually means did famous deeds; here he also composed it, as an author"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The man made history in both senses: he led soldiers home from Persia and then wrote about it.",
+     "definitionFit": "Xenophon was the Greek soldier who wrote the Anabasis and the Hellenica, works recording his own times."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "made"
+    }
+   }
   },
   {
    "number": 7,
@@ -147,6 +448,34 @@
    "clue": {
     "text": "Just that",
     "enumeration": "11"
+   },
+   "solution": "NUMBERSEVEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just that",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Just that",
+       "at": 0,
+       "note": "'that' points at the clue's own label: look at the figure printed beside these words"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue says nothing about the world; it points at itself, and the entry is simply how the clue is labelled.",
+     "definitionFit": "The clue stands at 7 down, so number seven is exactly what it is."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "that"
+    }
    }
   },
   {
@@ -161,7 +490,39 @@
     "text": "Restless peak",
     "enumeration": "3"
    },
-   "solution": "EVE"
+   "solution": "EVE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Restless",
+       "at": 0,
+       "note": "read it as 'rest-less': the four letters of 'rest' are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "peak",
+       "at": 9,
+       "gives": "EVEREST",
+       "note": "the peak is EVEREST, the world's highest mountain"
+      },
+      {
+       "gives": "REST"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Restless' looks like fidgety but means without REST. There is no definition; the wordplay is the whole clue."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Restless"
+    }
+   }
   },
   {
    "number": 9,
@@ -175,7 +536,32 @@
     "text": "Allowing him a breath, a little — To monarchize\" (Richard II)",
     "enumeration": "5"
    },
-   "solution": "SCENE"
+   "solution": "SCENE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Allowing him a breath, a little — To monarchize\" (Richard II)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Allowing him a breath, a little — To monarchize\" (Richard II)",
+       "at": 0,
+       "note": "a Shakespeare quotation with one word missing, where Death lets a king play his part briefly"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The dash marks the missing word in King Richard's speech about the death of kings; the theatre supplies it.",
+     "definitionFit": "In Shakespeare's speech Death allows the king 'a breath, a little scene, to monarchize', a short part on stage."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -189,7 +575,33 @@
     "text": "Its function is detection",
     "enumeration": "7"
    },
-   "solution": "REAGENT"
+   "solution": "REAGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its function is detection",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its function is detection",
+       "at": 0,
+       "note": "'detection' suggests police work, but this is the chemist's kind, showing that a substance is present"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The wording hints at a detective; 'Its' says a thing is wanted, and the detecting is done in a laboratory.",
+     "definitionFit": "In chemistry a reagent is a substance added to test for the presence of another by the reaction it causes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "detection"
+    }
+   }
   },
   {
    "number": 11,
@@ -203,7 +615,54 @@
     "text": "A considerable number get into New Scotland Yard the back way",
     "enumeration": "7"
    },
-   "solution": "DYNAMIC"
+   "solution": "DYNAMIC",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "the back way",
+       "at": 49,
+       "note": "going the back way means everything is read from the far end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "get into",
+         "at": 22,
+         "note": "to get into a place is to go inside it, so one piece enters another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "New Scotland Yard",
+         "at": 31,
+         "gives": "CID",
+         "note": "New Scotland Yard is the London police headquarters, home of the CID, the Criminal Investigation Department"
+        },
+        {
+         "words": "A considerable number",
+         "at": 0,
+         "gives": "MANY",
+         "note": "a considerable number of things is MANY of them"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crowd of people sneak into the London police headquarters by the rear entrance.",
+     "walkthrough": "A burglary at police headquarters: 'get into' is the container and 'the back way' turns the whole result, CIMANYD, round. The clue has no definition, as old puzzles allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 12,
@@ -217,7 +676,33 @@
     "text": "It has the force of law",
     "enumeration": "9"
    },
-   "solution": "ORDINANCE"
+   "solution": "ORDINANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It has the force of law",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It has the force of law",
+       "at": 0,
+       "note": "'force of law' hints at the police, but it is an authoritative rule that people must obey"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Force of law' may suggest policemen; it simply means legally binding.",
+     "definitionFit": "An ordinance is a decree or regulation issued by an authority, legally binding on those under it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "force"
+    }
+   }
   },
   {
    "number": 13,
@@ -237,7 +722,34 @@
      }
     ]
    },
-   "solution": "DOUBLEDUMMY"
+   "solution": "DOUBLEDUMMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Two can play at that game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Two can play at that game",
+       "at": 0,
+       "note": "usually a threat of revenge; taken literally, it is a card game that needs only a pair of players"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The saying normally threatens retaliation; here it is a literal description of a form of whist or bridge.",
+     "definitionFit": "Double dummy is whist or bridge for a pair of players, each also playing an exposed hand."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "game"
+    }
+   }
   },
   {
    "number": 14,
@@ -251,7 +763,34 @@
     "text": "Trim with a bill",
     "enumeration": "5"
    },
-   "solution": "PREEN"
+   "solution": "PREEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trim with a bill",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Trim with a bill",
+       "at": 0,
+       "note": "the bill is a bird's beak, not a tradesman's account, and the trimming is of feathers"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Bill' suggests what a barber or dressmaker charges; it is the beak that does the trimming.",
+     "definitionFit": "Birds preen by tidying their feathers with the beak."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bill"
+    }
+   }
   },
   {
    "number": 15,
@@ -265,7 +804,32 @@
     "text": "Of which Malvolio said he thought nobly",
     "enumeration": "4"
    },
-   "solution": "SOUL"
+   "solution": "SOUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Of which Malvolio said he thought nobly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Of which Malvolio said he thought nobly",
+       "at": 0,
+       "note": "a literary reference: Malvolio is the steward in Shakespeare's Twelfth Night, questioned about Pythagoras"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A quotation to recall, from Act 4 of Twelfth Night, where the imprisoned Malvolio is tested on whether our grandam might inhabit a bird.",
+     "definitionFit": "Malvolio's line in Twelfth Night is 'I think nobly of the soul, and no way approve his opinion'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -279,7 +843,43 @@
     "text": "A short race would be enough for him",
     "enumeration": "9"
    },
-   "solution": "CARTHORSE"
+   "solution": "CARTHORSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A short race would be enough for him",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "would be enough for him",
+       "at": 13,
+       "note": "these words say the letters suffice to make up the animal, so they are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "short race",
+       "at": 2,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A competitor with little stamina would be content with a sprint.",
+     "walkthrough": "'would be enough for him' says the letters of SHORT RACE are all that is needed to make him; the whole clue also describes a heavy animal no good at running far.",
+     "definitionFit": "A carthorse is a heavy draught animal bred for pulling, so a brief run is as much as it could manage."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "enough"
+    }
+   }
   },
   {
    "number": 17,
@@ -293,7 +893,34 @@
     "text": "Prime essential for a good watch",
     "enumeration": "9"
    },
-   "solution": "ALERTNESS"
+   "solution": "ALERTNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prime essential for a good watch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Prime essential for a good watch",
+       "at": 0,
+       "note": "the watch is not a timepiece but a spell of guard duty or a lookout at sea"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Watch' suggests a timepiece and its works; it is the sentry's kind of watch.",
+     "definitionFit": "A person keeping guard needs alertness, staying wide awake and vigilant, above all."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "watch"
+    }
+   }
   },
   {
    "number": 18,
@@ -307,7 +934,41 @@
     "text": "Enter 2, in a roundabout sort of way",
     "enumeration": "8"
    },
-   "solution": "RETAINED"
+   "solution": "RETAINED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in a roundabout sort of way",
+       "at": 9,
+       "note": "a roundabout way is indirect and winding, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Enter",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "2",
+       "at": 6,
+       "gives": "IDA",
+       "note": "2 is a cross-reference to the answer at 2 down, IDA"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people come in by an indirect route.",
+     "walkthrough": "'in a roundabout sort of way' rearranges ENTER and IDA together. The clue has no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "2"
+    }
+   }
   },
   {
    "number": 19,
@@ -321,7 +982,34 @@
     "text": "He was shouldered out of Troy by his son",
     "enumeration": "8"
    },
-   "solution": "ANCHISES"
+   "solution": "ANCHISES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He was shouldered out of Troy by his son",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He was shouldered out of Troy by his son",
+       "at": 0,
+       "note": "'shouldered out' sounds like being pushed aside; here a father was carried on his son's shoulders"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Shouldered out' suggests a rude shove; the son was a devoted one, Aeneas, rescuing his father from the burning city.",
+     "definitionFit": "In Virgil's Aeneid, Aeneas carries his aged father Anchises on his back from the burning city."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shouldered"
+    }
+   }
   },
   {
    "number": 20,
@@ -335,7 +1023,33 @@
     "text": "Sister Anne's brother-in-law",
     "enumeration": "9"
    },
-   "solution": "BLUEBEARD"
+   "solution": "BLUEBEARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sister Anne's brother-in-law",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sister Anne's brother-in-law",
+       "at": 0,
+       "note": "'Sister Anne' sounds like a nun or nurse, but she is the heroine's sibling in a Perrault fairy tale"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In Charles Perrault's tale the threatened wife calls 'Sister Anne, do you see anyone coming?'; Anne's sister is married to the murderer.",
+     "definitionFit": "Anne is the sister of the last wife of Bluebeard, the wife-killer of the fairy tale, making him Anne's relative by marriage."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Sister"
+    }
+   }
   },
   {
    "number": 21,
@@ -349,7 +1063,33 @@
     "text": "Like a sad votarist in palmer's weed\"",
     "enumeration": "4"
    },
-   "solution": "EVEN"
+   "solution": "EVEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like a sad votarist in palmer's weed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like a sad votarist in palmer's weed",
+       "at": 0,
+       "note": "a line of Milton's Comus, comparing a time of day to a pilgrim ('palmer') in a pilgrim's clothes ('weed')"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A quotation to complete: what Milton's Comus calls 'gray-hooded' is likened to a votarist, someone bound by a religious vow.",
+     "definitionFit": "Milton's Comus has 'the gray-hooded Even, like a sad votarist in palmer's weed'; the word is poetic for evening."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "weed"
+    }
+   }
   },
   {
    "number": 22,
@@ -362,6 +1102,32 @@
    "clue": {
     "text": "Man's life has been described as nasty, brutish, and this",
     "enumeration": "5"
+   },
+   "solution": "SHORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Man's life has been described as nasty, brutish, and this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Man's life has been described as nasty, brutish, and this",
+       "at": 0,
+       "note": "a famous remark by the philosopher Thomas Hobbes, to be finished with its last word"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A quotation to complete, from Hobbes's Leviathan of 1651.",
+     "definitionFit": "Hobbes called life in a state of nature 'solitary, poor, nasty, brutish, and short'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -375,6 +1141,32 @@
    "clue": {
     "text": "Call to witness",
     "enumeration": "6"
+   },
+   "solution": "OBTEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Call to witness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Call to witness",
+       "at": 0,
+       "note": "a plain description of a rare verb, from the Latin for bearing testimony"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Call' is a verb here, and the clue is a straight dictionary description of an uncommon word.",
+     "definitionFit": "To obtest, from Latin testis, is an archaic verb for invoking someone, often heaven, to give testimony."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -388,6 +1180,11 @@
    "clue": {
     "text": "Hardy monster",
     "enumeration": "5"
+   },
+   "solution": "HYDRA",
+   "annotationWithheld": {
+    "why": "Hardy monster: HYDRA is an anagram of HARDY defined by 'monster', but the clue as held has no word signalling the anagram.",
+    "clue": "Hardy monster"
    }
   },
   {
@@ -402,7 +1199,11 @@
     "text": "Viii B, source of turpentine",
     "enumeration": "9"
    },
-   "solution": "TEREBINTH"
+   "solution": "TEREBINTH",
+   "annotationWithheld": {
+    "why": "Viii B, source of turpentine: probably printed 'XIII B', an anagram of THIRTEEN B, but no word signals the anagram, so a word may be missing.",
+    "clue": "Viii B, source of turpentine"
+   }
   },
   {
    "number": 26,
@@ -416,7 +1217,51 @@
     "text": "Possible make-up of a godless 16",
     "enumeration": "5"
    },
-   "solution": "RACES"
+   "solution": "RACES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Possible make-up of",
+       "at": 0,
+       "note": "a possible make-up is one way the letters could be put together"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "a godless",
+         "at": 20,
+         "note": "'godless' means with a god taken away, here the Norse thunder god"
+        }
+       ],
+       "parts": [
+        {
+         "words": "16",
+         "at": 30,
+         "gives": "CARTHORSE",
+         "note": "16 is a cross-reference to the answer at 16 across, CARTHORSE"
+        },
+        {
+         "gives": "THOR"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Perhaps how a group of sixteen unbelievers is composed, or a teenager's cosmetics.",
+     "walkthrough": "'a godless' removes THOR, leaving CARSE, and 'Possible make-up of' rearranges that. The clue has no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "make-up"
+    }
+   }
   },
   {
    "number": 27,
@@ -430,7 +1275,11 @@
     "text": "Draw the long bow, per",
     "enumeration": "7"
    },
-   "solution": "ROMANCE"
+   "solution": "ROMANCE",
+   "annotationWithheld": {
+    "why": "Draw the long bow, per: the clue is cut short after 'per' (probably 'perhaps'), and no scan gives the rest.",
+    "clue": "Draw the long bow, per"
+   }
   },
   {
    "number": 28,
@@ -444,7 +1293,35 @@
     "text": "Just a hundred pages",
     "enumeration": "7"
    },
-   "solution": "CLEAVES"
+   "solution": "CLEAVES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Just a hundred",
+       "at": 0,
+       "gives": "C",
+       "note": "a hundred is C in Roman numerals"
+      },
+      {
+       "words": "pages",
+       "at": 15,
+       "gives": "LEAVES",
+       "note": "the sheets of a book are its LEAVES"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A book that is exactly a hundred pages long.",
+     "walkthrough": "The clue has no definition: the wordplay is all there is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hundred"
+    }
+   }
   },
   {
    "number": 29,
@@ -458,7 +1335,36 @@
     "text": "One half of 3",
     "enumeration": "3"
    },
-   "solution": "VIE"
+   "solution": "VIE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "One half of",
+       "at": 0,
+       "note": "only half of the letters are kept, the opening half"
+      }
+     ],
+     "parts": [
+      {
+       "words": "3",
+       "at": 12,
+       "gives": "VIENNA",
+       "note": "3 is a cross-reference to the answer at 3 down, VIENNA"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sum in arithmetic that ought to give one and a half.",
+     "walkthrough": "The figure is another answer in the grid, not a quantity. The clue has no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "3"
+    }
+   }
   },
   {
    "number": 30,
@@ -472,7 +1378,51 @@
     "text": "Part of 32 reversed",
     "enumeration": "3"
    },
-   "solution": "SEE"
+   "solution": "SEE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "reversed",
+       "at": 11,
+       "note": "reversed means the letters run in the opposite direction"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Part of",
+         "at": 0,
+         "note": "only a part is wanted, so the rest of the letters are dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "32",
+         "at": 8,
+         "gives": "SETTEES",
+         "note": "32 is a cross-reference to the answer at 32 across, SETTEES"
+        },
+        {
+         "gives": "SETT"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something to do with the number thirty-two turned about.",
+     "walkthrough": "'Part of' keeps just EES, the end of the answer at 32, and 'reversed' turns it round. The clue has no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "32"
+    }
+   }
   },
   {
    "number": 31,
@@ -486,7 +1436,11 @@
     "text": "The stars that bring the from",
     "enumeration": "6"
    },
-   "solution": "HYADES"
+   "solution": "HYADES",
+   "annotationWithheld": {
+    "why": "The stars that bring the from: words are missing after 'the' (the Hyades were said to bring rain), and no scan gives them.",
+    "clue": "The stars that bring the from"
+   }
   },
   {
    "number": 32,
@@ -500,7 +1454,35 @@
     "text": "Place a river in the north of England",
     "enumeration": "7"
    },
-   "solution": "SETTEES"
+   "solution": "SETTEES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Place",
+       "at": 0,
+       "gives": "SET",
+       "note": "to place something is to SET it"
+      },
+      {
+       "words": "a river in the north of England",
+       "at": 6,
+       "gives": "TEES",
+       "note": "the TEES flows through north-east England to the sea near Middlesbrough"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Put a northern English river on the map.",
+     "walkthrough": "The clue has no definition: the two pieces are all there is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Place"
+    }
+   }
   }
  ]
 }
