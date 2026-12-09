@@ -168,6 +168,46 @@ def cut_edge(img, words, box):
     return None
 
 
+#: A numbered clue's first line as a box reads ("20 Botch", "4Hotelier", "14Him").
+CLUE_START = re.compile(r"\s*\d{1,2}\.?\s*[\"'“‘]?[A-Z][a-z]")
+
+
+def clipped_edge(img, words, box):
+    """The x of the gutter where the clue column(s) a window `box` (x0, top, x1, bottom) clips at its right edge end, or
+    None when its edge clips none: CUT or more of `words` (one reading's (x0, y0, x1, y1, text) boxes, page pixels)
+    open a numbered clue (CLUE_START), start left of x1 and end at it (within EDGE), so the clue lines run on past the
+    window. The gutter is the middle of the first run of MIN_WIDTH or more clear pixel columns (ink under CLEAR) right
+    of x1, over the rows the clipped lines span, to the next print or rule; the search reaches at most the window's own
+    width (a clue column is no wider than the window that holds its neighbour). cut_edge's CUT_REACH (0.15 of the
+    width) is the right window's slack; a window under a grid narrower than its clue columns (TLS 2001-06-15, No 414:
+    grid x 215-935, window to 965, the down column to 1360) is clipped by half its width, every down line lost its end
+    and its count, and the page filed so."""
+    import numpy as np
+    x0, top, x1, bottom = (int(v) for v in box)
+    cut = [w for w in words if w[2] >= x1 - EDGE and w[0] < x1 - EDGE and CLUE_START.match(str(w[4]))]
+    if len(cut) < CUT:
+        return None
+    lo, hi = int(min(w[1] for w in cut)), int(max(w[3] for w in cut))
+    end = min(img.width, x1 + (x1 - x0))
+    if end - x1 < MIN_WIDTH or hi <= lo:
+        return None
+    share = (np.asarray(img.crop((x1, lo, end, hi)).convert("L")) < 128).mean(axis=0)
+    clear = share < CLEAR
+    i = 0
+    while i < len(clear):
+        if not clear[i]:
+            i += 1
+            continue
+        j = i
+        while j < len(clear) and clear[j]:
+            j += 1
+        if j - i >= MIN_WIDTH:
+            k = next((k for k in range(j, len(share)) if share[k] >= INK), j)
+            return x1 + (i + k) // 2
+        i = j
+    return None
+
+
 #: A cut line is at least this many line heights wide (median): the cut boxes of 1947's prize list stand 9-11, the
 #: slivers of a column's first letters 0.5-3.7.
 LINE_WIDTHS = 5
