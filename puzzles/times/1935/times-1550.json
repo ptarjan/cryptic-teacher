@@ -15,11 +15,50 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published",
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 52 crossings, 0 conflicts, agrees with the 31 answers the paper printed",
+  "printed": {
+   "1-across": "SEPTUAGINT",
+   "1-down": "SAYS",
+   "2-down": "PARA",
+   "3-down": "UPON",
+   "4-down": "GHOST",
+   "5-down": "NEGLIGENT",
+   "6-across": "ACRE",
+   "7-down": "CALUMNIATE",
+   "8-down": "EVANGELIST",
+   "9-across": "YARBOROUGH",
+   "11-across": "STRIP",
+   "12-across": "SMUG",
+   "13-down": "PASTEBOARD",
+   "14-down": "DUNDERHEAD",
+   "15-down": "UVULA",
+   "16-down": "DOGMA",
+   "17-across": "AQUAVITAE",
+   "18-down": "TWINSCREW",
+   "19-across": "ORIEL",
+   "20-across": "TIDAL",
+   "21-across": "INTIMATES",
+   "22-across": "BORE",
+   "23-across": "ASPIC",
+   "24-down": "IDEAL",
+   "25-down": "SOSO",
+   "26-down": "STAG",
+   "27-down": "CRAN",
+   "28-across": "AMEN",
+   "29-across": "FREEBOOTER",
+   "30-across": "DUDE",
+   "31-across": "SWELLORGAN"
+  },
   "hand": {
    "11-across": "2026-12-07"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -33,7 +72,33 @@
     "text": "It's a pet gnu (anag.)",
     "enumeration": "10"
    },
-   "solution": "SEPTUAGINT"
+   "solution": "SEPTUAGINT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 16,
+       "note": "the printed label is short for anagram, so the letters are to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It's a pet gnu",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue gives only letters and the label 'anag.', with no definition. They make the name of the ancient Greek version of the Old Testament."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -47,7 +112,11 @@
     "text": "you!\"",
     "enumeration": "4"
    },
-   "solution": "SAYS"
+   "solution": "SAYS",
+   "annotationWithheld": {
+    "why": "The clue is held only as 'you!\"': the opening words of the quotation are missing, so it cannot be explained as printed.",
+    "clue": "you!\""
+   }
   },
   {
    "number": 2,
@@ -61,7 +130,39 @@
     "text": "Unwritten paragraph",
     "enumeration": "4"
    },
-   "solution": "PARA"
+   "solution": "PARA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Unwritten",
+       "at": 0,
+       "note": "read as 'with the writing undone': the part of the word that stands for something written is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "paragraph",
+       "at": 10,
+       "note": "taken as written"
+      },
+      {
+       "gives": "GRAPH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A passage the author has not yet put on paper.",
+     "walkthrough": "'Unwritten' removes GRAPH, the Greek element for writing found in 'autograph'. What is left happens to be the usual short form of the same word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Unwritten"
+    }
+   }
   },
   {
    "number": 3,
@@ -75,7 +176,32 @@
     "text": "\"Look here this picture\" (Shakespeare)",
     "enumeration": "4"
    },
-   "solution": "UPON"
+   "solution": "UPON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Look here this picture\" (Shakespeare)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Look here this picture\" (Shakespeare",
+       "at": 1,
+       "note": "Hamlet's words to his mother as he shows her two portraits, with one word left out after 'here'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A quotation to complete: the missing word falls between 'here' and 'this'. The printed clue has lost the dash that marked the gap.",
+     "definitionFit": "In Hamlet, Act 3, the prince tells Gertrude 'Look here, upon this picture, and on this', comparing his father with Claudius."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -89,7 +215,34 @@
     "text": "Don't be in a hurry to give it up",
     "enumeration": "5"
    },
-   "solution": "GHOST"
+   "solution": "GHOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Don't be in a hurry to give it up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Don't be in a hurry to give it up",
+       "at": 0,
+       "note": "'give up' belongs to a set phrase for dying, and 'it' is the thing the dying part with"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like advice on dropping a habit. Nobody wants to rush this particular giving up, because it means death.",
+     "definitionFit": "To give up the ghost is to die, so it is the thing you are in no haste to surrender."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "give"
+    }
+   }
   },
   {
    "number": 5,
@@ -103,7 +256,34 @@
     "text": "You will be if you're not careful",
     "enumeration": "9"
    },
-   "solution": "NEGLIGENT"
+   "solution": "NEGLIGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You will be if you're not careful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You will be if you're not careful",
+       "at": 0,
+       "note": "it sounds like a warning of some consequence, but lacking care is itself the state described"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The warning seems to promise an accident or a punishment. It is a plain truth instead: failing to take care already makes you this.",
+     "definitionFit": "Anyone who fails to take proper care is, by that very failing, guilty of neglect."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "will"
+    }
+   }
   },
   {
    "number": 6,
@@ -117,7 +297,11 @@
     "text": "The measure of the race",
     "enumeration": "4"
    },
-   "solution": "ACRE"
+   "solution": "ACRE",
+   "annotationWithheld": {
+    "why": "'The measure of the race': the answer rearranges the letters of 'race' and 'measure' defines it, but the clue prints no word that signals an anagram.",
+    "clue": "The measure of the race"
+   }
   },
   {
    "number": 7,
@@ -131,7 +315,48 @@
     "text": "What aunt does with malice",
     "enumeration": "10"
    },
-   "solution": "CALUMNIATE"
+   "solution": "CALUMNIATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What aunt does with malice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "does with",
+       "at": 10,
+       "note": "what one thing does with another is what it makes of it, so the letters are worked up together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "aunt",
+       "at": 5,
+       "note": "taken as written"
+      },
+      {
+       "words": "malice",
+       "at": 20,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A spiteful aunt is up to her usual tricks.",
+     "walkthrough": "'does with' calls for an anagram of AUNT and MALICE. The whole clue also serves as the definition, a picture of a relative spreading slander.",
+     "definitionFit": "Spreading false and damaging stories about people is just what a spiteful relative would do."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "does"
+    }
+   }
   },
   {
    "number": 8,
@@ -145,7 +370,33 @@
     "text": "Let Eva sing (anag.)",
     "enumeration": "10"
    },
-   "solution": "EVANGELIST"
+   "solution": "EVANGELIST",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 14,
+       "note": "the printed label is short for anagram, so the letters are to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Let Eva sing",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue gives only letters and the label 'anag.', with no definition. They make a word for a Gospel writer or a preacher."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -159,7 +410,34 @@
     "text": "Very little in hand",
     "enumeration": "10"
    },
-   "solution": "YARBOROUGH"
+   "solution": "YARBOROUGH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very little in hand",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Very little in hand",
+       "at": 0,
+       "note": "the hand is one of cards, and it holds nothing worth having"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It looks like a shortage of ready money. The hand is a bridge player's, dealt thirteen cards with none higher than a nine.",
+     "definitionFit": "In bridge or whist it is a deal with no card above a nine, named after an Earl who bet against it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hand"
+    }
+   }
   },
   {
    "number": 10,
@@ -172,6 +450,38 @@
    "clue": {
     "text": "Uncertain pleasure",
     "enumeration": "4"
+   },
+   "solution": "PLEA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Uncertain",
+       "at": 0,
+       "note": "uncertain is 'not sure', so the letters of the word for certain are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pleasure",
+       "at": 10,
+       "note": "taken as written"
+      },
+      {
+       "gives": "SURE"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Uncertain' means un-SURE, so SURE comes off the end. The clue has no definition; what remains is a word for an appeal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Uncertain"
+    }
    }
   },
   {
@@ -186,7 +496,34 @@
     "text": "A comic take-off in the newspapers",
     "enumeration": "5"
    },
-   "solution": "STRIP"
+   "solution": "STRIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A comic take-off in the newspapers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A comic take-off in the newspapers",
+       "at": 0,
+       "note": "'take-off' suggests a parody, but it also means removing clothes, and the newspapers' comic item shares that name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'take-off' looks like a spoof. Read it as taking clothes off, and join it with the funny row of drawings in a newspaper.",
+     "definitionFit": "A cartoon printed in a row of frames in the press shares its name with undressing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "take-off"
+    }
+   }
   },
   {
    "number": 12,
@@ -200,7 +537,43 @@
     "text": "Trees turned ultra-respectable",
     "enumeration": "4"
    },
-   "solution": "SMUG"
+   "solution": "SMUG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ultra-respectable",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turned",
+       "at": 6,
+       "note": "something turned faces the other way, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Trees",
+       "at": 0,
+       "gives": "GUMS",
+       "note": "gums are eucalyptus trees"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some trees have undergone a conversion to strict propriety.",
+     "walkthrough": "'turned' seems to mean 'became', but it sends GUMS backwards.",
+     "definitionFit": "An older sense of the adjective was neat, prim and self-consciously proper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "turned"
+    }
+   }
   },
   {
    "number": 13,
@@ -214,7 +587,42 @@
     "text": "Material with which to stick up the directors",
     "enumeration": "10"
    },
-   "solution": "PASTEBOARD"
+   "solution": "PASTEBOARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Material",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "with which to stick up",
+       "at": 9,
+       "gives": "PASTE",
+       "note": "paste is the stuff used to stick up posters"
+      },
+      {
+       "words": "the directors",
+       "at": 32,
+       "gives": "BOARD",
+       "note": "a company's directors form its board"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Equipment for robbing a company's management at gunpoint.",
+     "walkthrough": "'stick up' sounds like armed robbery, but it is only glue for putting up bills.",
+     "definitionFit": "It is a stiff sheet made by gluing layers of paper together, used for cards and boxes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stick"
+    }
+   }
   },
   {
    "number": 14,
@@ -228,7 +636,32 @@
     "text": "Numskull",
     "enumeration": "10"
    },
-   "solution": "DUNDERHEAD"
+   "solution": "DUNDERHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Numskull",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Numskull",
+       "at": 0,
+       "note": "a stupid person, and like the word wanted it ends on a part of the body above the neck"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A bare synonym, with no letters to work from. The crossing letters have to do the rest.",
+     "definitionFit": "Both are old-fashioned insults for a stupid person."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -242,7 +675,34 @@
     "text": "It's moving in speech",
     "enumeration": "5"
    },
-   "solution": "UVULA"
+   "solution": "UVULA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's moving in speech",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's moving in speech",
+       "at": 0,
+       "note": "'moving' is meant physically: a part of the body that shifts when someone talks"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It suggests eloquence that stirs an audience. The movement is bodily, at the back of the speaker's throat.",
+     "definitionFit": "The fleshy flap hanging at the back of the throat shifts as a person talks."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "moving"
+    }
+   }
   },
   {
    "number": 16,
@@ -256,7 +716,36 @@
     "text": "Settled opinion that is productive of litter",
     "enumeration": "5"
    },
-   "solution": "DOGMA"
+   "solution": "DOGMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Settled opinion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "DOG MA",
+     "parts": [
+      {
+       "words": "that is productive of litter",
+       "at": 16,
+       "note": "a litter is a family of puppies, so this describes their mother"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fixed view is blamed for rubbish being dropped.",
+     "walkthrough": "'litter' looks like rubbish but is a family of puppies. Split the answer in two and it names their mother, a canine MA.",
+     "definitionFit": "A belief laid down as fixed and not open to question."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "litter"
+    }
+   }
   },
   {
    "number": 17,
@@ -276,7 +765,34 @@
      }
     ]
    },
-   "solution": "AQUAVITAE"
+   "solution": "AQUAVITAE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ardent spirits",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ardent spirits",
+       "at": 0,
+       "note": "not eager souls: 'ardent' has its old sense of burning, and the spirits are for drinking"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It looks like a description of passionate people. 'Ardent spirits' is an old term for strong distilled drink.",
+     "definitionFit": "Latin for 'water of life', the alchemists' name for brandy and other strong distilled liquor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spirits"
+    }
+   }
   },
   {
    "number": 18,
@@ -290,7 +806,43 @@
     "text": "Double salary for a marine engineer?",
     "enumeration": "9"
    },
-   "solution": "TWINSCREW"
+   "solution": "TWINSCREW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for a marine engineer?",
+      "at": 14,
+      "note": "loosely indicates something a ship's engineer would deal with"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Double",
+       "at": 0,
+       "gives": "TWIN",
+       "note": "a twin is a person's double"
+      },
+      {
+       "words": "salary",
+       "at": 7,
+       "gives": "SCREW",
+       "note": "screw is old British slang for wages"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship's engineer may be in for a very large pay rise.",
+     "walkthrough": "The pay is SCREW, old British slang for wages. The question mark admits that the definition only hints: the engineer's concern is a kind of ship.",
+     "definitionFit": "A ship driven by two propellers is the sort a naval engineer works with."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "salary"
+    }
+   }
   },
   {
    "number": 19,
@@ -304,7 +856,28 @@
     "text": "A window in college",
     "enumeration": "5"
    },
-   "solution": "ORIEL"
+   "solution": "ORIEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A window",
+      "at": 0,
+      "meaning": "a kind that juts out from an upper wall on brackets"
+     },
+     {
+      "text": "college",
+      "at": 12,
+      "meaning": "one of the old colleges of Oxford University"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The scene is one picture, a window in a college building, but each noun names the answer separately.",
+     "definitionFit": "A projecting upper-storey bay lets in light, and an Oxford foundation of 1326 bears the same name."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -318,7 +891,34 @@
     "text": "It's only a very large basin that is this",
     "enumeration": "5"
    },
-   "solution": "TIDAL"
+   "solution": "TIDAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's only a very large basin that is this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's only a very large basin that is this",
+       "at": 0,
+       "note": "the basin is no kitchen bowl but a dock or harbour, big enough to be moved by the sea"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'basin' suggests a bowl for washing. The one meant is a harbour dock whose water rises and falls with the sea.",
+     "definitionFit": "Such a harbour or dock fills and empties with the sea's rise and fall; no washbowl does."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "basin"
+    }
+   }
   },
   {
    "number": 21,
@@ -329,10 +929,37 @@
    },
    "length": 9,
    "clue": {
-    "text": "I down — in a manner both formal and familiar",
+    "text": "1 down — in a manner both formal and familiar",
     "enumeration": "9"
    },
-   "solution": "INTIMATES"
+   "solution": "INTIMATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "1 down — in a manner both formal and familiar",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "1 down — in a manner both formal and familiar",
+       "at": 0,
+       "note": "the verb at 1 down put stiffly, in a word that also describes close friends"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'1 down' points to another answer in the grid. This is a stately way to put that verb, and the same word names close friends.",
+     "definitionFit": "The verb is a formal equivalent of telling someone something; as a noun it means close friends."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "down"
+    }
+   }
   },
   {
    "number": 22,
@@ -346,7 +973,34 @@
     "text": "Piercing but uninteresting flood",
     "enumeration": "4"
    },
-   "solution": "BORE"
+   "solution": "BORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Piercing but uninteresting flood",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Piercing but uninteresting flood",
+       "at": 0,
+       "note": "three senses of one word: to drill a hole, a tedious thing, and a wall of water running up a river"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "One picture made from three meanings of the same word: drilling, tedium and a tidal wave such as the one on the River Severn in England.",
+     "definitionFit": "A tidal wave rushing up an estuary shares its name with drilling a hole and with a tedious person."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Piercing"
+    }
+   }
   },
   {
    "number": 23,
@@ -360,7 +1014,47 @@
     "text": "Like a bit of a pickle",
     "enumeration": "5"
    },
-   "solution": "ASPIC"
+   "solution": "ASPIC",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Like",
+       "at": 0,
+       "gives": "AS",
+       "note": "as can mean like in a comparison"
+      },
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "a bit of",
+         "at": 5,
+         "note": "a bit is a part only, so just some of the letters are used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a pickle",
+         "at": 14,
+         "gives": "PIC",
+         "note": "only a run of its letters is needed"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something resembles a small piece of preserved vegetable.",
+     "walkthrough": "The clue has no definition. 'a bit of' takes PIC, and the result is a savoury jelly that belongs on the same cold table."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Like"
+    }
+   }
   },
   {
    "number": 24,
@@ -374,7 +1068,30 @@
     "text": "Herein I give out",
     "enumeration": "5"
    },
-   "solution": "IDEAL"
+   "solution": "IDEAL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "I DEAL",
+     "parts": [
+      {
+       "words": "Herein I give out",
+       "at": 0,
+       "note": "someone speaking as a card player would say this when handing round the pack"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone admits to reaching the end of their strength.",
+     "walkthrough": "'give out' sounds like collapsing, but it means handing out cards. The clue has no definition: the answer splits into what the speaker does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "give"
+    }
+   }
   },
   {
    "number": 25,
@@ -388,7 +1105,34 @@
     "text": "Not very fit, — suffering from a stitch perhaps",
     "enumeration": "4"
    },
-   "solution": "SOSO"
+   "solution": "SOSO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not very fit, — suffering from a stitch perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not very fit, — suffering from a stitch perhaps",
+       "at": 0,
+       "note": "in middling health; the stitch is a pain in the side, with a play on needlework"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The stitch is a runner's pain in the side. It also puns on needlework, because SEW sounds like each half of the answer.",
+     "definitionFit": "Someone in middling health, neither well nor really ill, might describe themselves this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stitch"
+    }
+   }
   },
   {
    "number": 26,
@@ -402,7 +1146,34 @@
     "text": "This nation makes no progress though fleet-footed",
     "enumeration": "4"
    },
-   "solution": "STAG"
+   "solution": "STAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This nation makes no progress though fleet-footed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This nation makes no progress though fleet-footed",
+       "at": 0,
+       "note": "'This' stands for the animal wanted; write it before 'nation' to get a word for lack of progress"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'This nation' is no country. Replace 'This' with a fast-running animal and join it to 'nation' to get a word for standing still.",
+     "definitionFit": "A male deer runs fast, yet its name followed by 'nation' spells a complete standstill."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "nation"
+    }
+   }
   },
   {
    "number": 27,
@@ -416,7 +1187,11 @@
     "text": "A R",
     "enumeration": "4"
    },
-   "solution": "CRAN"
+   "solution": "CRAN",
+   "annotationWithheld": {
+    "why": "The clue is held only as 'A R': the rest of it is missing, so it cannot be explained as printed.",
+    "clue": "A R"
+   }
   },
   {
    "number": 28,
@@ -430,7 +1205,33 @@
     "text": "City corner",
     "enumeration": "4"
    },
-   "solution": "AMEN"
+   "solution": "AMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "City corner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "City corner",
+       "at": 0,
+       "note": "the capital C matters: the City is London's old financial district, and the corner is a street there"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'City' is the City of London, the capital's historic centre. The corner is a named spot near St Paul's Cathedral.",
+     "definitionFit": "Amen Corner is a place beside St Paul's Cathedral in the City of London."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "corner"
+    }
+   }
   },
   {
    "number": 29,
@@ -444,7 +1245,34 @@
     "text": "Does this pirate expect to be given socks too?",
     "enumeration": "10"
    },
-   "solution": "FREEBOOTER"
+   "solution": "FREEBOOTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does this pirate expect to be given socks too?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does this pirate expect to be given socks too?",
+       "at": 0,
+       "note": "'too' implies the pirate already gets footwear without paying, which is a pun on the name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'too' is the key: besides socks, this pirate seems to get other footwear for nothing. The name is taken as FREE plus BOOT.",
+     "definitionFit": "It is an old word for a plundering sea-robber, and it sounds like one who gets footwear without paying."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "socks"
+    }
+   }
   },
   {
    "number": 30,
@@ -458,7 +1286,34 @@
     "text": "He overtires himself",
     "enumeration": "4"
    },
-   "solution": "DUDE"
+   "solution": "DUDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He overtires himself",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He overtires himself",
+       "at": 0,
+       "note": "'tires' is the old verb for dressing, as in 'attires', so he dresses too much"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like exhaustion. 'tires' is an old short form of 'attires', so this man overdresses.",
+     "definitionFit": "The word originally meant a dandy, a man who dresses too showily."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "overtires"
+    }
+   }
   },
   {
    "number": 31,
@@ -478,7 +1333,43 @@
      }
     ]
    },
-   "solution": "SWELLORGAN"
+   "solution": "SWELLORGAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Evidently a very fine instrument",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "very fine",
+       "at": 12,
+       "gives": "SWELL",
+       "note": "swell is dated slang for excellent"
+      },
+      {
+       "words": "instrument",
+       "at": 22,
+       "gives": "ORGAN",
+       "note": "an organ is a musical instrument"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Somebody admires a piano or violin of obvious quality.",
+     "walkthrough": "SWELL is dated slang for excellent. The whole clue also points to the answer, a real part of a church instrument.",
+     "definitionFit": "It is the part of a pipe organ whose pipes are boxed behind shutters to vary the volume; the name suggests excellence."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fine"
+    }
+   }
   }
  ]
 }
