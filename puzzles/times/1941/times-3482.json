@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-down": "TANGLEWOODTALES",
    "2-across": "POLITEFICTION",
@@ -45,8 +45,18 @@
    "25-across": "LONGLEG",
    "26-across": "LINSEED",
    "27-across": "STENOGRAPHERS"
+  },
+  "looked": {
+   "19-down": {
+    "answer": "SAUCERS",
+    "sure": 88,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -66,7 +76,34 @@
      }
     ]
    },
-   "solution": "TANGLEWOODTALES"
+   "solution": "TANGLEWOODTALES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a child's guide to forestry in narrative form",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a child's guide to forestry in narrative form",
+       "at": 0,
+       "note": "the title of a book of stories for children sounds as if it were about a thicket of trees"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Nathaniel Hawthorne's 1853 book retells Greek myths for children; only its title suggests trees, so it is no guide to forestry.",
+     "definitionFit": "Hawthorne's book of myths has a wood in its title and stories for its contents, but teaches nothing about trees."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "forestry"
+    }
+   }
   },
   {
    "number": 2,
@@ -86,7 +123,34 @@
      }
     ]
    },
-   "solution": "POLITEFICTION"
+   "solution": "POLITEFICTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It might serve as a description of Jane Austen's work, though not so intended",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It might serve as a description of Jane Austen's work, though not so intended",
+       "at": 0,
+       "note": "a phrase for a courteous untruth, read instead as novels full of good manners"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase normally means a tactful untruth that everybody goes along with; taken literally it fits Austen's well-mannered novels.",
+     "definitionFit": "Austen wrote novels about well-mannered people, although the phrase really means a tactful pretence."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "intended"
+    }
+   }
   },
   {
    "number": 2,
@@ -100,7 +164,36 @@
     "text": "Anterior to the automatic telephone ?",
     "enumeration": "7"
    },
-   "solution": "PREDIAL"
+   "solution": "PREDIAL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Anterior to",
+       "at": 0,
+       "gives": "PRE",
+       "note": "anterior to means before, which as a prefix is pre-"
+      },
+      {
+       "words": "the automatic telephone",
+       "at": 12,
+       "gives": "DIAL",
+       "note": "the automatic telephone let callers do without the operator by turning a numbered disc"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks about the days before callers could ring a number for themselves.",
+     "walkthrough": "Nothing here defines the answer, a word meaning 'to do with land or farms'; the two pieces must be trusted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Anterior"
+    }
+   }
   },
   {
    "number": 3,
@@ -114,7 +207,32 @@
     "text": "\" , like a dome of many-coloured glass, Stains the white radiance of Eternity \" (Shelley)",
     "enumeration": "4"
    },
-   "solution": "LIFE"
+   "solution": "LIFE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like a dome of many-coloured glass, Stains the white radiance of Eternity \" (Shelley)",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "like a dome of many-coloured glass, Stains the white radiance of Eternity \" (Shelley)",
+       "at": 4,
+       "note": "a line of poetry with its first word left out; it is what colours eternity until death"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line is from Shelley's 'Adonais', his elegy for Keats, and the missing word comes first.",
+     "definitionFit": "Shelley's 'Adonais' contrasts our brief mortal existence with the white light of eternity."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -125,10 +243,41 @@
    },
    "length": 6,
    "clue": {
-    "text": "All in low",
+    "text": "All in tow",
     "enumeration": "6"
    },
-   "solution": "TALLOW"
+   "solution": "TALLOW",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 4,
+       "note": "in says that one part sits inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tow",
+       "at": 7
+      },
+      {
+       "words": "All",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A whole string of things is being pulled along behind.",
+     "walkthrough": "Nothing defines the answer, the animal fat once used for candles; the everyday phrase is simply an instruction."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tow"
+    }
+   }
   },
   {
    "number": 5,
@@ -142,7 +291,34 @@
     "text": "They always come to the front",
     "enumeration": "7"
    },
-   "solution": "FACADES"
+   "solution": "FACADES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They always come to the front",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They always come to the front",
+       "at": 0,
+       "note": "the front is that of a building, facing the street, and not a battle line or a leading position"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue suggests pushy people or keen soldiers; the front is the street side of a building.",
+     "definitionFit": "The outward face of a building is by its nature at the street side."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "front"
+    }
+   }
   },
   {
    "number": 6,
@@ -155,6 +331,42 @@
    "clue": {
     "text": "The town 'that makes a dog recoil",
     "enumeration": "10"
+   },
+   "solution": "COOLGARDIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The town",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "that makes",
+       "at": 10,
+       "note": "that makes says these letters can be put together into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a dog recoil",
+       "at": 21,
+       "note": "taken as written, ten letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some town is so unpleasant that even a dog shrinks back from it.",
+     "walkthrough": "'that makes' signals the anagram of A DOG RECOIL. The town is an old gold-rush settlement in Western Australia.",
+     "definitionFit": "It is a gold-rush settlement in Western Australia, near Kalgoorlie."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "makes"
+    }
    }
   },
   {
@@ -183,7 +395,34 @@
    "group": [
     "7-down",
     "23-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "All are 'born so, but those who appear so are frequently mere poseurs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "All are 'born so, but those who appear so are frequently mere poseurs",
+       "at": 0,
+       "note": "poseurs here are people who pose, such as artists' models"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Poseurs' suggests affected people; here they are artists' models, who pose without clothes.",
+     "definitionFit": "Babies arrive without clothes, and artists' models pose without them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "poseurs"
+    }
+   }
   },
   {
    "number": 8,
@@ -203,7 +442,33 @@
      }
     ]
    },
-   "solution": "NEWGATECALENDAR"
+   "solution": "NEWGATECALENDAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A criminal record",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A criminal record",
+       "at": 0,
+       "note": "not one offender's convictions but a famous published record of many criminals' lives"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The record is a book: a popular 18th- and 19th-century collection of criminals' lives, named after a London prison.",
+     "definitionFit": "It was a published collection of the crimes and fates of inmates of London's notorious prison."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "record"
+    }
+   }
   },
   {
    "number": 9,
@@ -217,7 +482,34 @@
     "text": "Or, as you might say, the ready",
     "enumeration": "7"
    },
-   "solution": "NEEDFUL"
+   "solution": "NEEDFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Or, as you might say, the ready",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Or, as you might say, the ready",
+       "at": 0,
+       "note": "'the ready' is slang for cash, and another such slang name also follows 'the'; 'or' is gold in heraldry"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'The ready' is British slang for cash, and so is 'the' plus this answer. 'Or' looks like a conjunction but is heraldic gold.",
+     "definitionFit": "With 'the' in front, both are slang names for the money required."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Or"
+    }
+   }
   },
   {
    "number": 10,
@@ -231,7 +523,61 @@
     "text": "Brave though he may be, the cat's unsettled when the dog's around",
     "enumeration": "7"
    },
-   "solution": "CHOCTAW"
+   "solution": "CHOCTAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brave though he may be",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 59,
+       "note": "around says that one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dog's",
+       "at": 53,
+       "gives": "CHOW",
+       "note": "a chow is a thick-coated Chinese breed"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unsettled",
+         "at": 34,
+         "note": "unsettled means disturbed, so the letters do not stay in their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cat's",
+         "at": 28,
+         "gives": "CAT",
+         "note": "taken as written, without the possessive ending"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bold tomcat still gets nervous whenever the dog is nearby.",
+     "walkthrough": "'Brave' is a noun here, a Native American warrior. 'unsettled' makes CTA from CAT, and 'around' puts CHOW outside it.",
+     "definitionFit": "A brave is a Native American warrior, and this names one people of the south-eastern United States."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Brave"
+    }
+   }
   },
   {
    "number": 11,
@@ -245,7 +591,37 @@
     "text": "About face !",
     "enumeration": "4"
    },
-   "solution": "LAID"
+   "solution": "LAID",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "About",
+       "at": 0,
+       "note": "to turn about is to face the other way, so what follows is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "face",
+       "at": 6,
+       "gives": "DIAL",
+       "note": "the face of a clock or watch is its dial"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drill sergeant barks an order to turn round.",
+     "walkthrough": "'About' turns DIAL round. Nothing defines the answer: the parade-ground command is only the instruction."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "face"
+    }
+   }
   },
   {
    "number": 12,
@@ -258,6 +634,41 @@
    "clue": {
     "text": "The place Garbo hired for a change",
     "enumeration": "10"
+   },
+   "solution": "BORDIGHERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for a change",
+       "at": 22,
+       "note": "for a change means the letters are to be altered in their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Garbo hired",
+       "at": 10,
+       "note": "taken as written, ten letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The film star Greta Garbo rented somewhere to have a rest from routine.",
+     "walkthrough": "'for a change' signals the anagram of GARBO HIRED. The place is a resort on the Italian Riviera.",
+     "definitionFit": "It is a seaside resort on the Italian Riviera, near the French border."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
    }
   },
   {
@@ -272,7 +683,53 @@
     "text": "A bear goes to port, and becomes quite the big noise",
     "enumeration": "10"
    },
-   "solution": "HULLABALOO"
+   "solution": "HULLABALOO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quite the big noise",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "goes to",
+       "at": 7,
+       "note": "goes to says that one part is brought up to join another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "port",
+       "at": 15,
+       "gives": "HULL",
+       "note": "Hull is a port in north-east England"
+      },
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "bear",
+       "at": 2,
+       "gives": "BALOO",
+       "note": "Baloo is the bear in Kipling's 'The Jungle Book'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bear moves to a harbour town and becomes an important figure there.",
+     "walkthrough": "'A big noise' usually means an important person; here it is a literal din. 'goes to' joins A and the bear to the port, which comes first.",
+     "definitionFit": "A loud commotion or uproar is a big noise in the literal sense."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "noise"
+    }
+   }
   },
   {
    "number": 14,
@@ -286,7 +743,33 @@
     "text": "\"I deeply sympathize,\" he said",
     "enumeration": "6"
    },
-   "solution": "WALRUS"
+   "solution": "WALRUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"I deeply sympathize,\" he said",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"I deeply sympathize,\" he said",
+       "at": 0,
+       "note": "a quotation from Lewis Carroll, spoken by a creature weeping over the oysters he is eating"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The speaker is in the poem in Lewis Carroll's 'Through the Looking-Glass', where he and the Carpenter eat the oysters.",
+     "definitionFit": "In Carroll's poem the Carpenter's tusked companion says this to the oysters before eating them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sympathize"
+    }
+   }
   },
   {
    "number": 15,
@@ -300,7 +783,29 @@
     "text": "Some slight measure of reluctance",
     "enumeration": "7"
    },
-   "solution": "SCRUPLE"
+   "solution": "SCRUPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some slight measure",
+      "at": 0,
+      "meaning": "a tiny apothecaries' weight of twenty grains"
+     },
+     {
+      "text": "reluctance",
+      "at": 23,
+      "meaning": "a hesitation felt on grounds of conscience"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The phrase reads as one idea, a little unwillingness; 'of' really joins two separate meanings.",
+     "definitionFit": "It is an old apothecary's weight of twenty grains, and also a qualm of conscience that makes one hold back."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "measure"
+    }
+   }
   },
   {
    "number": 16,
@@ -314,7 +819,48 @@
     "text": "It would take a century to make these little boats",
     "enumeration": "7"
    },
-   "solution": "ORACLES"
+   "solution": "ORACLES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "It would take",
+       "at": 0,
+       "note": "It would take says something more is required, so the answer is without it"
+      },
+      {
+       "text": "to make these",
+       "at": 24,
+       "note": "to make these says the answer is what there is before the extra is supplied"
+      }
+     ],
+     "parts": [
+      {
+       "words": "little boats",
+       "at": 38,
+       "gives": "CORACLES",
+       "note": "coracles are small round boats of wickerwork and hide, used in Wales"
+      },
+      {
+       "words": "a century",
+       "at": 14,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Building these small craft would be an extremely slow job.",
+     "walkthrough": "'It would take ... to make these' works backwards: the answer needs a C to become CORACLES, small wickerwork boats, so the C comes off. Nothing defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "century"
+    }
+   }
   },
   {
    "number": 17,
@@ -328,7 +874,34 @@
     "text": "Stick it for the Army",
     "enumeration": "7"
    },
-   "solution": "SWAGGER"
+   "solution": "SWAGGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stick it for the Army",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stick it for the Army",
+       "at": 0,
+       "note": "stick is a noun: a word that goes before it names the short cane carried by soldiers"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Stick it' looks like a call to endure; the stick is the short cane soldiers carried when walking out, and the answer is the word before it.",
+     "definitionFit": "It goes before 'stick' to name the short cane carried by a soldier on parade or off duty."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Stick"
+    }
+   }
   },
   {
    "number": 18,
@@ -342,7 +915,34 @@
     "text": "Take it easy !",
     "enumeration": "6"
    },
-   "solution": "SIESTA"
+   "solution": "SIESTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take it easy !",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Take it easy !",
+       "at": 0,
+       "note": "it is a thing that can be taken, in the afternoon, by someone who wants a rest"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Take it easy' is normally advice to relax; here 'it' is what you take in order to do so.",
+     "definitionFit": "Taking an afternoon nap is a way to relax."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Take"
+    }
+   }
   },
   {
    "number": 19,
@@ -356,7 +956,34 @@
     "text": "Cheeky utensils ?",
     "enumeration": "7"
    },
-   "solution": "SAUCERS"
+   "solution": "SAUCERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cheeky utensils ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cheeky utensils ?",
+       "at": 0,
+       "note": "cheek is also called sauce, so these tableware items might be thought impudent"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Sauce is British slang for impudence, so the name of these dishes suggests that they are cheeky.",
+     "definitionFit": "These small dishes go under cups, and their name begins with a slang word for impudence."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Cheeky"
+    }
+   }
   },
   {
    "number": 20,
@@ -370,7 +997,32 @@
     "text": "\" Against her lips I bob And on her withered — pour the ale \" (Shakespeare)",
     "enumeration": "6"
    },
-   "solution": "DEWLAP"
+   "solution": "DEWLAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" Against her lips I bob And on her withered — pour the ale \" (Shakespeare)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\" Against her lips I bob And on her withered — pour the ale \" (Shakespeare)",
+       "at": 0,
+       "note": "Puck's boast in 'A Midsummer Night's Dream'; the gap is the loose skin at an old woman's throat"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Puck is boasting in 'A Midsummer Night's Dream' of making an old gossip spill her drink; the dash marks the missing word.",
+     "definitionFit": "The missing word in Puck's speech is the loose fold of skin hanging at the throat."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -384,7 +1036,33 @@
     "text": "Sneak",
     "enumeration": "10"
    },
-   "solution": "TALEBEARER"
+   "solution": "TALEBEARER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sneak",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sneak",
+       "at": 0,
+       "note": "a noun: in British school slang, one who informs on others"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Sneak' may look like a verb meaning creep; it is British school slang for somebody who informs on others.",
+     "definitionFit": "In British school slang, a person who informs on others to those in charge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sneak"
+    }
+   }
   },
   {
    "number": 22,
@@ -398,7 +1076,30 @@
     "text": "This corporal isn't one, and this arm isn't his",
     "enumeration": "5"
    },
-   "solution": "LANCE"
+   "solution": "LANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This corporal isn't one",
+      "at": 0,
+      "meaning": "the word before corporal in the title of a soldier who ranks below a full corporal"
+     },
+     {
+      "text": "this arm isn't his",
+      "at": 29,
+      "meaning": "arm means weapon: a horseman's long spear, which that soldier does not carry"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The 'arm' is a weapon, not a limb. The soldier with this word in his title is neither a full corporal nor armed with it.",
+     "definitionFit": "Put before 'corporal' it gives a rank below a true corporal, and by itself it is a cavalry spear."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "arm"
+    }
+   }
   },
   {
    "number": 23,
@@ -425,7 +1126,34 @@
     "text": "To offer it is the work of a second",
     "enumeration": "4"
    },
-   "solution": "KNEE"
+   "solution": "KNEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To offer it is the work of a second",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "To offer it is the work of a second",
+       "at": 0,
+       "note": "a second is a boxer's attendant, who once gave the fighter something to rest on between rounds"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The 'second' is not a moment but a boxer's attendant, who in prize-fighting days gave the fighter a part of the leg to sit on between rounds.",
+     "definitionFit": "A prize-fighter's attendant would let the fighter sit on this bent leg joint between rounds."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "second"
+    }
+   }
   },
   {
    "number": 25,
@@ -445,7 +1173,34 @@
      }
     ]
    },
-   "solution": "LONGLEG"
+   "solution": "LONGLEG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Many a glance is turned in his direction in the field",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Many a glance is turned in his direction in the field",
+       "at": 0,
+       "note": "a glance is a cricket stroke that deflects the ball finely behind the batsman, towards a certain fielder"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The 'glance' is not a look but a cricket stroke, which deflects the ball behind the batsman; the answer is the fielder waiting near the boundary there.",
+     "definitionFit": "The cricket fielder in this position, deep behind the batsman, fields balls deflected by the stroke called a glance."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "glance"
+    }
+   }
   },
   {
    "number": 26,
@@ -459,7 +1214,33 @@
     "text": "Flax in the germ",
     "enumeration": "7"
    },
-   "solution": "LINSEED"
+   "solution": "LINSEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flax in the germ",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Flax in the germ",
+       "at": 0,
+       "note": "germ is the earliest stage, from which the flax plant will grow"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Germ' is not a microbe but the beginning of a plant, the stage from which flax sprouts.",
+     "definitionFit": "It is what the flax plant grows from, so it is flax at its earliest stage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "germ"
+    }
+   }
   },
   {
    "number": 27,
@@ -473,7 +1254,35 @@
     "text": "They might compose part-songs here",
     "enumeration": "13"
    },
-   "solution": "STENOGRAPHERS"
+   "solution": "STENOGRAPHERS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "They might compose",
+       "at": 0,
+       "note": "to compose is to put together, so the letters can be put together in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "part-songs here",
+       "at": 19,
+       "note": "taken as written, thirteen letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Musicians might write pieces for several voices in this place.",
+     "walkthrough": "'They might compose' signals the anagram of PART-SONGS HERE. Only 'They' points to the answer, people who take shorthand, so nothing really defines it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "compose"
+    }
+   }
   }
  ]
 }
