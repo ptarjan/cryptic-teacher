@@ -17,7 +17,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "page whose held clues hold a neighbouring column's words in pieces or after a line-end hyphen, read again so the clean clue replaces them, for every paper"
-REREAD = "2026-12-31T23:59:00+00:00"  # placeholder land_batch.sh stamps with the push time: the rows read under the old reader come round again
+REREAD = "2026-12-09T11:42:00+00:00"  # placeholder land_batch.sh stamps with the push time: the rows read under the old reader come round again
 PUZZLES = Path(__file__).resolve().parent.parent / "data" / "spliced_pieces_puzzles.json"
 
 
