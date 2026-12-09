@@ -16,8 +16,52 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 16 answers the paper printed",
+  "printed": {
+   "1-across": "SUPINE",
+   "4-across": "GUNLOCKS",
+   "5-down": "UNDERSTATEMENT",
+   "6-down": "LIMOS",
+   "7-down": "CONFINE",
+   "8-down": "SACHET",
+   "10-across": "ILLOMENED",
+   "11-across": "MANIC",
+   "13-across": "RESTIVE",
+   "15-across": "RETURNED",
+   "16-down": "REMINISCE",
+   "17-down": "CEREBRAL",
+   "20-across": "MERGE",
+   "21-down": "RECOVER",
+   "25-across": "MANACLE",
+   "29-across": "PETREL"
+  },
+  "reopened": {
+   "22-down": "BETTER"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "PULLOFF",
+    "sure": 98,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "BETTER",
+    "sure": 55,
+    "flag": true
+   },
+   "23-across": {
+    "answer": "EYEWASH",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +75,53 @@
     "text": "American's turned to timber for flat",
     "enumeration": "6"
    },
-   "solution": "SUPINE"
+   "solution": "SUPINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flat",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned",
+         "at": 11,
+         "note": "turned means made to face the other way, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "American's",
+         "at": 0,
+         "gives": "US",
+         "note": "US is the abbreviation used for American"
+        }
+       ]
+      },
+      {
+       "words": "timber",
+       "at": 21,
+       "gives": "PINE",
+       "note": "pine is a common softwood timber"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone from the States has taken up woodwork to fit out an apartment.",
+     "walkthrough": "'Flat' suggests a British apartment; here it is an adjective describing posture. 'Turned' makes US into SU.",
+     "definitionFit": "Someone lying face upwards on their back is stretched out horizontally."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flat"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,6 +134,47 @@
    "clue": {
     "text": "Welsh choir's outside-and they're lively",
     "enumeration": "8"
+   },
+   "solution": "SWINGERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "they're lively",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 14,
+       "note": "what is outside surrounds something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "choir's",
+       "at": 6,
+       "gives": "SINGERS",
+       "note": "the members of a choir are singers"
+      },
+      {
+       "words": "Welsh",
+       "at": 0,
+       "gives": "W"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vocal group from Wales is performing energetically in the open air.",
+     "walkthrough": "'Welsh choir' reads as one thing, but Welsh is a separate piece, with the choir 'outside' it.",
+     "definitionFit": "People who lead a fashionable, uninhibited social life are full of energy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outside"
+    }
    }
   },
   {
@@ -63,6 +194,29 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PULLOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Manage",
+      "at": 0,
+      "meaning": "succeed in achieving something difficult"
+     },
+     {
+      "text": "tear away",
+      "at": 10,
+      "meaning": "remove something by tugging it"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Manage to tear away' reads as one action; 'to' only joins the two meanings.",
+     "definitionFit": "To succeed at something hard, or to remove something by force, like a sticking plaster."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Manage"
+    }
    }
   },
   {
@@ -76,6 +230,48 @@
    "clue": {
     "text": "Names bird in minutes",
     "enumeration": "9"
+   },
+   "solution": "NOMINATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Names",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in says one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "minutes",
+       "at": 14,
+       "gives": "NOTES",
+       "note": "minutes are the notes taken at a meeting"
+      },
+      {
+       "words": "bird",
+       "at": 6,
+       "gives": "MINA",
+       "note": "a mina, also spelt mynah, is a bird that can mimic speech"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A birdwatcher quickly identifies a species.",
+     "walkthrough": "'Minutes' looks like time; it is the record of a meeting.",
+     "definitionFit": "Both mean puts someone forward as a candidate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "minutes"
+    }
    }
   },
   {
@@ -90,7 +286,50 @@
     "text": "Grenadier initially releases ignition devices",
     "enumeration": "8"
    },
-   "solution": "GUNLICKS"
+   "solution": "GUNLOCKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ignition devices",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 10,
+         "note": "initially means at the start, so only an opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Grenadier",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "releases",
+       "at": 20,
+       "gives": "UNLOCKS",
+       "note": "to release something held by a key is to unlock it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier begins by letting go of his detonators.",
+     "definitionFit": "The firing mechanisms of old muskets, such as flintlocks, set light to the powder charge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "initially"
+    }
+   }
   },
   {
    "number": 5,
@@ -104,7 +343,42 @@
     "text": "Meiotic way of referring to reduced bank balance?",
     "enumeration": "14"
    },
-   "solution": "UNDERSTATEMENT"
+   "solution": "UNDERSTATEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Meiotic way of referring",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "reduced",
+       "at": 28,
+       "gives": "UNDER",
+       "note": "under means at a lower or lessened level"
+      },
+      {
+       "words": "bank balance",
+       "at": 36,
+       "gives": "STATEMENT",
+       "note": "a bank statement reports the balance of an account"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A biologist's term for savings that have shrunk.",
+     "walkthrough": "'Meiotic' suggests cell division, but meiosis is also a term in rhetoric.",
+     "definitionFit": "In rhetoric, meiosis is deliberately describing a thing as less than it really is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Meiotic"
+    }
+   }
   },
   {
    "number": 6,
@@ -118,7 +392,60 @@
     "text": "Cars from motorway entering rising defile",
     "enumeration": "5"
    },
-   "solution": "LIMOS"
+   "solution": "LIMOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cars",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "entering",
+       "at": 19,
+       "note": "entering means going inside something"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 28,
+         "note": "rising means going upwards, so in a down entry letters are read from the bottom"
+        }
+       ],
+       "parts": [
+        {
+         "words": "defile",
+         "at": 35,
+         "gives": "SOIL",
+         "note": "to defile is to dirty, or soil"
+        }
+       ]
+      },
+      {
+       "words": "motorway",
+       "at": 10,
+       "gives": "M",
+       "note": "M is the British abbreviation for motorway, as in M1"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Traffic leaves a fast road for a climbing mountain pass.",
+     "walkthrough": "'Defile' looks like a narrow pass but is the verb. 'Rising' turns SOIL into LIOS, and 'entering' puts the motorway in.",
+     "definitionFit": "These are long luxury vehicles, usually driven by a chauffeur."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "defile"
+    }
+   }
   },
   {
    "number": 7,
@@ -132,7 +459,41 @@
     "text": "Restrict Rook? OK",
     "enumeration": "7"
    },
-   "solution": "CONFINE"
+   "solution": "CONFINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Restrict",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Rook",
+       "at": 9,
+       "gives": "CON",
+       "note": "to rook someone is to swindle or con them"
+      },
+      {
+       "words": "OK",
+       "at": 15,
+       "gives": "FINE",
+       "note": "fine means OK, or all right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chess player asks whether it is all right to hem in a castle.",
+     "walkthrough": "The capital on 'Rook' suggests the chess piece; it is a verb meaning swindle.",
+     "definitionFit": "Both mean to keep something within limits."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rook"
+    }
+   }
   },
   {
    "number": 8,
@@ -146,7 +507,41 @@
     "text": "Cheat's switched bag",
     "enumeration": "6"
    },
-   "solution": "SACHET"
+   "solution": "SACHET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bag",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "switched",
+       "at": 8,
+       "note": "switched means exchanged, so letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cheat's",
+       "at": 0,
+       "gives": "CHEATS",
+       "note": "taken as written, with its final S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trickster has swapped someone's luggage.",
+     "definitionFit": "It is a small sealed packet or pouch, for shampoo or lavender, say."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "switched"
+    }
+   }
   },
   {
    "number": 9,
@@ -159,6 +554,62 @@
    "clue": {
     "text": "Labour Party's original panache might become remote",
     "enumeration": "14"
+   },
+   "solution": "UNAPPROACHABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "remote",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might become",
+       "at": 32,
+       "note": "something that might become another thing can be reshaped, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Labour",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "original",
+         "at": 15,
+         "note": "original means coming at the beginning, so only an opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Party's",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "words": "panache",
+       "at": 24,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A British political party risks losing the flair it started with.",
+     "walkthrough": "'Labour Party' is split: 'original' takes only the P of Party, and 'might become' mixes all the letters.",
+     "definitionFit": "Someone distant and aloof in manner is hard to talk to."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "original"
+    }
    }
   },
   {
@@ -179,7 +630,46 @@
      }
     ]
    },
-   "solution": "ILLUMINED"
+   "solution": "ILLOMENED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unpromising",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "sported",
+       "at": 23,
+       "note": "to sport can mean to play about or frolic, so letters are thrown into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "line",
+       "at": 12,
+       "note": "taken as written"
+      },
+      {
+       "words": "model",
+       "at": 17,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wore the dud design from a fashion range.",
+     "walkthrough": "'Sported' reads as 'wore'; it is the anagram signal in its older sense of 'frolicked'.",
+     "definitionFit": "Something attended by bad portents looks unlikely to turn out well."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sported"
+    }
+   }
   },
   {
    "number": 11,
@@ -193,7 +683,63 @@
     "text": "High bishop, maybe, associated with endless formality",
     "enumeration": "5"
    },
-   "solution": "MANIC"
+   "solution": "MANIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "High",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "associated with",
+       "at": 20,
+       "note": "things associated are joined together, so parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bishop, maybe",
+       "at": 5,
+       "gives": "MAN",
+       "note": "a bishop is one example of a man, meaning a chess piece"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endless",
+         "at": 36,
+         "note": "endless means without its end, so a final letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "formality",
+         "at": 44,
+         "gives": "ICE",
+         "note": "ice can mean a cold, stiff formality of manner"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A senior churchman is tied up with unending ceremony.",
+     "walkthrough": "'High bishop' reads as one senior churchman; split the pair, and the bishop is a chess piece while 'High' describes a mood.",
+     "definitionFit": "Both describe a person in a wildly excited or elated mood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "High"
+    }
+   }
   },
   {
    "number": 12,
@@ -212,6 +758,47 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "GROWNUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in says one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "team",
+       "at": 25,
+       "gives": "GROUP",
+       "note": "a team is a group of people"
+      },
+      {
+       "words": "bridge players",
+       "at": 7,
+       "gives": "WN",
+       "note": "bridge players are named by compass points; here West and North"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The card squad includes some older members.",
+     "definitionFit": "Both describe someone who has reached adulthood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mature"
+    }
    }
   },
   {
@@ -226,7 +813,41 @@
     "text": "Abnormal Sievert reading makes one uneasy",
     "enumeration": "7"
    },
-   "solution": "RESTIVE"
+   "solution": "RESTIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "uneasy",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Abnormal",
+       "at": 0,
+       "note": "abnormal means out of the usual order, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sievert",
+       "at": 9,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worrying radiation measurement causes alarm.",
+     "walkthrough": "A sievert is a unit of radiation dose, but only its letters matter.",
+     "definitionFit": "Someone fidgety and impatient cannot settle or feel comfortable."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sievert"
+    }
+   }
   },
   {
    "number": 14,
@@ -239,6 +860,48 @@
    "clue": {
     "text": "Service? Judge is facing appeal",
     "enumeration": "5"
+   },
+   "solution": "REFIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Service",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is facing",
+       "at": 15,
+       "note": "one thing facing another stands directly next to it, so parts are adjacent"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Judge",
+       "at": 9,
+       "gives": "REF",
+       "note": "a ref, or referee, judges play in a match"
+      },
+      {
+       "words": "appeal",
+       "at": 25,
+       "gives": "IT",
+       "note": "it is an old slang word for sex appeal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is there a church service, or court duty, for a judge whose ruling is being challenged?",
+     "walkthrough": "The surface suggests a courtroom; the judge is a match official, the appeal is the sexual kind, and 'is facing' just puts them together.",
+     "definitionFit": "To overhaul a ship or machine and restore it to working order is a kind of maintenance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "appeal"
+    }
    }
   },
   {
@@ -253,7 +916,48 @@
     "text": "Pipe, split by crack, yielded",
     "enumeration": "8"
    },
-   "solution": "RETURNED"
+   "solution": "RETURNED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "yielded",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "split by",
+       "at": 6,
+       "note": "something split by another thing is parted to let it in"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pipe",
+       "at": 0,
+       "gives": "REED",
+       "note": "a reed is a simple rustic musical pipe"
+      },
+      {
+       "words": "crack",
+       "at": 15,
+       "gives": "TURN",
+       "note": "a crack at something is an attempt, or a turn"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fractured piece of plumbing finally gave way.",
+     "walkthrough": "'Yielded' looks like 'gave way' but has its financial sense; the crack is a 'go' at something. 'Split by' opens up the pipe.",
+     "definitionFit": "An investment that produced a profit gave that money back to the investor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crack"
+    }
+   }
   },
   {
    "number": 16,
@@ -267,7 +971,33 @@
     "text": "Go back a bit",
     "enumeration": "9"
    },
-   "solution": "REMINISCE"
+   "solution": "REMINISCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go back a bit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Go back a bit",
+       "at": 0,
+       "note": "the going back is in time rather than space, and is done in the mind"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It reads like an instruction to a driver to reverse slightly; the journey is into one's own past.",
+     "definitionFit": "To talk or think fondly about old times is to return to the past in memory."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 17,
@@ -281,7 +1011,49 @@
     "text": "Intellectual brother's into grass",
     "enumeration": "8"
    },
-   "solution": "CEREBRAL"
+   "solution": "CEREBRAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Intellectual",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 23,
+       "note": "into says one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "grass",
+       "at": 28,
+       "gives": "CEREAL",
+       "note": "a cereal such as wheat or barley is a kind of grass"
+      },
+      {
+       "words": "brother's",
+       "at": 13,
+       "gives": "BR",
+       "note": "Br is the abbreviation for Brother, a monk's title"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clever man's sibling enjoys smoking cannabis.",
+     "walkthrough": "'Into grass' reads as keen on cannabis; it is literal insertion in a plant.",
+     "definitionFit": "The adjective comes from the brain, and describes things that appeal to the mind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "grass"
+    }
+   }
   },
   {
    "number": 18,
@@ -294,6 +1066,53 @@
    "clue": {
     "text": "With fiddles for intro, beat time like a metronome, maybe?",
     "enumeration": "8"
+   },
+   "solution": "CONSTANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like a metronome, maybe",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "for intro",
+       "at": 13,
+       "note": "an intro comes first, so this part opens the sequence"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fiddles",
+       "at": 5,
+       "gives": "CONS",
+       "note": "fiddles here are swindles, or cons"
+      },
+      {
+       "words": "beat",
+       "at": 24,
+       "gives": "TAN",
+       "note": "to tan someone's hide is to beat them"
+      },
+      {
+       "words": "time",
+       "at": 29,
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "After an opening on the violins, someone keeps rhythm as steadily as a machine.",
+     "walkthrough": "The music is all disguise: the fiddles are swindles, 'beat' means thrash, and 'for intro' says the swindles come first.",
+     "definitionFit": "The ticking device never varies its tempo, so it is a good example of something unchanging."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fiddles"
+    }
    }
   },
   {
@@ -307,6 +1126,40 @@
    "clue": {
     "text": "A stage dance",
     "enumeration": "7"
+   },
+   "solution": "ONESTEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dance",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "ONE",
+       "note": "a means a single one"
+      },
+      {
+       "words": "stage",
+       "at": 2,
+       "gives": "STEP",
+       "note": "a stage in a process is a step"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Stage' suggests a theatre, but it is a phase in a process.",
+     "definitionFit": "It is a ballroom number of the early twentieth century, akin to the foxtrot."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stage"
+    }
    }
   },
   {
@@ -321,7 +1174,40 @@
     "text": "Combine farmer gets, with parts missing",
     "enumeration": "5"
    },
-   "solution": "MERGE"
+   "solution": "MERGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Combine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "with parts missing",
+       "at": 21,
+       "note": "if some parts are missing, only a portion of the text remains"
+      }
+     ],
+     "parts": [
+      {
+       "words": "farmer gets",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A harvesting machine arrives at the farm incomplete.",
+     "walkthrough": "'Combine' poses as a combine harvester; it is a verb. 'With parts missing' trims letters from both ends of the phrase.",
+     "definitionFit": "Both verbs mean to join separate things into one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Combine"
+    }
+   }
   },
   {
    "number": 21,
@@ -335,7 +1221,48 @@
     "text": "City's skirted by scout rally",
     "enumeration": "7"
    },
-   "solution": "RECOVER"
+   "solution": "RECOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rally",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "skirted by",
+       "at": 7,
+       "note": "to skirt something is to go round its edge, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "scout",
+       "at": 18,
+       "gives": "ROVER",
+       "note": "a Rover was a senior member of the Scouts"
+      },
+      {
+       "words": "City's",
+       "at": 0,
+       "gives": "EC",
+       "note": "EC is the postcode area of the City, London's financial district"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gathering of youngsters in uniform passes round the edge of a town.",
+     "walkthrough": "'Scout rally' reads as a youth gathering, but 'rally' is a verb. 'Skirted by' puts the City's postcode inside.",
+     "definitionFit": "Both mean to regain strength after illness or a setback."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rally"
+    }
+   }
   },
   {
    "number": 22,
@@ -361,6 +1288,30 @@
    "clue": {
     "text": "Hot air calling for a salve",
     "enumeration": "7"
+   },
+   "solution": "EYEWASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hot air",
+      "at": 0,
+      "meaning": "empty or insincere talk; nonsense"
+     },
+     {
+      "text": "calling for a salve",
+      "at": 8,
+      "meaning": "a need for soothing lotion, here one that relieves a sore part of the face"
+     }
+    ],
+    "explanation": {
+     "surface": "The heat in the atmosphere makes someone need a soothing ointment.",
+     "walkthrough": "'Hot air' looks like the cause of sore skin, but it means empty talk.",
+     "definitionFit": "Informally it is nonsense, or hot air; literally it is a soothing lotion wanted when the eyes are sore."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "air"
+    }
    }
   },
   {
@@ -374,6 +1325,40 @@
    "clue": {
     "text": "Lady taken in by champagne socialists",
     "enumeration": "5"
+   },
+   "solution": "AGNES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lady",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "taken in by",
+       "at": 5,
+       "note": "what is taken in is held inside something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "champagne socialists",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gentlewoman is deceived by wealthy left-wingers.",
+     "walkthrough": "'Taken in by' suggests being fooled, but is literal. Champagne socialists are rich people with left-wing views.",
+     "definitionFit": "It is a female first name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "taken"
+    }
    }
   },
   {
@@ -388,7 +1373,52 @@
     "text": "Bracelet, piece with interwoven lace",
     "enumeration": "7"
    },
-   "solution": "MANACLE"
+   "solution": "MANACLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bracelet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "piece",
+       "at": 10,
+       "gives": "MAN",
+       "note": "a man is a piece in chess or draughts"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "interwoven",
+         "at": 21,
+         "note": "interwoven means threaded together in a new pattern, so letters are mixed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lace",
+         "at": 32,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of jewellery has delicate threads worked through it.",
+     "walkthrough": "'Interwoven' turns LACE into ACLE. The bracelet is no ornament: it is slang for a handcuff.",
+     "definitionFit": "In slang, bracelets are handcuffs, shackles closed round the wrists."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Bracelet"
+    }
+   }
   },
   {
    "number": 26,
@@ -401,6 +1431,48 @@
    "clue": {
     "text": "Reserves in money, huge figure",
     "enumeration": "5"
+   },
+   "solution": "TITAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "huge figure",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "in says one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "money",
+       "at": 12,
+       "gives": "TIN",
+       "note": "tin is old slang for money"
+      },
+      {
+       "words": "Reserves",
+       "at": 0,
+       "gives": "TA",
+       "note": "the TA is the Territorial Army, Britain's volunteer reserve force"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The cash savings amount to an enormous sum.",
+     "walkthrough": "The surface is about savings, but the reserves are part-time soldiers and the figure is a person, not a number.",
+     "definitionFit": "In Greek myth this was one of a race of giants."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "figure"
+    }
    }
   },
   {
@@ -420,6 +1492,48 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BENDSOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stoops",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in says one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Jag",
+       "at": 24,
+       "gives": "BENDER",
+       "note": "a jag is a drinking spree, or bender"
+      },
+      {
+       "words": "gold coin",
+       "at": 11,
+       "gives": "SOV",
+       "note": "sov is short for sovereign, a British gold coin worth a pound"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone leans down to retrieve a piece of treasure from their luxury car.",
+     "walkthrough": "'Jag' looks like a Jaguar car, helped by its capital, but it is a drinking bout.",
+     "definitionFit": "Both mean leans the body forward and down from the waist."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Jag"
+    }
    }
   },
   {
@@ -433,6 +1547,48 @@
    "clue": {
     "text": "Animals tucking into grass fodder",
     "enumeration": "8"
+   },
+   "solution": "RAPESEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fodder",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "tucking into",
+       "at": 8,
+       "note": "to tuck one thing into another is to slip it inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "grass",
+       "at": 21,
+       "gives": "REED",
+       "note": "a reed is a tall grass of wet places"
+      },
+      {
+       "words": "Animals",
+       "at": 0,
+       "gives": "APES",
+       "note": "apes are animals such as gorillas and chimpanzees"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Livestock are enjoying a meal of pasture.",
+     "walkthrough": "'Tucking into' reads as eating heartily; it really means slipping inside.",
+     "definitionFit": "The oil-bearing crop is also used to feed farm livestock."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tucking"
+    }
    }
   },
   {
@@ -447,7 +1603,48 @@
     "text": "Bird? Turkey, consumed by PM",
     "enumeration": "6"
    },
-   "solution": "PETREL"
+   "solution": "PETREL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "consumed by",
+       "at": 14,
+       "note": "what is consumed ends up inside the consumer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "PM",
+       "at": 26,
+       "gives": "PEEL",
+       "note": "Sir Robert Peel was a nineteenth-century British Prime Minister"
+      },
+      {
+       "words": "Turkey",
+       "at": 6,
+       "gives": "TR",
+       "note": "TR is the international country code for Turkey"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Prime Minister is eating poultry.",
+     "walkthrough": "After 'Bird?' the turkey looks like food, but it is the country. 'Consumed by' puts its code inside the Prime Minister.",
+     "definitionFit": "It names a family of seabirds, including the storm variety."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Turkey"
+    }
+   }
   }
  ]
 }
