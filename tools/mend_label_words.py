@@ -15,6 +15,7 @@ def main(argv):
     write = "--write" in argv
     paths = [a for a in argv if not a.startswith("--")] or sorted(str(p) for p in (fetch_puzzle.ROOT / "puzzles").rglob("*.json"))
     n = files = 0
+    left = []
     for p in paths:
         path = Path(p)
         try:
@@ -22,6 +23,10 @@ def main(argv):
             new = label_words.mended(puzzle)
         except (ValueError, KeyError, AttributeError):
             continue
+        for a, b in zip(puzzle.get("entries") or [], new.get("entries") or []):
+            if a == b and isinstance(a.get("clue"), dict) and label_words.cut(a["clue"].get("text")) is not None:
+                left.append(f"{path.stem} {a['number']}-{a['direction']}: {a['clue']['text']!r} "
+                            f"(group {a.get('group')}, {(puzzle.get('source') or {}).get('retrievedFrom')})")
         if new is puzzle:
             continue
         files += 1
@@ -33,6 +38,9 @@ def main(argv):
         if write:
             path.write_text(json.dumps(new, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
             fetch_puzzle.write_shim(path, new)
+    for line in left:
+        print("LEFT", line)
+    print(f"{len(left)} clues open with a label that is not mended (no group, not a leader, or not an OCR channel)")
     print(f"{n} clues in {files} puzzles {'mended' if write else 'mendable'}")
 
 
