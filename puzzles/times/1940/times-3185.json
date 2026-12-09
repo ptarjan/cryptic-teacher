@@ -15,8 +15,49 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
+  "printed": {
+   "1-across": "CALABASH",
+   "1-down": "CARUSO",
+   "2-down": "LUNCHEONBASKETS",
+   "3-down": "BAIT",
+   "4-down": "SKELETON",
+   "5-across": "CHEQUE",
+   "6-down": "HIDDENHAND",
+   "7-down": "QUITEIMPOSSIBLE",
+   "8-down": "EVENTIDE",
+   "9-down": "BIDDY",
+   "10-across": "RUNLIKEWILDFIRE",
+   "11-across": "SOHO",
+   "13-down": "BEERGARDEN",
+   "14-across": "BOREDOM",
+   "15-across": "SHAMED",
+   "16-down": "DUNBLANE",
+   "17-down": "MARIANNE",
+   "18-across": "UNBORN",
+   "19-across": "TAUNTON",
+   "21-down": "RECENT",
+   "22-across": "BESSARABIA",
+   "23-across": "ESTE",
+   "24-down": "AREA",
+   "25-across": "AMENDEHONORABLE",
+   "26-across": "ESSENE",
+   "27-across": "DECADENT"
+  },
+  "looked": {
+   "12-across": {
+    "answer": "BEDDGELERT",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +71,61 @@
     "text": "In this vessel a lake gets its return in money",
     "enumeration": "8"
    },
-   "solution": "CALABASH"
+   "solution": "CALABASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this vessel",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 38,
+       "pick": 2,
+       "note": "one piece goes inside another, as coins go in a purse"
+      }
+     ],
+     "parts": [
+      {
+       "words": "money",
+       "at": 41,
+       "gives": "CASH",
+       "note": "cash is money in hand"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "gets its return",
+         "at": 22,
+         "note": "a return is a journey back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a lake",
+         "at": 15,
+         "gives": "BALA",
+         "note": "Bala is the largest natural lake in Wales"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lake somehow earns its profit in cash while being carried in a boat.",
+     "walkthrough": "'gets its return' turns the Welsh lake BALA into ALAB, and the second 'in' puts that inside CASH. The vessel is for holding drink, not for sailing.",
+     "definitionFit": "A dried gourd of this kind is hollowed out to make a bottle or bowl."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +139,11 @@
     "text": "Scour a singer",
     "enumeration": "6"
    },
-   "solution": "CARUSO"
+   "solution": "CARUSO",
+   "annotationWithheld": {
+    "why": "Scour a singer: CARUSO is an anagram of SCOUR A and 'singer' defines it, but the clue prints no word to signal the anagram.",
+    "clue": "Scour a singer"
+   }
   },
   {
    "number": 2,
@@ -64,7 +163,34 @@
      }
     ]
    },
-   "solution": "LUNCHEONBASKETS"
+   "solution": "LUNCHEONBASKETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They contain diet for training, so to speak",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They contain diet for training, so to speak",
+       "at": 0,
+       "note": "'training' is travelling by train, so this is food carried for a railway journey"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'training' suggests an athlete's regime, but here it is going by train: railway passengers could buy a packed meal at the station.",
+     "definitionFit": "Railway stations sold these hampers of cold food to passengers to eat on the journey."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "training"
+    }
+   }
   },
   {
    "number": 3,
@@ -78,7 +204,49 @@
     "text": "It is an attraction when I go in to bat",
     "enumeration": "4"
    },
-   "solution": "BAIT"
+   "solution": "BAIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is an attraction",
+      "at": 0,
+      "note": "'It is' only points to the thing being defined, which is a lure"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "go in to",
+       "at": 27,
+       "note": "entering something, so one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bat",
+       "at": 36,
+       "gives": "BAT",
+       "note": "taken as written"
+      },
+      {
+       "words": "I",
+       "at": 25,
+       "gives": "I",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricketer boasts that the crowds flock to see them when their turn to bat comes.",
+     "walkthrough": "In cricket a player 'goes in to bat' when their turn comes; here 'go in to' is the instruction to put I inside BAT.",
+     "definitionFit": "Food on a hook or in a trap is there to lure the prey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bat"
+    }
+   }
   },
   {
    "number": 4,
@@ -92,7 +260,34 @@
     "text": "Key for a coffin?",
     "enumeration": "8"
    },
-   "solution": "SKELETON"
+   "solution": "SKELETON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Key for a coffin?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Key for a coffin?",
+       "at": 0,
+       "note": "a kind of key shares its name with what a coffin ends up holding"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The master key that opens many locks has the same name as the bones that lie in a coffin.",
+     "definitionFit": "A pared-down key that fits many locks bears this name, and the bones of the dead lie in a coffin."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Key"
+    }
+   }
   },
   {
    "number": 5,
@@ -106,7 +301,34 @@
     "text": "One need not be an artist to draw it",
     "enumeration": "6"
    },
-   "solution": "CHEQUE"
+   "solution": "CHEQUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One need not be an artist to draw it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One need not be an artist to draw it",
+       "at": 0,
+       "note": "'draw' here is a banking word, for making out an order to pay"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'draw' suggests a pencil, but it is the banking sense: to draw on an account is to write an order for the bank to pay.",
+     "definitionFit": "Anyone with a bank account can draw one, which means writing it out for payment."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "draw"
+    }
+   }
   },
   {
    "number": 6,
@@ -126,7 +348,33 @@
      }
     ]
    },
-   "solution": "HIDDENHAND"
+   "solution": "HIDDENHAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dummy, till after the lead",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dummy, till after the lead",
+       "at": 0,
+       "note": "in bridge, dummy's cards are kept from view until the first card has been led"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is bridge: dummy is the declarer's partner, whose cards are laid face up on the table only once an opponent has led the first card.",
+     "definitionFit": "Dummy's cards in bridge are unseen until the opening lead is made, then they are laid face up."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Dummy"
+    }
+   }
   },
   {
    "number": 7,
@@ -146,7 +394,34 @@
      }
     ]
    },
-   "solution": "QUITEIMPOSSIBLE"
+   "solution": "QUITEIMPOSSIBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such things are not done",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such things are not done",
+       "at": 0,
+       "note": "'not done' is a social rebuke, but it can also be taken literally: nobody can do them"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'not done' usually means bad manners; taken literally, these are things that nobody can do.",
+     "definitionFit": "What cannot happen is never done, and behaviour that is 'not done' is socially out of the question."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "done"
+    }
+   }
   },
   {
    "number": 8,
@@ -160,7 +435,35 @@
     "text": "Level movement of the sea",
     "enumeration": "8"
    },
-   "solution": "EVENTIDE"
+   "solution": "EVENTIDE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Level",
+       "at": 0,
+       "gives": "EVEN",
+       "note": "a level surface is even, with no bumps"
+      },
+      {
+       "words": "movement of the sea",
+       "at": 6,
+       "gives": "TIDE",
+       "note": "the tide is the sea's daily rise and fall"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The sea is moving smoothly, with no swell.",
+     "walkthrough": "No word here defines the answer, as older Times clues allowed: the two pieces side by side are the whole clue. The result is an old word for dusk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Level"
+    }
+   }
   },
   {
    "number": 9,
@@ -174,7 +477,33 @@
     "text": "It is a dangerous drink when red",
     "enumeration": "5"
    },
-   "solution": "BIDDY"
+   "solution": "BIDDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is a dangerous drink when red",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is a dangerous drink when red",
+       "at": 0,
+       "note": "put 'red' in front and it names a rough drink of cheap wine and methylated spirit"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Add 'red' before the answer and you have British slang for cheap red wine laced with methylated spirit, notorious for harming its drinkers.",
+     "definitionFit": "With 'red' before it, the word names a notorious mix of cheap wine and methylated spirit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "red"
+    }
+   }
   },
   {
    "number": 10,
@@ -198,7 +527,34 @@
      }
     ]
    },
-   "solution": "RUNLIKEWILDFIRE"
+   "solution": "RUNLIKEWILDFIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Set a very hot pace",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Set a very hot pace",
+       "at": 0,
+       "note": "'hot' is both fast and burning, so think of something that spreads with great speed and heat"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'hot' means fast when said of a pace, but the phrase wanted also takes the heat literally.",
+     "definitionFit": "A blaze through dry country moves at speed, so the simile describes going very fast, and hot besides."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hot"
+    }
+   }
   },
   {
    "number": 11,
@@ -212,7 +568,30 @@
     "text": "A coursing call in London",
     "enumeration": "4"
    },
-   "solution": "SOHO"
+   "solution": "SOHO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A coursing call",
+      "at": 0,
+      "meaning": "coursing is hunting hares with dogs, and this is the old cry raised when a hare is found"
+     },
+     {
+      "text": "in London",
+      "at": 16,
+      "meaning": "a district of the West End known for its restaurants and nightlife"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is shouting to hounds in the middle of the capital.",
+     "walkthrough": "The London district is usually said to have taken its name from the hunting cry, so the two halves are really one word.",
+     "definitionFit": "Hare hunters shouted it on finding their quarry, and the West End district is thought to be named after that cry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "call"
+    }
+   }
   },
   {
    "number": 12,
@@ -225,6 +604,32 @@
    "clue": {
     "text": "Where a dog died",
     "enumeration": "10"
+   },
+   "solution": "BEDDGELERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where a dog died",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where a dog died",
+       "at": 0,
+       "note": "a Welsh legend: a prince killed his faithful hound by mistake, and a village is named for its grave"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In the legend Prince Llywelyn killed his hound Gelert, thinking it had eaten his baby, then found it had saved the child from a wolf. The village in Snowdonia shows the grave.",
+     "definitionFit": "This Welsh village's name means Gelert's grave, after the faithful hound of legend killed there by Prince Llywelyn."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -239,7 +644,34 @@
     "text": "This plot of land is not dry, at any rate",
     "enumeration": "10"
    },
-   "solution": "BEERGARDEN"
+   "solution": "BEERGARDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This plot of land is not dry, at any rate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This plot of land is not dry, at any rate",
+       "at": 0,
+       "note": "'dry' means without alcohol, so this is an outdoor place where drink is served"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'dry' sounds like a remark about the soil, but a dry place is one where no alcohol is sold.",
+     "definitionFit": "Alcohol is served at tables on this outdoor ground beside a pub, so it is anything but teetotal."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dry"
+    }
+   }
   },
   {
    "number": 14,
@@ -253,7 +685,47 @@
     "text": "See red in a time of good trade",
     "enumeration": "7"
    },
-   "solution": "BOREDOM"
+   "solution": "BOREDOM",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "See",
+       "at": 0,
+       "note": "an invitation to look at how one piece is placed within the other"
+      },
+      {
+       "text": "in",
+       "at": 8,
+       "note": "one piece sits inside another, with letters on both sides"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a time of good trade",
+       "at": 11,
+       "gives": "BOOM",
+       "note": "a boom is a spell when business thrives"
+      },
+      {
+       "words": "red",
+       "at": 4,
+       "gives": "RED",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone loses their temper although business is thriving.",
+     "walkthrough": "'See' just points you to the sight of RED standing 'in' BOOM. No word defines the answer, as older Times clues allowed; 'See red' is not about anger."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "See"
+    }
+   }
   },
   {
    "number": 15,
@@ -268,7 +740,41 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "SHAMED"
+   "solution": "SHAMED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "one piece sits inside another, with letters on both sides"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a hut",
+       "at": 11,
+       "gives": "SHED",
+       "note": "a shed is a simple wooden hut"
+      },
+      {
+       "words": "Morning",
+       "at": 0,
+       "gives": "AM",
+       "note": "a.m., ante meridiem, marks times before noon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Day breaks for somebody sleeping in a simple cabin.",
+     "walkthrough": "No word here defines the answer, as older Times clues allowed: 'in' puts AM inside SHED and that is the whole clue."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -282,7 +788,11 @@
     "text": "Lend a bun in a cathedral city",
     "enumeration": "8"
    },
-   "solution": "DUNBLANE"
+   "solution": "DUNBLANE",
+   "annotationWithheld": {
+    "why": "Lend a bun in a cathedral city: DUNBLANE is an anagram of LEND A BUN and 'a cathedral city' defines it, but the clue prints no word to signal the anagram ('in' is only a link).",
+    "clue": "Lend a bun in a cathedral city"
+   }
   },
   {
    "number": 17,
@@ -296,7 +806,33 @@
     "text": "France herself",
     "enumeration": "8"
    },
-   "solution": "MARIANNE"
+   "solution": "MARIANNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "France herself",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "France herself",
+       "at": 0,
+       "note": "'herself' is literal: the French Republic is pictured as a woman with a name of her own"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The French Republic is personified as a woman in a red cap, seen on its coins, stamps and town-hall busts, as Britain is by Britannia.",
+     "definitionFit": "She is the female figure who personifies the French Republic on coins, stamps and busts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "herself"
+    }
+   }
   },
   {
    "number": 18,
@@ -310,7 +846,32 @@
     "text": "\"In states — and accents yet unknown '(Shakespeare)",
     "enumeration": "6"
    },
-   "solution": "UNBORN"
+   "solution": "UNBORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In states — and accents yet unknown '(Shakespeare)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In states — and accents yet unknown '(Shakespeare)",
+       "at": 1,
+       "note": "a quotation with a word missing: Cassius in Julius Caesar, foretelling that their deed will be acted by later nations"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The dash is the missing word. Cassius, just after Caesar's murder, says the scene will be acted over in countries that do not exist yet.",
+     "definitionFit": "In Julius Caesar, Cassius says the scene will be acted in nations that have not come into being."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -324,7 +885,37 @@
     "text": "Keep on jeering in the West",
     "enumeration": "7"
    },
-   "solution": "TAUNTON"
+   "solution": "TAUNTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the West",
+      "at": 16,
+      "note": "the West Country, the south-west of England, where this town lies"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "TAUNT ON",
+     "parts": [
+      {
+       "words": "Keep on jeering",
+       "at": 0,
+       "note": "to jeer is to mock, and to keep on is to continue doing it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cowboys of the Wild West are urged not to stop their mocking.",
+     "walkthrough": "'the West' is not cowboy country but England's West Country: the answer is the county town of Somerset.",
+     "definitionFit": "The county town of Somerset lies in the West Country, the south-west of England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "West"
+    }
+   }
   },
   {
    "number": 20,
@@ -337,6 +928,41 @@
    "clue": {
     "text": "A graduate though a former Lord Mayor",
     "enumeration": "5"
+   },
+   "solution": "BATHO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a former Lord Mayor",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A graduate",
+       "at": 0,
+       "gives": "BA",
+       "note": "a BA is a Bachelor of Arts, someone with a first degree"
+      },
+      {
+       "words": "though",
+       "at": 11,
+       "gives": "THO",
+       "note": "tho is a short spelling of though"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody who once held high civic office nevertheless has a university degree.",
+     "walkthrough": "The surname is that of Sir Charles, Lord Mayor of London in 1927-28, whom solvers of the day would remember.",
+     "definitionFit": "Sir Charles of this surname was head of the City of London's corporation in 1927-28."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "though"
+    }
    }
   },
   {
@@ -351,7 +977,48 @@
     "text": "It's less than a red cent, a penny less",
     "enumeration": "6"
    },
-   "solution": "DECENT"
+   "solution": "RECENT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "It's less than",
+       "at": 0,
+       "note": "what you want is smaller than what follows, so something must come off"
+      },
+      {
+       "text": "less",
+       "at": 35,
+       "pick": 2,
+       "note": "less means minus, so the letter it goes with is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a red cent",
+       "at": 15,
+       "gives": "REDCENT",
+       "note": "the two words as printed, a coin of the smallest value"
+      },
+      {
+       "words": "a penny",
+       "at": 27,
+       "gives": "D",
+       "note": "d is the old British penny, from the Latin denarius"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The sum in question is so tiny that it falls a penny short of the smallest coin.",
+     "walkthrough": "No word defines the answer, as older Times clues allowed. 'It's less than' and 'less' both tell you to take D, Britain's pre-decimal penny, out of RED CENT."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "penny"
+    }
+   }
   },
   {
    "number": 22,
@@ -365,7 +1032,47 @@
     "text": "The Eastern land has a good queen at the head",
     "enumeration": "10"
    },
-   "solution": "BESSARABIA"
+   "solution": "BESSARABIA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 17,
+       "note": "one piece has another attached to it"
+      },
+      {
+       "text": "at the head",
+       "at": 34,
+       "note": "the head is the front, so this piece comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a good queen",
+       "at": 21,
+       "gives": "BESS",
+       "note": "Good Queen Bess is the popular name for Elizabeth I of England"
+      },
+      {
+       "words": "The Eastern land",
+       "at": 0,
+       "gives": "ARABIA",
+       "note": "Arabia is the peninsula east of the Red Sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An oriental country is ruled by a kindly female monarch.",
+     "walkthrough": "'has' and 'at the head' put BESS in front of ARABIA. No separate word defines the answer, a region of Eastern Europe between the Dniester and the Prut."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
+   }
   },
   {
    "number": 23,
@@ -379,7 +1086,40 @@
     "text": "A princely house in the West End of London",
     "enumeration": "4"
    },
-   "solution": "ESTE"
+   "solution": "ESTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A princely house",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "the letters wanted lie within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the West End of London",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A palatial mansion stands in a fashionable quarter of the capital.",
+     "walkthrough": "'house' is a dynasty, not a building: this Italian family ruled Ferrara and Modena. Its name runs across the join of 'West End'.",
+     "definitionFit": "The Italian noble dynasty of this name ruled Ferrara and Modena."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "house"
+    }
+   }
   },
   {
    "number": 24,
@@ -393,7 +1133,28 @@
     "text": "Space downstairs",
     "enumeration": "4"
    },
-   "solution": "AREA"
+   "solution": "AREA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Space",
+      "at": 0,
+      "meaning": "an amount of surface or room"
+     },
+     {
+      "text": "downstairs",
+      "at": 6,
+      "meaning": "in old town houses, the sunken court outside the basement, reached by steps from the street"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second sense is British: the sunken yard in front of a town house's basement, with steps down from the pavement to the servants' door.",
+     "definitionFit": "It is an extent of ground, and also the sunken yard by the basement of an old British town house."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -413,7 +1174,34 @@
      }
     ]
    },
-   "solution": "AMENDEHONORABLE"
+   "solution": "AMENDEHONORABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A gentlemanly make-up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A gentlemanly make-up",
+       "at": 0,
+       "note": "'make-up' is not cosmetics but making up for a wrong, as a person of honour would"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'make-up' suggests face powder, but it is making up after an offence. The French phrase, spelt the French way, means a public and handsome apology.",
+     "definitionFit": "The French phrase means a full apology that makes up for an offence and restores the injured person's honour."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "make-up"
+    }
+   }
   },
   {
    "number": 26,
@@ -427,7 +1215,54 @@
     "text": "Back S.S.E. to a point nearer north",
     "enumeration": "6"
    },
-   "solution": "ESSENE"
+   "solution": "ESSENE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 12,
+       "note": "one piece is brought up to the next, side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Back",
+         "at": 0,
+         "note": "going back means the letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "S.S.E.",
+         "at": 5,
+         "gives": "SSE",
+         "note": "the compass abbreviation as printed"
+        }
+       ]
+      },
+      {
+       "words": "a point nearer north",
+       "at": 15,
+       "gives": "ENE",
+       "note": "east-north-east, a compass point on the northern side of east"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship's crew is told to turn from south-south-east to a more northerly course.",
+     "walkthrough": "'Back' turns SSE into ESS, and 'to' joins it to ENE. No word defines the answer, a member of an ancient Jewish sect."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Back"
+    }
+   }
   },
   {
    "number": 27,
@@ -441,7 +1276,48 @@
     "text": "Going down, like a rebel in a hole",
     "enumeration": "8"
    },
-   "solution": "DECADENT"
+   "solution": "DECADENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Going down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "one piece sits inside another, with letters on both sides"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a hole",
+       "at": 28,
+       "gives": "DENT",
+       "note": "a dent is a hollow knocked into a surface"
+      },
+      {
+       "words": "a rebel",
+       "at": 17,
+       "gives": "CADE",
+       "note": "Jack Cade led the Kentish rebellion of 1450 against Henry VI"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is sinking out of sight like an outlaw hiding in a pit.",
+     "walkthrough": "'in' puts CADE, leader of the 1450 Kent uprising against Henry VI, inside DENT. 'Going down' is moral decline, not descent, and 'like' just joins the two halves.",
+     "definitionFit": "A society going down in its standards and morals is in decline."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "down"
+    }
+   }
   }
  ]
 }
