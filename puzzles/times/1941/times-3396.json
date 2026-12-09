@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-16",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "SPOKEWISE",
    "1-down": "SALIC",
@@ -48,8 +48,18 @@
    "25-down": "STEP",
    "26-across": "ATALANTA",
    "29-across": "PARTSONGS"
+  },
+  "looked": {
+   "28-across": {
+    "answer": "EVENS",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +73,35 @@
     "text": "It sounds as if the wheelwright were something of a sage",
     "enumeration": "9"
    },
-   "solution": "SPOKEWISE"
+   "solution": "SPOKEWISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It sounds as if the wheelwright were something of a sage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It sounds as if the wheelwright were something of a sage",
+       "at": 0,
+       "note": "a sage utters sound judgments, and a wheelwright knows all about one part of a wheel; hear the description as a remark about how a wise person talked"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A craftsman who makes wheels turns out to be something of a philosopher.",
+     "walkthrough": "'It sounds' points to hearing two words together: the sage 'spoke wise', and a wheelwright deals in spokes.",
+     "definitionFit": "Said as two words it describes a sage's talk, while the first half is a bar of a wheel."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sounds"
+    }
+   }
   },
   {
    "number": 1,
@@ -77,7 +115,35 @@
     "text": "Women can't hope to succeed under this system",
     "enumeration": "5"
    },
-   "solution": "SALIC"
+   "solution": "SALIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Women can't hope to succeed under this system",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Women can't hope to succeed under this system",
+       "at": 0,
+       "note": "to succeed here is to inherit a throne, and an old Frankish law barred women from doing so"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A complaint that women have no chance of getting ahead.",
+     "walkthrough": "'Succeed' means to inherit the crown, not to do well.",
+     "definitionFit": "The law of this name kept females from inheriting a throne, notably in France."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "succeed"
+    }
+   }
   },
   {
    "number": 2,
@@ -101,7 +167,29 @@
      }
     ]
    },
-   "solution": "OUTOFHAND"
+   "solution": "OUTOFHAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Undisciplined",
+      "at": 0,
+      "meaning": "unruly and beyond control"
+     },
+     {
+      "text": "way of playing cards",
+      "at": 14,
+      "meaning": "a card player takes each card from those held"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The 'hand' is the set of cards a player holds, and every card played comes from it.",
+     "definitionFit": "Unruly people have got beyond control, and each card played comes from those a player holds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Undisciplined"
+    }
+   }
   },
   {
    "number": 3,
@@ -115,7 +203,35 @@
     "text": "It's often under canvas",
     "enumeration": "5"
    },
-   "solution": "EASEL"
+   "solution": "EASEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's often under canvas",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's often under canvas",
+       "at": 0,
+       "note": "under canvas usually means in a tent, but canvas is also what a painter works on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is regularly found camping in a tent.",
+     "walkthrough": "The canvas is a painting, not a tent.",
+     "definitionFit": "A painter's wooden stand supports the canvas from below."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "canvas"
+    }
+   }
   },
   {
    "number": 4,
@@ -128,6 +244,52 @@
    "clue": {
     "text": "One is confused about the unknown quantity",
     "enumeration": "4"
+   },
+   "solution": "EXON",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 16,
+       "note": "about can mean on both sides of, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is confused",
+         "at": 4,
+         "note": "something confused is mixed up, so its letters change order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "One",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "the unknown quantity",
+       "at": 22,
+       "gives": "X",
+       "note": "X is the usual algebraic unknown"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is baffled by the unknown in an equation.",
+     "walkthrough": "'Is confused' turns ONE into EON, and 'about' puts it round X. Nothing defines the word, which is an officer of the Yeomen of the Guard, the British monarch's ceremonial bodyguard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -142,7 +304,45 @@
     "text": "The boat is not quite big enough for coal",
     "enumeration": "5"
    },
-   "solution": "COBLE"
+   "solution": "COBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The boat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not quite big enough",
+       "at": 12,
+       "note": "something not quite big enough falls a little short, so a letter is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "coal",
+       "at": 37,
+       "gives": "COBBLE",
+       "note": "a cobble is a lump of coal of a middling size"
+      },
+      {
+       "gives": "B"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vessel is slightly too small to carry its cargo of fuel.",
+     "walkthrough": "'Not quite big enough' takes one B out of COBBLE, a size of coal lump.",
+     "definitionFit": "A flat-bottomed fishing vessel used on the north-east coast of England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "coal"
+    }
+   }
   },
   {
    "number": 5,
@@ -156,7 +356,47 @@
     "text": "Save cress in these 'fissures",
     "enumeration": "9"
    },
-   "solution": "CREVASSES"
+   "solution": "CREVASSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fissures",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in these",
+       "at": 11,
+       "note": "this says the letters are to be found in the word wanted, in some other order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Save",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "cress",
+       "at": 5,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A request to keep salad leaves in some cracks.",
+     "walkthrough": "'In these' is a loose anagram signal: the letters of SAVE CRESS are all in the answer.",
+     "definitionFit": "They are deep cracks, especially those in a glacier."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Save"
+    }
+   }
   },
   {
    "number": 6,
@@ -170,7 +410,35 @@
     "text": "Does a Red Indian deserve a blonde? Ask Dryden",
     "enumeration": "5"
    },
-   "solution": "BRAVE"
+   "solution": "BRAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does a Red Indian deserve a blonde? Ask Dryden",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does a Red Indian deserve a blonde? Ask Dryden",
+       "at": 0,
+       "note": "Dryden's poem Alexander's Feast says who alone deserves the fair, and fair can mean blonde"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An odd question about who should marry whom is referred to a poet.",
+     "walkthrough": "Dryden wrote 'None but the brave deserves the fair': a blonde is fair, and the clue's dated term means a Native American warrior.",
+     "definitionFit": "Dryden's line gives the fair to such men, and the word also meant a Native American warrior."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blonde"
+    }
+   }
   },
   {
    "number": 7,
@@ -184,7 +452,40 @@
     "text": "Always an innocent plant",
     "enumeration": "9"
    },
-   "solution": "EVERGREEN"
+   "solution": "EVERGREEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plant",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Always",
+       "at": 0,
+       "gives": "EVER",
+       "note": "ever means always, as in ever after"
+      },
+      {
+       "words": "an innocent",
+       "at": 7,
+       "gives": "GREEN",
+       "note": "someone green is naive and inexperienced"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plant that never does anyone any harm.",
+     "definitionFit": "A shrub or tree, such as holly, that keeps its leaves all year."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "innocent"
+    }
+   }
   },
   {
    "number": 8,
@@ -198,7 +499,32 @@
     "text": "The cricket score everybody wants to know",
     "enumeration": "6"
    },
-   "solution": "LATEST"
+   "solution": "LATEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The cricket score everybody wants to know",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The cricket score everybody wants to know",
+       "at": 0,
+       "note": "cricket followers always ask for the most up-to-date figures, and an international match makes up the end of the word"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A cricket Test is an international match, and the word for the newest score ends with it.",
+     "definitionFit": "Fans following a match want the most recent score, the newest one available."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -212,7 +538,47 @@
     "text": "Evidently the cost of fashion is not high",
     "enumeration": "8"
    },
-   "solution": "MODERATE"
+   "solution": "MODERATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not high",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 19,
+       "note": "this belongs to what follows it, so the later item is placed first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fashion",
+       "at": 22,
+       "gives": "MODE",
+       "note": "a mode is a fashion or style"
+      },
+      {
+       "words": "the cost",
+       "at": 10,
+       "gives": "RATE",
+       "note": "a rate is a charge or price"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dressing stylishly turns out to be fairly cheap.",
+     "walkthrough": "'Of' turns the order round: the cost of fashion is the fashion's own rate.",
+     "definitionFit": "A price described this way is reasonable, kept within limits and far from extreme."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -226,7 +592,42 @@
     "text": "Where to deduce a negative. Ask Dante",
     "enumeration": "7"
    },
-   "solution": "INFERNO"
+   "solution": "INFERNO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ask Dante",
+      "at": 28,
+      "note": "the poet is the one to consult about the place he described"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Where to deduce",
+       "at": 0,
+       "gives": "INFER",
+       "note": "to infer is to deduce"
+      },
+      {
+       "words": "a negative",
+       "at": 16,
+       "gives": "NO",
+       "note": "no is the plain negative reply"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student of logic is sent to an Italian poet for help.",
+     "walkthrough": "Dante's poem describes a journey through Hell, so he is the one to ask about the place.",
+     "definitionFit": "Hell, the subject of the first part of the Divine Comedy, is the poet's speciality."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "negative"
+    }
+   }
   },
   {
    "number": 11,
@@ -240,7 +641,42 @@
     "text": "This is a fastening, not something to beat a torch with",
     "enumeration": "8"
    },
-   "solution": "CUFFLINK"
+   "solution": "CUFFLINK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a fastening",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to beat",
+       "at": 35,
+       "gives": "CUFF",
+       "note": "to cuff someone is to strike them with the hand"
+      },
+      {
+       "words": "a torch with",
+       "at": 43,
+       "gives": "LINK",
+       "note": "a link was a torch of pitch and tow, carried to light people along dark streets"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A warning that this fastener is no tool for hitting a torch.",
+     "walkthrough": "The torch is the old flaming kind that a linkboy carried through the streets.",
+     "definitionFit": "It is a pair of joined buttons that holds a shirt sleeve closed at the wrist."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "torch"
+    }
+   }
   },
   {
    "number": 12,
@@ -251,7 +687,7 @@
    },
    "length": 6,
    "clue": {
-    "text": "Product of nala gallina (two words)",
+    "text": "Product of mala gallina (two words)",
     "enumeration": "3,3",
     "separators": [
      {
@@ -263,7 +699,34 @@
      "gallina"
     ]
    },
-   "solution": "BADEGG"
+   "solution": "BADEGG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Product of mala gallina",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Product of mala gallina",
+       "at": 0,
+       "note": "the Latin words mean a wicked hen, so think what such a bird would lay"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something made by a creature with a scientific-sounding Latin name.",
+     "walkthrough": "'Mala gallina' is Latin for a bad hen.",
+     "definitionFit": "A hen that is wicked would naturally lay one, and the phrase also means a rogue."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 13,
@@ -277,7 +740,34 @@
     "text": "The publisher his mark",
     "enumeration": "7"
    },
-   "solution": "IMPRINT"
+   "solution": "IMPRINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The publisher his mark",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The publisher his mark",
+       "at": 0,
+       "note": "'his mark' is the old way of writing a possessive, as beside an illiterate's cross; here it is a name on a title page"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A publisher signs a document with a cross.",
+     "walkthrough": "'John Smith, his mark' was written by the cross of someone unable to sign; a publisher's mark is on the title page.",
+     "definitionFit": "The name and place put on a book's title page show which firm issued it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "mark"
+    }
+   }
   },
   {
    "number": 14,
@@ -291,7 +781,35 @@
     "text": "The book-producer's little friends",
     "enumeration": "5"
    },
-   "solution": "CHAPS"
+   "solution": "CHAPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The book-producer's little friends",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The book-producer's little friends",
+       "at": 0,
+       "note": "a familiar word for fellows is also the shortened form of the divisions of a book"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A publisher has some small companions.",
+     "walkthrough": "'Little' hints at an abbreviation: chapters are cut to 'chaps.' in print.",
+     "definitionFit": "Fellows or pals, and also the printed abbreviation for the chapters an author produces."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "little"
+    }
+   }
   },
   {
    "number": 14,
@@ -305,7 +823,34 @@
     "text": "A Cowardly procession",
     "enumeration": "9"
    },
-   "solution": "CAVALCADE"
+   "solution": "CAVALCADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A Cowardly procession",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A Cowardly procession",
+       "at": 0,
+       "note": "the capital letter matters: think of Noel, the playwright, and one of his stage shows"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Cowardly' means by Noël Coward, whose 1931 play Cavalcade follows a British family through the years.",
+     "definitionFit": "A parade of riders or carriages, and the title of a patriotic 1931 play by Noël Coward."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Cowardly"
+    }
+   }
   },
   {
    "number": 15,
@@ -319,7 +864,35 @@
     "text": "They are plain in South America",
     "enumeration": "9"
    },
-   "solution": "SAVANNAHS"
+   "solution": "SAVANNAHS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are plain in South America",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are plain in South America",
+       "at": 0,
+       "note": "plain looks like an adjective, but it points to flat open country"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A remark that some people in South America are not good-looking.",
+     "walkthrough": "'Plain' is a stretch of flat land, not a want of beauty.",
+     "definitionFit": "They are wide grassy lowlands of the tropics, found in countries such as Venezuela."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "plain"
+    }
+   }
   },
   {
    "number": 16,
@@ -339,7 +912,34 @@
      }
     ]
    },
-   "solution": "ENMASSE"
+   "solution": "ENMASSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There's a whole heap to this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There's a whole heap to this",
+       "at": 0,
+       "note": "a heap is a pile or lump, and the French phrase wanted says everything goes together in one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone remarks that there is a great deal to a matter.",
+     "walkthrough": "The phrase is French for 'in a heap' or 'in a body'.",
+     "definitionFit": "The French expression literally means in a lump, so everything moves together as one body."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heap"
+    }
+   }
   },
   {
    "number": 17,
@@ -353,7 +953,38 @@
     "text": "Neat nitre (anag.)",
     "enumeration": "9"
    },
-   "solution": "ENTERTAIN"
+   "solution": "ENTERTAIN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "the usual short form of anagram, telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Neat",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "nitre",
+       "at": 5,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Anag.' is all the help given: there is no definition."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -367,7 +998,35 @@
     "text": "Water? He should twig it",
     "enumeration": "7"
    },
-   "solution": "DIVINER"
+   "solution": "DIVINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Water? He should twig it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Water? He should twig it",
+       "at": 0,
+       "note": "to twig is to understand, but here a real forked twig does the detecting"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone ought to be able to recognise water when he sees it.",
+     "walkthrough": "'Twig' is British slang for catching on; a dowser finds water with a forked hazel twig.",
+     "definitionFit": "A dowser searches for underground water with a forked stick that dips when it is near."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "twig"
+    }
+   }
   },
   {
    "number": 19,
@@ -381,7 +1040,34 @@
     "text": "Suitable material for chair-covering",
     "enumeration": "5"
    },
-   "solution": "SATIN"
+   "solution": "SATIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suitable material for chair-covering",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Suitable material for chair-covering",
+       "at": 0,
+       "note": "cut the fabric's name in two and it tells you what has been done with an armchair"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "An armchair is something one has 'sat in', which makes the fabric suitable.",
+     "definitionFit": "A glossy fabric used in upholstery, whose name splits into what people have done in chairs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Suitable"
+    }
+   }
   },
   {
    "number": 20,
@@ -395,7 +1081,29 @@
     "text": "This might be hot though hidden",
     "enumeration": "6"
    },
-   "solution": "LATENT"
+   "solution": "LATENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This might be hot",
+      "at": 0,
+      "meaning": "in physics this word goes before heat, for the kind absorbed without a rise in temperature"
+     },
+     {
+      "text": "hidden",
+      "at": 25,
+      "meaning": "present but concealed or not yet active"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first half points to the physics term 'latent heat'.",
+     "definitionFit": "Heat of this kind is absorbed when ice melts, and anything concealed or dormant is so described."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hot"
+    }
+   }
   },
   {
    "number": 21,
@@ -409,7 +1117,45 @@
     "text": "The Scottish title is less than part of Kent",
     "enumeration": "5"
    },
-   "solution": "THANE"
+   "solution": "THANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Scottish title",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "less than",
+       "at": 22,
+       "note": "to be less than something is to fall short of it, so a letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "part of Kent",
+       "at": 32,
+       "gives": "THANET",
+       "note": "the Isle of Thanet is the north-eastern corner of Kent, a county in south-east England"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scottish rank is thought inferior to a bit of southern England.",
+     "walkthrough": "'Less than' drops the last letter of THANET, the corner of Kent that holds Margate and Ramsgate.",
+     "definitionFit": "A clan chief or landholder under the old kings, as Macbeth was of Cawdor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "less"
+    }
+   }
   },
   {
    "number": 22,
@@ -429,7 +1175,31 @@
      }
     ]
    },
-   "solution": "INCHORUS"
+   "solution": "INCHORUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A vocal combination",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A vocal combination",
+       "at": 0,
+       "note": "voices combined are all singing or speaking at the same time"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "People singing or speaking all together combine their voices this way."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -443,7 +1213,33 @@
     "text": "Masculine advertisements ?",
     "enumeration": "5"
    },
-   "solution": "HEADS"
+   "solution": "HEADS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Masculine",
+       "at": 0,
+       "gives": "HE",
+       "note": "he is the masculine pronoun"
+      },
+      {
+       "words": "advertisements",
+       "at": 10,
+       "gives": "ADS",
+       "note": "ads is the short form of advertisements"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition: the two pieces are all the clue gives."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -457,7 +1253,48 @@
     "text": "One vessel within another gets over",
     "enumeration": "5"
    },
-   "solution": "SPANS"
+   "solution": "SPANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gets over",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "within",
+       "at": 11,
+       "note": "one thing within another sits inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "another",
+       "at": 18,
+       "gives": "SS",
+       "note": "SS, for steamship, is the second kind of vessel"
+      },
+      {
+       "words": "One vessel",
+       "at": 0,
+       "gives": "PAN",
+       "note": "a pan is a cooking vessel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boat carried inside a larger ship recovers from something.",
+     "walkthrough": "One 'vessel' is for cooking and the other is a steamship (SS); 'within' puts the first inside the second.",
+     "definitionFit": "A bridge that reaches across a river does this, going from one side to the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "vessel"
+    }
+   }
   },
   {
    "number": 25,
@@ -471,7 +1308,34 @@
     "text": "You must mind this, please !",
     "enumeration": "4"
    },
-   "solution": "STEP"
+   "solution": "STEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You must mind this, please !",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You must mind this, please !",
+       "at": 0,
+       "note": "think of a polite warning notice by a doorway, where to mind is to watch out for"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A polite request to look after something.",
+     "walkthrough": "'Mind the step' is a familiar British warning sign where the floor level changes.",
+     "definitionFit": "British notices ask people to watch out for one at a doorway so as not to trip."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "mind"
+    }
+   }
   },
   {
    "number": 26,
@@ -485,7 +1349,33 @@
     "text": "Swinburne addressed her: \" Bind on thy sandals, O thou most fleet, Over the splendour and speed of thy feet \"",
     "enumeration": "8"
    },
-   "solution": "ATALANTA"
+   "solution": "ATALANTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swinburne addressed her: \" Bind on thy sandals, O thou most fleet, Over the splendour and speed of thy feet \"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Swinburne addressed her: \" Bind on thy sandals, O thou most fleet, Over the splendour and speed of thy feet \"",
+       "at": 0,
+       "note": "the lines come from Swinburne's verse drama set in Calydon, whose heroine was the swift-footed huntress of Greek myth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet urges a swift-footed woman to lace up her sandals.",
+     "walkthrough": "The lines are from the first chorus of 'Atalanta in Calydon' (1865); in the play they call on the goddess Artemis.",
+     "definitionFit": "The fleet-footed huntress of Greek legend, title character of the Swinburne drama that is quoted."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -498,6 +1388,11 @@
    "clue": {
     "text": "Aha! Ras, how sandy it is!",
     "enumeration": "6"
+   },
+   "solution": "SAHARA",
+   "annotationWithheld": {
+    "why": "Aha! Ras, how sandy it is! The fodder AHA + RAS is an anagram of SAHARA and 'how sandy it is' defines it, but no word of the clue signals the anagram.",
+    "clue": "Aha! Ras, how sandy it is!"
    }
   },
   {
@@ -511,6 +1406,35 @@
    "clue": {
     "text": "So what's the odds? Not this evidently",
     "enumeration": "5"
+   },
+   "solution": "EVENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "So what's the odds? Not this evidently",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "So what's the odds? Not this evidently",
+       "at": 0,
+       "note": "odds can be numbers as well as betting prices, and the numbers that are not odds are the other sort"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks for a betting price and is told it is not this one.",
+     "walkthrough": "Numbers that are not odds are evens, yet in betting 'evens' is itself a set of odds.",
+     "definitionFit": "Whole numbers divisible by two are never odd, though it is also a one-to-one betting price."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "odds"
+    }
    }
   },
   {
@@ -525,7 +1449,35 @@
     "text": "Despite their name, such pieces are usually performed in their entirety",
     "enumeration": "9"
    },
-   "solution": "PARTSONGS"
+   "solution": "PARTSONGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Despite their name, such pieces are usually performed in their entirety",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Despite their name, such pieces are usually performed in their entirety",
+       "at": 0,
+       "note": "these are musical pieces for several voices, whose name suggests only a portion is sung"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain works are given complete even though their title suggests otherwise.",
+     "walkthrough": "The 'part' in the name is one voice's line in the harmony, not a fraction of the music.",
+     "definitionFit": "Unaccompanied choral works for several voices, whose name could suggest singing only a fraction of them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pieces"
+    }
+   }
   }
  ]
 }
