@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-08",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 62 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "2-down": "ORATORIO",
    "3-down": "ENDORSE",
@@ -48,8 +48,18 @@
    "30-across": "INMEMORIAM",
    "31-across": "LORD",
    "32-across": "GRINDSTONES"
+  },
+  "looked": {
+   "12-across": {
+    "answer": "DORRIT",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -77,10 +87,39 @@
      }
     ]
    },
+   "solution": "COMEINTOTHE",
    "group": [
     "1-across",
     "10-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A song of some horticultural appeal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A song of some horticultural appeal",
+       "at": 0,
+       "note": "appeal here means an entreaty: the singer begs someone to step out among the flower beds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tune that gardeners would find attractive.",
+     "walkthrough": "The 'appeal' is a plea, not charm. The words are Tennyson's, set as a popular parlour ballad by Balfe.",
+     "definitionFit": "Tennyson's lyric, sung as a Victorian ballad, has a lover pleading with a woman to join him among the roses."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "appeal"
+    }
+   }
   },
   {
    "number": 2,
@@ -94,7 +133,32 @@
     "text": "A Rio root (anag.)",
     "enumeration": "8"
    },
-   "solution": "ORATORIO"
+   "solution": "ORATORIO",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 12,
+       "note": "short for anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A Rio root",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only fodder and label, with no definition at all."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -108,7 +172,34 @@
     "text": "This makes the nose red",
     "enumeration": "7"
    },
-   "solution": "ENDORSE"
+   "solution": "ENDORSE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "This makes the",
+       "at": 0,
+       "note": "one thing making another means the same letters are put together in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nose red",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something, perhaps drink or cold weather, is colouring a person's nose.",
+     "walkthrough": "There is no definition: 'This makes the' says that the answer's letters can be rebuilt as the last two words."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "makes"
+    }
+   }
   },
   {
    "number": 4,
@@ -122,7 +213,35 @@
     "text": "She was twice negatived on the stage",
     "enumeration": "7"
    },
-   "solution": "NANETTE"
+   "solution": "NANETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She was twice negatived on the stage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She was twice negatived on the stage",
+       "at": 0,
+       "note": "a musical comedy whose title says 'No' two times and then gives the heroine's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actress was refused two times during a performance.",
+     "walkthrough": "The stage show is a 1925 musical comedy, best known for the song 'Tea for Two'.",
+     "definitionFit": "The musical No, No, Nanette puts two refusals before its heroine's name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "negatived"
+    }
+   }
   },
   {
    "number": 5,
@@ -136,7 +255,33 @@
     "text": "Not performers in 2",
     "enumeration": "7"
    },
-   "solution": "ORATORS"
+   "solution": "ORATORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not performers in 2",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not performers in 2",
+       "at": 0,
+       "note": "the word looks as if it should name the singers of the work at 2 down, but these people make speeches"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The 2 is the entry at 2 down, a musical work whose name starts with the same five letters.",
+     "definitionFit": "Public speakers have nothing to do with a sacred choral work, though the names look related."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 6,
@@ -150,7 +295,35 @@
     "text": "A rival of Balbus",
     "enumeration": "7"
    },
-   "solution": "HADRIAN"
+   "solution": "HADRIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A rival of Balbus",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A rival of Balbus",
+       "at": 0,
+       "note": "Balbus, in old Latin schoolbooks, was always building a wall, so think of a Roman known for the same work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody was competing against an ancient Roman.",
+     "walkthrough": "British schoolchildren learning Latin met Balbus as the man who 'was building a wall'; the rival is another Roman wall-builder.",
+     "definitionFit": "This emperor had the great Roman wall built across northern England, so he competes with the textbook builder."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rival"
+    }
+   }
   },
   {
    "number": 7,
@@ -164,7 +337,11 @@
     "text": "An elm hidden in moss",
     "enumeration": "7"
    },
-   "solution": "MOSLEMS"
+   "solution": "MOSLEMS",
+   "annotationWithheld": {
+    "why": "'An elm hidden in moss' puts LEM, not ELM, inside MOSS: the clue prints no word to rearrange ELM apart from 'hidden', which the insertion uses, and there is no definition.",
+    "clue": "An elm hidden in moss"
+   }
   },
   {
    "number": 8,
@@ -178,7 +355,35 @@
     "text": "Old illustrations of the saying that money talks?",
     "enumeration": "7"
    },
-   "solution": "STATERS"
+   "solution": "STATERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old illustrations of the saying that money talks?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Old illustrations of the saying that money talks?",
+       "at": 0,
+       "note": "ancient Greek coins whose name also looks like a word for people who declare things"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Antique pictures show the proverb about the power of wealth.",
+     "walkthrough": "The 'illustrations' are examples, not pictures: the old money has a name that suggests speaking.",
+     "definitionFit": "A stater was an ancient Greek coin, and one who states is a talker, so the money speaks."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "illustrations"
+    }
+   }
   },
   {
    "number": 9,
@@ -192,7 +397,11 @@
     "text": "The author of 1, 10 was not only this but a 3",
     "enumeration": "4"
    },
-   "solution": "POET"
+   "solution": "POET",
+   "annotationWithheld": {
+    "why": "Held as 'The author of 1, 10 was not only this but a 3', where 'a 3' should read 'a 31' (31 across says See 9); the corrected clue is refused because it shares 'The author of 1, 10' with 15-across.",
+    "clue": "The author of 1, 10 was not only this but a 3"
+   }
   },
   {
    "number": 10,
@@ -210,7 +419,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "GARDENMAUD"
   },
   {
    "number": 11,
@@ -224,7 +434,35 @@
     "text": "Used by the penny-wise",
     "enumeration": "4"
    },
-   "solution": "SLOT"
+   "solution": "SLOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Used by the penny-wise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Used by the penny-wise",
+       "at": 0,
+       "note": "the penny-wise are people who know where to put a penny, as in a vending machine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something that thrifty people make use of.",
+     "walkthrough": "'Penny-wise' normally means careful with small sums; here it is someone with a coin for a machine.",
+     "definitionFit": "Old British vending machines had an opening into which a one-penny coin was dropped."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "penny-wise"
+    }
+   }
   },
   {
    "number": 12,
@@ -237,6 +475,35 @@
    "clue": {
     "text": "She was little but long in the Marshalsea",
     "enumeration": "6"
+   },
+   "solution": "DORRIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She was little but long in the Marshalsea",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She was little but long in the Marshalsea",
+       "at": 0,
+       "note": "the Marshalsea was a London debtors' prison, home to a Dickens heroine called Little"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman was both short and tall in a certain place.",
+     "walkthrough": "'Long' seems to contradict 'little', but it means for a long time.",
+     "definitionFit": "Dickens's heroine Amy, called Little, was born and raised in the debtors' prison."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "long"
+    }
    }
   },
   {
@@ -251,7 +518,42 @@
     "text": "A classic 9 who might be empty",
     "enumeration": "4"
    },
-   "solution": "OVID"
+   "solution": "OVID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A classic 9",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might be",
+       "at": 16,
+       "note": "a thing that might be something else can have its letters rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "empty",
+       "at": 25,
+       "gives": "VOID",
+       "note": "empty means void"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer from the past may have nothing inside.",
+     "walkthrough": "The 9 is the entry at 9 across. 'Might be' rearranges VOID, a word the solver must first find from 'empty'.",
+     "definitionFit": "The Roman author of the Metamorphoses wrote classical verse in Latin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "empty"
+    }
+   }
   },
   {
    "number": 14,
@@ -265,7 +567,33 @@
     "text": "Formerly chief timekeeper",
     "enumeration": "5"
    },
-   "solution": "DYSON"
+   "solution": "DYSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Formerly chief timekeeper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Formerly chief timekeeper",
+       "at": 0,
+       "note": "the Astronomer Royal at Greenwich was in charge of Britain's official time; a past holder is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Greenwich Observatory, run by the Astronomer Royal, set the nation's clocks; this holder retired in 1933, a few years before the puzzle.",
+     "definitionFit": "Sir Frank, Astronomer Royal from 1910 to 1933, brought in the Greenwich time pips on the radio."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "timekeeper"
+    }
+   }
   },
   {
    "number": 15,
@@ -279,7 +607,34 @@
     "text": "The author of 1, 10 wrote of his field",
     "enumeration": "6"
    },
-   "solution": "AYLMER"
+   "solution": "AYLMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The author of 1, 10 wrote of his field",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The author of 1, 10 wrote of his field",
+       "at": 0,
+       "note": "Tennyson has a poem whose title is a man's name in the possessive followed by Field"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer described the subject they knew best.",
+     "walkthrough": "'His field' is not the author's own speciality: it belongs to someone in the title of a Tennyson poem of 1864.",
+     "definitionFit": "Tennyson's narrative poem Aylmer's Field names the proud baronet who owns the land."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "field"
+    }
+   }
   },
   {
    "number": 16,
@@ -299,7 +654,42 @@
      }
     ]
    },
-   "solution": "FINESEASONS"
+   "solution": "FINESEASONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "welcomed in the holidays",
+      "at": 26,
+      "note": "the words describe something people are glad of when away: spells of good weather"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Splendid",
+       "at": 0,
+       "gives": "FINE",
+       "note": "splendid means fine"
+      },
+      {
+       "words": "railway tickets",
+       "at": 9,
+       "gives": "SEASONS",
+       "note": "season tickets, which allow unlimited travel for a set period, are called seasons in Britain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Excellent train fares are popular with people on vacation.",
+     "walkthrough": "'Railway tickets' are what British commuters call 'seasons', short for season tickets.",
+     "definitionFit": "Spells of good weather are just what holidaymakers are glad to have."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tickets"
+    }
+   }
   },
   {
    "number": 17,
@@ -313,7 +703,40 @@
     "text": "A dramatist in Tours",
     "enumeration": "5"
    },
-   "solution": "SUTRO"
+   "solution": "SUTRO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A dramatist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "what is found in a word may be made out of that word's letters in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tours",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A playwright is staying in a French city.",
+     "walkthrough": "Tours looks like the French city, but it is only letters: 'in' says they can be rearranged.",
+     "definitionFit": "Alfred Sutro was an English playwright, author of The Walls of Jericho (1904)."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tours"
+    }
+   }
   },
   {
    "number": 18,
@@ -327,7 +750,42 @@
     "text": "A period in flight",
     "enumeration": "8"
    },
-   "solution": "ESCAPADE"
+   "solution": "ESCAPADE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "one part is placed inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "flight",
+       "at": 12,
+       "gives": "ESCAPE",
+       "note": "flight, as running away, is an escape"
+      },
+      {
+       "words": "A period",
+       "at": 0,
+       "gives": "AD",
+       "note": "AD, Anno Domini, marks the Christian era"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody spends a while travelling by air.",
+     "walkthrough": "There is no definition. 'Flight' is running away, and 'in' puts the two letters of the era inside it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flight"
+    }
+   }
   },
   {
    "number": 19,
@@ -341,7 +799,31 @@
     "text": "Fish rung, no doubt, when a drink is wanted",
     "enumeration": "7"
    },
-   "solution": "BARBELS"
+   "solution": "BARBELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fish",
+      "at": 0,
+      "meaning": "freshwater swimmers with whiskers at the mouth"
+     },
+     {
+      "text": "rung, no doubt, when a drink is wanted",
+      "at": 5,
+      "meaning": "a pun by sound: what you might ring in a pub to be served"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone rings for a drink.",
+     "walkthrough": "The second half is a pun: spoken, the word suggests the bells of a pub counter, which would have one more L.",
+     "definitionFit": "The fish are whiskered river swimmers of the carp family; the pub's bells are pressed by thirsty customers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rung"
+    }
+   }
   },
   {
    "number": 20,
@@ -355,7 +837,33 @@
     "text": "He wrote a famous skit on 21",
     "enumeration": "7"
    },
-   "solution": "GILBERT"
+   "solution": "GILBERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He wrote a famous skit on 21",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He wrote a famous skit on 21",
+       "at": 0,
+       "note": "the comic opera Princess Ida makes fun of the Tennyson poem at 21 across, so its librettist is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody produced a well-known parody.",
+     "walkthrough": "The 21 is the entry at 21 across. The skit is Princess Ida, one of the Savoy operas, with music by Sullivan.",
+     "definitionFit": "Sullivan's partner W. S. wrote the libretto of Princess Ida, which parodies Tennyson's poem."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -375,7 +883,34 @@
      }
     ]
    },
-   "solution": "THEPRINCESS"
+   "solution": "THEPRINCESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A medley by the author of 1, 10",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A medley by the author of 1, 10",
+       "at": 0,
+       "note": "Tennyson gave the subtitle 'A Medley' to a long poem of 1847 about a women's college"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mixed collection of pieces by one writer.",
+     "walkthrough": "'Medley' looks like an anagram signal, but it is the poem's own subtitle.",
+     "definitionFit": "Tennyson's 1847 poem about a royal lady's university for women is subtitled A Medley."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "medley"
+    }
+   }
   },
   {
    "number": 22,
@@ -389,7 +924,35 @@
     "text": "His business is dragging",
     "enumeration": "7"
    },
-   "solution": "HAULIER"
+   "solution": "HAULIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His business is dragging",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His business is dragging",
+       "at": 0,
+       "note": "his trade consists of pulling loads along, rather than being slow"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man's trade is going slowly.",
+     "walkthrough": "The surface suggests poor sales; 'dragging' is really the work itself.",
+     "definitionFit": "Someone paid to transport goods pulls heavy loads for a living."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dragging"
+    }
+   }
   },
   {
    "number": 23,
@@ -403,7 +966,43 @@
     "text": "A person after a job",
     "enumeration": "7"
    },
-   "solution": "POSTMAN"
+   "solution": "POSTMAN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 9,
+       "note": "one part follows the other in the order of the word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a job",
+       "at": 15,
+       "gives": "POST",
+       "note": "a job is a post, a position of employment"
+      },
+      {
+       "words": "A person",
+       "at": 0,
+       "gives": "MAN",
+       "note": "a person is a man, in the older general sense"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is looking for work.",
+     "walkthrough": "'After' sounds like 'seeking', but it gives the order of the two parts. There is no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "after"
+    }
+   }
   },
   {
    "number": 24,
@@ -417,7 +1016,35 @@
     "text": "Entries the return of which is a matter of duty",
     "enumeration": "7"
    },
-   "solution": "INCOMES"
+   "solution": "INCOMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Entries the return of which is a matter of duty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Entries the return of which is a matter of duty",
+       "at": 0,
+       "note": "the return is a tax return and the duty a tax; entries hints at earnings coming in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Submissions must be sent back as an obligation.",
+     "walkthrough": "'Return' is the form sent to the tax office and 'duty' is tax; 'entries' also puns on coming in.",
+     "definitionFit": "Earnings must be declared on a tax form, and the word by its parts suggests comings-in."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "return"
+    }
+   }
   },
   {
    "number": 25,
@@ -431,7 +1058,53 @@
     "text": "The famous dancer takes a boat on a river",
     "enumeration": "7"
    },
-   "solution": "CAMARGO"
+   "solution": "CAMARGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The famous dancer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 18,
+       "note": "taking something means having it joined alongside"
+      },
+      {
+       "text": "on",
+       "at": 31,
+       "note": "one part stands next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a river",
+       "at": 34,
+       "gives": "CAM",
+       "note": "the Cam is the river that flows through Cambridge"
+      },
+      {
+       "words": "a boat",
+       "at": 24,
+       "gives": "ARGO",
+       "note": "the Argo was the ship in which Jason sailed for the Golden Fleece"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ballet star goes boating.",
+     "walkthrough": "'Takes' and 'on' join the two parts, with the river first. The Cam is the river at Cambridge, in England.",
+     "definitionFit": "Marie Camargo was a celebrated ballerina in eighteenth-century Paris."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "takes"
+    }
+   }
   },
   {
    "number": 26,
@@ -445,7 +1118,40 @@
     "text": "A train for a dramatic dancer",
     "enumeration": "6"
    },
-   "solution": "ANITRA"
+   "solution": "ANITRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a dramatic dancer",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for",
+       "at": 8,
+       "note": "one thing exchanged for another means the letters are turned into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A train",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stage performer has transport laid on, or a long gown.",
+     "walkthrough": "'For' is the slight signal to rearrange the first two words. 'Dramatic' means in a drama: Ibsen's Peer Gynt.",
+     "definitionFit": "Anitra is the Bedouin girl who performs for Peer Gynt in Ibsen's play, with music by Grieg."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "train"
+    }
+   }
   },
   {
    "number": 27,
@@ -459,7 +1165,32 @@
     "text": "The Opposition",
     "enumeration": "4"
    },
-   "solution": "OUTS"
+   "solution": "OUTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Opposition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The Opposition",
+       "at": 0,
+       "note": "in politics, the party not in office, as against those who are in"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In older political talk the governing party were the 'ins'.",
+     "definitionFit": "The party that is not in power was once named by contrast with the ins."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -473,7 +1204,49 @@
     "text": "Fight a doctor about garment",
     "enumeration": "6"
    },
-   "solution": "COMBAT"
+   "solution": "COMBAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 15,
+       "note": "about can mean around, so one part surrounds the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "garment",
+       "at": 21,
+       "gives": "COAT",
+       "note": "a coat is a garment"
+      },
+      {
+       "words": "a doctor",
+       "at": 6,
+       "gives": "MB",
+       "note": "MB, Bachelor of Medicine, is a British doctor's degree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Have a quarrel with a physician over an item of clothing.",
+     "walkthrough": "'About' reads as 'concerning', but it means 'around': the garment goes outside the doctor.",
+     "definitionFit": "Each word can be a noun for a battle or a verb meaning to oppose."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 29,
@@ -487,7 +1260,30 @@
     "text": "Curtseys of a famous soldier",
     "enumeration": "4"
    },
-   "solution": "BOBS"
+   "solution": "BOBS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Curtseys",
+      "at": 0,
+      "meaning": "quick dips of the knee to show respect"
+     },
+     {
+      "text": "a famous soldier",
+      "at": 12,
+      "meaning": "the nickname of Field Marshal Lord Roberts, about whom Kipling wrote a poem"
+     }
+    ],
+    "explanation": {
+     "surface": "A celebrated military man is dropping respectful little bows.",
+     "walkthrough": "Lord Roberts, a British commander in the Boer War, was known to everyone by this nickname.",
+     "definitionFit": "Short curtseys are quick up-and-down dips; Field Marshal Roberts had this as his popular nickname."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 30,
@@ -507,7 +1303,33 @@
      }
     ]
    },
-   "solution": "INMEMORIAM"
+   "solution": "INMEMORIAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A lament by the author of 1, 10",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A lament by the author of 1, 10",
+       "at": 0,
+       "note": "Tennyson's long elegy for his friend Arthur Hallam, with a Latin title"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sad piece by a particular writer.",
+     "walkthrough": "The author is Tennyson; the elegy of 1850 contains 'Tis better to have loved and lost'.",
+     "definitionFit": "Tennyson's 1850 elegy mourns Arthur Hallam under a Latin title used on gravestones."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 31,
@@ -520,7 +1342,32 @@
    "clue": {
     "text": "See 9"
    },
-   "solution": "LORD"
+   "solution": "LORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "See 9",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "See 9",
+       "at": 0,
+       "note": "the clue at 9 across says the author of 1, 10 was also this: a title Tennyson was given in 1884"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue at 9 across ends by pointing here: it is Tennyson's rank that is wanted.",
+     "definitionFit": "Tennyson was made a baron, so the clue at 9 calls for a peer's title."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 32,
@@ -534,7 +1381,37 @@
     "text": "What the barrel organ does, with crushing effect",
     "enumeration": "11"
    },
-   "solution": "GRINDSTONES"
+   "solution": "GRINDSTONES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with crushing effect",
+      "at": 28,
+      "note": "the words describe what the objects do, crushing, rather than naming them"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "GRINDS TONES",
+     "parts": [
+      {
+       "words": "What the barrel organ does",
+       "at": 0,
+       "note": "a barrel organ is worked by turning a handle, so it churns out musical notes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A street organ's music is overwhelming to hear.",
+     "walkthrough": "Divide the answer differently and it says what the street musician's hand-cranked organ does.",
+     "definitionFit": "These wheels crush or wear down whatever is put to them, such as corn."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "crushing"
+    }
+   }
   }
  ]
 }
