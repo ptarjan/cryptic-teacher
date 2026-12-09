@@ -15,8 +15,43 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "28 entries, 44 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
+  "printed": {
+   "1-down": "CURRY",
+   "2-down": "SONATA",
+   "3-down": "PANTHEON",
+   "4-down": "DIAMOND",
+   "5-down": "FREEPORT",
+   "6-down": "HOLOCAUST",
+   "7-across": "AUTOMATIC",
+   "8-across": "ERGOT",
+   "9-down": "PORT",
+   "10-across": "GREATTOM",
+   "12-across": "PATE",
+   "13-across": "NOTSOBAD",
+   "14-down": "BROADBEAN",
+   "15-across": "ARGUING",
+   "16-down": "UNFAIRLY",
+   "17-across": "THETOSS",
+   "18-down": "HUDIBRAS",
+   "19-down": "WEDDING",
+   "20-across": "HALFHOSE",
+   "21-down": "ORTS",
+   "22-across": "DIRK",
+   "23-down": "RELISH",
+   "24-down": "ANONA",
+   "25-across": "OBOIST",
+   "26-across": "DABBLING",
+   "27-across": "RALLY",
+   "28-across": "INPASSING"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +65,29 @@
     "text": "Give the horse a tidy hot meal",
     "enumeration": "5"
    },
-   "solution": "CURRY"
+   "solution": "CURRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give the horse a tidy",
+      "at": 0,
+      "meaning": "to groom a horse, rubbing down its coat with a special comb"
+     },
+     {
+      "text": "hot meal",
+      "at": 22,
+      "meaning": "a spicy dish, such as a vindaloo or a korma"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Hot' is the heat of spice as much as of the oven.",
+     "definitionFit": "To curry a horse is to groom its coat, and a curry is a spicy Indian-style dish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hot"
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +101,59 @@
     "text": "Thus a colour recalled a musical composition",
     "enumeration": "6"
    },
-   "solution": "SONATA"
+   "solution": "SONATA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "musical composition",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Thus",
+       "at": 0,
+       "gives": "SO",
+       "note": "thus means so"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "recalled",
+         "at": 14,
+         "note": "recalled means called back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a colour",
+         "at": 5,
+         "gives": "TAN",
+         "note": "tan is a light brown colour"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 23,
+       "gives": "A",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Remembering a certain colour brought a piece of music to mind.",
+     "walkthrough": "'recalled' suggests memory, but it turns TAN into NAT; only the second 'a' gives a letter.",
+     "definitionFit": "A piece for one or two instruments, usually in several movements, is called a sonata."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "recalled"
+    }
+   }
   },
   {
    "number": 3,
@@ -58,7 +167,54 @@
     "text": "Temple of the Greek god switched on",
     "enumeration": "8"
    },
-   "solution": "PANTHEON"
+   "solution": "PANTHEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Temple",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "switched",
+       "at": 24,
+       "note": "switched means exchanged, so two neighbouring pieces trade places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Greek god",
+       "at": 14,
+       "gives": "PAN",
+       "note": "Pan is the Greek god of shepherds and wild places"
+      },
+      {
+       "words": "the",
+       "at": 10,
+       "gives": "THE",
+       "note": "taken as written"
+      },
+      {
+       "words": "on",
+       "at": 33,
+       "gives": "ON",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The shrine of a Greek deity has had its power turned on.",
+     "walkthrough": "'switched on' reads as one phrase, but 'switched' puts the god ahead of THE, and 'on' is simply the last two letters.",
+     "definitionFit": "The famous domed building in Rome was dedicated to all the gods."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "switched"
+    }
+   }
   },
   {
    "number": 4,
@@ -82,7 +238,34 @@
    "group": [
     "4-down",
     "19-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It should be a brilliant celebration",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It should be a brilliant celebration",
+       "at": 0,
+       "note": "a brilliant is also a cut gemstone, so this is an anniversary party named after a jewel"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'brilliant' looks like praise for a party; as a noun it is a gem cut with many facets. The celebration marks sixty years of marriage.",
+     "definitionFit": "The sixtieth marriage anniversary is named after the gemstone that is cut as a brilliant."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "brilliant"
+    }
+   }
   },
   {
    "number": 5,
@@ -96,7 +279,37 @@
     "text": "After dinner treat for imbibers in Illinois",
     "enumeration": "8"
    },
-   "solution": "FREEPORT"
+   "solution": "FREEPORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Illinois",
+      "at": 32,
+      "note": "somewhere in Illinois: the clue wants a place in that state"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "FREE PORT",
+     "parts": [
+      {
+       "words": "After dinner treat for imbibers",
+       "at": 0,
+       "note": "drinkers would welcome fortified wine after a meal at no charge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drinkers in an American state are given something nice once the meal is over.",
+     "walkthrough": "A treat is something another person pays for, and the fortified wine is the traditional British end to a dinner.",
+     "definitionFit": "It is a city in the north-west of that American state."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "treat"
+    }
+   }
   },
   {
    "number": 6,
@@ -107,10 +320,43 @@
    },
    "length": 9,
    "clue": {
-    "text": "0. such a lot is ruined by it!",
+    "text": "O, such a lot is ruined by it!",
     "enumeration": "9"
    },
-   "solution": "HOLOCAUST"
+   "solution": "HOLOCAUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "O, such a lot is ruined by it!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is ruined by it",
+       "at": 14,
+       "note": "something ruined is wrecked, so the letters are broken up and rebuilt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "O, such a lot",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone laments how much has been destroyed.",
+     "walkthrough": "'is ruined by it' scrambles O SUCH A LOT, and the whole clue, read straight, also describes a vast destruction.",
+     "definitionFit": "The word's older general sense is destruction on a huge scale, especially by fire."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -124,7 +370,33 @@
     "text": "Even so, someone must pull its trigger",
     "enumeration": "9"
    },
-   "solution": "AUTOMATIC"
+   "solution": "AUTOMATIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Even so, someone must pull its trigger",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Even so, someone must pull its trigger",
+       "at": 0,
+       "note": "a pistol whose name says it works by itself still needs a finger to fire it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Even so' replies to the weapon's own name: it claims to act unaided, yet a person still has to fire it.",
+     "definitionFit": "It is a self-loading gun, named as if it needed no human help."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 8,
@@ -138,7 +410,53 @@
     "text": "Cereal disease has the work unit turning to",
     "enumeration": "5"
    },
-   "solution": "ERGOT"
+   "solution": "ERGOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cereal disease",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the work unit",
+       "at": 19,
+       "gives": "ERG",
+       "note": "an erg is a unit of work or energy in physics"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning",
+         "at": 33,
+         "note": "turning means facing the other way, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 41,
+         "gives": "TO",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A blight on the crops has a team of workers turning to the job.",
+     "walkthrough": "'turning to' sounds like workers getting busy, but 'turning' makes TO into OT.",
+     "definitionFit": "It is a fungus that attacks rye and other grain crops."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unit"
+    }
+   }
   },
   {
    "number": 9,
@@ -152,7 +470,42 @@
     "text": "Left half of 5",
     "enumeration": "4"
    },
-   "solution": "PORT"
+   "solution": "PORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Left",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "last",
+     "indicators": [
+      {
+       "text": "half of",
+       "at": 5,
+       "note": "a half means only four of the eight letters are kept"
+      }
+     ],
+     "parts": [
+      {
+       "words": "5",
+       "at": 13,
+       "gives": "FREEPORT",
+       "note": "the number points to the solution at 5 down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "What remains is two and a half.",
+     "walkthrough": "'Left half' tempts you to take the first four letters at 5 down; 'Left' is the definition and the half wanted is the second.",
+     "definitionFit": "On a ship it is the side to your left as you face forward."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Left"
+    }
+   }
   },
   {
    "number": 10,
@@ -172,7 +525,34 @@
      }
     ]
    },
-   "solution": "GREATTOM"
+   "solution": "GREATTOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the big cats at Oxford, it sounds",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of the big cats at Oxford, it sounds",
+       "at": 0,
+       "note": "a famous Oxford bell, which literally sounds, has a name that suggests a large male cat"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'it sounds' is literal: the thing rings. It is the bell in the tower of Christ Church, an Oxford college, and a tom is a male cat.",
+     "definitionFit": "The bell of Christ Church, Oxford, has a name that could describe a large male cat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sounds"
+    }
+   }
   },
   {
    "number": 11,
@@ -185,6 +565,11 @@
    "clue": {
     "text": "Decoration a king has on in fairy-land",
     "enumeration": "6"
+   },
+   "solution": "OBERON",
+   "annotationWithheld": {
+    "why": "'Decoration a king has on in fairy-land': OBE + R + ON builds OBERON, but 'king' must both give R and be part of the definition (king in fairy-land), and no other words define it",
+    "clue": "Decoration a king has on in fairy-land"
    }
   },
   {
@@ -199,7 +584,30 @@
     "text": "Head cook delicacy",
     "enumeration": "4"
    },
-   "solution": "PATE"
+   "solution": "PATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Head",
+      "at": 0,
+      "meaning": "an old or humorous word for the top of the skull, often a bald one"
+     },
+     {
+      "text": "cook delicacy",
+      "at": 5,
+      "meaning": "a rich spread of minced liver or meat, made by a cook"
+     }
+    ],
+    "spelling": "PÂTÉ",
+    "explanation": {
+     "walkthrough": "'Head cook' reads as one job title, but the break comes between the two words. The food is normally written with accents.",
+     "definitionFit": "The pate is the crown of the head, and pâté is a savoury paste served as a starter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Head"
+    }
+   }
   },
   {
    "number": 13,
@@ -223,7 +631,33 @@
      }
     ]
    },
-   "solution": "NOTSOBAD"
+   "solution": "NOTSOBAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Description of the lesser evil?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Description of the lesser evil?",
+       "at": 0,
+       "note": "of two evils, the lesser is wicked to a smaller degree, and the phrase for that usually means fairly good"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Compare two evils and the lesser one is less wicked; the everyday phrase for that normally just means 'quite good'.",
+     "definitionFit": "The lesser of two evils is literally less wicked than the other."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 14,
@@ -243,7 +677,34 @@
      }
     ]
    },
-   "solution": "BROADBEAN"
+   "solution": "BROADBEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Norfolk vegetable?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Norfolk vegetable?",
+       "at": 0,
+       "note": "a vegetable whose name begins like the lakes that Norfolk is known for"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Norfolk, a county in eastern England, is famous for the Broads, its network of lakes and rivers.",
+     "definitionFit": "It is a vegetable whose first word is also a lake in the county of Norfolk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Norfolk"
+    }
+   }
   },
   {
    "number": 15,
@@ -267,7 +728,52 @@
    "group": [
     "15-across",
     "17-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Being in contention",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "can make all but",
+         "at": 35,
+         "note": "the letters can be made into something else, giving nearly the whole solution"
+        }
+       ],
+       "parts": [
+        {
+         "words": "great shouting",
+         "at": 20,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "the final point",
+       "at": 52,
+       "gives": "S",
+       "note": "S is south, a point of the compass, placed at the end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In a heated match, loud roaring could win every point except the last.",
+     "walkthrough": "'can make all but' says that GREAT SHOUTING, rearranged, gives ARGUING THE TOS; the last letter is a compass point.",
+     "definitionFit": "To argue the toss is a British idiom for disputing a decision, so doing it is being in contention."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 16,
@@ -281,7 +787,34 @@
     "text": "Do brunettes so react without reason?",
     "enumeration": "8"
    },
-   "solution": "UNFAIRLY"
+   "solution": "UNFAIRLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Do brunettes so react without reason?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Do brunettes so react without reason?",
+       "at": 0,
+       "note": "people with dark hair are not blonde, so their way of acting might be named for that"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Fair hair is blonde hair, so dark-haired people might be said to behave in the opposite way; the word really means without just reason.",
+     "definitionFit": "It means without just cause, and brunettes are not fair-haired."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "brunettes"
+    }
+   }
   },
   {
    "number": 17,
@@ -314,7 +847,40 @@
     "text": "Butler hero with whom I'd a brush possibly",
     "enumeration": "8"
    },
-   "solution": "HUDIBRAS"
+   "solution": "HUDIBRAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Butler hero with whom",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 34,
+       "note": "possibly means it may be otherwise, so the letters can fall in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I'd a brush",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The narrator may once have had a scrap with a heroic manservant.",
+     "walkthrough": "Butler is not a servant but Samuel Butler, the 17th-century poet. 'possibly' rearranges I'D A BRUSH.",
+     "definitionFit": "He is the title character of Samuel Butler's mock-heroic poem mocking the Puritans."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Butler"
+    }
+   }
   },
   {
    "number": 19,
@@ -347,7 +913,33 @@
      }
     ]
    },
-   "solution": "HALFHOSE"
+   "solution": "HALFHOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Only one sock?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Only one sock?",
+       "at": 0,
+       "note": "socks come in pairs, so a single one is fifty per cent of your footwear"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The word is a shop term for ordinary short socks; taken literally, it is just one of the pair.",
+     "definitionFit": "Hose is a pair of stockings or socks, so one alone is literally fifty per cent of it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 21,
@@ -361,7 +953,40 @@
     "text": "Fragments of a different sort",
     "enumeration": "4"
    },
-   "solution": "ORTS"
+   "solution": "ORTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fragments",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "of a different",
+       "at": 10,
+       "note": "different means changed, so the letters take another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sort",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "These are broken pieces of another kind.",
+     "walkthrough": "'of a different' rearranges SORT.",
+     "definitionFit": "It is an old word for scraps of food left over from a meal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sort"
+    }
+   }
   },
   {
    "number": 22,
@@ -375,7 +1000,29 @@
     "text": "Is it a dagger one sees before you, Mr Bogarde?",
     "enumeration": "4"
    },
-   "solution": "DIRK"
+   "solution": "DIRK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is it a dagger one sees before you",
+      "at": 0,
+      "meaning": "a short Scottish blade, asked about in an echo of Macbeth's speech"
+     },
+     {
+      "text": "Mr Bogarde",
+      "at": 36,
+      "meaning": "the first name of the British film actor who starred in Death in Venice"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The question echoes Macbeth's 'Is this a dagger which I see before me'. Bogarde was a British film star.",
+     "definitionFit": "A dirk is a Highland dagger, and Dirk was the first name of the actor Bogarde."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 23,
@@ -389,7 +1036,27 @@
     "text": "Get pleasure from a condiment",
     "enumeration": "6"
    },
-   "solution": "RELISH"
+   "solution": "RELISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get pleasure from",
+      "at": 0,
+      "meaning": "a verb meaning to enjoy greatly"
+     },
+     {
+      "text": "a condiment",
+      "at": 18,
+      "meaning": "a pickle or spicy sauce eaten with plainer food"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To relish something is to enjoy it, and relish is a tangy sauce or pickle."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -403,7 +1070,40 @@
     "text": "Unknown to a girl",
     "enumeration": "5"
    },
-   "solution": "ANONA"
+   "solution": "ANONA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "girl",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Unknown",
+       "at": 0,
+       "gives": "ANON",
+       "note": "anon is short for anonymous, used of an unknown author"
+      },
+      {
+       "words": "a",
+       "at": 11,
+       "gives": "A",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone or something is a stranger to a young woman.",
+     "walkthrough": "The definition only asks for a girl's name, and this one is rare.",
+     "definitionFit": "It is an uncommon female first name."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -417,7 +1117,52 @@
     "text": "He plays a bit so nothing's complicated",
     "enumeration": "6"
    },
-   "solution": "OBOIST"
+   "solution": "OBOIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He plays",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "nothing's",
+       "at": 18,
+       "gives": "O",
+       "note": "nothing is zero, which looks like the letter O"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "complicated",
+         "at": 28,
+         "note": "complicated means tangled, so the letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bit so",
+         "at": 11,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "He has a little fun now and then so that life stays simple.",
+     "walkthrough": "'plays a bit' reads together, but the definition stops at 'plays'; 'complicated' rearranges BIT SO and O.",
+     "definitionFit": "He is a musician, playing a woodwind instrument."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plays"
+    }
+   }
   },
   {
    "number": 26,
@@ -431,7 +1176,59 @@
     "text": "Two fish hold the key to a dilettantish practice",
     "enumeration": "8"
    },
-   "solution": "DABBLING"
+   "solution": "DABBLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a dilettantish practice",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "hold",
+       "at": 9,
+       "note": "to hold something is to have it inside, so one part goes within the rest"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Two fish",
+         "at": 0,
+         "gives": "DAB",
+         "note": "a dab is a small flatfish"
+        },
+        {
+         "words": "Two fish",
+         "at": 0,
+         "gives": "LING",
+         "note": "a ling is a long fish of the cod family"
+        }
+       ]
+      },
+      {
+       "words": "the key",
+       "at": 14,
+       "gives": "B",
+       "note": "B is a musical key"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pair of fish possess the secret of an amateurish pursuit.",
+     "walkthrough": "'hold' puts the musical key between the two fish.",
+     "definitionFit": "A dilettante takes up a subject only casually, without serious commitment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "key"
+    }
+   }
   },
   {
    "number": 27,
@@ -445,7 +1242,48 @@
     "text": "Meeting a friend by the river",
     "enumeration": "5"
    },
-   "solution": "RALLY"
+   "solution": "RALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Meeting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 17,
+       "note": "by means beside, so the two parts stand next to each other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the river",
+       "at": 20,
+       "gives": "R",
+       "note": "R is the map abbreviation for river"
+      },
+      {
+       "words": "a friend",
+       "at": 8,
+       "gives": "ALLY",
+       "note": "an ally is a friend or supporter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two pals get together on the riverbank.",
+     "walkthrough": "'Meeting' looks like a verb, but it is a noun, a gathering; 'by' sets the friend beside the river.",
+     "definitionFit": "It is a mass gathering of people, often for a political cause."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Meeting"
+    }
+   }
   },
   {
    "number": 28,
@@ -465,7 +1303,29 @@
      }
     ]
    },
-   "solution": "INPASSING"
+   "solution": "INPASSING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As famous last words are recorded",
+      "at": 0,
+      "meaning": "last words are uttered while the speaker is dying"
+     },
+     {
+      "text": "incidentally",
+      "at": 35,
+      "meaning": "by the way, as a casual remark is made"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "To pass is to die, so last words are spoken at just that moment.",
+     "definitionFit": "A remark made in passing is incidental, and passing is also a gentle word for dying."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   }
  ]
 }
