@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 23 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 23 answers the paper printed",
   "printed": {
    "1-across": "PARALLELBARS",
    "1-down": "PARNASSUS",
@@ -43,8 +43,43 @@
    "27-across": "PONSASINORUM",
    "5-down": "BREASTPLATE",
    "15-across": "POSEN"
+  },
+  "looked": {
+   "4-down": {
+    "answer": "EMBLEMS",
+    "sure": 99,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "SPOT",
+    "sure": 96,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "PARLOUR",
+    "sure": 95,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "TWANG",
+    "sure": 96,
+    "flag": false
+   },
+   "12-down": {
+    "answer": "GORDONRIOTS",
+    "sure": 99,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "BLISSES",
+    "sure": 92,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,7 +99,35 @@
      }
     ]
    },
-   "solution": "PARALLELBARS"
+   "solution": "PARALLELBARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suggests provision against thirsty work in the gymnasium",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Suggests provision against thirsty work in the gymnasium",
+       "at": 0,
+       "note": "gymnasium equipment whose name sounds like a row of places serving drinks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gym has thoughtfully laid on refreshment for people who exercise.",
+     "walkthrough": "The gymnast's apparatus is named as if it were two drinking counters side by side, ready for anyone made thirsty by exercise.",
+     "definitionFit": "Gymnasts swing on this pair of rails, and the second word also names counters where drinks are sold."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "thirsty"
+    }
+   }
   },
   {
    "number": 1,
@@ -78,7 +141,35 @@
     "text": "The versatile climber one might think would tackle it",
     "enumeration": "9"
    },
-   "solution": "PARNASSUS"
+   "solution": "PARNASSUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The versatile climber one might think would tackle it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The versatile climber one might think would tackle it",
+       "at": 0,
+       "note": "hear 'verse' in versatile: the climb wanted is the one associated with poets"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An all-round mountaineer is expected to attempt some peak.",
+     "walkthrough": "'Versatile' puns on 'verse': the Greek mountain was sacred to the Muses, so its climbers are poets.",
+     "definitionFit": "The Greek mountain was sacred to the Muses, so a person of verse might try to scale it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "versatile"
+    }
+   }
   },
   {
    "number": 2,
@@ -91,6 +182,43 @@
    "clue": {
     "text": "Royal confusion in South America",
     "enumeration": "3"
+   },
+   "solution": "RIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in South America",
+      "at": 16,
+      "note": "the clue gives only the whereabouts; the answer is a city found there"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "confusion",
+       "at": 6,
+       "note": "confusion is disorder, so letters are put out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Royal",
+       "at": 0,
+       "gives": "ROI",
+       "note": "roi is French for king, a royal person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A royal family's muddle is unfolding on another continent.",
+     "walkthrough": "'Confusion' rearranges ROI, the French word for a king. The rest of the clue says only where the place is.",
+     "definitionFit": "The Brazilian city, known by its short name, lies on that continent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Royal"
+    }
    }
   },
   {
@@ -105,7 +233,35 @@
     "text": "Tradition goes a long way in this school",
     "enumeration": "7"
    },
-   "solution": "LORETTO"
+   "solution": "LORETTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tradition goes a long way in this school",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tradition goes a long way in this school",
+       "at": 0,
+       "note": "a four-letter word for tradition takes up more than half of the school's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old school sets great store by its customs.",
+     "walkthrough": "LORE, meaning tradition, fills four of the seven letters, so it goes a long way into the name of this Scottish boarding school.",
+     "definitionFit": "Loretto is a boarding school near Edinburgh, and most of its name is a word for handed-down knowledge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 4,
@@ -119,7 +275,33 @@
     "text": "Know ye the land where the, cypress and myrtle Are — of deeds that are done in their clime?\" (Byron)",
     "enumeration": "7"
    },
-   "solution": "EMBLEMS"
+   "solution": "EMBLEMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Know ye the land where the, cypress and myrtle Are — of deeds that are done in their clime?\" (Byron)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Know ye the land where the, cypress and myrtle Are — of deeds that are done in their clime?\" (Byron)",
+       "at": 0,
+       "note": "a line of verse with one word left out at the dash: the plants stand as symbols"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet asks whether you know a land of cypress and myrtle.",
+     "walkthrough": "The dash is the missing word in the opening of Byron's The Bride of Abydos. The trees are symbols, the cypress of death and the myrtle of love.",
+     "definitionFit": "Byron's missing word calls the trees symbols, cypress standing for mourning and myrtle for love."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -133,7 +315,36 @@
     "text": "The best portion of chicken in the right place",
     "enumeration": "11"
    },
-   "solution": "BREASTPLATE"
+   "solution": "BREASTPLATE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The best portion of chicken",
+       "at": 0,
+       "gives": "BREAST",
+       "note": "the breast is the white meat many diners like best"
+      },
+      {
+       "words": "in the right place",
+       "at": 28,
+       "gives": "PLATE",
+       "note": "the right place for a helping of food is on your plate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The choicest cut of a roast bird has landed where a diner wants it.",
+     "walkthrough": "Nothing in the clue defines the answer, a piece of armour for the chest: the two parts of the dinner simply run together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "place"
+    }
+   }
   },
   {
    "number": 6,
@@ -147,7 +358,35 @@
     "text": "His job should be straight enough",
     "enumeration": "5"
    },
-   "solution": "RULER"
+   "solution": "RULER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His job should be straight enough",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His job should be straight enough",
+       "at": 0,
+       "note": "someone in charge of a country shares a name with a tool for drawing lines"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man's work ought to be simple or honest.",
+     "walkthrough": "'His' points to a king, while 'straight' points to the thing used for drawing lines: one word names both.",
+     "definitionFit": "A monarch shares a name with the measuring strip used to draw lines without a wobble."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "straight"
+    }
+   }
   },
   {
    "number": 7,
@@ -160,6 +399,29 @@
    "clue": {
     "text": "Observe like a pet dog",
     "enumeration": "4"
+   },
+   "solution": "SPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Observe",
+      "at": 0,
+      "meaning": "to notice or catch sight of"
+     },
+     {
+      "text": "like a pet dog",
+      "at": 8,
+      "meaning": "a name traditionally given to a pet, so what one may be called"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half wants a typical dog's name, such as a child's first reader might use.",
+     "definitionFit": "To spot something is to notice it, and Spot is a traditional name for a household hound."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "like"
+    }
    }
   },
   {
@@ -174,7 +436,32 @@
     "text": "As regent (anag.)",
     "enumeration": "8"
    },
-   "solution": "ESTRANGE"
+   "solution": "ESTRANGE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 11,
+       "note": "the label is short for anagram, so letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "As regent",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only a label and its letters: 'anag.' says to rearrange AS REGENT. Nothing defines the answer, which means to make hostile or distant."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -187,6 +474,35 @@
    "clue": {
     "text": "This game is definitely not big game,",
     "enumeration": "7"
+   },
+   "solution": "PARLOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This game is definitely not big game,",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This game is definitely not big game,",
+       "at": 0,
+       "note": "big game is hunted outdoors in the wild; the game wanted is the sort played in a sitting room"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hunter dismisses some quarry as far too small.",
+     "walkthrough": "'Big game' suggests lions and elephants; the first 'game' is an indoor amusement, named after the room it is played in.",
+     "definitionFit": "A quiet indoor pastime such as charades takes its name from this sitting room, the opposite of hunting on safari."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "game"
+    }
    }
   },
   {
@@ -201,7 +517,29 @@
     "text": "Ramming insects",
     "enumeration": "7"
    },
-   "solution": "BEETLES"
+   "solution": "BEETLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ramming",
+      "at": 0,
+      "meaning": "a heavy wooden mallet for pounding and driving things down; the clue gives the action where the answer is the tools, or 'pounds'"
+     },
+     {
+      "text": "insects",
+      "at": 8,
+      "meaning": "six-legged creatures with hard wing cases"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The less familiar sense is the heavy mallet used for driving in stakes or paving stones.",
+     "definitionFit": "A beetle is a heavy mallet used to pound things down, and also a hard-winged creature such as a ladybird."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ramming"
+    }
+   }
   },
   {
    "number": 11,
@@ -214,6 +552,34 @@
    "clue": {
     "text": "What was that? A guitar, perhaps.",
     "enumeration": "5"
+   },
+   "solution": "TWANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What was that? A guitar, perhaps.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What was that? A guitar, perhaps.",
+       "at": 0,
+       "note": "somebody has heard a noise, and it may have come from a plucked string"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hears an odd noise and a companion guesses at the instrument.",
+     "walkthrough": "The question asks about a noise just heard, so the answer is the noise and not the instrument.",
+     "definitionFit": "The vibrating noise of a plucked string is what a listener might hear from the instrument."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "guitar"
+    }
    }
   },
   {
@@ -233,6 +599,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GORDONRIOTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indiscipline in a Scottish regiment?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Indiscipline in a Scottish regiment?",
+       "at": 0,
+       "note": "a historical outbreak of disorder whose name could suggest that Highland soldiers were to blame"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Highland soldiers have got out of hand.",
+     "walkthrough": "The Gordon Highlanders were a Scottish regiment, but these London disturbances of 1780 were anti-Catholic and named after Lord George Gordon.",
+     "definitionFit": "The 1780 London disturbances took Lord George Gordon's name, which the Gordon Highlanders also bear."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "regiment"
+    }
    }
   },
   {
@@ -247,7 +642,34 @@
     "text": "He should take great care",
     "enumeration": "9"
    },
-   "solution": "TREASURER"
+   "solution": "TREASURER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He should take great care",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He should take great care",
+       "at": 0,
+       "note": "an official whose post is to look after valuable things, the money above all"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is warned to be cautious.",
+     "walkthrough": "The care is not caution in general: it is the job of the officer who looks after a club's money.",
+     "definitionFit": "The officer in charge of an organisation's funds has a duty to guard them closely."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "care"
+    }
+   }
   },
   {
    "number": 14,
@@ -261,7 +683,34 @@
     "text": "Edible apartments?",
     "enumeration": "9"
    },
-   "solution": "MUSHROOMS"
+   "solution": "MUSHROOMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Edible apartments?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Edible apartments?",
+       "at": 0,
+       "note": "a food whose name ends in a word for parts of a house"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The name of these fungi ends in ROOMS, so they can be taken for apartments that are good to eat.",
+     "definitionFit": "These fungi are eaten as food, and the ending of their name suggests chambers in a house."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "apartments"
+    }
+   }
   },
   {
    "number": 14,
@@ -275,7 +724,34 @@
     "text": "Or the map, it might be",
     "enumeration": "8"
    },
-   "solution": "METAPHOR"
+   "solution": "METAPHOR",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "it might be",
+       "at": 12,
+       "note": "what is printed might be something else, so its letters can be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Or the map",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody looking for a thing suggests that it could be the map instead.",
+     "walkthrough": "Nothing in the clue defines the answer, a figure of speech: 'it might be' says the letters of OR THE MAP could form something else."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "map"
+    }
+   }
   },
   {
    "number": 15,
@@ -289,7 +765,52 @@
     "text": "So back in the enclosure",
     "enumeration": "5"
    },
-   "solution": "POSEN"
+   "solution": "POSEN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "one piece is to be placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the enclosure",
+       "at": 11,
+       "gives": "PEN",
+       "note": "a pen is an enclosure for animals"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 3,
+         "note": "going back means what it points at is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "So",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone or something has returned to its fenced yard.",
+     "walkthrough": "Nothing in the clue defines the answer: 'back' turns SO into OS, and 'in' puts that inside PEN. Posen is the German name of the Polish city Poznań."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "So"
+    }
+   }
   },
   {
    "number": 16,
@@ -303,7 +824,35 @@
     "text": "Two blacks don't-make a white, but may become 'it in this",
     "enumeration": "9"
    },
-   "solution": "SNOWSTORM"
+   "solution": "SNOWSTORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Two blacks don't-make a white, but may become 'it in this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Two blacks don't-make a white, but may become 'it in this",
+       "at": 0,
+       "note": "'it' is white: think of weather that covers anything dark until it turns pale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A proverb about wrongs not making a right is given an exception.",
+     "walkthrough": "'Two blacks don't make a white' is an old proverb, like two wrongs not making a right. Here 'it' means white, which anything dark becomes under falling flakes.",
+     "definitionFit": "Black things left out in a blizzard end up covered in white."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "white"
+    }
+   }
   },
   {
    "number": 17,
@@ -317,7 +866,47 @@
     "text": "It takes a poet to circumvent a donkey",
     "enumeration": "5"
    },
-   "solution": "TASSO"
+   "solution": "TASSO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It takes a poet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "circumvent",
+       "at": 19,
+       "note": "to circumvent is to go round, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to",
+       "at": 16
+      },
+      {
+       "words": "a donkey",
+       "at": 30,
+       "gives": "ASS",
+       "note": "an ass is another name for the animal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Only a writer of verse is clever enough to get past a stubborn animal.",
+     "walkthrough": "'Circumvent' puts TO round ASS. Torquato Tasso was a sixteenth-century Italian, author of Jerusalem Delivered.",
+     "definitionFit": "Torquato Tasso wrote Italian epic verse in the sixteenth century."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "circumvent"
+    }
+   }
   },
   {
    "number": 18,
@@ -331,7 +920,57 @@
     "text": "Crab returns with a character",
     "enumeration": "9"
    },
-   "solution": "BARCAROLE"
+   "solution": "BARCAROLE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 13,
+       "note": "what follows is set alongside what came before"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returns",
+         "at": 5,
+         "note": "to return is to come back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Crab",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 18
+      },
+      {
+       "words": "character",
+       "at": 20,
+       "gives": "ROLE",
+       "note": "a role is a character in a play"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shellfish comes back accompanied by an eccentric.",
+     "walkthrough": "Nothing defines the answer, a Venetian gondolier's song: 'returns' turns CRAB into BARC, and 'with' joins on A and ROLE."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "character"
+    }
+   }
   },
   {
    "number": 18,
@@ -344,6 +983,32 @@
    "clue": {
     "text": "Heavenly experiences",
     "enumeration": "7"
+   },
+   "solution": "BLISSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heavenly experiences",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Heavenly experiences",
+       "at": 0,
+       "note": "a plain description, with no trick: states of perfect happiness"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight description with no wordplay, as old Times puzzles allowed. The plural is rare.",
+     "definitionFit": "Spells of perfect joy feel like being in paradise."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -358,7 +1023,33 @@
     "text": "What a Gilbert character might have been",
     "enumeration": "7"
    },
-   "solution": "RUSSIAN"
+   "solution": "RUSSIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a Gilbert character might have been",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What a Gilbert character might have been",
+       "at": 0,
+       "note": "in a comic opera by Gilbert and Sullivan, a song lists the nationalities a sailor could have had"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders about a Gilbert character's lost career.",
+     "walkthrough": "In HMS Pinafore by Gilbert and Sullivan, the song 'He is an Englishman' says of the sailor 'he might have been a Roosian'.",
+     "definitionFit": "The Englishman of the HMS Pinafore song 'might have been a Roosian', the first nationality it lists."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -372,7 +1063,34 @@
     "text": "One in a mirror and quantities in frames",
     "enumeration": "9"
    },
-   "solution": "PORTRAITS"
+   "solution": "PORTRAITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One in a mirror and quantities in frames",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One in a mirror and quantities in frames",
+       "at": 0,
+       "note": "a looking-glass shows a single likeness of you, while a gallery hangs many of them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone counts what is in a looking-glass and what is in picture frames.",
+     "walkthrough": "'One' is a single likeness, the one you see of yourself in a mirror; the plural comes from the many hanging in frames.",
+     "definitionFit": "Pictures of people hang framed on walls, and your own likeness appears in a looking-glass."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "One"
+    }
+   }
   },
   {
    "number": 21,
@@ -386,7 +1104,30 @@
     "text": "Pachydermatous money",
     "enumeration": "5"
    },
-   "solution": "RHINO"
+   "solution": "RHINO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pachydermatous",
+      "at": 0,
+      "meaning": "thick-skinned, as a large horned animal is; the clue's adjective describes the animal"
+     },
+     {
+      "text": "money",
+      "at": 15,
+      "meaning": "an old slang word for cash"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The less familiar sense is the old British slang word for cash.",
+     "definitionFit": "A rhino is a thick-skinned animal, and the word is also old British slang for cash."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Pachydermatous"
+    }
+   }
   },
   {
    "number": 22,
@@ -400,7 +1141,32 @@
     "text": "German town",
     "enumeration": "5"
    },
-   "solution": "ESSEN"
+   "solution": "ESSEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "German town",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "German town",
+       "at": 0,
+       "note": "a plain description, with no trick: an industrial place in the Ruhr"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight description with no wordplay, as old Times puzzles allowed, so the crossing letters decide which town.",
+     "definitionFit": "Essen is an industrial city in the Ruhr, long the home of the Krupp steelworks."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -414,7 +1180,34 @@
     "text": "Fruits of engineering",
     "enumeration": "4"
    },
-   "solution": "NUTS"
+   "solution": "NUTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruits of engineering",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fruits of engineering",
+       "at": 0,
+       "note": "things that grow on trees share a name with small metal parts that go with bolts"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Fruits of' suggests the results of an engineer's work; taken literally, the fruits share a name with the metal parts screwed onto bolts.",
+     "definitionFit": "Hazel and walnut trees bear them, and engineers screw their metal namesakes onto bolts."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Fruits"
+    }
+   }
   },
   {
    "number": 24,
@@ -428,7 +1221,32 @@
     "text": "Threatening",
     "enumeration": "7"
    },
-   "solution": "OMINOUS"
+   "solution": "OMINOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Threatening",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Threatening",
+       "at": 0,
+       "note": "a plain synonym, with no trick: giving a sign of bad things to come"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight synonym with no wordplay, as old Times puzzles allowed.",
+     "definitionFit": "Dark clouds that warn of trouble ahead can be called either."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -442,7 +1260,40 @@
     "text": "A short introduction: with it",
     "enumeration": "7"
    },
-   "solution": "INTROIT"
+   "solution": "INTROIT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 22,
+       "note": "what follows is set alongside what came before"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A short introduction",
+       "at": 0,
+       "gives": "INTRO",
+       "note": "intro is introduction cut short"
+      },
+      {
+       "words": "it",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A few words of preface come along with something.",
+     "walkthrough": "'With' joins IT to INTRO. The answer, a psalm or anthem sung as a church service opens, is itself a kind of short introduction."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "it"
+    }
+   }
   },
   {
    "number": 26,
@@ -456,7 +1307,39 @@
     "text": "Torrent mended",
     "enumeration": "3"
    },
-   "solution": "TOR"
+   "solution": "TOR",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "mended",
+       "at": 8,
+       "note": "once cloth is mended its tear is gone, so a word for a tear is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Torrent",
+       "at": 0
+      },
+      {
+       "gives": "RENT",
+       "note": "a rent is a tear in cloth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rushing stream has been repaired.",
+     "walkthrough": "Nothing in the clue defines the answer, a rocky hill: a rent is a tear, and 'mended' means TORRENT no longer has its RENT."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "mended"
+    }
+   }
   },
   {
    "number": 27,
@@ -476,7 +1359,35 @@
      }
     ]
    },
-   "solution": "PONSASINORUM"
+   "solution": "PONSASINORUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a card game for foolish people",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a card game for foolish people",
+       "at": 0,
+       "note": "a Latin phrase about a structure for crossing water, whose English name is also a card game, and about silly animals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fools are warned off a game of cards.",
+     "walkthrough": "The Latin means 'bridge of asses', the nickname of a proposition in Euclid that slow pupils could not get past. This bridge is not the card game.",
+     "definitionFit": "The Latin means 'bridge of asses': bridge, though not the one played with cards, and asses for fools."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "game"
+    }
+   }
   }
  ]
 }
