@@ -16,8 +16,45 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
+  "printed": {
+   "1-across": "FLOOZY",
+   "1-down": "FEDERATE",
+   "2-down": "OFFDUTY",
+   "3-down": "ZOROASTER",
+   "4-across": "OFCOURSE",
+   "5-down": "FLYINGBUTTRESS",
+   "6-down": "OMANI",
+   "7-down": "REGRESS",
+   "8-down": "EPONYM",
+   "9-down": "PITBULLTERRIER",
+   "10-across": "DEFORMITY",
+   "11-across": "AGGRO",
+   "12-across": "RHUBARB",
+   "13-across": "NAIVELY",
+   "14-across": "TRYST",
+   "15-across": "LEBANESE",
+   "16-down": "NAMENAMES",
+   "17-down": "ETRUSCAN",
+   "18-across": "AEGROTAT",
+   "19-down": "ELEGANT",
+   "20-across": "MOIST",
+   "21-down": "ITEMISE",
+   "22-down": "ASHLAR",
+   "23-across": "SPEAKER",
+   "25-across": "RONDEAU",
+   "26-across": "LEASE",
+   "27-across": "INSOMNIAC",
+   "28-across": "ROTATORY",
+   "29-across": "ASTERN"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +68,60 @@
     "text": "Disreputable woman having to hurry round Whipsnade on return?",
     "enumeration": "6"
    },
-   "solution": "FLOOZY"
+   "solution": "FLOOZY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disreputable woman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 35,
+       "note": "to be round something is to surround it, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to hurry",
+       "at": 26,
+       "gives": "FLY",
+       "note": "to fly is to rush along"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "on return",
+         "at": 51,
+         "note": "a return is a journey back, so a piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Whipsnade",
+         "at": 41,
+         "gives": "ZOO",
+         "note": "Whipsnade is a large zoo in Bedfordshire, England"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman of doubtful reputation has to rush around a wildlife park on her way back.",
+     "walkthrough": "Whipsnade is an English wildlife park, one example of the word needed, hence the question mark. 'round' is the container and 'on return' turns only the park.",
+     "definitionFit": "It is an old slang insult for a female thought vulgar or promiscuous."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 1,
@@ -45,7 +135,59 @@
     "text": "Get together to organise feed at cost",
     "enumeration": "8"
    },
-   "solution": "FEDERATE"
+   "solution": "FEDERATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get together",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 30,
+       "note": "at places one thing beside another, so the pieces stand next to each other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "organise",
+         "at": 16,
+         "note": "to organise things is to arrange them, so letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "feed",
+         "at": 25,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "cost",
+       "at": 33,
+       "gives": "RATE",
+       "note": "a rate is a price charged, so it is a cost"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People meet to arrange a meal sold without any profit.",
+     "walkthrough": "'organise' rearranges FEED as FEDE, and 'at' sets it beside RATE. 'At cost' reads as 'without profit', but only 'cost' gives letters.",
+     "definitionFit": "States or groups do this when they unite in a league."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "organise"
+    }
+   }
   },
   {
    "number": 2,
@@ -65,7 +207,43 @@
      }
     ]
    },
-   "solution": "OFFDUTY"
+   "solution": "OFFDUTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Customs man won't take it?",
+      "at": 20,
+      "note": "an officer not at work collects nothing, so the definition describes the situation rather than naming it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bad",
+       "at": 0,
+       "gives": "OFF",
+       "note": "food that has gone bad is off"
+      },
+      {
+       "words": "sort of tax",
+       "at": 4,
+       "gives": "DUTY",
+       "note": "duty is a tax on goods, such as imports"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The tax is so unfair that even the border official refuses to collect it.",
+     "walkthrough": "'it' is the tax: the customs officer is not working, so none gets collected.",
+     "definitionFit": "An officer who is not on shift collects no import tax."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bad"
+    }
+   }
   },
   {
    "number": 3,
@@ -79,7 +257,11 @@
     "text": "prophet",
     "enumeration": "9"
    },
-   "solution": "ZOROASTER"
+   "solution": "ZOROASTER",
+   "annotationWithheld": {
+    "why": "The clue is held only as 'prophet' (9) for ZOROASTER: the rest of the clue is missing, so its wordplay cannot be read, and no scan is available.",
+    "clue": "prophet"
+   }
   },
   {
    "number": 4,
@@ -99,7 +281,31 @@
      }
     ]
    },
-   "solution": "OFCOURSE"
+   "solution": "OFCOURSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Naturally",
+      "at": 0,
+      "meaning": "used in the sense of 'obviously' or 'as you would expect'"
+     },
+     {
+      "text": "comes with part of your meal?",
+      "at": 10,
+      "meaning": "belonging to a stage of dinner, such as the starter or the main"
+     }
+    ],
+    "explanation": {
+     "surface": "Something is served alongside your dinner without your needing to ask.",
+     "walkthrough": "The second half takes the phrase literally: 'belonging to one stage of a dinner'.",
+     "definitionFit": "Both the adverb and the phrase mean 'as one would expect'; literally, the words say something belongs to a stage of dinner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Naturally"
+    }
+   }
   },
   {
    "number": 5,
@@ -119,7 +325,47 @@
      }
     ]
    },
-   "solution": "FLYINGBUTTRESS"
+   "solution": "FLYINGBUTTRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Offering support",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "leaving quickly",
+       "at": 19,
+       "gives": "FLYING",
+       "note": "flying can mean fleeing, as in fly the country"
+      },
+      {
+       "words": "however",
+       "at": 36,
+       "gives": "BUT",
+       "note": "but is a plain synonym of however"
+      },
+      {
+       "words": "hair done",
+       "at": 52,
+       "gives": "TRESS",
+       "note": "a tress is a lock of hair, especially one that has been plaited"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone lends a sympathetic ear, yet rushes off for a salon appointment.",
+     "walkthrough": "'Offering support' looks like a kindness, but it is physical support, for a wall.",
+     "definitionFit": "The arched masonry prop on a cathedral leans in and holds up the wall."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "support"
+    }
+   }
   },
   {
    "number": 6,
@@ -133,7 +379,53 @@
     "text": "Old person joins one from Gulf state",
     "enumeration": "5"
    },
-   "solution": "OMANI"
+   "solution": "OMANI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from Gulf state",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "joins",
+       "at": 11,
+       "note": "to join is to connect with, so the pieces are set side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Old",
+       "at": 0,
+       "gives": "O"
+      },
+      {
+       "words": "person",
+       "at": 4,
+       "gives": "MAN",
+       "note": "man can mean any human being"
+      },
+      {
+       "words": "one",
+       "at": 17,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly individual meets up with somebody from Kuwait or Qatar.",
+     "walkthrough": "'one from Gulf state' looks like the definition, but 'one' is needed for I, leaving an adjective.",
+     "definitionFit": "It describes someone or something belonging to the sultanate whose capital is Muscat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 7,
@@ -147,7 +439,63 @@
     "text": "Go back showing endless remorse on ship",
     "enumeration": "7"
    },
-   "solution": "REGRESS"
+   "solution": "REGRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go back",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 32,
+       "note": "in a down clue, one piece on another sits above it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endless",
+         "at": 16,
+         "note": "endless means without an end, so a final letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "remorse",
+         "at": 24,
+         "gives": "REGRET",
+         "note": "regret is a near synonym of remorse"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      },
+      {
+       "words": "ship",
+       "at": 35,
+       "gives": "SS",
+       "note": "SS, for steamship, stands for a ship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor sails home, racked with unceasing guilt.",
+     "walkthrough": "'endless' looks like 'unceasing', but it cuts the T from REGRET; 'on' sets what is left above SS.",
+     "definitionFit": "Both verbs mean to revert to an earlier or worse state."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "endless"
+    }
+   }
   },
   {
    "number": 8,
@@ -161,7 +509,53 @@
     "text": "The writer's negative about Tom Jones, say?",
     "enumeration": "6"
    },
-   "solution": "EPONYM"
+   "solution": "EPONYM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tom Jones, say?",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 22,
+       "note": "about can mean facing the other way, so the pieces are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "The writer's",
+         "at": 0,
+         "gives": "MY",
+         "note": "the writer is the clue's setter, whose own word is my"
+        },
+        {
+         "words": "negative",
+         "at": 13,
+         "gives": "NOPE",
+         "note": "nope is an informal negative reply"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The author has nothing good to say about a Welsh pop singer.",
+     "walkthrough": "'about' turns MY and NOPE together. Tom Jones is not the Welsh singer but the hero whose name is the title of Henry Fielding's novel.",
+     "definitionFit": "A title character such as Fielding's hero gives his name to the book."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 9,
@@ -185,7 +579,54 @@
      }
     ]
    },
-   "solution": "PITBULLTERRIER"
+   "solution": "PITBULLTERRIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a vicious type",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "carried by",
+       "at": 13,
+       "note": "in a down clue, a piece carried by another rides on top of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mine",
+       "at": 0,
+       "gives": "PIT",
+       "note": "a pit is a coal mine"
+      },
+      {
+       "words": "rubbish",
+       "at": 5,
+       "gives": "BULL",
+       "note": "bull is slang for nonsense, or rubbish"
+      },
+      {
+       "words": "volunteer soldier",
+       "at": 24,
+       "gives": "TERRIER",
+       "note": "a terrier is British slang for a member of the Territorial Army, the part-time reserve"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nasty reservist hauls away the waste from a colliery.",
+     "walkthrough": "'carried by' rests BULL on TERRIER, the nickname for a part-timer in Britain's Territorial Army. The 'vicious type' is a dog, not the soldier.",
+     "definitionFit": "This dog breed has a reputation for savage attacks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mine"
+    }
+   }
   },
   {
    "number": 10,
@@ -199,7 +640,48 @@
     "text": "Class overwhelmed by divine type's abnormality",
     "enumeration": "9"
    },
-   "solution": "DEFORMITY"
+   "solution": "DEFORMITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "abnormality",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "overwhelmed by",
+       "at": 6,
+       "note": "to be overwhelmed is to be engulfed, so one piece is swallowed by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "divine type's",
+       "at": 21,
+       "gives": "DEITY",
+       "note": "a divine type is a deity, a god or goddess"
+      },
+      {
+       "words": "Class",
+       "at": 0,
+       "gives": "FORM",
+       "note": "a form is a year group or class in a British school"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A roomful of pupils is struck by how odd the visiting clergyman looks.",
+     "walkthrough": "'divine type' suggests a clergyman but is a god, and 'Class' is a year group in a British school; 'overwhelmed by' signals the container.",
+     "definitionFit": "Each is a noun for a malformation, something departing from the usual shape."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Class"
+    }
+   }
   },
   {
    "number": 11,
@@ -213,7 +695,45 @@
     "text": "A child's horse that's run out, giving trouble",
     "enumeration": "5"
    },
-   "solution": "AGGRO"
+   "solution": "AGGRO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "trouble",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "child's horse",
+       "at": 2,
+       "gives": "GG",
+       "note": "gee-gee, a child's word for a horse, is shortened to GG"
+      },
+      {
+       "words": "run out",
+       "at": 23,
+       "gives": "RO",
+       "note": "RO is the cricket scorecard abbreviation for run out, a way of being dismissed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A youngster's pony has bolted and is causing problems.",
+     "walkthrough": "'run out' looks like the pony bolting, but it is the cricket dismissal, RO on a scorecard.",
+     "definitionFit": "British slang, short for aggravation, for violent or bothersome behaviour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "run"
+    }
+   }
   },
   {
    "number": 12,
@@ -227,7 +747,35 @@
     "text": "Sticky stuff you might have for pudding",
     "enumeration": "7"
    },
-   "solution": "RHUBARB"
+   "solution": "RHUBARB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sticky stuff you might have for pudding",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sticky stuff you might have for pudding",
+       "at": 0,
+       "note": "'Sticky' means coming in sticks, long stalks that are stewed or put in a crumble, rather than gooey"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gooey, syrupy dessert, such as a toffee pudding.",
+     "walkthrough": "'Sticky' suggests toffee, but this plant comes in sticks. Pudding is the British word for any dessert.",
+     "definitionFit": "The plant's long stalks are sold as sticks and cooked in crumbles and pies."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Sticky"
+    }
+   }
   },
   {
    "number": 13,
@@ -241,7 +789,62 @@
     "text": "See Ian returning to diocese in an innocent way",
     "enumeration": "7"
    },
-   "solution": "NAIVELY"
+   "solution": "NAIVELY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in an innocent way",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returning",
+         "at": 8,
+         "note": "returning means going back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "See",
+           "at": 0,
+           "gives": "V",
+           "note": "v. is short for the Latin vide, 'see', used in references"
+          },
+          {
+           "words": "Ian",
+           "at": 4
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "diocese",
+       "at": 21,
+       "gives": "ELY",
+       "note": "Ely, in Cambridgeshire, is a Church of England diocese"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Watch Ian come home to his bishop's territory without any guile.",
+     "walkthrough": "'returning' turns V and IAN together into NAIV. 'See' looks like the bishop's see because of 'diocese', but it is the Latin vide.",
+     "definitionFit": "Both are adverbial, describing someone acting with artless, trusting simplicity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "See"
+    }
+   }
   },
   {
    "number": 14,
@@ -255,7 +858,40 @@
     "text": "Attempt at a street meeting",
     "enumeration": "5"
    },
-   "solution": "TRYST"
+   "solution": "TRYST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "meeting",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Attempt",
+       "at": 0,
+       "gives": "TRY",
+       "note": "to try something is to make an attempt at it"
+      },
+      {
+       "words": "a street",
+       "at": 11,
+       "gives": "ST",
+       "note": "St is the usual abbreviation of street"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tries to hold an outdoor gathering on the road.",
+     "walkthrough": "'street meeting' reads as one event, but it splits between wordplay and definition.",
+     "definitionFit": "It is a rendezvous, usually a secret one between lovers."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -269,7 +905,63 @@
     "text": "What's particularly Middle Eastern about murder victim seen slaughtered",
     "enumeration": "8"
    },
-   "solution": "LEBANESE"
+   "solution": "LEBANESE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What's particularly Middle Eastern",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 35,
+         "note": "about can mean facing the other way, so a piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "murder victim",
+         "at": 41,
+         "gives": "ABEL",
+         "note": "Abel, killed by his brother Cain, is the Bible's first murder victim"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "slaughtered",
+         "at": 60,
+         "note": "something slaughtered is butchered, so its letters end up in disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "seen",
+         "at": 55
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grisly question about what makes a killing typical of one region.",
+     "walkthrough": "'about' turns ABEL into LEBA, and 'slaughtered' rearranges SEEN as NESE. 'Particularly' marks one country of the region.",
+     "definitionFit": "Someone or something from Beirut's country is a specific case of belonging to that region."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 16,
@@ -289,7 +981,59 @@
      }
     ]
    },
-   "solution": "NAMENAMES"
+   "solution": "NAMENAMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "identify wrongdoers",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "having",
+       "at": 12,
+       "note": "to have something can be to hold it, so one piece contains another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Order",
+         "at": 0,
+         "note": "to order things is to arrange them, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "means",
+         "at": 6,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "the last word",
+       "at": 19,
+       "gives": "AMEN",
+       "note": "amen is the last word of a prayer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Discipline depends on being the final authority when picking out culprits.",
+     "walkthrough": "'Order means' reads as noun and verb, but 'Order' is an instruction to rearrange, and 'having' is the container. 'The last word' is the one closing a prayer.",
+     "definitionFit": "Someone who tells the authorities exactly who was involved does this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "means"
+    }
+   }
   },
   {
    "number": 17,
@@ -300,10 +1044,44 @@
    },
    "length": 8,
    "clue": {
-    "text": "Found in NT, a curse-bad language?",
+    "text": "Found in NT, a curse — bad language?",
     "enumeration": "8"
    },
-   "solution": "ETRUSCAN"
+   "solution": "ETRUSCAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "language?",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "bad",
+       "at": 23,
+       "note": "something bad is faulty or spoiled, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "NT, a curse",
+       "at": 9,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Bible's second part contains an oath: is it swearing?",
+     "walkthrough": "'bad language' reads as swearing, but 'bad' rearranges NT A CURSE and only 'language' defines.",
+     "definitionFit": "It was the tongue of an ancient people in central Italy before Rome dominated."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bad"
+    }
+   }
   },
   {
    "number": 18,
@@ -317,7 +1095,42 @@
     "text": "A garotte might make you sick to this degree?",
     "enumeration": "8"
    },
-   "solution": "AEGROTAT"
+   "solution": "AEGROTAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "you sick to this degree?",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might make",
+       "at": 10,
+       "note": "what something might make is what it could be turned into, so its letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A garotte",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being strangled with a cord could leave you feeling extremely ill.",
+     "walkthrough": "'might make' rearranges A GAROTTE. 'Degree' looks like an extent, but it is the university kind.",
+     "definitionFit": "At British universities it is the award given to a student too ill to sit the exams."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "degree"
+    }
+   }
   },
   {
    "number": 19,
@@ -331,7 +1144,58 @@
     "text": "Name taken by new legate is classy",
     "enumeration": "7"
    },
-   "solution": "ELEGANT"
+   "solution": "ELEGANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "classy",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taken by",
+       "at": 5,
+       "note": "what is taken by something is held in it, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 14,
+         "note": "something new is in a fresh form, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "legate",
+         "at": 18,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "Name",
+       "at": 0,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Pope's latest envoy has chosen a stylish title.",
+     "walkthrough": "'new' rearranges LEGATE as ELEGAT, and 'taken by' puts N inside it.",
+     "definitionFit": "Each adjective praises something as stylish and refined."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "new"
+    }
+   }
   },
   {
    "number": 20,
@@ -345,7 +1209,48 @@
     "text": "The majority holds one to be wet",
     "enumeration": "5"
    },
-   "solution": "MOIST"
+   "solution": "MOIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wet",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holds",
+       "at": 13,
+       "note": "to hold something is to have it inside, so one piece contains another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The majority",
+       "at": 0,
+       "gives": "MOST",
+       "note": "most people are the majority of them"
+      },
+      {
+       "words": "one",
+       "at": 19,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Most people think that a certain somebody is feeble.",
+     "walkthrough": "'holds' looks like 'believes' and 'wet' like the British insult meaning feeble, but MOST simply contains I.",
+     "definitionFit": "Both describe something damp, though the answer is the milder word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "holds"
+    }
+   }
   },
   {
    "number": 21,
@@ -359,7 +1264,59 @@
     "text": "List that is including changes to times",
     "enumeration": "7"
    },
-   "solution": "ITEMISE"
+   "solution": "ITEMISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "List",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "including",
+       "at": 13,
+       "note": "to include something is to have it inside, so one piece contains another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "that is",
+       "at": 5,
+       "gives": "IE",
+       "note": "i.e., from the Latin id est, means that is"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "changes to",
+         "at": 23,
+         "note": "changes to something alter it, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "times",
+         "at": 34,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A schedule that also shows the revised hours.",
+     "walkthrough": "'List' looks like a noun but is a verb, and 'that is' is the Latin abbreviation; 'including' is the container and 'changes to' the anagram signal.",
+     "definitionFit": "Both verbs mean to set things down one by one, as on a bill."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "List"
+    }
+   }
   },
   {
    "number": 22,
@@ -373,7 +1330,41 @@
     "text": "Tree god used to face building",
     "enumeration": "6"
    },
-   "solution": "ASHLAR"
+   "solution": "ASHLAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "used to face building",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Tree",
+       "at": 0,
+       "gives": "ASH",
+       "note": "the ash is a common European tree"
+      },
+      {
+       "words": "god",
+       "at": 5,
+       "gives": "LAR",
+       "note": "a lar was a Roman household god"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woodland deity once stood opposite a house.",
+     "walkthrough": "'used to face' looks like 'once stood opposite', but it means 'employed to cover the front of'.",
+     "definitionFit": "Squared, smoothly cut stone laid as the outer skin of a wall."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "face"
+    }
+   }
   },
   {
    "number": 23,
@@ -387,7 +1378,11 @@
     "text": "right up?",
     "enumeration": "7"
    },
-   "solution": "SPEAKER"
+   "solution": "SPEAKER",
+   "annotationWithheld": {
+    "why": "The clue is held only as 'right up?' (7) for SPEAKER: its opening words are missing, so neither definition nor wordplay can be read, and no scan is available.",
+    "clue": "right up?"
+   }
   },
   {
    "number": 24,
@@ -401,7 +1396,48 @@
     "text": "Showed respect for Gael holding knight",
     "enumeration": "5"
    },
-   "solution": "KNELT"
+   "solution": "KNELT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Showed respect",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 24,
+       "note": "to hold something is to have it inside, so one piece contains another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gael",
+       "at": 19,
+       "gives": "KELT",
+       "note": "Kelt is a variant spelling of Celt, and the Gaels are a Celtic people"
+      },
+      {
+       "words": "knight",
+       "at": 32,
+       "gives": "N",
+       "note": "N is the chess abbreviation for knight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone honoured a Scottish Highlander who had captured a mounted warrior.",
+     "walkthrough": "'holding' puts N inside KELT, the less common spelling of Celt. 'for' only joins the two halves.",
+     "definitionFit": "Going down on bended leg before a monarch or altar is a mark of reverence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "holding"
+    }
+   }
   },
   {
    "number": 25,
@@ -415,7 +1451,60 @@
     "text": "Mostly a rounded sort of poem",
     "enumeration": "7"
    },
-   "solution": "RONDEAU"
+   "solution": "RONDEAU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "poem",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "sort of",
+       "at": 17,
+       "note": "to sort things is to put them in a new order, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 7
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Mostly",
+         "at": 0,
+         "note": "mostly means not entirely, so a final letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rounded",
+         "at": 9,
+         "note": "taken as written"
+        },
+        {
+         "gives": "D"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of verse that is, for the most part, smooth and complete.",
+     "walkthrough": "'Mostly' trims ROUNDED to ROUNDE, and 'sort of' rearranges that with A. 'Sort of poem' looks like the definition, but 'sort' is needed as the anagram signal.",
+     "definitionFit": "It is a French verse form, usually thirteen lines with a repeated refrain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sort"
+    }
+   }
   },
   {
    "number": 26,
@@ -429,7 +1518,41 @@
     "text": "Rent out easel",
     "enumeration": "5"
    },
-   "solution": "LEASE"
+   "solution": "LEASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 5,
+       "note": "something out is out of its usual place, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "easel",
+       "at": 9,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hire an artist's stand to somebody.",
+     "walkthrough": "'Rent out' reads as one phrase, but 'out' is the signal to rearrange EASEL.",
+     "definitionFit": "Either verb means to let or hire property under a contract."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 27,
@@ -443,7 +1566,53 @@
     "text": "At home Monica's upset, unable to sleep",
     "enumeration": "9"
    },
-   "solution": "INSOMNIAC"
+   "solution": "INSOMNIAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unable to sleep",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "At home",
+       "at": 0,
+       "gives": "IN",
+       "note": "someone who is in is at home"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 17,
+         "note": "upset means knocked over or disturbed, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Monica's",
+         "at": 8,
+         "gives": "MONICAS",
+         "note": "taken as written, with its S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Monica lies awake in her own house, distressed.",
+     "walkthrough": "'upset' looks like Monica's mood, but it rearranges MONICAS, the S included, into SOMNIAC.",
+     "definitionFit": "As an adjective it describes a person kept awake night after night."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 28,
@@ -457,7 +1626,46 @@
     "text": "Rubbish a Conservative is recycling?",
     "enumeration": "8"
    },
-   "solution": "ROTATORY"
+   "solution": "ROTATORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "recycling?",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Rubbish",
+       "at": 0,
+       "gives": "ROT",
+       "note": "rot is nonsense, as rubbish can be"
+      },
+      {
+       "words": "a",
+       "at": 8
+      },
+      {
+       "words": "Conservative",
+       "at": 10,
+       "gives": "TORY",
+       "note": "a Tory is a member of the UK Conservative Party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A right-wing politician is sorting the household waste for reuse.",
+     "walkthrough": "'recycling' looks like dealing with waste, but the question mark points to literally going round in cycles again.",
+     "definitionFit": "Something turning on an axle goes through its cycle again and again, literally re-cycling."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "recycling"
+    }
+   }
   },
   {
    "number": 29,
@@ -471,7 +1679,54 @@
     "text": "Behind a writer English neglected",
     "enumeration": "6"
    },
-   "solution": "ASTERN"
+   "solution": "ASTERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Behind",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 7
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "neglected",
+         "at": 24,
+         "note": "something neglected is left out, so a letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "writer",
+         "at": 9,
+         "gives": "STERNE",
+         "note": "Laurence Sterne wrote the novel Tristram Shandy"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Backing an author whom England has ignored.",
+     "walkthrough": "'neglected' drops the E from STERNE, the author of Tristram Shandy. 'Behind' looks like supporting the author, but it is the nautical position.",
+     "definitionFit": "A nautical word for a position at or past the rear of a ship."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Behind"
+    }
+   }
   }
  ]
 }
