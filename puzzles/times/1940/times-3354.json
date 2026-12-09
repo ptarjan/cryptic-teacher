@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-down": "BEDLAMITES",
    "2-down": "MANAGER",
@@ -47,8 +47,18 @@
    "31-across": "OTIS",
    "27-down": "STAB",
    "30-across": "BETTERSELF"
+  },
+  "looked": {
+   "5-down": {
+    "answer": "PLEASURE",
+    "sure": 85,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,6 +71,49 @@
    "clue": {
     "text": "It's a blow when the rustic loses his relations",
     "enumeration": "4"
+   },
+   "solution": "BUMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's a blow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "loses",
+       "at": 28,
+       "note": "to lose something is to have it taken away, so letters are removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the rustic",
+       "at": 17,
+       "gives": "BUMPKIN",
+       "note": "a bumpkin is an unsophisticated country person"
+      },
+      {
+       "words": "his relations",
+       "at": 34,
+       "gives": "KIN",
+       "note": "kin is a word for one's family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A countryman suffers the sad blow of losing his family.",
+     "walkthrough": "'It's a blow' sounds like grief, but the blow is a physical knock; 'loses' takes KIN off BUMPKIN.",
+     "definitionFit": "A knock or collision, such as banging your head, is a blow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "blow"
+    }
    }
   },
   {
@@ -75,7 +128,35 @@
     "text": "There's no reason in being like them'",
     "enumeration": "10"
    },
-   "solution": "BEDLAMITES"
+   "solution": "BEDLAMITES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There's no reason in being like them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There's no reason in being like them",
+       "at": 0,
+       "note": "reason here is sanity: these people have lost theirs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody has any cause to copy certain people.",
+     "walkthrough": "'No reason' looks like 'no cause', but it means no sanity. Bedlam was London's old asylum, the Bethlehem hospital.",
+     "definitionFit": "Inmates of Bedlam, the old London asylum, were thought to be without reason."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "reason"
+    }
+   }
   },
   {
    "number": 2,
@@ -89,7 +170,51 @@
     "text": "A man disguises his rage, as he should",
     "enumeration": "7"
    },
-   "solution": "MANAGER"
+   "solution": "MANAGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A man disguises his rage, as he should",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "man",
+       "at": 2,
+       "note": "taken as written"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disguises",
+         "at": 6,
+         "note": "a disguise changes how something looks, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rage",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A fellow properly hides his fury.",
+     "walkthrough": "The whole clue describes the answer: a boss ought to hide anger. 'disguises' turns RAGE into AGER.",
+     "definitionFit": "Someone in charge of staff is expected to keep their temper hidden."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "disguises"
+    }
+   }
   },
   {
    "number": 3,
@@ -102,6 +227,41 @@
    "clue": {
     "text": "A man when down dejected is dejected",
     "enumeration": "10"
+   },
+   "solution": "CHAPFALLEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dejected",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A man",
+       "at": 0,
+       "gives": "CHAP",
+       "note": "chap is an informal British word for a man"
+      },
+      {
+       "words": "when down dejected",
+       "at": 6,
+       "gives": "FALLEN",
+       "note": "someone who is down after being thrown down, the literal sense of dejected, has fallen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fellow who has been brought low is, unsurprisingly, miserable.",
+     "walkthrough": "The first 'dejected' works in its literal Latin sense, 'thrown down'; the second is the definition, in the everyday sense.",
+     "definitionFit": "Literally with the jaw hanging, the word describes someone crestfallen or low in spirits."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dejected"
+    }
    }
   },
   {
@@ -115,6 +275,43 @@
    "clue": {
     "text": "Call to royalty to take 'to the road",
     "enumeration": "6"
+   },
+   "solution": "HIKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to take 'to the road",
+      "at": 16,
+      "note": "the clue uses the to-form of the verb as a noun, naming the activity"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Call",
+       "at": 0,
+       "gives": "HI",
+       "note": "hi is a call to attract attention"
+      },
+      {
+       "words": "royalty",
+       "at": 8,
+       "gives": "KING",
+       "note": "a king is a royal person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Monarchs are summoned to set out on a journey.",
+     "walkthrough": "The 'Call to royalty' is a cheeky greeting to a monarch. The apostrophe before the second 'to' is a stray mark.",
+     "definitionFit": "Going on a long walk is taking to the road on foot."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Call"
+    }
    }
   },
   {
@@ -128,6 +325,34 @@
    "clue": {
     "text": "The polite say trouble is",
     "enumeration": "8"
+   },
+   "solution": "PLEASURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The polite say trouble is",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The polite say trouble is",
+       "at": 0,
+       "note": "when thanked for the trouble taken, a courteous person says it was no such thing, but rather enjoyable"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Well-mannered people report that something is wrong.",
+     "walkthrough": "Finish the sentence as a courteous person would. Thanked for taking trouble, they insist that they enjoyed it.",
+     "definitionFit": "'It's a pleasure' is the courteous reply to thanks for taking trouble."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "trouble"
+    }
    }
   },
   {
@@ -142,7 +367,33 @@
     "text": "Half distraught",
     "enumeration": "5"
    },
-   "solution": "AUGHT"
+   "solution": "AUGHT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "last",
+     "indicators": [
+      {
+       "text": "Half",
+       "at": 0,
+       "note": "only five of the ten letters are wanted, here the second five"
+      }
+     ],
+     "parts": [
+      {
+       "words": "distraught",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue has no definition: 'Half' simply keeps the second five letters of 'distraught', an old word for 'anything'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "distraught"
+    }
+   }
   },
   {
    "number": 7,
@@ -156,7 +407,32 @@
     "text": "Tyro",
     "enumeration": "7"
    },
-   "solution": "LEARNER"
+   "solution": "LEARNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tyro",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tyro",
+       "at": 0,
+       "note": "a plain definition: a beginner or novice"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: the clue is a straight synonym.",
+     "definitionFit": "A tyro is a beginner, someone still being taught."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -170,7 +446,35 @@
     "text": "Condition of the people of Bath ?",
     "enumeration": "4"
    },
-   "solution": "NUDE"
+   "solution": "NUDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Condition of the people of Bath",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Condition of the people of Bath",
+       "at": 0,
+       "note": "Bath is not the English city but the tub, and people in one have no clothes on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A social survey looks at how the citizens of an English city live.",
+     "walkthrough": "Bath is a spa city in the west of England, but its capital letter is a disguise: these people are in the tub.",
+     "definitionFit": "People in the bath wear nothing, so that is their condition."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bath"
+    }
+   }
   },
   {
    "number": 9,
@@ -184,7 +488,35 @@
     "text": "An agricultural measure?",
     "enumeration": "8"
    },
-   "solution": "FARMYARD"
+   "solution": "FARMYARD",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An agricultural",
+       "at": 0,
+       "gives": "FARM",
+       "note": "farm, used before a noun, means agricultural"
+      },
+      {
+       "words": "measure",
+       "at": 16,
+       "gives": "YARD",
+       "note": "a yard is a measure of three feet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Parliament passes a law to help crop growers.",
+     "walkthrough": "The clue has no separate definition: 'measure' suggests a new law, but it is a unit of length."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "measure"
+    }
+   }
   },
   {
    "number": 10,
@@ -198,7 +530,40 @@
     "text": "Country of dark men",
     "enumeration": "7"
    },
-   "solution": "DENMARK"
+   "solution": "DENMARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Country",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 8,
+       "note": "of can mean made out of, so the letters that follow are the raw material for something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dark men",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A land whose people are dark.",
+     "walkthrough": "'of' is a slight anagram signal, in the sense 'made out of': the letters of DARK MEN are rearranged.",
+     "definitionFit": "This Scandinavian kingdom, with Copenhagen as its capital, is an example of a nation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "of"
+    }
+   }
   },
   {
    "number": 11,
@@ -212,7 +577,34 @@
     "text": "\" What is there I would not do, -my own\" (Henley)",
     "enumeration": "7"
    },
-   "solution": "ENGLAND"
+   "solution": "ENGLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What is there I would not do, -my own\" (Henley)",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What is there I would not do, -my own\" (Henley)",
+       "at": 2,
+       "note": "a line of patriotic verse by W. E. Henley with a word missing at the dash: the poet addresses a homeland"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet swears to do anything for a beloved.",
+     "walkthrough": "The dash marks the missing word. The line is from Henley's patriotic poem 'Pro Rege Nostro', which speaks to the country as to a lover.",
+     "definitionFit": "Henley's poem addresses the poet's native land by name, and that name fills the gap."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "own"
+    }
+   }
   },
   {
    "number": 12,
@@ -226,7 +618,41 @@
     "text": "Must anger necessarily result from them ?",
     "enumeration": "9"
    },
-   "solution": "ARGUMENTS"
+   "solution": "ARGUMENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Must anger necessarily result from them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "result from",
+       "at": 23,
+       "note": "what results from something is produced out of it, so the letters are made into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Must anger",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone wonders whether quarrels always end in bad temper.",
+     "walkthrough": "The whole clue is the definition, and 'result from' also signals an anagram of MUST ANGER.",
+     "definitionFit": "Quarrels or debates are things that may, but need not, end in bad temper."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Must"
+    }
+   }
   },
   {
    "number": 13,
@@ -240,7 +666,35 @@
     "text": ".But these give a sense of security",
     "enumeration": "4"
    },
-   "solution": "TONS"
+   "solution": "TONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But these give a sense of security",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But these give a sense of security",
+       "at": 1,
+       "note": "put the clue's first word in front of what you need, and the two run together as fasteners that keep clothes safely closed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Despite everything, some things make one feel safe.",
+     "walkthrough": "'But' looks like a conjunction, but it is the front half of the word for fasteners on a coat; the light holds the other half.",
+     "definitionFit": "With 'But' in front, these weights become the fasteners that hold a shirt or coat securely shut."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "But"
+    }
+   }
   },
   {
    "number": 14,
@@ -254,7 +708,32 @@
     "text": "I miss steps (anag.)",
     "enumeration": "10"
    },
-   "solution": "PESSIMISTS"
+   "solution": "PESSIMISTS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 14,
+       "note": "the printed abbreviation for anagram, telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I miss steps",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue has no definition: it is a bare anagram, labelled as one."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -268,7 +747,40 @@
     "text": "Raid or no raid",
     "enumeration": "6"
    },
-   "solution": "INROAD"
+   "solution": "INROAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Raid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "or",
+       "at": 5,
+       "note": "or offers an alternative version, so the letters are put in another arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "no raid",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People wait to learn whether the attack will come or not.",
+     "walkthrough": "'or' offers an alternative arrangement of the letters of NO RAID.",
+     "definitionFit": "A hostile incursion into another's territory is an attack of this kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
+   }
   },
   {
    "number": 16,
@@ -282,7 +794,35 @@
     "text": "Not a traffic jam",
     "enumeration": "8"
    },
-   "solution": "PRESERVE"
+   "solution": "PRESERVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a traffic jam",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a traffic jam",
+       "at": 0,
+       "note": "the jam meant is the other sort, the fruit spread on bread"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cars are, for once, not held up.",
+     "walkthrough": "The clue warns you off the road: the jam is the kind you eat.",
+     "definitionFit": "Fruit boiled with sugar to keep is jam of the edible kind, not the motorist's."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "jam"
+    }
+   }
   },
   {
    "number": 17,
@@ -296,7 +836,35 @@
     "text": "One doesn't, presumably, disarrange the hair in donning it",
     "enumeration": "8"
    },
-   "solution": "SKULLCAP"
+   "solution": "SKULLCAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One doesn't, presumably, disarrange the hair in donning it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One doesn't, presumably, disarrange the hair in donning it",
+       "at": 0,
+       "note": "something worn on the head whose name suggests bare bone, with no hair there to be ruffled"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone dresses carefully so as not to spoil a hairdo.",
+     "walkthrough": "It is a close-fitting head covering, often worn by the bald; the first part of its name suggests a head with no hair at all.",
+     "definitionFit": "This close-fitting hat sits flat on the crown, and a bare skull has no hair to ruffle."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "disarrange"
+    }
+   }
   },
   {
    "number": 18,
@@ -310,7 +878,35 @@
     "text": "Naturally, if one dances",
     "enumeration": "8"
    },
-   "solution": "ONESTEPS"
+   "solution": "ONESTEPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Naturally, if one dances",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Naturally, if one dances",
+       "at": 0,
+       "note": "dances can be a noun, the ballroom kind, or a verb: say what a person on the floor does with the feet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is bound to happen when a person takes the floor.",
+     "walkthrough": "'Dances' is a verb on the surface and a noun for the answer, a kind of ballroom dance. Split in two, the answer says what one naturally does when dancing.",
+     "definitionFit": "These quick ballroom dances have a name that also says what a dancer does: move the feet."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dances"
+    }
+   }
   },
   {
    "number": 19,
@@ -324,7 +920,45 @@
     "text": "More than half engaged to eat",
     "enumeration": "8"
    },
-   "solution": "ENGADINE"
+   "solution": "ENGADINE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "More than half",
+         "at": 0,
+         "note": "just over half of a word's letters are taken, counting from the front"
+        }
+       ],
+       "parts": [
+        {
+         "words": "engaged",
+         "at": 15
+        }
+       ]
+      },
+      {
+       "words": "to eat",
+       "at": 23,
+       "gives": "DINE",
+       "note": "dine means to eat a meal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is nearly committed to a meal appointment.",
+     "walkthrough": "The clue has no definition: the answer is a valley in Switzerland. 'More than half' keeps ENGA, four of the seven letters of 'engaged'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "engaged"
+    }
+   }
   },
   {
    "number": 20,
@@ -344,7 +978,32 @@
      }
     ]
    },
-   "solution": "GIVEOUT"
+   "solution": "GIVEOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Expire",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Expire",
+       "at": 0,
+       "note": "a plain definition: to come to an end or fail"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: the clue is a straight synonym.",
+     "definitionFit": "Supplies or an engine that fail or come to an end do this; expire can mean the same."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -358,7 +1017,35 @@
     "text": "Not a cap that goes with a gown",
     "enumeration": "6"
    },
-   "solution": "DUNCES"
+   "solution": "DUNCES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a cap that goes with a gown",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a cap that goes with a gown",
+       "at": 0,
+       "note": "cap and gown are a scholar's dress, so this cap belongs to pupils at the other end of the class"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is matching headgear to an evening dress.",
+     "walkthrough": "A cap and gown are what graduates wear. The cap meant was put on the slowest child in class, and the answer is the word before 'cap'.",
+     "definitionFit": "The pointed cap named for slow pupils is the opposite of the academic's mortarboard."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "gown"
+    }
+   }
   },
   {
    "number": 22,
@@ -372,7 +1059,35 @@
     "text": "More hoops than whoops in this",
     "enumeration": "7"
    },
-   "solution": "CROQUET"
+   "solution": "CROQUET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More hoops than whoops in this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "More hoops than whoops in this",
+       "at": 0,
+       "note": "a sedate lawn game in which balls go through hoops and nobody shouts much"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has plenty of rings but little cheering.",
+     "walkthrough": "'Hoops' is the British word for the wickets that the balls are struck through; the lack of 'whoops' says the game is a quiet one.",
+     "definitionFit": "The lawn game uses hoops, and is too genteel for whooping."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hoops"
+    }
+   }
   },
   {
    "number": 23,
@@ -386,7 +1101,34 @@
     "text": "Lethal Shakespearian",
     "enumeration": "6"
    },
-   "solution": "PISTOL"
+   "solution": "PISTOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lethal Shakespearian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lethal Shakespearian",
+       "at": 0,
+       "note": "a Shakespeare character, one of Falstaff's companions, who shares a name with a deadly weapon"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Shakespearian is a character, a swaggering soldier in Henry V, and not a scholar; 'Lethal' points to the weapon of the same name.",
+     "definitionFit": "Falstaff's blustering ensign has the name of a handgun, which can kill."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Shakespearian"
+    }
+   }
   },
   {
    "number": 24,
@@ -400,7 +1142,40 @@
     "text": "The heart of a simple villager shouldn't be but is",
     "enumeration": "4"
    },
-   "solution": "EVIL"
+   "solution": "EVIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shouldn't be but is",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "The heart of",
+       "at": 0,
+       "note": "the heart of something is its inside, so the letters lie within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a simple villager",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An innocent country dweller turns out to have a wicked heart.",
+     "walkthrough": "'The heart of' sounds like character, but it points to letters inside 'simple villager'.",
+     "definitionFit": "Wickedness ought not to exist in the world, and yet it does."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "heart"
+    }
+   }
   },
   {
    "number": 25,
@@ -414,7 +1189,38 @@
     "text": "Ungraduated balance",
     "enumeration": "5"
    },
-   "solution": "LANCE"
+   "solution": "LANCE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Ungraduated",
+       "at": 0,
+       "note": "someone who has not graduated has no degree, so the letters of a degree are removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "balance",
+       "at": 12,
+       "note": "taken as written"
+      },
+      {
+       "gives": "BA"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue has no definition: 'Ungraduated' suggests a scale without markings, but it removes BA, the Bachelor of Arts degree."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Ungraduated"
+    }
+   }
   },
   {
    "number": 26,
@@ -428,7 +1234,41 @@
     "text": "Where there is yet accommodation ?",
     "enumeration": "9"
    },
-   "solution": "STILLROOM"
+   "solution": "STILLROOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where there is",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "yet",
+       "at": 15,
+       "gives": "STILL",
+       "note": "yet and still both mean up to this time"
+      },
+      {
+       "words": "accommodation",
+       "at": 19,
+       "gives": "ROOM",
+       "note": "room is space to accommodate someone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller asks which lodging has a vacancy.",
+     "walkthrough": "The definition only says it is a place. The answer is the part of a great house where drinks, preserves and cakes were made and stored.",
+     "definitionFit": "The word names a place in a large house, a pantry for liqueurs and preserves, so it answers 'where'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "yet"
+    }
+   }
   },
   {
    "number": 27,
@@ -442,7 +1282,33 @@
     "text": "Canonized sailor",
     "enumeration": "4"
    },
-   "solution": "STAB"
+   "solution": "STAB",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Canonized",
+       "at": 0,
+       "gives": "ST",
+       "note": "someone canonized is made a saint, shortened to St"
+      },
+      {
+       "words": "sailor",
+       "at": 10,
+       "gives": "AB",
+       "note": "AB stands for able-bodied seaman, a rank of sailor"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue has no definition: the two abbreviations are simply put together."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -456,7 +1322,32 @@
     "text": "Wallop",
     "enumeration": "7"
    },
-   "solution": "TROUNCE"
+   "solution": "TROUNCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wallop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wallop",
+       "at": 0,
+       "note": "a plain definition: to thrash or beat soundly"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: the clue is a straight synonym.",
+     "definitionFit": "Both are verbs for thrashing someone or defeating them heavily."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -470,7 +1361,35 @@
     "text": "Storm centres easily taken in hand",
     "enumeration": "7"
    },
-   "solution": "TEACUPS"
+   "solution": "TEACUPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Storm centres easily taken in hand",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Storm centres easily taken in hand",
+       "at": 0,
+       "note": "the storms are the proverbial fusses over nothing, and what holds them is small enough to lift to the lips"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Trouble spots are quickly brought under control.",
+     "walkthrough": "A 'storm in a ...' is the British saying for a fuss about nothing (Americans say 'tempest in a teapot'); 'taken in hand' is literal.",
+     "definitionFit": "The proverb puts a trivial storm inside one of these small drinking vessels, which you hold in the hand."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Storm"
+    }
+   }
   },
   {
    "number": 30,
@@ -490,7 +1409,34 @@
      }
     ]
    },
-   "solution": "BETTERSELF"
+   "solution": "BETTERSELF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Victim of the moral suicide",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Victim of the moral suicide",
+       "at": 0,
+       "note": "a suicide kills a self, and one who does so morally destroys only the nobler side of their nature"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A death is blamed on somebody's ethics.",
+     "walkthrough": "Here 'suicide' is the person, and 'moral' says which part of that person is destroyed: the conscience.",
+     "definitionFit": "Someone who abandons their morals kills off the nobler part of their own nature."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "suicide"
+    }
+   }
   },
   {
    "number": 31,
@@ -504,7 +1450,11 @@
     "text": "A name ? So it is",
     "enumeration": "4"
    },
-   "solution": "OTIS"
+   "solution": "OTIS",
+   "annotationWithheld": {
+    "why": "'A name ? So it is': OTIS is an anagram of SO IT, but the clue prints no anagram indicator ('is' alone does not signal one).",
+    "clue": "A name ? So it is"
+   }
   }
  ]
 }
