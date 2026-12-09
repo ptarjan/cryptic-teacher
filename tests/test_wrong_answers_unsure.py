@@ -34,6 +34,10 @@ check("the refusal keeps the count", 2, fa.few_unsure(two, {"blocks": 0.858}, []
 check("6 of 10 at 0.867 stands", six, fa.few_unsure(six, {"blocks": 0.867}, [])[0])
 check("2 of 10 at 0.99 (sure blocks) stands", two, fa.few_unsure(two, {"blocks": 0.99}, [])[0])
 check("2 of 10 with no blocks stands", two, fa.few_unsure(two, {}, [])[0])
+twin = {"1-across": "JUNO", "2-across": "COON", "3-across": "COON"}
+check("3 of 10 repeating one word at 0.99 refused", {}, fa.few_unsure(twin, {"blocks": 0.99}, [])[0])
+check("3 of 10 distinct words at 0.99 stand", {**twin, "3-across": "ONUS"},
+      fa.few_unsure({**twin, "3-across": "ONUS"}, {"blocks": 0.99}, [])[0])
 check("an empty reading stays empty", {}, fa.few_unsure({}, {"blocks": 0.5}, [])[0])
 check("a refused reading is untouched", {"refused": "x", "blocks": 0.5},
       fa.few_unsure({"1-across": "A"}, {"refused": "x", "blocks": 0.5}, [])[1])

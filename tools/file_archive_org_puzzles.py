@@ -26846,8 +26846,12 @@ def few_unsure(answers, stats, grid):
     kept readings pass through it too. A reading that is refused already, has no blocks, or is sure stands as it is."""
     blocks = stats.get("blocks") if isinstance(stats, dict) else None
     if not answers or stats.get("refused") or not isinstance(blocks, (int, float)) \
-            or blocks >= trove_solution_ocr.SURE_BLOCKS \
             or len(answers) >= NEAR_SHARE * len(trove_solution_ocr.lights(grid)):
+        return answers, stats
+    # Whatever its blocks, a few lights that repeat one word (telegraph-15580: JUNO, COON, COON of 32 lights, none
+    # fitting its clues) are not a grid's words: a grid has each word once, so the picture is a stranger's.
+    repeated = len(set(answers.values())) < len(answers)
+    if blocks >= trove_solution_ocr.SURE_BLOCKS and not repeated:
         return answers, stats
     return {}, {**stats, "refused": "its blocks are not the puzzle's", "fewUnsure": len(answers)}
 
