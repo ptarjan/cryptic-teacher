@@ -39,8 +39,9 @@ TIMES_JUMBO_FETCHED = GALE_CROSSWORDS / "TimesJumbo" / "Fetched"
 TIMES_JUMBO_SOLUTIONS = GALE_CROSSWORDS / "TimesJumbo" / "Solutions"
 #: What an outage of the media share raises on a path under it (the Mac's SMB server refusing the
 #: session for a minute, 10-20 and 10-23: EHOSTDOWN; a dropped or stale mount: ENOTCONN, ESTALE,
-#: EIO; a session the server restricts: EACCES, EPERM). media_down.
-MEDIA_DOWN_ERRNOS = frozenset({errno.EHOSTDOWN, errno.ENOTCONN, errno.ESTALE, errno.EIO, errno.EACCES, errno.EPERM})
+#: EIO, EBADF; a session the server restricts: EACCES, EPERM). media_down.
+MEDIA_DOWN_ERRNOS = frozenset({errno.EHOSTDOWN, errno.ENOTCONN, errno.ESTALE, errno.EIO, errno.EBADF, errno.EACCES,
+                               errno.EPERM})
 
 
 def on_media(path):
@@ -98,8 +99,11 @@ def disk_missing():
     """Whether the media disk is not there: ROOT lists no `.on-media-disk` (Media unmounted, or a
     box with no media disk at all, where the path is an empty folder Docker made or absent).
     A share that does not answer (media_down's errnos) is no boot-disk folder: nothing can be
-    written there either; one too busy to list (EAGAIN) is there. CT_DOWNLOADS (a test's own root) is never missing."""
-    if os.environ.get("CT_DOWNLOADS"):
+    written there either; one too busy to list (EAGAIN) is there. CT_DOWNLOADS on a local disk (a test's own
+    root) is never
+    missing; on a network mount it is the desktop's way to the same disk (274 units failed on "no such
+    file" when it dropped off, 12-09)."""
+    if os.environ.get("CT_DOWNLOADS") and not _share_mount():
         return False
     try:
         return not lists_marker(ROOT)
@@ -112,10 +116,8 @@ def disk_missing():
 _SHARE_PROBE = []
 
 
-def _share_server_silent():
-    """Whether the SMB server behind ROOT's mount refuses or ignores a connection: None when
-    ROOT is on no CIFS mount. Asked of the server, not the mount: a stat of a dead share waits
-    minutes, uninterruptible, and every other process's stat queues behind it (12-05)."""
+def _share_mount():
+    """The mount options of the CIFS share ROOT is on; None when it is on none."""
     try:
         mounts = [line.split() for line in Path("/proc/mounts").read_text().splitlines()]
     except OSError:
@@ -125,9 +127,14 @@ def _share_server_silent():
         point = point.replace("\\040", " ")
         if (root + "/").startswith(point.rstrip("/") + "/") and (best is None or len(point) >= len(best[0])):
             best = point, kind, options
-    if not best or best[1] not in ("cifs", "smb3"):
-        return None
-    addr = next((o[5:] for o in best[2].split(",") if o.startswith("addr=")), None)
+    return best[2].split(",") if best and best[1] in ("cifs", "smb3") else None
+
+
+def _share_server_silent():
+    """Whether the SMB server behind ROOT's mount refuses or ignores a connection: None when
+    ROOT is on no CIFS mount. Asked of the server, not the mount: a stat of a dead share waits
+    minutes, uninterruptible, and every other process's stat queues behind it (12-05)."""
+    addr = next((o[5:] for o in _share_mount() or () if o.startswith("addr=")), None)
     if not addr:
         return None
     try:
