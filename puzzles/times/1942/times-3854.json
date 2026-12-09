@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "30 entries, 56 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "BATTLEDORE",
    "1-down": "BESTGIRL",
@@ -48,8 +48,18 @@
    "25-across": "MISPRISION",
    "26-across": "WORDS",
    "27-across": "REVERENTLY"
+  },
+  "looked": {
+   "12-across": {
+    "answer": "DROOD",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +73,52 @@
     "text": "Rode in disorder after the fight",
     "enumeration": "10"
    },
-   "solution": "BATTLEDORE"
+   "solution": "BATTLEDORE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 17,
+       "note": "one part of the clue follows the other, so it goes second"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the fight",
+       "at": 23,
+       "gives": "BATTLE",
+       "note": "a fight between armies is a battle"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "in disorder",
+         "at": 5,
+         "note": "things in disorder are jumbled, so a set of letters is rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Rode",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A horseman leaves the battlefield in a confused retreat.",
+     "walkthrough": "No word defines the answer, as older clues allow. 'in disorder' turns RODE into DORE, and 'after' puts it second. A battledore is the small racket used to hit a shuttlecock."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rode"
+    }
+   }
   },
   {
    "number": 1,
@@ -83,7 +138,42 @@
      }
     ]
    },
-   "solution": "BESTGIRL"
+   "solution": "BESTGIRL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A most superior young woman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A most superior",
+       "at": 0,
+       "gives": "BEST",
+       "note": "most superior means best"
+      },
+      {
+       "words": "young woman",
+       "at": 16,
+       "gives": "GIRL",
+       "note": "a young woman is a girl"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A very grand young lady who looks down on others.",
+     "walkthrough": "The pieces give the answer and the whole clue describes it: an old-fashioned phrase for a man's sweetheart.",
+     "definitionFit": "A man's sweetheart was called his best girl, the one he ranked above all others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "superior"
+    }
+   }
   },
   {
    "number": 2,
@@ -97,7 +187,45 @@
     "text": "A beginner, what else ?",
     "enumeration": "8"
    },
-   "solution": "TYROLESE"
+   "solution": "TYROLESE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A beginner",
+       "at": 0,
+       "gives": "TYRO",
+       "note": "a tyro is a novice"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "what",
+         "at": 12,
+         "note": "what asks which other thing can be made, so letters are reworked"
+        }
+       ],
+       "parts": [
+        {
+         "words": "else",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks what a novice could be except a novice.",
+     "walkthrough": "No word defines the answer, as older clues allow. 'what' is a slight signal to rearrange ELSE as LESE. The answer means people of the Austrian Tyrol."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "else"
+    }
+   }
   },
   {
    "number": 3,
@@ -121,7 +249,33 @@
      }
     ]
    },
-   "solution": "LOCKANDKEY"
+   "solution": "LOCKANDKEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One's in safe keeping under them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One's in safe keeping under them",
+       "at": 0,
+       "note": "a set phrase beginning with 'under' says that something is secured; 'them' is the pair of things it names"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'under' is not about position: it starts the idiom for being securely shut away.",
+     "definitionFit": "Anything kept under lock and key is secured so that nobody can get at it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "under"
+    }
+   }
   },
   {
    "number": 4,
@@ -135,7 +289,34 @@
     "text": "He was employed in \"working people off",
     "enumeration": "6"
    },
-   "solution": "DENNIS"
+   "solution": "DENNIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He was employed in \"working people off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He was employed in \"working people off",
+       "at": 0,
+       "note": "the quoted words are a hangman's own term for executing people, in Dickens's novel Barnaby Rudge"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'working people off' sounds like labour, but it is the grim phrase used by the hangman in Barnaby Rudge, Dickens's novel of the 1780 Gordon Riots.",
+     "definitionFit": "Ned Dennis is the hangman in Barnaby Rudge, who speaks of 'working off' those he executes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "working"
+    }
+   }
   },
   {
    "number": 5,
@@ -155,7 +336,31 @@
      }
     ]
    },
-   "solution": "RUNNERUP"
+   "solution": "RUNNERUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He rises fast",
+      "at": 0,
+      "meaning": "someone climbing at speed, going on foot at more than a walk towards the top"
+     },
+     {
+      "text": "a second",
+      "at": 18,
+      "meaning": "the person who finishes just behind the winner"
+     }
+    ],
+    "explanation": {
+     "surface": "An early bird leaps out of bed in a moment.",
+     "walkthrough": "'a second' looks like a moment of time, but it is a placing in a race.",
+     "definitionFit": "A runner going up rises quickly, and the runner-up comes second."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "second"
+    }
+   }
   },
   {
    "number": 6,
@@ -169,7 +374,40 @@
     "text": "Standing of our pets",
     "enumeration": "7"
    },
-   "solution": "POSTURE"
+   "solution": "POSTURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Standing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 9,
+       "note": "of can mean made out of, so something new is built from these letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "our pets",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The status our animals enjoy in the household.",
+     "walkthrough": "'Standing' looks like reputation but is the way one holds the body. The small word 'of' is all there is to tell you to rearrange OUR PETS.",
+     "definitionFit": "The way a person stands or carries the body is their posture."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Standing"
+    }
+   }
   },
   {
    "number": 7,
@@ -183,7 +421,34 @@
     "text": "One often gets some change here",
     "enumeration": "7"
    },
-   "solution": "STATION"
+   "solution": "STATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One often gets some change here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One often gets some change here",
+       "at": 0,
+       "note": "the change is not coins but leaving one train to board another"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'change' suggests coins handed back in a shop; the place wanted is where travellers switch trains.",
+     "definitionFit": "Passengers often change trains at a railway station."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "change"
+    }
+   }
   },
   {
    "number": 8,
@@ -197,7 +462,34 @@
     "text": "26 have this in a poet",
     "enumeration": "5"
    },
-   "solution": "WORTH"
+   "solution": "WORTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "26 have this in a poet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "26 have this in a poet",
+       "at": 0,
+       "note": "put the answer to clue 26 first and this one straight after it, and you have the surname of the poet who wrote about daffodils"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The number points to another clue. Its answer joined to this one names a Lake District poet, so inside the poet the first 'has' the second.",
+     "definitionFit": "The Romantic poet Wordsworth is WORDS followed by WORTH, and to say words have worth is to say they have value."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "26"
+    }
+   }
   },
   {
    "number": 9,
@@ -211,7 +503,11 @@
     "text": "The inns cry for poison",
     "enumeration": "10"
    },
-   "solution": "STRYCHNINE"
+   "solution": "STRYCHNINE",
+   "annotationWithheld": {
+    "why": "'The inns cry for poison': STRYCHNINE is an anagram of THE INNS CRY with 'poison' as definition, but no word signals the anagram; 'for' is only a link.",
+    "clue": "The inns cry for poison"
+   }
   },
   {
    "number": 10,
@@ -225,7 +521,34 @@
     "text": "Not a silent condition",
     "enumeration": "5"
    },
-   "solution": "STATE"
+   "solution": "STATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a silent condition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a silent condition",
+       "at": 0,
+       "note": "the word for a condition is also a verb meaning to say something, so it can hardly be silent"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "One word is both a condition and, as a verb, to declare. Anyone doing the second is not being silent.",
+     "definitionFit": "A state is a condition, and to state something is to say it, the opposite of keeping silent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "silent"
+    }
+   }
   },
   {
    "number": 11,
@@ -239,7 +562,33 @@
     "text": "This iron is not really this",
     "enumeration": "10"
    },
-   "solution": "GALVANIZED"
+   "solution": "GALVANIZED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This iron is not really this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This iron is not really this",
+       "at": 0,
+       "note": "a trade name for zinc-coated iron suggests an electric current was used, but the metal is usually just dipped"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Both uses of 'this' stand for the same word. It comes from Galvani, the pioneer of electricity, yet the iron so named is normally dipped in molten zinc.",
+     "definitionFit": "Galvanized iron is named after electrical treatment, but its zinc coat usually comes from a hot dip."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "really"
+    }
+   }
   },
   {
    "number": 12,
@@ -252,6 +601,33 @@
    "clue": {
     "text": "His' mystery was never finished",
     "enumeration": "5"
+   },
+   "solution": "DROOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His' mystery was never finished",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His' mystery was never finished",
+       "at": 0,
+       "note": "Dickens died in 1870 halfway through a novel with 'Mystery' in its title; the man wanted is its title character"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The mystery is a book, and it was never finished because its author, Charles Dickens, died while writing it.",
+     "definitionFit": "Dickens left The Mystery of Edwin Drood incomplete at his death."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mystery"
+    }
    }
   },
   {
@@ -266,7 +642,42 @@
     "text": "Ovens hired out west",
     "enumeration": "10"
    },
-   "solution": "DEVONSHIRE"
+   "solution": "DEVONSHIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "west",
+      "at": 16,
+      "note": "a direction standing for a place found there"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 12,
+       "note": "out can mean dislocated or wrong, so letters are out of their usual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ovens hired",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cookers are rented to people in the West Country.",
+     "walkthrough": "'hired out' tempts you to read the two words together, but 'out' rearranges OVENS HIRED.",
+     "definitionFit": "Devonshire, or Devon, is a county in the south-west of England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 13,
@@ -280,7 +691,11 @@
     "text": "Red Sea plant",
     "enumeration": "6"
    },
-   "solution": "RESEDA"
+   "solution": "RESEDA",
+   "annotationWithheld": {
+    "why": "'Red Sea plant': RESEDA is an anagram of RED SEA with 'plant' as definition, but no word is left to signal the anagram.",
+    "clue": "Red Sea plant"
+   }
   },
   {
    "number": 14,
@@ -291,10 +706,48 @@
    },
    "length": 5,
    "clue": {
-    "text": "An Indian coin made cat-able",
+    "text": "An Indian coin made eat-able",
     "enumeration": "5"
    },
-   "solution": "PUREE"
+   "solution": "PUREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "eat-able",
+      "at": 20,
+      "note": "an adjective standing loosely for a kind of food"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "made",
+       "at": 15,
+       "note": "made means fashioned into something new, so letters are reworked"
+      }
+     ],
+     "parts": [
+      {
+       "words": "An Indian coin",
+       "at": 0,
+       "gives": "RUPEE",
+       "note": "the rupee is the currency of India"
+      }
+     ]
+    },
+    "spelling": "PURÉE",
+    "explanation": {
+     "surface": "Somebody has found a way to turn Indian money into food.",
+     "walkthrough": "You must think of the coin, RUPEE, before 'made' can rearrange it. Modern clues would not scramble a word that is not printed.",
+     "definitionFit": "Food mashed or sieved to a smooth pulp is a purée, something to eat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "made"
+    }
+   }
   },
   {
    "number": 15,
@@ -308,7 +761,35 @@
     "text": "Mrs. Salmon ?",
     "enumeration": "8"
    },
-   "solution": "FISHWIFE"
+   "solution": "FISHWIFE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Salmon",
+       "at": 5,
+       "gives": "FISH",
+       "note": "a salmon is an example of a fish"
+      },
+      {
+       "words": "Mrs.",
+       "at": 0,
+       "gives": "WIFE",
+       "note": "Mrs. is the title of a wife"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Salmon looks like a surname. Swap the order of the two words; the result is a woman who sells seafood, known for her coarse tongue."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Salmon"
+    }
+   }
   },
   {
    "number": 16,
@@ -322,7 +803,33 @@
     "text": "A craft which may be dangerous",
     "enumeration": "8"
    },
-   "solution": "DERELICT"
+   "solution": "DERELICT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A craft which may be dangerous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A craft which may be dangerous",
+       "at": 0,
+       "note": "the craft is a vessel, abandoned at sea and drifting where others may hit it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'craft' could be a trade or skill, but here it is a ship with no one left aboard.",
+     "definitionFit": "A derelict is an abandoned ship, a hazard to other vessels while it drifts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "craft"
+    }
+   }
   },
   {
    "number": 17,
@@ -336,7 +843,33 @@
     "text": "Where Saxe beat Cumberland",
     "enumeration": "8"
    },
-   "solution": "FONTENOY"
+   "solution": "FONTENOY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where Saxe beat Cumberland",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where Saxe beat Cumberland",
+       "at": 0,
+       "note": "two generals, the French Marshal Saxe and the British Duke of Cumberland, met in battle in 1745 in what is now Belgium"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Cumberland is an English county, which suggests sport; here it is the Duke, commander of the army that lost.",
+     "definitionFit": "Marshal Saxe's French army defeated the Duke of Cumberland's allies at Fontenoy in 1745."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cumberland"
+    }
+   }
   },
   {
    "number": 18,
@@ -350,7 +883,33 @@
     "text": "He gives timely warning to actors",
     "enumeration": "7"
    },
-   "solution": "CALLBOY"
+   "solution": "CALLBOY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He gives timely warning to actors",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He gives timely warning to actors",
+       "at": 0,
+       "note": "a theatre's young messenger, who knocks at dressing rooms when someone is due on stage"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The warning is not of danger: it tells performers that it is time to go on.",
+     "definitionFit": "In a theatre the call-boy summons performers when they are due on stage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "warning"
+    }
+   }
   },
   {
    "number": 19,
@@ -364,7 +923,43 @@
     "text": "Shakespearian form of 24",
     "enumeration": "5"
    },
-   "solution": "CELIA"
+   "solution": "CELIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shakespearian",
+      "at": 0,
+      "note": "used as a noun, for a character in the plays"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "form of",
+       "at": 14,
+       "note": "a form of something is a version of it, so letters take a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "24",
+       "at": 22,
+       "gives": "ALICE",
+       "note": "the number sends you to the answer at 24 across"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some older version of a thing, as Shakespeare would have known it.",
+     "walkthrough": "The number is a cross-reference: 'form of' rearranges ALICE, the answer there. The two clues point at each other, so crossing letters must start you off.",
+     "definitionFit": "Celia is Rosalind's cousin and friend in As You Like It."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "form"
+    }
+   }
   },
   {
    "number": 19,
@@ -378,7 +973,48 @@
     "text": "In case the outsider gets a fall",
     "enumeration": "7"
    },
-   "solution": "CASCADE"
+   "solution": "CASCADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a fall",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "case",
+       "at": 3,
+       "gives": "CASE",
+       "note": "taken as written"
+      },
+      {
+       "words": "the outsider",
+       "at": 8,
+       "gives": "CAD",
+       "note": "a cad is a bounder, someone outside decent society"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A precaution for when the least fancied horse tumbles in a race.",
+     "walkthrough": "'In case' looks like one phrase, but 'In' puts CAD inside CASE. 'Outsider' is old slang for an ill-bred man, not a racehorse with long odds.",
+     "definitionFit": "Water tumbling down over rocks is a cascade, a small waterfall."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outsider"
+    }
+   }
   },
   {
    "number": 20,
@@ -392,7 +1028,29 @@
     "text": "Dance garment",
     "enumeration": "6"
    },
-   "solution": "BOLERO"
+   "solution": "BOLERO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dance",
+      "at": 0,
+      "meaning": "a lively Spanish one, made famous by Ravel's music"
+     },
+     {
+      "text": "garment",
+      "at": 6,
+      "meaning": "a short open jacket ending above the waist"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two words read as one costume for dancing, but each defines the answer separately.",
+     "definitionFit": "A bolero is a Spanish dance, and also a short jacket worn over a blouse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dance"
+    }
+   }
   },
   {
    "number": 21,
@@ -406,7 +1064,41 @@
     "text": "A graduate but no parson from the East",
     "enumeration": "5"
    },
-   "solution": "MALAY"
+   "solution": "MALAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from the East",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A graduate",
+       "at": 0,
+       "gives": "MA",
+       "note": "MA is Master of Arts, so someone holding that degree"
+      },
+      {
+       "words": "but no parson",
+       "at": 11,
+       "gives": "LAY",
+       "note": "someone who is not a clergyman is lay"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An educated visitor from Asia has not entered the Church.",
+     "walkthrough": "'no parson' is not a removal: it describes people outside the clergy.",
+     "definitionFit": "The Malay people live in South-East Asia, which British writers called the East."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "parson"
+    }
+   }
   },
   {
    "number": 22,
@@ -420,7 +1112,11 @@
     "text": "Pleats are the principal thing here",
     "enumeration": "6"
    },
-   "solution": "STAPLE"
+   "solution": "STAPLE",
+   "annotationWithheld": {
+    "why": "'Pleats are the principal thing here': STAPLE is an anagram of PLEATS with 'the principal thing' as definition, but no word signals the anagram; 'are' and 'here' only link.",
+    "clue": "Pleats are the principal thing here"
+   }
   },
   {
    "number": 23,
@@ -440,7 +1136,34 @@
      }
     ]
    },
-   "solution": "WHITESHEET"
+   "solution": "WHITESHEET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "On which to write an expression of regret, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "On which to write an expression of regret, perhaps",
+       "at": 0,
+       "note": "think of plain notepaper, and then of the pale robe a penitent once had to wear in church"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "An apology could be written on this, but there is a second link with regret: public penitents once stood in church wrapped in one.",
+     "definitionFit": "Blank paper for an apology is a white sheet, and penitents wore a white sheet to show remorse."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "write"
+    }
+   }
   },
   {
    "number": 24,
@@ -454,7 +1177,43 @@
     "text": "Wonderland form of 19 across",
     "enumeration": "5"
    },
-   "solution": "ALICE"
+   "solution": "ALICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wonderland",
+      "at": 0,
+      "note": "a place standing for the person who visits it"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "form of",
+       "at": 11,
+       "note": "a form of something is a version of it, so letters take a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "19 across",
+       "at": 19,
+       "gives": "CELIA",
+       "note": "the number sends you to the answer at 19 across"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something seen in an altered, dreamlike version.",
+     "walkthrough": "The number is a cross-reference: 'form of' rearranges CELIA, the answer there. 'Wonderland' then picks out Lewis Carroll's heroine.",
+     "definitionFit": "Alice is the girl in Lewis Carroll's story about falling down a rabbit hole."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "form"
+    }
+   }
   },
   {
    "number": 25,
@@ -468,7 +1227,32 @@
     "text": "Wrongful omission",
     "enumeration": "10"
    },
-   "solution": "MISPRISION"
+   "solution": "MISPRISION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wrongful omission",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wrongful omission",
+       "at": 0,
+       "note": "a legal term for failing in a duty, such as not reporting someone else's treason"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight definition with no wordplay; the term comes from law.",
+     "definitionFit": "In law, misprision is neglect of duty, above all concealing knowledge of a serious crime."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -482,7 +1266,33 @@
     "text": "Hamlet said them three times",
     "enumeration": "5"
    },
-   "solution": "WORDS"
+   "solution": "WORDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hamlet said them three times",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hamlet said them three times",
+       "at": 0,
+       "note": "when Polonius asks what he is reading, the prince gives a one-term reply and repeats it twice"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It is not a speech given three times: Hamlet utters this one term three times running, in Act 2.",
+     "definitionFit": "Asked by Polonius what he reads, Hamlet replies 'Words, words, words'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "them"
+    }
+   }
   },
   {
    "number": 27,
@@ -496,7 +1306,41 @@
     "text": "Tyler never so behaved",
     "enumeration": "10"
    },
-   "solution": "REVERENTLY"
+   "solution": "REVERENTLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tyler never so behaved",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "so behaved",
+       "at": 12,
+       "note": "to behave is to conduct or arrange oneself, so letters are put into order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tyler never",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Wat Tyler, the rebel leader, did not act in that way.",
+     "walkthrough": "The whole clue is also the definition. Wat Tyler led the English Peasants' Revolt of 1381 and was famously rude to the king. 'so behaved' rearranges TYLER NEVER.",
+     "definitionFit": "Wat Tyler defied King Richard II to his face, so showing deep respect was never his manner."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "behaved"
+    }
+   }
   }
  ]
 }
