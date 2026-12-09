@@ -71,6 +71,11 @@
     "answer": "HAZARD",
     "sure": 96,
     "flag": false
+   },
+   "11-across": {
+    "answer": "URCHIN",
+    "sure": 50,
+    "flag": true
    }
   }
  },
@@ -209,9 +214,33 @@
     "enumeration": "6"
    },
    "solution": "RASCAL",
-   "annotationWithheld": {
-    "why": "Held as \"Just an anagram call black of Clara's\": the words \"call black\" look strayed in from 6 down, and there is no scan to confirm the clue without them.",
-    "clue": "Just an anagram call black of Clara's"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Just an anagram of",
+       "at": 0,
+       "note": "the clue says outright that some letters are to be rearranged, and 'Just' admits there is nothing else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Clara's",
+       "at": 19,
+       "gives": "CLARAS",
+       "note": "the name with its S, apostrophe ignored"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone dismisses a word as merely a jumble of what Clara owns.",
+     "walkthrough": "There is no definition: 'Just an anagram of' is the whole instruction. LASCAR and SCALAR use the same letters, so the crossing letters must decide."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -318,9 +347,32 @@
     "enumeration": "9"
    },
    "solution": "METHOUGHT",
-   "annotationWithheld": {
-    "why": "Held as \"What is it that makes them tough? something to\": the words \"something to\" look strayed in from 16 down, and there is no scan to confirm the clue without them.",
-    "clue": "What is it that makes them tough? something to"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "What is it that makes",
+       "at": 0,
+       "note": "the question asks for the word that can be made over into the letters printed next, so they are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "them tough",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders what gives a group of people their hardness.",
+     "walkthrough": "There is no definition: 'What is it that makes' asks which word can be rearranged into 'them tough'. The answer is an archaic way of saying 'it seemed to me'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "makes"
+    }
    }
   },
   {
@@ -467,9 +519,33 @@
     "enumeration": "6"
    },
    "solution": "URCHIN",
-   "annotationWithheld": {
-    "why": "Held as \"Old man of the sea for which there in his youth?\": the words \"for which there\" look strayed in from 23 across, and there is no scan to confirm the clue without them.",
-    "clue": "Old man of the sea for which there in his youth?"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old man of the sea in his youth?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Old man of the sea in his youth?",
+       "at": 0,
+       "note": "picture the Old Man of the Sea as a young scamp: the word for that child also names a spiny creature of the seabed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The legendary Old Man of the Sea, pictured when he was still a boy.",
+     "walkthrough": "The Old Man of the Sea is the figure who clung to Sinbad's shoulders. Strip away the age and keep 'sea' and 'youth'.",
+     "definitionFit": "A ragged or mischievous boy goes by this name, and the sea has a prickly animal called the same."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Old"
+    }
    }
   },
   {
@@ -750,9 +826,64 @@
     "enumeration": "6"
    },
    "solution": "VOODOO",
-   "annotationWithheld": {
-    "why": "Held as \"This has nothing, blemish nothing, nothing to do with 5\": the words \"blemish\" look strayed in from 8 down, and there is no scan to confirm the clue without them.",
-    "clue": "This has nothing, blemish nothing, nothing to do with 5"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "This has",
+       "at": 0,
+       "note": "says that the word being sought possesses the parts listed after it"
+      },
+      {
+       "text": "with",
+       "at": 41,
+       "note": "with means alongside, so the parts stand next to one another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "5",
+       "at": 46,
+       "gives": "V",
+       "note": "five as a Roman numeral, not a reference to another clue"
+      },
+      {
+       "words": "nothing",
+       "at": 9,
+       "gives": "O",
+       "note": "nothing is zero, written as a round letter"
+      },
+      {
+       "words": "nothing",
+       "at": 18,
+       "gives": "O",
+       "note": "a second zero, another round letter"
+      },
+      {
+       "words": "to do",
+       "at": 35,
+       "gives": "DO",
+       "note": "the infinitive 'to do' is the plain verb"
+      },
+      {
+       "words": "nothing",
+       "at": 27,
+       "gives": "O",
+       "note": "a third zero, again a round letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An emphatic denial that this clue is connected in any way with clue 5.",
+     "walkthrough": "There is no definition: 'This has' lists the contents and 'with' sets them side by side, though not in clue order. The third 'nothing' goes last."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "5"
+    }
    }
   },
   {
