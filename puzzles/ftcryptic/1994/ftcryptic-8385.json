@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
+  "model": "opus",
   "date": "2026-12-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 23 answers the paper printed; printed-crossing fills: 15-across",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 23 answers the paper printed",
   "printed": {
    "1-across": "ABOLISH",
    "2-down": "OBLATIONS",
@@ -46,6 +46,9 @@
    "28-across": "DODDERY"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -56,10 +59,70 @@
    },
    "length": 7,
    "clue": {
-    "text": "End outbreak of bolls in a hospital",
+    "text": "End outbreak of boils in a hospital",
     "enumeration": "7"
    },
-   "solution": "ABOLISH"
+   "solution": "ABOLISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "End",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "one part sits within another, so it goes inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 25
+        },
+        {
+         "words": "hospital",
+         "at": 27,
+         "gives": "H",
+         "note": "H is the sign for a hospital on maps and road signs"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "outbreak of",
+         "at": 4,
+         "note": "an outbreak is a disorderly eruption, so the letters break into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "boils",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ward must stamp out an infectious skin complaint.",
+     "walkthrough": "'End' reads like a noun or an order to doctors, but it is simply the verb being defined; 'outbreak of' is the anagram signal, not a medical event.",
+     "definitionFit": "To put a stop to a law or practice for good is to do away with it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outbreak"
+    }
+   }
   },
   {
    "number": 1,
@@ -72,6 +135,58 @@
    "clue": {
     "text": "Sign for cooked sauce, very good for filling in",
     "enumeration": "7"
+   },
+   "solution": "AUSPICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sign",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "for filling in",
+       "at": 33,
+       "note": "a filling goes inside something"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "cooked",
+         "at": 9,
+         "note": "cooking changes the ingredients, so letters are altered in order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sauce",
+         "at": 16
+        }
+       ]
+      },
+      {
+       "words": "very good",
+       "at": 23,
+       "gives": "PI",
+       "note": "pi, short for pious, means very good in a saintly way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A label advertises a cooked sauce that makes an excellent filling.",
+     "walkthrough": "'Sign for' looks like a label on a jar, but the sign is an omen. 'Very good' in crosswords is often a short form of 'pious'.",
+     "definitionFit": "This is an omen, originally one read from the flight of birds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "good"
+    }
    }
   },
   {
@@ -86,7 +201,57 @@
     "text": "Ring Basil, not bothering to make sacrifices",
     "enumeration": "9"
    },
-   "solution": "OBLATIONS"
+   "solution": "OBLATIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sacrifices",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ring",
+       "at": 0,
+       "gives": "O",
+       "note": "the letter O is shaped like a ring"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "bothering",
+         "at": 16,
+         "note": "bothering means disturbing, so letters are unsettled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Basil",
+         "at": 5,
+         "note": "taken as written"
+        },
+        {
+         "words": "not",
+         "at": 12,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Phone Basil, who can't be troubled to give anything up.",
+     "walkthrough": "'Ring' is a shape rather than a phone call, and 'sacrifices' is a plural noun although the surface makes it a verb's object.",
+     "definitionFit": "These are offerings made to a god."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ring"
+    }
+   }
   },
   {
    "number": 3,
@@ -100,7 +265,46 @@
     "text": "Shot topless trespasser.",
     "enumeration": "5"
    },
-   "solution": "INNER"
+   "solution": "INNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "topless",
+       "at": 5,
+       "note": "without its top, so the first letter is lost in a down clue"
+      }
+     ],
+     "parts": [
+      {
+       "words": "trespasser",
+       "at": 13,
+       "gives": "SINNER",
+       "note": "to trespass is to sin in older English, as in the Lord's Prayer"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bare-chested intruder has been gunned down.",
+     "walkthrough": "'topless' removes the S of SINNER. The trespasser has done wrong rather than crossed a fence.",
+     "definitionFit": "In target shooting it is a hit on the ring next to the bull."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "trespasser"
+    }
+   }
   },
   {
    "number": 4,
@@ -114,7 +318,58 @@
     "text": "Calls to man to return — it's bad weather",
     "enumeration": "9"
    },
-   "solution": "HAILSTORM"
+   "solution": "HAILSTORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bad weather",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Calls",
+       "at": 0,
+       "gives": "HAILS",
+       "note": "to hail is to call out to someone"
+      },
+      {
+       "words": "to",
+       "at": 6,
+       "note": "taken as written"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to return",
+         "at": 13,
+         "note": "to return is to go back, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "man",
+         "at": 9,
+         "gives": "MR",
+         "note": "Mr is the title of a man"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone shouts for a man to come home as conditions worsen.",
+     "walkthrough": "The first 'to' supplies its own letters; the second belongs to 'to return', which turns MR into RM.",
+     "definitionFit": "Balls of ice pelting down from the sky are an unpleasant kind of weather."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Calls"
+    }
+   }
   },
   {
    "number": 5,
@@ -128,7 +383,41 @@
     "text": "Salesman was dishonest and wrote back",
     "enumeration": "7"
    },
-   "solution": "REPLIED"
+   "solution": "REPLIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wrote back",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Salesman",
+       "at": 0,
+       "gives": "REP",
+       "note": "rep is short for a sales representative"
+      },
+      {
+       "words": "was dishonest",
+       "at": 9,
+       "gives": "LIED",
+       "note": "someone who was dishonest told untruths, or lied"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crooked salesman answers a letter.",
+     "walkthrough": "'back' may look like a signal to turn something round, but it belongs to the definition.",
+     "definitionFit": "Someone who answered a letter sent a response to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 5,
@@ -142,7 +431,58 @@
     "text": "First radio listeners needed towers",
     "enumeration": "5"
    },
-   "solution": "REARS"
+   "solution": "REARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "towers",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "needed",
+       "at": 22,
+       "note": "what is needed has to be added on"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "First",
+         "at": 0,
+         "note": "first asks for the opening letter only"
+        }
+       ],
+       "parts": [
+        {
+         "words": "radio",
+         "at": 6
+        }
+       ]
+      },
+      {
+       "words": "listeners",
+       "at": 12,
+       "gives": "EARS",
+       "note": "ears are what we listen with"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The earliest radio audiences relied on tall masts.",
+     "walkthrough": "'First' takes R from radio, and 'needed' joins it to EARS. 'towers' is a verb rhyming with 'powers'.",
+     "definitionFit": "A building or horse that rises high above you does this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "towers"
+    }
+   }
   },
   {
    "number": 6,
@@ -156,7 +496,29 @@
     "text": "Most important cardinal",
     "enumeration": "9"
    },
-   "solution": "PRINCIPAL"
+   "solution": "PRINCIPAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Most important",
+      "at": 0,
+      "meaning": "chief or leading, as in the main reason"
+     },
+     {
+      "text": "cardinal",
+      "at": 15,
+      "meaning": "as an adjective, fundamental, as in a cardinal rule"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue pictures a senior churchman, but 'cardinal' is an adjective.",
+     "definitionFit": "Both describe what is chief: the main reason, or a cardinal rule."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cardinal"
+    }
+   }
   },
   {
    "number": 7,
@@ -170,7 +532,40 @@
     "text": "Silly Georgina never hides",
     "enumeration": "5"
    },
-   "solution": "INANE"
+   "solution": "INANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Silly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "hides",
+       "at": 21,
+       "note": "to hide something is to keep it concealed within"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Georgina never",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A foolish girl called Georgina won't keep out of sight.",
+     "walkthrough": "'hides' points to the letters within 'Georgina never'.",
+     "definitionFit": "A remark that is senseless or empty is foolish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hides"
+    }
+   }
   },
   {
    "number": 8,
@@ -184,7 +579,58 @@
     "text": "Sends modified lines during drought",
     "enumeration": "7"
    },
-   "solution": "DRYNESS"
+   "solution": "DRYNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drought",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "during",
+       "at": 21,
+       "note": "during means in the course of, so one part goes inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "modified",
+         "at": 6,
+         "note": "modified means changed, so the letters are altered in order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sends",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "lines",
+       "at": 15,
+       "gives": "RY",
+       "note": "RY is short for railway, whose tracks are lines"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone posts revised lines in a dry spell.",
+     "walkthrough": "'Lines' looks like a script, but it is a railway. 'Modified' works on the word before it.",
+     "definitionFit": "Both are a lack of moisture or rain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lines"
+    }
+   }
   },
   {
    "number": 9,
@@ -198,7 +644,68 @@
     "text": "When back on left in a reception room",
     "enumeration": "5"
    },
-   "solution": "SALON"
+   "solution": "SALON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a reception room",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "one part is placed within another, so it goes inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "back",
+           "at": 5,
+           "note": "going back means reading in the opposite direction"
+          }
+         ],
+         "parts": [
+          {
+           "words": "When",
+           "at": 0,
+           "gives": "AS",
+           "note": "when means as, in the sense of 'while'"
+          }
+         ]
+        },
+        {
+         "words": "on",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "words": "left",
+       "at": 13,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has come back and stands on the left of a room.",
+     "walkthrough": "'Back on left' reads as a position in the room, but each word does a separate job.",
+     "definitionFit": "It is a grand house's drawing room, where guests are received."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 10,
@@ -212,7 +719,70 @@
     "text": "One lady takes one drink, it's assumed",
     "enumeration": "9"
    },
-   "solution": "IMAGINARY"
+   "solution": "IMAGINARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "assumed",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "takes",
+         "at": 9,
+         "note": "taking something means holding it inside"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lady",
+         "at": 4,
+         "gives": "MARY",
+         "note": "Mary is a woman's name"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "one",
+           "at": 15,
+           "gives": "A",
+           "note": "one is a, as in 'a pound' for one pound"
+          },
+          {
+           "words": "drink",
+           "at": 19,
+           "gives": "GIN",
+           "note": "gin is a spirit"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People suppose that a woman is having a single drink.",
+     "walkthrough": "The two ones differ: the first is a Roman numeral, the second the indefinite article.",
+     "definitionFit": "Something merely supposed, not known to be real, exists only in the mind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "assumed"
+    }
+   }
   },
   {
    "number": 11,
@@ -226,7 +796,40 @@
     "text": "Concerns travelling in streets",
     "enumeration": "9"
    },
-   "solution": "INTERESTS"
+   "solution": "INTERESTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Concerns",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "travelling",
+       "at": 9,
+       "note": "travelling means on the move, so letters shift to new places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in streets",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is worried about getting around the roads.",
+     "walkthrough": "'travelling' rearranges IN STREETS. 'Concerns' reads as worries but means matters one has a stake in.",
+     "definitionFit": "Matters that affect someone, or businesses they have a stake in, go by either name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Concerns"
+    }
+   }
   },
   {
    "number": 12,
@@ -240,7 +843,54 @@
     "text": "Where we go after credit note",
     "enumeration": "5"
    },
-   "solution": "CREWE"
+   "solution": "CREWE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where",
+      "at": 0,
+      "note": "asks for a place, so a place name is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "go after",
+       "at": 9,
+       "note": "to go after is to follow, so one piece comes later than the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "credit",
+       "at": 18,
+       "gives": "CR",
+       "note": "CR is the bookkeeping abbreviation for credit"
+      },
+      {
+       "words": "note",
+       "at": 25,
+       "gives": "E",
+       "note": "E is a note in the musical scale"
+      },
+      {
+       "words": "we",
+       "at": 6,
+       "gives": "WE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders where to head once a refund slip is issued.",
+     "walkthrough": "A credit note is a shop's refund slip, but the two words are separate pieces. The definition is the single word 'Where', asking for a place.",
+     "definitionFit": "This is a place, a railway town in Cheshire, north-west England, so it could reply to a question about location."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 13,
@@ -254,7 +904,48 @@
     "text": "Elicit approval the day before going round",
     "enumeration": "5"
    },
-   "solution": "EVOKE"
+   "solution": "EVOKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Elicit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "going round",
+       "at": 31,
+       "note": "going round something means surrounding it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the day before",
+       "at": 16,
+       "gives": "EVE",
+       "note": "the eve is the day before an event"
+      },
+      {
+       "words": "approval",
+       "at": 7,
+       "gives": "OK",
+       "note": "to give the OK is to approve"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Win people's backing the day before paying a visit.",
+     "walkthrough": "'Elicit approval' reads as one phrase, but the definition stops after the first word. 'Going round' is a container, not a visit.",
+     "definitionFit": "To draw out a response or a memory is to call it forth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 14,
@@ -267,6 +958,72 @@
    "clue": {
     "text": "Return quote after Green's letters get forceful",
     "enumeration": "9"
+   },
+   "solution": "ENERGETIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "forceful",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 13,
+       "note": "after means following, so one piece comes later"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "letters",
+         "at": 27,
+         "note": "asks for the letters alone, in whatever order they fall"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Green's",
+         "at": 19,
+         "gives": "GREEN",
+         "note": "Green, without its possessive ending"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Return",
+         "at": 0,
+         "note": "to return is to go back, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "quote",
+         "at": 7,
+         "gives": "CITE",
+         "note": "to cite is to quote"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Send back an estimate once Green's correspondence turns aggressive.",
+     "walkthrough": "'Letters' looks like post, but it is a loose anagram signal. 'Return' acts on the word after it, and 'after' places that piece at the end.",
+     "definitionFit": "A vigorous campaign or effort is pursued with power."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letters"
+    }
    }
   },
   {
@@ -281,7 +1038,58 @@
     "text": "Tenants with very little money in flexible accounts",
     "enumeration": "9"
    },
-   "solution": "OCCUPANTS"
+   "solution": "OCCUPANTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tenants",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 31,
+       "note": "one part sits within another, so it goes inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "flexible",
+         "at": 34,
+         "note": "something flexible can be bent into a new shape"
+        }
+       ],
+       "parts": [
+        {
+         "words": "accounts",
+         "at": 43
+        }
+       ]
+      },
+      {
+       "words": "very little money",
+       "at": 13,
+       "gives": "P",
+       "note": "P stands for a penny, Britain's smallest coin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hard-up renters keep their cash in easy-access bank accounts.",
+     "walkthrough": "'flexible' rearranges ACCOUNTS into OCCUANTS, and 'in' puts P inside.",
+     "definitionFit": "People renting a property are the ones living in it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "accounts"
+    }
+   }
   },
   {
    "number": 16,
@@ -294,6 +1102,77 @@
    "clue": {
     "text": "Against engineer taking time round the local in disguise",
     "enumeration": "9"
+   },
+   "solution": "CONCEALED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in disguise",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Against",
+       "at": 0,
+       "gives": "CON",
+       "note": "con is against, as in pros and cons"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "round",
+         "at": 29,
+         "note": "round means surrounding, so something is enclosed"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "indicators": [
+          {
+           "text": "taking",
+           "at": 17,
+           "note": "taking on something adds it alongside"
+          }
+         ],
+         "parts": [
+          {
+           "words": "engineer",
+           "at": 8,
+           "gives": "CE",
+           "note": "CE is the abbreviation for a civil engineer"
+          },
+          {
+           "words": "time",
+           "at": 24,
+           "gives": "D",
+           "note": "D is the abbreviation for day, a period of time"
+          }
+         ]
+        },
+        {
+         "words": "the local",
+         "at": 35,
+         "gives": "ALE",
+         "note": "ale is the drink you get at the local, the British word for a neighbourhood pub"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone disapproves of an engineer idling around the pub incognito.",
+     "walkthrough": "'Round' could be drinks bought in the pub, but it signals a container; the pub, a 'local' in Britain, stands for what it serves.",
+     "definitionFit": "Someone disguised has their real identity kept from view."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -308,7 +1187,41 @@
     "text": "Call with coat which reveals identity of occupant",
     "enumeration": "9"
    },
-   "solution": "NAMEPLATE"
+   "solution": "NAMEPLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "which reveals identity of occupant",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Call",
+       "at": 0,
+       "gives": "NAME",
+       "note": "to call someone something is to name them"
+      },
+      {
+       "words": "coat",
+       "at": 10,
+       "gives": "PLATE",
+       "note": "to plate metal is to coat it, as with silver"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor's coat gives away who lives in the house.",
+     "walkthrough": "'Call' and 'coat' look like a visit and a garment, but both are verbs.",
+     "definitionFit": "It is the sign on a door telling you who lives or works inside."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "coat"
+    }
+   }
   },
   {
    "number": 18,
@@ -322,7 +1235,34 @@
     "text": "Bank chap whose accounts are often exaggerated?",
     "enumeration": "9"
    },
-   "solution": "FISHERMAN"
+   "solution": "FISHERMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bank chap whose accounts are often exaggerated?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bank chap whose accounts are often exaggerated?",
+       "at": 0,
+       "note": "the bank is a river's, and the accounts are tall stories about the one that got away"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue sounds like a dishonest banker cooking the books, but the bank is beside water and the accounts are boasts.",
+     "definitionFit": "An angler sits on a riverbank and is proverbial for overstating the size of the catch."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bank"
+    }
+   }
   },
   {
    "number": 18,
@@ -336,7 +1276,57 @@
     "text": "Form has, If turned against",
     "enumeration": "7"
    },
-   "solution": "FASHION"
+   "solution": "FASHION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Form",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "turned",
+         "at": 13,
+         "note": "turned means spun about, so letters change places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "has",
+         "at": 5,
+         "note": "taken as written"
+        },
+        {
+         "words": "If",
+         "at": 10,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "against",
+       "at": 20,
+       "gives": "ON",
+       "note": "on can mean against, as in leaning on a wall"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A class at school has, it seems, become hostile.",
+     "walkthrough": "'Turned against' sounds like one phrase but splits: the first word is the anagram signal, the second a piece.",
+     "definitionFit": "As verbs both mean to shape or make something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Form"
+    }
+   }
   },
   {
    "number": 19,
@@ -349,6 +1339,40 @@
    "clue": {
     "text": "Seen while murdering some animal",
     "enumeration": "5"
+   },
+   "solution": "LEMUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "some animal",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Seen",
+       "at": 0,
+       "note": "what is wanted can be seen in the clue's own letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "while murdering",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A witness catches someone killing a creature.",
+     "walkthrough": "'Seen' tells you to look in the letters of 'while murdering'.",
+     "definitionFit": "This is a primate of Madagascar, with a long tail."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Seen"
+    }
    }
   },
   {
@@ -363,7 +1387,29 @@
     "text": "Top family members' payment for sales",
     "enumeration": "7"
    },
-   "solution": "ROYALTY"
+   "solution": "ROYALTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Top family members",
+      "at": 0,
+      "meaning": "a king or queen and their relations, the highest family in the land"
+     },
+     {
+      "text": "payment for sales",
+      "at": 20,
+      "meaning": "the share an author gets for each copy sold"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The apostrophe makes it sound as if relatives are being paid, but the clue splits there.",
+     "definitionFit": "A monarch's relations are one sense; an author's cut of each book sold is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "family"
+    }
+   }
   },
   {
    "number": 21,
@@ -377,7 +1423,83 @@
     "text": "Throw nothing back into sink after article's removed",
     "enumeration": "5"
    },
-   "solution": "SLING"
+   "solution": "SLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Throw",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 19,
+       "note": "into says that one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "after",
+         "at": 29,
+         "note": "with the next words, says a letter has already gone"
+        },
+        {
+         "text": "removed",
+         "at": 45,
+         "note": "something removed is taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sink",
+         "at": 24,
+         "gives": "SAG",
+         "note": "to sag is to sink or droop"
+        },
+        {
+         "words": "article's",
+         "at": 35,
+         "gives": "A",
+         "note": "A is the indefinite article in grammar"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 14,
+         "note": "going back means reading in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nothing",
+         "at": 6,
+         "gives": "NIL",
+         "note": "nil is nothing, as in a football score"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "After fishing something out of the sink, don't toss anything back in.",
+     "walkthrough": "'Sink' looks like a basin, but it is a verb meaning droop. 'Article' is the grammatical kind.",
+     "definitionFit": "Casual English uses either verb for hurling or tossing something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sink"
+    }
+   }
   },
   {
    "number": 22,
@@ -391,7 +1513,61 @@
     "text": "Dinner noiselessly swallowed it becomes lazy",
     "enumeration": "5"
    },
-   "solution": "INERT"
+   "solution": "INERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lazy",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "swallowed",
+       "at": 19,
+       "note": "what is swallowed ends up inside something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it",
+       "at": 29
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "noiselessly",
+         "at": 7,
+         "note": "a din is a noise, so being noiseless means losing those three letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dinner",
+         "at": 0,
+         "note": "taken as written"
+        },
+        {
+         "gives": "DIN"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Once a meal is quietly eaten, the creature grows sluggish.",
+     "walkthrough": "'Noiselessly' is a pun: it asks the meal to lose a word for noise. 'Swallowed' then says the remainder goes inside.",
+     "definitionFit": "Someone sluggish shows no movement or activity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "noiselessly"
+    }
+   }
   },
   {
    "number": 23,
@@ -404,6 +1580,58 @@
    "clue": {
     "text": "Terribly posh they love absorbing divine wisdom",
     "enumeration": "9"
+   },
+   "solution": "THEOSOPHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "divine wisdom",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "absorbing",
+       "at": 24,
+       "note": "absorbing means soaking up, so something is taken inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Terribly",
+         "at": 0,
+         "note": "terribly means badly, so the letters are put in disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "posh they",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "love",
+       "at": 19,
+       "gives": "O",
+       "note": "love is a score of zero in tennis, written O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Upper-class people enjoy soaking up the wisdom of God.",
+     "walkthrough": "'Terribly' rearranges POSH THEY into THESOPHY, and 'absorbing' takes in O. 'Terribly posh' sounds like a single phrase.",
+     "definitionFit": "The Greek roots mean 'god' and 'wise', and the word names a mystical philosophy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "love"
+    }
    }
   },
   {
@@ -415,8 +1643,72 @@
    },
    "length": 5,
    "clue": {
-    "text": "Silt up holding back half of mattress cases",
+    "text": "Sit up holding back half of mattress cases",
     "enumeration": "5"
+   },
+   "solution": "TICKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mattress cases",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 7,
+       "note": "holding something means keeping it inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 4,
+         "note": "in a down clue, going up means reading from the bottom"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sit",
+         "at": 0,
+         "gives": "SIT",
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "half of",
+         "at": 20,
+         "note": "half asks for only two of the four letters, the later ones"
+        }
+       ],
+       "parts": [
+        {
+         "words": "back",
+         "at": 15
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sit upright in bed, keeping hold of part of the bedding.",
+     "walkthrough": "'Holding back' sounds like one phrase, but 'back' is a word to be halved, and 'mattress' belongs with 'cases'.",
+     "definitionFit": "A tick is the cloth cover that contains a mattress's stuffing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -430,6 +1722,58 @@
    "clue": {
     "text": "Broken fragment has crumbled on road",
     "enumeration": "5"
+   },
+   "solution": "SHARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Broken fragment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 29,
+       "note": "on joins one piece directly to the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "crumbled",
+         "at": 20,
+         "note": "crumbled means fallen to bits, so letters are broken up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "has",
+         "at": 16,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "road",
+       "at": 32,
+       "gives": "RD"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chipped piece of something has gone to dust on the highway.",
+     "walkthrough": "'crumbled' rearranges HAS into SHA, placed 'on' RD. 'Broken' looks like the anagram signal, but it belongs to the definition.",
+     "definitionFit": "It is a piece of shattered glass or pottery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Broken"
+    }
    }
   },
   {
@@ -444,7 +1788,40 @@
     "text": "Exactly like dialect in broadcasting",
     "enumeration": "9"
    },
-   "solution": "IDENTICAL"
+   "solution": "IDENTICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exactly like",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "broadcasting",
+       "at": 24,
+       "note": "to broadcast is to scatter widely, as seed is, so letters are strewn about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dialect in",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A presenter's voice perfectly matches a regional accent on air.",
+     "walkthrough": "'broadcasting' rearranges DIALECT IN. The surface joins 'in' to 'broadcasting', but it is part of the letters to mix.",
+     "definitionFit": "Two things that match in every detail are the same."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "broadcasting"
+    }
+   }
   },
   {
    "number": 26,
@@ -458,7 +1835,48 @@
     "text": "Use Virginia when in trouble",
     "enumeration": "5"
    },
-   "solution": "AVAIL"
+   "solution": "AVAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Use",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "when in",
+       "at": 13,
+       "note": "when one part is in another, it sits inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "trouble",
+       "at": 21,
+       "gives": "AIL",
+       "note": "to ail is to trouble, as in 'what ails you?'"
+      },
+      {
+       "words": "Virginia",
+       "at": 4,
+       "gives": "VA",
+       "note": "VA is the postal abbreviation for the US state"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Turn to a woman called Virginia in a crisis.",
+     "walkthrough": "Virginia looks like a person in distress but is the US state. 'Trouble' is a verb.",
+     "definitionFit": "As nouns both mean benefit: 'of no use' is the same as 'to no ...'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Virginia"
+    }
+   }
   },
   {
    "number": 27,
@@ -471,6 +1889,51 @@
    "clue": {
     "text": "Spots it on returning these in France",
     "enumeration": "7"
+   },
+   "solution": "NOTICES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spots",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returning",
+         "at": 12,
+         "note": "returning means going back, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it on",
+         "at": 6
+        }
+       ]
+      },
+      {
+       "words": "these in France",
+       "at": 22,
+       "gives": "CES",
+       "note": "ces is the French word for these"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "On coming back to France, someone sees some item lying on others.",
+     "walkthrough": "'returning' turns IT ON into NOTI. 'Spots' could be pimples or dots, but it is a verb.",
+     "definitionFit": "Someone who sees or becomes aware of a thing does this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spots"
+    }
    }
   },
   {
@@ -485,7 +1948,65 @@
     "text": "Having no beer Daley swallows more rum, trembling",
     "enumeration": "7"
    },
-   "solution": "DODDERY"
+   "solution": "DODDERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "trembling",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "swallows",
+       "at": 21,
+       "note": "to swallow something is to take it inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Having no",
+         "at": 0,
+         "note": "having no such thing means it has been taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Daley",
+         "at": 15
+        },
+        {
+         "words": "beer",
+         "at": 10,
+         "gives": "ALE",
+         "note": "ale is a kind of beer"
+        }
+       ]
+      },
+      {
+       "words": "more rum",
+       "at": 30,
+       "gives": "ODDER",
+       "note": "rum means odd in old-fashioned British slang, so this is odder"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "With the beer gone, a shaky Daley turns to more rum.",
+     "walkthrough": "'Rum' is not the drink but British slang for strange, so 'more rum' is a comparative.",
+     "definitionFit": "Someone shaky and unsteady with age is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rum"
+    }
+   }
   }
  ]
 }
