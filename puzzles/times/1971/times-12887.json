@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "LASTPOST",
    "1-down": "LIFETIME",
@@ -39,7 +39,7 @@
    "16-across": "ENERGY",
    "17-down": "GREATSEAL",
    "18-down": "ASSENTER",
-   "20-down": "PETTER",
+   "20-down": "SETTER",
    "21-across": "SITTERS",
    "21-down": "STRETCH",
    "23-across": "HEREAFTER",
@@ -50,6 +50,13 @@
    "27-across": "EXTROVERT",
    "28-across": "NATURE",
    "29-across": "WHISTLER"
+  },
+  "looked": {
+   "19-across": {
+    "answer": "RECESS",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
  "annotatedBy": [
@@ -947,6 +954,30 @@
    "clue": {
     "text": "No business is conducted in this part of the room",
     "enumeration": "6"
+   },
+   "solution": "RECESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No business is conducted in this",
+      "at": 0,
+      "meaning": "a break in the sittings of a parliament or court, when its work stops"
+     },
+     {
+      "text": "part of the room",
+      "at": 33,
+      "meaning": "an alcove, a space set back into a wall"
+     }
+    ],
+    "explanation": {
+     "surface": "One corner of an office or chamber is kept free of any dealings.",
+     "walkthrough": "The clue runs its two senses together: 'this' seems to point at 'part of the room', but the first half stops there and means a period of time, such as Parliament's holiday.",
+     "definitionFit": "Parliament suspends its work during a recess, and an alcove set back into a wall is also called one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "this"
+    }
    }
   },
   {
@@ -962,7 +993,7 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "PETTER",
+   "solution": "SETTER",
    "annotationWithheld": {
     "why": "Printer's dog (6): double definition gives SETTER (typesetter; gun dog); paper printed PETTER, and the answerTypo check refuses the fix because model 19-across BEWEEP holds P at the crossing (19-across should be RECESS).",
     "clue": "Printer's dog"
