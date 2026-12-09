@@ -63,6 +63,24 @@ check("letters a line holds together stay", F.cut("Must be A B C D F or G: play 
 ELSEWHERE = [[box(375, 4824, 1045, 4856, "The snack that suited Barrie strangely enough to"), box(1526, 5315, 1545, 5332, "A"), box(1570, 5314, 1587, 5333, "T")]]
 check("letters on another row stay", F.cut("The snack that suited Barrie strangely enough to a T", ELSEWHERE, "1964-10-04") is None)
 
+# Capital fragments the grid prints beside the proven letters go with them; a clue's own capitals stay.
+FRAG = [[box(1411, 5030, 1740, 5062, "Cromwell introduces Law- renee to university official"), box(1777, 5043, 1798, 5061, "E"),
+         box(1818, 5042, 1843, 5060, "B"), box(1900, 5041, 2107, 5062, "NENPC")]]
+check("a capital fragment in a box of its own beside the letters is cut", F.cut("Cromwell introduces Law- E B NENPC renee to university official",
+      FRAG, "2004-01-01") == "Cromwell introduces Lawrenee to university official")
+check("a fragment with no letters proved is left", F.cut("Cromwell introduces Law- NENPC renee to university official", FRAG, "2004-01-01") is None)
+BBC = [[box(1411, 5030, 1740, 5062, "Cromwell introduces the BBC to university official"), box(1777, 5043, 1798, 5061, "E"),
+        box(1818, 5042, 1843, 5060, "B"), box(1900, 5041, 2107, 5062, "NENPC")]]
+check("a capital word of the clue's own line stays", F.cut("Cromwell introduces the E B BBC to university official", BBC, "2004-01-01")
+      == "Cromwell introduces the BBC to university official")
+LONE = [[box(1411, 5030, 1740, 5062, "A version of maths it requires special"), box(1777, 5043, 1798, 5061, "S"),
+         box(1818, 5042, 1843, 5060, "V"), box(1780, 5090, 1800, 5110, "S")]]
+check("a lone capital stacked over the letters is cut", F.cut("A version of maths it S V requires special S treatment", LONE, "2004-01-01")
+      == "A version of maths it requires special treatment")
+check("a dash between two cuts goes with them", F.cut("Couturier has need of rings I manufactured R S — FORME",
+      [[box(1411, 5030, 1740, 5062, "Couturier has need of rings I manufactured"), box(1777, 5043, 1798, 5061, "R"),
+        box(1818, 5042, 1843, 5060, "S"), box(1900, 5041, 2107, 5062, "FORME")]], "2004-01-01") == "Couturier has need of rings I manufactured")
+
 # A cut inside a word the print broke over a line end makes it whole again.
 check("a word the head broke is joined across its hyphen", F.cut("French community that set- Solution 11,539 tles in the outskirts of Leeds",
       [[box(1885, 4846, 2082, 4874, "Solution 11,539")]], "2004-03-12") == "French community that settles in the outskirts of Leeds")

@@ -209,14 +209,14 @@ def _apart(got, ws, side):
 
 
 def _lone(letters, ws, side):
-    """Whether window `ws` holds `letters` as single-letter boxes next to each other along one printed row,
-    standing clear of the row's other boxes (_apart), and none of its boxes holding them together as words."""
+    """The boxes of window `ws` that hold `letters` as single letters next to each other along one printed row,
+    standing clear of the row's other boxes (_apart), none of its boxes holding them together as words; else None."""
     want = [c.lower() for c in letters]
     for w in ws:
         if not _single(w) and len(alnum(w[4])) > 1:
             words = [alnum(t) for t in str(w[4]).split()]
             if any(words[k:k + len(want)] == want for k in range(len(words))):
-                return False
+                return None
     singles = [w for w in ws if _single(w)]
     for g in singles:
         if alnum(g[4]) != want[0]:
@@ -225,18 +225,86 @@ def _lone(letters, ws, side):
         k = mates.index(g)
         got = mates[k:k + len(want)]
         if len(got) == len(want) and [alnum(w[4]) for w in got] == want and _apart(got, ws, side):
+            return got
+    return None
+
+
+def _column_edge(text, spans, ws):
+    """The right edge of the clue's own lines in window `ws`: the furthest right of its boxes that hold two of the
+    clue's words side by side outside the cut `spans` (None when none do)."""
+    toks = [(m.group(0), m.span()) for m in re.finditer(r"\S+", text)]
+    free = lambda sp: not any(s <= sp[0] and sp[1] <= e for s, e in spans)
+    edge = None
+    for (a, sa), (b, sb) in zip(toks, toks[1:]):
+        pair = alnum(a) + alnum(b)
+        if len(alnum(a)) > 1 and len(alnum(b)) > 1 and free(sa) and free(sb) and any(c.islower() for c in a + b):
+            for w in ws:
+                if pair in alnum(w[4]) and (edge is None or w[2] > edge):
+                    edge = w[2]
+    return edge
+
+
+def _grid_print(token, ws, proven, edge):
+    """Whether window `ws` holds capital `token` (letters only, in capitals) as print of the solution grid the
+    proven letters `proven` (boxes) stand in: in a box of capitals only, right of the clue's own lines (`edge`),
+    on a row of the proven letters or stacked over them in x. A single letter is a box of its own, stacked
+    in x with the proven run; a longer fragment is any part of such a box."""
+    px0, px1 = min(w[0] for w in proven), max(w[2] for w in proven)
+    want = token.lower()
+    for w in ws:
+        a = alnum(w[4])
+        if not a or not heading_words._caps(w[4]) or w[0] <= edge:
+            continue
+        stacked = w[0] < px1 and w[2] > px0
+        if len(want) == 1:
+            ok = a == want and stacked
+        else:
+            ok = want in a and (stacked or any(heading_words._on_row(w, p) for p in proven))
+        if ok:
             return True
     return False
 
 
 def letter_cuts(text, windows):
     """[(start, end)] of each run of single letters in `text` that one line-reading window's boxes hold as a
-    solution grid's letters would stand (see the module doc)."""
-    cuts = []
+    solution grid's letters would stand (see the module doc), and of each capital-only fragment the clue has
+    beside them that the same window's boxes hold as the grid's print (_grid_print: "NENPC", "SCAD GLAMOUR",
+    a lone "S" over the run; "A" and "I" are words and stay). A dash left between two cuts goes with them."""
+    proofs = {}
     for toks, spans, side in letter_runs(text):
-        if any(_reads_lines(text, spans, ws) and _lone(toks, ws, side) for ws in windows):
-            cuts.append((spans[0][0], spans[-1][1]))
-    return cuts
+        for k, ws in enumerate(windows):
+            if _reads_lines(text, spans, ws):
+                got = _lone(toks, ws, side)
+                if got:
+                    held = proofs.setdefault(k, ([], []))
+                    held[0].extend(spans)
+                    held[1].extend(got)
+                    break
+    if not proofs:
+        return []
+    cuts = sorted({sp for held in proofs.values() for sp in held[0]})
+    toks = [(m.group(0), m.span()) for m in re.finditer(r"\S+", text)]
+    inside = lambda sp: any(s <= sp[0] and sp[1] <= e for s, e in cuts)
+    # The page is one in every window's coordinates: a fragment's own box may be in another reading than the letters'.
+    page = [w for ws in windows for w in ws]
+    for k, (spans, proven) in proofs.items():
+        edge = _column_edge(text, cuts, windows[k])
+        if edge is None:
+            continue
+        for tok, sp in toks:
+            core = re.sub(r"[^A-Za-z]", "", tok)
+            if (core and core.isupper() and not re.search(r"\d", tok) and core not in ("A", "I") and not inside(sp)
+                    and _grid_print(core, page, proven, edge)):
+                cuts.append(sp)
+        cuts.sort()
+    # A dash (no letter or digit) between two cuts, or after the last, was the grid's too.
+    for i, (tok, sp) in enumerate(toks):
+        if not re.search(r"[A-Za-z0-9]", tok) and not inside(sp):
+            before = i > 0 and inside(toks[i - 1][1])
+            after = i + 1 >= len(toks) or inside(toks[i + 1][1])
+            if before and after:
+                cuts.append(sp)
+    return sorted(set(cuts))
 
 
 def _joined(before, after):
