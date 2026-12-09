@@ -45,6 +45,7 @@ import sys
 
 import canberra_london_numbers
 import archive_coverage
+import cryptic_epoch
 import downloads
 import file_archive_org_puzzles as fa
 import file_trove_puzzles as ftp
@@ -80,7 +81,15 @@ def _editions(cache):
     """(paper key, item, edition dir) for each edition on disk holding
     pages.json whose item a FILERS paper reads: off the archiveorg-editions
     and gale-editions manifests when `cache` is on the media disk (never a
-    walk of it), else (a test's folder) listed."""
+    walk of it), else (a test's folder) listed. An edition dated before
+    cryptics existed (cryptic_epoch) is left out, as edition_queue.plan leaves
+    it: the reader never reads it, so it is no scan to read."""
+    for paper_key, item, ed in _all_editions(cache):
+        if not cryptic_epoch.before_cryptics(f"{item}/{ed}"):
+            yield paper_key, item, ed
+
+
+def _all_editions(cache):
     if not media_manifest.on_media(cache):
         yield from _editions_listed(cache)
         return

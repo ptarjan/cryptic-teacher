@@ -230,6 +230,32 @@ def daily(points):
     return [(d, n - p) for (_, p), (d, n) in zip(points, points[1:])]
 
 
+def steady_rate(points, window):
+    """The usual gain a day over the last `window` days of series_of(): the
+    median of the days' gains, a gap of several days giving each its share. A
+    mean over the window is the one-day burst that cleared a backlog (the 1 Dec
+    to 3 Dec hints run) divided across the week, and dates what is left as
+    soon, long after the pace stopped; the median ignores a day that stands
+    alone. None with fewer than two points in the window."""
+    if len(points) < 2:
+        return None
+    day = datetime.date.fromisoformat
+    start = day(points[-1][0]) - datetime.timedelta(days=window)
+    inside = [(d, n) for d, n in points if day(d) >= start]
+    if len(inside) < 2:
+        inside = points[-2:]
+    gains = []
+    for (a, p), (b, n) in zip(inside, inside[1:]):
+        span = (day(b) - day(a)).days
+        if span > 0:
+            gains += [(n - p) / span] * span
+    if not gains:
+        return None
+    gains.sort()
+    mid = len(gains) // 2
+    return gains[mid] if len(gains) % 2 else (gains[mid - 1] + gains[mid]) / 2
+
+
 def rate(points, window):
     """Mean gain a day over the last `window` days of series_of(), or None
     with fewer than two points in it."""

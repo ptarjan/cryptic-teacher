@@ -2073,8 +2073,9 @@ def at_stages(chain):
 
 
 def waits(days, today):
-    """Days until each of STAGES empties, by how fast it shrank over the last
-    PACE_DAYS net of what joined it: 0 for an empty one (and for hinted, where
+    """Days until each of STAGES empties, by how fast it usually shrank a day over the last
+    PACE_DAYS net of what joined it (progress.steady_rate: one burst day is not
+    the pace): 0 for an empty one (and for hinted, where
     puzzles stay), None for one not shrinking. Nights that did not count the
     scans are left out, as progress.funnel_series() leaves them out."""
     hist = [(d, at_stages(progress.nested_totals(row))) for d, row in days.items()
@@ -2085,7 +2086,7 @@ def waits(days, today):
     out = [0]
     for i, n in enumerate(at_stages(progress.nested_totals(days[today]))[1:], 1):
         points = [(d, c[i]) for d, c in hist]
-        fell = -(progress.rate(points, PACE_DAYS) or 0)
+        fell = -(progress.steady_rate(points, PACE_DAYS) or 0)
         if STAGES[i][0] == "queued" and (progress.rate(read, READING_DAYS) or 0) < 1:
             fell = 0   # not being read now: last week's pace says nothing
         out.append(0 if n <= 0 else n / fell if fell >= 1 else None)
@@ -2165,7 +2166,7 @@ def hint_chart(days, today, wait):
         body.append(f'<line class="pace" x1="{px(last):.1f}" y1="{py(lines["hinted"][-1][1]):.1f}" '
                     f'x2="{px(end):.1f}" y2="{py(lines["filed"][-1][1]):.1f}"/>'
                     f'<text x="{px(end):.1f}" y="{H - 6}" text-anchor="middle">{short_day(end.date().isoformat())}</text>')
-        label += "; dashed, where last week\u2019s pace leads"
+        label += "; dashed, where the usual day of the last week leads"
     else:
         body.append(f'<text x="{px(last):.1f}" y="{H - 6}" text-anchor="end">{short_day(last.date().isoformat())}</text>')
     return svg(W, H, "".join(body), label)
@@ -2226,7 +2227,7 @@ def progress_page(idx, today=None, now=None):
             f"<h2>All {known:,} puzzles we know of</h2>",
             f'<div class="hbars">{stage_bar(counts)}</div>', stage_table(counts, wait, today),
             "<h2>By paper</h2>", paper_bars(days[today], set(listings(idx))),
-            f'<p class="muted small-note">As of {as_of}. Dates assume the last week\u2019s pace; scans to read have one only while they are being read.</p>',
+            f'<p class="muted small-note">As of {as_of}. Dates assume the usual day of the last week, so one burst does not count; scans to read have one only while they are being read.</p>',
             f'<p class="s-cta"><a class="cta" href="{BASE}/">Pick a puzzle &rarr;</a></p>',
             "</main>"]
     return head(title, desc, canonical, ld(page_ld) + ld(breadcrumb_ld(crumbs))) \

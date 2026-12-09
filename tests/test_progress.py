@@ -217,7 +217,10 @@ assert B.waits(reading, "2026-12-06")[3] == 3.0, B.waits(reading, "2026-12-06")
 # A batch of new scans on the last day (downloaded 300 to 340) is not a stopped reader.
 batch = queue_days([80, 70, 60, 40, 35, 50])
 batch["2026-12-06"]["times"][5] = 340
-assert B.waits(batch, "2026-12-06")[3] == 50 / 6, B.waits(batch, "2026-12-06")
+assert B.waits(batch, "2026-12-06")[3] == 5.0, B.waits(batch, "2026-12-06")
+# One burst day does not date a backlog: 8000 cleared in a day, then nothing, is no pace.
+assert P.steady_rate([("2026-12-01", 8000), ("2026-12-02", 2000), ("2026-12-03", 2010), ("2026-12-04", 2020)], 7) == 10
+assert P.steady_rate([("2026-12-01", 90), ("2026-12-03", 70), ("2026-12-04", 60)], 7) == -10
 
 # The live overlay (Paul 10-12: "The progress page should update more
 # regularly"): a deploy hours after tonight's row was recorded shows its own
@@ -366,7 +369,8 @@ try:
     (man / "archiveorg-editions.jsonl").write_text('{"edition": "GaleTelegraph1975UKEnglish/1975-03-04", "at": 1}\n')
     (man / "gale-editions.jsonl").write_text(
         '{"edition": "GaleTelegraph1975UKEnglish/1975-03-04", "at": 1}\n'
-        '{"edition": "GaleTelegraph1975UKEnglish/1975-03-05", "at": 1}\n')
+        '{"edition": "GaleTelegraph1975UKEnglish/1975-03-05", "at": 1}\n'
+        '{"edition": "GaleTelegraph1929UKEnglish/1929-03-05", "at": 1}\n')   # before cryptics: no scan to read
     (man / "trove-titles.jsonl").write_text(
         '{"article": "1", "title": "x", "at": 1}\n{"article": "2", "title": "y", "at": 1}\n')
     (man / "trove-titles.complete").write_text("{}\n")
