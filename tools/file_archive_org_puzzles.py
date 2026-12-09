@@ -3726,7 +3726,8 @@ def sub_columns(rows, height=None):
     for part in rows:
         for k, group in enumerate(out):
             group.append([w for w in part if sum(1 for c in cuts if w[0] >= c) == k])
-    return [[part for part in group if part] for group in out]
+    out = [group for group in ([part for part in group if part] for group in out) if group]
+    return out if len(out) > 1 else [rows]
 
 
 def columns(lines, grid, third=None, margin=40, above=None, left=None, split=None, lead=None, right=None, strip=None):

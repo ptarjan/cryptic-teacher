@@ -7,6 +7,8 @@ Rule (any paper, no year gate): a clue holding two or more runs of three words o
 word of four letters or more), or a clue number after a line-end hyphen ("argy- 14R argument"), is a neighbouring column's line laid in it:
 blank when read, a fault in a held file (faults(), so keep_held_clues and mend_held take the reread's clue or blank it), and no clue the held
 file has when improves() asks that nothing go blank.
+SUB_NUMBERED (columns(), 12-09): a window of narrow print sub-columns is cut at its clue-number clusters before merge_rows, so the reread lays
+the clean clues; HALVES_DROPPED lets drops_orphans/neighbour_words_dropped take out the halves of a word another clue holds whole ("war-" / "ren").
 Due: a row read before the cutoff, one of whose verdicts is a puzzle in tools/data/spliced_pieces_puzzles.json (the 20 hyphen-glue puzzles
 of the 12-08 list and times-940; the full filed-corpus census was not finished); no specific fix due."""
 import json
@@ -15,7 +17,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "page whose held clues hold a neighbouring column's words in pieces or after a line-end hyphen, read again so the clean clue replaces them, for every paper"
-REREAD = "2026-12-08T18:27:00+00:00"
+REREAD = "2026-12-31T23:59:00+00:00"  # placeholder land_batch.sh stamps with the push time: the rows read under the old reader come round again
 PUZZLES = Path(__file__).resolve().parent.parent / "data" / "spliced_pieces_puzzles.json"
 
 
