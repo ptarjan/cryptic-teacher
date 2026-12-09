@@ -15,8 +15,48 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published",
-  "previousOrigin": "model"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
+  "printed": {
+   "1-across": "PEBBLEMILL",
+   "1-down": "PRIMP",
+   "2-down": "BESHREWED",
+   "3-down": "LORDSSPIRITUAL",
+   "4-down": "MORONIC",
+   "5-down": "LOOKSUP",
+   "6-across": "ADAM",
+   "7-down": "DYING",
+   "8-down": "MANFRIDAY",
+   "9-down": "AIRCONDITIONED",
+   "10-across": "INSURER",
+   "11-across": "OPINION",
+   "12-across": "PARTSONGS",
+   "13-across": "CIGAR",
+   "14-across": "SEWUP",
+   "14-down": "SAUCEBOAT",
+   "15-across": "CAPINHAND",
+   "16-down": "APPLICANT",
+   "17-across": "UNDERDONE",
+   "18-down": "OUTTRAY",
+   "19-down": "EASEFUL",
+   "20-across": "IMPLY",
+   "21-across": "ELIOT",
+   "22-down": "INEPT",
+   "23-across": "TESTIFIED",
+   "25-across": "OPENAIR",
+   "26-across": "FONDANT",
+   "27-across": "TOTE",
+   "28-across": "MYOLDDUTCH"
+  },
+  "looked": {
+   "24-down": {
+    "answer": "DITCH",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
  "annotatedBy": [
   "claude-opus-5-5"
@@ -1365,7 +1405,7 @@
     "text": "Declared for trial if that's the Board's conclusion",
     "enumeration": "9"
    },
-   "solution": "TESTIFIES",
+   "solution": "TESTIFIED",
    "annotation": {
     "definitions": [
      {
@@ -1380,18 +1420,17 @@
        "words": "trial",
        "at": 13,
        "gives": "TEST",
-       "note": "a test is a trial"
+       "note": "a trial is a test"
       },
       {
        "words": "if",
-       "at": 19,
-       "gives": "IF"
+       "at": 19
       },
       {
        "words": "that's",
        "at": 22,
        "gives": "IE",
-       "note": "i.e. stands for id est, that is"
+       "note": "'that is' is written i.e., short for the Latin id est"
       },
       {
        "op": "last",
@@ -1399,26 +1438,28 @@
         {
          "text": "conclusion",
          "at": 41,
-         "note": "conclusion picks the closing letter of the word Board's"
+         "note": "a conclusion is the end of something, so only a closing letter is wanted"
         }
        ],
        "parts": [
         {
          "words": "Board's",
-         "at": 33
+         "at": 33,
+         "gives": "BOARD",
+         "note": "the possessive ending is dropped, leaving the plain word to pick from"
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "Gave evidence in court, assuming the board decides it that way.",
-     "walkthrough": "IE (that is) supplies 'that's'; the last letter of Board's is S.",
-     "definitionFit": "To testify is to state something solemnly, especially in court."
+     "surface": "A board has made its decision and somebody is announced as being sent for trial.",
+     "walkthrough": "'For trial' suggests a person sent to court, but 'trial' is simply a word to build with. 'Conclusion' takes the D that ends 'Board'.",
+     "definitionFit": "A witness who gave evidence under oath stated it solemnly, so the two past-tense verbs match."
     },
     "features": {
      "aptDefinition": false,
-     "misdirectedWord": "trial"
+     "misdirectedWord": "conclusion"
     }
    }
   },
@@ -1434,6 +1475,34 @@
     "text": "The last resort for diehards?",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "DITCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The last resort for diehards?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The last resort for diehards?",
+       "at": 0,
+       "note": "people who refuse to give up are said to 'die in the last' one of these, a trench to be defended to the end"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Last' and 'die' both point to the saying about dying in the last ditch, which means resisting to the very end.",
+     "definitionFit": "Diehards fight on until driven back to their final defensive trench, hence 'a last-ditch attempt'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "resort"
+    }
    }
   },
   {
