@@ -89,7 +89,7 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   <div class="header-controls">
     <button id="btn-picker" class="ghost" title="Choose a puzzle">Puzzles<span class="caret"> ▾</span></button>
     <button id="btn-stats" class="ghost" title="Your solving stats, rank and milestones">Stats<span class="caret"> ▾</span></button>
-    <button id="btn-sync" class="ghost" title="Use your progress on another device">Sync<span class="caret"> ▾</span></button>
+    <button id="btn-sync" class="ghost" title="Back up your progress or use it on another device">Sync<span class="caret"> ▾</span></button>
     <button id="btn-notify" class="ghost" title="Get a notification when a new puzzle is ready">Notify<span class="caret"> ▾</span></button>
     <button id="btn-feedback" class="ghost" title="Report a problem or suggest an idea">Feedback<span class="caret"> ▾</span></button>
     <a class="ghost" href="https://cryptic.paultarjan.com/learn/" aria-label="How cryptic clues work" title="How cryptic clues work">Learn</a>
@@ -104,9 +104,9 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     <button class="ghost small" id="btn-sync-close" aria-label="Close">✕</button>
   </div>
   <div id="sync-off">
-    <p class="muted small-note">Your progress is saved in this browser only. To carry on
-       on another device, make a code here, then scan or type it on that device. If the other
-       device already has a code, enter that code above instead of making a new one.</p>
+    <p class="muted small-note">Your progress is saved in this browser only, so clearing the
+       browser’s data erases it. Make a code to keep a copy online: the code brings your progress
+       back here, or opens it on another device. If another device already has a code, enter that code above instead of making a new one.</p>
     <p><button id="sync-start" class="tool">Make a new code</button></p>
   </div>
   <div id="sync-on" class="hidden">
@@ -117,6 +117,10 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     <p class="muted small-note">Or type the code on the other device: open Sync there, enter it and press “Use this code”.</p>
     <p class="sync-code-row"><span class="sync-code" id="sync-code">—</span><button
        id="sync-copy" class="ghost small" title="Copy the code">Copy</button></p>
+    <p class="muted small-note"><strong>Keep a copy of this code</strong>, in your notes or an email
+       to yourself. If this browser’s data is ever cleared, entering the code here brings your
+       progress back. Lost the code? Any device still syncing shows it in this panel. The online
+       copy is kept for a year after your progress last changed.</p>
     <p class="muted small-note">Anyone with this code can see and change your progress. That is
        all it unlocks: it holds crossword letters and nothing personal. Syncing combines the letters
        from every device, so filling in squares on one never erases squares filled on another.</p>
@@ -130,7 +134,7 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     <p class="muted small-note" id="sync-join-label">Already have a code from another device?</p>
     <p><input id="sync-join-code" type="text" autocomplete="off" spellcheck="false"
               autocapitalize="characters" maxlength="9" placeholder="ABCD2345"
-              aria-label="Sync code from your other device">
+              aria-label="Your sync code">
        <button id="sync-join" class="tool">Use this code</button>
        <button id="sync-scan" class="tool">Scan a QR code</button></p>
     <!-- The camera opens inside the panel, not over the page: it is one step of

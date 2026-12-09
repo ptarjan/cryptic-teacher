@@ -342,7 +342,7 @@
     const clip = typeof navigator !== "undefined" && navigator.clipboard;
     if (!clip) { syncNote("Press and hold the code to copy it."); return; }
     clip.writeText(code).then(
-      () => syncNote("Code copied — type or paste it on the other device."),
+      () => syncNote("Code copied — paste it on the other device, or somewhere safe as a backup."),
       () => syncNote("Press and hold the code to copy it.")
     );
   }
@@ -540,7 +540,7 @@
     // pressing it does to a device that already has one.
     $("sync-join-label").textContent = code
       ? "Want this device on another device’s code instead? Enter it here. It replaces this code, and the progress on both is combined."
-      : "Already syncing on another device? Enter its code here.";
+      : "Already have a code, from another device or saved earlier? Enter it here to get your progress back.";
     syncNote(code ? "" : "Not syncing — progress is saved on this device only.");
   }
 
