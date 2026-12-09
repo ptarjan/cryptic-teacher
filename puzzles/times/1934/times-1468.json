@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-06",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "ABBE",
    "3-across": "SHIPWRIGHT",
@@ -50,8 +50,18 @@
    "28-across": "ERLKING",
    "29-across": "WATERGLASS",
    "30-across": "BENT"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "BOWDLER",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +75,32 @@
     "text": "Priest",
     "enumeration": "4"
    },
-   "solution": "ABBE"
+   "solution": "ABBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Priest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Priest",
+       "at": 0,
+       "note": "a plain one-word definition: think of the French title for a clergyman"
+      }
+     ]
+    },
+    "spelling": "ABBÉ",
+    "explanation": {
+     "definitionFit": "It is the French courtesy title for a member of the clergy, borrowed into English."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -79,7 +114,41 @@
     "text": "Churchmen go over a place famed in literature",
     "enumeration": "10"
    },
-   "solution": "ABBOTSFORD"
+   "solution": "ABBOTSFORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a place famed in literature",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Churchmen",
+       "at": 0,
+       "gives": "ABBOTS",
+       "note": "heads of monasteries are abbots"
+      },
+      {
+       "words": "go over",
+       "at": 10,
+       "gives": "FORD",
+       "note": "to go over a river on foot is to ford it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Clergymen are touring, or perhaps discussing, some celebrated literary spot.",
+     "walkthrough": "'Go over' is crossing a river by wading. The place is Sir Walter Scott's house in the Scottish Borders.",
+     "definitionFit": "Sir Walter Scott built this house by the Tweed and wrote many of his novels there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 2,
@@ -92,6 +161,34 @@
    "clue": {
     "text": "This literary meddler is nearly all hat",
     "enumeration": "7"
+   },
+   "solution": "BOWDLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This literary meddler is nearly all hat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This literary meddler is nearly all hat",
+       "at": 0,
+       "note": "an editor who cut the rude parts from Shakespeare; all but one letter of the surname spells a kind of hard round hat"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The editor's surname is BOWLER, the hard felt hat, with one further letter, D, so it is 'nearly all' hat.",
+     "definitionFit": "Thomas, who published the expurgated Family Shakespeare in 1818, was a notorious tamperer with texts."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hat"
+    }
    }
   },
   {
@@ -106,7 +203,34 @@
     "text": "He's responsible for many successful flotations",
     "enumeration": "10"
    },
-   "solution": "SHIPWRIGHT"
+   "solution": "SHIPWRIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's responsible for many successful flotations",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He's responsible for many successful flotations",
+       "at": 0,
+       "note": "flotations suggest companies launched on the stock market, but here something is literally set afloat by the person who built it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Flotations' sounds like share issues in the City, London's financial district; take it as launching vessels on water.",
+     "definitionFit": "The builder of a vessel is the one to thank when it is launched and stays afloat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flotations"
+    }
+   }
   },
   {
    "number": 4,
@@ -126,7 +250,36 @@
      }
     ]
    },
-   "solution": "HOGSBACK"
+   "solution": "HOGSBACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Surrey",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "reverse",
+     "reading": "HOGS + BACK",
+     "parts": [
+      {
+       "words": "Goh",
+       "at": 0,
+       "note": "these letters are a pig turned round, and the place name read as an instruction would describe that"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody or something with the odd name of Goh is to be found in an English county.",
+     "walkthrough": "'Goh' is HOG written backwards. Surrey is a county south-west of London, and the place is a long chalk ridge there.",
+     "definitionFit": "This is the long chalk ridge between Guildford and Farnham, a landmark of that English county."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Goh"
+    }
+   }
   },
   {
    "number": 5,
@@ -140,7 +293,33 @@
     "text": "With these things may be 30",
     "enumeration": "6"
    },
-   "solution": "PLIERS"
+   "solution": "PLIERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With these things may be 30",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "With these things may be 30",
+       "at": 0,
+       "note": "the number points to the solution at 30 across: name the tool that can do that to a piece of wire"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'30' looks like a quantity but is the entry at 30 across, read as a past participle: what is done to wire with a hand tool.",
+     "definitionFit": "This gripping hand tool is used to put a curve or angle in wire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "30"
+    }
+   }
   },
   {
    "number": 6,
@@ -154,7 +333,29 @@
     "text": "I'm cleared\" (anag.)",
     "enumeration": "9"
    },
-   "solution": "RECLAIMED"
+   "solution": "RECLAIMED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 14,
+       "note": "the printed abbreviation for anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I'm cleared",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -168,7 +369,11 @@
     "text": "This affliction may a place famed in prevent one chewing literature part of it",
     "enumeration": "7"
    },
-   "solution": "GUMBOIL"
+   "solution": "GUMBOIL",
+   "annotationWithheld": {
+    "why": "Held as 'This affliction may a place famed in prevent one chewing literature part of it': 'a place famed in' and 'literature' are stray words run in from 1-down; no scan crop.",
+    "clue": "This affliction may a place famed in prevent one chewing literature part of it"
+   }
   },
   {
    "number": 8,
@@ -182,7 +387,30 @@
     "text": "A job people hate to be taken to",
     "enumeration": "4"
    },
-   "solution": "TASK"
+   "solution": "TASK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A job",
+      "at": 0,
+      "meaning": "a piece of work to be done"
+     },
+     {
+      "text": "people hate to be taken to",
+      "at": 6,
+      "meaning": "completes the idiom 'taken to ...', meaning scolded or called to account"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half is an idiom with its last word missing: being taken to it means being reprimanded.",
+     "definitionFit": "It is a piece of work, and the idiom for being reprimanded has someone taken to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "taken"
+    }
+   }
   },
   {
    "number": 9,
@@ -196,7 +424,46 @@
     "text": "I make what is merely distorted tough",
     "enumeration": "4"
    },
-   "solution": "WIRY"
+   "solution": "WIRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tough",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "make what is merely",
+       "at": 2,
+       "note": "what is merely one thing becomes more once a further letter is put into it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "distorted",
+       "at": 22,
+       "gives": "WRY",
+       "note": "something twisted or distorted is wry"
+      },
+      {
+       "words": "I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone boasts of turning things that are only twisted into things that are hard.",
+     "walkthrough": "The speaker is the letter I: 'make what is merely' says that its arrival inside WRY turns distorted into tough.",
+     "definitionFit": "A lean but strong and sinewy person is hardy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "I"
+    }
+   }
   },
   {
    "number": 10,
@@ -210,7 +477,34 @@
     "text": "Such an attack may break without being broken",
     "enumeration": "7"
    },
-   "solution": "BOWLING"
+   "solution": "BOWLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such an attack may break without being broken",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such an attack may break without being broken",
+       "at": 0,
+       "note": "in cricket the attack is the side trying to get batsmen out, and a ball breaks when it turns sideways off the pitch"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The battle is a game of cricket: a delivery that changes direction on bouncing is said to 'break', as in an off-break or leg-break.",
+     "definitionFit": "A cricket team's attack consists of those who deliver the ball, and their spinners make it break off the pitch."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "break"
+    }
+   }
   },
   {
    "number": 11,
@@ -224,7 +518,39 @@
     "text": "Sources of livelihood found in certain comestibles",
     "enumeration": "7"
    },
-   "solution": "INCOMES"
+   "solution": "INCOMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sources of livelihood",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 22,
+       "note": "something found in a place is contained there, so look within the neighbouring letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "certain comestibles",
+       "at": 31
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people make their living out of particular foods.",
+     "definitionFit": "The money people earn or receive is what they live on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "certain"
+    }
+   }
   },
   {
    "number": 12,
@@ -238,7 +564,33 @@
     "text": "Dramatically associated with Bloomsbury",
     "enumeration": "5"
    },
-   "solution": "TILLY"
+   "solution": "TILLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dramatically associated with Bloomsbury",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dramatically associated with Bloomsbury",
+       "at": 0,
+       "note": "dramatically means in the theatre: a comedy by Ian Hay names its heroine as being of this London district"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Dramatically' looks like an adverb of degree but means 'on the stage'. Bloomsbury is a district of London, named in the title of Ian Hay's 1919 play.",
+     "definitionFit": "Ian Hay's comedy, first staged in 1919, is called after this heroine 'of Bloomsbury'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dramatically"
+    }
+   }
   },
   {
    "number": 13,
@@ -252,7 +604,11 @@
     "text": "A great mob for",
     "enumeration": "8"
    },
-   "solution": "BERGAMOT"
+   "solution": "BERGAMOT",
+   "annotationWithheld": {
+    "why": "Held as 'A great mob for': the anagram fodder GREAT MOB is there, but the clue is cut short after 'for' and the definition is missing; no scan crop.",
+    "clue": "A great mob for"
+   }
   },
   {
    "number": 14,
@@ -266,7 +622,11 @@
     "text": "It may turn the scale anag",
     "enumeration": "10"
    },
-   "solution": "MAKEWEIGHT"
+   "solution": "MAKEWEIGHT",
+   "annotationWithheld": {
+    "why": "Held as 'It may turn the scale anag': 'anag' is a stray run in from the '(anag.)' of 6-down; no scan crop.",
+    "clue": "It may turn the scale anag"
+   }
   },
   {
    "number": 15,
@@ -280,7 +640,34 @@
     "text": "It offers a timely grip",
     "enumeration": "8"
    },
-   "solution": "FORELOCK"
+   "solution": "FORELOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It offers a timely grip",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It offers a timely grip",
+       "at": 0,
+       "note": "recalls the proverb about seizing Time, pictured as a bald old man with hair only at the front"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The proverb advises taking Time by this part of the hair, so the grip is 'timely' in being a hold on Father Time himself.",
+     "definitionFit": "The proverb says to seize Time by the hair over the brow, which is thus a handle on Time."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "timely"
+    }
+   }
   },
   {
    "number": 16,
@@ -294,7 +681,33 @@
     "text": "In the poem he got off with the bride",
     "enumeration": "9"
    },
-   "solution": "LOCHINVAR"
+   "solution": "LOCHINVAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In the poem he got off with the bride",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In the poem he got off with the bride",
+       "at": 0,
+       "note": "the poem is in Scott's Marmion: a young knight out of the west rides away with another man's bride"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Got off with' hints at a flirtation, but in Walter Scott's ballad he swings the lady on to his horse and gallops off.",
+     "definitionFit": "Scott's young knight carries fair Ellen away from her own wedding feast on horseback."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "off"
+    }
+   }
   },
   {
    "number": 17,
@@ -308,7 +721,31 @@
     "text": "Miss Sedley",
     "enumeration": "6"
    },
-   "solution": "AMELIA"
+   "solution": "AMELIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Miss Sedley",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Miss Sedley",
+       "at": 0,
+       "note": "a surname from Thackeray's novel Vanity Fair: give the first name of Becky Sharp's school friend"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "She is the gentle heroine of Thackeray's Vanity Fair, friend of Becky Sharp."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -322,7 +759,11 @@
     "text": "Comes to grief with thing in",
     "enumeration": "8"
    },
-   "solution": "FOUNDERS"
+   "solution": "FOUNDERS",
+   "annotationWithheld": {
+    "why": "Held as 'Comes to grief with thing in': 'with thing in' is stray or garbled text from another column, with no job toward the answer; no scan crop.",
+    "clue": "Comes to grief with thing in"
+   }
   },
   {
    "number": 19,
@@ -336,7 +777,34 @@
     "text": "21 no more",
     "enumeration": "6"
    },
-   "solution": "RELICT"
+   "solution": "RELICT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "21 no more",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "21 no more",
+       "at": 0,
+       "note": "the number points to the solution at 21 across: a woman who has stopped being that because of a death"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'21' looks like an age that has passed, but it is the entry at 21 across; the word wanted is an old one for a widow.",
+     "definitionFit": "This is an archaic word for a widow, who has ceased to be a married woman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "21"
+    }
+   }
   },
   {
    "number": 20,
@@ -350,7 +818,38 @@
     "text": "It sounds a crooked young sheep",
     "enumeration": "7"
    },
-   "solution": "LAMBENT"
+   "solution": "LAMBENT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "LAMBENT",
+     "indicators": [
+      {
+       "text": "It sounds",
+       "at": 0,
+       "note": "what matters is how the words come to the ear, not how they are spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a crooked young sheep",
+       "at": 10,
+       "gives": "LAMBBENT",
+       "note": "a young sheep is a lamb, and a crooked one is bent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A noise suggests a misshapen or dishonest lamb.",
+     "walkthrough": "There is no definition: 'It sounds' says that the answer, a word for flickering softly, is heard as 'lamb bent'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "crooked"
+    }
+   }
   },
   {
    "number": 21,
@@ -364,7 +863,34 @@
     "text": "Not the possession of a single solver",
     "enumeration": "8"
    },
-   "solution": "GOODWIFE"
+   "solution": "GOODWIFE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the possession of a single solver",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the possession of a single solver",
+       "at": 0,
+       "note": "single here means unmarried, so think what a bachelor doing the crossword does not have"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Not a single' seems to mean none at all; instead the 'single solver' is a bachelor, who by definition lacks a spouse.",
+     "definitionFit": "A bachelor has no spouse, and this is an old term for the mistress of a household."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "single"
+    }
+   }
   },
   {
    "number": 22,
@@ -378,7 +904,11 @@
     "text": "Billat concert pitch offwith the bride",
     "enumeration": "7"
    },
-   "solution": "INVOICE"
+   "solution": "INVOICE",
+   "annotationWithheld": {
+    "why": "Held as 'Billat concert pitch offwith the bride': 'off with the bride' is stray text run in from 16-down; no scan crop.",
+    "clue": "Billat concert pitch offwith the bride"
+   }
   },
   {
    "number": 23,
@@ -392,7 +922,56 @@
     "text": "Omit nearly everything in the Prayer-book",
     "enumeration": "6"
    },
-   "solution": "MISSAL"
+   "solution": "MISSAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the Prayer-book",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Omit",
+       "at": 0,
+       "gives": "MISS",
+       "note": "to omit or leave out is to miss"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "nearly",
+         "at": 5,
+         "note": "nearly means not quite complete, so the final letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "everything",
+         "at": 12,
+         "gives": "ALL",
+         "note": "everything is all"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone advises skipping most of the church service.",
+     "walkthrough": "'nearly' takes the last letter off ALL, leaving AL.",
+     "definitionFit": "A Roman Catholic book containing the prayers and texts of the Mass."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Omit"
+    }
+   }
   },
   {
    "number": 24,
@@ -406,7 +985,31 @@
     "text": "By that sin, according to Wolsey, fell the angels",
     "enumeration": "8"
    },
-   "solution": "AMBITION"
+   "solution": "AMBITION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "By that sin, according to Wolsey, fell the angels",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "By that sin, according to Wolsey, fell the angels",
+       "at": 0,
+       "note": "a quotation from Shakespeare's Henry VIII: Cardinal Wolsey warns Cromwell to fling away this failing"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In Shakespeare's Henry VIII the fallen Wolsey tells Cromwell to fling away this craving for power, the angels' downfall."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -420,7 +1023,11 @@
     "text": "Formerly a rousing broken",
     "enumeration": "5"
    },
-   "solution": "LEVEE"
+   "solution": "LEVEE",
+   "annotationWithheld": {
+    "why": "Held as 'Formerly a rousing broken': 'broken' is a stray word run in from 10-across and the clue's own last word seems lost; no scan crop.",
+    "clue": "Formerly a rousing broken"
+   }
   },
   {
    "number": 25,
@@ -434,7 +1041,34 @@
     "text": "Preface to The Tempest?",
     "enumeration": "4"
    },
-   "solution": "LULL"
+   "solution": "LULL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Preface to The Tempest?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Preface to The Tempest?",
+       "at": 0,
+       "note": "not Shakespeare's play but any tempest: think of the calm spell that proverbially comes first"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The capitals suggest Shakespeare's play; ignore them, and think of what comes before a storm.",
+     "definitionFit": "The quiet spell proverbially comes before a storm."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Tempest"
+    }
+   }
   },
   {
    "number": 26,
@@ -448,7 +1082,42 @@
     "text": "Vessel for cattle, perhaps",
     "enumeration": "4"
    },
-   "solution": "SCOW"
+   "solution": "SCOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vessel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 19,
+       "note": "perhaps suggests one possibility among several, so the letters may stand in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cattle",
+       "at": 11,
+       "gives": "COWS",
+       "note": "female cattle are cows"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship or trough intended for livestock.",
+     "walkthrough": "'Perhaps' looks like a hedge on 'cattle' but signals the anagram of COWS, a synonym the solver must supply first.",
+     "definitionFit": "It is a flat-bottomed boat used for carrying freight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "perhaps"
+    }
+   }
   },
   {
    "number": 27,
@@ -462,7 +1131,28 @@
     "text": "Divides, yet holds together",
     "enumeration": "7"
    },
-   "solution": "CLEAVES"
+   "solution": "CLEAVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Divides",
+      "at": 0,
+      "meaning": "splits or cuts apart, as a butcher does with a heavy blade"
+     },
+     {
+      "text": "holds together",
+      "at": 13,
+      "meaning": "sticks fast or clings, the opposite sense of the same spelling"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "One verb with two opposite meanings, which is the contradiction that 'yet' points to.",
+     "definitionFit": "To split something apart is one sense of the verb; to adhere or cling is the other."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -476,7 +1166,11 @@
     "text": "This figure of German mythology sounds a noble bury",
     "enumeration": "7"
    },
-   "solution": "ERLKING"
+   "solution": "ERLKING",
+   "annotationWithheld": {
+    "why": "Held as 'This figure of German mythology sounds a noble bury': 'bury' is a stray run in from 12-across's 'Bloomsbury' and the word for KING is lost; no scan crop.",
+    "clue": "This figure of German mythology sounds a noble bury"
+   }
   },
   {
    "number": 29,
@@ -490,7 +1184,34 @@
     "text": "Connoisseurs value the egg preservative when it has a ford in the middle",
     "enumeration": "10"
    },
-   "solution": "WATERGLASS"
+   "solution": "WATERGLASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Connoisseurs value the egg preservative when it has a ford in the middle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Connoisseurs value the egg preservative when it has a ford in the middle",
+       "at": 0,
+       "note": "a solution once used for keeping eggs; put the word for a river crossing in its middle and it becomes collectable Irish crystal"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Eggs were once kept in a sodium silicate solution. Placing FORD in the middle of its name gives the crystal made in the Irish city of Waterford, which collectors prize.",
+     "definitionFit": "Sodium silicate solution, once used to keep eggs fresh, turns into the Irish crystal with FORD added."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ford"
+    }
+   }
   },
   {
    "number": 30,
@@ -504,7 +1225,31 @@
     "text": "Hamlet was fooled to the top of his",
     "enumeration": "4"
    },
-   "solution": "BENT"
+   "solution": "BENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hamlet was fooled to the top of his",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hamlet was fooled to the top of his",
+       "at": 0,
+       "note": "an unfinished quotation: supply the last word of Hamlet's complaint that they fool him to the top of it"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Shakespeare's prince complains 'They fool me to the top of my...', this word meaning inclination or limit of endurance."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
