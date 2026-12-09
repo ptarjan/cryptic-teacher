@@ -12,7 +12,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "page whose held clue carries the notice marker (a NUL, 'across the columns'), read again with the notice row cut whole"
-REREAD = "2026-11-19T23:59:00+00:00"  # placeholder land_batch.sh stamps with the push time
+REREAD = "2026-12-09T22:11:00+00:00"  # placeholder land_batch.sh stamps with the push time
 PUZZLES = Path(__file__).resolve().parent.parent / "data" / "marker_puzzles.json"
 
 
