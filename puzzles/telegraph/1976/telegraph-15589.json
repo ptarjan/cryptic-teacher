@@ -15,8 +15,70 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 64 crossings, 0 conflicts, 1-across, 22-across left blank (its definition is mid-clue)",
+  "partial": [
+   "1-across",
+   "22-across"
+  ],
+  "looked": {
+   "2-down": {
+    "answer": "YIELDED",
+    "sure": 96,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "STREAKING",
+    "sure": 96,
+    "flag": false
+   },
+   "5-across": {
+    "answer": "SETSOFF",
+    "sure": 92,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "OCARINA",
+    "sure": 97,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "TIREDEYES",
+    "sure": 96,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "PIERS",
+    "sure": 95,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "EROTICA",
+    "sure": 95,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "BADLYDONE",
+    "sure": 95,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "BEEFY",
+    "sure": 88,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "SCENERY",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +91,10 @@
    "clue": {
     "text": "Nonsensical terms set her back!",
     "enumeration": "7"
+   },
+   "annotationWithheld": {
+    "why": "'Nonsensical terms set her back!': SILLY + HP reversed gives PHYLLIS, but the only defining word is 'her', which sits mid-clue inside the split indicator 'set ... back', so no end of the clue defines the answer.",
+    "clue": "Nonsensical terms set her back!"
    }
   },
   {
@@ -42,6 +108,59 @@
    "clue": {
     "text": "One who does much good in undefiled grazing land",
     "enumeration": "7"
+   },
+   "solution": "PASTURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "grazing land",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in puts one part inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "undefiled",
+       "at": 26,
+       "gives": "PURE",
+       "note": "undefiled means pure"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "One",
+         "at": 0,
+         "gives": "A",
+         "note": "one is A, as in 'a pound' for 'one pound'"
+        },
+        {
+         "words": "who does much good",
+         "at": 4,
+         "gives": "ST",
+         "note": "a saint, ST, is someone who does much good"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A benefactor lives amid unspoilt meadows.",
+     "walkthrough": "'Undefiled' seems to describe the land, but it is the container: 'in' puts A and ST inside PURE.",
+     "definitionFit": "A grassy field where cattle or sheep feed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "One"
+    }
    }
   },
   {
@@ -55,6 +174,29 @@
    "clue": {
     "text": "Produced admitted superiority?",
     "enumeration": "7"
+   },
+   "solution": "YIELDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Produced",
+      "at": 0,
+      "meaning": "gave as a crop or a return"
+     },
+     {
+      "text": "admitted superiority?",
+      "at": 9,
+      "meaning": "gave way to a stronger opponent"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two words 'produced' and 'admitted' look like parts of one statement; each belongs to its own meaning.",
+     "definitionFit": "A field that gave a crop did this, and so did a loser who gave way, conceding the other was better."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Produced"
+    }
    }
   },
   {
@@ -68,6 +210,41 @@
    "clue": {
     "text": "A piece of chocolate roll? Not now, thanks!",
     "enumeration": "5"
+   },
+   "solution": "LATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not now, thanks!",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "A piece of",
+       "at": 0,
+       "note": "only a piece is wanted, so a run of letters is cut from the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "chocolate roll",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone offered a slice of cake politely puts it off.",
+     "walkthrough": "'A piece of' says to cut the answer from the words that follow, across the gap between them.",
+     "definitionFit": "A polite refusal that postpones: at some future time instead."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "piece"
+    }
    }
   },
   {
@@ -81,6 +258,34 @@
    "clue": {
     "text": "Moving with indecent haste to attract attention?",
     "enumeration": "9"
+   },
+   "solution": "STREAKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Moving with indecent haste to attract attention?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Moving with indecent haste to attract attention?",
+       "at": 0,
+       "note": "'indecent haste' usually means unseemly hurry; here the hurrying person really is indecent, wearing nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Indecent haste' is a stock phrase for unseemly hurry. Take 'indecent' literally: the runner, a craze of the 1970s, has no clothes on.",
+     "definitionFit": "Running naked through a public place is a fast and indecent way to be noticed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "indecent"
+    }
    }
   },
   {
@@ -100,6 +305,29 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SETSOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mounts, perhaps",
+      "at": 0,
+      "meaning": "a mount shows a picture or gem to advantage"
+     },
+     {
+      "text": "starts on a journey",
+      "at": 21,
+      "meaning": "gets under way, as a traveller does"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Mounts' suggests climbing on a horse, so both halves seem to describe one rider; the first is about displaying a picture or jewel.",
+     "definitionFit": "A mount enhances what it frames by showing it to advantage, and a traveller who departs does the same two words."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mounts"
+    }
    }
   },
   {
@@ -113,6 +341,53 @@
    "clue": {
     "text": "Savoury Greek character in dismal garb",
     "enumeration": "5"
+   },
+   "solution": "SAPID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Savoury",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "in puts one part inside another"
+      },
+      {
+       "text": "garb",
+       "at": 34,
+       "note": "garb is clothing, so one part is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dismal",
+       "at": 27,
+       "gives": "SAD",
+       "note": "dismal means sad"
+      },
+      {
+       "words": "Greek character",
+       "at": 8,
+       "gives": "PI",
+       "note": "pi is a letter of the Greek alphabet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A likeable person from Athens is wearing gloomy clothes.",
+     "walkthrough": "'Character' is a letter, not a person. 'In' and 'garb' dress PI in SAD.",
+     "definitionFit": "An uncommon adjective for food that has a pleasant, strong flavour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "character"
+    }
    }
   },
   {
@@ -132,6 +407,48 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TEARINGUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rushing towards",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 33,
+       "note": "after tells you which part comes second"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a light meal",
+       "at": 39,
+       "gives": "TEA",
+       "note": "tea is a light afternoon meal in Britain"
+      },
+      {
+       "words": "telephone maybe",
+       "at": 16,
+       "gives": "RINGUP",
+       "note": "to telephone is to ring up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finishes a snack and runs to make a call.",
+     "walkthrough": "'Towards' belongs to the definition. 'Telephone' is a verb, and 'after' puts it behind the meal.",
+     "definitionFit": "To tear is to go at great speed, and a person who tears up to you is dashing to reach you."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "telephone"
+    }
    }
   },
   {
@@ -145,6 +462,30 @@
    "clue": {
     "text": "Italian gosling on which a youngster may make notes",
     "enumeration": "7"
+   },
+   "solution": "OCARINA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Italian gosling",
+      "at": 0,
+      "meaning": "in Italian dialect the word means a little goose"
+     },
+     {
+      "text": "on which a youngster may make notes",
+      "at": 16,
+      "meaning": "the notes are musical, played on a small wind instrument"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Make notes' suggests a notepad, but these notes are music. The instrument's goose-like shape gave it its Italian name.",
+     "definitionFit": "The egg-shaped wind instrument, popular with children, has a name that is Italian for 'little goose'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "notes"
+    }
    }
   },
   {
@@ -158,6 +499,40 @@
    "clue": {
     "text": "I feel so out of place in this Tuscan hill community",
     "enumeration": "7"
+   },
+   "solution": "FIESOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this Tuscan hill community",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out of place",
+       "at": 10,
+       "note": "things out of place are not in their proper order, so letters are moved about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I feel so",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor does not fit in among the villagers of an Italian hill town.",
+     "walkthrough": "'Out of place' seems to describe an awkward visitor, but it rearranges I FEEL SO.",
+     "definitionFit": "An old hilltop town in Tuscany overlooking Florence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "place"
+    }
    }
   },
   {
@@ -171,6 +546,57 @@
    "clue": {
     "text": "A training habit we shed tears about",
     "enumeration": "7"
+   },
+   "solution": "SWEATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A training habit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 31,
+       "note": "about means surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "shed",
+         "at": 20,
+         "note": "shed means scattered or let fall, so letters are thrown into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tears",
+         "at": 25
+        }
+       ]
+      },
+      {
+       "words": "we",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Our gruelling exercise routine reduces us to weeping.",
+     "walkthrough": "'Habit' is clothing, not routine. 'Shed' rearranges TEARS to SATER, which goes 'about' WE.",
+     "definitionFit": "A habit can be a garment, and this knitted one is worn by athletes while they exercise."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "habit"
+    }
    }
   },
   {
@@ -184,6 +610,44 @@
    "clue": {
     "text": "At being put in place try for conciliation",
     "enumeration": "7"
+   },
+   "solution": "PLACATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "try for conciliation",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "being put in",
+       "at": 3,
+       "note": "something put in is inserted, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "place",
+       "at": 16
+      },
+      {
+       "words": "At",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone installed in a post should attempt to make peace.",
+     "walkthrough": "'Being put in' inserts a word, and 'place' is itself the container, not the spot where anything stands.",
+     "definitionFit": "To seek peace with an angry person is to soothe and pacify them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "place"
+    }
    }
   },
   {
@@ -197,6 +661,40 @@
    "clue": {
     "text": "Inferior workman of surreptitious character?",
     "enumeration": "9"
+   },
+   "solution": "UNDERHAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of surreptitious character?",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Inferior",
+       "at": 0,
+       "gives": "UNDER",
+       "note": "inferior means lower in rank, under"
+      },
+      {
+       "words": "workman",
+       "at": 9,
+       "gives": "HAND",
+       "note": "a hand is a manual worker, as in farm hand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poor-quality labourer who behaves in a sneaky way.",
+     "definitionFit": "Something sly and secretive, done on the quiet, is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Inferior"
+    }
    }
   },
   {
@@ -210,6 +708,57 @@
    "clue": {
     "text": "I travel round Ulster for Mr Jones, the architect",
     "enumeration": "5"
+   },
+   "solution": "INIGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mr Jones, the architect",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 9,
+       "note": "round means surrounding, so one part encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "I",
+         "at": 0
+        },
+        {
+         "words": "travel",
+         "at": 2,
+         "gives": "GO",
+         "note": "to travel is to go"
+        }
+       ]
+      },
+      {
+       "words": "Ulster",
+       "at": 15,
+       "gives": "NI",
+       "note": "Ulster is loosely used for Northern Ireland, NI"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tours the north of Ireland on behalf of a building designer.",
+     "walkthrough": "'Round' wraps I GO about NI. Ulster is an old province often used as a name for Northern Ireland.",
+     "definitionFit": "The first name of the 17th-century English designer of the Banqueting House in London."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -223,6 +772,49 @@
    "clue": {
     "text": "Present part of 10 down",
     "enumeration": "5"
+   },
+   "solution": "ENDOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Present",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "part of",
+       "at": 8,
+       "note": "only a part is wanted, so letters at the outside are left off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "10 down",
+       "at": 16,
+       "gives": "TENDOWN",
+       "note": "the number has to be written out as a word: TEN DOWN"
+      },
+      {
+       "gives": "T"
+      },
+      {
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It refers the solver to a piece of another answer in the grid.",
+     "walkthrough": "'10 down' looks like a cross-reference, but the grid has no such entry: write the number as a word and 'part of' it is the answer.",
+     "definitionFit": "To present someone with a gift or quality is to bestow it on them, the verb stressed on its second syllable."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "10"
+    }
    }
   },
   {
@@ -242,6 +834,58 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WHITEROSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "favoured by 26",
+      "at": 45,
+      "note": "the number stands for the answer at 26 across; this is what that group favoured"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "are about",
+       "at": 3,
+       "note": "about means surrounding, so one part goes round the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "We",
+       "at": 0
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "to strike",
+         "at": 13,
+         "gives": "HIT",
+         "note": "to strike is to hit"
+        },
+        {
+         "words": "the Piccadilly figure",
+         "at": 23,
+         "gives": "EROS",
+         "note": "the winged statue at Piccadilly Circus in London is known as Eros"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group plans to hit a London statue that somebody likes.",
+     "walkthrough": "'About to' suggests the near future, but 'are about' puts WE round HIT and EROS, the statue in London's Piccadilly Circus.",
+     "definitionFit": "The flower was the badge of the House of York, so its supporters favoured it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -255,6 +899,40 @@
    "clue": {
     "text": "Make up as a whole from the giant tree",
     "enumeration": "9"
+   },
+   "solution": "INTEGRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make up as a whole",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 19,
+       "note": "from says the answer is made out of these letters, taken as raw material"
+      }
+     ],
+     "parts": [
+      {
+       "words": "giant tree",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone builds a complete object out of one enormous trunk.",
+     "walkthrough": "'From' is all that signals the anagram of GIANT TREE: the result is made out of those letters.",
+     "definitionFit": "Combining parts into one complete unit is making a whole of them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tree"
+    }
    }
   },
   {
@@ -274,6 +952,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TIREDEYES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Overworked pupils?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Overworked pupils?",
+       "at": 0,
+       "note": "these pupils are not at school: they are the ones you see with"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Pupils' suggests schoolchildren with too much homework. They are the dark centres you look through.",
+     "definitionFit": "Strain from too much looking wearies the organs that contain the pupils."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pupils"
+    }
    }
   },
   {
@@ -287,6 +993,49 @@
    "clue": {
     "text": "Studious reader's circle is in the dishy category",
     "enumeration": "9"
+   },
+   "solution": "PORRINGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the dishy category",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is in",
+       "at": 25,
+       "note": "being in something means one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Studious reader's",
+       "at": 0,
+       "gives": "PORER",
+       "note": "someone who pores over books is a porer"
+      },
+      {
+       "words": "circle",
+       "at": 18,
+       "gives": "RING",
+       "note": "a circle is a ring"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bookworm's friends are all rather good-looking.",
+     "walkthrough": "'Dishy' is British slang for attractive, but here it means 'of dishes'. 'Is in' puts RING inside PORER.",
+     "definitionFit": "A small bowl for soup or porridge belongs among the dishes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dishy"
+    }
    }
   },
   {
@@ -300,6 +1049,42 @@
    "clue": {
     "text": "They are short of breath and inches but they fly",
     "enumeration": "7"
+   },
+   "solution": "PUFFINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "they fly",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "They are short of breath",
+       "at": 0,
+       "gives": "PUFF",
+       "note": "a puff is a short breath"
+      },
+      {
+       "words": "inches",
+       "at": 29,
+       "gives": "INS",
+       "note": "ins is the abbreviation of inches"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Small, wheezing people nevertheless manage to travel through the air.",
+     "walkthrough": "'Short of' suggests lacking breath and height. Instead the breath is a short one, and inches is shortened to INS.",
+     "definitionFit": "These colourful-beaked seabirds are able to take to the air."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "short"
+    }
    }
   },
   {
@@ -313,6 +1098,51 @@
    "clue": {
     "text": "Little king, asleep but disturbed, and the medical explanation, perhaps?",
     "enumeration": "7"
+   },
+   "solution": "RELAPSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the medical explanation, perhaps?",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Little king",
+       "at": 0,
+       "gives": "R",
+       "note": "R is short for rex, Latin for king; 'little' marks the abbreviation"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "but disturbed",
+         "at": 20,
+         "note": "disturbed means upset or stirred, so letters are out of their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "asleep",
+         "at": 13
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A child monarch sleeps badly, and the doctors are asked why.",
+     "walkthrough": "'Little' means abbreviated, so the king is R. 'Disturbed' turns ASLEEP into ELAPSE.",
+     "definitionFit": "A doctor may put a patient's worsening down to the illness coming back."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Little"
+    }
    }
   },
   {
@@ -326,6 +1156,29 @@
    "clue": {
     "text": "The boy under the bridge, maybe",
     "enumeration": "5"
+   },
+   "solution": "PIERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The boy",
+      "at": 0,
+      "meaning": "a male first name, as in the broadcaster Morgan"
+     },
+     {
+      "text": "under the bridge, maybe",
+      "at": 8,
+      "meaning": "the pillars that hold up a span"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The words read as one picture of a lad sheltering; split them after 'boy'.",
+     "definitionFit": "It is a man's name, and also the supports that stand below a bridge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "boy"
+    }
    }
   },
   {
@@ -339,6 +1192,34 @@
    "clue": {
     "text": "The blue books named after 14 's figure",
     "enumeration": "7"
+   },
+   "solution": "EROTICA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The blue books named after 14 's figure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The blue books named after 14 's figure",
+       "at": 0,
+       "note": "blue means sexually explicit, and the figure in 14 down's clue is the Greek god of love, whose name lies behind the word"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Blue books were official British reports; here 'blue' means rude. The figure is the Piccadilly statue in 14 down's clue.",
+     "definitionFit": "Sexually explicit literature takes its name from Eros, the Greek god of love."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blue"
+    }
    }
   },
   {
@@ -352,6 +1233,48 @@
    "clue": {
     "text": "Very small lethal weapon outwardly free from bitterness",
     "enumeration": "7"
+   },
+   "solution": "SWEETEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "free from bitterness",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outwardly",
+       "at": 25,
+       "note": "outwardly says one part is on the outside of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lethal weapon",
+       "at": 11,
+       "gives": "STEN",
+       "note": "a Sten is a British submachine gun"
+      },
+      {
+       "words": "Very small",
+       "at": 0,
+       "gives": "WEE",
+       "note": "wee means very small"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tiny deadly device shows no sign of resentment.",
+     "walkthrough": "'Free' is a verb. 'Outwardly' puts STEN, a British wartime gun, outside WEE.",
+     "definitionFit": "To free food or drink from its bitter taste, you add sugar or honey."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "free"
+    }
    }
   },
   {
@@ -365,6 +1288,10 @@
    "clue": {
     "text": "A self-deceptive arrangement",
     "enumeration": "5"
+   },
+   "annotationWithheld": {
+    "why": "'A self-deceptive arrangement': an anagram of A SELF gives FALSE, but the defining word 'deceptive' sits mid-clue between the fodder and its indicator 'arrangement', so no end of the clue defines the answer.",
+    "clue": "A self-deceptive arrangement"
    }
   },
   {
@@ -384,6 +1311,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BADLYDONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Botched",
+      "at": 0,
+      "meaning": "carried out in a bungling way"
+     },
+     {
+      "text": "verdict on one who has been cruelly swindled?",
+      "at": 8,
+      "meaning": "to do someone is slang for to cheat them, here in a nasty way"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Botched verdict' reads as a court's mistake, but the clue divides between those words. To be 'done' is British slang for being cheated.",
+     "definitionFit": "A bungled job was performed poorly, and a victim of fraud was 'done', cheated, in a nasty way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "verdict"
+    }
    }
   },
   {
@@ -397,6 +1348,34 @@
    "clue": {
     "text": "Bully?",
     "enumeration": "5"
+   },
+   "solution": "BEEFY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bully?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bully?",
+       "at": 0,
+       "note": "not a tormentor: take it as an adjective, 'like a bull', with a nod to the tinned meat called bully"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Bully' suggests a playground tormentor. Read it as bull-y, like a bull; bully is also tinned meat, a British army ration.",
+     "definitionFit": "Someone brawny resembles a bull, and bully is a tinned meat that comes from cattle."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bully"
+    }
    }
   },
   {
@@ -410,6 +1389,60 @@
    "clue": {
     "text": "Tales British sailors speak up about",
     "enumeration": "5"
+   },
+   "solution": "YARNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tales",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 31,
+       "note": "about means surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 28,
+         "note": "in a down clue, up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "speak",
+         "at": 22,
+         "gives": "SAY",
+         "note": "to speak is to say"
+        }
+       ]
+      },
+      {
+       "words": "British sailors",
+       "at": 6,
+       "gives": "RN",
+       "note": "RN is the Royal Navy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Seamen from the UK openly discuss certain stories.",
+     "walkthrough": "'Speak up' means talk louder, but 'up' turns SAY into YAS in this down entry, and 'about' wraps it round RN.",
+     "definitionFit": "Long stories, the kind sailors are said to spin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -423,6 +1456,41 @@
    "clue": {
     "text": "Put forward an earnest plea for spritely knowledge",
     "enumeration": "7"
+   },
+   "solution": "IMPLORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put forward an earnest plea",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "spritely",
+       "at": 32,
+       "gives": "IMP",
+       "note": "read as 'of a sprite': an imp is a sprite"
+      },
+      {
+       "words": "knowledge",
+       "at": 41,
+       "gives": "LORE",
+       "note": "lore is traditional knowledge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone begs to be taught in a lively way.",
+     "walkthrough": "'Spritely' looks like 'lively', but it is taken literally as belonging to a sprite.",
+     "definitionFit": "To beg someone urgently is to make a heartfelt appeal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spritely"
+    }
    }
   },
   {
@@ -436,6 +1504,40 @@
    "clue": {
     "text": "Abnormally risky to a monarch like Edward IV, for instance",
     "enumeration": "7"
+   },
+   "solution": "YORKIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a monarch like Edward IV, for instance",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Abnormally",
+       "at": 0,
+       "note": "abnormally means not in the usual way, so letters are in an unusual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "risky to",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is unusually dangerous for a medieval king.",
+     "walkthrough": "'Abnormally' rearranges RISKY TO. 'To' seems to lead on to the monarch, but it belongs to the anagram.",
+     "definitionFit": "Edward IV was a king from the House of York, whose side fought Lancaster in the Wars of the Roses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "to"
+    }
    }
   },
   {
@@ -449,6 +1551,29 @@
    "clue": {
     "text": "Picturesque country for play?",
     "enumeration": "7"
+   },
+   "solution": "SCENERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Picturesque country",
+      "at": 0,
+      "meaning": "attractive landscape, as admired on a drive"
+     },
+     {
+      "text": "for play?",
+      "at": 20,
+      "meaning": "the painted set and backdrops on a theatre stage"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Play' suggests a holiday playground; it is a drama in the theatre.",
+     "definitionFit": "Landscape worth looking at, and also the painted backdrop made for a stage drama."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "play"
+    }
    }
   },
   {
@@ -462,6 +1587,46 @@
    "clue": {
     "text": "Keep us confined in a bad spot",
     "enumeration": "7"
+   },
+   "solution": "SUSTAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Keep",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "confined in",
+       "at": 8,
+       "note": "something confined is shut inside something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a bad spot",
+       "at": 20,
+       "gives": "STAIN",
+       "note": "a stain is an ugly spot or mark"
+      },
+      {
+       "words": "us",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A jailer is told to hold some people in an unpleasant place.",
+     "walkthrough": "'Spot' is a mark, not a place. 'Confined in' puts US inside STAIN.",
+     "definitionFit": "To keep something going is to maintain or support it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spot"
+    }
    }
   }
  ]
