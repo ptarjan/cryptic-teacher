@@ -17,6 +17,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +33,58 @@
     "text": "The commander includes a nil return at the medical centre",
     "enumeration": "6"
    },
-   "solution": "CLINIC"
+   "solution": "CLINIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the medical centre",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 14,
+       "note": "to include something is to hold it within, so one piece goes around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The commander",
+       "at": 0,
+       "gives": "CIC",
+       "note": "a commander-in-chief is C-in-C for short"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return",
+         "at": 29,
+         "note": "a return is a journey back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nil",
+         "at": 25
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An officer reports that there are no casualties at the hospital.",
+     "walkthrough": "A 'nil return' is a form reporting nothing, but 'return' turns NIL into LIN, which 'includes' sets inside C-in-C.",
+     "definitionFit": "Patients go there to see doctors and be treated."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +98,51 @@
     "text": "Case in point? Stop! It's just the reverse",
     "enumeration": "5"
    },
-   "solution": "CEASE"
+   "solution": "CEASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stop!",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "this sets one piece within another, though which goes inside is yet to be settled"
+      },
+      {
+       "text": "It's just the reverse",
+       "at": 21,
+       "note": "the reverse of what was stated is true, so the outer and inner pieces change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Case",
+       "at": 0
+      },
+      {
+       "words": "point",
+       "at": 8,
+       "gives": "E",
+       "note": "a compass point, here east"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone interrupts an argument to say the example proves the opposite.",
+     "walkthrough": "'Case in point' would put CASE inside E; 'It's just the reverse' says E goes in CASE. Nothing is read backwards.",
+     "definitionFit": "Both are commands to bring something to an end."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reverse"
+    }
+   }
   },
   {
    "number": 2,
@@ -64,7 +162,30 @@
      }
     ]
    },
-   "solution": "INSPITE"
+   "solution": "INSPITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Out of malice",
+      "at": 0,
+      "meaning": "done through ill will, as a cruel act might be"
+     },
+     {
+      "text": "notwithstanding",
+      "at": 14,
+      "meaning": "despite, regardless of, as of some obstacle"
+     }
+    ],
+    "explanation": {
+     "surface": "none",
+     "walkthrough": "The second sense normally needs 'of' after it.",
+     "definitionFit": "Acting from ill will is acting in spite, and with 'of' the same phrase means despite."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Out"
+    }
+   }
   },
   {
    "number": 3,
@@ -78,7 +199,31 @@
     "text": "Economically bad, but it may save you fifty pounds",
     "enumeration": "9"
    },
-   "solution": "INFLATION"
+   "solution": "INFLATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Economically bad",
+      "at": 0,
+      "meaning": "an adjective phrase for something harmful to an economy: rising prices"
+     },
+     {
+      "text": "it may save you fifty pounds",
+      "at": 22,
+      "meaning": "pumping up your tyres properly could spare a British driver a fine of that size"
+     }
+    ],
+    "explanation": {
+     "surface": "Something harms the national economy yet might leave you better off.",
+     "walkthrough": "The second half is about motoring: in Britain, driving on badly pumped tyres risked a fine, once fifty pounds.",
+     "definitionFit": "Rising prices hurt an economy, while keeping air in your tyres avoids a motoring fine."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "save"
+    }
+   }
   },
   {
    "number": 4,
@@ -92,7 +237,39 @@
     "text": "The French give thanks to a former kingdom",
     "enumeration": "6"
    },
-   "solution": "MERCIA"
+   "solution": "MERCIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "former kingdom",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The French give thanks",
+       "at": 0,
+       "gives": "MERCI",
+       "note": "merci is how French people say thank you"
+      },
+      {
+       "words": "a",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "France expresses gratitude to a country that no longer exists.",
+     "walkthrough": "'The French' often gives LE or LA; here it is the people, saying thank you.",
+     "definitionFit": "It was an Anglo-Saxon realm in what is now the English Midlands."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 5,
@@ -106,7 +283,41 @@
     "text": "Put up before a little court",
     "enumeration": "5"
    },
-   "solution": "ERECT"
+   "solution": "ERECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "before",
+       "at": 7,
+       "gives": "ERE",
+       "note": "ere is an old or poetic word for before"
+      },
+      {
+       "words": "a little court",
+       "at": 14,
+       "gives": "CT",
+       "note": "Ct is the short form of court"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is brought up to face a minor tribunal.",
+     "walkthrough": "'Little' asks for an abbreviation.",
+     "definitionFit": "To raise a building or tent is to construct it upright."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "before"
+    }
+   }
   },
   {
    "number": 6,
@@ -120,7 +331,53 @@
     "text": "Ill-bred fellow gets up a list for the guardian",
     "enumeration": "7"
    },
-   "solution": "CURATOR"
+   "solution": "CURATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the guardian",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ill-bred fellow",
+       "at": 0,
+       "gives": "CUR",
+       "note": "a cur is a mongrel dog, and so a low, rude man"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "gets up",
+         "at": 16,
+         "note": "in a down entry, going up the column means reading backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a list",
+         "at": 24,
+         "gives": "ROTA",
+         "note": "a rota is a list of people's turns of duty"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rude man draws up a list for whoever is in charge.",
+     "walkthrough": "'gets up' seems to mean organises, but in a down clue it turns ROTA into ATOR.",
+     "definitionFit": "The keeper of a museum's collection has the care of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 7,
@@ -134,7 +391,48 @@
     "text": "Something wrong in the channel for one of 10",
     "enumeration": "9"
    },
-   "solution": "ARTILLERY"
+   "solution": "ARTILLERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one of 10",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the channel",
+       "at": 19,
+       "gives": "ARTERY",
+       "note": "an artery is a channel carrying blood, or a main route"
+      },
+      {
+       "words": "Something wrong",
+       "at": 0,
+       "gives": "ILL",
+       "note": "an ill is a harm or trouble"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Trouble at sea affects one person out of ten.",
+     "walkthrough": "'10' refers to the answer at 10 down, and 'in' sets ILL inside ARTERY.",
+     "definitionFit": "The gunners of the British Army form a regiment, the Royal Artillery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "channel"
+    }
+   }
   },
   {
    "number": 8,
@@ -148,7 +446,11 @@
     "text": "Is as fly as the oyster plant",
     "enumeration": "7"
    },
-   "solution": "SALSIFY"
+   "solution": "SALSIFY",
+   "annotationWithheld": {
+    "why": "'Is as fly as the oyster plant': SALSIFY is an anagram of IS AS FLY with definition 'the oyster plant', but no word indicates the anagram",
+    "clue": "Is as fly as the oyster plant"
+   }
   },
   {
    "number": 9,
@@ -162,7 +464,48 @@
     "text": "Left-winger finds compassion in Cornwall",
     "enumeration": "7"
    },
-   "solution": "REDRUTH"
+   "solution": "REDRUTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Cornwall",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "finds",
+       "at": 12,
+       "note": "finding something means coming upon it, so the next piece follows on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Left-winger",
+       "at": 0,
+       "gives": "RED",
+       "note": "a red is a socialist or communist"
+      },
+      {
+       "words": "compassion",
+       "at": 18,
+       "gives": "RUTH",
+       "note": "ruth is an old word for pity, surviving in ruthless"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A socialist is treated kindly in the far southwest of England.",
+     "walkthrough": "The definition only places the answer: Cornwall is England's southwestern county.",
+     "definitionFit": "The town is an old tin-mining centre in that English county."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "finds"
+    }
+   }
   },
   {
    "number": 10,
@@ -176,7 +519,48 @@
     "text": "I'm in the Park with the Army units",
     "enumeration": "9"
    },
-   "solution": "REGIMENTS"
+   "solution": "REGIMENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the Army units",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 4,
+       "note": "one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Park",
+       "at": 7,
+       "gives": "REGENTS",
+       "note": "Regent's Park is a large London park"
+      },
+      {
+       "words": "I'm",
+       "at": 0,
+       "gives": "IM",
+       "note": "taken as written, without the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone says they are out in the park with the soldiers.",
+     "walkthrough": "The capital in 'Park' points to a particular one in London, and 'in' puts IM inside it.",
+     "definitionFit": "Soldiers are organised in these bodies, each commanded by a colonel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Park"
+    }
+   }
   },
   {
    "number": 11,
@@ -190,7 +574,64 @@
     "text": "Persian gets people in at the cure",
     "enumeration": "10"
    },
-   "solution": "MEDICAMENT"
+   "solution": "MEDICAMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the cure",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 8,
+       "note": "getting something means acquiring it, so more letters are added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Persian",
+       "at": 0,
+       "gives": "MEDIC",
+       "note": "Medic means of the Medes, the ancient people merged with the Persians"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 20,
+         "note": "one piece sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "at",
+         "at": 23
+        },
+        {
+         "words": "people",
+         "at": 13,
+         "gives": "MEN",
+         "note": "people in general, as in the older use of men"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Iranian admits visitors to see a treatment.",
+     "walkthrough": "'in' puts MEN inside AT. Medes and Persians were treated as one people by the Greeks.",
+     "definitionFit": "A medicine or remedy is used to heal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Persian"
+    }
+   }
   },
   {
    "number": 12,
@@ -204,7 +645,30 @@
     "text": "Tax for the brave in song",
     "enumeration": "4"
    },
-   "solution": "TOLL"
+   "solution": "TOLL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tax",
+      "at": 0,
+      "meaning": "a charge, such as one for using a road or bridge"
+     },
+     {
+      "text": "for the brave in song",
+      "at": 4,
+      "meaning": "the ringing of a bell asked for in the first line of a William Cowper poem, also sung"
+     }
+    ],
+    "explanation": {
+     "surface": "A levy is imposed on heroes in a ballad.",
+     "walkthrough": "Cowper's 'On the Loss of the Royal George' mourns drowned sailors; supply the word its first line has before 'for the brave'.",
+     "definitionFit": "A road charge is a toll, and Cowper's lament opens 'Toll for the brave'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tax"
+    }
+   }
   },
   {
    "number": 13,
@@ -218,7 +682,56 @@
     "text": "I get a nice upset with the old tribe",
     "enumeration": "5"
    },
-   "solution": "ICENI"
+   "solution": "ICENI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the old tribe",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "get",
+       "at": 2,
+       "note": "getting something means acquiring it, so more letters are added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I",
+       "at": 0
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 13,
+         "note": "something upset is knocked over, so its letters are disturbed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nice",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a pleasant quarrel with an ancient people.",
+     "walkthrough": "'upset' looks like a noun, but it rearranges NICE into CENI.",
+     "definitionFit": "They were Boudicca's people, Britons of East Anglia who rebelled against Rome."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 13,
@@ -242,7 +755,11 @@
      }
     ]
    },
-   "solution": "INANYFORM"
+   "solution": "INANYFORM",
+   "annotationWithheld": {
+    "why": "'Whatever the appearance you have it in for many': an anagram of IN FOR MANY, but the only possible indicator, 'Whatever the appearance', is also the definition",
+    "clue": "Whatever the appearance you have it in for many"
+   }
   },
   {
    "number": 14,
@@ -256,7 +773,33 @@
     "text": "\"That Bowl they call the Sky\" (Omar)",
     "enumeration": "8"
    },
-   "solution": "INVERTED"
+   "solution": "INVERTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That Bowl they call the Sky\" (Omar)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "That Bowl they call the Sky\" (Omar)",
+       "at": 1,
+       "note": "a line from FitzGerald's Rubaiyat of Omar Khayyam with one word left out, between That and Bowl"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "none",
+     "walkthrough": "The missing word describes a bowl turned upside down, as the dome of the sky appears.",
+     "definitionFit": "FitzGerald's line runs 'And that inverted Bowl they call the Sky', the heavens as an upturned dish."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -270,7 +813,33 @@
     "text": "Peace hath her no less renowned than war \" (Milton)",
     "enumeration": "9"
    },
-   "solution": "VICTORIES"
+   "solution": "VICTORIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Peace hath her no less renowned than war \" (Milton)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Peace hath her no less renowned than war \" (Milton)",
+       "at": 0,
+       "note": "a line from Milton's sonnet to Cromwell with one word left out, after her"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "none",
+     "walkthrough": "The missing word names what war is usually famous for and peace can have too.",
+     "definitionFit": "Milton told Cromwell that peace has triumphs as glorious as those of battle."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -284,7 +853,51 @@
     "text": "Saul is not himself with the girl in Switzerland",
     "enumeration": "8"
    },
-   "solution": "LAUSANNE"
+   "solution": "LAUSANNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Switzerland",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is not himself",
+         "at": 5,
+         "note": "someone not himself is in an altered state, so the letters are altered in order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Saul",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "the girl",
+       "at": 25,
+       "gives": "ANNE",
+       "note": "Anne is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man behaves oddly while on a Swiss trip with a young woman.",
+     "walkthrough": "'is not himself' rearranges SAUL into LAUS. The definition only says where the place is.",
+     "definitionFit": "The city stands on Lake Geneva, in the Swiss canton of Vaud."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "himself"
+    }
+   }
   },
   {
    "number": 17,
@@ -298,7 +911,41 @@
     "text": "Progress for the marshal in London",
     "enumeration": "7"
    },
-   "solution": "STEPNEY"
+   "solution": "STEPNEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in London",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Progress",
+       "at": 0,
+       "gives": "STEP",
+       "note": "a step is a move forward"
+      },
+      {
+       "words": "the marshal",
+       "at": 13,
+       "gives": "NEY",
+       "note": "Michel Ney was one of Napoleon's marshals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A military commander makes headway in the capital.",
+     "walkthrough": "The definition only says where the place is.",
+     "definitionFit": "It is a district in the East End of the English capital."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Progress"
+    }
+   }
   },
   {
    "number": 18,
@@ -312,7 +959,41 @@
     "text": "Comfortable for the copper retiring",
     "enumeration": "5"
    },
-   "solution": "CUSHY"
+   "solution": "CUSHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Comfortable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the copper",
+       "at": 16,
+       "gives": "CU",
+       "note": "Cu is the chemical symbol for the metal"
+      },
+      {
+       "words": "retiring",
+       "at": 27,
+       "gives": "SHY",
+       "note": "a retiring person is bashful"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A police officer can look forward to an easy life on a pension.",
+     "walkthrough": "The copper is a metal rather than a policeman, and 'retiring', which might suggest reading backwards, is just an adjective.",
+     "definitionFit": "An easy, undemanding job is described this way in British slang."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "retiring"
+    }
+   }
   },
   {
    "number": 19,
@@ -326,7 +1007,40 @@
     "text": "An incitement for Edward thought little of",
     "enumeration": "7"
    },
-   "solution": "SPURNED"
+   "solution": "SPURNED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "thought little of",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An incitement",
+       "at": 0,
+       "gives": "SPUR",
+       "note": "a spur urges someone on, as it does a horse"
+      },
+      {
+       "words": "Edward",
+       "at": 18,
+       "gives": "NED",
+       "note": "Ned is a short form of Edward"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Edward was not impressed by what was meant to encourage him.",
+     "definitionFit": "Rejecting someone with contempt shows a low opinion of them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Edward"
+    }
+   }
   },
   {
    "number": 20,
@@ -340,7 +1054,41 @@
     "text": "Close about the shed",
     "enumeration": "4"
    },
-   "solution": "BYRE"
+   "solution": "BYRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the shed",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Close",
+       "at": 0,
+       "gives": "BY",
+       "note": "by can mean near, as in close by"
+      },
+      {
+       "words": "about",
+       "at": 6,
+       "gives": "RE",
+       "note": "re means concerning, as at the head of a letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is hanging around near an outbuilding.",
+     "walkthrough": "'about' might suggest one piece surrounding another, but it simply means concerning.",
+     "definitionFit": "It is a farm building where cows are kept."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 21,
@@ -364,7 +1112,31 @@
      }
     ]
    },
-   "solution": "NOTSODUSTY"
+   "solution": "NOTSODUSTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pretty good",
+      "at": 0,
+      "meaning": "an informal way to say fairly well or quite all right"
+     },
+     {
+      "text": "in a different way to the miller",
+      "at": 12,
+      "meaning": "a miller is proverbially covered in flour, so this describes someone cleaner"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is quite skilled, but with other methods than the flour maker.",
+     "walkthrough": "The 'Dusty Miller' is an old tune and a common pub name; the second part describes his opposite.",
+     "definitionFit": "British slang for fairly good, and literally someone cleaner than the proverbial flour-covered miller."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "miller"
+    }
+   }
   },
   {
    "number": 21,
@@ -378,7 +1150,11 @@
     "text": "Lady of the Manor",
     "enumeration": "5"
    },
-   "solution": "NORMA"
+   "solution": "NORMA",
+   "annotationWithheld": {
+    "why": "'Lady of the Manor': NORMA is an anagram of MANOR with definition 'Lady', but no word indicates the anagram",
+    "clue": "Lady of the Manor"
+   }
   },
   {
    "number": 22,
@@ -392,7 +1168,30 @@
     "text": "Expressions kept at school",
     "enumeration": "5"
    },
-   "solution": "TERMS"
+   "solution": "TERMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Expressions",
+      "at": 0,
+      "meaning": "words or phrases, as in technical language"
+     },
+     {
+      "text": "kept at school",
+      "at": 12,
+      "meaning": "the periods of study a student attends, between holidays"
+     }
+    ],
+    "explanation": {
+     "surface": "Faces are saved for the classroom.",
+     "walkthrough": "To 'keep' one of these is to be in residence for a period of study.",
+     "definitionFit": "Words are terms, and the academic year is divided into terms that students keep."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Expressions"
+    }
+   }
   },
   {
    "number": 23,
@@ -406,7 +1205,29 @@
     "text": "Monopolises the kicks",
     "enumeration": "7"
    },
-   "solution": "CORNERS"
+   "solution": "CORNERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Monopolises",
+      "at": 0,
+      "meaning": "gains sole control of a market"
+     },
+     {
+      "text": "the kicks",
+      "at": 12,
+      "meaning": "in football, these are taken from beside the flag at the end of the pitch"
+     }
+    ],
+    "explanation": {
+     "surface": "One player keeps all the kicking to themselves.",
+     "definitionFit": "A trader who controls a whole market corners it, and football's flag kicks are corners."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "kicks"
+    }
+   }
   },
   {
    "number": 24,
@@ -420,7 +1241,30 @@
     "text": "Pots for the victors",
     "enumeration": "7"
    },
-   "solution": "WINNERS"
+   "solution": "WINNERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pots",
+      "at": 0,
+      "meaning": "in billiards, shots that send a ball into a pocket and so score"
+     },
+     {
+      "text": "the victors",
+      "at": 9,
+      "meaning": "those who come first in a contest"
+     }
+    ],
+    "explanation": {
+     "surface": "Trophies are handed to the champions.",
+     "walkthrough": "'Pots' looks like silver cups, but these are billiards shots, formally called winning hazards.",
+     "definitionFit": "Successful scoring shots are winners, and so are those who triumph."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pots"
+    }
+   }
   },
   {
    "number": 25,
@@ -434,7 +1278,30 @@
     "text": "The first of the fifth calls for help",
     "enumeration": "6"
    },
-   "solution": "MAYDAY"
+   "solution": "MAYDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The first of the fifth",
+      "at": 0,
+      "meaning": "a date: number one in month number five"
+     },
+     {
+      "text": "calls for help",
+      "at": 23,
+      "meaning": "the plural stands for the distress signal, repeated three times by radio"
+     }
+    ],
+    "explanation": {
+     "surface": "The leading pupil of the fifth form shouts for assistance.",
+     "walkthrough": "The ordinals are a calendar date. The distress word comes from the French 'm'aidez', help me.",
+     "definitionFit": "The holiday falls on the first of the fifth month, and pilots and sailors radio the word in distress."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "first"
+    }
+   }
   },
   {
    "number": 26,
@@ -448,7 +1315,42 @@
     "text": "Like dates not meant to be heard",
     "enumeration": "6"
    },
-   "solution": "ASIDES"
+   "solution": "ASIDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not meant to be heard",
+      "at": 11,
+      "note": "a describing phrase for a plural noun: remarks of this kind"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Like",
+       "at": 0,
+       "gives": "AS",
+       "note": "as can mean like, in comparisons"
+      },
+      {
+       "words": "dates",
+       "at": 5,
+       "gives": "IDES",
+       "note": "the Ides were dates in the Roman calendar, as in the Ides of March"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Romantic couples whisper to each other in private.",
+     "walkthrough": "'heard' might suggest a sound-alike, but it belongs to the definition.",
+     "definitionFit": "An actor's remarks to the audience are supposedly inaudible to the other characters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dates"
+    }
+   }
   }
  ]
 }
