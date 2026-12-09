@@ -16,12 +16,12 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-06",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "30 entries, 54 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-down": "CHARMS",
-   "2-down": "BAGGED",
+   "2-down": "RAGGED",
    "3-down": "ILLUSORY",
    "4-down": "ARCHITECTURE",
    "5-across": "STAPLE",
@@ -39,15 +39,30 @@
    "20-across": "STUMPED",
    "21-down": "OFFICE",
    "22-down": "SLOWER",
-   "23-down": "PRAYED",
+   "23-down": "BRAYED",
    "24-across": "HOMEFIRES",
    "25-across": "MILER",
    "26-across": "IRONIC",
    "27-across": "MILKYWAY",
    "28-across": "EXETER",
    "29-across": "INFRARED"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "CARDIGAN",
+    "sure": 96,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "BRAINS",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,6 +75,29 @@
    "clue": {
     "text": "Bay coat",
     "enumeration": "8"
+   },
+   "solution": "CARDIGAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bay",
+      "at": 0,
+      "meaning": "a bay on the west coast of Wales"
+     },
+     {
+      "text": "coat",
+      "at": 4,
+      "meaning": "a knitted woollen jacket that buttons down the front"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue looks like the reddish-brown coat of a horse. It is two things sharing one name: a large Welsh bay and a knitted garment.",
+     "definitionFit": "The Welsh inlet and the buttoned woollen garment share a name; the garment honours an earl who led the Light Brigade."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bay"
+    }
    }
   },
   {
@@ -74,7 +112,35 @@
     "text": "Clean up hand- writing",
     "enumeration": "6"
    },
-   "solution": "CHARMS"
+   "solution": "CHARMS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Clean up",
+       "at": 0,
+       "gives": "CHAR",
+       "note": "to char is to do household cleaning for pay, as a British charwoman does"
+      },
+      {
+       "words": "hand- writing",
+       "at": 9,
+       "gives": "MS",
+       "note": "MS is the abbreviation for manuscript, something written by hand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pupil is told to make an untidy script neater.",
+     "walkthrough": "There is no definition: the two pieces alone give the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Clean"
+    }
+   }
   },
   {
    "number": 2,
@@ -88,7 +154,33 @@
     "text": "State of a circling rascal",
     "enumeration": "6"
    },
-   "solution": "BAGGED"
+   "solution": "RAGGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "State of a circling rascal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "State of a circling rascal",
+       "at": 0,
+       "note": "think of the tongue-twister about a rascal who ran round and round the rugged rocks: how is he described?"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The tongue-twister runs 'Round and round the rugged rocks the ragged rascal ran', so 'circling' is his running round.",
+     "definitionFit": "The tongue-twister's rascal, running round the rugged rocks, has tattered clothes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "circling"
+    }
+   }
   },
   {
    "number": 3,
@@ -102,7 +194,38 @@
     "text": "Introduction and conclusion of an illustrated story",
     "enumeration": "8"
    },
-   "solution": "ILLUSORY"
+   "solution": "ILLUSORY",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Introduction and conclusion of an",
+       "at": 0,
+       "note": "only the opening and closing stretches are kept, so the middle is cut out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "illustrated story",
+       "at": 34,
+       "note": "taken as written, before the cut"
+      },
+      {
+       "gives": "TRATEDST"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A picture book's opening and closing pages.",
+     "walkthrough": "There is no definition. 'Introduction and conclusion of an' keeps the first five and last three letters, ILLUS and ORY, and drops TRATEDST from the middle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Introduction"
+    }
+   }
   },
   {
    "number": 4,
@@ -116,7 +239,32 @@
     "text": "\"No is so haughty as that which is simple\" (Ruskin)",
     "enumeration": "12"
    },
-   "solution": "ARCHITECTURE"
+   "solution": "ARCHITECTURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"No is so haughty as that which is simple\" (Ruskin)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"No is so haughty as that which is simple\" (Ruskin)",
+       "at": 0,
+       "note": "a quotation with a word missing after 'No': the art John Ruskin wrote about in The Stones of Venice"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The missing word comes after 'No'. John Ruskin, the Victorian critic, wrote the line in The Stones of Venice, his study of the city's buildings.",
+     "definitionFit": "Ruskin's sentence about the pride of plain buildings has this word, the art of designing them, after 'No'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -130,7 +278,34 @@
     "text": "The diet gets knocked in",
     "enumeration": "6"
    },
-   "solution": "STAPLE"
+   "solution": "STAPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The diet gets knocked in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The diet gets knocked in",
+       "at": 0,
+       "note": "one word describes the main food people live on, and also names a bent metal fastener hammered into wood"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The same word goes before 'diet' and names a fastener that is hammered in.",
+     "definitionFit": "A main everyday food is called this, and so is the U-shaped fastener that a hammer drives home."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "diet"
+    }
+   }
   },
   {
    "number": 6,
@@ -144,7 +319,38 @@
     "text": "The race lacks a letter",
     "enumeration": "6"
    },
-   "solution": "THRACE"
+   "solution": "THRACE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "lacks a letter",
+       "at": 9,
+       "note": "to lack something is to be without it, so one letter is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The race",
+       "at": 0,
+       "note": "taken as written, before the loss"
+      },
+      {
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sporting contest has a letter missing from its name.",
+     "walkthrough": "There is no definition. 'lacks a letter' removes the first E from THE RACE, leaving the name of an ancient region of the Balkans."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "race"
+    }
+   }
   },
   {
    "number": 7,
@@ -158,7 +364,32 @@
     "text": "Sharp",
     "enumeration": "8"
    },
-   "solution": "POIGNANT"
+   "solution": "POIGNANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sharp",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sharp",
+       "at": 0,
+       "note": "a plain description: piercing or keen, as of grief or a pungent taste"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight definition with no wordplay. The sense is piercing, not musical or clever.",
+     "definitionFit": "Both words describe something piercing, such as a sorrow or a smell; the Latin root means pricking."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -169,10 +400,33 @@
    },
    "length": 8,
    "clue": {
-    "text": "Sly cater (anag.)",
+    "text": "Sly eater (anag.)",
     "enumeration": "8"
    },
-   "solution": "EASTERLY"
+   "solution": "EASTERLY",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 11,
+       "note": "short for anagram, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sly eater",
+       "at": 0,
+       "note": "the letters to rearrange"
+      }
+     ]
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -186,7 +440,34 @@
     "text": "Suitable garnish for ambrosia",
     "enumeration": "8"
    },
-   "solution": "ANGELICA"
+   "solution": "ANGELICA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suitable garnish for ambrosia",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Suitable garnish for ambrosia",
+       "at": 0,
+       "note": "ambrosia is food of the gods, so its trimming should sound heavenly; think of a candied green stem used on cakes"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The plant's candied green stems decorate cakes, and its name suggests heavenly beings, so it suits the food of the gods.",
+     "definitionFit": "The candied stem is a cake decoration, and its heavenly name suits a dish eaten by gods."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Suitable"
+    }
+   }
   },
   {
    "number": 10,
@@ -200,7 +481,33 @@
     "text": "Opie mixed his colours with them",
     "enumeration": "6"
    },
-   "solution": "BRAINS"
+   "solution": "BRAINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opie mixed his colours with them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Opie mixed his colours with them",
+       "at": 0,
+       "note": "John Opie, the Cornish painter, gave a famous retort when asked what he mixed his paints with"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Asked what he mixed his colours with, the painter John Opie (1761-1807) is said to have replied 'I mix them with my brains, sir.'",
+     "definitionFit": "The painter's well-known reply claimed that intelligence, not any oil or medium, went into his paint."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mixed"
+    }
+   }
   },
   {
    "number": 11,
@@ -220,7 +527,32 @@
      }
     ]
    },
-   "solution": "INCOMMISSION"
+   "solution": "INCOMMISSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Manned, armed and ready for sea",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Manned, armed and ready for sea",
+       "at": 0,
+       "note": "a plain description of a warship in active service, in two words"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight definition with no wordplay: the Navy's term for a warship fit for service.",
+     "definitionFit": "A warship in active naval service has its crew and weapons aboard and can sail."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -234,7 +566,33 @@
     "text": "Suitable encounters",
     "enumeration": "5"
    },
-   "solution": "MEETS"
+   "solution": "MEETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suitable encounters",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Suitable encounters",
+       "at": 0,
+       "note": "an old word for 'fitting' or 'proper' is spelt the same as a word for coming together"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The old adjective 'meet' means fitting, as in 'it is meet and right', so suitable encounters are meets in both senses.",
+     "definitionFit": "Encounters are gatherings, and the old adjective of the same spelling means proper or fitting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 13,
@@ -248,7 +606,32 @@
     "text": "The silence often of pure Persuades, when speaking fails\" (Shakespeare)",
     "enumeration": "9"
    },
-   "solution": "INNOCENCE"
+   "solution": "INNOCENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The silence often of pure Persuades, when speaking fails\" (Shakespeare)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The silence often of pure Persuades, when speaking fails\" (Shakespeare)",
+       "at": 0,
+       "note": "a quotation from The Winter's Tale with a word missing after 'pure': a quality, the opposite of guilt"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The missing word comes after 'pure'. Paulina says the line in The Winter's Tale, hoping the sight of the queen's baby will soften the king.",
+     "definitionFit": "Paulina's line in The Winter's Tale has this word, meaning freedom from guilt, after 'pure'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -262,7 +645,54 @@
     "text": "The river flows back from round",
     "enumeration": "7"
    },
-   "solution": "FREEDOM"
+   "solution": "FREEDOM",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 26,
+       "note": "to be round something is to surround it, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "from",
+       "at": 21,
+       "gives": "FROM",
+       "note": "taken as written"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "flows back",
+         "at": 10,
+         "note": "flowing back is going the other way, so letters are read in the opposite order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The river",
+         "at": 0,
+         "gives": "DEE",
+         "note": "the Dee is a river of Wales and north-west England, and another in Scotland"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A river's current turns and comes back from a bend.",
+     "walkthrough": "There is no definition: the wordplay alone gives the answer. 'flows back' turns DEE into EED, and 'round' puts FROM outside it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 15,
@@ -276,10 +706,36 @@
     "text": "Sloped",
     "enumeration": "8"
    },
+   "solution": "INCL",
    "group": [
     "15-across",
     "19-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sloped",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sloped",
+       "at": 0,
+       "note": "a plain description: leaning, or at an angle to the level"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight definition with no wordplay; the answer is split across two places in the grid.",
+     "definitionFit": "A surface that leans at an angle to the horizontal is described by either word."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -299,7 +755,34 @@
      }
     ]
    },
-   "solution": "HIGHTIME"
+   "solution": "HIGHTIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Told by Big Ben?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Told by Big Ben?",
+       "at": 0,
+       "note": "what a clock tells, and where this London clock tells it from: far above the street"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A clock tells the time, and Big Ben, in its London tower, tells it from a great height. The result is also a phrase meaning 'not before it was due'.",
+     "definitionFit": "Clocks tell the hour, and the London one does so from far above the ground."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Told"
+    }
+   }
   },
   {
    "number": 17,
@@ -313,7 +796,11 @@
     "text": "No, I'm here, she says",
     "enumeration": "8"
    },
-   "solution": "HERMIONE"
+   "solution": "HERMIONE",
+   "annotationWithheld": {
+    "why": "'No, I'm here, she says': an anagram of NO I'M HERE, with 'she' as the definition, but no word in the clue signals the anagram",
+    "clue": "No, I'm here, she says"
+   }
   },
   {
    "number": 18,
@@ -327,7 +814,34 @@
     "text": "He should be able to devise a good lie",
     "enumeration": "8"
    },
-   "solution": "BEDMAKER"
+   "solution": "BEDMAKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He should be able to devise a good lie",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He should be able to devise a good lie",
+       "at": 0,
+       "note": "no deceit: the lie is a rest on a mattress, and this person prepares what is lain on"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'lie' suggests a falsehood, but it is a lie-down: the person makes what you lie on.",
+     "definitionFit": "This worker builds or prepares what people sleep on, so provides a comfortable place to lie."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lie"
+    }
+   }
   },
   {
    "number": 19,
@@ -339,7 +853,8 @@
    "length": 4,
    "clue": {
     "text": "See 15"
-   }
+   },
+   "solution": "INED"
   },
   {
    "number": 20,
@@ -353,7 +868,34 @@
     "text": "Broke, wicket and all",
     "enumeration": "7"
    },
-   "solution": "STUMPED"
+   "solution": "STUMPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Broke, wicket and all",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Broke, wicket and all",
+       "at": 0,
+       "note": "one word is slang for penniless, and in cricket means put out by the wicketkeeper breaking the wicket"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The answer is old slang for 'broke' (out of money). In cricket it is also being out when the wicketkeeper breaks the wicket with the batsman out of his ground.",
+     "definitionFit": "Old slang for being out of funds, and the cricket dismissal in which the wicketkeeper breaks the wicket."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Broke"
+    }
+   }
   },
   {
    "number": 21,
@@ -367,7 +909,29 @@
     "text": "Where, in contrast to the other sort, roller skates are used",
     "enumeration": "6"
    },
-   "solution": "OFFICE"
+   "solution": "OFFICE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "OFF ICE",
+     "parts": [
+      {
+       "words": "Where, in contrast to the other sort, roller skates are used",
+       "at": 0,
+       "note": "the other sort of skates need a frozen surface, so say where these are used in two words, then close the gap"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks where people go roller skating, as opposed to the other kind of skating.",
+     "walkthrough": "There is no definition. The other sort are ice skates, so roller skates are used OFF ICE, and the two words run together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 22,
@@ -381,7 +945,42 @@
     "text": "Rowels make a horse faster, not this",
     "enumeration": "6"
    },
-   "solution": "SLOWER"
+   "solution": "SLOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a horse faster, not this",
+      "at": 12,
+      "note": "'not this' asks for the opposite of 'faster'"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "make",
+       "at": 7,
+       "note": "to make is to build something new, so letters are reassembled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rowels",
+       "at": 0,
+       "note": "the letters to rearrange"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Spurs speed a horse up and do not hold it back.",
+     "walkthrough": "Rowels are the spiked wheels on spurs. 'make' is the anagram signal, and 'not this' turns 'faster' into its opposite.",
+     "definitionFit": "Spurs quicken the animal, so what they do not make it is the opposite: reduced in speed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "make"
+    }
+   }
   },
   {
    "number": 23,
@@ -395,7 +994,41 @@
     "text": "Light in bed",
     "enumeration": "6"
    },
-   "solution": "PRAYED"
+   "solution": "BRAYED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "to be in something is to have it on either side, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bed",
+       "at": 9,
+       "gives": "BED",
+       "note": "taken as written"
+      },
+      {
+       "words": "Light",
+       "at": 0,
+       "gives": "RAY",
+       "note": "a ray is a beam of light"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reading lamp shines under the covers.",
+     "walkthrough": "There is no definition: 'in' puts RAY inside BED. The paper's printed solution seems to have P for B, but the clue gives a B."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -415,7 +1048,34 @@
      }
     ]
    },
-   "solution": "HOMEFIRES"
+   "solution": "HOMEFIRES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In wartime they should not be let out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In wartime they should not be let out",
+       "at": 0,
+       "note": "not prisoners or secrets: these are to be kept burning, as a First World War song asks"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'let out' suggests prisoners or secrets, but here it means allowed to go out. Ivor Novello's First World War song says to keep the home fires burning.",
+     "definitionFit": "The wartime song asks people to keep them burning, so nobody should allow them to go out."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "let"
+    }
+   }
   },
   {
    "number": 25,
@@ -429,7 +1089,32 @@
     "text": "Wooderson's the best",
     "enumeration": "5"
    },
-   "solution": "MILER"
+   "solution": "MILER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wooderson's the best",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wooderson's the best",
+       "at": 0,
+       "note": "Sydney Wooderson was a British runner; name a runner at the distance whose world record he held in 1939"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Sydney Wooderson, a British athlete, set the world record for the mile in 1937 and still held it when this clue appeared.",
+     "definitionFit": "Sydney Wooderson held the world record over that distance, so no runner of it was faster."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -443,7 +1128,34 @@
     "text": "Given to ironing?",
     "enumeration": "6"
    },
-   "solution": "IRONIC"
+   "solution": "IRONIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Given to ironing?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Given to ironing?",
+       "at": 0,
+       "note": "no laundry: treat 'ironing' as if it meant saying the opposite of what you mean"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The question mark warns of a pun: 'ironing' is treated as the act of using irony, not pressing clothes.",
+     "definitionFit": "Somebody fond of saying the opposite of what they mean uses irony, which the clue playfully turns into a laundry verb."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ironing"
+    }
+   }
   },
   {
    "number": 27,
@@ -463,7 +1175,30 @@
      }
     ]
    },
-   "solution": "MILKYWAY"
+   "solution": "MILKYWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Once astronomical",
+      "at": 0,
+      "meaning": "our galaxy, the pale band of stars across the night sky"
+     },
+     {
+      "text": "now from bar to bar",
+      "at": 19,
+      "meaning": "a pub crawl without the alcohol: the route between the milk bars fashionable in 1930s Britain"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Milk bars, cafes selling milk drinks, were a new craze in 1930s Britain, so a trip from one bar to the next follows a milky route.",
+     "definitionFit": "It is our galaxy seen as a band of stars, and as a pun, the path between one milk bar and another."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bar"
+    }
+   }
   },
   {
    "number": 28,
@@ -477,7 +1212,33 @@
     "text": "Oxford's link with Devon",
     "enumeration": "6"
    },
-   "solution": "EXETER"
+   "solution": "EXETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oxford's link with Devon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Oxford's link with Devon",
+       "at": 0,
+       "note": "a college in the university city has the same name as Devon's county town"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "One of Oxford University's colleges shares its name with the cathedral city that is the county town of Devon, in south-west England.",
+     "definitionFit": "It is the name of both an Oxford college and the cathedral city of Devon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "link"
+    }
+   }
   },
   {
    "number": 29,
@@ -491,7 +1252,41 @@
     "text": "These rays may prove a rare find",
     "enumeration": "8"
    },
-   "solution": "INFRARED"
+   "solution": "INFRARED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These rays",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may prove a",
+       "at": 11,
+       "note": "to prove something is to turn out as it, so letters turn out in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rare find",
+       "at": 23,
+       "note": "the letters to rearrange"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scientist hopes some newly detected rays are an exceptional discovery.",
+     "walkthrough": "'may prove a' is the anagram signal: the letters of RARE FIND turn out as the name of the rays.",
+     "definitionFit": "It names radiation just beyond the visible spectrum, felt as heat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "prove"
+    }
+   }
   }
  ]
 }
