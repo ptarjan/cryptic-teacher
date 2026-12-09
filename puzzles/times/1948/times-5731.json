@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-down": "ARCH",
    "2-down": "TELFORD",
@@ -48,8 +48,23 @@
    "19-across": "TIBIA",
    "19-down": "TADPOLE",
    "22-across": "LONGDOGS"
+  },
+  "looked": {
+   "9-across": {
+    "answer": "CALYDON",
+    "sure": 96,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "DEAN",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -69,7 +84,40 @@
      }
     ]
    },
-   "solution": "ATTORNEYGENERAL"
+   "solution": "ATTORNEYGENERAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "makes",
+       "at": 3,
+       "note": "to make is to construct, so the new thing is built out of the letters supplied"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one garter neatly",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A careful craftsman turns out a single stocking band.",
+     "walkthrough": "'makes' calls for an anagram of all three words after it. The definition is only 'He', a man in an office.",
+     "definitionFit": "The pronoun points to a man holding a job, here the chief law officer of the Crown."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "makes"
+    }
+   }
   },
   {
    "number": 1,
@@ -83,7 +131,46 @@
     "text": "Into which the architect puts something of himself",
     "enumeration": "4"
    },
-   "solution": "ARCH"
+   "solution": "ARCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Into which the architect puts something of himself",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Into which",
+       "at": 0,
+       "note": "this says that the thing wanted is filled from what follows"
+      },
+      {
+       "text": "puts something of himself",
+       "at": 25,
+       "note": "something of a person is only a portion, so just part of the word is used"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the architect",
+       "at": 11
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A designer pours their personality into a building.",
+     "walkthrough": "'Something of himself' is literal: part of the word 'architect' is the answer, and architects do design such things.",
+     "definitionFit": "It is a curved structure that a building's designer creates, perhaps expressing a personal style."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "himself"
+    }
+   }
   },
   {
    "number": 2,
@@ -97,7 +184,44 @@
     "text": "The engineer could have told Ford something, it seems",
     "enumeration": "7"
    },
-   "solution": "TELFORD"
+   "solution": "TELFORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The engineer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "TELFORD",
+     "indicators": [
+      {
+       "text": "it seems",
+       "at": 45,
+       "note": "what seems so is only an impression, here the impression given to the ear"
+      }
+     ],
+     "parts": [
+      {
+       "words": "could have told Ford something",
+       "at": 13,
+       "gives": "TELLFORD",
+       "note": "to have told Ford something is to 'tell Ford'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An expert might have advised the car maker Henry Ford.",
+     "walkthrough": "'it seems' marks the likeness in sound. Thomas Telford was the Scottish builder of roads, canals and the Menai Bridge.",
+     "definitionFit": "Thomas of that surname was a great Scottish builder of roads, bridges and canals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Ford"
+    }
+   }
   },
   {
    "number": 3,
@@ -117,7 +241,33 @@
      }
     ]
    },
-   "solution": "REDHAIR"
+   "solution": "REDHAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Carrots",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Carrots",
+       "at": 0,
+       "note": "not the vegetable: a slangy nickname taken from the colour of what grows on someone's head"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Carrots' is an old nickname for a ginger person.",
+     "definitionFit": "Ginger locks, or a person who has them, get this vegetable nickname."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Carrots"
+    }
+   }
   },
   {
    "number": 4,
@@ -131,7 +281,42 @@
     "text": "Nine's out of place",
     "enumeration": "5"
    },
-   "solution": "ENNIS"
+   "solution": "ENNIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "place",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out of",
+       "at": 7,
+       "note": "what is made out of something uses it as raw material, so the letters form a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nine's",
+       "at": 0,
+       "gives": "NINES",
+       "note": "all five letters are used, the S included"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A digit is in the wrong position.",
+     "walkthrough": "'out of place' reads as one phrase; split it, so that 'out of' signals the anagram and 'place' is the definition.",
+     "definitionFit": "It is the county town of Clare in Ireland, one example of a location."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "place"
+    }
+   }
   },
   {
    "number": 5,
@@ -151,7 +336,42 @@
      }
     ]
    },
-   "solution": "GOLDSTICK"
+   "solution": "GOLDSTICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This distinguished officer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "if he lost his head",
+       "at": 68,
+       "gives": "G",
+       "note": "the officer's first letter is the one that would be lost, so it must be there to start with: G"
+      },
+      {
+       "words": "would become a dull, un-. bending fellow",
+       "at": 27,
+       "gives": "OLDSTICK",
+       "note": "an old stick is a dull, stiff person; this is what remains of the officer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An eminent soldier would turn into a bore if he panicked.",
+     "walkthrough": "The clue works from the officer down: take away his first letter and the stiff fellow is left. The officer attends the British sovereign on state occasions.",
+     "definitionFit": "It is a court title for the household cavalry colonel who attends the sovereign on state occasions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "head"
+    }
+   }
   },
   {
    "number": 6,
@@ -165,7 +385,31 @@
     "text": "This place in the Isle of Wight gets the news in Virginia",
     "enumeration": "7"
    },
-   "solution": "NEWPORT"
+   "solution": "NEWPORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This place in the Isle of Wight",
+      "at": 0,
+      "meaning": "the chief town of the island off England's south coast"
+     },
+     {
+      "text": "gets the news in Virginia",
+      "at": 32,
+      "meaning": "a city in Virginia has the same name with the word News added after it"
+     }
+    ],
+    "explanation": {
+     "surface": "A small English island town hears what is going on in America.",
+     "walkthrough": "'news' is part of a name: the Virginia city has the town's name followed by 'News'.",
+     "definitionFit": "It is the island's chief town, and with News added it becomes a shipbuilding city in America."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "news"
+    }
+   }
   },
   {
    "number": 7,
@@ -179,7 +423,32 @@
     "text": "Such is the daily round",
     "enumeration": "7"
    },
-   "solution": "ROUTINE"
+   "solution": "ROUTINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such is the daily round",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such is the daily round",
+       "at": 0,
+       "note": "the daily round is the set of things a person does in the same way each day"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A regular unvarying sequence of tasks is what people go through every day."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 8,
@@ -199,7 +468,34 @@
      }
     ]
    },
-   "solution": "LITTLESLAM"
+   "solution": "LITTLESLAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is it in a house of cards that the door is closed with such moderate violence?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is it in a house of cards that the door is closed with such moderate violence?",
+       "at": 0,
+       "note": "'cards' points to a feat in the game of bridge whose name could also describe shutting a door, but not too hard"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "At bridge, it is the winning of twelve of the thirteen tricks; the rest of the clue takes the name as a modest bang of a door.",
+     "definitionFit": "Winning twelve tricks at bridge has a name that suggests a modest bang of the door."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cards"
+    }
+   }
   },
   {
    "number": 9,
@@ -213,7 +509,32 @@
     "text": "Scene of a classical boar hunt",
     "enumeration": "7"
    },
-   "solution": "CALYDON"
+   "solution": "CALYDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scene of a classical boar hunt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Scene of a classical boar hunt",
+       "at": 0,
+       "note": "a place in Greek myth, where Meleager and Atalanta hunted a monstrous beast sent by Artemis"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight question of Greek mythology.",
+     "definitionFit": "Artemis sent a giant beast to ravage this Aetolian city, and Meleager killed it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -227,7 +548,35 @@
     "text": "It might be thought that this was the uniform worn by. 1 across",
     "enumeration": "7"
    },
-   "solution": "LAWSUIT"
+   "solution": "LAWSUIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It might be thought that this was the uniform worn by. 1 across",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It might be thought that this was the uniform worn by. 1 across",
+       "at": 0,
+       "note": "a court case, playfully taken as the outfit of somebody in the legal profession"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders what official dress a legal officer puts on.",
+     "walkthrough": "'It might be thought' admits the pun: the second half of the word can be clothes as well as a case in court.",
+     "definitionFit": "A case in court contains a word for an outfit, so it could pass for a lawyer's clothes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "uniform"
+    }
+   }
   },
   {
    "number": 11,
@@ -241,7 +590,48 @@
     "text": "Sweet girls' follow the doctor",
     "enumeration": "8"
    },
-   "solution": "MOLASSES"
+   "solution": "MOLASSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sweet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follow",
+       "at": 13,
+       "note": "to follow is to come after, so one piece stands behind another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the doctor",
+       "at": 20,
+       "gives": "MO",
+       "note": "an MO is a medical officer, an army doctor"
+      },
+      {
+       "words": "girls'",
+       "at": 6,
+       "gives": "LASSES",
+       "note": "lasses are girls, especially in Scotland and northern England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Charming young women trail after a physician.",
+     "walkthrough": "'Sweet' looks like an adjective for the girls, but it is a noun: something sweet.",
+     "definitionFit": "Taken as a noun, it is a sugary substance, the thick dark treacle left from refining."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sweet"
+    }
+   }
   },
   {
    "number": 12,
@@ -255,7 +645,33 @@
     "text": "A window to open upon learning?",
     "enumeration": "5"
    },
-   "solution": "ORIEL"
+   "solution": "ORIEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A window to open upon learning?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A window to open upon learning?",
+       "at": 0,
+       "note": "a projecting kind of window that shares its name with an Oxford college"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'learning' points to a university: the window's name is also that of an Oxford college.",
+     "definitionFit": "It is a projecting bay in a wall, and an Oxford college bears the same name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "open"
+    }
+   }
   },
   {
    "number": 13,
@@ -266,7 +682,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Christians's guide",
+    "text": "Christiana's guide",
     "enumeration": "5,5",
     "separators": [
      {
@@ -275,7 +691,32 @@
      }
     ]
    },
-   "solution": "GREATHEART"
+   "solution": "GREATHEART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Christiana's guide",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Christiana's guide",
+       "at": 0,
+       "note": "Christiana is the wife in the second part of The Pilgrim's Progress, and a brave man escorts her"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A literary question: the book is John Bunyan's The Pilgrim's Progress.",
+     "definitionFit": "In Bunyan's The Pilgrim's Progress he escorts the heroine and her children on their journey."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -289,7 +730,29 @@
     "text": "This supplementary exercise is not for the pedestrian",
     "enumeration": "5"
    },
-   "solution": "RIDER"
+   "solution": "RIDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This supplementary exercise",
+      "at": 0,
+      "meaning": "in geometry, an extra problem set as a follow-up to a theorem"
+     },
+     {
+      "text": "is not for the pedestrian",
+      "at": 28,
+      "meaning": "a pedestrian goes on foot, so this is the opposite: a person on horseback or a bicycle"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'exercise' suggests physical training, but it is a school geometry problem.",
+     "definitionFit": "It is an extra problem attached to a theorem, and also someone on horseback, the opposite of a walker."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "exercise"
+    }
+   }
   },
   {
    "number": 15,
@@ -303,7 +766,35 @@
     "text": "No chemise?",
     "enumeration": "9"
    },
-   "solution": "SHIFTLESS"
+   "solution": "SHIFTLESS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "chemise",
+       "at": 3,
+       "gives": "SHIFT",
+       "note": "a shift is a woman's loose undergarment, another name for a chemise"
+      },
+      {
+       "words": "No",
+       "at": 0,
+       "gives": "LESS",
+       "note": "the ending -less means without, or having no"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is missing an undergarment.",
+     "walkthrough": "There is no definition: the clue describes someone without the garment, read literally. The real word means lazy or ineffectual."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 15,
@@ -317,7 +808,32 @@
     "text": "Cart-tails (anag.)",
     "enumeration": "9"
    },
-   "solution": "SCARLATTI"
+   "solution": "SCARLATTI",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "short for anagram, so the letters are to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cart-tails",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only an anagram with no definition. The result is the surname of two Italian composers, father and son."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -337,7 +853,34 @@
      }
     ]
    },
-   "solution": "AFTERDARK"
+   "solution": "AFTERDARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not necessarily when Wilkie Collins wrote it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not necessarily when Wilkie Collins wrote it",
+       "at": 0,
+       "note": "the title of a book by this Victorian novelist, which also names a time of day"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The title sounds like a time, so 'when' plays on the hour at which the author was working.",
+     "definitionFit": "Wilkie Collins gave this title to an 1856 story collection, though he may have worked in daylight."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "when"
+    }
+   }
   },
   {
    "number": 17,
@@ -351,7 +894,34 @@
     "text": "Support for the board",
     "enumeration": "7"
    },
-   "solution": "TRESTLE"
+   "solution": "TRESTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Support for the board",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Support for the board",
+       "at": 0,
+       "note": "not backing for a company's directors: a frame that holds up a table top"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shareholders back the directors of a company.",
+     "walkthrough": "'board' suggests company directors, but it is a plank or table top.",
+     "definitionFit": "It is a framework with legs, used in pairs to hold up a table top."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "board"
+    }
+   }
   },
   {
    "number": 18,
@@ -365,7 +935,40 @@
     "text": "This girl is a melody and could become a sailor",
     "enumeration": "7"
    },
-   "solution": "ROSALIA"
+   "solution": "ROSALIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This girl is a melody",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could become",
+       "at": 26,
+       "note": "what could become something else is able to change, so the letters take a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a sailor",
+       "at": 39
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tuneful young woman might go to sea.",
+     "walkthrough": "'could become' signals the anagram, worked from the answer to 'a sailor'. The melody is a musical term for a phrase repeated a step higher.",
+     "definitionFit": "It is a female name, and in music a phrase repeated at successively higher pitches."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "melody"
+    }
+   }
   },
   {
    "number": 19,
@@ -376,10 +979,44 @@
    },
    "length": 5,
    "clue": {
-    "text": "Bit I hate 'to get kicked",
+    "text": "A bit I hate to get kicked",
     "enumeration": "5"
    },
-   "solution": "TIBIA"
+   "solution": "TIBIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bit I hate to get kicked",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "hate to get kicked",
+       "at": 8,
+       "note": "things that get kicked are knocked about, so the letters land in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A bit I",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A footballer complains about a sore part of the body.",
+     "walkthrough": "'kicked' signals an anagram of the first three words, and the whole clue also describes the shin bone.",
+     "definitionFit": "It is the shin bone, where a kick hurts most."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "bit"
+    }
+   }
   },
   {
    "number": 19,
@@ -393,7 +1030,33 @@
     "text": "One of a pair of whom it was said that neither of them ever despaired of the Commonwealth",
     "enumeration": "7"
    },
-   "solution": "TADPOLE"
+   "solution": "TADPOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of a pair of whom it was said that neither of them ever despaired of the Commonwealth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of a pair of whom it was said that neither of them ever despaired of the Commonwealth",
+       "at": 0,
+       "note": "one of two party hacks in Disraeli's novel Coningsby; the other is Taper"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A literary question: the quotation is from Disraeli's political novel Coningsby, about a pair of scheming party men.",
+     "definitionFit": "He and Taper are the scheming party hacks in Disraeli's novel Coningsby."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Commonwealth"
+    }
+   }
   },
   {
    "number": 20,
@@ -407,7 +1070,60 @@
     "text": "Most of a boot is under the insect; better the other way about",
     "enumeration": "7"
    },
-   "solution": "BUGABOO"
+   "solution": "BUGABOO",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is under",
+       "at": 15,
+       "note": "in a down entry, what is under something is written below it"
+      },
+      {
+       "text": "better the other way about",
+       "at": 36,
+       "note": "the setter's aside that the opposite arrangement would be preferable, so the order stated first is kept"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the insect",
+       "at": 24,
+       "gives": "BUG",
+       "note": "a bug is an insect"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Most of",
+         "at": 0,
+         "note": "most of something is not quite all, so the final letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a boot",
+         "at": 8
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone would rather stamp on a creepy-crawly than have it on top of their footwear.",
+     "walkthrough": "'is under' works because this is a down entry. 'Most of' drops the T, and 'better the other way about' only remarks that insects belong beneath boots. No definition: the word means a bogey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 21,
@@ -421,7 +1137,33 @@
     "text": "-Proverbially, clean in retreat",
     "enumeration": "5"
    },
-   "solution": "HEELS"
+   "solution": "HEELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Proverbially, clean in retreat",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Proverbially, clean in retreat",
+       "at": 1,
+       "note": "think of the stock phrase in which someone running away shows a clean pair of these"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "To run away is to 'show a clean pair' of them, which is why they are clean only in retreat.",
+     "definitionFit": "The idiom for fleeing is to show a clean pair of these, the backs of the feet."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "clean"
+    }
+   }
   },
   {
    "number": 22,
@@ -441,7 +1183,32 @@
      }
     ]
    },
-   "solution": "LONGDOGS"
+   "solution": "LONGDOGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Greyhounds' soubriquet, not dachshunds'",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Greyhounds' soubriquet, not dachshunds'",
+       "at": 0,
+       "note": "a country nickname for greyhounds, though by its sense it might suit a dachshund's stretched body better"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A dachshund, with its stretched body, seems to deserve the nickname, but it belongs to the greyhound.",
+     "definitionFit": "It is a dialect nickname for coursing hounds, despite the stretched build of the dachshund."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -455,7 +1222,33 @@
     "text": "\"Black is the badge of hell, The hue of dungeons and: the suit of\" (L.L.L,).",
     "enumeration": "5"
    },
-   "solution": "NIGHT"
+   "solution": "NIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Black is the badge of hell, The hue of dungeons and: the suit of\" (L.L.L,",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Black is the badge of hell, The hue of dungeons and: the suit of\" (L.L.L,",
+       "at": 1,
+       "note": "a line of Shakespeare's Love's Labour's Lost with its last word missing; the word wanted names something dark"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Complete the quotation: L.L.L. is Shakespeare's Love's Labour's Lost, and the King of Navarre is speaking.",
+     "definitionFit": "It is the missing last word of the King of Navarre's line, the dark hours dressed in black."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "suit"
+    }
+   }
   },
   {
    "number": 24,
@@ -468,6 +1261,32 @@
    "clue": {
     "text": "Maitland who was silent",
     "enumeration": "4"
+   },
+   "solution": "DEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Maitland who was silent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Maitland who was silent",
+       "at": 0,
+       "note": "the clergyman in Maxwell Gray's Victorian novel about the silence of a guilty man; his church rank is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A literary question: Maxwell Gray's 1886 novel has a title about Maitland's silence, naming his rank in the Church.",
+     "definitionFit": "It is the cathedral rank of the guilty clergyman in Maxwell Gray's 1886 novel."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -482,7 +1301,11 @@
     "text": "O; at last Guildford !",
     "enumeration": "7"
    },
-   "solution": "ASTOLAT"
+   "solution": "ASTOLAT",
+   "annotationWithheld": {
+    "why": "Clue held as 'O; at last Guildford !': 'Guildford' defines ASTOLAT and 'O at last' is its exact anagram, but no word signals the anagram.",
+    "clue": "O; at last Guildford !"
+   }
   },
   {
    "number": 26,
@@ -496,7 +1319,33 @@
     "text": "Tosti said it with music",
     "enumeration": "7"
    },
-   "solution": "GOODBYE"
+   "solution": "GOODBYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tosti said it with music",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tosti said it with music",
+       "at": 0,
+       "note": "the title of a famous parlour song by the Italian composer Paolo Tosti, a word people say to each other"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Tosti was a composer of Victorian drawing-room ballads; the clue wants the title of his best known English one.",
+     "definitionFit": "Paolo Tosti's best known English ballad has this farewell as its title."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "said"
+    }
+   }
   },
   {
    "number": 27,
@@ -528,7 +1377,34 @@
      }
     ]
    },
-   "solution": "THEMANINTHEMOON"
+   "solution": "THEMANINTHEMOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Everybody looks up to him",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Everybody looks up to him",
+       "at": 0,
+       "note": "to look up to someone is to admire them, but here the eyes are literally raised to the sky"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'looks up to' suggests admiration; take it literally, as gazing at the night sky.",
+     "definitionFit": "His face is seen in the lunar disc, so people raise their eyes to see him."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "looks"
+    }
+   }
   }
  ]
 }
