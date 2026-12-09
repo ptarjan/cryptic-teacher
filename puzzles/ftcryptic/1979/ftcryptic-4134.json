@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-08",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed; printed-crossing fills: 17-down",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "LUCIFER",
    "1-down": "LOCKOUT",
@@ -51,6 +51,9 @@
    "27-across": "NURSERY"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,7 +67,31 @@
     "text": "No more than a match for Old Nick",
     "enumeration": "7"
    },
-   "solution": "LUCIFER"
+   "solution": "LUCIFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No more than a match",
+      "at": 0,
+      "meaning": "an old name for a friction match, the kind struck to get a light"
+     },
+     {
+      "text": "Old Nick",
+      "at": 25,
+      "meaning": "a nickname for the Devil"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone can equal the Devil, but not beat him.",
+     "walkthrough": "'A match for' suggests a worthy opponent; here it is something you strike.",
+     "definitionFit": "Early friction matches were sold under this name, which is also the name of the fallen angel, Satan."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "match"
+    }
+   }
   },
   {
    "number": 1,
@@ -84,7 +111,41 @@
      }
     ]
    },
-   "solution": "LOCKOUT"
+   "solution": "LOCKOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Industrial stoppage",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Hair",
+       "at": 0,
+       "gives": "LOCK",
+       "note": "a lock is a tress of hair"
+      },
+      {
+       "words": "displaced",
+       "at": 5,
+       "gives": "OUT",
+       "note": "something displaced has been put out of its position"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's hairdo is ruffled in the course of a strike.",
+     "walkthrough": "The stoppage is the employer's doing, not the workers': staff are shut out.",
+     "definitionFit": "Employers halt work by barring staff from the premises during a dispute."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hair"
+    }
+   }
   },
   {
    "number": 2,
@@ -104,7 +165,41 @@
      }
     ]
    },
-   "solution": "CRIMEWAVE"
+   "solution": "CRIMEWAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wrong epidemic",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Offence",
+       "at": 0,
+       "gives": "CRIME",
+       "note": "an offence is a breach of the law"
+      },
+      {
+       "words": "to signal",
+       "at": 8,
+       "gives": "WAVE",
+       "note": "to signal with the hand, in greeting or to attract attention"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is an offence to report the wrong outbreak of disease.",
+     "walkthrough": "'Wrong' looks like an adjective meaning mistaken; it is a noun, an evil deed.",
+     "definitionFit": "A wrong is an unlawful deed, so an epidemic of wrongs is a sudden surge in lawbreaking."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "wrong"
+    }
+   }
   },
   {
    "number": 3,
@@ -118,7 +213,51 @@
     "text": "French leader in position to write story",
     "enumeration": "5"
    },
-   "solution": "FABLE"
+   "solution": "FABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "write story",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 7,
+         "note": "the leader is the one at the front, so take the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "French",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "in position to",
+       "at": 14,
+       "gives": "ABLE",
+       "note": "someone in a position to do a thing has the means or power to do it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The President of France is well placed to pen a tale.",
+     "walkthrough": "'French leader' suggests a president; it is only the first letter of the word.",
+     "definitionFit": "Used as an old verb, it means to compose fiction or tell invented tales."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leader"
+    }
+   }
   },
   {
    "number": 4,
@@ -132,7 +271,48 @@
     "text": "Revolution worker puts in writing",
     "enumeration": "9"
    },
-   "solution": "ROUNDHAND"
+   "solution": "ROUNDHAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "writing",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "puts in",
+       "at": 18,
+       "note": "putting something in adds it alongside what is there already"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Revolution",
+       "at": 0,
+       "gives": "ROUND",
+       "note": "a revolution is one complete circuit"
+      },
+      {
+       "words": "worker",
+       "at": 11,
+       "gives": "HAND",
+       "note": "a hand is a manual worker, as in farmhand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A labourer sets down an account of the uprising.",
+     "walkthrough": "'Puts in writing' reads as one phrase; 'puts in' only joins the pieces, and 'writing' is the definition.",
+     "definitionFit": "It is a style of penmanship with bold, curved letters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Revolution"
+    }
+   }
   },
   {
    "number": 5,
@@ -146,7 +326,29 @@
     "text": "Moslem lady bearing fruit",
     "enumeration": "7"
    },
-   "solution": "SULTANA"
+   "solution": "SULTANA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Moslem lady",
+      "at": 0,
+      "meaning": "the wife, mother or daughter of a Muslim ruler"
+     },
+     {
+      "text": "fruit",
+      "at": 20,
+      "meaning": "a small seedless dried grape"
+     }
+    ],
+    "explanation": {
+     "surface": "A Muslim woman arrives carrying fruit.",
+     "definitionFit": "A sultan's wife or daughter bears this title, and it is also a pale seedless raisin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bearing"
+    }
+   }
   },
   {
    "number": 5,
@@ -160,7 +362,48 @@
     "text": "One ran about with saw",
     "enumeration": "5"
    },
-   "solution": "SPIED"
+   "solution": "SPIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "saw",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 8,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ran",
+       "at": 4,
+       "gives": "SPED",
+       "note": "ran means went fast"
+      },
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody dashed around carrying a carpenter's tool.",
+     "walkthrough": "'Saw' looks like a tool; it is the past tense of see. 'About' places the word for 'ran' around the numeral.",
+     "definitionFit": "Both are past tenses for catching sight of something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "saw"
+    }
+   }
   },
   {
    "number": 6,
@@ -180,7 +423,40 @@
      }
     ]
    },
-   "solution": "LONGJOHNS"
+   "solution": "LONGJOHNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "winter wear",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Extended",
+       "at": 0,
+       "gives": "LONG",
+       "note": "extended means lengthy"
+      },
+      {
+       "words": "boy's",
+       "at": 9,
+       "gives": "JOHNS",
+       "note": "John is a boy's name, here with its possessive S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lad's cold-weather clothing has been lengthened.",
+     "definitionFit": "Warm underwear with full-length legs, put on in cold weather."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "boy's"
+    }
+   }
   },
   {
    "number": 7,
@@ -194,7 +470,40 @@
     "text": "Collect for a service",
     "enumeration": "5"
    },
-   "solution": "AMASS"
+   "solution": "AMASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Collect",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 12,
+       "gives": "A"
+      },
+      {
+       "words": "service",
+       "at": 14,
+       "gives": "MASS",
+       "note": "a church service, especially a Catholic one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A short prayer is said at a church service.",
+     "walkthrough": "A 'collect' is also a short church prayer, which suits the service; here it is simply the verb.",
+     "definitionFit": "Both are verbs meaning to gather together or accumulate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Collect"
+    }
+   }
   },
   {
    "number": 8,
@@ -208,7 +517,51 @@
     "text": "Request another cane with suspicion",
     "enumeration": "7"
    },
-   "solution": "ASKANCE"
+   "solution": "ASKANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with suspicion",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Request",
+       "at": 0,
+       "gives": "ASK",
+       "note": "to request is to put a question or plea"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "another",
+         "at": 8,
+         "note": "another suggests a different version, so the letters take a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cane",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wary person demands a second walking stick.",
+     "walkthrough": "'Another' calls for a different version of CANE, making ANCE.",
+     "definitionFit": "To look at someone this way is to view them with distrust."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "another"
+    }
+   }
   },
   {
    "number": 9,
@@ -222,7 +575,41 @@
     "text": "Go up to third-rate member",
     "enumeration": "5"
    },
-   "solution": "CLIMB"
+   "solution": "CLIMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "third-rate",
+       "at": 9,
+       "gives": "C",
+       "note": "C is the third grade, after A and B"
+      },
+      {
+       "words": "member",
+       "at": 20,
+       "gives": "LIMB",
+       "note": "a member of the body is an arm or a leg"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone approaches a poor-quality member of a club.",
+     "walkthrough": "'Go up to' reads as approach, but the definition stops at 'up'.",
+     "definitionFit": "Both mean to ascend, as on a ladder or hill."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "member"
+    }
+   }
   },
   {
    "number": 10,
@@ -242,7 +629,41 @@
      }
     ]
    },
-   "solution": "UNIONJACK"
+   "solution": "UNIONJACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "set standard for Great Britain",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Joining",
+       "at": 0,
+       "gives": "UNION",
+       "note": "a joining together is a union"
+      },
+      {
+       "words": "sailor",
+       "at": 8,
+       "gives": "JACK",
+       "note": "Jack, or Jack Tar, is a traditional name for a sailor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Enlisting a sailor is meant to establish a benchmark for the country.",
+     "walkthrough": "'Standard' suggests a level of quality; here it is a flag.",
+     "definitionFit": "A standard is a flag, and this is the one fixed as Britain's national banner."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "standard"
+    }
+   }
   },
   {
    "number": 11,
@@ -262,7 +683,40 @@
      }
     ]
    },
-   "solution": "OPENENDED"
+   "solution": "OPENENDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with no fixed limit",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Golf championship perhaps",
+       "at": 0,
+       "gives": "OPEN",
+       "note": "the Open is a leading golf championship; 'perhaps' because other sports have opens too"
+      },
+      {
+       "words": "finished",
+       "at": 26,
+       "gives": "ENDED",
+       "note": "finished means came to a close"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A golf tournament may have come to a close without any set boundary.",
+     "definitionFit": "Describes a contract or question whose extent or duration is not decided beforehand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "finished"
+    }
+   }
   },
   {
    "number": 12,
@@ -276,7 +730,35 @@
     "text": "Expedition leader who hoped to fleece his quarry",
     "enumeration": "5"
    },
-   "solution": "JASON"
+   "solution": "JASON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Expedition leader who hoped to fleece his quarry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Expedition leader who hoped to fleece his quarry",
+       "at": 0,
+       "note": "to fleece is to swindle, but here the woolly sense matters: the quarry was a golden one in Greek myth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The head of an expedition plans to swindle the person being hunted.",
+     "walkthrough": "'Fleece' reads as swindle; it points to the Golden Fleece, which the leader of the Argonauts sailed to find.",
+     "definitionFit": "He led the Argonauts in Greek myth on the voyage to seize the Golden Fleece."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fleece"
+    }
+   }
   },
   {
    "number": 13,
@@ -290,7 +772,30 @@
     "text": "Mark out a suspicion",
     "enumeration": "5"
    },
-   "solution": "TRACE"
+   "solution": "TRACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mark out",
+      "at": 0,
+      "meaning": "to sketch or draw the outline of something"
+     },
+     {
+      "text": "a suspicion",
+      "at": 9,
+      "meaning": "a very small amount, as in a suspicion of garlic"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone singles out a doubt.",
+     "walkthrough": "'Suspicion' is not distrust here but a tiny quantity.",
+     "definitionFit": "As a verb it is to draw an outline; as a noun it is a barely detectable amount, a hint."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "suspicion"
+    }
+   }
   },
   {
    "number": 14,
@@ -304,7 +809,53 @@
     "text": "Pick right poem to take to pole",
     "enumeration": "9"
    },
-   "solution": "ELECTRODE"
+   "solution": "ELECTRODE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pole",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to take",
+       "at": 16,
+       "note": "taking something along adds it to what is already there"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pick",
+       "at": 0,
+       "gives": "ELECT",
+       "note": "to pick is to choose, as by voting"
+      },
+      {
+       "words": "right",
+       "at": 5,
+       "gives": "R"
+      },
+      {
+       "words": "poem",
+       "at": 11,
+       "gives": "ODE",
+       "note": "an ode is a lyric poem"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An explorer chooses suitable verse to carry to the Arctic.",
+     "walkthrough": "'Pole' suggests the Arctic; it is an electrical terminal. 'To take' joins the pieces.",
+     "definitionFit": "An anode or cathode is a terminal, a pole of a battery or cell."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pole"
+    }
+   }
   },
   {
    "number": 15,
@@ -324,7 +875,54 @@
      }
     ]
    },
-   "solution": "AITCHBONE"
+   "solution": "AITCHBONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cut of beef",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "given to",
+       "at": 7,
+       "note": "handing one thing to another sets the pieces side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Letter",
+       "at": 0,
+       "gives": "AITCH",
+       "note": "aitch is the name of the letter H written out"
+      },
+      {
+       "words": "second-grade",
+       "at": 16,
+       "gives": "B",
+       "note": "B is the grade below A"
+      },
+      {
+       "words": "individual",
+       "at": 29,
+       "gives": "ONE",
+       "note": "an individual is a single person or thing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mediocre person is handed some post along with a joint of meat.",
+     "walkthrough": "'Letter' suggests the post; it is the spelt-out name of one letter of the alphabet. 'Given to' just joins the pieces.",
+     "definitionFit": "It is a butcher's joint taken from over the rump bone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Letter"
+    }
+   }
   },
   {
    "number": 16,
@@ -338,7 +936,47 @@
     "text": "Wild bloomer to worry one student",
     "enumeration": "9"
    },
-   "solution": "TORMENTIL"
+   "solution": "TORMENTIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wild bloomer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to worry",
+       "at": 13,
+       "gives": "TORMENT",
+       "note": "to worry is to pester or distress"
+      },
+      {
+       "words": "one",
+       "at": 22,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "student",
+       "at": 26,
+       "gives": "L",
+       "note": "L is for learner, as on a British learner driver's plate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dreadful blunder is enough to make a student anxious.",
+     "walkthrough": "A 'bloomer' is British slang for a blunder; here it is something that blooms.",
+     "definitionFit": "It is a yellow-flowered wild plant of heaths and moors."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bloomer"
+    }
+   }
   },
   {
    "number": 17,
@@ -352,7 +990,57 @@
     "text": "Circular garden plot confused niece into submission",
     "enumeration": "9"
    },
-   "solution": "OBEDIENCE"
+   "solution": "OBEDIENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "submission",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Circular",
+       "at": 0,
+       "gives": "O",
+       "note": "the letter O is a circle in shape"
+      },
+      {
+       "words": "garden plot",
+       "at": 9,
+       "gives": "BED",
+       "note": "a bed is a patch of garden for flowers"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confused",
+         "at": 21,
+         "note": "confused means muddled, so letters lose their usual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "niece",
+         "at": 30
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl gets so lost in a round garden that she gives in.",
+     "walkthrough": "'Confused' rearranges NIECE into IENCE.",
+     "definitionFit": "Submission to authority is doing as one is told."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plot"
+    }
+   }
   },
   {
    "number": 18,
@@ -366,7 +1054,40 @@
     "text": "Falsely profess queen is an impostor",
     "enumeration": "9"
    },
-   "solution": "PRETENDER"
+   "solution": "PRETENDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an impostor",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Falsely profess",
+       "at": 0,
+       "gives": "PRETEND",
+       "note": "to profess falsely is to make believe"
+      },
+      {
+       "words": "queen",
+       "at": 16,
+       "gives": "ER",
+       "note": "ER is Elizabeth Regina, the royal cipher of Queen Elizabeth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People lie that the monarch is a fraud.",
+     "definitionFit": "Someone who claims a title or identity without right to it is a fraud."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "queen"
+    }
+   }
   },
   {
    "number": 18,
@@ -380,7 +1101,35 @@
     "text": "Student not honoured by university",
     "enumeration": "7"
    },
-   "solution": "PASSMAN"
+   "solution": "PASSMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Student not honoured by university",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Student not honoured by university",
+       "at": 0,
+       "note": "honoured here means awarded an honours degree, the higher class of British degree; this student takes the ordinary one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A university fails to recognise one of its students.",
+     "walkthrough": "'Honoured' suggests praise; it refers to an honours degree. At British universities the ordinary degree without honours is a pass degree.",
+     "definitionFit": "An old university term for someone who takes a degree without honours."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "honoured"
+    }
+   }
   },
   {
    "number": 19,
@@ -394,7 +1143,31 @@
     "text": "Fish had an unpleasant aroma they say",
     "enumeration": "5"
    },
-   "solution": "SMELT"
+   "solution": "SMELT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fish",
+      "at": 0,
+      "meaning": "a small silvery food fish related to the salmon"
+     },
+     {
+      "text": "had an unpleasant aroma they say",
+      "at": 5,
+      "meaning": "stank or was whiffy, in the British past tense"
+     }
+    ],
+    "explanation": {
+     "surface": "People report that the fish stank.",
+     "walkthrough": "'They say' looks like a sound signal, but both senses are spelt alike; it only passes on the gossip about the odour.",
+     "definitionFit": "A small silvery sea creature shares its name with the British past tense for giving off an odour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "say"
+    }
+   }
   },
   {
    "number": 20,
@@ -408,7 +1181,54 @@
     "text": "In consequence of article on engineers from the pen of one unnamed",
     "enumeration": "7"
    },
-   "solution": "THEREBY"
+   "solution": "THEREBY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In consequence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 26,
+       "note": "in a down entry, one piece on another sits above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "article",
+       "at": 18,
+       "gives": "THE",
+       "note": "the definite article in grammar"
+      },
+      {
+       "words": "engineers",
+       "at": 29,
+       "gives": "RE",
+       "note": "RE is the Royal Engineers of the British Army"
+      },
+      {
+       "words": "from the pen of one unnamed",
+       "at": 39,
+       "gives": "BY",
+       "note": "a book from someone's pen is written thus, with the author's name left out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something follows from an anonymous piece of journalism about engineers.",
+     "walkthrough": "'Article' suggests a newspaper piece; it is the grammatical kind. 'On' sets it above the engineers.",
+     "definitionFit": "Both mean as a result of that."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   },
   {
    "number": 21,
@@ -422,7 +1242,30 @@
     "text": "Hard-up supporting film",
     "enumeration": "5"
    },
-   "solution": "SHORT"
+   "solution": "SHORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hard-up",
+      "at": 0,
+      "meaning": "lacking money"
+     },
+     {
+      "text": "supporting film",
+      "at": 8,
+      "meaning": "a brief picture screened before the main feature"
+     }
+    ],
+    "explanation": {
+     "surface": "A movie shows sympathy for the poor.",
+     "walkthrough": "'Supporting' reads as backing; it describes the lesser film on a cinema programme.",
+     "definitionFit": "Someone lacking cash is this, and so is a brief picture screened before the main feature."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "supporting"
+    }
+   }
   },
   {
    "number": 22,
@@ -436,7 +1279,45 @@
     "text": "Creature a scoundrel beheaded",
     "enumeration": "5"
    },
-   "solution": "OTTER"
+   "solution": "OTTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Creature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "beheaded",
+       "at": 21,
+       "note": "beheading cuts off the head, so the first letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a scoundrel",
+       "at": 9,
+       "gives": "ROTTER",
+       "note": "a rotter is an old-fashioned British word for a nasty person"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A villainous beast has had its head chopped off.",
+     "walkthrough": "'Beheaded' takes the first letter, R, off ROTTER.",
+     "definitionFit": "A fish-eating river mammal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "beheaded"
+    }
+   }
   },
   {
    "number": 23,
@@ -450,7 +1331,48 @@
     "text": "Way in London to build team not costing the earth",
     "enumeration": "9"
    },
-   "solution": "CHEAPSIDE"
+   "solution": "CHEAPSIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Way in London",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to build",
+       "at": 14,
+       "note": "building is putting parts together to make a whole"
+      }
+     ],
+     "parts": [
+      {
+       "words": "not costing the earth",
+       "at": 28,
+       "gives": "CHEAP",
+       "note": "something that does not cost the earth is inexpensive"
+      },
+      {
+       "words": "team",
+       "at": 23,
+       "gives": "SIDE",
+       "note": "a team in sport is a side"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "London has found a method of assembling a squad without spending a fortune.",
+     "walkthrough": "'Way' suggests a method; it is a road. 'To build' joins the pieces, the team going last.",
+     "definitionFit": "It is a historic street in the City of London, near St Paul's."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Way"
+    }
+   }
   },
   {
    "number": 23,
@@ -464,7 +1386,31 @@
     "text": "A budgerigar is likely to be secretive",
     "enumeration": "5"
    },
-   "solution": "CAGEY"
+   "solution": "CAGEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A budgerigar is likely to be",
+      "at": 0,
+      "meaning": "a pet budgie usually lives behind bars, and adding Y to its home makes a playful adjective"
+     },
+     {
+      "text": "secretive",
+      "at": 29,
+      "meaning": "guarded and unwilling to give information"
+     }
+    ],
+    "explanation": {
+     "surface": "A pet bird probably keeps things to itself.",
+     "walkthrough": "A budgerigar, or budgie, is a small parrot kept as a pet; the first half makes a punning adjective from where it lives.",
+     "definitionFit": "A guarded person is this, and a pet bird kept behind bars could playfully be described so."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "secretive"
+    }
+   }
   },
   {
    "number": 24,
@@ -477,6 +1423,49 @@
    "clue": {
     "text": "Bird is sanctimonious in mine",
     "enumeration": "5"
+   },
+   "solution": "PIPIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "one piece goes in another, so it is enclosed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mine",
+       "at": 25,
+       "gives": "PIT",
+       "note": "a pit is a coal mine"
+      },
+      {
+       "words": "sanctimonious",
+       "at": 8,
+       "gives": "PI",
+       "note": "pi, short for pious, is British slang for sanctimonious"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A self-righteous bird lives down a coal mine.",
+     "walkthrough": "'In mine' may read as 'in my own'; the mine is a colliery, and 'in' sets the sanctimonious piece within it.",
+     "definitionFit": "A small brown songbird, as in meadow or tree."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "mine"
+    }
    }
   },
   {
@@ -491,7 +1480,51 @@
     "text": "Confusing them should it seemed to me -",
     "enumeration": "9"
    },
-   "solution": "METHOUGHT"
+   "solution": "METHOUGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it seemed to me",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Confusing",
+         "at": 0,
+         "note": "to confuse things is to muddle them, so letters are put out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "them",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "words": "should",
+       "at": 15,
+       "gives": "OUGHT",
+       "note": "both express duty: you should go, you ... to go"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "I had the impression that I was meant to bewilder those people.",
+     "walkthrough": "'Confusing' seems to say what others feel; it is the anagram signal. The trailing dash only leads the surface on into the next clue.",
+     "definitionFit": "An archaic one-word way of saying 'I had the impression', familiar from Shakespeare."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Confusing"
+    }
+   }
   },
   {
    "number": 26,
@@ -505,7 +1538,41 @@
     "text": "… confine church to copper collection",
     "enumeration": "5"
    },
-   "solution": "PENCE"
+   "solution": "PENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "copper collection",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "confine",
+       "at": 2,
+       "gives": "PEN",
+       "note": "to confine animals is to shut them in an enclosure"
+      },
+      {
+       "words": "church",
+       "at": 10,
+       "gives": "CE",
+       "note": "CE is the Church of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Limit a congregation to putting only small change in the plate.",
+     "walkthrough": "The dots only tie the surface to the previous clue. British coins of least value are known as coppers.",
+     "definitionFit": "Britain's smallest coins are called coppers, so several of them make a copper collection."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "copper"
+    }
+   }
   },
   {
    "number": 27,
@@ -519,7 +1586,31 @@
     "text": "Play centre where shooting, is encouraged",
     "enumeration": "7"
    },
-   "solution": "NURSERY"
+   "solution": "NURSERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Play centre",
+      "at": 0,
+      "meaning": "a place where small children are looked after"
+     },
+     {
+      "text": "where shooting, is encouraged",
+      "at": 12,
+      "meaning": "shooting here is what young plants do when they sprout"
+     }
+    ],
+    "explanation": {
+     "surface": "A children's play centre alarmingly promotes the use of guns.",
+     "walkthrough": "'Shooting' suggests guns; it is plants putting out shoots. The comma has no job.",
+     "definitionFit": "Toddlers play in one, and gardeners raise young plants in another until they sprout."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shooting"
+    }
+   }
   },
   {
    "number": 28,
@@ -532,6 +1623,58 @@
    "clue": {
     "text": "Sweep to let, maybe, on railway",
     "enumeration": "7"
+   },
+   "solution": "LOTTERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sweep",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 21,
+       "note": "one thing placed on another is set next to it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "maybe",
+         "at": 14,
+         "note": "maybe suggests another possibility, so the letters may fall in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to let",
+         "at": 6
+        }
+       ]
+      },
+      {
+       "words": "railway",
+       "at": 24,
+       "gives": "RY",
+       "note": "RY is the abbreviation for railway, as on maps"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chimney sweep may be renting out property beside the railway.",
+     "walkthrough": "'Sweep' is short for sweepstake. 'Maybe' rearranges TO LET into LOTTE, and 'on' joins it to the railway.",
+     "definitionFit": "A sweepstake is a game of chance where tickets are drawn for prizes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sweep"
+    }
    }
   }
  ]
