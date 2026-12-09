@@ -3649,6 +3649,80 @@ def wide_over(wide, ws):
     return bool(wide and ws and (min(w[1] for w in ws) + max(w[3] for w in ws)) / 2 < wide[0])
 
 
+#: SUB_NUMBERED (columns(), any paper; measured on the cached words of times-940, 1933-02-10, and the 165 other filed puzzles whose clues
+#: hold a neighbouring column's words in pieces): a clue list printed in narrow sub-columns (~180 px apart) whose boxes the readers
+#: give one per line ("Garment that Chan-" x 2061-2219 y 3251; "26 It would be out of" x 2221-2405 y 3259, 2 px apart) stands in a
+#: window too wide for one of them: the layout's gutters (right_gutter: the fewest words crossing, in a share of the crop's width;
+#: the alternates' cuts at gutters near the window's edge) cut where no white is, and merge_rows joined every box on a row left to
+#: right ("11 Garment that Chan- 26 It would be out of 12 net swimmers do, place at so"). The window's own clue numbers say where its
+#: columns are: the boxes opening on a clue number (opening_numbers) stand in x clusters, and a cluster of at least STRAY_NUMBERED
+#: numbers that mostly run up the page (the numbers of a list rise down its column; a table's figures or a page's dates do not) is a
+#: print column. With two or more such clusters, the window is cut at each later cluster's leftmost number (one px left of it: the
+#: box edges are taken by their left side, as column_start's cut), provided no more than a third of the numbered lines of the column before reach over the cut by more than a quarter of a
+#: line (a box or two across it is a recogniser's joined line, JOINED_GAPS' to cut): else the window is left whole there. Each part is merged and read as its own column and the window's column is theirs one after another, left to right, as the
+#: print reads. The print left of the first cluster (the page's other print) is a part of its own. A window with fewer than two such
+#: clusters is as it was.
+SUB_NUMBERED = True
+_OPENING_NUMBER = re.compile(r"\W{0,2}(\d{1,2})(?=\s*$|\s*[A-Za-z\"'\u2018\u201c])")
+
+
+def opening_numbers(boxes):
+    """[(box, its clue number)] of the `boxes` (x0, y0, x1, y1, text) that open a clue line: a number alone or ahead of words."""
+    out = []
+    for w in boxes:
+        m = _OPENING_NUMBER.match(str(w[4]))
+        if m:
+            out.append((w, int(m.group(1))))
+    return out
+
+
+def number_columns(starts, height):
+    """[[(box, number), ...] per print column, left to right] of `starts` (opening_numbers): the x clusters (their left edges
+    within a line's height of the cluster's last) holding STRAY_NUMBERED numbers or more, most of them (two thirds of the pairs, in
+    page order) higher than the one over them."""
+    near = height or 0
+    clusters = []
+    for item in sorted(starts, key=lambda s: s[0][0]):
+        if clusters and item[0][0] - clusters[-1][-1][0][0] <= near:
+            clusters[-1].append(item)
+        else:
+            clusters.append([item])
+    out = []
+    for c in clusters:
+        c = sorted(c, key=lambda s: s[0][1])
+        rising = sum(1 for a, b in zip(c, c[1:]) if b[1] > a[1])
+        if len(c) >= STRAY_NUMBERED and 3 * rising >= 2 * (len(c) - 1):
+            out.append(c)
+    return out
+
+
+def sub_columns(rows, height=None):
+    """[rows of each sub-column] of `rows` (the boxes of each row of one clue window), the rows themselves in a one-item list when
+    the window is not cut (SUB_NUMBERED)."""
+    if not SUB_NUMBERED:
+        return [rows]
+    boxes = [w for part in rows for w in part]
+    cols = number_columns(opening_numbers(boxes), height)
+    if len(cols) < 2:
+        return [rows]
+    slack = 0.25 * (height or 0)
+    cuts = []
+    for k, c in enumerate(cols[1:], 1):
+        cut = min(w[0] for w, _ in c) - 1
+        # The column before is no print column apart when more than a third of its numbered lines reach over the cut (a box
+        # or two across it is a recogniser's joined line, as the first row's "1 Not a bearded 16 City of Palestine.").
+        if 3 * sum(1 for w, _ in cols[k - 1] if w[2] - slack > cut) > len(cols[k - 1]):
+            continue
+        cuts.append(cut)
+    if not cuts:
+        return [rows]
+    out = [[] for _ in range(len(cuts) + 1)]
+    for part in rows:
+        for k, group in enumerate(out):
+            group.append([w for w in part if sum(1 for c in cuts if w[0] >= c) == k])
+    return [[part for part in group if part] for group in out]
+
+
 def columns(lines, grid, third=None, margin=40, above=None, left=None, split=None, lead=None, right=None, strip=None):
     """The clue columns under the grid (and with `third`, right of it; with
     `above`, over it; with `left`, left of it; with `lead`, first one left of
@@ -3709,23 +3783,28 @@ def columns(lines, grid, third=None, margin=40, above=None, left=None, split=Non
                 w[2] <= right or heads_on and head_over(w) or over and w[2] <= over and w[0] < gx1 - gutter)]
             placed[side].append(part)
     for side, (x0, x1, *_) in enumerate(wins):
-        # STRAY_RUNS: print set apart from a row's clue line, in the column's window, is not the clue's.
-        for part in stray_runs(placed[side], height) if STRAY_RUNS else placed[side]:
-            if part:
-                text = " ".join(w[4] for w in part)
-                if side + 1 < len(main) and min(w[0] for w in part) < x1 - gutter \
-                        and max(w[2] for w in part) > x1 + gutter and not (side == 0 and wide_over(wide, part)):
-                    # A line printed across both columns, not a clue's ("Prize
-                    # Crossword in The Times tomorrow", "The solution to the
-                    # Collins Competition ..."): it ends the column like STOP.
-                    text = NOTICE
-                cols[side].append((min(w[1] for w in part), max(w[3] for w in part),
-                                   min(w[0] for w in part), max(w[2] for w in part), text))
+        # SUB_NUMBERED: a window holding narrow print columns is read as each of them.
+        for rows in sub_columns(placed[side], height):
+            col = []
+            # STRAY_RUNS: print set apart from a row's clue line, in the column's window, is not the clue's.
+            for part in stray_runs(rows, height) if STRAY_RUNS else rows:
+                if part:
+                    text = " ".join(w[4] for w in part)
+                    if side + 1 < len(main) and min(w[0] for w in part) < x1 - gutter \
+                            and max(w[2] for w in part) > x1 + gutter and not (side == 0 and wide_over(wide, part)):
+                        # A line printed across both columns, not a clue's ("Prize
+                        # Crossword in The Times tomorrow", "The solution to the
+                        # Collins Competition ..."): it ends the column like STOP.
+                        text = NOTICE
+                    col.append((min(w[1] for w in part), max(w[3] for w in part),
+                                min(w[0] for w in part), max(w[2] for w in part), text))
+            cols[side].append(col)
     out = []
-    cols = [merge_rows(col) for col in cols]
+    cols = [[merge_rows(col) for col in subs] for subs in cols]
     # The one DOWN heading the window's columns hold, read alone on its line.
-    downs = [line for col in cols for line in col if clue_text.heading_of(line[4]) == "DOWN"]
-    for side, col in enumerate(cols):
+    downs = [line for subs in cols for col in subs for line in col if clue_text.heading_of(line[4]) == "DOWN"]
+    window_kept = []
+    for side, sub, col, last_sub in [(i, k, c, k + 1 == len(subs)) for i, subs in enumerate(cols) for k, c in enumerate(subs)]:
         kept, last = [], None
         closed = getattr(left, "closed", None)
         for line in col:
@@ -3773,13 +3852,13 @@ def columns(lines, grid, third=None, margin=40, above=None, left=None, split=Non
                 # word the grid's numbers left is not. A column under the
                 # grid after the first may open on a clue whose number was
                 # lost ("Peer inside the pearly gates").
-                carried = side and above is None and (not left or getattr(left, "under", None) and side == 2
+                carried = (side or sub) and above is None and (not left or getattr(left, "under", None) and side == 2
                                               or getattr(left, "band", None)) and (
                     re.match(r"[A-Z][a-z]", line[4]) and len(re.findall(r"[A-Za-z]{2,}", line[4])) >= 3
                     # The rest of the clue the last column ended in, its
                     # count not yet printed ("6 Chewing nuts with tea may"
                     # over "cause lock-jaw (7)").
-                    or out and out[-1] and not COUNT_END.search(out[-1][-1][4])
+                    or (window_kept or out and out[-1]) and not COUNT_END.search((window_kept or out[-1])[-1][4])
                     and re.match(r"[a-z]", line[4]))
                 # A clue's number 1 read as I, l, J, ! or | (tidy() reads it
                 # back): "I Very late at night".
@@ -3798,7 +3877,10 @@ def columns(lines, grid, third=None, margin=40, above=None, left=None, split=Non
                 continue
             kept.append(line)
             last = line[1]
-        out.append(kept)
+        window_kept.extend(kept)
+        if last_sub:
+            out.append(window_kept)
+            window_kept = []
     return tail_spliced(out, left) if getattr(left, "full", None) else out
 
 
