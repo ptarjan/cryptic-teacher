@@ -15,8 +15,36 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "5-across": {
+    "answer": "OBJECT",
+    "sure": 97,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "ADDITION",
+    "sure": 98,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "SIAMESE",
+    "sure": 99,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "MIGHTY",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +57,60 @@
    "clue": {
     "text": "The existence of some reserves in currency",
     "enumeration": "8"
+   },
+   "solution": "PRESENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The existence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 31,
+       "note": "one part is placed within another, as a thing sits in a box"
+      }
+     ],
+     "parts": [
+      {
+       "words": "currency",
+       "at": 34,
+       "gives": "PENCE",
+       "note": "pence are British coins, a hundred to the pound"
+      },
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "some",
+         "at": 17,
+         "note": "only a portion of the neighbouring word is wanted, not all of it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "reserves",
+         "at": 22,
+         "gives": "RES",
+         "note": "the first three letters of the word are the portion used"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bank or treasury is found to hold part of its reserves in cash.",
+     "walkthrough": "'some' takes RES from 'reserves', and 'in' puts it inside PENCE, the British small change.",
+     "definitionFit": "If a thing is present somewhere, it exists there, so the two nouns can stand for each other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reserves"
+    }
    }
   },
   {
@@ -42,6 +124,41 @@
    "clue": {
     "text": "Softly bring up commendation",
     "enumeration": "6"
+   },
+   "solution": "PRAISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "commendation",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Softly",
+       "at": 0,
+       "gives": "P",
+       "note": "P is piano, the musical instruction to play quietly"
+      },
+      {
+       "words": "bring up",
+       "at": 7,
+       "gives": "RAISE",
+       "note": "to raise a child is to rear it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gently mentions an award.",
+     "walkthrough": "'bring up' might suggest turning letters upward in a down clue; it simply means to rear.",
+     "definitionFit": "Both are nouns for words of approval."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Softly"
+    }
    }
   },
   {
@@ -53,8 +170,50 @@
    },
    "length": 6,
    "clue": {
-    "text": "Plan! I've set under 5 across",
+    "text": "Plant! I've set under 5 across",
     "enumeration": "6"
+   },
+   "solution": "ENDIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "set under",
+       "at": 12,
+       "note": "placed below, so in a down entry this part follows the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "5 across",
+       "at": 22,
+       "gives": "END",
+       "note": "the word at 5 across can mean an aim, and so can end"
+      },
+      {
+       "words": "I've",
+       "at": 7,
+       "gives": "IVE",
+       "note": "taken as written, without the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener has put something in the ground beneath another bed.",
+     "walkthrough": "The solution at 5 across is only a pointer to a synonym, END. 'set under' puts IVE below it in this down entry.",
+     "definitionFit": "It is a bitter-leaved vegetable used in salads."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    }
    }
   },
   {
@@ -68,6 +227,41 @@
    "clue": {
     "text": "Go in, in between terraces",
     "enumeration": "5"
+   },
+   "solution": "ENTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "pick": 2,
+       "note": "says to look inside the words that follow for a run of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "between terraces",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor slips through a gap between rows of houses.",
+     "walkthrough": "The second 'in' is the signal; the run crosses the join of 'between' and 'terraces'.",
+     "definitionFit": "To go into a room is to pass inside it, the plain sense of the verb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "between"
+    }
    }
   },
   {
@@ -81,6 +275,11 @@
    "clue": {
     "text": "Lightning strike!",
     "enumeration": "7"
+   },
+   "solution": "CLOBBER",
+   "annotationWithheld": {
+    "why": "The clue as held is 'Lightning strike!' for CLOBBER: 'strike' defines it, but 'Lightning' does not. The print was probably 'Clothing strike!' (a double definition), more letters than an OCR repair may change, and there is no scan crop.",
+    "clue": "Lightning strike!"
    }
   },
   {
@@ -92,8 +291,32 @@
    },
    "length": 6,
    "clue": {
-    "text": "Protest annul a goal",
+    "text": "Protest about a goal",
     "enumeration": "6"
+   },
+   "solution": "OBJECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Protest about",
+      "at": 0,
+      "meaning": "to speak up against something, with the stress on the second syllable"
+     },
+     {
+      "text": "a goal",
+      "at": 14,
+      "meaning": "an aim or purpose, with the stress on the first syllable"
+     }
+    ],
+    "explanation": {
+     "surface": "A football side complains to the referee about a score.",
+     "walkthrough": "The goal is an aim, not a score in football.",
+     "definitionFit": "As a verb it means to voice disapproval; as a noun it is the purpose someone is working towards."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "goal"
+    }
    }
   },
   {
@@ -107,6 +330,47 @@
    "clue": {
     "text": "Fish with one insect? That's bright!",
     "enumeration": "9"
+   },
+   "solution": "BRILLIANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bright",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fish",
+       "at": 0,
+       "gives": "BRILL",
+       "note": "a brill is a European flatfish"
+      },
+      {
+       "words": "one",
+       "at": 10,
+       "gives": "I",
+       "note": "I is the Roman numeral for 1"
+      },
+      {
+       "words": "insect",
+       "at": 14,
+       "gives": "ANT",
+       "note": "an ant is a small insect that lives in colonies"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Using a single bug as bait is a clever way to angle.",
+     "walkthrough": "'Fish' reads as an instruction to an angler; it is a noun, the flatfish brill.",
+     "definitionFit": "Both adjectives mean shining strongly, or very clever."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fish"
+    }
    }
   },
   {
@@ -119,6 +383,56 @@
    "length": 8,
    "clue": {
     "text": "Eastern leader cuts edition and is overshadowed"
+   },
+   "solution": "ECLIPSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "overshadowed",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 8,
+         "note": "the one at the front, so the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Eastern",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "cuts",
+       "at": 15,
+       "gives": "CLIPS",
+       "note": "clips means trims, as with scissors"
+      },
+      {
+       "words": "edition",
+       "at": 20,
+       "gives": "ED"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Asian ruler censors a publication and loses the limelight.",
+     "walkthrough": "'leader' takes the E of 'Eastern'.",
+     "definitionFit": "When the moon does this to the sun it blocks its light; a person outshone suffers the same."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leader"
+    }
    }
   },
   {
@@ -132,6 +446,46 @@
    "clue": {
     "text": "Tied there to dry outside",
     "enumeration": "8"
+   },
+   "solution": "TETHERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tied",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 18,
+       "note": "one part goes round the outside of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to dry",
+       "at": 11,
+       "gives": "TED",
+       "note": "to ted is to spread out new-mown hay for the sun and air"
+      },
+      {
+       "words": "there",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is fastened up in the open air until the damp has gone.",
+     "walkthrough": "'outside' wraps TED, a farming word for spreading hay to dry, around THERE.",
+     "definitionFit": "An animal fastened by a rope to a post is in this state."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outside"
+    }
    }
   },
   {
@@ -145,6 +499,30 @@
    "clue": {
     "text": "Act of summing up a French bill!",
     "enumeration": "8"
+   },
+   "solution": "ADDITION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Act of summing up",
+      "at": 0,
+      "meaning": "working out a total in arithmetic"
+     },
+     {
+      "text": "a French bill!",
+      "at": 18,
+      "meaning": "what a diner in Paris asks the waiter for at the end of a meal"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is totting up what they owe in a Paris restaurant.",
+     "walkthrough": "In a French restaurant the bill is called l'addition.",
+     "definitionFit": "Summing numbers is adding them, and the same spelling is the French word for a restaurant bill."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bill"
+    }
    }
   },
   {
@@ -158,6 +536,54 @@
    "clue": {
     "text": "Grain to grind every Tuesday initially",
     "enumeration": "6"
+   },
+   "solution": "MILLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to grind",
+       "at": 6,
+       "gives": "MILL",
+       "note": "to mill is to crush into flour"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 29,
+         "note": "at the start, so only the opening letters are taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "every",
+         "at": 15
+        },
+        {
+         "words": "Tuesday",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A miller has a weekly appointment to turn corn into flour.",
+     "definitionFit": "It is a cereal with small seeds, grown for food and fodder."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "initially"
+    }
    }
   },
   {
@@ -171,6 +597,40 @@
    "clue": {
     "text": "The French ship is not so large",
     "enumeration": "4"
+   },
+   "solution": "LESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not so large",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The French",
+       "at": 0,
+       "gives": "LE",
+       "note": "le is a French word for 'the'"
+      },
+      {
+       "words": "ship",
+       "at": 11,
+       "gives": "SS",
+       "note": "SS is short for steamship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "France's vessel is smaller than its rivals.",
+     "definitionFit": "A quantity that is smaller than another is this much."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   },
   {
@@ -183,6 +643,49 @@
    "length": 9,
    "clue": {
     "text": "Always seen in fur but it may be cut off"
+   },
+   "solution": "SEVERABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it may be cut off",
+      "at": 23,
+      "note": "the clue uses a clause to describe something with this quality"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "seen in",
+       "at": 7,
+       "note": "what is seen in something is inside it, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fur",
+       "at": 15,
+       "gives": "SABLE",
+       "note": "sable is the dark fur of a marten"
+      },
+      {
+       "words": "Always",
+       "at": 0,
+       "gives": "EVER",
+       "note": "ever means at all times"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone never goes out without a fur, though it might be snipped away.",
+     "walkthrough": "'seen in' puts EVER inside SABLE. The definition is a clause standing for an adjective.",
+     "definitionFit": "To sever is to cut through, and the -able ending says that this can be done."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "seen"
+    }
    }
   },
   {
@@ -196,6 +699,46 @@
    "clue": {
     "text": "Slip when laps ahead of Oriental",
     "enumeration": "5"
+   },
+   "solution": "LAPSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slip",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "ahead of",
+       "at": 15,
+       "note": "in front of, so one part comes before the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "laps",
+       "at": 10
+      },
+      {
+       "words": "Oriental",
+       "at": 24,
+       "gives": "E",
+       "note": "E is short for Eastern"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A runner stumbles while several circuits in front of an Asian rival.",
+     "walkthrough": "'ahead of' sets LAPS before E, for Eastern. 'Slip' is a mistake here, not a stumble.",
+     "definitionFit": "Both are nouns for a small failure, as with one of memory or concentration."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "laps"
+    }
    }
   },
   {
@@ -209,6 +752,51 @@
    "clue": {
     "text": "At a distance from a body of airmen returning",
     "enumeration": "4"
+   },
+   "solution": "AFAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "At a distance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 19
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returning",
+         "at": 36,
+         "note": "coming back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "body of airmen",
+         "at": 21,
+         "gives": "RAF",
+         "note": "the RAF is Britain's Royal Air Force"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A watcher stands well away from a squadron flying home.",
+     "walkthrough": "'returning' turns RAF, Britain's Royal Air Force, into FAR after A.",
+     "definitionFit": "Someone watching from a long way off is watching from this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "returning"
+    }
    }
   },
   {
@@ -222,6 +810,41 @@
    "clue": {
     "text": "12-inch photograph that shocked Crusoe",
     "enumeration": "9"
+   },
+   "solution": "FOOTPRINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that shocked Crusoe",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "12-inch",
+       "at": 0,
+       "gives": "FOOT",
+       "note": "twelve inches make one foot"
+      },
+      {
+       "words": "photograph",
+       "at": 8,
+       "gives": "PRINT",
+       "note": "a print is a photograph on paper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Robinson Crusoe is appalled by a large picture.",
+     "walkthrough": "In Defoe's novel, the castaway Robinson Crusoe believes he is alone until he sees a mark in the sand.",
+     "definitionFit": "Robinson Crusoe was terrified to find the mark of a bare human sole on his island's beach."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "photograph"
+    }
    }
   },
   {
@@ -233,8 +856,31 @@
    },
    "length": 7,
    "clue": {
-    "text": "Asiatic as cats and twins may he",
+    "text": "Asiatic as cats and twins may be",
     "enumeration": "7"
+   },
+   "solution": "SIAMESE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Asiatic",
+      "at": 0,
+      "meaning": "belonging to the country now called Thailand"
+     },
+     {
+      "text": "as cats and twins may be",
+      "at": 8,
+      "meaning": "a word put before a blue-eyed breed of pet and before conjoined siblings"
+     }
+    ],
+    "explanation": {
+     "surface": "Pets and siblings may come from the East.",
+     "walkthrough": "'Asiatic' is an old-fashioned word; the country meant is Thailand under its former name.",
+     "definitionFit": "Siam, now Thailand, is in Asia; the adjective also names a breed of cat and, formerly, conjoined twins."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -247,6 +893,40 @@
    "length": 8,
    "clue": {
     "text": "Hybrid mare's put farther from the sea"
+   },
+   "solution": "UPSTREAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "farther from the sea",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Hybrid",
+       "at": 0,
+       "note": "a hybrid is a mixture, so letters are mixed together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mare's put",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crossbred horse is moved inland.",
+     "walkthrough": "'Hybrid' is the anagram signal, mixing MARE'S PUT.",
+     "definitionFit": "Going against a river's current takes you towards its source and away from the coast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hybrid"
+    }
    }
   },
   {
@@ -260,6 +940,48 @@
    "clue": {
     "text": "Stopping to swindle about everybody",
     "enumeration": "8"
+   },
+   "solution": "STALLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stopping",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 20,
+       "note": "around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to swindle",
+       "at": 9,
+       "gives": "STING",
+       "note": "to sting someone is slang for cheating them of money"
+      },
+      {
+       "words": "everybody",
+       "at": 26,
+       "gives": "ALL",
+       "note": "all means every person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crook pauses before cheating the whole company.",
+     "walkthrough": "'about' puts STING, slang for cheating, around ALL.",
+     "definitionFit": "A car engine that cuts out is doing this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -273,6 +995,41 @@
    "clue": {
     "text": "Objectives at snooker and golf but no joy to motorists",
     "enumeration": "7"
+   },
+   "solution": "POTHOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "no joy to motorists",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Objectives at snooker",
+       "at": 0,
+       "gives": "POT",
+       "note": "a pot is a ball sunk in a pocket, which a snooker player aims for"
+      },
+      {
+       "words": "golf",
+       "at": 26,
+       "gives": "HOLE",
+       "note": "the hole is what a golfer aims for"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Targets in two leisurely sports give drivers no pleasure.",
+     "walkthrough": "'Objectives' covers both games: a pot at snooker, a British form of billiards, and a hole at golf.",
+     "definitionFit": "A pit worn in the road surface jolts cars and annoys their drivers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Objectives"
+    }
    }
   },
   {
@@ -286,6 +1043,41 @@
    "clue": {
     "text": "Unit of work gets nothing therefore",
     "enumeration": "4"
+   },
+   "solution": "ERGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "therefore",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Unit of work",
+       "at": 0,
+       "gives": "ERG",
+       "note": "an erg is a small unit of energy in physics"
+      },
+      {
+       "words": "nothing",
+       "at": 18,
+       "gives": "O",
+       "note": "O looks like a zero"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A team at a firm goes unpaid as a consequence.",
+     "walkthrough": "'Unit of work' is meant in the physics sense.",
+     "definitionFit": "It is the Latin for 'so', used in logical arguments."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Unit"
+    }
    }
   },
   {
@@ -299,6 +1091,41 @@
    "clue": {
     "text": "Smart copper takes note",
     "enumeration": "4"
+   },
+   "solution": "CUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Smart",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "copper",
+       "at": 6,
+       "gives": "CU",
+       "note": "Cu is the chemical symbol for this metal"
+      },
+      {
+       "words": "note",
+       "at": 19,
+       "gives": "TE",
+       "note": "te is the seventh note of the sol-fa scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clever police officer jots something down.",
+     "walkthrough": "The copper is the metal rather than a police officer, and the note is musical.",
+     "definitionFit": "Clever or sharp, an older sense still alive in 'don't get smart with me'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "copper"
+    }
    }
   },
   {
@@ -312,6 +1139,57 @@
    "clue": {
     "text": "Duck race in cage or dwelling",
     "enumeration": "7"
+   },
+   "solution": "COTTAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dwelling",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "some parts are placed within another, as a bird sits in a box"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cage",
+       "at": 13
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Duck",
+         "at": 0,
+         "gives": "O",
+         "note": "a duck is a cricket score of nought, so O"
+        },
+        {
+         "words": "race",
+         "at": 5,
+         "gives": "TT",
+         "note": "the TT is the Isle of Man motorcycle race, the Tourist Trophy"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ducks compete in their pen or home.",
+     "walkthrough": "'in' puts O and TT inside CAGE. A duck is a batsman's nought in cricket; the TT is a motorcycle race on the Isle of Man.",
+     "definitionFit": "It is a small house, especially a country one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Duck"
+    }
    }
   },
   {
@@ -325,6 +1203,48 @@
    "clue": {
     "text": "To eat about four or six is heavenly",
     "enumeration": "6"
+   },
+   "solution": "DIVINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "heavenly",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 7,
+       "note": "around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "To eat",
+       "at": 0,
+       "gives": "DINE",
+       "note": "to dine is to have dinner"
+      },
+      {
+       "words": "four or six",
+       "at": 13,
+       "gives": "IV",
+       "note": "IV is the Roman numeral for 4; VI, for 6, would serve just as well"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dinner in the early evening is bliss.",
+     "walkthrough": "'about' looks like 'roughly', but it means 'around'. Either number gives the same result, which is why the clue offers both.",
+     "definitionFit": "Both adjectives mean of God, or simply delightful."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -336,8 +1256,43 @@
    },
    "length": 6,
    "clue": {
-    "text": "Silver part of orne? Yes definitely",
+    "text": "Silver part of oboe? Yes definitely",
     "enumeration": "6"
+   },
+   "solution": "AGREED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yes definitely",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Silver",
+       "at": 0,
+       "gives": "AG",
+       "note": "Ag is the chemical symbol for this metal"
+      },
+      {
+       "words": "part of oboe",
+       "at": 7,
+       "gives": "REED",
+       "note": "an oboe's player blows through a double reed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Asked whether some of a woodwind instrument is precious metal, someone says it certainly is.",
+     "walkthrough": "'part of' does not pick letters from 'oboe'; it means a component of the instrument.",
+     "definitionFit": "As a one-word reply, it tells the speaker that you are wholly of the same mind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
    }
   },
   {
@@ -351,6 +1306,40 @@
    "clue": {
     "text": "Flower that may be lit up",
     "enumeration": "5"
+   },
+   "solution": "TULIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "that may be",
+       "at": 7,
+       "note": "suggests one thing could turn into another, so letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lit up",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bloom can be illuminated.",
+     "walkthrough": "'that may be' is the anagram signal, rearranging LIT UP.",
+     "definitionFit": "It is a spring bloom grown from a bulb, famous in Holland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lit"
+    }
    }
   },
   {
@@ -362,8 +1351,62 @@
    },
    "length": 9,
    "clue": {
-    "text": "Gang lake in the right one in crowd",
+    "text": "Gang take in the right one in crowd",
     "enumeration": "9"
+   },
+   "solution": "GATHERING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "crowd",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "take in",
+       "at": 5,
+       "note": "to take in is to admit or swallow, so one part goes round others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gang",
+       "at": 0
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "the",
+         "at": 13
+        },
+        {
+         "words": "right",
+         "at": 17,
+         "gives": "R"
+        },
+        {
+         "words": "one",
+         "at": 23,
+         "gives": "I",
+         "note": "I is the Roman numeral for 1"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Crooks fool exactly the person they wanted among a mass of people.",
+     "walkthrough": "'take in' looks like 'deceive', but it makes GANG swallow THE, R and I.",
+     "definitionFit": "Both are nouns for a number of people assembled together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "take"
+    }
    }
   },
   {
@@ -377,6 +1420,48 @@
    "clue": {
     "text": "Obliterate article in Gaelic",
     "enumeration": "5"
+   },
+   "solution": "ERASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Obliterate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "one part is placed within another, as a thing sits in a box"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gaelic",
+       "at": 22,
+       "gives": "ERSE",
+       "note": "Erse is an old name for the Gaelic language"
+      },
+      {
+       "words": "article",
+       "at": 11,
+       "gives": "A",
+       "note": "a is the indefinite article in grammar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody destroys a piece of writing in a Celtic language.",
+     "walkthrough": "'in' puts A inside ERSE, an old name for Gaelic.",
+     "definitionFit": "Both verbs mean to wipe out completely."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
    }
   },
   {
@@ -390,6 +1475,41 @@
    "clue": {
     "text": "Extract that which Is lawful from the orient",
     "enumeration": "6"
+   },
+   "solution": "ELICIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Extract",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the orient",
+       "at": 34,
+       "gives": "E",
+       "note": "E is short for East"
+      },
+      {
+       "words": "that which Is lawful",
+       "at": 8,
+       "gives": "LICIT",
+       "note": "licit means permitted by law"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Legal goods are to be brought out of the Far East.",
+     "walkthrough": "The clue names the pieces in the opposite order: E for East comes first.",
+     "definitionFit": "Both are verbs for drawing something out, such as a confession or a reply."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "orient"
+    }
    }
   },
   {
@@ -403,6 +1523,43 @@
    "clue": {
     "text": "State with a pit producing a mineral",
     "enumeration": "8"
+   },
+   "solution": "CALAMINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a mineral",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "State",
+       "at": 0,
+       "gives": "CAL",
+       "note": "Cal. is a short form of California"
+      },
+      {
+       "words": "a",
+       "at": 11
+      },
+      {
+       "words": "pit",
+       "at": 13,
+       "gives": "MINE",
+       "note": "a mine is where coal or ore is dug"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somewhere in America there are diggings that yield an ore.",
+     "definitionFit": "It is a zinc ore, better known as the pink powder in a skin lotion."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -416,6 +1573,30 @@
    "clue": {
     "text": "Very, very great",
     "enumeration": "6"
+   },
+   "solution": "MIGHTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very",
+      "at": 0,
+      "meaning": "an informal adverb, as in being extremely pleased"
+     },
+     {
+      "text": "very great",
+      "at": 6,
+      "meaning": "an adjective for something of huge power or size"
+     }
+    ],
+    "explanation": {
+     "surface": "Something is praised as extremely large.",
+     "walkthrough": "The comma splits the two: the first 'Very' is a definition by itself.",
+     "definitionFit": "Informally it intensifies, as in 'mighty fine'; as an adjective it means powerful or huge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Very"
+    }
    }
   },
   {
@@ -428,6 +1609,53 @@
    "length": 8,
    "clue": {
     "text": "Clergyman is right always before the finish"
+   },
+   "solution": "REVEREND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clergyman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 26,
+       "note": "in front of, so one part comes ahead of the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "right",
+       "at": 13,
+       "gives": "R"
+      },
+      {
+       "words": "always",
+       "at": 19,
+       "gives": "EVER",
+       "note": "ever means at all times"
+      },
+      {
+       "words": "the finish",
+       "at": 33,
+       "gives": "END",
+       "note": "the end is where something stops"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vicar proves correct every time, just in time.",
+     "walkthrough": "'before' sets R and EVER ahead of END.",
+     "definitionFit": "It is the title of a church minister, used informally as a noun for one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   }
  ]
