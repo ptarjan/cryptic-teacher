@@ -5,6 +5,13 @@
  "date": "2026-12-07",
  "preamble": "Each clue contains an extra word; in clue order, single letters following extra words indicate an instruction regarding the grid. The grid for entry contains two thematic phrases.",
  "preambleGrants": [],
+ "messages": [
+  {
+   "text": "SEE SECOND FOURTH TENTH THEN TWELFTH ROWS",
+   "kind": "clue",
+   "order": "clues"
+  }
+ ],
  "dimensions": {
   "cols": 15,
   "rows": 15
@@ -18,8 +25,14 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "35 entries, 64 crossings, 0 conflicts"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -32,6 +45,83 @@
    "clue": {
     "text": "Tempt security guard in Washington cycling contest with last of gin",
     "enumeration": "8"
+   },
+   "solution": "TRIGGERS",
+   "alteration": {
+    "from": "WATCHMAN",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "security guard",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Washington",
+       "at": 24,
+       "gives": "WA",
+       "note": "WA is the postal code for Washington state"
+      },
+      {
+       "op": "cycling",
+       "indicators": [
+        {
+         "text": "cycling",
+         "at": 35,
+         "note": "cycling means going round, so letters roll from one end to the other"
+        }
+       ],
+       "parts": [
+        {
+         "words": "contest",
+         "at": 43,
+         "gives": "MATCH",
+         "note": "a contest is a match"
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "last of",
+         "at": 56,
+         "note": "asks for only the closing letter of what comes next"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gin",
+         "at": 64
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone bribes a guard at an American bike race with the dregs of the gin.",
+     "walkthrough": "'Tempt' is the extra word. 'cycling' looks like the sport but rolls letters round, and 'last of' picks one letter, so the contest is not a bike race.",
+     "definitionFit": "Someone employed to keep an eye on premises, often overnight, protects them from intruders."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cycling"
+    },
+    "removedWord": "Tempt",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "S",
+     "at": 6
+    }
    }
   },
   {
@@ -51,6 +141,55 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "THESEUS",
+   "alteration": {
+    "from": "WEAROFF",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "decrease",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "translates into",
+       "at": 16,
+       "note": "translating turns one thing into another, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "For a few",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A handful of particles shrink.",
+     "walkthrough": "'atoms' is the extra word. 'translates into' rearranges FOR A FEW.",
+     "definitionFit": "When an effect such as pain relief fades, it gradually lessens."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "translates"
+    },
+    "removedWord": "atoms",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "T",
+     "at": 16
+    }
    }
   },
   {
@@ -64,6 +203,74 @@
    "clue": {
     "text": "Orchestra heard rumours arising about drug",
     "enumeration": "5"
+   },
+   "solution": "INDUS",
+   "alteration": {
+    "from": "TRIED",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "heard",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 32,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "arising",
+         "at": 24,
+         "note": "in a down clue, arising means going upwards, so letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rumours",
+         "at": 16,
+         "gives": "DIRT",
+         "note": "dirt is scandalous gossip"
+        }
+       ]
+      },
+      {
+       "words": "drug",
+       "at": 38,
+       "gives": "E",
+       "note": "E is the drug ecstasy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Musicians got wind of narcotics gossip.",
+     "walkthrough": "'Orchestra' is the extra word. 'heard' looks like a homophone signal but is the definition; 'arising' turns DIRT into TRID, which goes 'about' E.",
+     "definitionFit": "A case heard in court has been put before a judge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heard"
+    },
+    "removedWord": "Orchestra",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "H",
+     "at": 10
+    }
    }
   },
   {
@@ -83,6 +290,76 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "GREENWICH",
+   "alteration": {
+    "from": "HAMFISTED",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Awkward",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "hour in the morning",
+       "at": 8,
+       "gives": "HAM",
+       "note": "H is the abbreviation for hour, and a.m. marks times in the morning"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "abruptly",
+         "at": 37,
+         "note": "abruptly means cut short, so a final letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "swimmer",
+         "at": 29,
+         "gives": "FISH",
+         "note": "a fish is a swimmer"
+        },
+        {
+         "gives": "H"
+        }
+       ]
+      },
+      {
+       "words": "talks series",
+       "at": 56,
+       "gives": "TED",
+       "note": "TED is a well-known series of filmed talks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At an inconvenient time of day, a swimmer suddenly launches a set of lectures.",
+     "walkthrough": "'initiated' is the extra word, not a first-letter signal. 'abruptly' trims FISH to FIS.",
+     "definitionFit": "Someone clumsy with their hands is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "abruptly"
+    },
+    "removedWord": "initiated",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "T",
+     "at": 56
+    }
    }
   },
   {
@@ -96,6 +373,73 @@
    "clue": {
     "text": "Turquoise herbaceous plant newly stable around island",
     "enumeration": "7"
+   },
+   "solution": "RASHEST",
+   "alteration": {
+    "from": "ASTILBE",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "herbaceous plant",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 40,
+       "note": "around means surrounding, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "newly",
+         "at": 27,
+         "note": "newly means in a fresh way, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "stable",
+         "at": 33,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "island",
+       "at": 47,
+       "gives": "I",
+       "note": "I is the map abbreviation for island"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A blue-green flower has settled again along a coast.",
+     "walkthrough": "'Turquoise' is the extra word. 'newly' rearranges STABLE as ASTLBE, which goes 'around' I.",
+     "definitionFit": "It is a garden perennial with feathery plumes of flowers, also called false goat's beard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stable"
+    },
+    "removedWord": "Turquoise",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "H",
+     "at": 10
+    }
    }
   },
   {
@@ -109,6 +453,62 @@
    "clue": {
     "text": "One gripped by hellish extra material",
     "enumeration": "5"
+   },
+   "solution": "BROOM",
+   "alteration": {
+    "from": "MOIRE",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "material",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "gripped by",
+       "at": 4,
+       "note": "something gripped is held, so one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "extra",
+       "at": 23,
+       "gives": "MORE",
+       "note": "extra, as in extra helpings, means more"
+      },
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reader is hooked by some hellish bonus content.",
+     "walkthrough": "'hellish' is the extra word. The clue's own 'extra' is needed: 'gripped by' puts I inside MORE.",
+     "definitionFit": "Moiré is a silk or other fabric with a watered, rippling pattern."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "material"
+    },
+    "removedWord": "hellish",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "E",
+     "at": 23
+    }
    }
   },
   {
@@ -122,6 +522,74 @@
    "clue": {
     "text": "River Indus enveloped in rising pan clays",
     "enumeration": "5"
+   },
+   "solution": "BROWN",
+   "alteration": {
+    "from": "MARLS",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "clays",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "enveloped in",
+       "at": 12,
+       "note": "enveloped means wrapped up, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 25,
+         "note": "in a down clue, rising means the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pan",
+         "at": 32,
+         "gives": "SLAM",
+         "note": "to pan a show is to criticise it harshly, to slam it"
+        }
+       ]
+      },
+      {
+       "words": "River",
+       "at": 0,
+       "gives": "R",
+       "note": "R is the map abbreviation for river"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Asian river is hemmed in by mounting deposits of mud.",
+     "walkthrough": "'Indus' is the extra word. 'rising' turns SLAM into MALS, and R is 'enveloped in' it.",
+     "definitionFit": "These are lime-rich muds, crumbly mixtures once spread as fertiliser."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pan"
+    },
+    "removedWord": "Indus",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "E",
+     "at": 12
+    }
    }
   },
   {
@@ -135,6 +603,67 @@
    "clue": {
     "text": "Lounger narked at home like relative, tense",
     "enumeration": "9"
+   },
+   "solution": "ORCHESTRA",
+   "alteration": {
+    "from": "INDIGNANT",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "narked",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "at home",
+       "at": 15,
+       "gives": "IN",
+       "note": "someone at home is in"
+      },
+      {
+       "words": "like",
+       "at": 23,
+       "gives": "DIG",
+       "note": "to dig something is to like it, in slang"
+      },
+      {
+       "words": "relative",
+       "at": 28,
+       "gives": "NAN",
+       "note": "a nan is a grandmother"
+      },
+      {
+       "words": "tense",
+       "at": 38,
+       "gives": "T",
+       "note": "T is the grammar abbreviation for tense"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An idler at home is as irritable and edgy as one of the family.",
+     "walkthrough": "'Lounger' is the extra word. 'like' looks like a preposition but is a verb; 'narked' is British slang for annoyed.",
+     "definitionFit": "Both describe someone annoyed, especially by unfair treatment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "like"
+    },
+    "removedWord": "Lounger",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "N",
+     "at": 8
+    }
    }
   },
   {
@@ -148,6 +677,59 @@
    "clue": {
     "text": "Issue of Indonesia treason when leader deposed",
     "enumeration": "7"
+   },
+   "solution": "MARITAL",
+   "alteration": {
+    "from": "EDITION",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Issue",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "when leader deposed",
+       "at": 27,
+       "note": "the leader of a word is its first letter, and deposing it removes it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "treason",
+       "at": 19,
+       "gives": "SEDITION",
+       "note": "sedition is stirring up rebellion against the state"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Asian country debates whether toppling its president was a betrayal.",
+     "walkthrough": "'Indonesia' is the extra word. 'when leader deposed' removes the S from SEDITION.",
+     "definitionFit": "One published number of a newspaper or magazine goes by either name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Issue"
+    },
+    "removedWord": "Indonesia",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "T",
+     "at": 19
+    }
    }
   },
   {
@@ -161,6 +743,55 @@
    "clue": {
     "text": "Example of patisserie pud whisked lacier",
     "enumeration": "6"
+   },
+   "solution": "SYSTEM",
+   "alteration": {
+    "from": "ECLAIR",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Example of patisserie",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "whisked",
+       "at": 26,
+       "note": "whisking stirs things up, so the letters are mixed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lacier",
+       "at": 34,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A baker beats a dessert until it has a more delicate texture.",
+     "walkthrough": "'pud' (British short form of pudding) is the extra word. 'whisked' mixes up LACIER.",
+     "definitionFit": "It is a finger of choux pastry filled with cream, sold by French bakers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "whisked"
+    },
+    "removedWord": "pud",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "W",
+     "at": 26
+    }
    }
   },
   {
@@ -174,6 +805,80 @@
    "clue": {
     "text": "Odd medical paradox, examination ignoring Mendelian Complex is self-evident",
     "enumeration": "9"
+   },
+   "solution": "ENDLESSLY",
+   "alteration": {
+    "from": "AXIOMATIC",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "self-evident",
+      "at": 63
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "Odd",
+       "at": 0,
+       "note": "odd means out of the ordinary, so the letters are in an unusual order"
+      },
+      {
+       "text": "ignoring",
+       "at": 33,
+       "note": "what is ignored is left out of account, so some letters are discarded"
+      },
+      {
+       "text": "Complex",
+       "at": 52,
+       "note": "complex means tangled, so the letters thrown out are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "medical",
+         "at": 4,
+         "note": "taken as written"
+        },
+        {
+         "words": "examination",
+         "at": 21,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "Mendelian",
+       "at": 42,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A peculiar medical test that overlooks a genetic disorder states the obvious.",
+     "walkthrough": "'paradox' is the extra word. 'Odd' mixes MEDICAL EXAMINATION, and 'ignoring' discards the letters of MENDELIAN, which 'Complex' says are not in order.",
+     "definitionFit": "An axiom is a truth needing no proof, so the adjective describes what is obviously so."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Complex"
+    },
+    "removedWord": "paradox",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "E",
+     "at": 21
+    }
    }
   },
   {
@@ -187,6 +892,55 @@
    "clue": {
     "text": "Cracking two harsh spokes",
     "enumeration": "5"
+   },
+   "solution": "OSCAR",
+   "alteration": {
+    "from": "RADII",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "spokes",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cracking",
+       "at": 0,
+       "gives": "RAD",
+       "note": "cracking, as slang for excellent, is rad (short for radical)"
+      },
+      {
+       "words": "two",
+       "at": 9,
+       "gives": "II",
+       "note": "II is the Roman numeral for two"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone breaks a couple of rough bars in a wheel.",
+     "walkthrough": "'harsh' is the extra word. 'Cracking' looks like an anagram signal, but it is the slang for excellent.",
+     "definitionFit": "Each spoke runs from the hub to the rim, so it is a radius of the wheel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cracking"
+    },
+    "removedWord": "harsh",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "S",
+     "at": 19
+    }
    }
   },
   {
@@ -206,6 +960,55 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ESSENCE",
+   "alteration": {
+    "from": "OLDBILL",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "force",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "earlier",
+       "at": 6,
+       "gives": "OLD",
+       "note": "earlier, as in an earlier flame, means old or former"
+      },
+      {
+       "words": "legal draft",
+       "at": 19,
+       "gives": "BILL",
+       "note": "a bill is a proposed law put before parliament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lawyers are told to respond sooner with a document that has taken effect.",
+     "walkthrough": "'React' is the extra word. 'in force' reads as 'in effect', but 'in' only joins and the force is the police.",
+     "definitionFit": "The Old Bill is British slang for the police, a force."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "force"
+    },
+    "removedWord": "React",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "E",
+     "at": 6
+    }
    }
   },
   {
@@ -219,6 +1022,70 @@
    "clue": {
     "text": "Rustic chump cut back and arm",
     "enumeration": "7"
+   },
+   "solution": "TINIEST",
+   "alteration": {
+    "from": "ASSAGAI",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "arm",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "chump",
+       "at": 7,
+       "gives": "ASS",
+       "note": "a chump is a fool, an ass"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "cut",
+         "at": 13,
+         "note": "a word that has been cut loses its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "back",
+         "at": 17,
+         "gives": "AGAIN",
+         "note": "back can mean again, as in going back to how things were"
+        },
+        {
+         "gives": "N"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A country bumpkin gets gashed on the back and arm.",
+     "walkthrough": "'Rustic' is the extra word. 'cut' takes the N off AGAIN, leaving AGAI. The arm is a weapon, not a limb.",
+     "definitionFit": "An assagai (or assegai) is a slender southern African spear, so it is a weapon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "arm"
+    },
+    "removedWord": "Rustic",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "C",
+     "at": 7
+    }
    }
   },
   {
@@ -232,6 +1099,70 @@
    "clue": {
     "text": "X-rays of abridged books in van",
     "enumeration": "5"
+   },
+   "solution": "SCIFI",
+   "alteration": {
+    "from": "FRONT",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "van",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "abridged",
+         "at": 10,
+         "note": "abridged means shortened, so a final letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "of",
+         "at": 7,
+         "gives": "FROM",
+         "note": "of can mean from, as in a native of Wales"
+        },
+        {
+         "gives": "M"
+        }
+       ]
+      },
+      {
+       "words": "books",
+       "at": 19,
+       "gives": "NT",
+       "note": "NT is the New Testament, a set of Bible books"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone scans shortened novels inside a delivery vehicle.",
+     "walkthrough": "'X-rays' is the extra word. 'abridged' shortens FROM, not the books, by its M, leaving FRO.",
+     "definitionFit": "The van, short for vanguard, is the leading part of an army or movement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "van"
+    },
+    "removedWord": "X-rays",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "O",
+     "at": 7
+    }
    }
   },
   {
@@ -251,6 +1182,93 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "INDONESIA",
+   "alteration": {
+    "from": "ORRISROOT",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Botanic extract",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on top of",
+       "at": 63,
+       "note": "in a down clue, what is on top comes earlier"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "evident in sources of",
+         "at": 20,
+         "note": "a source is where something starts, so look at the opening letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "oil",
+         "at": 42
+        },
+        {
+         "words": "resin",
+         "at": 50
+        }
+       ]
+      },
+      {
+       "words": "right",
+       "at": 57,
+       "gives": "R"
+      },
+      {
+       "words": "one",
+       "at": 73,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "small",
+       "at": 77,
+       "gives": "S",
+       "note": "S is the size abbreviation for small"
+      },
+      {
+       "words": "burrow",
+       "at": 83,
+       "gives": "ROOT",
+       "note": "to burrow or dig about, as a pig does, is to root"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sesame extract turns up among oils and resins just above an animal's hole.",
+     "walkthrough": "'til' (sesame) is the extra word. 'evident in sources of' picks O and R, 'on top of' sets R above I, and 'burrow' is a verb.",
+     "definitionFit": "The dried rhizome of certain irises is used in perfumery and to flavour gin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "burrow"
+    },
+    "removedWord": "til",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "E",
+     "at": 20
+    }
    }
   },
   {
@@ -264,6 +1282,66 @@
    "clue": {
     "text": "Was wrong system not entirely under-represented, in retrospect?",
     "enumeration": "5"
+   },
+   "solution": "TEMPT",
+   "alteration": {
+    "from": "ERRED",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Was wrong",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "in retrospect",
+       "at": 49,
+       "note": "retrospect is looking back, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "not entirely",
+         "at": 17,
+         "note": "not entirely means only a part of what follows is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "under-represented",
+         "at": 30
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Looking back, a faulty system failed to give some people enough of a voice.",
+     "walkthrough": "'system' is the extra word. 'not entirely' takes DERRE from inside 'under-represented', and 'in retrospect' turns it round.",
+     "definitionFit": "To err is to make a mistake, here in the past tense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "retrospect"
+    },
+    "removedWord": "system",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "N",
+     "at": 17
+    }
    }
   },
   {
@@ -277,6 +1355,56 @@
    "clue": {
     "text": "Singer from Greenwich looking up Jack",
     "enumeration": "3"
+   },
+   "solution": "ELS",
+   "alteration": {
+    "from": "RAT",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Singer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "looking up",
+       "at": 22,
+       "note": "in a down clue, looking up means the letters run upwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Jack",
+       "at": 33,
+       "gives": "TAR",
+       "note": "a Jack and a tar are both old words for a sailor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A London vocalist goes to visit an old friend called Jack.",
+     "walkthrough": "'Greenwich' is the extra word. The singer is an informer, and 'looking up' turns TAR over.",
+     "definitionFit": "To sing is to inform on your associates, and an informer is called this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Singer"
+    },
+    "removedWord": "Greenwich",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "L",
+     "at": 22
+    }
    }
   },
   {
@@ -290,6 +1418,72 @@
    "clue": {
     "text": "Depression overwhelming European territory triggers frightening threat",
     "enumeration": "9"
+   },
+   "solution": "TURQUOISE",
+   "alteration": {
+    "from": "DETERRENT",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "frightening threat",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "overwhelming",
+       "at": 11,
+       "note": "overwhelming means engulfing, so one piece swallows another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Depression",
+       "at": 0,
+       "gives": "DENT",
+       "note": "a dent is a hollow, a depression in a surface"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "European",
+         "at": 24,
+         "gives": "E"
+        },
+        {
+         "words": "territory",
+         "at": 33,
+         "gives": "TERR",
+         "note": "terr. is the abbreviation for territory"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An economic slump across the continent sets off a scary danger.",
+     "walkthrough": "'triggers' is the extra word. 'Depression' suggests an economic slump, but it is a physical hollow, and 'overwhelming' is the container signal.",
+     "definitionFit": "A menace, such as nuclear weapons, meant to scare others off from acting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Depression"
+    },
+    "removedWord": "triggers",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "F",
+     "at": 52
+    }
    }
   },
   {
@@ -303,6 +1497,62 @@
    "clue": {
     "text": "Bristle as rashest daughter leaves first thing",
     "enumeration": "3"
+   },
+   "solution": "TIL",
+   "alteration": {
+    "from": "AWN",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bristle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "leaves",
+       "at": 28,
+       "note": "what leaves goes away, so something is taken out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "first thing",
+       "at": 35,
+       "gives": "DAWN",
+       "note": "first thing in the day is dawn"
+      },
+      {
+       "words": "daughter",
+       "at": 19,
+       "gives": "D",
+       "note": "D is the genealogical abbreviation for daughter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parent gets cross as a headstrong girl walks out early in the morning.",
+     "walkthrough": "'rashest' is the extra word. 'Bristle' looks like a verb of annoyance but is a noun; 'leaves' takes D from DAWN.",
+     "definitionFit": "The stiff beard on an ear of barley or other grass is called this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bristle"
+    },
+    "removedWord": "rashest",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "D",
+     "at": 19
+    }
    }
   },
   {
@@ -316,6 +1566,65 @@
    "clue": {
     "text": "Until end of summer rentals fell",
     "enumeration": "3"
+   },
+   "solution": "PUD",
+   "alteration": {
+    "from": "TOR",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fell",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Until",
+       "at": 0,
+       "gives": "TO",
+       "note": "until means to, as in nine to five"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end of",
+         "at": 6,
+         "note": "asks for the closing letter of the word that follows"
+        }
+       ],
+       "parts": [
+        {
+         "words": "summer",
+         "at": 13
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Holiday lettings declined right through the season.",
+     "walkthrough": "'rentals' is the extra word. 'fell' looks like a verb but is a northern English word for a hill; 'end of' picks R.",
+     "definitionFit": "Both words name a hill: one is used in northern England, the other for rocky ones, especially in Devon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fell"
+    },
+    "removedWord": "rentals",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "F",
+     "at": 28
+    }
    }
   },
   {
@@ -335,6 +1644,76 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "PARADOX",
+   "alteration": {
+    "from": "TWOTONE",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Maybe black-and-white",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "originally",
+         "at": 33,
+         "note": "originally means at the start, so take the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "television",
+         "at": 22
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broadcasting",
+         "at": 44,
+         "note": "broadcasting means scattering, so the letters are strewn about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "too new",
+         "at": 66,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Early monochrome TV may have found science fiction too modern.",
+     "walkthrough": "'sci-fi' is the extra word. 'originally' picks T, and 'broadcasting' scatters TOO NEW into WOTONE.",
+     "definitionFit": "Black-and-white is one example of a scheme using a pair of colours."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "broadcasting"
+    },
+    "removedWord": "sci-fi",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "T",
+     "at": 66
+    }
    }
   },
   {
@@ -348,6 +1727,84 @@
    "clue": {
     "text": "Does housework with broom outside of toilets after bringing back some soap",
     "enumeration": "5"
+   },
+   "solution": "HARSH",
+   "alteration": {
+    "from": "DUSTS",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does housework",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 45,
+       "note": "tells you that this part of the clue follows the other one"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "bringing back",
+         "at": 51,
+         "note": "bringing something back returns it, so the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "some soap",
+         "at": 65,
+         "gives": "SUD",
+         "note": "a bit of soap lather is a sud"
+        }
+       ]
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "outside of",
+         "at": 26,
+         "note": "the outside of a word is its first and last letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "toilets",
+         "at": 37
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone fetches soap, then sweeps and scrubs around the lavatories.",
+     "walkthrough": "'broom' is the extra word. 'bringing back' is a reversal, 'outside of' picks first and last letters, and 'after' gives the order.",
+     "definitionFit": "Wiping the dirt off the furniture is one household chore."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outside"
+    },
+    "removedWord": "broom",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "O",
+     "at": 26
+    }
    }
   },
   {
@@ -361,6 +1818,61 @@
    "clue": {
     "text": "Brown horse carrying wife, drunk",
     "enumeration": "6"
+   },
+   "solution": "RUSTIC",
+   "alteration": {
+    "from": "STEWED",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drunk",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "carrying",
+       "at": 12,
+       "note": "carrying means holding, so one piece has another inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "horse",
+       "at": 6,
+       "gives": "STEED",
+       "note": "a steed is a horse for riding"
+      },
+      {
+       "words": "wife",
+       "at": 21,
+       "gives": "W",
+       "note": "W is the genealogical abbreviation for wife"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tipsy spouse rides home on a bay.",
+     "walkthrough": "'Brown' is the extra word, so the horse is any riding horse; it is 'carrying' W.",
+     "definitionFit": "Both are slang or everyday words for having had too much alcohol."
+    },
+    "features": {
+     "aptDefinition": false
+    },
+    "removedWord": "Brown",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "H",
+     "at": 6
+    }
    }
   },
   {
@@ -374,6 +1886,95 @@
    "clue": {
     "text": "At last Ernie Els rushes around to catch Hot Gossip",
     "enumeration": "7"
+   },
+   "solution": "HELLISH",
+   "alteration": {
+    "from": "SHMOOZE",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gossip",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to catch",
+       "at": 32,
+       "note": "to catch is to seize and hold, so one piece traps another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "around",
+         "at": 25,
+         "note": "around means turned about, so letters run the opposite way"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "op": "last",
+           "indicators": [
+            {
+             "text": "At last",
+             "at": 0,
+             "note": "asks for the letter at the end"
+            }
+           ],
+           "parts": [
+            {
+             "words": "Ernie",
+             "at": 8
+            }
+           ]
+          },
+          {
+           "words": "rushes",
+           "at": 18,
+           "gives": "ZOOMS",
+           "note": "someone who rushes zooms"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "Hot",
+       "at": 41,
+       "gives": "H",
+       "note": "H is the tap marking for hot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The golfer Ernie Els finally hurries to see the TV dance troupe Hot Gossip.",
+     "walkthrough": "'Els' is the extra word. 'At last' picks Ernie's E; 'around' turns E + ZOOMS into SMOOZE, which has 'to catch' H. Hot Gossip were a British dance troupe.",
+     "definitionFit": "This Yiddish word (more often spelt with a C) means to chat idly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hot"
+    },
+    "removedWord": "Els",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "R",
+     "at": 18
+    }
    }
   },
   {
@@ -387,6 +1988,70 @@
    "clue": {
     "text": "Beginning to trust Oscar, university having support for student",
     "enumeration": "5"
+   },
+   "solution": "REACT",
+   "alteration": {
+    "from": "TUTEE",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "student",
+      "at": 56
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Beginning to",
+         "at": 0,
+         "note": "asks for the opening letter of the word that follows"
+        }
+       ],
+       "parts": [
+        {
+         "words": "trust",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "words": "university",
+       "at": 26,
+       "gives": "U"
+      },
+      {
+       "words": "support",
+       "at": 44,
+       "gives": "TEE",
+       "note": "a tee is a support for a golf ball"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone starts to have faith in Oscar once the college helps its undergraduates.",
+     "walkthrough": "'Oscar' is the extra word, not an O. 'Beginning to' picks the T, and the 'support' is golf's.",
+     "definitionFit": "Anyone taught by a tutor is learning from them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "support"
+    },
+    "removedWord": "Oscar",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "U",
+     "at": 26
+    }
    }
   },
   {
@@ -400,6 +2065,72 @@
    "clue": {
     "text": "Was eastern Greek character Theseus on street educated?",
     "enumeration": "7"
+   },
+   "solution": "TIREDLY",
+   "alteration": {
+    "from": "EXISTED",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Was",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 36,
+       "note": "in a down clue, one thing on another sits above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "eastern",
+       "at": 4,
+       "gives": "E",
+       "note": "E is the compass abbreviation for eastern"
+      },
+      {
+       "words": "Greek character",
+       "at": 12,
+       "gives": "XI",
+       "note": "xi is a letter of the Greek alphabet"
+      },
+      {
+       "words": "street",
+       "at": 39,
+       "gives": "ST"
+      },
+      {
+       "words": "educated",
+       "at": 46,
+       "gives": "ED"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether the hero Theseus learned what he knew the hard way.",
+     "walkthrough": "'Theseus' is the extra word. The 'Greek character' is a letter, 'on' sets it above ST, and 'Was' is the whole definition.",
+     "definitionFit": "To be is to have life or reality, here in the past tense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "character"
+    },
+    "removedWord": "Theseus",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "O",
+     "at": 36
+    }
    }
   },
   {
@@ -413,6 +2144,72 @@
    "clue": {
     "text": "Old graduate nurse at electronic disco rude",
     "enumeration": "7"
+   },
+   "solution": "RENTALS",
+   "alteration": {
+    "from": "OBSCENE",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rude",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 19,
+       "note": "at places one part of the clue next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Old",
+       "at": 0,
+       "gives": "O"
+      },
+      {
+       "words": "graduate",
+       "at": 4,
+       "gives": "BSC",
+       "note": "a BSc is a Bachelor of Science"
+      },
+      {
+       "words": "nurse",
+       "at": 13,
+       "gives": "EN",
+       "note": "EN is an Enrolled Nurse, a former British grade"
+      },
+      {
+       "words": "electronic",
+       "at": 22,
+       "gives": "E",
+       "note": "E stands for electronic, as in email"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly nurse with a degree misbehaves on the dance floor.",
+     "walkthrough": "'disco' is the extra word. 'Old graduate' suggests OB (old boy), but they are two pieces: O and BSC.",
+     "definitionFit": "Language or gestures that are lewd and offensive can be called either."
+    },
+    "features": {
+     "aptDefinition": false
+    },
+    "removedWord": "disco",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "R",
+     "at": 39
+    }
    }
   },
   {
@@ -426,6 +2223,65 @@
    "clue": {
     "text": "Potato's noble essence with hint of yam",
     "enumeration": "5"
+   },
+   "solution": "ATOMS",
+   "alteration": {
+    "from": "EARLY",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Potato",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "noble",
+       "at": 9,
+       "gives": "EARL",
+       "note": "an earl is a British noble"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "hint of",
+         "at": 28,
+         "note": "a hint is a slight trace, here just the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "yam",
+         "at": 36
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chef praises the fine flavour of a spud with a touch of another tuber.",
+     "walkthrough": "'essence' is the extra word. The 's of 'Potato's' is 'is', and 'hint of' picks the Y.",
+     "definitionFit": "As a noun, this is a new crop dug before the main one, such as a Jersey Royal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "noble"
+    },
+    "removedWord": "essence",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "W",
+     "at": 23
+    }
    }
   },
   {
@@ -439,6 +2295,60 @@
    "clue": {
     "text": "Endlessly train? I'm out for a drink",
     "enumeration": "7"
+   },
+   "solution": "LOUNGER",
+   "alteration": {
+    "from": "MARTINI",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a drink",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 21,
+       "note": "out means dislocated or wrong, so the letters need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "train",
+       "at": 10,
+       "note": "taken as written"
+      },
+      {
+       "words": "I'm",
+       "at": 17,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Exercise all the time? No, this person is off to the pub.",
+     "walkthrough": "'Endlessly' looks like an instruction to drop a letter from 'train', but it is the extra word. 'out' rearranges TRAIN and IM.",
+     "definitionFit": "It is a cocktail of gin and vermouth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    },
+    "removedWord": "Endlessly",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "T",
+     "at": 10
+    }
    }
   },
   {
@@ -452,6 +2362,66 @@
    "clue": {
     "text": "Standard letters from novella editor shrewdly sent up",
     "enumeration": "5"
+   },
+   "solution": "GATED",
+   "alteration": {
+    "from": "IDEAL",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Standard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "sent up",
+       "at": 46,
+       "note": "in a down clue, sent up means the letters run upwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "letters from",
+         "at": 9,
+         "note": "says that some consecutive letters are to be taken out of the text"
+        }
+       ],
+       "parts": [
+        {
+         "words": "novella editor",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A publisher's form letters are cleverly parodied.",
+     "walkthrough": "'shrewdly' is the extra word. 'letters from' takes LAEDI out of 'novella editor', and 'sent up' turns it over.",
+     "definitionFit": "Each can mean a model of perfection to be measured against."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Standard"
+    },
+    "removedWord": "shrewdly",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "S",
+     "at": 46
+    }
    }
   },
   {
@@ -465,6 +2435,81 @@
    "clue": {
     "text": "Setter tiredly heading to unwelcoming florist, essentially for bouquet",
     "enumeration": "5"
+   },
+   "solution": "DISCO",
+   "alteration": {
+    "from": "ODOUR",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bouquet",
+      "at": 63
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Setter",
+       "at": 0,
+       "gives": "ODO",
+       "note": "Odo is the pseudonym of this puzzle's setter"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "heading to",
+         "at": 15,
+         "note": "the heading of a word is the letter it opens with"
+        }
+       ],
+       "parts": [
+        {
+         "words": "unwelcoming",
+         "at": 26
+        }
+       ]
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "essentially",
+         "at": 47,
+         "note": "the essence of a word is what lies at its centre"
+        }
+       ],
+       "parts": [
+        {
+         "words": "florist",
+         "at": 38
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The weary crossword writer visits a grumpy flower shop for a bunch.",
+     "walkthrough": "'tiredly' is the extra word. The bouquet is a wine's, not flowers; 'heading to' picks U and 'essentially' the central R.",
+     "definitionFit": "A wine's bouquet is its smell."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bouquet"
+    },
+    "removedWord": "tiredly",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "H",
+     "at": 15
+    }
    }
   },
   {
@@ -478,6 +2523,60 @@
    "clue": {
     "text": "Fleeing gated temple, one collapsing",
     "enumeration": "9"
+   },
+   "solution": "INITIATED",
+   "alteration": {
+    "from": "ELOPEMENT",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fleeing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "collapsing",
+       "at": 26,
+       "note": "a thing that collapses falls into a jumble, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "temple",
+       "at": 14,
+       "note": "taken as written"
+      },
+      {
+       "words": "one",
+       "at": 22,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People run out of a walled shrine as it falls down.",
+     "walkthrough": "'gated' is the extra word. 'Fleeing' is a noun here, and 'collapsing' rearranges TEMPLE and ONE.",
+     "definitionFit": "Running off in secret, usually to marry, is an act of flight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fleeing"
+    },
+    "removedWord": "gated",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "T",
+     "at": 14
+    }
    }
   },
   {
@@ -491,6 +2590,62 @@
    "clue": {
     "text": "Recording measure of unavailable marital energy when out of work",
     "enumeration": "5"
+   },
+   "solution": "XRAYS",
+   "alteration": {
+    "from": "ENTRY",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Recording",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "when out of",
+       "at": 48,
+       "note": "to be out of something is to have none left, so letters are lost"
+      }
+     ],
+     "parts": [
+      {
+       "words": "measure of unavailable marital energy",
+       "at": 10,
+       "gives": "ENTROPY",
+       "note": "without the extra word 'marital': in thermodynamics, entropy measures the energy that cannot be put to use"
+      },
+      {
+       "words": "work",
+       "at": 60,
+       "gives": "OP",
+       "note": "OP is short for opus, a work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone notes how little spark is left in a marriage after a job loss.",
+     "walkthrough": "'marital' is the extra word. Without it the phrase is a physics definition; 'when out of' then separates off the 'work', an artistic one, not a job.",
+     "definitionFit": "An item written down in a diary or ledger is a record."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "work"
+    },
+    "removedWord": "marital",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "E",
+     "at": 41
+    }
    }
   },
   {
@@ -504,6 +2659,71 @@
    "clue": {
     "text": "Changed by tiniest nap, finally very light",
     "enumeration": "8"
+   },
+   "solution": "SHREWDLY",
+   "alteration": {
+    "from": "RESTYLED",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Changed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "nap",
+       "at": 19,
+       "gives": "REST",
+       "note": "a nap is a short rest"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finally",
+         "at": 24,
+         "note": "asks for the letter that comes at the end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "very",
+         "at": 32
+        }
+       ]
+      },
+      {
+       "words": "light",
+       "at": 37,
+       "gives": "LED",
+       "note": "an LED is a light-emitting diode"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A very short sleep leaves someone feeling transformed and floaty.",
+     "walkthrough": "'tiniest' is the extra word. 'Changed' looks like an anagram signal but is the definition; 'finally' picks the Y.",
+     "definitionFit": "Hair or clothes given a new look have been altered."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Changed"
+    },
+    "removedWord": "tiniest",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "N",
+     "at": 19
+    }
    }
   }
  ]
