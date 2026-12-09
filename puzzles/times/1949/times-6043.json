@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-08",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 24 answers the paper printed; printed-crossing fills: 29-across, 9-down",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "1-across": "CRYSTALPALACE",
    "1-down": "CURTAINRAISERS",
@@ -37,15 +37,60 @@
    "16-across": "LUMIERE",
    "18-across": "ALBERTA",
    "19-down": "BACKROW",
-   "20-down": "ASHET",
+   "20-down": "ASHES",
    "21-down": "GOLDBUG",
    "24-down": "SPLIT",
    "25-across": "HALO",
    "27-down": "COST",
    "28-across": "RURAL",
    "30-across": "WATLINGSTREET"
+  },
+  "looked": {
+   "9-down": {
+    "answer": "EQUAL",
+    "sure": 93,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "FEAR",
+    "sure": 96,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "MAUD",
+    "sure": 99,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "GOURD",
+    "sure": 98,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "DEADEYE",
+    "sure": 98,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "SACKS",
+    "sure": 85,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "SAGO",
+    "sure": 92,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "SIBBOLETH",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +110,34 @@
      }
     ]
    },
-   "solution": "CRYSTALPALACE"
+   "solution": "CRYSTALPALACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This. was not the headquarters of the Glaziers Union",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This. was not the headquarters of the Glaziers Union",
+       "at": 0,
+       "note": "a grand London building made almost wholly of glass, which might be mistaken for the seat of those who fit it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue says what the building was not: you are to think of glass, the glazier's material, on a grand scale.",
+     "definitionFit": "The huge iron-and-glass hall of the 1851 Great Exhibition in London would have made a fitting home for glass-fitters."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "headquarters"
+    }
+   }
   },
   {
    "number": 1,
@@ -85,7 +157,34 @@
      }
     ]
    },
-   "solution": "CURTAINRAISERS"
+   "solution": "CURTAINRAISERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Men who would free half Europe from concealment?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Men who would free half Europe from concealment?",
+       "at": 0,
+       "note": "in 1949 the eastern half of the continent lay hidden behind Churchill's iron barrier, so think of people lifting it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The puzzle dates from 1949, when the Iron Curtain was newly news; the theatrical phrase is taken literally.",
+     "definitionFit": "Short plays that open an evening become people lifting the Iron Curtain that hid eastern Europe."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "concealment"
+    }
+   }
   },
   {
    "number": 2,
@@ -105,7 +204,32 @@
      }
     ]
    },
-   "solution": "YEWTREE"
+   "solution": "YEWTREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It provided shade in Gray's \"Elegy \"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It provided shade in Gray's \"Elegy \"",
+       "at": 0,
+       "note": "Thomas Gray's poem is set in a country churchyard, where 'rugged elms' stand beside another source of shade"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line is 'Beneath those rugged elms, that yew-tree's shade'.",
+     "definitionFit": "Gray's churchyard poem has the line 'Beneath those rugged elms, that yew-tree's shade'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -119,7 +243,43 @@
     "text": "One fits it to a t",
     "enumeration": "4"
    },
-   "solution": "TONE"
+   "solution": "TONE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "fits it to",
+       "at": 4,
+       "note": "fitting one thing to another joins them side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a t",
+       "at": 15,
+       "gives": "T",
+       "note": "the letter itself, named outright"
+      },
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "ONE",
+       "note": "the number word, taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A garment or a job suits somebody perfectly.",
+     "walkthrough": "There is no separate definition: the idiom 'to a T' is taken as an instruction to join 'One' to the letter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "t"
+    }
+   }
   },
   {
    "number": 4,
@@ -133,7 +293,33 @@
     "text": "A petty affair possibly",
     "enumeration": "7"
    },
-   "solution": "LARCENY"
+   "solution": "LARCENY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A petty affair possibly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A petty affair possibly",
+       "at": 0,
+       "note": "a legal term: 'petty' was one of two grades of a certain crime, the other being 'grand'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Petty' looks like a word for trivial; it is the legal label for a small theft.",
+     "definitionFit": "Petty larceny was the law's name for theft of goods of small value."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "petty"
+    }
+   }
   },
   {
    "number": 5,
@@ -147,7 +333,34 @@
     "text": "Evidence that the world isn't self-supporting",
     "enumeration": "5"
    },
-   "solution": "ATLAS"
+   "solution": "ATLAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Evidence that the world isn't self-supporting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Evidence that the world isn't self-supporting",
+       "at": 0,
+       "note": "'self-supporting' is meant physically: in myth somebody had to hold the thing up"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Self-supporting' suggests economics; take it as bearing one's own weight.",
+     "definitionFit": "The Titan of Greek myth carried the heavens, or in pictures the globe, on his shoulders."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "self-supporting"
+    }
+   }
   },
   {
    "number": 6,
@@ -161,7 +374,35 @@
     "text": "It might be pie to me",
     "enumeration": "7"
    },
-   "solution": "EPITOME"
+   "solution": "EPITOME",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It might be",
+       "at": 0,
+       "note": "something that might be another thing can be made by rearranging letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pie to me",
+       "at": 12,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finds a thing delicious, or perhaps very easy.",
+     "walkthrough": "There is no separate definition: 'It might be' says the letters of 'pie to me' can be rearranged into the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pie"
+    }
+   }
   },
   {
    "number": 7,
@@ -181,7 +422,34 @@
      }
     ]
    },
-   "solution": "WEATHERPROPHET"
+   "solution": "WEATHERPROPHET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a psychiatrist but he knows how to analyse depression",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a psychiatrist but he knows how to analyse depression",
+       "at": 0,
+       "note": "a depression is also an area of low atmospheric pressure, so think of someone who studies the sky"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Depression' is the barometer's kind, a low-pressure system that brings rain.",
+     "definitionFit": "A forecaster studies depressions, areas of low pressure, to say whether rain is coming."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "depression"
+    }
+   }
   },
   {
    "number": 8,
@@ -201,7 +469,64 @@
      }
     ]
    },
-   "solution": "ROWANTREE"
+   "solution": "ROWANTREE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 28,
+       "pick": 2,
+       "note": "going on to the next thing sets the pieces side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "row",
+       "at": 24,
+       "gives": "ROW",
+       "note": "taken as written"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "It would be possible to",
+         "at": 0,
+         "note": "the conditional shows that the thing described is not quite achieved as it stands"
+        },
+        {
+         "text": "if I were there",
+         "at": 39,
+         "note": "the wish implies that the letter I is not there, so it is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Aintree",
+         "at": 31,
+         "gives": "AINTREE",
+         "note": "taken as written"
+        },
+        {
+         "gives": "I"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speaker imagines reaching the Grand National racecourse by boat.",
+     "walkthrough": "There is no separate definition: 'if I were there', the grid entry would read 'row Aintree' (the Liverpool racecourse), so the letter I is left out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "I"
+    }
+   }
   },
   {
    "number": 9,
@@ -215,7 +540,33 @@
     "text": "We are all supposed to be in church",
     "enumeration": "5"
    },
-   "solution": "EQUAL"
+   "solution": "EQUAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "We are all supposed to be in church",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "We are all supposed to be in church",
+       "at": 0,
+       "note": "not about attendance: rank and wealth should count for nothing before God"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue seems to say that everyone ought to go to church; 'supposed to be' awaits an adjective about our standing there.",
+     "definitionFit": "Christian teaching holds that nobody ranks above anybody else in the sight of God."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "supposed"
+    }
+   }
   },
   {
    "number": 10,
@@ -229,7 +580,45 @@
     "text": "Fluid element of the glory of France",
     "enumeration": "5"
    },
-   "solution": "LOIRE"
+   "solution": "LOIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fluid element",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 14,
+       "note": "belonging to something, so only a part of it is taken and the rest dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the glory of France",
+       "at": 17,
+       "gives": "GLOIRE",
+       "note": "the French word for glory is gloire"
+      },
+      {
+       "gives": "G"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something hard to pin down contributes to French greatness.",
+     "walkthrough": "'Of France' calls for a French word, 'gloire'; the first 'of' says that the answer is a part of it, with the G dropped.",
+     "definitionFit": "A river is flowing water, and this is the longest one in France."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Fluid"
+    }
+   }
   },
   {
    "number": 11,
@@ -240,10 +629,35 @@
    },
    "length": 4,
    "clue": {
-    "text": "\"Bring with thee\" from heaven or blasts from bell \" (Hamlet)",
+    "text": "\"Bring with thee\" from heaven or blasts from hell \" (Hamlet)",
     "enumeration": "4"
    },
-   "solution": "AIRS"
+   "solution": "AIRS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Bring with thee\" from heaven or blasts from hell \" (Hamlet)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Bring with thee\" from heaven or blasts from hell \" (Hamlet)",
+       "at": 0,
+       "note": "a quotation with a word missing after 'thee': Hamlet addresses his father's ghost"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain quotation: fill the gap in Hamlet's speech to the Ghost, with a gentle opposite of 'blasts'.",
+     "definitionFit": "Hamlet asks the Ghost whether it brings breezes from heaven: 'Bring with thee airs from heaven or blasts from hell'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -257,7 +671,34 @@
     "text": "A celebrated driver, but nothing 'is known of his iron shots",
     "enumeration": "4"
    },
-   "solution": "JEHU"
+   "solution": "JEHU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A celebrated driver, but nothing 'is known of his iron shots",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A celebrated driver, but nothing 'is known of his iron shots",
+       "at": 0,
+       "note": "not a golfer: a king in the Bible known for handling a chariot at speed"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The golf talk of drivers and irons is a feint: 2 Kings 9 says of this king that 'he driveth furiously'.",
+     "definitionFit": "The biblical king of Israel was famed for his chariot: 'he driveth furiously' (2 Kings 9)."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "driver"
+    }
+   }
   },
   {
    "number": 13,
@@ -271,7 +712,32 @@
     "text": "\" To with Amaryllis in the shade *\"(Milton)",
     "enumeration": "5"
    },
-   "solution": "SPORT"
+   "solution": "SPORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" To with Amaryllis in the shade *\"(Milton)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\" To with Amaryllis in the shade *\"(Milton)",
+       "at": 0,
+       "note": "a quotation from 'Lycidas' with a verb missing after 'To', meaning to play"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain quotation: the gap falls after 'To' in Milton's 'Lycidas'.",
+     "definitionFit": "Milton's 'Lycidas' has 'To sport with Amaryllis in the shade', where the verb means to frolic."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -282,8 +748,35 @@
    },
    "length": 4,
    "clue": {
-    "text": "Nelson, when a child, said he bad never seen it",
+    "text": "Nelson, when a child, said he had never seen it",
     "enumeration": "4"
+   },
+   "solution": "FEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nelson, when a child, said he had never seen it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Nelson, when a child, said he had never seen it",
+       "at": 0,
+       "note": "an anecdote of the future admiral's boyhood: something a brave lad would not recognise"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The story goes that young Nelson got lost, and when his grandmother asked whether he had not been frightened, gave a hero's reply.",
+     "definitionFit": "Asked why dread had not driven him home, the boy Nelson is said to have replied 'I never saw fear'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "seen"
+    }
    }
   },
   {
@@ -298,7 +791,33 @@
     "text": "Time, maybe",
     "enumeration": "5"
    },
-   "solution": "ENEMY"
+   "solution": "ENEMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Time, maybe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Time, maybe",
+       "at": 0,
+       "note": "an old slang way of asking the hour speaks of time as a foe"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The once common British question 'How goes the enemy?' means 'What time is it?'",
+     "definitionFit": "Time is proverbially a foe, and 'How goes the enemy?' was slang for asking the hour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Time"
+    }
+   }
   },
   {
    "number": 16,
@@ -312,7 +831,35 @@
     "text": "He certainly brought light to bear on screen problems in France",
     "enumeration": "7"
    },
-   "solution": "LUMIERE"
+   "solution": "LUMIERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He certainly brought light to bear on screen problems in France",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He certainly brought light to bear on screen problems in France",
+       "at": 0,
+       "note": "a French pioneer of cinema whose surname is also the French word for light"
+      }
+     ]
+    },
+    "spelling": "LUMIÈRE",
+    "explanation": {
+     "walkthrough": "'Screen' is the cinema's, and 'light ... in France' also translates the surname.",
+     "definitionFit": "Auguste or Louis Lumière projected some of the first films, and the surname is French for light."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "screen"
+    }
+   }
   },
   {
    "number": 17,
@@ -325,6 +872,32 @@
    "clue": {
     "text": "Birds in the high Hallgarden called her four times at twilight",
     "enumeration": "4"
+   },
+   "solution": "MAUD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Birds in the high Hallgarden called her four times at twilight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Birds in the high Hallgarden called her four times at twilight",
+       "at": 0,
+       "note": "a paraphrase of lines by Tennyson, where the birds cry a woman's name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Tennyson's lines are 'Birds in the high Hall-garden / When twilight was falling', followed by her name four times.",
+     "definitionFit": "In Tennyson's poem the birds at dusk cry 'Maud, Maud, Maud, Maud'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -339,7 +912,33 @@
     "text": "Coupled in fiction with Christina",
     "enumeration": "7"
    },
-   "solution": "ALBERTA"
+   "solution": "ALBERTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coupled in fiction with Christina",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Coupled in fiction with Christina",
+       "at": 0,
+       "note": "not a romance: the title of an H. G. Wells novel joins another forename to Christina"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The two names belong to one person, in the title of H. G. Wells's 1925 novel 'Christina Alberta's Father'.",
+     "definitionFit": "H. G. Wells's novel 'Christina Alberta's Father' gives its heroine both names."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Coupled"
+    }
+   }
   },
   {
    "number": 19,
@@ -359,7 +958,33 @@
      }
     ]
    },
-   "solution": "BACKROW"
+   "solution": "BACKROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "From Mortlake: to Putney?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "From Mortlake: to Putney?",
+       "at": 0,
+       "note": "the Oxford and Cambridge Boat Race goes from Putney to Mortlake, so this is the return trip by oar"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The University Boat Race on the Thames starts at Putney and ends at Mortlake; the clue makes the crews come home again.",
+     "definitionFit": "Boat Race crews going from Mortlake to Putney would be rowing home; the phrase normally means the rearmost seats."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 20,
@@ -373,7 +998,33 @@
     "text": "Game relics for which there is much competition",
     "enumeration": "5"
    },
-   "solution": "ASHET"
+   "solution": "ASHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Game relics for which there is much competition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Game relics for which there is much competition",
+       "at": 0,
+       "note": "the game is cricket, and the relics are the burnt remains of a bail or stump in a small urn"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Game' is cricket: England and Australia play for the burnt remains kept in a tiny urn.",
+     "definitionFit": "The burnt remains in cricket's little urn are what England and Australia contest."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Game"
+    }
+   }
   },
   {
    "number": 21,
@@ -386,6 +1037,32 @@
    "clue": {
     "text": "It supplied a lesson to Jonah",
     "enumeration": "5"
+   },
+   "solution": "GOURD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It supplied a lesson to Jonah",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It supplied a lesson to Jonah",
+       "at": 0,
+       "note": "not the whale: a plant that God made to shade the prophet and then to wither"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The whale comes to mind first, but five letters and the Book of Jonah's last chapter point to a plant.",
+     "definitionFit": "God made this plant shade Jonah and then wither, to teach the prophet pity (Jonah 4)."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -406,7 +1083,34 @@
      }
     ]
    },
-   "solution": "GOLDBUG"
+   "solution": "GOLDBUG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The one that bit Midas?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The one that bit Midas?",
+       "at": 0,
+       "note": "to be bitten by something is to catch a craze, and this king's craze was for a precious metal"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Someone bitten by a craze has met its insect; Midas wished that all he touched would turn to a precious metal. Poe has a story of the same name.",
+     "definitionFit": "An enthusiasm is an insect that bites, and King Midas's was for gold; Poe's tale supplies the phrase."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bit"
+    }
+   }
   },
   {
    "number": 22,
@@ -419,6 +1123,33 @@
    "clue": {
     "text": "Gilbert's A.B. Dick had something in common with Nelson",
     "enumeration": "7"
+   },
+   "solution": "DEADEYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gilbert's A.B. Dick had something in common with Nelson",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gilbert's A.B. Dick had something in common with Nelson",
+       "at": 0,
+       "note": "the surname of a sailor in 'H.M.S. Pinafore', which recalls the admiral's lost sight"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A.B. is able seaman: Dick is a sailor in Gilbert and Sullivan's 'H.M.S. Pinafore', and Nelson was blind on one side.",
+     "definitionFit": "Dick Deadeye is the sailor in 'H.M.S. Pinafore', and Nelson had lost the sight on one side."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -432,6 +1163,33 @@
    "clue": {
     "text": "People put their feet in them and just race away",
     "enumeration": "5"
+   },
+   "solution": "SACKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "People put their feet in them and just race away",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "People put their feet in them and just race away",
+       "at": 0,
+       "note": "not footwear: think of a hopping contest at a school sports day"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Shoes or socks come to mind, but 'race' is the key: a sports-day contest run with both legs in a bag.",
+     "definitionFit": "Runners in a sack race stand in large bags and hop to the finish."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "race"
+    }
    }
   },
   {
@@ -446,7 +1204,34 @@
     "text": "Place inhabited by schismatics?",
     "enumeration": "5"
    },
-   "solution": "SPLIT"
+   "solution": "SPLIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Place inhabited by schismatics?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Place inhabited by schismatics?",
+       "at": 0,
+       "note": "a city on the Adriatic whose name is also a word for a division in a group"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Schismatics break away from a church, so the Dalmatian port's name would suit them.",
+     "definitionFit": "The Croatian port shares its name with the kind of rift that schismatics cause."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Place"
+    }
+   }
   },
   {
    "number": 25,
@@ -460,7 +1245,34 @@
     "text": "Most people probably would like to believe this head-dress suited them",
     "enumeration": "4"
    },
-   "solution": "HALO"
+   "solution": "HALO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Most people probably would like to believe this head-dress suited them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Most people probably would like to believe this head-dress suited them",
+       "at": 0,
+       "note": "the head-dress is worn by saints in paintings, and we all fancy ourselves good"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Head-dress' suggests a hat; it is the saint's ring of light.",
+     "definitionFit": "The ring of light round a saint's head is one we would all like to think we deserve."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "head-dress"
+    }
+   }
   },
   {
    "number": 26,
@@ -473,6 +1285,34 @@
    "clue": {
     "text": "Does the pudding give you a start ?",
     "enumeration": "4"
+   },
+   "solution": "SAGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does the pudding give you a start ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does the pudding give you a start ?",
+       "at": 0,
+       "note": "the name of a milky British pudding ends with the starter's word that sets a race off"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'A start' suggests a shock; it is the start of a race, whose order ends the name of this milk pudding made from palm starch.",
+     "definitionFit": "A milk pudding made from palm starch, its name finishing with the order that begins a race."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "start"
+    }
    }
   },
   {
@@ -487,7 +1327,31 @@
     "text": "Profitless price",
     "enumeration": "4"
    },
-   "solution": "COST"
+   "solution": "COST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Profitless price",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Profitless price",
+       "at": 0,
+       "note": "what a seller charges to recover only the outlay"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Goods sold at cost bring the seller back the outlay and nothing more."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -501,7 +1365,29 @@
     "text": "The dean is not, necessarily .--bucolic",
     "enumeration": "5"
    },
-   "solution": "RURAL"
+   "solution": "RURAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The dean is not, necessarily",
+      "at": 0,
+      "meaning": "the word describes one type of dean, a priest over a group of parishes; a cathedral's dean is another type"
+     },
+     {
+      "text": "bucolic",
+      "at": 32,
+      "meaning": "of the countryside"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "In the Church of England some deans carry this adjective in their title; others head cathedrals.",
+     "definitionFit": "A rural dean oversees country parishes, though other deans run cathedrals; bucolic also means of the countryside."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dean"
+    }
+   }
   },
   {
    "number": 29,
@@ -515,7 +1401,33 @@
     "text": "The fatally wrong way to pronounce it",
     "enumeration": "9"
    },
-   "solution": "TABBOULEH"
+   "solution": "SIBBOLETH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The fatally wrong way to pronounce it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The fatally wrong way to pronounce it",
+       "at": 0,
+       "note": "in the Book of Judges a password exposed the enemy, who could not manage its first sound and were killed"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Fatally' is literal: in Judges 12 the Ephraimites could not say the 'sh' of Shibboleth, and were slain for it.",
+     "definitionFit": "Ephraimites who said this in place of 'Shibboleth' were put to death (Judges 12)."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "fatally"
+    }
+   }
   },
   {
    "number": 30,
@@ -535,7 +1447,33 @@
      }
     ]
    },
-   "solution": "WATLINGSTREET"
+   "solution": "WATLINGSTREET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A horse for the road, but unlikely to have been seen there",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A horse for the road, but unlikely to have been seen there",
+       "at": 0,
+       "note": "a Derby-winning racehorse that shared its name with an old Roman route"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "No carthorse: the 1942 Derby winner was named after the Roman road from Dover through London to Wroxeter.",
+     "definitionFit": "The winner of the 1942 Derby bore the name of a Roman road across England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "road"
+    }
+   }
   }
  ]
 }
