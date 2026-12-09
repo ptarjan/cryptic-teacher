@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-08",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-down": "DIGGING",
    "2-down": "WAGTAIL",
@@ -45,8 +45,33 @@
    "25-across": "ARIEL",
    "26-across": "MONTAIGNE",
    "27-across": "DOGDAYS"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "DEWPOND",
+    "sure": 95,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "GOGMAGOGS",
+    "sure": 97,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "WOOLTON",
+    "sure": 92,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "DEDLOCK",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,6 +84,34 @@
    "clue": {
     "text": "D'you ponder on the downs a bit ?'",
     "enumeration": "7"
+   },
+   "solution": "DEWPOND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "D'you ponder on the downs a bit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "D'you ponder on the downs a bit",
+       "at": 0,
+       "note": "the opening words, spoken quickly and cut a little short, sound like something found on chalk hills"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'D'you' sounds like DEW, and a bit of 'ponder' is POND. The downs are the chalk hills of southern England.",
+     "definitionFit": "It is a shallow artificial pool made to water sheep on the chalk hills of southern England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ponder"
+    }
    }
   },
   {
@@ -73,7 +126,47 @@
     "text": "Singular billet for a victory worker",
     "enumeration": "7"
    },
-   "solution": "DIGGING"
+   "solution": "DIGGING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for a victory worker",
+      "at": 16,
+      "note": "this names the work the person does, not the person"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Singular",
+       "at": 0,
+       "note": "singular means not plural, so the plural ending is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "billet",
+       "at": 9,
+       "gives": "DIGGINGS",
+       "note": "diggings is an old word for lodgings, as a billet is"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Unusual lodgings are found for someone helping to win the war.",
+     "walkthrough": "'Singular' takes the plural S off the lodgings. The definition needs the British wartime slogan 'Dig for Victory', which urged people to grow their own vegetables.",
+     "definitionFit": "Gardening with a spade was the task set by the wartime slogan 'Dig for Victory'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Singular"
+    }
+   }
   },
   {
    "number": 2,
@@ -87,7 +180,34 @@
     "text": "Dog's ornithological delight",
     "enumeration": "7"
    },
-   "solution": "WAGTAIL"
+   "solution": "WAGTAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dog's ornithological delight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dog's ornithological delight",
+       "at": 0,
+       "note": "think what a happy dog does, then find a bird whose name describes it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A delighted dog moves its rear end from side to side, and a small bird is named for doing the same.",
+     "definitionFit": "The bird bobs its rear constantly, and a pleased dog does likewise."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "delight"
+    }
+   }
   },
   {
    "number": 3,
@@ -101,7 +221,36 @@
     "text": "Speech made on an empty stomach ?",
     "enumeration": "7"
    },
-   "solution": "ORATION"
+   "solution": "ORATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Speech",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "O RATION",
+     "parts": [
+      {
+       "words": "made on an empty stomach",
+       "at": 7,
+       "note": "somebody with nothing to eat has had a food allowance of nil"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody gives an address without having eaten.",
+     "walkthrough": "The O is read as a zero: a nil allowance of food leaves the stomach empty.",
+     "definitionFit": "Both are formal addresses delivered to an audience."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "empty"
+    }
+   }
   },
   {
    "number": 4,
@@ -115,7 +264,34 @@
     "text": "Does the blacksmith fit him with sandshoes ?",
     "enumeration": "9"
    },
-   "solution": "DROMEDARY"
+   "solution": "DROMEDARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does the blacksmith fit him with sandshoes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does the blacksmith fit him with sandshoes",
+       "at": 0,
+       "note": "think of an animal that is ridden like a horse but walks on desert sand"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Sandshoes are light canvas beach shoes in Britain; here they would be a horseshoe for an animal that treads desert sand.",
+     "definitionFit": "This one-humped camel is ridden across deserts, so its horseshoes would have to suit sand."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "sandshoes"
+    }
+   }
   },
   {
    "number": 5,
@@ -129,7 +305,30 @@
     "text": "Cake the angler might put back",
     "enumeration": "7"
    },
-   "solution": "PIKELET"
+   "solution": "PIKELET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cake",
+      "at": 0,
+      "meaning": "a small flat teacake, like a thin crumpet, eaten in Britain"
+     },
+     {
+      "text": "the angler might put back",
+      "at": 5,
+      "meaning": "a young freshwater fish, too small to keep, is returned to the water"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Put back' suggests reversing something, but the angler is only returning an undersized fish to the river.",
+     "definitionFit": "It is a thin British crumpet, and with the ending meaning 'little' it could also be an undersized pike."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 5,
@@ -142,6 +341,41 @@
    "clue": {
     "text": "Where the pastor comes to a stop in South America",
     "enumeration": "5"
+   },
+   "solution": "PASTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in South America",
+      "at": 33,
+      "note": "the phrase locates a place rather than naming it"
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Where",
+       "at": 0,
+       "note": "where points to the place in which the letters are found, within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the pastor comes to a stop",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman's travels finally end somewhere on the American continent.",
+     "walkthrough": "'Where' says to look within the following words; 'pastor' comes to a stop one letter early, at PASTO.",
+     "definitionFit": "It is a city in the mountains of southern Colombia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stop"
+    }
    }
   },
   {
@@ -155,6 +389,44 @@
    "clue": {
     "text": "City suggesting a more modern transport malady than train-sickness",
     "enumeration": "7"
+   },
+   "solution": "KHARKOV",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "City",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "KHARKOV",
+     "indicators": [
+      {
+       "text": "suggesting",
+       "at": 5,
+       "note": "suggesting means calling something to mind, here by the way it sounds"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a more modern transport malady than train-sickness",
+       "at": 16,
+       "gives": "CARCOUGH",
+       "note": "a car is newer than a train and a cough is an ailment, so the invented complaint is a car cough"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A town brings to mind a newer travel illness than feeling ill on the railway.",
+     "walkthrough": "'Suggesting' marks the sound: CAR COUGH is an invented illness for motorists.",
+     "definitionFit": "It is a large urban centre in north-eastern Ukraine, fought over in the Second World War."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "malady"
+    }
    }
   },
   {
@@ -169,7 +441,34 @@
     "text": "This whip should be more chastening than some others",
     "enumeration": "7"
    },
-   "solution": "LIBERAL"
+   "solution": "LIBERAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This whip should be more chastening than some others",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This whip should be more chastening than some others",
+       "at": 0,
+       "note": "the whip is a party manager in Parliament, whose party's name also suggests giving plenty"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A whip is the MP who keeps a party's members in line. This party's name also means generous, so its lashes should be plentiful.",
+     "definitionFit": "A party whip of this British party would, by the name, be generous with the strokes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "whip"
+    }
+   }
   },
   {
    "number": 8,
@@ -183,7 +482,39 @@
     "text": "The seer confounded by a woman",
     "enumeration": "7"
    },
-   "solution": "THERESE"
+   "solution": "THERESE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a woman",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "confounded",
+       "at": 9,
+       "note": "confounded means thrown into confusion, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The seer",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A prophet is left baffled by some female.",
+     "definitionFit": "It is the French form of the female name Theresa."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "confounded"
+    }
+   }
   },
   {
    "number": 9,
@@ -196,6 +527,34 @@
    "clue": {
     "text": "Gigantic hills",
     "enumeration": "9"
+   },
+   "solution": "GOGMAGOGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gigantic hills",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gigantic hills",
+       "at": 0,
+       "note": "these are hills near Cambridge that bear the name of legendary giants"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Gigantic' is not about size: these low Cambridgeshire hills are named after a giant of British legend.",
+     "definitionFit": "These low chalk uplands near Cambridge share their name with a legendary British giant."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Gigantic"
+    }
    }
   },
   {
@@ -210,7 +569,56 @@
     "text": "Perhaps the beginning of the Lambeth Walk",
     "enumeration": "5"
    },
-   "solution": "AMBLE"
+   "solution": "AMBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Walk",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Perhaps",
+       "at": 0,
+       "note": "perhaps suggests another possibility, so the letters may be arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "the beginning of the",
+         "at": 8,
+         "note": "only the opening stretch of a word is wanted, so its ending is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Lambeth",
+         "at": 29,
+         "note": "taken as written before it is cut"
+        },
+        {
+         "gives": "TH"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This may be how a famous Cockney dance starts.",
+     "walkthrough": "'The beginning of' keeps LAMBE, and 'Perhaps' rearranges it. The Lambeth Walk, a 1930s London dance, hides that 'Walk' stands alone as the definition.",
+     "definitionFit": "Both mean to go on foot, here at a leisurely pace."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Walk"
+    }
+   }
   },
   {
    "number": 11,
@@ -224,7 +632,33 @@
     "text": "Suppose there's a trap in it",
     "enumeration": "7"
    },
-   "solution": "IMAGINE"
+   "solution": "IMAGINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suppose there's a trap in it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Suppose there's a trap in it",
+       "at": 0,
+       "note": "find a word meaning suppose that has a snare among its letters"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'It' is the answer itself: the word for 'suppose' has A GIN in the middle, a gin being a snare for animals.",
+     "definitionFit": "Both mean to form a notion in the mind, and the word has 'a gin', a snare, inside."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "it"
+    }
+   }
   },
   {
    "number": 12,
@@ -238,7 +672,34 @@
     "text": "Gave Charles a hiding",
     "enumeration": "7"
    },
-   "solution": "OAKTREE"
+   "solution": "OAKTREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gave Charles a hiding",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gave Charles a hiding",
+       "at": 0,
+       "note": "the hiding is concealment, not a beating, and Charles is a fugitive king"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A hiding is usually a thrashing. Here King Charles II is concealed from Cromwell's soldiers at Boscobel after the Battle of Worcester in 1651.",
+     "definitionFit": "Charles II escaped capture in 1651 by concealing himself among the branches at Boscobel."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hiding"
+    }
+   }
   },
   {
    "number": 13,
@@ -252,7 +713,32 @@
     "text": "Old physician",
     "enumeration": "5"
    },
-   "solution": "GALEN"
+   "solution": "GALEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old physician",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Old physician",
+       "at": 0,
+       "note": "a plain description of a famous doctor of the ancient world"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no trick here: it is a straight piece of general knowledge.",
+     "definitionFit": "He was the Greek doctor of the second century whose writings ruled medicine for over a thousand years."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -265,6 +751,42 @@
    "clue": {
     "text": "The cleric's place in France",
     "enumeration": "9"
+   },
+   "solution": "ABBEVILLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The cleric's place in France",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The cleric's",
+       "at": 0,
+       "gives": "ABBE",
+       "note": "an abbé is a French clergyman"
+      },
+      {
+       "words": "place in France",
+       "at": 13,
+       "gives": "VILLE",
+       "note": "ville is the French word for a town"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A clergyman has a home across the Channel.",
+     "walkthrough": "The whole clue serves as both wordplay and definition, since the two French words joined name a real French town.",
+     "definitionFit": "It is a town in Picardy whose name looks like French for the priest's town."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "place"
+    }
    }
   },
   {
@@ -279,7 +801,29 @@
     "text": "Raid began (anag.)",
     "enumeration": "9"
    },
-   "solution": "BARGAINED"
+   "solution": "BARGAINED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "short for anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Raid began",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -299,7 +843,34 @@
      }
     ]
    },
-   "solution": "LORDMAYOR"
+   "solution": "LORDMAYOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He puts up a good show",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He puts up a good show",
+       "at": 0,
+       "note": "the show is a yearly procession through the City of London, named after its civic head"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "To put up a good show is to do well; here the show is the annual November procession in the City of London.",
+     "definitionFit": "The City of London's civic head gives an annual Show, a grand November procession."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "show"
+    }
+   }
   },
   {
    "number": 16,
@@ -313,7 +884,41 @@
     "text": "Depressed area",
     "enumeration": "7"
    },
-   "solution": "LOWLAND"
+   "solution": "LOWLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Depressed area",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Depressed",
+       "at": 0,
+       "gives": "LOW",
+       "note": "low can mean in poor spirits"
+      },
+      {
+       "words": "area",
+       "at": 10,
+       "gives": "LAND",
+       "note": "land is a stretch of ground or country"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "walkthrough": "A depressed area was a region of high unemployment in the 1930s; here it is simply ground that lies far down.",
+     "definitionFit": "Ground that is depressed lies at a lesser height than what surrounds it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Depressed"
+    }
+   }
   },
   {
    "number": 17,
@@ -327,7 +932,34 @@
     "text": "Felt above one's head",
     "enumeration": "7"
    },
-   "solution": "ROOFING"
+   "solution": "ROOFING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Felt above one's head",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Felt above one's head",
+       "at": 0,
+       "note": "felt is the matted material, used to keep rain out of a building"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Felt' looks like a verb, but it is the fabric, coated with tar and laid on top of sheds and houses.",
+     "definitionFit": "Tarred felt is a common covering for the top of a building, over the heads of those inside."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Felt"
+    }
+   }
   },
   {
    "number": 18,
@@ -341,7 +973,34 @@
     "text": "Antipodean waltzer",
     "enumeration": "7"
    },
-   "solution": "MATILDA"
+   "solution": "MATILDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Antipodean waltzer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Antipodean waltzer",
+       "at": 0,
+       "note": "think of the famous Australian song about a swagman by a billabong"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The song is Australia's unofficial anthem, in which the waltzing is really tramping along with a bundle.",
+     "definitionFit": "The swagman's bundle goes waltzing in Australia's best-known song."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "waltzer"
+    }
+   }
   },
   {
    "number": 19,
@@ -355,7 +1014,33 @@
     "text": "He was not discovered till 1900",
     "enumeration": "5"
    },
-   "solution": "OKAPI"
+   "solution": "OKAPI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He was not discovered till 1900",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He was not discovered till 1900",
+       "at": 0,
+       "note": "he is an animal, one unknown to European science until that time"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'He' suggests a person, but this is a forest animal of the Congo.",
+     "definitionFit": "This Congo relative of the giraffe became known to western science only about 1900."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "He"
+    }
+   }
   },
   {
    "number": 19,
@@ -375,7 +1060,34 @@
      }
     ]
    },
-   "solution": "ONGUARD"
+   "solution": "ONGUARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where the onus of safe travel may be",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where the onus of safe travel may be",
+       "at": 0,
+       "note": "ask which railway employee bears the responsibility for a train's passengers"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "On a British train one official looks after safety, so the duty rests upon that person; the phrase also means keeping watch.",
+     "definitionFit": "Responsibility for a train's safety rests upon the railwayman in charge, and the phrase also means being watchful."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "onus"
+    }
+   }
   },
   {
    "number": 20,
@@ -389,7 +1101,33 @@
     "text": "Quick-time aspect of the chorus ?",
     "enumeration": "7"
    },
-   "solution": "ALLEGRO"
+   "solution": "ALLEGRO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quick-time aspect of the chorus",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Quick-time aspect of the chorus",
+       "at": 0,
+       "note": "quick-time is a marching pace, but here it describes the speed of music"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Quick-time' sounds like soldiers marching, but a chorus is music, and its time is a tempo marked in Italian.",
+     "definitionFit": "It is the Italian musical direction for a brisk tempo."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Quick-time"
+    }
+   }
   },
   {
    "number": 21,
@@ -409,7 +1147,34 @@
      }
     ]
    },
-   "solution": "INCHECK"
+   "solution": "INCHECK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Loudly attired",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Loudly attired",
+       "at": 0,
+       "note": "loud clothes have a showy pattern, such as one of bold squares"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Loud clothes are garish ones, here in a pattern of squares; the phrase is better known from chess, of a threatened king.",
+     "definitionFit": "Wearing a bold pattern of squares is dressing in a garish way."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Loudly"
+    }
+   }
   },
   {
    "number": 22,
@@ -423,7 +1188,34 @@
     "text": "He could contribute much to the Lord Chancellorship",
     "enumeration": "7"
    },
-   "solution": "WOOLTON"
+   "solution": "WOOLTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He could contribute much to the Lord Chancellorship",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He could contribute much to the Lord Chancellorship",
+       "at": 0,
+       "note": "think what the Lord Chancellor's seat is stuffed with, and how a large weight of it might be named"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Lord Chancellor sat on the Woolsack, a wool-stuffed seat in the House of Lords. This peer, Britain's wartime Minister of Food, has a name offering a TON of it.",
+     "definitionFit": "Lord Woolton's name offers a large weight of wool for the Woolsack, the Lord Chancellor's seat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "contribute"
+    }
+   }
   },
   {
    "number": 23,
@@ -437,7 +1229,34 @@
     "text": "Other means",
     "enumeration": "5"
    },
-   "solution": "NAMES"
+   "solution": "NAMES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Other",
+       "at": 0,
+       "note": "other means different, so the letters are put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "means",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There are alternative ways of doing something.",
+     "walkthrough": "There is no definition: 'Other' just asks for a different arrangement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Other"
+    }
+   }
   },
   {
    "number": 24,
@@ -451,7 +1270,34 @@
     "text": "I glance and might look like this",
     "enumeration": "7"
    },
-   "solution": "ANGELIC"
+   "solution": "ANGELIC",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "and might look like this",
+       "at": 9,
+       "note": "the letters could take on another appearance once rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I glance",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes a quick look and may have a certain appearance.",
+     "walkthrough": "There is no separate definition: 'and might look like this' says the letters can appear in another order."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "look"
+    }
+   }
   },
   {
    "number": 25,
@@ -465,7 +1311,34 @@
     "text": "He is over those who enter Broadcasting House",
     "enumeration": "5"
    },
-   "solution": "ARIEL"
+   "solution": "ARIEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He is over those who enter Broadcasting House",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He is over those who enter Broadcasting House",
+       "at": 0,
+       "note": "over means physically overhead: think of the carving above the door of the BBC's building"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Over' suggests a boss, but Eric Gill's sculpture of Prospero and his spirit stands above the entrance to the BBC's London headquarters.",
+     "definitionFit": "The spirit from The Tempest is carved with Prospero above the main door of the BBC's headquarters."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 26,
@@ -479,7 +1352,34 @@
     "text": "Not my Taine, but a different French author",
     "enumeration": "9"
    },
-   "solution": "MONTAIGNE"
+   "solution": "MONTAIGNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not my Taine, but a different French author",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not my Taine, but a different French author",
+       "at": 0,
+       "note": "put 'my Taine' into French, and another writer's name sounds much the same"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Hippolyte Taine was a French critic. 'My Taine' in French is MON TAINE, which sounds like the name of an earlier writer.",
+     "definitionFit": "He was the sixteenth-century French essayist, whose name sounds like French for 'my Taine'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "my"
+    }
+   }
   },
   {
    "number": 27,
@@ -493,7 +1393,34 @@
     "text": "When American sausages are in season ?",
     "enumeration": "7"
    },
-   "solution": "DOGDAYS"
+   "solution": "DOGDAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When American sausages are in season",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When American sausages are in season",
+       "at": 0,
+       "note": "think of the American sausage in a roll, and of the hottest part of summer"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "American sausages are hot dogs, so their season should be the hottest weeks of summer.",
+     "definitionFit": "The hottest weeks of summer are named after Sirius, which suits a season for frankfurters in buns."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "season"
+    }
+   }
   },
   {
    "number": 28,
@@ -506,6 +1433,34 @@
    "clue": {
     "text": "The dickens of an impasse at Leicester",
     "enumeration": "7"
+   },
+   "solution": "DEDLOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The dickens of an impasse at Leicester",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The dickens of an impasse at Leicester",
+       "at": 0,
+       "note": "Dickens is the novelist, and Leicester the first name of a baronet in Bleak House whose surname sounds like a standstill"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'The dickens of' means 'a terrible', and Leicester is an English city, but both point to Sir Leicester in Bleak House, whose surname sounds like 'deadlock'.",
+     "definitionFit": "Sir Leicester, the baronet in Dickens's Bleak House, has a surname that sounds like a complete standstill."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Leicester"
+    }
    }
   }
  ]
