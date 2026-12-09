@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-01",
-  "check": "36 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 34 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "36 entries, 62 crossings, 0 conflicts, agrees with the 34 answers the paper printed",
   "printed": {
    "1-across": "TESTTUBE",
    "1-down": "TOSSES",
@@ -54,8 +54,23 @@
    "32-across": "MANICURE",
    "33-across": "LEMONS",
    "34-across": "MISSPENT"
+  },
+  "looked": {
+   "26-down": {
+    "answer": "ODDEST",
+    "sure": 96,
+    "flag": false
+   },
+   "29-down": {
+    "answer": "IRAQI",
+    "sure": 95,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -69,7 +84,35 @@
     "text": "Try the underground railway",
     "enumeration": "8"
    },
-   "solution": "TESTTUBE"
+   "solution": "TESTTUBE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Try",
+       "at": 0,
+       "gives": "TEST",
+       "note": "to try something out is to test it"
+      },
+      {
+       "words": "the underground railway",
+       "at": 4,
+       "gives": "TUBE",
+       "note": "London's underground railway is known as the Tube"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice to travel across the city by underground train.",
+     "walkthrough": "The clue has no definition: the two pieces alone lead to the piece of laboratory glassware."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Try"
+    }
+   }
   },
   {
    "number": 1,
@@ -83,7 +126,29 @@
     "text": "Taken in one kind of sport they decide the start of another",
     "enumeration": "6"
    },
-   "solution": "TOSSES"
+   "solution": "TOSSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Taken in one kind of sport",
+      "at": 0,
+      "meaning": "falls from a horse, which riders are said to take"
+     },
+     {
+      "text": "they decide the start of another",
+      "at": 27,
+      "meaning": "flips of a coin, which settle who bats first in cricket"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "To take a toss is to be thrown from a horse; in cricket the captain who wins the toss chooses whether to bat first.",
+     "definitionFit": "Riders take them when thrown from a horse, and a coin's flips settle how a cricket match begins."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Taken"
+    }
+   }
   },
   {
    "number": 2,
@@ -97,7 +162,28 @@
     "text": "Filter music",
     "enumeration": "6"
    },
-   "solution": "STRAIN"
+   "solution": "STRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Filter",
+      "at": 0,
+      "meaning": "to pass a liquid through a sieve"
+     },
+     {
+      "text": "music",
+      "at": 7,
+      "meaning": "a tune or passage of melody"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a verb it means to sieve; as a noun it is a melody."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Filter"
+    }
+   }
   },
   {
    "number": 3,
@@ -111,7 +197,11 @@
     "text": "A boot forbidden",
     "enumeration": "5"
    },
-   "solution": "TABOO"
+   "solution": "TABOO",
+   "annotationWithheld": {
+    "why": "'A boot forbidden': TABOO is an anagram of A BOOT defined by 'forbidden', but the clue has no word left to signal the anagram.",
+    "clue": "A boot forbidden"
+   }
   },
   {
    "number": 4,
@@ -125,7 +215,40 @@
     "text": "Language group found in urban Turkish areas",
     "enumeration": "5"
    },
-   "solution": "BANTU"
+   "solution": "BANTU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Language group",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 15,
+       "note": "what is found in something lies within it, so look inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "urban Turkish areas",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Linguists have located a family of tongues in the cities of Turkey.",
+     "walkthrough": "Turkey is a blind: the languages are African.",
+     "definitionFit": "A large family of African languages that includes Swahili and Zulu."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Turkish"
+    }
+   }
   },
   {
    "number": 5,
@@ -139,7 +262,34 @@
     "text": "Dramatic author attached to Christmas",
     "enumeration": "6"
    },
-   "solution": "COWARD"
+   "solution": "COWARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dramatic author attached to Christmas",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dramatic author attached to Christmas",
+       "at": 0,
+       "note": "an English playwright whose first name is the French word for Christmas"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Attached to Christmas' sounds like fondness for the season; it means that Noël is joined to the surname.",
+     "definitionFit": "Noël Coward wrote plays such as Private Lives and Blithe Spirit, and Noël means Christmas."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "attached"
+    }
+   }
   },
   {
    "number": 6,
@@ -153,7 +303,32 @@
     "text": "What we ought to have done",
     "enumeration": "9"
    },
-   "solution": "OMISSIONS"
+   "solution": "OMISSIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What we ought to have done",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What we ought to have done",
+       "at": 0,
+       "note": "from the Prayer Book confession: the duties we have left undone"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Anglican General Confession says 'We have left undone those things which we ought to have done'.",
+     "definitionFit": "Sins of this kind are duties neglected, the things left undone in the Anglican confession."
+    },
+    "features": {
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 7,
@@ -177,7 +352,33 @@
      }
     ]
    },
-   "solution": "ATTHEEND"
+   "solution": "ATTHEEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where to find 12",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where to find 12",
+       "at": 0,
+       "note": "the place in a play or book where the things at 12 across come"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The 12 sends you to 12 across, EPILOGUES, which close a play or book.",
+     "definitionFit": "Epilogues come last, once the play or book is finished."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "12"
+    }
+   }
   },
   {
    "number": 8,
@@ -191,7 +392,32 @@
     "text": "One of Diocletian's victims",
     "enumeration": "8"
    },
-   "solution": "DOROTHEA"
+   "solution": "DOROTHEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of Diocletian's victims",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of Diocletian's victims",
+       "at": 0,
+       "note": "a Christian virgin martyr put to death under this Roman emperor"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is plain knowledge: the Roman emperor Diocletian persecuted Christians, and this saint was among those killed.",
+     "definitionFit": "Saint Dorothea, of Caesarea, was a martyr in the Roman emperor's persecution of Christians."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -205,7 +431,41 @@
     "text": "It takes an orchestra to make the girl dance",
     "enumeration": "8"
    },
-   "solution": "SARABAND"
+   "solution": "SARABAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dance",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the girl",
+       "at": 30,
+       "gives": "SARA",
+       "note": "Sara is a girl's name"
+      },
+      {
+       "words": "It takes an orchestra",
+       "at": 0,
+       "gives": "BAND",
+       "note": "an orchestra is a band of musicians"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reluctant girl will dance only if a full orchestra plays for her.",
+     "walkthrough": "The orchestra comes first in the clue but second in the answer.",
+     "definitionFit": "A slow, stately Spanish step in triple time, often found in Baroque suites."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dance"
+    }
+   }
   },
   {
    "number": 10,
@@ -229,7 +489,33 @@
    "group": [
     "10-across",
     "14-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Paradox created by 5",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Paradox created by 5",
+       "at": 0,
+       "note": "a stage work by the dramatist at 5 across whose title joins two opposite tastes"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The 5 sends you to 5 across, Noël Coward. The title of his 1929 operetta contradicts itself.",
+     "definitionFit": "Noël Coward's 1929 operetta has a title that pairs two contradictory flavours."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Paradox"
+    }
+   }
   },
   {
    "number": 11,
@@ -243,7 +529,40 @@
     "text": "Something you can make sure of",
     "enumeration": "4"
    },
-   "solution": "USER"
+   "solution": "USER",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Something you can make",
+       "at": 0,
+       "note": "this tells you to build a new word out of letters supplied"
+      },
+      {
+       "text": "of",
+       "at": 28,
+       "note": "made of means using these letters as the material"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sure",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is at least one thing you can be certain about.",
+     "walkthrough": "'Make sure of' reads as one phrase; split it, and the clue asks what can be made of the letters of SURE. There is no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sure"
+    }
+   }
   },
   {
    "number": 12,
@@ -257,7 +576,32 @@
     "text": "Pious glee (anag.)",
     "enumeration": "9"
    },
-   "solution": "EPILOGUES"
+   "solution": "EPILOGUES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "short for anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pious glee",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only fodder and a label; the answer names the closing speeches of plays or closing sections of books."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -271,7 +615,31 @@
     "text": "Weapon for a rascal's father",
     "enumeration": "3"
    },
-   "solution": "GUN"
+   "solution": "GUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weapon",
+      "at": 0,
+      "meaning": "a firearm"
+     },
+     {
+      "text": "a rascal's father",
+      "at": 11,
+      "meaning": "a rascal is called the son of one of these in a familiar phrase"
+     }
+    ],
+    "explanation": {
+     "surface": "A villain's parent is being armed.",
+     "walkthrough": "A rascal is a 'son of a gun', so the gun must be the father.",
+     "definitionFit": "It is a firearm, and a rascal is called 'son of a gun'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "father"
+    }
+   }
   },
   {
    "number": 14,
@@ -298,7 +666,42 @@
     "text": "Priest hiding a falsehood",
     "enumeration": "3"
    },
-   "solution": "ELI"
+   "solution": "ELI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Priest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "hiding",
+       "at": 7,
+       "note": "something hiding is in disguise, so its letters are put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a falsehood",
+       "at": 14,
+       "gives": "LIE",
+       "note": "a falsehood is a lie"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman is concealing an untruth.",
+     "walkthrough": "'Hiding' looks like a container, but here the falsehood, LIE, is itself disguised.",
+     "definitionFit": "Eli is the high priest who brought up Samuel in the Old Testament."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hiding"
+    }
+   }
   },
   {
    "number": 16,
@@ -312,7 +715,34 @@
     "text": "A theatre bar",
     "enumeration": "6"
    },
-   "solution": "WONDER"
+   "solution": "WONDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A theatre bar",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A theatre bar",
+       "at": 0,
+       "note": "not where the audience drinks, but the bar in the title of a musical show of the early 1930s"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Wonder Bar was a musical play staged in London in 1930, and filmed in 1934 as Wonder Bar.",
+     "definitionFit": "The Wonder Bar was a 1930 London musical set in a nightclub, so this bar was seen on stage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bar"
+    }
+   }
   },
   {
    "number": 17,
@@ -326,7 +756,33 @@
     "text": "Henry I. died because he had",
     "enumeration": "9"
    },
-   "solution": "OVEREATEN"
+   "solution": "OVEREATEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Henry I. died because he had",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Henry I. died because he had",
+       "at": 0,
+       "note": "the English king is said to have died after a surfeit of lampreys, eel-like fish"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Had' is not possession but the helper verb. The tale is that the English king died of 'a surfeit of lampreys'.",
+     "definitionFit": "The king is said to have died of a surfeit of lampreys, meaning too large a meal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "had"
+    }
+   }
   },
   {
    "number": 18,
@@ -337,10 +793,49 @@
    },
    "length": 5,
    "clue": {
-    "text": "Once you are in, it men doesn't weigh much",
+    "text": "Once you are in, it then doesn't weigh much",
     "enumeration": "5"
    },
-   "solution": "OUNCE"
+   "solution": "OUNCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it then doesn't weigh much",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "are in",
+       "at": 9,
+       "note": "to be in something is to stand within it, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Once",
+       "at": 0
+      },
+      {
+       "words": "you",
+       "at": 5,
+       "gives": "U",
+       "note": "U sounds like you and is its usual short form"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Once you have got inside, the thing turns out to be rather light.",
+     "walkthrough": "'Once' reads as 'as soon as', but it is the word to be opened up: 'are in' puts U inside it.",
+     "definitionFit": "It is a small weight, one sixteenth of a pound, so it is not heavy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Once"
+    }
+   }
   },
   {
    "number": 19,
@@ -354,7 +849,31 @@
     "text": "By-product of an omelet",
     "enumeration": "8"
    },
-   "solution": "EGGSHELL"
+   "solution": "EGGSHELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "By-product of an omelet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "By-product of an omelet",
+       "at": 0,
+       "note": "what is left over and thrown away when the main ingredient is broken open"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Making an omelet means cracking eggs, which leaves the empty casing behind."
+    },
+    "features": {
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 20,
@@ -368,7 +887,34 @@
     "text": "Not the bottle addict's disease",
     "enumeration": "8"
    },
-   "solution": "BOTULISM"
+   "solution": "BOTULISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the bottle addict's disease",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the bottle addict's disease",
+       "at": 0,
+       "note": "an illness whose name sounds as if it came from drinking, though it is food poisoning"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The name sounds like 'bottle-ism', a drinker's complaint, but it is caused by tainted food.",
+     "definitionFit": "It sounds like 'bottle-ism', but is really severe food poisoning and nothing to do with drink."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bottle"
+    }
+   }
   },
   {
    "number": 21,
@@ -382,7 +928,29 @@
     "text": "This bird makes things flat",
     "enumeration": "5"
    },
-   "solution": "GOOSE"
+   "solution": "GOOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This bird",
+      "at": 0,
+      "meaning": "a large farmyard waterfowl"
+     },
+     {
+      "text": "makes things flat",
+      "at": 10,
+      "meaning": "a tailor's heavy smoothing iron, named after the bird's neck because of its handle"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second sense is the pressing iron used by tailors.",
+     "definitionFit": "It is both a farmyard bird and the tailor's iron that presses cloth smooth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flat"
+    }
+   }
   },
   {
    "number": 22,
@@ -396,7 +964,32 @@
     "text": "Shylock rejoiced because Antonio's was wrecked",
     "enumeration": "6"
    },
-   "solution": "ARGOSY"
+   "solution": "ARGOSY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shylock rejoiced because Antonio's was wrecked",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shylock rejoiced because Antonio's was wrecked",
+       "at": 0,
+       "note": "in The Merchant of Venice, the moneylender is glad to hear of the loss of the merchant's ship"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Antonio's bond falls due when his trading vessels are reported lost, and Shylock can claim his pound of flesh.",
+     "definitionFit": "It is a large merchant ship, the word Shakespeare uses for Antonio's vessels in The Merchant of Venice."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -410,7 +1003,47 @@
     "text": "Not a clerical error but a bit of a slip in church",
     "enumeration": "4"
    },
-   "solution": "APSE"
+   "solution": "APSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in church",
+      "at": 41,
+      "note": "stands for a thing found in a church building"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Not a clerical error but a bit of",
+       "at": 0,
+       "note": "not the whole mistake but only a part, so something is trimmed off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a slip",
+       "at": 34,
+       "gives": "LAPSE",
+       "note": "a slip is a lapse, a small mistake"
+      },
+      {
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The vicar's blunder was not a slip of the pen but a small lapse during the service.",
+     "walkthrough": "'Not a clerical error but a bit of' says to take only part of LAPSE, dropping its L. 'In church' tells where the answer is found.",
+     "definitionFit": "It is the rounded recess at the altar end of a church."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "clerical"
+    }
+   }
   },
   {
    "number": 23,
@@ -424,7 +1057,33 @@
     "text": "Tennyson's talker",
     "enumeration": "3"
    },
-   "solution": "OAK"
+   "solution": "OAK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tennyson's talker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tennyson's talker",
+       "at": 0,
+       "note": "a tree that speaks in one of the poet's works"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Tennyson's poem is 'The Talking Oak', in which the tree tells a lover about his Olivia.",
+     "definitionFit": "Tennyson's poem 'The Talking Oak' gives a tree the power of speech."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "talker"
+    }
+   }
   },
   {
    "number": 24,
@@ -438,7 +1097,34 @@
     "text": "Minimum of care",
     "enumeration": "3"
    },
-   "solution": "RAP"
+   "solution": "RAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Minimum of care",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Minimum of care",
+       "at": 0,
+       "note": "the tiny amount that someone indifferent says they do not care"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Someone who could not care less does 'not care a rap'; the word once meant a counterfeit Irish halfpenny.",
+     "definitionFit": "To 'not care a rap' is to lack even the least concern."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "care"
+    }
+   }
   },
   {
    "number": 25,
@@ -452,7 +1138,32 @@
     "text": "\"Ev'n from the tomb the voice of cries\" (Gray)",
     "enumeration": "6"
    },
-   "solution": "NATURE"
+   "solution": "NATURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Ev'n from the tomb the voice of cries\" (Gray)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Ev'n from the tomb the voice of cries\" (Gray)",
+       "at": 0,
+       "note": "a line from Gray's Elegy with a word left out between 'of' and 'cries'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The blank falls after 'of'; the line is from Gray's 'Elegy Written in a Country Churchyard'.",
+     "definitionFit": "Gray's Elegy has 'Ev'n from the tomb the voice of Nature cries'; this word completes the line."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -466,7 +1177,33 @@
     "text": "This is most peculiar",
     "enumeration": "6"
    },
-   "solution": "ODDEST"
+   "solution": "ODDEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is most peculiar",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This is most peculiar",
+       "at": 0,
+       "note": "a plain definition: a superlative for something stranger than all the rest"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Most' reads as 'very', but it asks for a superlative.",
+     "definitionFit": "The superlative for something stranger than anything else."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "most"
+    }
+   }
   },
   {
    "number": 27,
@@ -477,10 +1214,32 @@
    },
    "length": 5,
    "clue": {
-    "text": "Check at table",
+    "text": "Cheek at table",
     "enumeration": "5"
    },
-   "solution": "SAUCE"
+   "solution": "SAUCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cheek",
+      "at": 0,
+      "meaning": "impudence or impertinent talk"
+     },
+     {
+      "text": "at table",
+      "at": 6,
+      "meaning": "a relish found on the table at mealtimes"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Cheek here is British for impertinence, not part of the face.",
+     "definitionFit": "It is impudence in one sense and, in the other, a condiment served with a meal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cheek"
+    }
+   }
   },
   {
    "number": 28,
@@ -494,7 +1253,32 @@
     "text": "Ape's drink (anag.)",
     "enumeration": "9"
    },
-   "solution": "SPIKENARD"
+   "solution": "SPIKENARD",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "short for anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ape's drink",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only fodder and a label; the answer is a costly perfumed ointment mentioned in the Bible."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -507,6 +1291,32 @@
    "clue": {
     "text": "Mesopotamian",
     "enumeration": "5"
+   },
+   "solution": "IRAQI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mesopotamian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mesopotamian",
+       "at": 0,
+       "note": "a plain definition: a native of the modern country between the Tigris and Euphrates"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The old land of Mesopotamia became a newly independent kingdom in 1932, shortly before this puzzle.",
+     "definitionFit": "Iraq covers most of the land once called Mesopotamia, between the Tigris and Euphrates."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -521,7 +1331,34 @@
     "text": "Outgoing means",
     "enumeration": "5"
    },
-   "solution": "EXITS"
+   "solution": "EXITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Outgoing means",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Outgoing means",
+       "at": 0,
+       "note": "not money being spent, but ways by which people go out"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Means' suggests money going out; here it is the means of leaving.",
+     "definitionFit": "Doors and other ways out are means of going out."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "means"
+    }
+   }
   },
   {
    "number": 31,
@@ -535,7 +1372,32 @@
     "text": "Orders",
     "enumeration": "6"
    },
-   "solution": "EDICTS"
+   "solution": "EDICTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Orders",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Orders",
+       "at": 0,
+       "note": "a plain definition: decrees proclaimed by someone in authority"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is one straight definition, with several meanings of 'orders' to choose among.",
+     "definitionFit": "Official decrees issued by a ruler are commands to be obeyed."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 32,
@@ -546,10 +1408,40 @@
    },
    "length": 8,
    "clue": {
-    "text": "Handy slogan fora healer",
+    "text": "Handy slogan for a healer",
     "enumeration": "8"
    },
-   "solution": "MANICURE"
+   "solution": "MANICURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Handy",
+      "at": 0,
+      "note": "here an adjective for something to do with the hands, though it leads to a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "MAN I CURE",
+     "parts": [
+      {
+       "words": "slogan for a healer",
+       "at": 6,
+       "note": "a doctor's boast about healing people, in three short words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A useful motto for a doctor to advertise with.",
+     "walkthrough": "'Handy' looks like 'useful' but means 'to do with hands'.",
+     "definitionFit": "It is a treatment for the hands and nails."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Handy"
+    }
+   }
   },
   {
    "number": 33,
@@ -563,7 +1455,33 @@
     "text": "Anathema to bands",
     "enumeration": "6"
    },
-   "solution": "LEMONS"
+   "solution": "LEMONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anathema to bands",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Anathema to bands",
+       "at": 0,
+       "note": "sour fruit which, sucked in front of brass players, makes their mouths water so they cannot blow"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The old prank is to suck the fruit in full view of a brass band, whose mouths then water too much to play.",
+     "definitionFit": "Brass players dread seeing this sour fruit sucked, because their mouths water and they cannot play."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 34,
@@ -577,7 +1495,41 @@
     "text": "Girl shut up, or ill used",
     "enumeration": "8"
    },
-   "solution": "MISSPENT"
+   "solution": "MISSPENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ill used",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Girl",
+       "at": 0,
+       "gives": "MISS",
+       "note": "a miss is a girl or young unmarried woman"
+      },
+      {
+       "words": "shut up",
+       "at": 5,
+       "gives": "PENT",
+       "note": "pent means confined, as in pent-up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl is locked away, or otherwise badly treated.",
+     "walkthrough": "'Ill used' suggests cruelty to the girl; it is about money or time used badly.",
+     "definitionFit": "Money or youth put to bad use has been squandered."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "used"
+    }
+   }
   }
  ]
 }
