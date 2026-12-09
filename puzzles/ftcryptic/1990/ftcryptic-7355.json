@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
+  "model": "opus",
   "date": "2026-12-09",
-  "check": "29 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "check": "29 entries, 52 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "REVOLT",
    "2-down": "VAULTED",
@@ -47,8 +47,18 @@
    "24-across": "ASHAMED",
    "25-across": "YEARLY",
    "26-across": "BRIDGE"
+  },
+  "looked": {
+   "12-across": {
+    "answer": "TORN",
+    "sure": 88,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,7 +72,29 @@
     "text": "Rising disgust",
     "enumeration": "6"
    },
-   "solution": "REVOLT"
+   "solution": "REVOLT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rising",
+      "at": 0,
+      "meaning": "a noun here: an insurrection against those in power"
+     },
+     {
+      "text": "disgust",
+      "at": 7,
+      "meaning": "a verb here: to sicken or repel someone"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Rising' is a noun, as in the Easter Rising, and 'disgust' is a verb.",
+     "definitionFit": "An uprising is a rebellion, and to sicken someone is to fill them with loathing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rising"
+    }
+   }
   },
   {
    "number": 1,
@@ -76,7 +108,41 @@
     "text": "Country river — a Russian river",
     "enumeration": "5"
    },
-   "solution": "RURAL"
+   "solution": "RURAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Country",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "river",
+       "at": 8,
+       "gives": "R",
+       "note": "R is the map abbreviation for river"
+      },
+      {
+       "words": "a Russian river",
+       "at": 16,
+       "gives": "URAL",
+       "note": "the Ural flows from Russia to the Caspian Sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A geography lesson lists a nation's waterways, one of them Russian.",
+     "walkthrough": "'Country' looks like a nation but is an adjective, as in country life.",
+     "definitionFit": "An adjective for things belonging to the countryside and not the town."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Country"
+    }
+   }
   },
   {
    "number": 2,
@@ -90,7 +156,29 @@
     "text": "Arched and jumped",
     "enumeration": "7"
    },
-   "solution": "VAULTED"
+   "solution": "VAULTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arched",
+      "at": 0,
+      "meaning": "built with a curved roof, like a cathedral ceiling or a crypt"
+     },
+     {
+      "text": "jumped",
+      "at": 11,
+      "meaning": "leapt over something, often using the hands or a pole"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "One sense is architectural, the other gymnastic.",
+     "definitionFit": "A cathedral roof built of arches is described this way, as is a gymnast who leapt over a horse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Arched"
+    }
+   }
   },
   {
    "number": 3,
@@ -110,7 +198,41 @@
      }
     ]
    },
-   "solution": "LOCALNEWS"
+   "solution": "LOCALNEWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pub gossip?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Pub",
+       "at": 0,
+       "gives": "LOCAL",
+       "note": "in Britain the neighbourhood pub is called the local"
+      },
+      {
+       "words": "gossip",
+       "at": 4,
+       "gives": "NEWS",
+       "note": "gossip is the latest news about people"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "walkthrough": "British drinkers call their nearest pub 'the local', so talk heard there is a second sense of a newspaper section.",
+     "definitionFit": "Tittle-tattle exchanged in the neighbourhood bar is information about the area."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 4,
@@ -124,7 +246,29 @@
     "text": "Notes card swindlers",
     "enumeration": "6"
    },
-   "solution": "SHARPS"
+   "solution": "SHARPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Notes",
+      "at": 0,
+      "meaning": "musical ones, each raised by a semitone"
+     },
+     {
+      "text": "card swindlers",
+      "at": 6,
+      "meaning": "people who cheat at poker and the like"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Notes' belongs to music, not to paper or banking.",
+     "definitionFit": "In music these are tones raised a semitone; at the table they are crooked gamblers, also called sharpers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Notes"
+    }
+   }
   },
   {
    "number": 5,
@@ -137,6 +281,41 @@
    "clue": {
     "text": "Where the lumberjack is disturbed",
     "enumeration": "5"
+   },
+   "solution": "HEWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the lumberjack",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is disturbed",
+       "at": 21,
+       "note": "something disturbed has been moved out of its proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Where",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We learn the place in which a tree-feller gets interrupted.",
+     "walkthrough": "'Where' seems to ask for a place, but it supplies the letters that 'is disturbed' rearranges.",
+     "definitionFit": "A lumberjack cuts down trees with an axe, and to hew is to chop."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Where"
+    }
    }
   },
   {
@@ -151,7 +330,35 @@
     "text": "He renders an account",
     "enumeration": "7"
    },
-   "solution": "RELATER"
+   "solution": "RELATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He renders an account",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He renders an account",
+       "at": 0,
+       "note": "the account is a story and not a bill, so this is somebody who tells it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tradesman sends in his bill.",
+     "walkthrough": "'account' is a narrative here, not an invoice.",
+     "definitionFit": "To give an account of events is to narrate them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "account"
+    }
+   }
   },
   {
    "number": 7,
@@ -165,7 +372,42 @@
     "text": "Racialist, perhaps, might describe Swift's writings",
     "enumeration": "9"
    },
-   "solution": "SATIRICAL"
+   "solution": "SATIRICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "might describe Swift's writings",
+      "at": 20,
+      "note": "a whole phrase pointing to an adjective suited to the author of Gulliver's Travels"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 11,
+       "note": "perhaps suggests one possibility among several, here another ordering of the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Racialist",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A critic suggests that Jonathan Swift's books may be prejudiced.",
+     "walkthrough": "'perhaps' rearranges RACIALIST; the rest describes Jonathan Swift, author of 'A Modest Proposal'.",
+     "definitionFit": "Jonathan Swift mocked human folly in Gulliver's Travels, so the adjective suits his books."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Racialist"
+    }
+   }
   },
   {
    "number": 8,
@@ -176,10 +418,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "Beat, after exciting recount CD",
+    "text": "Beat, after exciting recount",
     "enumeration": "7"
    },
-   "solution": "TROUNCE"
+   "solution": "TROUNCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "after exciting",
+       "at": 6,
+       "note": "to excite is to stir up, so these letters are agitated into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "recount",
+       "at": 21,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A candidate wins narrowly once the votes have been thrillingly counted again.",
+     "walkthrough": "'after exciting' shakes up RECOUNT; 'Beat' is a verb in the present tense.",
+     "definitionFit": "To defeat an opponent heavily, by a wide margin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "exciting"
+    }
+   }
   },
   {
    "number": 9,
@@ -193,7 +469,29 @@
     "text": "Day of sport — night of comedy",
     "enumeration": "7"
    },
-   "solution": "TWELFTH"
+   "solution": "TWELFTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Day of sport",
+      "at": 0,
+      "meaning": "the August date when British grouse shooting begins, known as 'Glorious'"
+     },
+     {
+      "text": "night of comedy",
+      "at": 15,
+      "meaning": "the one in the title of Shakespeare's play about Viola and Malvolio"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The 'sport' is grouse shooting, whose British season opens on 12 August; the 'comedy' is by Shakespeare.",
+     "definitionFit": "The Glorious Twelfth of August opens the grouse season, and Twelfth Night is a Shakespeare comedy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "comedy"
+    }
+   }
   },
   {
    "number": 10,
@@ -213,7 +511,41 @@
      }
     ]
    },
-   "solution": "WYATTEARP"
+   "solution": "WYATTEARP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he stood for law and order",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 12,
+       "note": "perhaps suggests one possibility among several, here another ordering of the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A party wet",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A moderate Conservative politician campaigned on a tough approach to crime.",
+     "walkthrough": "A 'wet' was a moderate Tory opposed to Margaret Thatcher's policies, which makes 'stood' sound like an election; 'perhaps' rearranges A PARTY WET.",
+     "definitionFit": "He was the Wild West lawman of the Gunfight at the O.K. Corral."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wet"
+    }
+   }
   },
   {
    "number": 11,
@@ -227,7 +559,35 @@
     "text": "His work may disturb the sleepers",
     "enumeration": "10"
    },
-   "solution": "PLATELAYER"
+   "solution": "PLATELAYER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His work may disturb the sleepers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His work may disturb the sleepers",
+       "at": 0,
+       "note": "the sleepers are the timbers under railway lines, shifted about by someone who maintains the track"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man with a noisy job wakes people in their beds.",
+     "walkthrough": "In Britain 'sleepers' are the beams that support railway rails (American 'ties'), so nobody is being woken.",
+     "definitionFit": "This railway worker lays and repairs track, moving the timbers that support the rails."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sleepers"
+    }
+   }
   },
   {
    "number": 12,
@@ -240,6 +600,34 @@
    "clue": {
     "text": "Given the rent",
     "enumeration": "4"
+   },
+   "solution": "TORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Given the rent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Given the rent",
+       "at": 0,
+       "note": "rent here is a rip, not money, so the phrase describes cloth that has had one put in it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'rent' looks like a tenant's payment, but a rent is also a rip in fabric.",
+     "definitionFit": "Something that has been given a rent has been ripped."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rent"
+    }
    }
   },
   {
@@ -254,7 +642,34 @@
     "text": "A piece of cake?",
     "enumeration": "5"
    },
-   "solution": "WEDGE"
+   "solution": "WEDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A piece of cake?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A piece of cake?",
+       "at": 0,
+       "note": "the idiom for something easy, taken literally: think of the shape of a cut slice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something very easy to do.",
+     "walkthrough": "The idiom for an easy task is meant literally, as a tapering slice.",
+     "definitionFit": "A slice cut from a round sponge has this tapering shape."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "piece"
+    }
+   }
   },
   {
    "number": 13,
@@ -274,7 +689,41 @@
      }
     ]
    },
-   "solution": "WHILEAWAY"
+   "solution": "WHILEAWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pass the time pleasantly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "when",
+       "at": 25,
+       "gives": "WHILE",
+       "note": "when and while both mean during the time that"
+      },
+      {
+       "words": "on holiday",
+       "at": 30,
+       "gives": "AWAY",
+       "note": "someone on holiday has gone away"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Enjoy lazy days on vacation.",
+     "walkthrough": "The clue reads as one thought, but the definition stops at 'pleasantly'.",
+     "definitionFit": "To spend hours idly in an agreeable manner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "when"
+    }
+   }
   },
   {
    "number": 14,
@@ -294,7 +743,59 @@
      }
     ]
    },
-   "solution": "TIDERACE"
+   "solution": "TIDERACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Current",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "first",
+       "at": 32,
+       "note": "tells you which part stands at the front"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to break",
+         "at": 23,
+         "note": "breaking something up leaves its parts in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tried",
+         "at": 17,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "champion",
+       "at": 8,
+       "gives": "ACE",
+       "note": "an ace is someone who excels, a top performer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The reigning title-holder attempted to get away ahead of the rest.",
+     "walkthrough": "'Current' is a noun, moving water. 'to break' rearranges TRIED as TIDER, and 'first' puts that before ACE.",
+     "definitionFit": "A fast flow of sea water through a narrow channel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Current"
+    }
+   }
   },
   {
    "number": 15,
@@ -308,7 +809,41 @@
     "text": "Princess, poet or chemist",
     "enumeration": "9"
    },
-   "solution": "DISPENSER"
+   "solution": "DISPENSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "chemist",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Princess",
+       "at": 0,
+       "gives": "DI",
+       "note": "Di was the popular name for Diana, Princess of Wales"
+      },
+      {
+       "words": "poet",
+       "at": 10,
+       "gives": "SPENSER",
+       "note": "Edmund Spenser wrote The Faerie Queene"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone might be royal, a writer of verse or a scientist.",
+     "walkthrough": "In Britain a 'chemist' is a pharmacist. Diana's maiden name, Spencer, sounds just like the poet's.",
+     "definitionFit": "A British chemist is a pharmacist, who makes up and hands out medicines."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "chemist"
+    }
+   }
   },
   {
    "number": 16,
@@ -322,7 +857,41 @@
     "text": "Test said to produce antipathy",
     "enumeration": "8"
    },
-   "solution": "DISTASTE"
+   "solution": "DISTASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "antipathy",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to produce",
+       "at": 10,
+       "note": "to produce is to make something new, so the letters are the raw material for it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Test said",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An exam reportedly stirs up dislike.",
+     "walkthrough": "'said' suggests a homophone, but it is simply part of the letters that 'to produce' rearranges.",
+     "definitionFit": "Both are feelings of dislike or aversion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "said"
+    }
+   }
   },
   {
    "number": 17,
@@ -336,7 +905,40 @@
     "text": "Paddy has a wash",
     "enumeration": "7"
    },
-   "solution": "TEMPERA"
+   "solution": "TEMPERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wash",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Paddy",
+       "at": 0,
+       "gives": "TEMPER",
+       "note": "in British slang a paddy is a fit of rage, a temper"
+      },
+      {
+       "words": "a",
+       "at": 10,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Irishman cleans himself up.",
+     "walkthrough": "'Paddy' is not a name but British slang for a tantrum.",
+     "definitionFit": "A painter's wash is a coat of water-based colour, and this is a paint thinned with water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Paddy"
+    }
+   }
   },
   {
    "number": 18,
@@ -350,7 +952,35 @@
     "text": "What the film's about",
     "enumeration": "5"
    },
-   "solution": "SPOOL"
+   "solution": "SPOOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the film's about",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What the film's about",
+       "at": 0,
+       "note": "about means around: think of the object that a strip of film is wrapped round"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks for the plot of a movie.",
+     "walkthrough": "'about' means around, and 'film' is the physical strip, so the plot is irrelevant.",
+     "definitionFit": "Film is wound around this reel, so the film is literally about it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 19,
@@ -364,7 +994,41 @@
     "text": "Apparent, but not in a sister's concern",
     "enumeration": "7"
    },
-   "solution": "OUTWARD"
+   "solution": "OUTWARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Apparent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "not in",
+       "at": 14,
+       "gives": "OUT",
+       "note": "someone not in is out"
+      },
+      {
+       "words": "a sister's concern",
+       "at": 21,
+       "gives": "WARD",
+       "note": "in a British hospital a sister is a senior nurse in charge of a ward"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is obvious, though it plays no part in a sibling's worries.",
+     "walkthrough": "The 'sister' is a senior nurse in a British hospital, not a sibling.",
+     "definitionFit": "Both describe what shows on the surface, as in outward calm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sister's"
+    }
+   }
   },
   {
    "number": 20,
@@ -378,7 +1042,41 @@
     "text": "Side of fresh meat",
     "enumeration": "4"
    },
-   "solution": "TEAM"
+   "solution": "TEAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Side",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "fresh",
+       "at": 8,
+       "note": "fresh means new, so a new arrangement of the letters is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "meat",
+       "at": 14,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A butcher's large cut, newly delivered.",
+     "walkthrough": "'Side' looks like a side of beef but is a sporting one; 'fresh' rearranges MEAT.",
+     "definitionFit": "In British sport a side is the group of players on the field together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Side"
+    }
+   }
   },
   {
    "number": 21,
@@ -398,7 +1096,35 @@
      }
     ]
    },
-   "solution": "SCREENTEST"
+   "solution": "SCREENTEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The shooting of an unknown person?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The shooting of an unknown person?",
+       "at": 0,
+       "note": "the shooting is done with a camera, and the unknown is a hopeful actor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unidentified victim has been gunned down.",
+     "walkthrough": "'shooting' is done with a camera and 'unknown' means not yet famous.",
+     "definitionFit": "Studios film an untried actor to judge whether they suit a role."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shooting"
+    }
+   }
   },
   {
    "number": 21,
@@ -412,7 +1138,30 @@
     "text": "Politician may be cold, yet good tempered",
     "enumeration": "5"
    },
-   "solution": "STEEL"
+   "solution": "STEEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Politician",
+      "at": 0,
+      "meaning": "David, who led Britain's Liberal Party from 1976 to 1988"
+     },
+     {
+      "text": "may be cold, yet good tempered",
+      "at": 11,
+      "meaning": "a metal: 'cold' when it means swords and bayonets, and hardened by tempering"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "David Steel led the British Liberals. Blades are 'cold steel', and tempering is a heat treatment, not a mood.",
+     "definitionFit": "David Steel was a Liberal leader; the metal is cold in a bayonet and tempered for toughness."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tempered"
+    }
+   }
   },
   {
    "number": 22,
@@ -426,7 +1175,35 @@
     "text": "It ends happily and with relief",
     "enumeration": "5"
    },
-   "solution": "SIEGE"
+   "solution": "SIEGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It ends happily and with relief",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It ends happily and with relief",
+       "at": 0,
+       "note": "relief in the military sense: the arrival of troops who free a surrounded town"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tense story comes to a comforting conclusion.",
+     "walkthrough": "'relief' is the military kind, as in the Relief of Mafeking.",
+     "definitionFit": "A blockaded town hopes for relief, the army that comes to lift the blockade."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "relief"
+    }
+   }
   },
   {
    "number": 23,
@@ -440,7 +1217,30 @@
     "text": "Footballer who may clean up a pile",
     "enumeration": "7"
    },
-   "solution": "SWEEPER"
+   "solution": "SWEEPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Footballer",
+      "at": 0,
+      "meaning": "a defender who plays behind the rest of the back line"
+     },
+     {
+      "text": "who may clean up a pile",
+      "at": 11,
+      "meaning": "pile is the surface of a carpet, so this is a device that gets dirt off it"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'clean up a pile' suggests winning a fortune, but the pile is a carpet's.",
+     "definitionFit": "In soccer this player covers behind the defence; a carpet cleaner brushes the pile."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pile"
+    }
+   }
   },
   {
    "number": 24,
@@ -454,7 +1254,52 @@
     "text": "Cinders gets the wicked dame feeling guilty",
     "enumeration": "7"
    },
-   "solution": "ASHAMED"
+   "solution": "ASHAMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "feeling guilty",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cinders",
+       "at": 0,
+       "gives": "ASH",
+       "note": "cinders are what a fire leaves behind, ash"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wicked",
+         "at": 17,
+         "note": "wicked suggests gone bad, so the letters go astray"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dame",
+         "at": 24,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In the pantomime, Cinderella makes her cruel stepmother feel remorse.",
+     "walkthrough": "'Cinders' is Cinderella's nickname in British pantomime, where the dame is a comic role played by a man. 'wicked' turns DAME into AMED.",
+     "definitionFit": "Someone full of shame has a bad conscience about what they did."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cinders"
+    }
+   }
   },
   {
    "number": 25,
@@ -468,7 +1313,51 @@
     "text": "Annual holiday ends too soon",
     "enumeration": "6"
    },
-   "solution": "YEARLY"
+   "solution": "YEARLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Annual",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "ends",
+         "at": 15,
+         "note": "the end of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "holiday",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "words": "too soon",
+       "at": 20,
+       "gives": "EARLY",
+       "note": "something that comes too soon is early"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The yearly vacation is over before anyone wants it to be.",
+     "walkthrough": "'ends' is read as a noun, though only the final letter is taken.",
+     "definitionFit": "Both describe something happening once every twelve months."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ends"
+    }
+   }
   },
   {
    "number": 26,
@@ -482,7 +1371,30 @@
     "text": "A game one may come across",
     "enumeration": "6"
    },
-   "solution": "BRIDGE"
+   "solution": "BRIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A game",
+      "at": 0,
+      "meaning": "one played with cards by two pairs of partners"
+     },
+     {
+      "text": "one may come across",
+      "at": 7,
+      "meaning": "to come across means to cross over, so this is a structure over a river"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'come across' looks like 'encounter', but it means walk over.",
+     "definitionFit": "It is a card game with bidding and tricks, and a structure people use to cross a river."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "across"
+    }
+   }
   }
  ]
 }
