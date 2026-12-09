@@ -15,8 +15,83 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 17 answers the paper printed",
+  "printed": {
+   "1-across": "CASTLE",
+   "1-down": "CALENDS",
+   "2-down": "SHANGRILA",
+   "3-down": "LENGTH",
+   "4-across": "SLAPDASH",
+   "5-down": "LAUD",
+   "6-down": "PROMPTER",
+   "7-down": "ALACK",
+   "8-down": "HANGDOG",
+   "9-across": "LEARNT",
+   "10-across": "AUTOBAHN",
+   "11-down": "COLLEGE",
+   "12-across": "NEGATION",
+   "13-across": "SPIKED",
+   "15-across": "SHIN",
+   "19-across": "SEALINGWAX",
+   "26-down": "AVER"
+  },
+  "reopened": {
+   "16-across": "CLOTHESBAG"
+  },
+  "looked": {
+   "14-down": {
+    "answer": "STRAITS",
+    "sure": 77,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "CLUTCHBAG",
+    "sure": 5,
+    "flag": true
+   },
+   "19-down": {
+    "answer": "SHELVES",
+    "sure": 98,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "LAND",
+    "sure": 92,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "TAKEIN",
+    "sure": 96,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "LOCUM",
+    "sure": 93,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "VOCATIVE",
+    "sure": 98,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "REFORM",
+    "sure": 85,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "SOMBRERO",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +105,30 @@
     "text": "Keep in a corner?",
     "enumeration": "6"
    },
-   "solution": "CASTLE"
+   "solution": "CASTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Keep",
+      "at": 0,
+      "meaning": "a noun here: the stronghold of a medieval fortress"
+     },
+     {
+      "text": "in a corner?",
+      "at": 5,
+      "meaning": "where this chess piece, also called the rook, stands at the start of a game"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is told to stay tucked away in a corner.",
+     "walkthrough": "'Keep' reads as a verb but is a fortified building; the corner is on a chessboard.",
+     "definitionFit": "A keep is a fortified stronghold, and on a chessboard the rook begins the game on a corner square."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Keep"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +142,31 @@
     "text": "May one? Never in Greece!",
     "enumeration": "7"
    },
-   "solution": "CALENDS"
+   "solution": "CALENDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "May one?",
+      "at": 0,
+      "meaning": "the date May 1, an example of the first of a Roman month"
+     },
+     {
+      "text": "Never in Greece!",
+      "at": 9,
+      "meaning": "Romans put off a thing 'until the Greek' version of this day, which did not exist"
+     }
+    ],
+    "explanation": {
+     "surface": "A tourist politely asks permission and is told it is forbidden in Greece.",
+     "walkthrough": "'May one' is not a request but May 1. The Greeks had no such day, so 'at the Greek' one meant never.",
+     "definitionFit": "It was the Romans' first day of a month, such as May 1, and 'at the Greek' one meant never."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "May"
+    }
+   }
   },
   {
    "number": 2,
@@ -64,7 +186,52 @@
      }
     ]
    },
-   "solution": "SHANGRILA"
+   "solution": "SHANGRILA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "land that is beautiful but remote",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 8,
+         "note": "something out is out of place, so the letters are put in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sharing",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "city",
+       "at": 12,
+       "gives": "LA",
+       "note": "LA is Los Angeles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Developers are dividing up plots of lovely, far-off countryside belonging to a city.",
+     "walkthrough": "'Sharing out' reads as one phrase, but 'out' rearranges SHARING into SHANGRI.",
+     "definitionFit": "James Hilton's novel Lost Horizon gave this name to a hidden Himalayan paradise."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 3,
@@ -78,7 +245,30 @@
     "text": "Reach at it for ages",
     "enumeration": "6"
    },
-   "solution": "LENGTH"
+   "solution": "LENGTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reach",
+      "at": 0,
+      "meaning": "a noun: how far something stretches, or its extent"
+     },
+     {
+      "text": "at it for ages",
+      "at": 6,
+      "meaning": "put the solution after 'at' in place of 'it', and the phrase means for a very long time"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone has been stretching for something for a very long time.",
+     "walkthrough": "In 'at it', the 'it' stands for the solution: the two words together mean 'for ages', as when someone talks on and on.",
+     "definitionFit": "Reach is extent or distance covered, and to speak 'at length' is to go on for ages."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "it"
+    }
+   }
   },
   {
    "number": 4,
@@ -92,7 +282,41 @@
     "text": "Hurried hit and run",
     "enumeration": "8"
    },
-   "solution": "SLAPDASH"
+   "solution": "SLAPDASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hurried",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "hit",
+       "at": 8,
+       "gives": "SLAP",
+       "note": "to hit with the open hand is to slap"
+      },
+      {
+       "words": "run",
+       "at": 16,
+       "gives": "DASH",
+       "note": "a quick run is a dash"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver knocks someone down and speeds away from the scene.",
+     "walkthrough": "Split the familiar phrase 'hit and run' into two separate words, 'and' only joining them.",
+     "definitionFit": "Work done in a hurry tends to be careless and hasty, which is what the adjective describes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "run"
+    }
+   }
   },
   {
    "number": 5,
@@ -106,7 +330,42 @@
     "text": "Celebrate double coming up",
     "enumeration": "4"
    },
-   "solution": "LAUD"
+   "solution": "LAUD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Celebrate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "coming up",
+       "at": 17,
+       "note": "in a down clue, going upwards reads the letters from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "double",
+       "at": 10,
+       "gives": "DUAL",
+       "note": "dual means double or twofold"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone raises a glass because a large measure of whisky is on its way.",
+     "walkthrough": "'coming up' turns the word upwards in the grid; the 'double' is no drink, just an adjective for twofold.",
+     "definitionFit": "To celebrate someone in song or speech is to praise them highly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "double"
+    }
+   }
   },
   {
    "number": 6,
@@ -120,7 +379,59 @@
     "text": "New report about member being an activist",
     "enumeration": "8"
    },
-   "solution": "PROMPTER"
+   "solution": "PROMPTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an activist",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 11,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "New",
+         "at": 0,
+         "note": "something made new is remade, so the letters take a fresh order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "report",
+         "at": 4,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "member",
+       "at": 17,
+       "gives": "MP",
+       "note": "an MP is a Member of Parliament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fresh dossier says that someone in the party is a campaigner.",
+     "walkthrough": "'New' rearranges REPORT to PROTER, and 'about', which seems to mean 'concerning', wraps it round the Member of Parliament.",
+     "definitionFit": "Someone who urges others into action, as an activist does, spurs them on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 7,
@@ -134,7 +445,37 @@
     "text": "A deficiency? Dear me!",
     "enumeration": "5"
    },
-   "solution": "ALACK"
+   "solution": "ALACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dear me!",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "deficiency",
+       "at": 2,
+       "gives": "LACK",
+       "note": "a deficiency of something is a lack of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is dismayed to hear they are short of something.",
+     "definitionFit": "Both are exclamations of regret or dismay, the solution an old-fashioned one."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -148,7 +489,41 @@
     "text": "Abject droop to tail?",
     "enumeration": "7"
    },
-   "solution": "HANGDOG"
+   "solution": "HANGDOG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Abject",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "droop",
+       "at": 7,
+       "gives": "HANG",
+       "note": "to droop is to hang down limply"
+      },
+      {
+       "words": "tail",
+       "at": 16,
+       "gives": "DOG",
+       "note": "to tail someone is to dog or follow them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A miserable pet lets its tail sag pathetically.",
+     "walkthrough": "The 'tail' is a verb, to follow someone closely, though the surface shows a pet's tail.",
+     "definitionFit": "An abject look is dejected or shamefaced, as in a guilty or beaten expression."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tail"
+    }
+   }
   },
   {
    "number": 9,
@@ -162,7 +537,47 @@
     "text": "Mastered Arabic in fast time",
     "enumeration": "6"
    },
-   "solution": "LEARNT"
+   "solution": "LEARNT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mastered",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "one piece sits within another, as something kept in a box"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fast time",
+       "at": 19,
+       "gives": "LENT",
+       "note": "Lent is the Christian season of fasting before Easter"
+      },
+      {
+       "words": "Arabic",
+       "at": 9,
+       "gives": "AR"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gifted linguist picked up a difficult language very quickly.",
+     "walkthrough": "'fast time' has nothing to do with speed: it is the season when Christians give up food. 'in' puts the language's abbreviation inside it.",
+     "definitionFit": "To have mastered a skill or subject is to have acquired it through study."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fast"
+    }
+   }
   },
   {
    "number": 10,
@@ -176,7 +591,63 @@
     "text": "Road circling about Hanover (but not over)?",
     "enumeration": "8"
    },
-   "solution": "AUTOBAHN"
+   "solution": "AUTOBAHN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Road",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "circling",
+       "at": 5,
+       "note": "letters sent round and round end up in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "about",
+       "at": 14,
+       "note": "taken as written"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "but not",
+         "at": 29,
+         "note": "what follows is excluded, so it is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Hanover",
+         "at": 20
+        },
+        {
+         "words": "over",
+         "at": 37,
+         "gives": "OVER",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ring road runs around a German city without crossing above it.",
+     "walkthrough": "'but not' takes OVER from Hanover to leave HAN; 'circling' then stirs ABOUT and HAN together. 'about' looks like an indicator but is fodder.",
+     "definitionFit": "It is the German word for a motorway, and Hanover in the clue points to the country."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 11,
@@ -190,7 +661,50 @@
     "text": "Merry old soul admits limb needs lancing, we hear",
     "enumeration": "7"
    },
-   "solution": "COLLEGE"
+   "solution": "COLLEGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lancing, we hear",
+      "at": 33,
+      "note": "heard rather than read, the word could have a capital letter: Lancing is an English school"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "admits",
+       "at": 15,
+       "note": "to admit is to let in, so one piece takes another inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Merry old soul",
+       "at": 0,
+       "gives": "COLE",
+       "note": "Old King Cole, the 'merry old soul' of the nursery rhyme"
+      },
+      {
+       "words": "limb",
+       "at": 22,
+       "gives": "LEG",
+       "note": "a leg is a limb"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A jolly old fellow confesses that his infected arm must be pierced by a doctor.",
+     "walkthrough": "'we hear' hides a capital: Lancing is an English private school in Sussex. 'admits' puts the limb inside the nursery-rhyme king.",
+     "definitionFit": "Lancing is a well-known Sussex boarding school with this word in its full name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lancing"
+    }
+   }
   },
   {
    "number": 12,
@@ -204,7 +718,48 @@
     "text": "Refusal, for example, in race",
     "enumeration": "8"
    },
-   "solution": "NEGATION"
+   "solution": "NEGATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Refusal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "one piece is placed within another, as a letter in an envelope"
+      }
+     ],
+     "parts": [
+      {
+       "words": "race",
+       "at": 25,
+       "gives": "NATION",
+       "note": "a race of people can be called a nation"
+      },
+      {
+       "words": "for example",
+       "at": 9,
+       "gives": "EG",
+       "note": "e.g., short for the Latin exempli gratia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something like a horse stopping dead at a fence during a steeplechase.",
+     "walkthrough": "The 'race' is a people, not a horse race where a refusal might happen; 'in' puts the abbreviation inside it.",
+     "definitionFit": "Refusing is saying no, and the noun means a denial or a saying no."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "race"
+    }
+   }
   },
   {
    "number": 13,
@@ -218,7 +773,28 @@
     "text": "Thwarted, added alcohol to drink",
     "enumeration": "6"
    },
-   "solution": "SPIKED"
+   "solution": "SPIKED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thwarted",
+      "at": 0,
+      "meaning": "a plan or newspaper story that was blocked, like a gun put out of action with a nail"
+     },
+     {
+      "text": "added alcohol to drink",
+      "at": 10,
+      "meaning": "slipped spirits into someone's glass, such as the party punch"
+     }
+    ],
+    "explanation": {
+     "surface": "A frustrated person topped up a glass with something strong.",
+     "definitionFit": "Plans or guns put out of action are described this way, and so is a drink secretly laced with spirits."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -231,6 +807,29 @@
    "clue": {
     "text": "Difficulty in channel",
     "enumeration": "7"
+   },
+   "solution": "STRAITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Difficulty",
+      "at": 0,
+      "meaning": "a tight spot, as when someone is in dire trouble"
+     },
+     {
+      "text": "channel",
+      "at": 14,
+      "meaning": "a narrow passage of sea, often named in the plural, as at Gibraltar"
+     }
+    ],
+    "explanation": {
+     "surface": "A ship is in trouble in a sea passage.",
+     "walkthrough": "Both senses use a plural form for one thing: 'dire' trouble, and a narrow stretch of sea.",
+     "definitionFit": "Someone in dire trouble is in this plight, and a narrow sea passage is often given the plural name."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -245,7 +844,48 @@
     "text": "Hospital put in wrong bone",
     "enumeration": "4"
    },
-   "solution": "SHIN"
+   "solution": "SHIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bone",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put in",
+       "at": 9,
+       "note": "one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wrong",
+       "at": 16,
+       "gives": "SIN",
+       "note": "a wrong, as a noun, is a sin"
+      },
+      {
+       "words": "Hospital",
+       "at": 0,
+       "gives": "H",
+       "note": "H stands for hospital on road signs and maps"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Surgeons made a dreadful mistake, implanting the wrong bone in a patient.",
+     "walkthrough": "'wrong' looks like an adjective describing the bone, but it is a noun, a misdeed, and 'put in' places the abbreviation inside it.",
+     "definitionFit": "It names the front of the lower leg and is commonly used for the tibia found there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wrong"
+    }
+   }
   },
   {
    "number": 16,
@@ -283,6 +923,48 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "BLASTHOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "space for shot",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 7,
+       "note": "in a down clue, one piece stands on top of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Black",
+       "at": 0,
+       "gives": "B",
+       "note": "B is the abbreviation for black, as on pencils and in chess"
+      },
+      {
+       "words": "the eighteenth",
+       "at": 10,
+       "gives": "LASTHOLE",
+       "note": "a round of golf ends at the eighteenth, the last hole"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A golfer called Black wants more room to swing on the final green.",
+     "walkthrough": "The golf is real for 'the eighteenth', but the 'shot' is an explosive one; 'on' sets the abbreviation above the rest.",
+     "definitionFit": "In quarrying, a shot is an explosive charge, and it goes into a cavity drilled in the rock."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shot"
+    }
    }
   },
   {
@@ -302,6 +984,49 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "FIVESTAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "any top-class hotel",
+      "at": 38,
+      "note": "the hotel's rating, used as a noun for the hotel itself"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holds",
+       "at": 22,
+       "note": "to hold is to have inside one's grip, so one piece contains another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Douglas, for example",
+       "at": 0,
+       "gives": "FIR",
+       "note": "the Douglas fir is a kind of conifer"
+      },
+      {
+       "words": "match",
+       "at": 28,
+       "gives": "VESTA",
+       "note": "a vesta is an old short wax match, named after the Roman hearth goddess"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Douglas can put on a contest suitable for any luxury hotel.",
+     "walkthrough": "Douglas is a tree, not a man, and the match is one you strike; 'holds' puts the second inside the first.",
+     "definitionFit": "Hotels of the highest class carry this many symbols in their rating."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Douglas"
+    }
    }
   },
   {
@@ -322,7 +1047,31 @@
      }
     ]
    },
-   "solution": "SEALINGWAX"
+   "solution": "SEALINGWAX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Carroll's timely talking-point",
+      "at": 0,
+      "meaning": "in Lewis Carroll's poem the Walrus says 'The time has come to talk of many things', and lists them"
+     },
+     {
+      "text": "the material of Post-Impressionists, say?",
+      "at": 31,
+      "meaning": "people who press a design onto letters they post need this substance"
+     }
+    ],
+    "explanation": {
+     "surface": "An essay considers Lewis Carroll's topical interest in the paints used by Van Gogh and Cézanne.",
+     "walkthrough": "The Walrus talks 'of shoes and ships' and this too. The Post-Impressionists are not painters: they make impressions on the post with a stamp.",
+     "definitionFit": "The Walrus lists it after shoes and ships, and people stamped a seal into it to close their letters."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Post-Impressionists"
+    }
+   }
   },
   {
    "number": 19,
@@ -335,6 +1084,28 @@
    "clue": {
     "text": "Puts aside space for books",
     "enumeration": "7"
+   },
+   "solution": "SHELVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Puts aside",
+      "at": 0,
+      "meaning": "postpones or abandons a plan for now"
+     },
+     {
+      "text": "space for books",
+      "at": 11,
+      "meaning": "what a library has along its walls"
+     }
+    ],
+    "explanation": {
+     "surface": "A reader clears some room at home for a growing library.",
+     "definitionFit": "Plans that someone puts aside are postponed, and in a library these give books their place."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -348,6 +1119,29 @@
    "clue": {
     "text": "Come to rest in the countryside?",
     "enumeration": "4"
+   },
+   "solution": "LAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Come to rest",
+      "at": 0,
+      "meaning": "what an aircraft or a thrown object does when it reaches the ground"
+     },
+     {
+      "text": "the countryside?",
+      "at": 16,
+      "meaning": "the rural areas, where farmers work, as opposed to the town"
+     }
+    ],
+    "explanation": {
+     "surface": "A weary city dweller is invited to relax in a rural spot.",
+     "definitionFit": "A plane reaching the ground comes to rest, and people who leave the city go back to the countryside in this sense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rest"
+    }
    }
   },
   {
@@ -361,6 +1155,43 @@
    "clue": {
     "text": "Medical disorder that can recur?",
     "enumeration": "7"
+   },
+   "solution": "DECIMAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that can recur?",
+      "at": 17,
+      "note": "a loose description of a number whose digits may repeat for ever"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disorder",
+       "at": 8,
+       "note": "a disorder is a lack of order, so the letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Medical",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient fears an illness that might come back.",
+     "walkthrough": "'Medical disorder' reads as an illness, but 'disorder' jumbles MEDICAL. What recurs is a run of digits, as in 0.333.",
+     "definitionFit": "A fraction such as a third, written out in tenths and hundredths, has digits that recur for ever."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "disorder"
+    }
    }
   },
   {
@@ -380,6 +1211,27 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "TAKEIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Understand",
+      "at": 0,
+      "meaning": "to absorb or grasp information"
+     },
+     {
+      "text": "trick",
+      "at": 11,
+      "meaning": "a deception, or to deceive someone"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To absorb facts is to understand them, and to fool people is to trick them."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -393,6 +1245,48 @@
    "clue": {
     "text": "Girl finds refuge in a German one",
     "enumeration": "6"
+   },
+   "solution": "EILEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "one piece is placed within another, as a guest in a house"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a German one",
+       "at": 21,
+       "gives": "EIN",
+       "note": "ein is German for a or one"
+      },
+      {
+       "words": "refuge",
+       "at": 11,
+       "gives": "LEE",
+       "note": "the lee is the sheltered side, hence a refuge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman on the run is taken in at a German shelter.",
+     "walkthrough": "'a German one' looks like a German refuge, but it is the German word for 'one'; 'in' puts the shelter inside it.",
+     "definitionFit": "A female first name, common in Ireland, and 'girl' often stands for any such name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "German"
+    }
    }
   },
   {
@@ -406,6 +1300,34 @@
    "clue": {
     "text": "Stand in dock, you could say",
     "enumeration": "5"
+   },
+   "solution": "LOCUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stand in dock, you could say",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stand in dock, you could say",
+       "at": 0,
+       "note": "say 'dock' and it could be short for a medical person; 'stand in' then means a substitute"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The courtroom is a trap: said out loud, 'dock' is 'doc', and a stand-in doc fills in for another doctor.",
+     "definitionFit": "It is a doctor who temporarily replaces another, so a stand-in doc."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dock"
+    }
    }
   },
   {
@@ -419,6 +1341,65 @@
    "clue": {
     "text": "New cat-o-nine-tails is noiseless in the ocean",
     "enumeration": "8"
+   },
+   "solution": "ATLANTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the ocean",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "New",
+       "at": 0,
+       "note": "something made new is remade, so the letters are put in a fresh order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "noiseless",
+         "at": 24,
+         "note": "read it as two parts, 'noise' and 'less': those five letters are lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cat-o-nine-tails",
+         "at": 4,
+         "note": "taken as written"
+        },
+        {
+         "gives": "O"
+        },
+        {
+         "gives": "NI"
+        },
+        {
+         "gives": "E"
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A navy's latest whip makes no sound out at sea.",
+     "walkthrough": "'noiseless' means less NOISE: strike those five letters, wherever they stand, from 'cat-o-nine-tails' to leave CATNTAIL, which 'New' rearranges.",
+     "definitionFit": "It is one of the world's great seas, lying between Europe and America."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "noiseless"
+    }
    }
   },
   {
@@ -433,7 +1414,40 @@
     "text": "State in Mohave region",
     "enumeration": "4"
    },
-   "solution": "IVER"
+   "solution": "AVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "State",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "the letters wanted lie within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mohave region",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Which American state lies in the Mohave desert area?",
+     "walkthrough": "'State' suggests Nevada or Arizona, but it is a verb; 'in' points to a run of letters crossing the two words.",
+     "definitionFit": "To state something firmly is to assert it as true."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "State"
+    }
+   }
   },
   {
    "number": 27,
@@ -446,6 +1460,34 @@
    "clue": {
     "text": "Calling-case?",
     "enumeration": "8"
+   },
+   "solution": "VOCATIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Calling-case?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Calling-case?",
+       "at": 0,
+       "note": "the case is one of grammar, the form a noun takes when someone is being addressed"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It suggests a case for visiting cards, but the case is grammatical: Latin nouns have a form used for calling on someone, as in 'Et tu, Brute'.",
+     "definitionFit": "In Latin grammar this form of a noun is used to address or call upon someone."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "case"
+    }
    }
   },
   {
@@ -459,6 +1501,30 @@
    "clue": {
     "text": "Change shape of this club",
     "enumeration": "6"
+   },
+   "solution": "REFORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Change shape of",
+      "at": 0,
+      "meaning": "to remake or remould something"
+     },
+     {
+      "text": "this club",
+      "at": 16,
+      "meaning": "a famous London gentlemen's club in Pall Mall, founded by Liberals"
+     }
+    ],
+    "explanation": {
+     "surface": "A golfer is asked to bend an iron into something else.",
+     "walkthrough": "The club is not for golf: it is a private members' club in Pall Mall, London, from which Phileas Fogg set out round the world.",
+     "definitionFit": "To shape something again is to make it anew, and the London club in Pall Mall has the same name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "club"
+    }
    }
   },
   {
@@ -472,6 +1538,34 @@
    "clue": {
     "text": "Lid to prevent Mexican beans from baking?",
     "enumeration": "8"
+   },
+   "solution": "SOMBRERO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lid to prevent Mexican beans from baking?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lid to prevent Mexican beans from baking?",
+       "at": 0,
+       "note": "a lid is slang for a hat and a bean is slang for a head, so think of shade from the sun"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The kitchen picture is false: 'lid' is slang for a hat and 'beans' for heads, which would bake in the Mexican sun.",
+     "definitionFit": "The wide-brimmed Mexican hat shades the wearer's head from a scorching sun."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "beans"
+    }
    }
   },
   {
@@ -485,6 +1579,52 @@
    "clue": {
     "text": "Bring to light a French evil plot",
     "enumeration": "6"
+   },
+   "solution": "UNVEIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bring to light",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a French",
+       "at": 15,
+       "gives": "UN",
+       "note": "un is French for a"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "plot",
+         "at": 29,
+         "note": "to plot is to contrive or scheme, so the letters are contrived into something else"
+        }
+       ],
+       "parts": [
+        {
+         "words": "evil",
+         "at": 24,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A detective exposes a wicked conspiracy hatched in France.",
+     "walkthrough": "'plot' looks like the thing exposed, but it tells you to rework EVIL, making VEIL.",
+     "definitionFit": "Both mean to reveal something previously kept out of sight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plot"
+    }
    }
   }
  ]
