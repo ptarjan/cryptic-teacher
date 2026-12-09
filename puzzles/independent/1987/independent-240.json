@@ -16,8 +16,84 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 64 crossings, 0 conflicts",
+  "reopened": {
+   "19-across": "SALVO"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "SAMPLER",
+    "sure": 93,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "MILESTONE",
+    "sure": 98,
+    "flag": false
+   },
+   "5-across": {
+    "answer": "MISCAST",
+    "sure": 98,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "BALER",
+    "sure": 97,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "TONDO",
+    "sure": 95,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "TROUT",
+    "sure": 98,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "TIDETABLE",
+    "sure": 97,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "NAVIGABLE",
+    "sure": 97,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "BALACLAVA",
+    "sure": 98,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "SALVO",
+    "sure": 60,
+    "flag": true
+   },
+   "20-down": {
+    "answer": "ORLANDO",
+    "sure": 99,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "RADAR",
+    "sure": 96,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "DRAWN",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +106,30 @@
    "clue": {
     "text": "One who has a taste for craft work",
     "enumeration": "7"
+   },
+   "solution": "SAMPLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who has a taste",
+      "at": 0,
+      "meaning": "a person who tries a small amount of something"
+     },
+     {
+      "text": "craft work",
+      "at": 24,
+      "meaning": "a piece of embroidery showing off a range of stitches"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody has a liking for handicrafts.",
+     "walkthrough": "'Has a taste for' reads as one phrase meaning 'likes', but the clue splits at 'for': the taste is a mouthful.",
+     "definitionFit": "Someone who tries a little of a thing samples it, and an embroidered panel of stitches has the same name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "taste"
+    }
    }
   },
   {
@@ -43,6 +143,46 @@
    "clue": {
     "text": "Or leaves journalist to get material ready for the printers",
     "enumeration": "7"
+   },
+   "solution": "SUBEDIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "get material ready for the printers",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "leaves",
+       "at": 3,
+       "note": "to leave is to depart, so something is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "journalist",
+       "at": 10,
+       "gives": "SUBEDITOR",
+       "note": "a subeditor is a journalist who checks and corrects copy"
+      },
+      {
+       "words": "Or",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Or else the reporter is left to prepare copy for the press.",
+     "walkthrough": "'Or' looks like a conjunction but is the pair of letters that 'leaves' SUBEDITOR.",
+     "definitionFit": "To check, correct and lay out newspaper copy before it goes to press."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Or"
+    }
    }
   },
   {
@@ -56,6 +196,31 @@
    "clue": {
     "text": "Its an important event, by the way",
     "enumeration": "9"
+   },
+   "solution": "MILESTONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its an important event",
+      "at": 0,
+      "meaning": "a significant moment in a life or a project"
+     },
+     {
+      "text": "by the way",
+      "at": 24,
+      "meaning": "found at the side of the road, showing a distance"
+     }
+    ],
+    "explanation": {
+     "surface": "A casual mention that something is a big occasion.",
+     "walkthrough": "'By the way' sounds like an aside, but is literal: beside the road. The paper left the apostrophe out of 'It's'.",
+     "definitionFit": "A significant stage in life takes its name from the roadside marker showing distances."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "way"
+    }
    }
   },
   {
@@ -69,6 +234,40 @@
    "clue": {
     "text": "Left old Greek ship whose movement is slow",
     "enumeration": "5"
+   },
+   "solution": "LARGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "whose movement is slow",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Left",
+       "at": 0,
+       "gives": "L"
+      },
+      {
+       "words": "old Greek ship",
+       "at": 5,
+       "gives": "ARGO",
+       "note": "the Argo was the ship in which Jason sailed for the Golden Fleece"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody abandoned an ancient vessel that was too sluggish.",
+     "walkthrough": "The slow movement seems to be the ship's, but it is a musical one.",
+     "definitionFit": "In music this marks a movement to be played slowly and broadly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "movement"
+    }
    }
   },
   {
@@ -82,6 +281,52 @@
    "clue": {
     "text": "Submit to outcome prior to a series of polls",
     "enumeration": "9"
+   },
+   "solution": "REFERENDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "series of polls",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "prior to",
+       "at": 18,
+       "note": "prior to means before, so what precedes it is placed in front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Submit to",
+       "at": 0,
+       "gives": "REFER",
+       "note": "to refer a matter is to submit it to someone for a decision"
+      },
+      {
+       "words": "outcome",
+       "at": 10,
+       "gives": "END",
+       "note": "the end of something is its outcome"
+      },
+      {
+       "words": "a",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody accepts the result before several votes are held.",
+     "walkthrough": "'Submit to' suggests giving in, but it means passing a matter on. 'Prior to' puts the first pieces ahead of the A.",
+     "definitionFit": "The Latin-style plural for public votes, each on a single question."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Submit"
+    }
    }
   },
   {
@@ -95,6 +340,30 @@
    "clue": {
     "text": "Given an unsuitable part, wrongly made",
     "enumeration": "7"
+   },
+   "solution": "MISCAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Given an unsuitable part",
+      "at": 0,
+      "meaning": "put into the wrong role in a play or film"
+     },
+     {
+      "text": "wrongly made",
+      "at": 26,
+      "meaning": "badly formed in a mould, as molten metal may be"
+     }
+    ],
+    "explanation": {
+     "surface": "A machine was fitted with the wrong component and badly built.",
+     "walkthrough": "The 'part' is an actor's role, not a component; the second half uses the foundry sense of shaping metal in a mould.",
+     "definitionFit": "An actor in the wrong role is miscast, and so is metal badly poured into its mould."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
    }
   },
   {
@@ -108,6 +377,39 @@
    "clue": {
     "text": "Come together in an emergency situation",
     "enumeration": "5"
+   },
+   "solution": "MERGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Come together",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "what is wanted lies inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an emergency situation",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People unite at a time of crisis.",
+     "definitionFit": "Two things that join into one, such as companies or lanes of traffic, do this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -121,6 +423,48 @@
    "clue": {
     "text": "Damages shoes that are out of date",
     "enumeration": "9"
+   },
+   "solution": "SABOTAGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Damages",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "that are out of",
+       "at": 14,
+       "note": "one piece is outside another, so it goes around it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "shoes",
+       "at": 8,
+       "gives": "SABOTS",
+       "note": "sabots are wooden shoes once worn in France and the Low Countries"
+      },
+      {
+       "words": "date",
+       "at": 30,
+       "gives": "AGE",
+       "note": "a date can be a period of history, an age"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone ruins unfashionable footwear.",
+     "walkthrough": "'Out of date' reads as one phrase meaning unfashionable, but it must be split: 'that are out of' means 'outside', and 'date' stands alone as a period of time.",
+     "definitionFit": "Both verbs mean harms or wrecks, here on purpose."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -134,6 +478,38 @@
    "clue": {
     "text": "On the other hand its a benefit",
     "enumeration": "5"
+   },
+   "solution": "AGAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "On the other hand",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 22
+      },
+      {
+       "words": "benefit",
+       "at": 24,
+       "gives": "GAIN",
+       "note": "a gain is a benefit or advantage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Looked at another way, something is an advantage.",
+     "walkthrough": "The definition is the less usual sense found in 'then X'. The paper left the apostrophe out of 'it's'.",
+     "definitionFit": "It can introduce a contrasting thought, as in 'he may come, but then ___ he may not'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -147,6 +523,38 @@
    "clue": {
     "text": "Pale dot changes into a larval form",
     "enumeration": "7"
+   },
+   "solution": "TADPOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a larval form",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changes into",
+       "at": 9,
+       "note": "changing signals that the letters are altered into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pale dot",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A faint speck develops into an immature creature.",
+     "definitionFit": "It is the young, swimming stage of a frog or toad."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -160,6 +568,35 @@
    "clue": {
     "text": "He makes a bundle from growing crops",
     "enumeration": "5"
+   },
+   "solution": "BALER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He makes a bundle from growing crops",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He makes a bundle from growing crops",
+       "at": 0,
+       "note": "making a bundle suggests earning a fortune, but here the bundle is a real one, of hay or straw tied up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farmer is getting rich on the harvest.",
+     "walkthrough": "'Makes a bundle' is slang for earning a lot of money; here it is meant literally.",
+     "definitionFit": "A farm worker or machine that ties hay or straw into packages does this with the harvest."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bundle"
+    }
    }
   },
   {
@@ -173,6 +610,41 @@
    "clue": {
     "text": "Get rid of a particular sort — he is a trouble-maker",
     "enumeration": "9"
+   },
+   "solution": "FIREBRAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he is a trouble-maker",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Get rid of",
+       "at": 0,
+       "gives": "FIRE",
+       "note": "to dismiss someone from a job is to fire them"
+      },
+      {
+       "words": "a particular sort",
+       "at": 11,
+       "gives": "BRAND",
+       "note": "a brand is a particular kind or make of something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice to dismiss a certain type of person who stirs things up.",
+     "walkthrough": "'Get rid of a particular sort' reads as one instruction, but it splits into two separate synonyms.",
+     "definitionFit": "A person who stirs up unrest is likened to a piece of burning wood that sets things alight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sort"
+    }
    }
   },
   {
@@ -186,6 +658,51 @@
    "clue": {
     "text": "Language degree is based on study programme",
     "enumeration": "9"
+   },
+   "solution": "DISCOURSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Language",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "based on",
+       "at": 19,
+       "note": "what comes first rests upon what follows, so the pieces stand next to each other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "degree",
+       "at": 9,
+       "gives": "D"
+      },
+      {
+       "words": "is",
+       "at": 16
+      },
+      {
+       "words": "study programme",
+       "at": 28,
+       "gives": "COURSE",
+       "note": "a course is a programme of study"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A university qualification in languages rests on a set syllabus.",
+     "walkthrough": "'Language degree' looks like one thing, but the definition stops after 'Language', and the plain 'is' supplies letters. 'Based on' joins the pieces.",
+     "definitionFit": "Both can mean speech or connected talk, the use of words to communicate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "degree"
+    }
    }
   },
   {
@@ -199,6 +716,34 @@
    "clue": {
     "text": "Painted round in a design that stands out",
     "enumeration": "5"
+   },
+   "solution": "TONDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Painted round in a design that stands out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Painted round in a design that stands out",
+       "at": 0,
+       "note": "'round' is a noun here, a circle: a circular picture, or a circular carving in raised relief"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has decorated all round in an eye-catching pattern.",
+     "walkthrough": "'Round' looks like an adverb but is a noun. The Italian art term covers a circular painting and a circular carving in relief, which literally 'stands out'.",
+     "definitionFit": "This Italian term names a circular painting, or a circular sculpture in raised relief."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -212,6 +757,31 @@
    "clue": {
     "text": "Try to catch this popular quintet",
     "enumeration": "5"
+   },
+   "solution": "TROUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Try to catch this",
+      "at": 0,
+      "meaning": "something an angler is after"
+     },
+     {
+      "text": "popular quintet",
+      "at": 18,
+      "meaning": "the nickname of Schubert's much-loved piece for piano and strings"
+     }
+    ],
+    "explanation": {
+     "surface": "A recommendation to go and hear a well-liked group of five.",
+     "walkthrough": "'Catch' suggests attending a concert, but it is what an angler does. The quintet is Schubert's, for piano and strings.",
+     "definitionFit": "Anglers fish for it, and Schubert's famous piano quintet is named after it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "catch"
+    }
    }
   },
   {
@@ -231,6 +801,34 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "TIDETABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flow chart?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Flow chart?",
+       "at": 0,
+       "note": "not a diagram of a process: the flow is the sea's, and the chart lists when it comes in and goes out"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A flow chart is usually a diagram of steps; here the flow is the sea's ebb and flow.",
+     "definitionFit": "It is a printed list of times for high and low water, so it charts the sea's flow."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Flow"
+    }
    }
   },
   {
@@ -244,6 +842,35 @@
    "clue": {
     "text": "Such a channel through which we can negotiate",
     "enumeration": "9"
+   },
+   "solution": "NAVIGABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such a channel through which we can negotiate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such a channel through which we can negotiate",
+       "at": 0,
+       "note": "to negotiate can mean to steer a way through, and the channel is one of water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Diplomats have a line of communication for their talks.",
+     "walkthrough": "Channel and 'negotiate' suggest diplomacy, but the channel is a waterway and to negotiate it is to steer a boat through.",
+     "definitionFit": "A waterway that ships can steer through is described by this adjective."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "negotiate"
+    }
    }
   },
   {
@@ -257,6 +884,41 @@
    "clue": {
     "text": "Consider issue to arrive at an opinion",
     "enumeration": "9"
+   },
+   "solution": "VIEWPOINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an opinion",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Consider",
+       "at": 0,
+       "gives": "VIEW",
+       "note": "to view something is to look at or consider it"
+      },
+      {
+       "words": "issue",
+       "at": 9,
+       "gives": "POINT",
+       "note": "a point is an issue raised in a discussion"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone thinks a matter over until they make up their mind.",
+     "walkthrough": "'Consider issue' reads as verb and object, but each word gives its own synonym; 'to arrive at' leads to the definition.",
+     "definitionFit": "Both mean the way a person sees a matter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "issue"
+    }
    }
   },
   {
@@ -270,6 +932,31 @@
    "clue": {
     "text": "Battle to get crown protection",
     "enumeration": "9"
+   },
+   "solution": "BALACLAVA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Battle",
+      "at": 0,
+      "meaning": "a fight of 1854 in the Crimean War, famous for the Charge of the Light Brigade"
+     },
+     {
+      "text": "crown protection",
+      "at": 14,
+      "meaning": "a woollen covering for the head"
+     }
+    ],
+    "explanation": {
+     "surface": "Forces are fighting to win security for the monarchy.",
+     "walkthrough": "'Crown' suggests the monarchy, but it is the top of the head.",
+     "definitionFit": "The Crimean War battle gave its name to the woollen hood that covers the head."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "crown"
+    }
    }
   },
   {
@@ -283,6 +970,41 @@
    "clue": {
     "text": "Common food provided for migrant",
     "enumeration": "9"
+   },
+   "solution": "FIELDFARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "migrant",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Common",
+       "at": 0,
+       "gives": "FIELD",
+       "note": "a common is an open piece of grassland, a sort of field"
+      },
+      {
+       "words": "food provided",
+       "at": 7,
+       "gives": "FARE",
+       "note": "fare is the food laid on for someone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newcomer to the country is given plain meals.",
+     "walkthrough": "'Common' looks like an adjective, but it is a noun: shared open land in a British village. The migrant is a bird.",
+     "definitionFit": "This thrush is a migratory bird, coming to Britain from northern Europe for the winter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "migrant"
+    }
    }
   },
   {
@@ -296,6 +1018,47 @@
    "clue": {
     "text": "Pointless duties that are punishing and cause weariness",
     "enumeration": "7"
+   },
+   "solution": "FATIGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cause weariness",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Pointless",
+       "at": 0,
+       "note": "without a point of the compass, so a letter for a direction is lost"
+      }
+     ],
+     "parts": [
+      {
+       "words": "duties that are punishing",
+       "at": 10,
+       "gives": "FATIGUES",
+       "note": "fatigues are menial army chores, often given as a punishment"
+      },
+      {
+       "gives": "S",
+       "note": "S is south, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Futile, harsh chores wear people out.",
+     "walkthrough": "'Pointless' seems to mean futile, but it removes a compass point: FATIGUES loses its S for south.",
+     "definitionFit": "As a verb it means to tire someone out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Pointless"
+    }
    }
   },
   {
@@ -322,6 +1085,30 @@
    "clue": {
     "text": "Novel Shakespearian hero",
     "enumeration": "7"
+   },
+   "solution": "ORLANDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Novel",
+      "at": 0,
+      "meaning": "a 1928 book by Virginia Woolf whose lead lives for centuries"
+     },
+     {
+      "text": "Shakespearian hero",
+      "at": 6,
+      "meaning": "the young man in love with Rosalind in As You Like It"
+     }
+    ],
+    "explanation": {
+     "surface": "A new kind of leading man from the Bard.",
+     "walkthrough": "'Novel' looks like an adjective meaning new, but it is a book: Virginia Woolf's.",
+     "definitionFit": "Virginia Woolf's book shares its title with Rosalind's lover in As You Like It."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Novel"
+    }
    }
   },
   {
@@ -335,6 +1122,46 @@
    "clue": {
     "text": "I shall enter into diplomacy — understood",
     "enumeration": "5"
+   },
+   "solution": "TACIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "understood",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "shall enter into",
+       "at": 2,
+       "note": "to enter into something is to go inside it, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "diplomacy",
+       "at": 19,
+       "gives": "TACT",
+       "note": "tact is diplomacy in handling people"
+      },
+      {
+       "words": "I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody agrees, with all clear, to open diplomatic talks.",
+     "walkthrough": "The pronoun 'I' is just a letter, and 'shall enter into' puts it inside the diplomacy word.",
+     "definitionFit": "Something left unsaid but grasped by everyone, such as an unspoken agreement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "enter"
+    }
    }
   },
   {
@@ -348,6 +1175,51 @@
    "clue": {
     "text": "Express disbelief to returning French artist",
     "enumeration": "5"
+   },
+   "solution": "COROT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French artist",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Express disbelief",
+       "at": 0,
+       "gives": "COR",
+       "note": "'cor!' is a British exclamation of surprise or disbelief"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returning",
+         "at": 21,
+         "note": "returning means going back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone can't believe that a painter from France is coming back.",
+     "walkthrough": "'Returning' seems to describe the artist but acts on 'to', giving OT. 'Cor!' is a British cry of astonishment.",
+     "definitionFit": "Jean-Baptiste-Camille of this name was a 19th-century landscape painter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "returning"
+    }
    }
   },
   {
@@ -361,6 +1233,39 @@
    "clue": {
     "text": "Mail price revision is based on experience",
     "enumeration": "9"
+   },
+   "solution": "EMPIRICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "based on experience",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "revision",
+       "at": 11,
+       "note": "a revision is a reworking, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mail price",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The post office has learned from the past in changing its charges.",
+     "definitionFit": "Knowledge of this kind comes from observation and experiment rather than from theory."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "revision"
+    }
    }
   },
   {
@@ -374,6 +1279,51 @@
    "clue": {
     "text": "Rest up at Middle Eastern port",
     "enumeration": "5"
+   },
+   "solution": "EILAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Middle Eastern port",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 5,
+         "note": "in a down clue the letters run upwards, so they are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Rest",
+         "at": 0,
+         "gives": "LIE",
+         "note": "to lie is to rest stretched out"
+        }
+       ]
+      },
+      {
+       "words": "at",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice to take a break at a harbour in the Middle East.",
+     "walkthrough": "'Up' turns LIE into EIL because this is a down clue, and 'at' is used as it stands.",
+     "definitionFit": "It is Israel's port on the Red Sea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -387,6 +1337,35 @@
    "clue": {
     "text": "It is screened to show what is coming",
     "enumeration": "5"
+   },
+   "solution": "RADAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is screened to show what is coming",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is screened to show what is coming",
+       "at": 0,
+       "note": "not a film trailer: the screen is in a control tower or on a ship, and what is coming is a craft"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cinema runs a trailer for a forthcoming film.",
+     "walkthrough": "The wording suggests a film trailer, but the screen is the kind that shows approaching aircraft or ships.",
+     "definitionFit": "Its screen displays approaching aircraft or ships as blips."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "screened"
+    }
    }
   },
   {
@@ -400,6 +1379,57 @@
    "clue": {
     "text": "Soldier shelters a licentious Italian patriot",
     "enumeration": "9"
+   },
+   "solution": "GARIBALDI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Italian patriot",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "shelters",
+       "at": 8,
+       "note": "to shelter something is to give it cover, so one piece is kept inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Soldier",
+       "at": 0,
+       "gives": "GI",
+       "note": "a GI is an American soldier"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 17
+        },
+        {
+         "words": "licentious",
+         "at": 19,
+         "gives": "RIBALD",
+         "note": "ribald means coarse or licentious in humour"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier hides a debauched Italian nationalist.",
+     "walkthrough": "'Licentious' seems to describe the patriot but belongs to the wordplay; 'shelters' puts ARIBALD inside GI.",
+     "definitionFit": "Giuseppe of this name led the Redshirts in the fight to unify Italy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "licentious"
+    }
    }
   },
   {
@@ -413,6 +1443,30 @@
    "clue": {
     "text": "Pinched, being enticed to",
     "enumeration": "5"
+   },
+   "solution": "DRAWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pinched",
+      "at": 0,
+      "meaning": "looking strained and thin in the face"
+     },
+     {
+      "text": "being enticed to",
+      "at": 9,
+      "meaning": "attracted or lured towards something"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody was tempted into stealing, or was nipped.",
+     "walkthrough": "'Pinched' suggests stolen, but it describes a face that looks tired and thin.",
+     "definitionFit": "A haggard face is drawn, and someone attracted towards a thing is drawn to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pinched"
+    }
    }
   },
   {
@@ -426,6 +1480,39 @@
    "clue": {
     "text": "Solicit amendment to net rate",
     "enumeration": "7"
+   },
+   "solution": "ENTREAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Solicit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "amendment to",
+       "at": 8,
+       "note": "an amendment is a change, so the letters are altered in their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "net rate",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks for a change in the after-tax rate.",
+     "definitionFit": "Both verbs mean to ask someone earnestly for something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rate"
+    }
    }
   },
   {
@@ -439,6 +1526,46 @@
    "clue": {
     "text": "Severe blow that divided a party",
     "enumeration": "7"
+   },
+   "solution": "TORNADO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Severe blow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "divided",
+       "at": 17,
+       "gives": "TORN",
+       "note": "torn means pulled two ways or divided"
+      },
+      {
+       "words": "a",
+       "at": 25
+      },
+      {
+       "words": "party",
+       "at": 27,
+       "gives": "DO",
+       "note": "a do is an informal word for a party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A heavy setback split a political party.",
+     "walkthrough": "The surface is political, but the blow is wind and the party is a social one, a 'do'.",
+     "definitionFit": "It is a violent wind, so it blows severely."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blow"
+    }
    }
   }
  ]
