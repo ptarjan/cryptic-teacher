@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-02",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 21 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 21 answers the paper printed",
   "printed": {
    "1-across": "MODERATORSHIP",
    "4-down": "ALLOTTED",
@@ -41,8 +41,28 @@
    "25-down": "HERA",
    "26-across": "EXONERATE",
    "28-across": "ESTABLISHMENT"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "OLNEY",
+    "sure": 96,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "PAYMASTERS",
+    "sure": 93,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "INNER",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -56,7 +76,29 @@
     "text": "This high religious office suggests steady work",
     "enumeration": "13"
    },
-   "solution": "MODERATORSHIP"
+   "solution": "MODERATORSHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This high religious office",
+      "at": 0,
+      "meaning": "the post of presiding over a Presbyterian church assembly"
+     },
+     {
+      "text": "steady work",
+      "at": 36,
+      "meaning": "the job of one who keeps things calm and within bounds"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The Church of Scotland's yearly head presides over its General Assembly; taken literally, the title describes the work of steadying things.",
+     "definitionFit": "The head of a Presbyterian assembly holds this post, and to moderate is to keep things steady, which is the holder's work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "steady"
+    }
+   }
   },
   {
    "number": 2,
@@ -69,6 +111,32 @@
    "clue": {
     "text": "18th century poet's home",
     "enumeration": "5"
+   },
+   "solution": "OLNEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "18th century poet's home",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "18th century poet's home",
+       "at": 0,
+       "note": "the Buckinghamshire town where William Cowper lived and wrote hymns with John Newton"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a general knowledge clue: the poet is William Cowper, who wrote 'The Task' and, with John Newton, a famous collection of hymns named after the town.",
+     "definitionFit": "William Cowper, the poet of 'The Task', lived in this Buckinghamshire town from 1768 to 1786."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -82,6 +150,11 @@
    "clue": {
     "text": "Dentist's lineage words",
     "enumeration": "10"
+   },
+   "solution": "EXTRACTION",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Dentist's lineage words'. 'Dentist's lineage' gives EXTRACTION, but 'words' looks like a stray run in from a neighbouring '(two words)' and has no job.",
+    "clue": "Dentist's lineage words"
    }
   },
   {
@@ -96,7 +169,57 @@
     "text": "Assigned — wholly to upset Edward",
     "enumeration": "8"
    },
-   "solution": "ALLOTTED"
+   "solution": "ALLOTTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Assigned",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "wholly",
+       "at": 11,
+       "gives": "ALL",
+       "note": "wholly means all, as in 'all alone'"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 21,
+         "note": "upset means turned over, so in a down entry it is read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 18
+        }
+       ]
+      },
+      {
+       "words": "Edward",
+       "at": 27,
+       "gives": "TED",
+       "note": "Ted is a short form of the name Edward"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has been given the job of thoroughly annoying poor Edward.",
+     "walkthrough": "'upset' acts on 'to' alone, making OT; Edward is left the right way up as TED.",
+     "definitionFit": "Both mean given out as a share or a task, as with seats or duties."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 5,
@@ -110,7 +233,33 @@
     "text": "Familiar exhortation to the Church militant",
     "enumeration": "6"
    },
-   "solution": "ONWARD"
+   "solution": "ONWARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Familiar exhortation to the Church militant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Familiar exhortation to the Church militant",
+       "at": 0,
+       "note": "the opening word of a famous hymn that urges Christian soldiers to march"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Church militant is the body of Christians on earth, pictured as an army; the hymn by Sabine Baring-Gould addresses them as 'Christian Soldiers'.",
+     "definitionFit": "The hymn's first word is its marching order to 'Christian Soldiers', a well-known rallying cry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "militant"
+    }
+   }
   },
   {
    "number": 6,
@@ -124,7 +273,32 @@
     "text": "Not very good",
     "enumeration": "4"
    },
-   "solution": "SOSO"
+   "solution": "SOSO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not very good",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not very good",
+       "at": 0,
+       "note": "a straight description of something middling, neither fine nor terrible"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no trick here: the clue is a plain definition of a common phrase.",
+     "definitionFit": "Something described this way is only middling or mediocre."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -144,7 +318,34 @@
      }
     ]
    },
-   "solution": "IRONHORSE"
+   "solution": "IRONHORSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A fiery steed — on its \"metal\"?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A fiery steed — on its \"metal\"?",
+       "at": 0,
+       "note": "not a spirited animal but an old nickname for a steam engine, with fire in its belly and rails beneath it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'On its mettle' means ready to do its best; spelt 'metal', it points to rails. 'Fiery' is literal, since a steam locomotive burns coal.",
+     "definitionFit": "This is an old nickname for the steam locomotive, which carries a fire and runs on metal rails."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fiery"
+    }
+   }
   },
   {
    "number": 8,
@@ -157,6 +358,32 @@
    "clue": {
     "text": "Inside-parties (anag.)",
     "enumeration": "13"
+   },
+   "solution": "STIPENDIARIES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 16,
+       "note": "the usual short form of anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Inside-parties",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition, as old Times puzzles allowed. Stipendiaries were paid magistrates in Britain, as opposed to the unpaid justices of the peace."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -171,7 +398,47 @@
     "text": "A saint provides employment in this county",
     "enumeration": "13"
    },
-   "solution": "STAFFORDSHIRE"
+   "solution": "STAFFORDSHIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this county",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A saint",
+       "at": 0,
+       "gives": "ST",
+       "note": "St is the usual abbreviation for saint"
+      },
+      {
+       "words": "provides",
+       "at": 8,
+       "gives": "AFFORDS",
+       "note": "to provide something is to afford it, as in 'the hill affords a view'"
+      },
+      {
+       "words": "employment",
+       "at": 17,
+       "gives": "HIRE",
+       "note": "hire is the engaging of someone for wages"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holy person is giving jobs to local people.",
+     "walkthrough": "The pieces cut across the place name: its 'shire' ending is split, with S closing AFFORDS and HIRE being the job.",
+     "definitionFit": "It is a county in the English Midlands, home of the Potteries."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "provides"
+    }
+   }
   },
   {
    "number": 10,
@@ -184,6 +451,41 @@
    "clue": {
     "text": "Reversible dogma",
     "enumeration": "5"
+   },
+   "solution": "TENET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dogma",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "Reversible",
+       "at": 0,
+       "note": "something reversible works both ways round, so it reads the same from either end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dogma",
+       "at": 11,
+       "gives": "TENET",
+       "note": "these definition words give the whole answer, and the answer is itself the palindrome: it reads the same from either end"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Turning 'dogma' round gives AM GOD, a tempting false start; it is the answer, not the clue word, that reads both ways.",
+     "definitionFit": "Each is a belief laid down as true by a religion or a school of thought."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Reversible"
+    }
    }
   },
   {
@@ -198,7 +500,40 @@
     "text": "Part of St. Malo west of the harbour",
     "enumeration": "9"
    },
-   "solution": "LOWESTOFT"
+   "solution": "LOWESTOFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "harbour",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Part of",
+       "at": 0,
+       "note": "only a portion of the following words is wanted, taken as a run of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "St. Malo west of the",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller describes the district of a Breton port lying west of its docks.",
+     "walkthrough": "St. Malo is a French port, which makes 'harbour' look like part of the scene; the place wanted is on the east coast of England.",
+     "definitionFit": "It is a Suffolk fishing port, the most easterly town in England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Part"
+    }
+   }
   },
   {
    "number": 12,
@@ -211,6 +546,34 @@
    "clue": {
     "text": "They ought to call",
     "enumeration": "10"
+   },
+   "solution": "PAYMASTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They ought to call",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They ought to call",
+       "at": 0,
+       "note": "not visitors or telephoners: think of the proverb about who has the right to call the tune"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The proverb is 'He who pays the piper calls the tune', so those who hand out the money should do the calling.",
+     "definitionFit": "Those who hand out the money are the ones entitled to call the tune, as the proverb has it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "call"
+    }
    }
   },
   {
@@ -225,7 +588,49 @@
     "text": "I've left the leader in the kitchen",
     "enumeration": "4"
    },
-   "solution": "CHEF"
+   "solution": "CHEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the kitchen",
+      "at": 21,
+      "note": "loosely, the person in charge to be found there"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "left",
+       "at": 5,
+       "note": "left means departed, so something goes away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the leader",
+       "at": 10,
+       "gives": "CHIEF",
+       "note": "a leader is a chief"
+      },
+      {
+       "words": "I've",
+       "at": 0,
+       "gives": "I",
+       "note": "the letter I, with 've short for have"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone walks off, leaving the boss among the pots and pans.",
+     "walkthrough": "Read it as 'I have left the leader': the letter I departs from CHIEF. The definition is loose, with 'leader' colouring it too.",
+     "definitionFit": "The head cook is the person you find in charge there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 14,
@@ -239,7 +644,32 @@
     "text": "This is a disgrace",
     "enumeration": "10"
    },
-   "solution": "OPPROBRIUM"
+   "solution": "OPPROBRIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is a disgrace",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This is a disgrace",
+       "at": 0,
+       "note": "a straight definition: public shame, or the harsh criticism that comes with it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no trick: the clue is a plain definition, whatever grumble it sounds like.",
+     "definitionFit": "It is a formal word for public shame or infamy brought on by bad conduct."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -253,7 +683,34 @@
     "text": "Half this number is a half more than the first half",
     "enumeration": "8"
    },
-   "solution": "NINETEEN"
+   "solution": "NINETEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Half this number is a half more than the first half",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Half this number is a half more than the first half",
+       "at": 0,
+       "note": "compare half the value of the number with the number spelt by the first half of its letters"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Half of 19 is nine and a half; the first four of the eight letters spell NINE, exactly a half less.",
+     "definitionFit": "Its value halved is 9½, while the first four letters of the word spell only 9."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "half"
+    }
+   }
   },
   {
    "number": 16,
@@ -267,7 +724,32 @@
     "text": "And this is wicked",
     "enumeration": "9"
    },
-   "solution": "NEFARIOUS"
+   "solution": "NEFARIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "And this is wicked",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "And this is wicked",
+       "at": 0,
+       "note": "a straight definition: an adjective for villainous deeds, the 'And' following on from the clue above it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no trick: 'And this' only carries on from 14 down, 'This is a disgrace'.",
+     "definitionFit": "Both adjectives describe evil or villainous acts and schemes."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -281,7 +763,48 @@
     "text": "Nothing before and after a drink",
     "enumeration": "6"
    },
-   "solution": "OPORTO"
+   "solution": "OPORTO",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before and after",
+       "at": 8,
+       "note": "one piece is placed both ahead of and behind another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nothing",
+       "at": 0,
+       "gives": "O",
+       "note": "nothing is zero, which looks like the letter O"
+      },
+      {
+       "words": "a drink",
+       "at": 25,
+       "gives": "PORT",
+       "note": "port is a fortified wine"
+      },
+      {
+       "words": "Nothing",
+       "at": 0,
+       "gives": "O",
+       "note": "the same zero again, on the other side"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes a single drink and has nothing else on either side of it.",
+     "walkthrough": "There is no separate definition, as old Times puzzles allowed. Oporto is the Portuguese city that gave port wine its name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Nothing"
+    }
+   }
   },
   {
    "number": 18,
@@ -295,7 +818,40 @@
     "text": "Boats that upset the girls",
     "enumeration": "8"
    },
-   "solution": "LIGHTERS"
+   "solution": "LIGHTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Boats",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 11,
+       "note": "upset means thrown into disorder, so the letters are disarranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the girls",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Unsteady vessels are tipping young women into the water, or making them seasick.",
+     "walkthrough": "In the picture the boats do the upsetting; in fact 'upset' stirs the letters of 'the girls'.",
+     "definitionFit": "These are flat-bottomed barges used to load and unload ships in harbour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 19,
@@ -309,7 +865,11 @@
     "text": "At home to the wolf on suggests steady on return",
     "enumeration": "6"
    },
-   "solution": "INFLOW"
+   "solution": "INFLOW",
+   "annotationWithheld": {
+    "why": "Clue as held: 'At home to the wolf on suggests steady on return'. IN + WOLF reversed gives INFLOW, but 'on suggests steady' holds stray words run in from 1 across ('suggests steady').",
+    "clue": "At home to the wolf on suggests steady on return"
+   }
   },
   {
    "number": 20,
@@ -323,7 +883,34 @@
     "text": "The end of a journey oversea",
     "enumeration": "8"
    },
-   "solution": "PIERHEAD"
+   "solution": "PIERHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The end of a journey oversea",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The end of a journey oversea",
+       "at": 0,
+       "note": "read 'over sea' literally: a walk or a voyage that finishes at the far tip of a structure standing above the water"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Oversea' suggests foreign travel, but it is literal: you can walk out over the sea only so far, and ships also finish their voyages there.",
+     "definitionFit": "It is the seaward tip of a pier, where a stroll above the waves stops and where ships berth."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "oversea"
+    }
+   }
   },
   {
    "number": 21,
@@ -337,7 +924,34 @@
     "text": "May be late in",
     "enumeration": "6"
    },
-   "solution": "ENTAIL"
+   "solution": "ENTAIL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "May be",
+       "at": 0,
+       "note": "what could be formed from these letters once they are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "late in",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone may not get home until well into the night.",
+     "walkthrough": "There is no definition, as old Times puzzles allowed: 'May be' is the anagram signal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "May"
+    }
+   }
   },
   {
    "number": 22,
@@ -351,7 +965,48 @@
     "text": "Unusual alliance of artist and soldier",
     "enumeration": "4"
    },
-   "solution": "RARE"
+   "solution": "RARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unusual",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "alliance of",
+       "at": 8,
+       "note": "an alliance is a joining together, so two pieces are put side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "artist",
+       "at": 20,
+       "gives": "RA",
+       "note": "RA is a Royal Academician, a member of Britain's Royal Academy of Arts"
+      },
+      {
+       "words": "soldier",
+       "at": 31,
+       "gives": "RE",
+       "note": "RE is the Royal Engineers, a corps of the British Army"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter and a military man make an odd couple.",
+     "walkthrough": "'Unusual' seems to describe the alliance, and could pass for an anagram signal; it is the definition.",
+     "definitionFit": "Both describe something seldom met with or out of the ordinary."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Unusual"
+    }
+   }
   },
   {
    "number": 23,
@@ -375,7 +1030,33 @@
      }
     ]
    },
-   "solution": "ONTHEBENCH"
+   "solution": "ONTHEBENCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where to find 8",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where to find 8",
+       "at": 0,
+       "note": "the 8 is the solution at 8 down, a kind of paid magistrate, so think of the place in court where such people sit"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The number is a cross-reference, not a quantity: 8 down names paid magistrates, and magistrates sit in this place in court.",
+     "definitionFit": "Magistrates, such as those named at 8 down, are said to sit here when they hear cases."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "8"
+    }
+   }
   },
   {
    "number": 24,
@@ -389,7 +1070,11 @@
     "text": "A bit of fun in",
     "enumeration": "5"
    },
-   "solution": "NINON"
+   "solution": "NINON",
+   "annotationWithheld": {
+    "why": "Clue as held: 'A bit of fun in'. NINON would be hidden in 'fun in on...', but the clue is cut short after 'in', so the last two letters and the definition are missing.",
+    "clue": "A bit of fun in"
+   }
   },
   {
    "number": 25,
@@ -403,7 +1088,34 @@
     "text": "Juno listening?",
     "enumeration": "4"
    },
-   "solution": "HERA"
+   "solution": "HERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Juno listening?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Juno listening?",
+       "at": 0,
+       "note": "the Greek name for this goddess sounds like a word for a person who listens"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Juno is the Roman queen of the gods; her Greek counterpart's name sounds like 'hearer', someone listening.",
+     "definitionFit": "This is the Greek counterpart of the Roman goddess Juno, and her name sounds like 'hearer', one who listens."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "listening"
+    }
+   }
   },
   {
    "number": 26,
@@ -417,7 +1129,57 @@
     "text": "One rat in a river is free from blame",
     "enumeration": "9"
    },
-   "solution": "EXONERATE"
+   "solution": "EXONERATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "free from blame",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "one thing is inside another, so a piece is put within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a river",
+       "at": 11,
+       "gives": "EXE",
+       "note": "the Exe is a river in Devon, in south-west England"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "One",
+         "at": 0,
+         "gives": "ONE"
+        },
+        {
+         "words": "rat",
+         "at": 4,
+         "gives": "RAT"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lone rodent in the water is not guilty of anything.",
+     "walkthrough": "'free' looks like an adjective after 'is', but it is a verb: to free from blame.",
+     "definitionFit": "To clear someone of a charge is to release them from guilt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "free"
+    }
+   }
   },
   {
    "number": 27,
@@ -431,7 +1193,34 @@
     "text": "A man who demands satisfaction",
     "enumeration": "5"
    },
-   "solution": "INNER"
+   "solution": "INNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A man who demands satisfaction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A man who demands satisfaction",
+       "at": 0,
+       "note": "not a duellist: the word that goes before 'man' in a humorous phrase for the stomach or appetite"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The picture is of a challenger to a duel, but the phrase 'the inner man' means one's appetite, which must be satisfied with food.",
+     "definitionFit": "The 'inner man' is a humorous name for the stomach, which asks to be satisfied with food."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "satisfaction"
+    }
+   }
   },
   {
    "number": 28,
@@ -445,7 +1234,35 @@
     "text": "I sent the lambs (after drink.)",
     "enumeration": "13"
    },
-   "solution": "ESTABLISHMENT"
+   "solution": "ESTABLISHMENT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "after drink",
+       "at": 18,
+       "note": "after drinking one is unsteady, so the letters are in a drunken muddle"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I sent the lambs",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody who has had a few confesses to sending the young sheep off.",
+     "walkthrough": "There is no definition, as old Times puzzles allowed: 'after drink' is the anagram signal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "drink"
+    }
+   }
   }
  ]
 }
