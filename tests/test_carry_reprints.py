@@ -91,6 +91,14 @@ wrong = puzzle("book-3", "model", ["CAT", "DOG", "EEL"], model="opus", date="202
 key = puzzle("telegraph-3", "published", ["CAT", "DOT", "EEL"])
 key2 = puzzle("telegraph-4", "published", ["CAT", "DOT", "EEK"])
 key3 = puzzle("telegraph-5", "published", ["COT", "DOT", "EEK"])
+
+
+def same_words(p, q):
+    """`p` with the clue words of `q`: one clue in two prints."""
+    return {**p, "entries": [{**e, "clue": dict(f["clue"])} for e, f in zip(p["entries"], q["entries"])]}
+
+
+key = same_words(key, wrong)
 took = R.carried(wrong, key)
 run((
     ("strict by default", bool(R.mismatch(wrong, key)), True),
@@ -99,5 +107,20 @@ run((
     ("three differing lights refused", bool(R.mismatch(wrong, key3, 2)), True),
     ("the key's answers win", [e["solution"] for e in took["entries"]], ["CAT", "DOT", "EEL"]),
     ("the key's solutions block", took["solutions"], {"origin": "published"}),
+))
+
+# A light whose clue was reworded in the other print is another clue: the key's answer to it is not
+# carried (times-25205 against times-25451, 7 across HOB against HUB). Nor does a key replace an
+# answer the paper itself printed, where the clue words agree (a scan's misread).
+reworded = same_words(key, wrong)
+reworded["entries"][1]["clue"]["text"] = "another clue altogether"
+printed_model = {**wrong, "solutions": {**wrong["solutions"], "printed": {"2-across": "DOG"}}}
+run((
+    ("a reworded clue keeps the model's answer",
+     [e["solution"] for e in R.carried(wrong, reworded)["entries"]], ["CAT", "DOG", "EEL"]),
+    ("the paper's printed answer is not replaced",
+     [e["solution"] for e in R.carried(printed_model, key)["entries"]], ["CAT", "DOG", "EEL"]),
+    ("an unprinted light with the same words still takes the key",
+     [e["solution"] for e in R.carried(wrong, key)["entries"]], ["CAT", "DOT", "EEL"]),
 ))
 sys.exit(1 if fails else 0)

@@ -126,6 +126,19 @@ def merged(original, reprint):
     return with_print(out, series_meta.of(reprint), reprint["number"], reprint["date"])
 
 
+def _words(text):
+    """The letters and digits of a clue's text, lower case: two prints' wording compared."""
+    return "".join(c for c in (text or "").lower() if c.isalnum())
+
+
+def _printed_lights(puzzle):
+    """{(number, direction)} of the lights whose answer the paper itself printed (provenance.printed_answers)."""
+    import provenance
+    from groups import entry_id
+    printed = provenance.printed_answers(puzzle)
+    return {light(e) for e in puzzle["entries"] if entry_id(e) in printed}
+
+
 def carried(target, source):
     """`target` (an unsolved copy of a puzzle) with the answers of `source`
     (another print of it that answers), or None where nothing is to carry.
@@ -148,7 +161,21 @@ def carried(target, source):
     held = {light(e): e for e in source["entries"]}
     # where the model was wrong the key's answer goes in; the caller grades the miss
     # (fetch_puzzle.grade_model_fill drops the annotation written for the wrong answer)
-    entries = [{**e, "solution": held[light(e)]["solution"]} if held[light(e)].get("solution") else e
+    # An answer is the clue's: a light whose clue words differ between the prints (a rerun with one clue
+    # reworded, times-25205 against times-25451 at 7 across) is a different clue, and the source's
+    # answer to it is not this copy's. The paper's own printed answer is never replaced by a key (a
+    # scan's misread). Either way the model's answer stays.
+    printed = _printed_lights(target) if origin == "model" else {}
+
+    def takes(e):
+        s = held[light(e)]
+        if not s.get("solution"):
+            return False
+        if origin != "model" or not e.get("solution") or e["solution"] == s["solution"]:
+            return True
+        return light(e) not in printed and _words(e["clue"].get("text")) == _words(s["clue"].get("text"))
+
+    entries = [{**e, "solution": held[light(e)]["solution"]} if takes(e) else e
                for e in target["entries"]]
     if not any(e.get("solution") for e in entries):
         return None
