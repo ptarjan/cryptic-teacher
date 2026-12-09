@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 62 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "WAREHOUSES",
    "2-down": "ROTTENROW",
@@ -53,8 +53,23 @@
   },
   "hand": {
    "9-down": "2026-12-07"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "WIGGING",
+    "sure": 97,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "ABNER",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -68,7 +83,42 @@
     "text": "Homes 'in Hertfordshire, perhaps, but storage places elsewhere",
     "enumeration": "10"
    },
-   "solution": "WAREHOUSES"
+   "solution": "WAREHOUSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "storage places elsewhere",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in Hertfordshire, perhaps",
+       "at": 7,
+       "gives": "WARE",
+       "note": "Ware is a town in Hertfordshire, a county just north of London"
+      },
+      {
+       "words": "Homes",
+       "at": 0,
+       "gives": "HOUSES",
+       "note": "homes are houses"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Buildings lived in as homes in one English county are used for storage everywhere else.",
+     "walkthrough": "The town is named first, then its dwellings, though the clue gives them the other way round. 'Elsewhere' says that away from that town the same letters mean stores.",
+     "definitionFit": "Goods are kept in such buildings until they are sold or shipped."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Homes"
+    }
+   }
   },
   {
    "number": 1,
@@ -82,7 +132,34 @@
     "text": "Punishment for the bald",
     "enumeration": "7"
    },
-   "solution": "WIGGING"
+   "solution": "WIGGING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Punishment for the bald",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Punishment for the bald",
+       "at": 0,
+       "note": "an old British slang word for a telling-off, which looks as if it means fitting false hair on someone"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The punishment is a scolding. The word also seems to describe putting a hairpiece on a head that needs one.",
+     "definitionFit": "It is British slang for a severe scolding, and a hairpiece is what a hairless person might be given."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bald"
+    }
+   }
   },
   {
    "number": 2,
@@ -102,7 +179,42 @@
      }
     ]
    },
-   "solution": "ROTTENROW"
+   "solution": "ROTTENROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for riders",
+      "at": 22,
+      "note": "a place meant for people on horseback"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A thoroughly bad",
+       "at": 0,
+       "gives": "ROTTEN",
+       "note": "thoroughly bad means rotten"
+      },
+      {
+       "words": "tier",
+       "at": 17,
+       "gives": "ROW",
+       "note": "a tier of seats is a row"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Horse riders have been given a terrible bank of seats.",
+     "walkthrough": "It is the sandy track in London's Hyde Park where fashionable people went to ride their horses.",
+     "definitionFit": "The Hyde Park track of this name was laid out as a bridle path for people on horseback."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tier"
+    }
+   }
   },
   {
    "number": 3,
@@ -116,7 +228,32 @@
     "text": "Take thy beak from out my —, and take thy form from off my door !' (Poe)",
     "enumeration": "5"
    },
-   "solution": "HEART"
+   "solution": "HEART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take thy beak from out my —, and take thy form from off my door !' (Poe)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Take thy beak from out my —, and take thy form from off my door !' (Poe)",
+       "at": 0,
+       "note": "a line from Edgar Allan Poe's poem The Raven, with one word left out for you to supply"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a quotation to complete: the speaker begs the bird to stop tormenting him and go.",
+     "definitionFit": "Poe's grieving narrator says the bird's beak is stabbing the seat of his feelings."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -130,7 +267,34 @@
     "text": "Button boots are, or aren't they ?",
     "enumeration": "7"
    },
-   "solution": "UNLACED"
+   "solution": "UNLACED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Button boots are, or aren't they ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Button boots are, or aren't they ?",
+       "at": 0,
+       "note": "think how such boots are fastened, and what they therefore never have; the same word also describes footwear that has been undone"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Boots with buttons need no strings, so they are always in this state; yet the word usually means undone, and these may be done up.",
+     "definitionFit": "Footwear closed with buttons has no strings to tie, yet the word normally suggests ties that were loosened."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Button"
+    }
+   }
   },
   {
    "number": 5,
@@ -144,7 +308,33 @@
     "text": "Not the formation in which to present an unbroken front",
     "enumeration": "7"
    },
-   "solution": "ECHELON"
+   "solution": "ECHELON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the formation in which to present an unbroken front",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the formation in which to present an unbroken front",
+       "at": 0,
+       "note": "a military arrangement in which each unit stands behind and to one side of the one ahead, like steps"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Front' sounds like a show of unity; it is literally the front line of troops, which is stepped here.",
+     "definitionFit": "Troops drawn up this way are staggered like stairs, so their line is not continuous."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "front"
+    }
+   }
   },
   {
    "number": 6,
@@ -158,7 +348,34 @@
     "text": "The solution might be in Gilead",
     "enumeration": "4"
    },
-   "solution": "BALM"
+   "solution": "BALM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The solution might be in Gilead",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The solution might be in Gilead",
+       "at": 0,
+       "note": "the prophet Jeremiah asks whether a certain soothing ointment is to be found in Gilead"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'The solution' means the answer to this clue. Jeremiah 8:22 asks whether there is any of it in Gilead, hence 'might be'.",
+     "definitionFit": "Jeremiah wondered if this healing ointment could be found in that biblical land."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "solution"
+    }
+   }
   },
   {
    "number": 7,
@@ -172,7 +389,34 @@
     "text": "He encouraged calf love",
     "enumeration": "5"
    },
-   "solution": "AARON"
+   "solution": "AARON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He encouraged calf love",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He encouraged calf love",
+       "at": 0,
+       "note": "calf love is a teenage crush; here the calf is the golden one worshipped in Exodus, and you want the man who made it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Calf love' normally means an adolescent crush. In Exodus the Israelites adored a golden calf, made for them by the brother of Moses.",
+     "definitionFit": "The brother of Moses cast the golden idol that the Israelites worshipped."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "calf"
+    }
+   }
   },
   {
    "number": 8,
@@ -186,7 +430,34 @@
     "text": "His people were a mixed lot",
     "enumeration": "7"
    },
-   "solution": "MONGREL"
+   "solution": "MONGREL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His people were a mixed lot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His people were a mixed lot",
+       "at": 0,
+       "note": "his people are his family, and they were of several breeds"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'His people' suggests a tribe or nation; it means his parents and ancestors, and he is a dog.",
+     "definitionFit": "A dog of this kind comes from parents of different breeds."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "people"
+    }
+   }
   },
   {
    "number": 9,
@@ -200,7 +471,40 @@
     "text": "Place in both' Lancaster and Lincoln",
     "enumeration": "8"
    },
-   "solution": "ANCASTER"
+   "solution": "ANCASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in both'",
+       "at": 6,
+       "note": "what you want is found inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lancaster and Lincoln",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two English cities share a place of the same name.",
+     "walkthrough": "The run lies wholly in the first city's name. 'And Lincoln' adds a geographical clue: the village itself is in Lincolnshire, a county in eastern England.",
+     "definitionFit": "It is a village in Lincolnshire, on the site of a Roman town."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Place"
+    }
+   }
   },
   {
    "number": 10,
@@ -214,7 +518,42 @@
     "text": "Hag to take to flight, but not on a broomstick",
     "enumeration": "5"
    },
-   "solution": "GOTHA"
+   "solution": "GOTHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hag to take to flight, but not on a broomstick",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "take to flight, but not on a broomstick",
+       "at": 7,
+       "note": "things that take to flight scatter from their places, so the letters move about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hag to",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A witch takes off into the air without using her usual broomstick.",
+     "walkthrough": "The letters of HAG TO fly apart and settle in a new order, signalled by 'take to flight'. The whole clue then suggests an aircraft, the German bomber of the First World War.",
+     "definitionFit": "This German bomber of the First World War could carry someone into the air, with no broomstick needed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "flight"
+    }
+   }
   },
   {
    "number": 11,
@@ -228,7 +567,41 @@
     "text": "See, fowl, smirk",
     "enumeration": "9"
    },
-   "solution": "LOHENGRIN"
+   "solution": "LOHENGRIN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "See",
+       "at": 0,
+       "gives": "LO",
+       "note": "lo is an old word for see or look"
+      },
+      {
+       "words": "fowl",
+       "at": 5,
+       "gives": "HEN",
+       "note": "a hen is a fowl"
+      },
+      {
+       "words": "smirk",
+       "at": 11,
+       "gives": "GRIN",
+       "note": "to smirk is to grin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to look at a bird and smile smugly.",
+     "walkthrough": "No word defines the answer, which is Wagner's opera about a knight who arrives in a boat drawn by a swan."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "See"
+    }
+   }
   },
   {
    "number": 12,
@@ -242,7 +615,33 @@
     "text": "Just the same",
     "enumeration": "9"
    },
-   "solution": "IDENTICAL"
+   "solution": "IDENTICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just the same",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Just the same",
+       "at": 0,
+       "note": "the phrase often means nevertheless; here take it literally, as alike in every detail"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Just the same' can mean 'all the same, nevertheless'; here it is literal.",
+     "definitionFit": "Two things that match in every detail, like some twins, are exactly alike."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Just"
+    }
+   }
   },
   {
    "number": 13,
@@ -255,6 +654,32 @@
    "clue": {
     "text": "\"Said — 'At last thou art come !'\" (Browning)",
     "enumeration": "5"
+   },
+   "solution": "ABNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Said — 'At last thou art come !'\" (Browning)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Said — 'At last thou art come !'\" (Browning)",
+       "at": 0,
+       "note": "the opening line of Robert Browning's poem Saul, with the speaker's name left out; he was the commander of Saul's army"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a quotation to complete: Saul's army commander greets the young David, who has come to play his harp to the king.",
+     "definitionFit": "Browning's poem Saul opens with the king's general welcoming David."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -269,7 +694,32 @@
     "text": "Wreath",
     "enumeration": "7"
    },
-   "solution": "GARLAND"
+   "solution": "GARLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wreath",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wreath",
+       "at": 0,
+       "note": "a ring of flowers or leaves, worn or hung as decoration"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a plain definition with no wordplay.",
+     "definitionFit": "Both are rings of flowers or leaves used as decoration."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -283,7 +733,34 @@
     "text": "No heel-taps for him",
     "enumeration": "8"
    },
-   "solution": "ACHILLES"
+   "solution": "ACHILLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No heel-taps for him",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No heel-taps for him",
+       "at": 0,
+       "note": "heel-taps are dregs left in a glass, and 'no heel-taps' is a call to drink up; here think of someone for whom a tap on the heel would be fatal"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'No heel-taps' is an old toast meaning 'drain your glass'. Taken literally, it suits the Greek hero who could be hurt only in the heel.",
+     "definitionFit": "The Greek hero's only weak spot was his heel, so a blow there was to be avoided."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "heel-taps"
+    }
+   }
   },
   {
    "number": 16,
@@ -297,7 +774,32 @@
     "text": "Drummond's law in the spiritual world",
     "enumeration": "7"
    },
-   "solution": "NATURAL"
+   "solution": "NATURAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drummond's law in the spiritual world",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Drummond's law in the spiritual world",
+       "at": 0,
+       "note": "a book of 1883 by the Scottish evangelist Henry Drummond; you want the word that goes before 'law' in its title"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Henry Drummond's title has one more word at the front, describing the kind of law.",
+     "definitionFit": "Drummond's book argued that the laws of science and nature also govern the life of the spirit."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -311,7 +813,34 @@
     "text": "At length taking a rest",
     "enumeration": "9"
    },
-   "solution": "RECLINING"
+   "solution": "RECLINING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "At length taking a rest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "At length taking a rest",
+       "at": 0,
+       "note": "'at length' usually means finally; here it means stretched out"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'At length' looks like 'eventually', but it describes the body stretched out full length.",
+     "definitionFit": "Someone lying back is resting with the body stretched out."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "length"
+    }
+   }
   },
   {
    "number": 18,
@@ -325,7 +854,32 @@
     "text": "\"A from her bower-eaves, He rode between the barley-sheaves '(Tennyson)",
     "enumeration": "7"
    },
-   "solution": "BOWSHOT"
+   "solution": "BOWSHOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"A from her bower-eaves, He rode between the barley-sheaves '(Tennyson)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"A from her bower-eaves, He rode between the barley-sheaves '(Tennyson)",
+       "at": 0,
+       "note": "lines from The Lady of Shalott about Sir Lancelot, with a word for a distance missing after 'A'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a quotation to complete: the missing word, after 'A', says how far from the lady's window Lancelot rode.",
+     "definitionFit": "Tennyson measures Lancelot's distance from the lady's window by how far an arrow flies."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -339,7 +893,33 @@
     "text": "Racehorse which disposed of a cow",
     "enumeration": "7"
    },
-   "solution": "BOBTAIL"
+   "solution": "BOBTAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Racehorse which disposed of a cow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Racehorse which disposed of a cow",
+       "at": 0,
+       "note": "in Stephen Foster's song Camptown Races, a cow wanders on to the track and one of the horses flings her over his back"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The race is in the song Camptown Races, where the singer bets on one nag and another meets a cow on the track. The horse is named for its docked rear.",
+     "definitionFit": "In the song Camptown Races the short-tailed nag throws a straying cow over his back."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disposed"
+    }
+   }
   },
   {
    "number": 19,
@@ -353,7 +933,34 @@
     "text": "Lamb, for its sake, would have done anything but die",
     "enumeration": "7"
    },
-   "solution": "TOBACCO"
+   "solution": "TOBACCO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lamb, for its sake, would have done anything but die",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lamb, for its sake, would have done anything but die",
+       "at": 0,
+       "note": "Lamb is the essayist Charles Lamb, who wrote a poem of farewell to a habit he loved"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Lamb is no animal but Charles Lamb, the essayist, whose farewell poem says he would do anything but die for the sake of what he smoked.",
+     "definitionFit": "Charles Lamb wrote a poem bidding a reluctant goodbye to smoking, with this very line."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Lamb"
+    }
+   }
   },
   {
    "number": 20,
@@ -367,7 +974,36 @@
     "text": "Credit's out of order",
     "enumeration": "7"
    },
-   "solution": "DIRECTS"
+   "solution": "DIRECTS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out of order",
+       "at": 9,
+       "note": "things out of order are not in their proper sequence, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Credit's",
+       "at": 0,
+       "gives": "CREDITS",
+       "note": "all seven letters are used, the s included"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The arrangement for buying now and paying later has broken down.",
+     "walkthrough": "'Out of order' rearranges CREDITS. There is no separate definition, though the last word is a nudge: the answer is a verb for giving orders."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 20,
@@ -381,7 +1017,34 @@
     "text": "Estate of one lowered in dignity, perhaps",
     "enumeration": "7"
    },
-   "solution": "DEMESNE"
+   "solution": "DEMESNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Estate of one lowered in dignity, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Estate of one lowered in dignity, perhaps",
+       "at": 0,
+       "note": "the word for a lord's own land can be pronounced like a verb meaning to lower in dignity"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Estate' looks like a person's condition, but it is land. Its name can be pronounced like 'demean', to lower in dignity, which is the pun.",
+     "definitionFit": "It is the land a lord keeps for his own use, and its usual pronunciation matches a verb for humbling someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Estate"
+    }
+   }
   },
   {
    "number": 21,
@@ -401,7 +1064,33 @@
      }
     ]
    },
-   "solution": "SHEBEAR"
+   "solution": "SHEBEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of a pair that avenged Elisha",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of a pair that avenged Elisha",
+       "at": 0,
+       "note": "in the Second Book of Kings, children mock the prophet's bald head and two wild animals come out of the wood and maul them"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The avengers are not people: in 2 Kings 2 two animals, both female, maul the children who mocked the prophet.",
+     "definitionFit": "Two female beasts came from the wood and tore the children who jeered at the prophet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pair"
+    }
+   }
   },
   {
    "number": 22,
@@ -415,7 +1104,34 @@
     "text": "Scene of the Esperantist's big chance",
     "enumeration": "5"
    },
-   "solution": "BABEL"
+   "solution": "BABEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scene of the Esperantist's big chance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Scene of the Esperantist's big chance",
+       "at": 0,
+       "note": "Esperanto is an invented language meant for everyone, so think of the place where people suddenly could not understand each other"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In Genesis God confuses the builders' speech so that no one understands his neighbour: just the moment for a speaker of a universal language.",
+     "definitionFit": "At this biblical tower mankind's speech was split up, so a common language was badly needed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Scene"
+    }
+   }
   },
   {
    "number": 23,
@@ -429,7 +1145,32 @@
     "text": "\" Sufferance is the ----of all our tribe \"(Mer, of Ven.)",
     "enumeration": "5"
    },
-   "solution": "BADGE"
+   "solution": "BADGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" Sufferance is the ----of all our tribe \"(Mer, of Ven.)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\" Sufferance is the ----of all our tribe \"(Mer, of Ven.)",
+       "at": 0,
+       "note": "a line of Shylock's in The Merchant of Venice, with one word left out for you to supply"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a quotation to complete: Shylock tells Antonio that patient endurance is the distinguishing mark of his people.",
+     "definitionFit": "Shylock calls patient endurance the distinguishing mark worn by his people."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -443,7 +1184,34 @@
     "text": "Suitable material for the uniform of 10's occupant",
     "enumeration": "9"
    },
-   "solution": "BOMBAZINE"
+   "solution": "BOMBAZINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suitable material for the uniform of 10's occupant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Suitable material for the uniform of 10's occupant",
+       "at": 0,
+       "note": "the answer at 10 across is a warplane; find a cloth whose name begins with what its crew dropped"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The answer at 10 across is a German warplane that dropped explosives. The dress fabric is suitable only because of how its name begins.",
+     "definitionFit": "It is a twilled dress fabric, and its opening letters name what that aircraft's crew dropped."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Suitable"
+    }
+   }
   },
   {
    "number": 25,
@@ -457,7 +1225,11 @@
     "text": ".",
     "enumeration": "5"
    },
-   "solution": "ALTAI"
+   "solution": "ALTAI",
+   "annotationWithheld": {
+    "why": "The clue is held only as '.': its words are missing from the OCR and there is no scan crop to read them from, so nothing leads to ALTAI.",
+    "clue": "."
+   }
   },
   {
    "number": 26,
@@ -471,7 +1243,33 @@
     "text": "Sauce, Enid ? (anag.)",
     "enumeration": "9"
    },
-   "solution": "AUDIENCES"
+   "solution": "AUDIENCES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "(anag.)",
+       "at": 14,
+       "note": "short for anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sauce, Enid",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue gives only letters and the label '(anag.)': SAUCE ENID rearranged, with no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sauce"
+    }
+   }
   },
   {
    "number": 27,
@@ -485,7 +1283,32 @@
     "text": "Twist",
     "enumeration": "5"
    },
-   "solution": "TWINE"
+   "solution": "TWINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Twist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Twist",
+       "at": 0,
+       "note": "to wind strands together or coil round something"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a plain definition with no wordplay.",
+     "definitionFit": "Both verbs mean to wind strands round one another."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -499,7 +1322,47 @@
     "text": "National emblem that turns the' ship about",
     "enumeration": "4"
    },
-   "solution": "LEEK"
+   "solution": "LEEK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "National emblem",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turns",
+       "at": 21,
+       "note": "to turn something is to make it face the other way, so letters are read backwards"
+      },
+      {
+       "text": "about",
+       "at": 37,
+       "note": "with the verb before it, this means round to face the opposite direction"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the' ship",
+       "at": 27,
+       "gives": "KEEL",
+       "note": "keel is a poetic word for a ship, after the timber along its bottom"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A country's flag or badge makes a vessel change course and head back.",
+     "walkthrough": "'Turns' and 'about' work together to send KEEL backwards. The vegetable is the badge of Wales.",
+     "definitionFit": "The vegetable is the badge of Wales, worn on St David's Day."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 29,
@@ -513,7 +1376,34 @@
     "text": "Handy index",
     "enumeration": "10"
    },
-   "solution": "FOREFINGER"
+   "solution": "FOREFINGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Handy index",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Handy index",
+       "at": 0,
+       "note": "'handy' means belonging to the hand, and 'index' is the name of one part of it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It looks like a useful list at the back of a book; 'handy' really means 'on the hand'.",
+     "definitionFit": "The index is the digit next to the thumb, so it is found on the hand."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Handy"
+    }
+   }
   }
  ]
 }
