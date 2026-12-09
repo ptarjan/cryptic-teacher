@@ -15,8 +15,80 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "38 entries, 85 crossings, 0 conflicts, agrees with the 32 answers the paper printed",
+  "printed": {
+   "1-across": "PERFORM",
+   "1-down": "PARSNIP",
+   "4-down": "METOPE",
+   "5-across": "POLECAT",
+   "5-down": "POODLE",
+   "7-down": "COOLASACUCUMBER",
+   "8-down": "TESTATE",
+   "9-across": "RECREATIONROOMS",
+   "10-across": "NEED",
+   "11-across": "OPALS",
+   "11-down": "ORDERED",
+   "12-down": "ACCOSTS",
+   "13-down": "SPANKED",
+   "14-across": "KARA",
+   "15-across": "PRECEPT",
+   "15-down": "POPES",
+   "16-down": "TEENS",
+   "17-across": "PEAPOD",
+   "18-across": "AERATE",
+   "20-across": "SUPPER",
+   "20-down": "STORIED",
+   "21-across": "KNOUTS",
+   "22-down": "SLAVERY",
+   "23-across": "SETTLES",
+   "24-down": "TOPHET",
+   "25-down": "LEONID",
+   "27-across": "DOSED",
+   "29-down": "BRIE",
+   "30-down": "LESS",
+   "31-across": "INTERCHANGEABLE",
+   "32-across": "DISSENT",
+   "33-across": "DESTROY"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "ROCKETAPPARATUS",
+    "sure": 96,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "OYEZ",
+    "sure": 72,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "LORD",
+    "sure": 93,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "PERONNE",
+    "sure": 96,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "OURS",
+    "sure": 90,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "DUMA",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,7 +101,30 @@
    "clue": {
     "text": "Execute or discharge, as you prefer."
    },
-   "solution": "PERFORM"
+   "solution": "PERFORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Execute",
+      "at": 0,
+      "meaning": "to carry out, as one executes a plan or a piece of music"
+     },
+     {
+      "text": "discharge, as you prefer",
+      "at": 11,
+      "meaning": "to fulfil, as one discharges a duty; the last words just offer the choice between the two verbs"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Execute or discharge' sounds like a choice between killing a prisoner and freeing one, but both verbs have the gentler sense of carrying something out.",
+     "definitionFit": "To carry out a task is to execute it, and fulfilling a duty is discharging it; both senses are to perform."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Execute"
+    }
+   }
   },
   {
    "number": 1,
@@ -42,7 +137,43 @@
    "clue": {
     "text": "This kind of wine sounds like a little drink for father."
    },
-   "solution": "PARSNIP"
+   "solution": "PARSNIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This kind of wine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "PARSNIP",
+     "indicators": [
+      {
+       "text": "sounds like",
+       "at": 18,
+       "note": "what follows is to be taken by ear, not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a little drink for father",
+       "at": 30,
+       "gives": "PASNIP",
+       "note": "a small drink is a nip, and one belonging to father is Pa's"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dad is being poured a small glass of something.",
+     "walkthrough": "'sounds like' gives 'Pa's nip', which matches in British speech, where the R is silent. Country people make wine from this root.",
+     "definitionFit": "The sweet root vegetable is a traditional base for homemade country wine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 2,
@@ -54,6 +185,34 @@
    "length": 15,
    "clue": {
     "text": "First aid at the sea side (two words)."
+   },
+   "solution": "ROCKETAPPARATUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "First aid at the sea side",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "First aid at the sea side",
+       "at": 0,
+       "note": "not bandages for bathers: the first help sent from the shore to a wrecked ship is a line shot across to it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'First aid' suggests bandages on the beach, but this is coastguards' gear for firing a lifeline to a ship in distress.",
+     "definitionFit": "Coastguards used rocket-fired lines to rescue people from wrecks near the shore."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "aid"
+    }
    }
   },
   {
@@ -66,6 +225,33 @@
    "length": 4,
    "clue": {
     "text": "Call to attention generally voiced thrice."
+   },
+   "solution": "OYEZ",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Call to attention generally voiced thrice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Call to attention generally voiced thrice",
+       "at": 0,
+       "note": "the town crier's or court usher's shout for silence, given three times"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Call to attention' hints at a drill sergeant, but this is the cry of a town crier or court officer.",
+     "definitionFit": "Town criers shout it three times, from the Old French for 'hear ye'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "attention"
+    }
    }
   },
   {
@@ -79,7 +265,32 @@
    "clue": {
     "text": "Part of a Doric frieze."
    },
-   "solution": "METOPE"
+   "solution": "METOPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of a Doric frieze",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Part of a Doric frieze",
+       "at": 0,
+       "note": "a plain definition: the square panel between two grooved blocks on a Greek temple"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight definition with no wordplay, from Greek architecture.",
+     "definitionFit": "It is the square panel, often carved, between the triglyphs on a Greek temple."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -92,7 +303,49 @@
    "clue": {
     "text": "There's a good scent when pussy is after the perch."
    },
-   "solution": "POLECAT"
+   "solution": "POLECAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There's a good scent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is after",
+       "at": 32,
+       "note": "something that is after another follows it, so this fixes the order of the parts"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the perch",
+       "at": 41,
+       "gives": "POLE",
+       "note": "a perch is a rod, and both words name the same old measure of five and a half yards"
+      },
+      {
+       "words": "pussy",
+       "at": 26,
+       "gives": "CAT",
+       "note": "pussy is a pet name for a cat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cat stalks a fish, or a bird's roost, guided by its pleasant smell.",
+     "walkthrough": "'Good' is ironic: the scent is strong rather than pleasant. 'is after' reads as hunting, but only says which part comes second.",
+     "definitionFit": "This weasel-like animal is notorious for its stink, so a 'good' scent here means a powerful one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "good"
+    }
+   }
   },
   {
    "number": 5,
@@ -105,7 +358,34 @@
    "clue": {
     "text": "He keeps his hair on with only partial success."
    },
-   "solution": "POODLE"
+   "solution": "POODLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He keeps his hair on with only partial success",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He keeps his hair on with only partial success",
+       "at": 0,
+       "note": "'keep your hair on' is British for 'stay calm', but here the hair is real and some of it is clipped away"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Keep your hair on' is British slang for staying calm. Here it is literal: an animal whose coat is clipped in patches.",
+     "definitionFit": "This dog is traditionally shaved in patches, so it keeps only some of its coat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hair"
+    }
+   }
   },
   {
    "number": 6,
@@ -117,6 +397,34 @@
    "length": 4,
    "clue": {
     "text": "He may spend all his time in waiting."
+   },
+   "solution": "LORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He may spend all his time in waiting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He may spend all his time in waiting",
+       "at": 0,
+       "note": "'in waiting' means attending the sovereign at court, not idling or serving tables"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It suggests a waiter or someone idling, but 'in waiting' is the British court term for attending the monarch.",
+     "definitionFit": "A nobleman attending the British monarch has the title Lord in Waiting."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "waiting"
+    }
    }
   },
   {
@@ -130,7 +438,32 @@
    "clue": {
     "text": "Self-possessed (four words)."
    },
-   "solution": "COOLASACUCUMBER"
+   "solution": "COOLASACUCUMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Self-possessed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Self-possessed",
+       "at": 0,
+       "note": "a plain definition: calm and in command of oneself, put as a familiar comparison"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight definition with no wordplay; the answer is a stock simile.",
+     "definitionFit": "The simile describes someone perfectly calm and composed."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -143,7 +476,34 @@
    "clue": {
     "text": "You must make up your will to be this."
    },
-   "solution": "TESTATE"
+   "solution": "TESTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You must make up your will to be this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You must make up your will to be this",
+       "at": 0,
+       "note": "it echoes 'make up your mind', but the will is the legal document"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like summoning determination, by way of 'make up your mind'; the will is the one a lawyer draws up.",
+     "definitionFit": "It describes a person who has left a valid legal document disposing of property."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "will"
+    }
+   }
   },
   {
    "number": 9,
@@ -156,7 +516,40 @@
    "clue": {
     "text": "\"Race or roost in me \"suggests their double purpose (two words)."
    },
-   "solution": "RECREATIONROOMS"
+   "solution": "RECREATIONROOMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "their double purpose",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "suggests",
+       "at": 22,
+       "note": "the quoted words only hint at what is wanted, so their letters must be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Race or roost in me",
+       "at": 1
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone speaks of being torn between dashing about and settling down to rest.",
+     "walkthrough": "The quoted words also describe the use: you can race about at games or roost quietly there. 'suggests' signals the anagram.",
+     "definitionFit": "Places set aside for leisure serve both for lively games and for rest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "suggests"
+    }
+   }
   },
   {
    "number": 10,
@@ -169,7 +562,34 @@
    "clue": {
     "text": "You will certainly have it if you want."
    },
-   "solution": "NEED"
+   "solution": "NEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You will certainly have it if you want",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You will certainly have it if you want",
+       "at": 0,
+       "note": "'want' here means to lack something, not to wish for it: whoever lacks is sure to have this"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a promise that wishes come true. Read 'want' as 'be without' and the promise turns round.",
+     "definitionFit": "Anyone who wants, in the sense of lacking necessities, is by that fact in a state of need."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "want"
+    }
+   }
   },
   {
    "number": 11,
@@ -182,7 +602,42 @@
    "clue": {
     "text": "Stones concealing a county."
    },
-   "solution": "OPALS"
+   "solution": "OPALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stones",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "concealing",
+       "at": 7,
+       "note": "what is concealed is disguised, so its letters are out of their usual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a county",
+       "at": 18,
+       "gives": "SALOP",
+       "note": "Salop is another name for Shropshire, an English county"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A whole shire lies buried beneath rocks.",
+     "walkthrough": "'concealing' suggests a hidden word, but the county is not printed: you must think of Salop, the short name for Shropshire in England, and rearrange it.",
+     "definitionFit": "These milky, iridescent gems are precious stones."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "concealing"
+    }
+   }
   },
   {
    "number": 11,
@@ -195,7 +650,34 @@
    "clue": {
     "text": "Arms when this, are by the side."
    },
-   "solution": "ORDERED"
+   "solution": "ORDERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arms when this, are by the side",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Arms when this, are by the side",
+       "at": 0,
+       "note": "the arms are rifles, and the missing word is the drill command that brings them down to the soldier's side"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Arms' look like limbs but are weapons: at the drill command 'Order arms' a soldier holds the rifle upright at the right side.",
+     "definitionFit": "After the drill command 'Order arms', rifles stand upright beside the soldier."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Arms"
+    }
+   }
   },
   {
    "number": 12,
@@ -208,7 +690,33 @@
    "clue": {
     "text": "Addresses involving some legal expense."
    },
-   "solution": "ACCOSTS"
+   "solution": "ACCOSTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Addresses involving some legal expense",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Addresses involving some legal expense",
+       "at": 0,
+       "note": "'Addresses' is a verb, speaks to; 'involving' says that a lawyer's word for expenses makes up the end of it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Addresses' looks like a noun but means speaks to. 'involving' points to COSTS, the expenses of a lawsuit, inside the word; the opening AC is not clued.",
+     "definitionFit": "To go up and speak to a stranger is to address them, and the word contains a lawsuit's costs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Addresses"
+    }
+   }
   },
   {
    "number": 13,
@@ -221,7 +729,34 @@
    "clue": {
     "text": "This was done with an open hand: the recipient might say even too-liberal."
    },
-   "solution": "SPANKED"
+   "solution": "SPANKED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This was done with an open hand: the recipient might say even too-liberal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This was done with an open hand: the recipient might say even too-liberal",
+       "at": 0,
+       "note": "'open hand' suggests generosity, but here the palm is open to strike a naughty child"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'open hand', 'recipient' and 'liberal' all suggest a generous gift; the gift is a smacking.",
+     "definitionFit": "A child smacked with the flat palm receives it from an open hand, perhaps too freely."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "open"
+    }
+   }
   },
   {
    "number": 14,
@@ -234,7 +769,32 @@
    "clue": {
     "text": "A northern sea."
    },
-   "solution": "KARA"
+   "solution": "KARA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A northern sea",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A northern sea",
+       "at": 0,
+       "note": "a plain description: an arm of the Arctic Ocean off Siberia, east of Novaya Zemlya"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight definition with no wordplay; not the North Sea, but one in the Russian Arctic.",
+     "definitionFit": "The Kara Sea is part of the Arctic Ocean, north of Siberia."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -247,7 +807,34 @@
    "clue": {
     "text": "Pay this early, to set a good example."
    },
-   "solution": "PRECEPT"
+   "solution": "PRECEPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pay this early, to set a good example",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pay this early, to set a good example",
+       "at": 0,
+       "note": "the thing paid is an official demand for rates (a British local tax); the same word is the rule of conduct that proverbs contrast with example"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The proverb says example is better than this. The word is also an order to pay local rates, the British property tax, so prompt payment gives both.",
+     "definitionFit": "A rates demand is called a precept, and so is a moral rule, the proverbial companion of example."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Pay"
+    }
+   }
   },
   {
    "number": 15,
@@ -260,7 +847,33 @@
    "clue": {
     "text": "If Orthodox they are merely parish priests."
    },
-   "solution": "POPES"
+   "solution": "POPES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If Orthodox they are merely parish priests",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If Orthodox they are merely parish priests",
+       "at": 0,
+       "note": "the capital matters: in the Eastern Church a title that is supreme in Rome belongs to the local clergy"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'merely' contrasts with Rome, where the same title belongs to the head of the Church.",
+     "definitionFit": "In the Eastern Church an ordinary local clergyman bears the title given in Rome to the pontiff."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Orthodox"
+    }
+   }
   },
   {
    "number": 16,
@@ -273,7 +886,33 @@
    "clue": {
     "text": "The first of them is unlucky."
    },
-   "solution": "TEENS"
+   "solution": "TEENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The first of them is unlucky",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The first of them is unlucky",
+       "at": 0,
+       "note": "a run of numbers or years of age, starting with the one superstitious people avoid"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The unlucky thing is a number, thirteen, which begins a run of seven.",
+     "definitionFit": "The run of numbers begins with thirteen, the proverbially unlucky one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "first"
+    }
+   }
   },
   {
    "number": 17,
@@ -286,7 +925,32 @@
    "clue": {
     "text": "Opening this is proverbially easy."
    },
-   "solution": "PEAPOD"
+   "solution": "PEAPOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opening this is proverbially easy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Opening this is proverbially easy",
+       "at": 0,
+       "note": "think of the British saying for a simple job, 'as easy as shelling' a certain vegetable"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "British speakers call a simple task 'as easy as shelling peas'; what you open to do it is wanted.",
+     "definitionFit": "Shelling peas is a byword for a simple job, and the shell you split is the pod."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -299,7 +963,33 @@
    "clue": {
     "text": "Make sparkling."
    },
-   "solution": "AERATE"
+   "solution": "AERATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make sparkling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Make sparkling",
+       "at": 0,
+       "note": "sparkling as a fizzy drink is, with bubbles of gas, rather than glittering"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition; the only trap is taking 'sparkling' as glittering rather than fizzy.",
+     "definitionFit": "Putting gas bubbles into a drink makes it fizzy, or sparkling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sparkling"
+    }
+   }
   },
   {
    "number": 19,
@@ -311,6 +1001,33 @@
    "length": 7,
    "clue": {
     "text": "Town in the war zone."
+   },
+   "solution": "PERONNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Town in the war zone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Town in the war zone",
+       "at": 0,
+       "note": "in 1930 'the war' was the First World War, and the zone is the Western Front in France"
+      }
+     ]
+    },
+    "spelling": "PÉRONNE",
+    "explanation": {
+     "walkthrough": "A straight definition from 1930, when 'the war' meant 1914-18: the town is on the Somme in northern France.",
+     "definitionFit": "Péronne, on the Somme, was fought over and wrecked in the First World War."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -324,7 +1041,34 @@
    "clue": {
     "text": "Sung for by Thomas Tucker in his youth."
    },
-   "solution": "SUPPER"
+   "solution": "SUPPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sung for by Thomas Tucker in his youth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sung for by Thomas Tucker in his youth",
+       "at": 0,
+       "note": "a solemn version of the nursery rhyme about Little Tommy Tucker, who sang to earn a meal"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The formal 'Thomas' and 'in his youth' disguise the nursery-rhyme boy Little Tommy Tucker.",
+     "definitionFit": "The nursery rhyme runs 'Little Tommy Tucker sings for his supper', an evening meal."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Thomas"
+    }
+   }
   },
   {
    "number": 20,
@@ -337,7 +1081,32 @@
    "clue": {
     "text": "These windows cast a dim religious light."
    },
-   "solution": "STORIED"
+   "solution": "STORIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These windows cast a dim religious light",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "These windows cast a dim religious light",
+       "at": 0,
+       "note": "a quotation from Milton's Il Penseroso, where an adjective describes the stained glass"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Milton's Il Penseroso has 'storied windows richly dight, Casting a dim religious light'; the adjective is wanted.",
+     "definitionFit": "Milton used this adjective for church windows whose stained glass pictures sacred tales."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -350,7 +1119,51 @@
    "clue": {
     "text": "Whips which will tie you up in knots."
    },
-   "solution": "KNOUTS"
+   "solution": "KNOUTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whips",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "which will tie",
+       "at": 6,
+       "note": "to tie a thing is to bind it round, so one part wraps about another"
+      },
+      {
+       "text": "up in",
+       "at": 25,
+       "note": "being up in something puts it inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "knots",
+       "at": 31
+      },
+      {
+       "words": "you",
+       "at": 21,
+       "gives": "U",
+       "note": "U is how 'you' sounds and is often written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lashes coil around their victim in a hopeless tangle.",
+     "walkthrough": "'tie you up in knots' is literal: 'which will tie' and 'up in' put U within the printed word.",
+     "definitionFit": "These were heavy Russian scourges used for flogging."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "knots"
+    }
+   }
   },
   {
    "number": 22,
@@ -363,7 +1176,33 @@
    "clue": {
     "text": "A wash in the middle of drudgery which is forbidden by British law."
    },
-   "solution": "SLAVERY"
+   "solution": "SLAVERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A wash in the middle of drudgery which is forbidden by British law",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A wash in the middle of drudgery which is forbidden by British law",
+       "at": 0,
+       "note": "the drudgery is forced labour, outlawed in the British Empire in 1833, and a word for wash stands in the middle of its letters"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The middle holds LAVE, to wash; the letters round it are clued only by the 'drudgery' itself, abolished across the British Empire in 1833.",
+     "definitionFit": "Forced labour by owned people is drudgery, and Parliament abolished it in 1833."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wash"
+    }
+   }
   },
   {
    "number": 23,
@@ -376,7 +1215,29 @@
    "clue": {
     "text": "One pays for these seats, it seems."
    },
-   "solution": "SETTLES"
+   "solution": "SETTLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One pays",
+      "at": 0,
+      "meaning": "one clears a bill or debt"
+     },
+     {
+      "text": "these seats, it seems",
+      "at": 13,
+      "meaning": "long wooden benches with high backs"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The surface is about buying theatre seats. It breaks after 'pays': first a verb for clearing a bill, then a kind of bench.",
+     "definitionFit": "Someone who pays a bill settles it, and high-backed wooden benches are settles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "seats"
+    }
+   }
   },
   {
    "number": 24,
@@ -389,7 +1250,34 @@
    "clue": {
     "text": "One of the nether lands."
    },
-   "solution": "TOPHET"
+   "solution": "TOPHET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the nether lands",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of the nether lands",
+       "at": 0,
+       "note": "mind the gap between the last two words: lands below, the underworld, not Holland"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It looks like the Netherlands, but 'nether' means lower: this is a biblical name for hell.",
+     "definitionFit": "It is a biblical place of burning near Jerusalem, used as a name for hell, the region below."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "nether"
+    }
+   }
   },
   {
    "number": 25,
@@ -402,7 +1290,32 @@
    "clue": {
     "text": "A shooting star"
    },
-   "solution": "LEONID"
+   "solution": "LEONID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A shooting star",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A shooting star",
+       "at": 0,
+       "note": "a meteor, in particular one of a shower seen each November"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight definition: one of the November meteors that seem to come from the constellation Leo.",
+     "definitionFit": "It is a meteor of the November shower that appears to radiate from Leo."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -414,6 +1327,32 @@
    "length": 4,
    "clue": {
     "text": "A man's description of his regiment"
+   },
+   "solution": "OURS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A man's description of his regiment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A man's description of his regiment",
+       "at": 0,
+       "note": "British officers spoke of a brother officer as 'Smith of' followed by this possessive, meaning the regiment they share"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Old British army talk: an officer said 'Jones of ours' for a man in the speaker's own regiment.",
+     "definitionFit": "Army officers spoke of their own unit possessively, as in 'Captain Jones of ours'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -427,7 +1366,33 @@
    "clue": {
     "text": "The fate of the patient is to be this."
    },
-   "solution": "DOSED"
+   "solution": "DOSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The fate of the patient is to be this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The fate of the patient is to be this",
+       "at": 0,
+       "note": "'fate' sounds grave, but it is only what a doctor does with a bottle and spoon"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'fate' hints at dying or being cured, but the patient merely has to take the medicine.",
+     "definitionFit": "Sick people are regularly given measured amounts of medicine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fate"
+    }
+   }
   },
   {
    "number": 28,
@@ -439,6 +1404,32 @@
    "length": 4,
    "clue": {
     "text": "Russian Parliament."
+   },
+   "solution": "DUMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Russian Parliament",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Russian Parliament",
+       "at": 0,
+       "note": "a plain definition: the elected assembly first granted by the Tsar in 1905-6"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight definition with no wordplay.",
+     "definitionFit": "Duma is the name of the elected legislature in Moscow, and of its Tsarist forerunner."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -452,7 +1443,32 @@
    "clue": {
     "text": "Cheese."
    },
-   "solution": "BRIE"
+   "solution": "BRIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cheese",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cheese",
+       "at": 0,
+       "note": "a plain definition by category: a soft white-rinded French one"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight definition with no wordplay.",
+     "definitionFit": "It is a soft, white-rinded variety from the region of France that gives it its name."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
@@ -465,7 +1481,33 @@
    "clue": {
     "text": "Description of James."
    },
-   "solution": "LESS"
+   "solution": "LESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Description of James",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Description of James",
+       "at": 0,
+       "note": "two apostles were called James, and one is told apart from 'the Great' by this word after 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The James is a saint: one of the two apostles of that name is known as James the Less.",
+     "definitionFit": "One of the apostles is traditionally known as Saint James the Less, to distinguish him from James the Great."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "James"
+    }
+   }
   },
   {
    "number": 31,
@@ -478,7 +1520,32 @@
    "clue": {
     "text": "Her age can't be nil (Anag.)."
    },
-   "solution": "INTERCHANGEABLE"
+   "solution": "INTERCHANGEABLE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Anag.",
+       "at": 22,
+       "note": "short for anagram: the letters are to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Her age can't be nil",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A bare anagram with no definition; 'Anag.' is the printed instruction."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 32,
@@ -491,7 +1558,33 @@
    "clue": {
     "text": "Paradoxically it unites the Free Churches."
    },
-   "solution": "DISSENT"
+   "solution": "DISSENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Paradoxically it unites the Free Churches",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Paradoxically it unites the Free Churches",
+       "at": 0,
+       "note": "the Free Churches are English Protestant bodies outside the Church of England; what they share is a disagreement"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Free Churches (Methodists, Baptists and others outside the Church of England) are bound together by disagreeing with the established one: hence the paradox.",
+     "definitionFit": "Nonconformist churches have in common their refusal to agree with the established Church."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "unites"
+    }
+   }
   },
   {
    "number": 33,
@@ -504,7 +1597,32 @@
    "clue": {
     "text": "Dry toes (Anag.)."
    },
-   "solution": "DESTROY"
+   "solution": "DESTROY",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Anag.",
+       "at": 10,
+       "note": "short for anagram: the letters are to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dry toes",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A bare anagram with no definition; 'Anag.' is the printed instruction."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
