@@ -15,8 +15,91 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "28 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "PUTASOCKINIT",
+    "sure": 98,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "CORER",
+    "sure": 98,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "INCISOR",
+    "sure": 98,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "BEACHCOMBERS",
+    "sure": 96,
+    "flag": false
+   },
+   "8-across": {
+    "answer": "ENTRAIN",
+    "sure": 97,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "RECLAIM",
+    "sure": 98,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "CATCHUP",
+    "sure": 98,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "CAPER",
+    "sure": 88,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "MANOFIRON",
+    "sure": 96,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "NEPOTIC",
+    "sure": 96,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "MACAW",
+    "sure": 97,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "EXPOSED",
+    "sure": 97,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "DUTCH",
+    "sure": 97,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "STIPPLE",
+    "sure": 88,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "SCOTCHBONNET",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -47,6 +130,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PUTASOCKINIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plea for quiet",
+      "at": 0,
+      "meaning": "a blunt British way of telling someone to stop talking"
+     },
+     {
+      "text": "advice on what to do with an over large shoe",
+      "at": 15,
+      "meaning": "the literal reading: pad out roomy footwear with an item of hosiery"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The idiom for 'be quiet' is taken literally: a shoe that is too big can be padded to fit.",
+     "definitionFit": "The idiom tells a noisy person to shut up; taken literally, stuffing hosiery into roomy footwear makes it fit."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "advice"
+    }
    }
   },
   {
@@ -70,6 +177,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PUTITUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Provide the money to construct a building",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "by return too",
+       "at": 44,
+       "note": "by return means coming back, so the letters read the same in that direction as well"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Provide the money to construct a building",
+       "at": 0,
+       "gives": "PUTITUP",
+       "note": "these definition words give the whole answer, and the answer is itself the palindrome: it reads the same from either end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone funds a new building and is asked to send the cash by return of post.",
+     "walkthrough": "'by return too' says the whole answer is a palindrome. The definition suits it twice: one puts up money, and one puts up a building.",
+     "definitionFit": "Money offered and a building erected are both said to be put up, with 'it' standing for either."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
    }
   },
   {
@@ -83,6 +226,56 @@
    "clue": {
     "text": "Inter a revolutionary pedagogue?",
     "enumeration": "7"
+   },
+   "solution": "TEACHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pedagogue",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "the start of a longer word is split off to say that one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ter",
+       "at": 2,
+       "note": "taken as written, the rest of the split word"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 6
+        },
+        {
+         "words": "revolutionary",
+         "at": 8,
+         "gives": "CHE",
+         "note": "Che Guevara was a revolutionary"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone suggests burying a schoolmaster with radical politics.",
+     "walkthrough": "Split 'Inter' into 'In ter': A and CHE go inside TER. 'revolutionary' looks like an anagram signal, but it is Guevara.",
+     "definitionFit": "Pedagogue is a formal word for someone who instructs pupils."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Inter"
+    }
    }
   },
   {
@@ -96,6 +289,58 @@
    "clue": {
     "text": "Dippers rudely interrupted by an altogether different kind of bird",
     "enumeration": "9"
+   },
+   "solution": "SANDPIPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "altogether different kind of bird",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "interrupted by",
+       "at": 15,
+       "note": "something interrupted is broken into, so another piece goes inside it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rudely",
+         "at": 8,
+         "note": "rudely means roughly, so the letters are knocked about into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dippers",
+         "at": 0,
+         "note": "taken as written, all seven letters"
+        }
+       ]
+      },
+      {
+       "words": "an",
+       "at": 30,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group of river birds is disturbed by the arrival of another species.",
+     "walkthrough": "'rudely' makes SDPIPER, an anagram of DIPPERS, and 'interrupted by' puts AN inside it. 'Different' is because dippers are birds too.",
+     "definitionFit": "It is a long-billed wading bird of the shore, unrelated to the dipper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rudely"
+    }
    }
   },
   {
@@ -109,6 +354,35 @@
    "clue": {
     "text": "Disheartening piece of kitchen equipment",
     "enumeration": "5"
+   },
+   "solution": "CORER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disheartening piece of kitchen equipment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Disheartening piece of kitchen equipment",
+       "at": 0,
+       "note": "disheartening is literal here: the tool takes the middle out of an apple"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some kitchen gadget leaves the cook thoroughly discouraged.",
+     "walkthrough": "'Disheartening' is literal: it removes the heart of a fruit.",
+     "definitionFit": "The tool cuts out the central, pip-bearing part of an apple or pear."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Disheartening"
+    }
    }
   },
   {
@@ -122,6 +396,35 @@
    "clue": {
     "text": "An ivory cutter",
     "enumeration": "7"
+   },
+   "solution": "INCISOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An ivory cutter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An ivory cutter",
+       "at": 0,
+       "note": "ivory is what the cutter is made of, as 'ivories' is slang for teeth; it does not carve tusks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A craftsman carves elephant tusks.",
+     "walkthrough": "The cutter does not cut ivory: it is made of it, the ivories being teeth.",
+     "definitionFit": "A front tooth made for biting cuts food, and teeth are known as ivories."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ivory"
+    }
    }
   },
   {
@@ -135,6 +438,60 @@
    "clue": {
     "text": "Rita lost her head and left Scotsman for a Latin",
     "enumeration": "7"
+   },
+   "solution": "ITALIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Latin",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "lost her head",
+         "at": 5,
+         "note": "to lose one's head is literal here: the first letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Rita",
+         "at": 0,
+         "note": "taken as written, before anything is lost"
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      },
+      {
+       "words": "left",
+       "at": 23,
+       "gives": "L"
+      },
+      {
+       "words": "Scotsman",
+       "at": 28,
+       "gives": "IAN",
+       "note": "Ian is a typically Scottish man's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rita acts rashly, dumping a Scottish boyfriend for a Mediterranean lover.",
+     "walkthrough": "'lost her head' takes the R off RITA to leave ITA. 'left' looks like the verb for dumping, but it is just L.",
+     "definitionFit": "A Latin is a person from a Romance-speaking country, such as one from Rome."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -148,6 +505,30 @@
    "clue": {
     "text": "Stranded mermaids attending to their hair waves in a big way?",
     "enumeration": "12"
+   },
+   "solution": "BEACHCOMBERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stranded mermaids attending to their hair",
+      "at": 0,
+      "meaning": "strand is a word for shore, and mermaids are pictured tidying their tresses there"
+     },
+     {
+      "text": "waves in a big way",
+      "at": 42,
+      "meaning": "long rollers coming in from the ocean"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Stranded' means on the strand, or shore, where mermaids tidy their hair; 'waves' looks like part of the hairdressing but begins the second definition.",
+     "definitionFit": "Mermaids on the shore tidy their tresses there; the word also names long waves rolling in from the sea."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "waves"
+    }
    }
   },
   {
@@ -161,6 +542,35 @@
    "clue": {
     "text": "Get into a tracked vehicle",
     "enumeration": "7"
+   },
+   "solution": "ENTRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get into a tracked vehicle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Get into a tracked vehicle",
+       "at": 0,
+       "note": "the tracks are railway lines, so this is boarding at a station rather than climbing into a tank"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier climbs into a tank or other caterpillar-tracked machine.",
+     "walkthrough": "'Tracked vehicle' suggests a tank; the tracks are a railway's.",
+     "definitionFit": "The verb means to board a railway carriage, the opposite of alighting."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tracked"
+    }
    }
   },
   {
@@ -174,6 +584,29 @@
    "clue": {
     "text": "Put in a fresh demand to bring marshland into cultivation",
     "enumeration": "7"
+   },
+   "solution": "RECLAIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put in a fresh demand",
+      "at": 0,
+      "meaning": "make a request for something all over again"
+     },
+     {
+      "text": "bring marshland into cultivation",
+      "at": 25,
+      "meaning": "drain wet ground so that it can be farmed"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first sense reads the prefix literally, as asking again.",
+     "definitionFit": "To ask again as of right is the literal sense; draining wetland for farming is the agricultural one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "demand"
+    }
    }
   },
   {
@@ -193,6 +626,49 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MANUALWORKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a clerk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "who",
+       "at": 12,
+       "note": "joins the player to the thing played"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a hand organ",
+       "at": 25,
+       "gives": "MANUAL",
+       "note": "a manual is an organ keyboard, played by the hands"
+      },
+      {
+       "words": "operates",
+       "at": 16,
+       "gives": "WORKER",
+       "note": "one that operates something works it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A street musician cranking a barrel organ is clearly no office clerk.",
+     "walkthrough": "A 'hand organ' suggests a barrel organ, but a manual is an organ keyboard played by hand, as opposed to the pedals.",
+     "definitionFit": "Someone who labours with the hands is the opposite of a clerk at a desk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "organ"
+    }
    }
   },
   {
@@ -212,6 +688,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CATCHUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Recover lost ground",
+      "at": 0,
+      "meaning": "draw level again after falling behind"
+     },
+     {
+      "text": "after a successful fishing season",
+      "at": 20,
+      "meaning": "the fishermen's haul has risen compared with before"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half reads the phrase as a report on the fishing fleet: its haul has increased.",
+     "definitionFit": "Someone behind who draws level has regained the distance; after good fishing, the haul is higher."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ground"
+    }
    }
   },
   {
@@ -225,6 +725,41 @@
    "clue": {
     "text": "Medium of communication used in a USSR formation",
     "enumeration": "7"
+   },
+   "solution": "RUSSIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Medium of communication used",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "formation",
+       "at": 39,
+       "note": "a formation is an arrangement, so the letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in a USSR",
+       "at": 29,
+       "note": "taken as written, all seven letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Soviet military unit uses some channel for its messages.",
+     "walkthrough": "'formation' is the anagram signal for IN A USSR, and the result was the main language of the USSR itself.",
+     "definitionFit": "A language is a means of communicating, and this is the one spoken in Moscow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "formation"
+    }
    }
   },
   {
@@ -238,6 +773,30 @@
    "clue": {
     "text": "A South African dance?",
     "enumeration": "5"
+   },
+   "solution": "CAPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A South African",
+      "at": 0,
+      "meaning": "whimsically, a person from the Cape, with an ending as in 'Londoner'"
+     },
+     {
+      "text": "dance",
+      "at": 16,
+      "meaning": "skip or leap about in a playful way"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The question mark admits that the first sense is an invented word, for someone living in the Cape.",
+     "definitionFit": "An inhabitant of the Cape could whimsically be called this; as a verb it means to frolic or leap."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dance"
+    }
    }
   },
   {
@@ -251,6 +810,76 @@
    "clue": {
     "text": "Post Office engineers held back by a craze partly German, partly Polish",
     "enumeration": "9"
+   },
+   "solution": "POMERANIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "partly German, partly Polish",
+      "at": 43,
+      "note": "these words describe a region divided between two countries, leaving the noun unsaid"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Post Office",
+       "at": 0,
+       "gives": "PO"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "held",
+         "at": 22,
+         "note": "something held is gripped on both sides, so one piece goes within another"
+        },
+        {
+         "text": "by",
+         "at": 32,
+         "note": "by completes the holding phrase, introducing the piece that goes round the outside"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a craze",
+         "at": 35,
+         "gives": "MANIA",
+         "note": "a mania is a craze"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "back",
+           "at": 27,
+           "note": "back means going the other way, so a piece is read from right to left"
+          }
+         ],
+         "parts": [
+          {
+           "words": "engineers",
+           "at": 12,
+           "gives": "RE",
+           "note": "RE is the Royal Engineers, a British army corps"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A half-German, half-Polish fad is holding up the Post Office's technicians.",
+     "walkthrough": "'Post Office engineers' reads as one group but splits in two. 'held back by' does two jobs: 'back' turns RE into ER, and 'held by' puts it inside MANIA.",
+     "definitionFit": "This Baltic coastal region is split by the border between Germany and Poland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "engineers"
+    }
    }
   },
   {
@@ -264,6 +893,41 @@
    "clue": {
     "text": "Show nothing but a declaration of political intent, may be",
     "enumeration": "9"
+   },
+   "solution": "MANIFESTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a declaration of political intent, may be",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Show",
+       "at": 0,
+       "gives": "MANIFEST",
+       "note": "to manifest is to show"
+      },
+      {
+       "words": "nothing but",
+       "at": 5,
+       "gives": "O",
+       "note": "nothing is zero, written O; 'but' only smooths the sentence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Be told to display only a statement of political aims.",
+     "walkthrough": "'nothing but' reads as 'only', yet 'nothing' is the letter O.",
+     "definitionFit": "A party publishes one before an election, stating what it means to do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
    }
   },
   {
@@ -287,6 +951,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MANOFIRON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A golfer",
+      "at": 0,
+      "meaning": "a player who uses a metal-headed club"
+     },
+     {
+      "text": "not to be deflected from his purpose",
+      "at": 9,
+      "meaning": "describing someone of unbending will"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The golf club gives the first sense and the metal's hardness gives the second.",
+     "definitionFit": "A golfer wields a club named after the metal; figuratively, the metal's hardness stands for unshakable will."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "golfer"
+    }
    }
   },
   {
@@ -300,6 +988,35 @@
    "clue": {
     "text": "Keen on securing relative advancement?",
     "enumeration": "7"
+   },
+   "solution": "NEPOTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Keen on securing relative advancement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Keen on securing relative advancement",
+       "at": 0,
+       "note": "relative is a member of the family here, who is to be given a good job"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ambitious person is eager to make a fair amount of progress.",
+     "walkthrough": "'relative' looks like an adjective, 'comparative', but the advancement is that of one's relatives.",
+     "definitionFit": "It describes favouring one's own family when handing out jobs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "relative"
+    }
    }
   },
   {
@@ -313,6 +1030,41 @@
    "clue": {
     "text": "Not slow to catch a warning light off the Irish coast",
     "enumeration": "7"
+   },
+   "solution": "FASTNET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a warning light off the Irish coast",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Not slow",
+       "at": 0,
+       "gives": "FAST",
+       "note": "fast is the opposite of slow"
+      },
+      {
+       "words": "to catch",
+       "at": 9,
+       "gives": "NET",
+       "note": "to net is to catch"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An alert sailor spots a warning beacon off Ireland.",
+     "walkthrough": "'catch' reads as 'notice' but is the fishing sense. The light is a famous lighthouse off County Cork.",
+     "definitionFit": "It is a rock with a lighthouse off County Cork, known from yacht racing and shipping forecasts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "catch"
+    }
    }
   },
   {
@@ -326,6 +1078,28 @@
    "clue": {
     "text": "Type of palm or bird that might be found in the tropics",
     "enumeration": "5"
+   },
+   "solution": "MACAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Type of palm",
+      "at": 0,
+      "meaning": "a South American tree whose name is also that of a bird"
+     },
+     {
+      "text": "bird that might be found in the tropics",
+      "at": 16,
+      "meaning": "a large, long-tailed, brightly coloured parrot"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The less familiar sense is the tree, a South American palm.",
+     "definitionFit": "It names both a South American palm tree and a large tropical parrot."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -339,6 +1113,59 @@
    "clue": {
     "text": "Brief reference fellows can ring in",
     "enumeration": "7"
+   },
+   "solution": "MENTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brief reference",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fellows",
+       "at": 16,
+       "gives": "MEN",
+       "note": "fellows are men"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 33,
+         "note": "in says that one piece is placed within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "can",
+         "at": 24,
+         "gives": "TIN",
+         "note": "a can is a tin"
+        },
+        {
+         "words": "ring",
+         "at": 28,
+         "gives": "O",
+         "note": "a ring is round, like the letter O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is a quick testimonial that chaps may give by telephone.",
+     "walkthrough": "'can ring in' reads as 'may telephone', but 'can' is a container and 'in' puts O inside TIN.",
+     "definitionFit": "A passing remark naming someone or something is a short reference to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "can"
+    }
    }
   },
   {
@@ -358,6 +1185,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "COALPIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mine",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "make it",
+       "at": 10,
+       "note": "to make something is to fashion it, so the letters are worked into a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I clap to",
+       "at": 0,
+       "note": "taken as written, all seven letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone claims ownership of a thing by applauding.",
+     "walkthrough": "'mine' looks like the possessive but is the colliery; 'make it' signals an anagram of I CLAP TO.",
+     "definitionFit": "A mine where fuel is dug from underground is a colliery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mine"
+    }
    }
   },
   {
@@ -371,6 +1233,29 @@
    "clue": {
     "text": "Revealed what the film was ultimately",
     "enumeration": "7"
+   },
+   "solution": "EXPOSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Revealed",
+      "at": 0,
+      "meaning": "laid bare or brought to light"
+     },
+     {
+      "text": "what the film was ultimately",
+      "at": 9,
+      "meaning": "the film is in a camera, and light has been let in on it"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The 'film' is the roll in a camera, not a movie: in the end, light is let in on it.",
+     "definitionFit": "A secret brought to light has been laid bare; photographic film has light let in on it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "film"
+    }
    }
   },
   {
@@ -384,6 +1269,35 @@
    "clue": {
     "text": "EEC flat dwellers?",
     "enumeration": "5"
+   },
+   "solution": "DUTCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "EEC flat dwellers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "EEC flat dwellers",
+       "at": 0,
+       "note": "flat describes the land, not an apartment: a low-lying member country of the Common Market"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Common Market officials live in apartments.",
+     "walkthrough": "The EEC was the European Economic Community, forerunner of the EU; its 'flat dwellers' live in a flat country.",
+     "definitionFit": "The people of the Netherlands, an EEC founder member, live in famously level country."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flat"
+    }
    }
   },
   {
@@ -397,6 +1311,41 @@
    "clue": {
     "text": "Dishevelled ruffian giving open-air entertainment",
     "enumeration": "7"
+   },
+   "solution": "FUNFAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "open-air entertainment",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Dishevelled",
+       "at": 0,
+       "note": "dishevelled means untidy or messed up, so the letters are put out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ruffian",
+       "at": 12,
+       "note": "taken as written, all seven letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scruffy lout puts on a show outdoors.",
+     "walkthrough": "'Dishevelled' signals an anagram of RUFFIAN.",
+     "definitionFit": "Rides, stalls and sideshows set up in a field are outdoor amusements."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dishevelled"
+    }
    }
   },
   {
@@ -410,6 +1359,57 @@
    "clue": {
     "text": "A metal inset that has a glossy finish",
     "enumeration": "7"
+   },
+   "solution": "SATINET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that has a glossy finish",
+      "at": 14,
+      "note": "these words describe a fabric, leaving the noun unsaid"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "the start of a longer word is split off to say that one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "set",
+       "at": 10,
+       "note": "taken as written, the rest of the split word"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "metal",
+         "at": 2,
+         "gives": "TIN",
+         "note": "tin is a metal"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shiny piece of metal is set into a surface as decoration.",
+     "walkthrough": "Split 'inset' into two words, 'in set': A and TIN go inside SET.",
+     "definitionFit": "This thin fabric imitates satin, so one side of it is shiny."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "inset"
+    }
    }
   },
   {
@@ -423,6 +1423,35 @@
    "clue": {
     "text": "Get covered with spots",
     "enumeration": "7"
+   },
+   "solution": "STIPPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get covered with spots",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Get covered with spots",
+       "at": 0,
+       "note": "not catching measles: an artist gets a surface covered, using dots of paint or ink"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is coming down with measles or acne.",
+     "walkthrough": "It sounds like catching an illness, but 'get covered' means cause a surface to be covered, as an artist does.",
+     "definitionFit": "To paint, draw or engrave in many small dots is to get a surface covered in them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spots"
+    }
    }
   },
   {
@@ -442,6 +1471,28 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SCOTCHBONNET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A Glengarry",
+      "at": 0,
+      "meaning": "a brimless cap worn by Highland regiments"
+     },
+     {
+      "text": "mushroom in a fairy ring",
+      "at": 12,
+      "meaning": "a small edible fungus that grows in circles on grass"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "A Glengarry is a Highlander's cap, named after a Scottish valley. A fairy ring is a circle of fungi in grass.",
+     "definitionFit": "A Glengarry is Highland headgear; the phrase is also a name for the fairy-ring fungus."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   }
  ]
