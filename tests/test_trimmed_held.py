@@ -49,6 +49,14 @@ check("a neighbour's line laid in", False, fa.fuller_reading(
     "China town.", "China town, to find bred in the.", {"17-down": "Not what one likes to find bred in the bone."}))
 check("a capitalised neighbour word laid in mid-clue", False, fa.fuller_reading(
     "In this way rob another kind of rubber", "In this way rob another kind Peel of rubber", {}))
+check("a stray token put before a capitalised first word", False, fa.fuller_reading(
+    "What organised labour did to bring English and Scots together", "Is What organised labour did to bring English and Scots together", {}))
+check("a stray token before a capitalised first word, upper case", False, fa.fuller_reading(
+    "Scheme having no chance, getting whistled around morning", "IS Scheme having no chance, getting whistled around morning", {}))
+check("two stray words put before a capitalised first word", False, fa.fuller_reading(
+    "Girl with a Christmas song in the East", "A year Girl with a Christmas song in the East", {}))
+check("a real word put before a capitalised first word", True, fa.fuller_reading(
+    "Victor loses his head", "Close to The Bull, Victor loses his head", {}))
 check("a stray figure", False, fa.fuller_reading("Take shelter here.", "Take shelter here. 2", {}))
 check("a notice row is the notice alone, for columns() to drop", [fa.NOTICE], [l[4] for l in fa.merge_rows(
     [(10, 30, 0, 100, "The nine hundred and tenth"), (12, 32, 120, 300, fa.NOTICE)])])
