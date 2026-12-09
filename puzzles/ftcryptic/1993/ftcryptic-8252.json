@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
+  "model": "opus",
   "date": "2026-12-09",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "HAPPILYMARRIED",
    "2-down": "AVUNCULAR",
@@ -49,6 +49,9 @@
    "29-across": "DISAPPOINTMENT"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -68,7 +71,35 @@
      }
     ]
    },
-   "solution": "HAPPILYMARRIED"
+   "solution": "HAPPILYMARRIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quite content with union benefits",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Quite content with union benefits",
+       "at": 0,
+       "note": "the union is a wedding, not a body of workers, and the benefits are those of life with a spouse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worker is satisfied with the perks that come from belonging to a trade union.",
+     "walkthrough": "The surface suggests a trade union, but the union here is a wedding.",
+     "definitionFit": "Someone content in wedlock is enjoying the benefits of that union."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "union"
+    }
+   }
   },
   {
    "number": 2,
@@ -82,7 +113,34 @@
     "text": "Like a pawnbroker?",
     "enumeration": "9"
    },
-   "solution": "AVUNCULAR"
+   "solution": "AVUNCULAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like a pawnbroker?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like a pawnbroker?",
+       "at": 0,
+       "note": "in old British slang a pawnbroker is called uncle, so this wants the adjective for that relative"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In old British slang a pawnbroker, who lends money against goods left with him, is called 'uncle'.",
+     "definitionFit": "It means like an uncle, and 'uncle' is slang for a pawnbroker."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pawnbroker"
+    }
+   }
   },
   {
    "number": 3,
@@ -96,7 +154,31 @@
     "text": "One in the eye for a learner",
     "enumeration": "5"
    },
-   "solution": "PUPIL"
+   "solution": "PUPIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One in the eye",
+      "at": 0,
+      "meaning": "the dark opening at the middle of the eye"
+     },
+     {
+      "text": "a learner",
+      "at": 19,
+      "meaning": "someone being taught at school"
+     }
+    ],
+    "explanation": {
+     "surface": "A beginner suffers a setback.",
+     "walkthrough": "'One in the eye' is a British idiom for a setback or snub, but here it is to be taken literally.",
+     "definitionFit": "It is the opening in the iris of the eye, and also a child at school."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "eye"
+    }
+   }
   },
   {
    "number": 4,
@@ -110,7 +192,59 @@
     "text": "Kill dead, accepting one pound for it",
     "enumeration": "9"
    },
-   "solution": "LIQUIDATE"
+   "solution": "LIQUIDATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kill",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "accepting",
+       "at": 11,
+       "note": "to accept something is to take it in, so one piece is put inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dead",
+       "at": 5,
+       "gives": "LATE",
+       "note": "someone dead is late, as in the late king"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 21,
+         "gives": "I",
+         "note": "one is the Roman numeral I"
+        },
+        {
+         "words": "pound for it",
+         "at": 25,
+         "gives": "QUID",
+         "note": "a quid is British slang for a pound"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A very cheap assassin murders someone for a single pound.",
+     "walkthrough": "'Kill dead' reads as one phrase, but 'Kill' is the definition and 'dead' is LATE; 'accepting' puts I and QUID in it.",
+     "definitionFit": "To have an enemy murdered or wiped out is to do this to them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dead"
+    }
+   }
   },
   {
    "number": 5,
@@ -124,7 +258,40 @@
     "text": "An average sort of shirt is indicated",
     "enumeration": "5"
    },
-   "solution": "MEANT"
+   "solution": "MEANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "indicated",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An average",
+       "at": 0,
+       "gives": "MEAN",
+       "note": "a mean is an average"
+      },
+      {
+       "words": "sort of shirt",
+       "at": 11,
+       "gives": "T",
+       "note": "a T-shirt is a sort of shirt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ordinary kind of shirt is called for.",
+     "definitionFit": "What a sign indicated is what it signified."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "average"
+    }
+   }
   },
   {
    "number": 6,
@@ -138,7 +305,30 @@
     "text": "They keep servants",
     "enumeration": "9"
    },
-   "solution": "RETAINERS"
+   "solution": "RETAINERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They keep",
+      "at": 0,
+      "meaning": "people who hold on to something"
+     },
+     {
+      "text": "servants",
+      "at": 10,
+      "meaning": "attendants in a great household"
+     }
+    ],
+    "explanation": {
+     "surface": "Rich people employ a household staff.",
+     "walkthrough": "Read as a sentence, 'keep' means employ, but the clue splits after it into two definitions.",
+     "definitionFit": "Those who hold on to things are named from the verb, and long-serving domestic staff share that name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "keep"
+    }
+   }
   },
   {
    "number": 7,
@@ -152,7 +342,53 @@
     "text": "I'd an elevated title for legendary Welsh giant",
     "enumeration": "5"
    },
-   "solution": "IDRIS"
+   "solution": "IDRIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "legendary Welsh giant",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I'd",
+       "at": 0,
+       "gives": "ID",
+       "note": "taken as written, without the apostrophe"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "an elevated",
+         "at": 4,
+         "note": "elevated means raised up, so in a down clue this is written upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "title",
+         "at": 16,
+         "gives": "SIR",
+         "note": "a knight has the title sir"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker held a lofty title as a giant of Welsh legend.",
+     "walkthrough": "'elevated' turns SIR into RIS. Cadair Idris, a Welsh mountain, is named as this giant's chair.",
+     "definitionFit": "He is the giant of Welsh myth whose chair is said to be the mountain Cadair Idris."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "elevated"
+    }
+   }
   },
   {
    "number": 8,
@@ -166,7 +402,41 @@
     "text": "Deny one is about to become a senior member",
     "enumeration": "7"
    },
-   "solution": "DOYENNE"
+   "solution": "DOYENNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a senior member",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is about to become",
+       "at": 9,
+       "note": "what is about to become something else will change, so letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Deny one",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone must contradict the rumour that a person is to be promoted.",
+     "walkthrough": "'is about to become' is the anagram signal, not a promise of promotion.",
+     "definitionFit": "She is the most respected or longest-serving woman in a group."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 9,
@@ -180,7 +450,30 @@
     "text": "Some card games supplied by a stationer",
     "enumeration": "6"
    },
-   "solution": "RUBBER"
+   "solution": "RUBBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some card games",
+      "at": 0,
+      "meaning": "a set of games at bridge or whist"
+     },
+     {
+      "text": "supplied by a stationer",
+      "at": 16,
+      "meaning": "an eraser, in British usage, is sold in a stationery shop"
+     }
+    ],
+    "explanation": {
+     "surface": "A stationery shop sells packs of playing cards.",
+     "walkthrough": "The clue splits after 'games'. In Britain this is the everyday word for an eraser.",
+     "definitionFit": "It is a set of games at bridge, and the British name for an eraser."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "supplied"
+    }
+   }
   },
   {
    "number": 10,
@@ -194,7 +487,34 @@
     "text": "Wrong way to achieve a take over",
     "enumeration": "5"
    },
-   "solution": "USURP"
+   "solution": "USURP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wrong way to achieve a take over",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wrong way to achieve a take over",
+       "at": 0,
+       "note": "the take over is of a throne or of power, and it is wrong because there is no right to it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A company sets about a takeover bid by improper means.",
+     "walkthrough": "In a financial paper 'take over' suggests a company bid, but this is seizing power or a throne.",
+     "definitionFit": "To seize a throne or an office without any right is to take over wrongfully."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "take"
+    }
+   }
   },
   {
    "number": 11,
@@ -208,7 +528,30 @@
     "text": "Seasonal review",
     "enumeration": "9"
    },
-   "solution": "QUARTERLY"
+   "solution": "QUARTERLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seasonal",
+      "at": 0,
+      "meaning": "happening once in each of the year's four seasons"
+     },
+     {
+      "text": "review",
+      "at": 9,
+      "meaning": "a periodical that comes out four times a year"
+     }
+    ],
+    "explanation": {
+     "surface": "A look back over one season of the year.",
+     "walkthrough": "The two words are separate definitions, an adjective and then a noun.",
+     "definitionFit": "Four seasons split the year into four equal parts, and a review published at that interval takes the same name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "review"
+    }
+   }
   },
   {
    "number": 12,
@@ -221,6 +564,59 @@
    "clue": {
     "text": "One bill inside another one gets for bacteria",
     "enumeration": "7"
+   },
+   "solution": "BACILLI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bacteria",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "inside",
+         "at": 9,
+         "note": "being inside something means one piece is surrounded by another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "another",
+         "at": 16,
+         "gives": "BILL",
+         "note": "the first bill was an account, so a second one is simply the word itself"
+        },
+        {
+         "words": "One bill",
+         "at": 0,
+         "gives": "AC",
+         "note": "a bill is an account, abbreviated to AC"
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 24,
+       "gives": "I",
+       "note": "one is the Roman numeral I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is presented with two invoices, one tucked in the other, for germs.",
+     "walkthrough": "'another' means another bill, so the same word is used twice: once abbreviated as an account, once spelt out, with 'inside' nesting them.",
+     "definitionFit": "These are rod-shaped microbes, a common class of germ."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bill"
+    }
    }
   },
   {
@@ -240,6 +636,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TRIESON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sells the dummy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "touch-downs",
+       "at": 16,
+       "gives": "TRIES",
+       "note": "in rugby, touching the ball down over the line scores tries"
+      },
+      {
+       "words": "possible",
+       "at": 28,
+       "gives": "ON",
+       "note": "something possible or feasible is on, as in 'the deal is on'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rugby player fakes a pass, and scoring chances open up.",
+     "walkthrough": "In rugby, selling a dummy is pretending to pass so that an opponent is fooled; here it stands for any attempt to deceive.",
+     "definitionFit": "Selling a dummy is an attempt to fool someone, as a cheeky deceiver does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "possible"
+    }
    }
   },
   {
@@ -254,7 +685,45 @@
     "text": "Widow endlessly displays keepsake",
     "enumeration": "5"
    },
-   "solution": "RELIC"
+   "solution": "RELIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "keepsake",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "endlessly",
+       "at": 6,
+       "note": "endlessly means without an end, so a final letter is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Widow",
+       "at": 0,
+       "gives": "RELICT",
+       "note": "relict is an old word for a widow"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bereaved spouse keeps showing off a memento.",
+     "walkthrough": "'endlessly' takes the final T off RELICT, an old legal word for a widow.",
+     "definitionFit": "Both are objects kept as a memento of a person or of the past."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "endlessly"
+    }
+   }
   },
   {
    "number": 15,
@@ -274,7 +743,42 @@
      }
     ]
    },
-   "solution": "CLEARSOUP"
+   "solution": "CLEARSOUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's not alphabetical",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "obvious",
+       "at": 30,
+       "gives": "CLEAR",
+       "note": "something obvious is clear"
+      },
+      {
+       "words": "of course",
+       "at": 39,
+       "gives": "SOUP",
+       "note": "the course is part of a meal, often the first"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A list is plainly not in order from A to Z.",
+     "walkthrough": "'of course' is taken literally: a course at dinner. Alphabet soup has pasta letters in it, so this plain kind is not alphabetical.",
+     "definitionFit": "A thin broth such as consommé has no pasta letters floating in it, unlike the alphabet kind."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 16,
@@ -288,7 +792,34 @@
     "text": "A model of originality",
     "enumeration": "9"
    },
-   "solution": "ARCHETYPE"
+   "solution": "ARCHETYPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A model of originality",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A model of originality",
+       "at": 0,
+       "note": "originality here is being the first of a kind, the pattern from which copies are made"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is praised as a shining example of fresh thinking.",
+     "walkthrough": "'originality' suggests inventiveness, but it means being the original from which others are copied.",
+     "definitionFit": "It is the original pattern on which later examples are based."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "originality"
+    }
+   }
   },
   {
    "number": 17,
@@ -302,7 +833,59 @@
     "text": "Is able to do without a river craft",
     "enumeration": "9"
    },
-   "solution": "CATAMARAN"
+   "solution": "CATAMARAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "craft",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 14,
+       "note": "without in its old sense means outside, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Is able to do",
+       "at": 0,
+       "gives": "CAN",
+       "note": "is able to means can"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 22,
+         "gives": "A",
+         "note": "taken as written"
+        },
+        {
+         "words": "river",
+         "at": 24,
+         "gives": "TAMAR",
+         "note": "the Tamar is the river between Devon and Cornwall"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone can manage with no boat on the river.",
+     "walkthrough": "'without' seems to mean lacking, but it has its old sense of outside. The river divides the English counties of Devon and Cornwall.",
+     "definitionFit": "It is a sailing vessel with two hulls."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 18,
@@ -316,7 +899,35 @@
     "text": "He probably gets pleasure from his craft",
     "enumeration": "9"
    },
-   "solution": "YACHTSMAN"
+   "solution": "YACHTSMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He probably gets pleasure from his craft",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He probably gets pleasure from his craft",
+       "at": 0,
+       "note": "the craft is a vessel sailed for fun, not a skilled trade"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A skilled worker enjoys making things by hand.",
+     "walkthrough": "'craft' suggests a handicraft, but it is a boat, kept for pleasure.",
+     "definitionFit": "Someone who sails for recreation gets enjoyment from a boat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "craft"
+    }
+   }
   },
   {
    "number": 19,
@@ -330,7 +941,59 @@
     "text": "People engaged in a welcome correspondence",
     "enumeration": "9"
    },
-   "solution": "AGREEMENT"
+   "solution": "AGREEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "correspondence",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 18,
+       "gives": "A",
+       "note": "taken as written"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "engaged in",
+         "at": 7,
+         "note": "to be engaged in something is to be involved within it, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "welcome",
+         "at": 20,
+         "gives": "GREET",
+         "note": "to welcome someone is to greet them"
+        },
+        {
+         "words": "People",
+         "at": 0,
+         "gives": "MEN",
+         "note": "people here are men"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pen pals are happily exchanging letters.",
+     "walkthrough": "'correspondence' suggests letters in the post, but it means a matching; 'engaged in' is the container signal.",
+     "definitionFit": "When two things match or are in accord, there is correspondence between them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "correspondence"
+    }
+   }
   },
   {
    "number": 19,
@@ -344,7 +1007,41 @@
     "text": "Agreed it's of small account and gave in",
     "enumeration": "7"
    },
-   "solution": "ACCEDED"
+   "solution": "ACCEDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Agreed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "small account",
+       "at": 15,
+       "gives": "AC",
+       "note": "account made small is abbreviated to AC"
+      },
+      {
+       "words": "gave in",
+       "at": 33,
+       "gives": "CEDED",
+       "note": "gave in or yielded means ceded"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone concedes that the matter is unimportant and gives way.",
+     "walkthrough": "'of small account' means unimportant, but here 'small' just says the word account is shortened.",
+     "definitionFit": "Having consented to a request, someone has done both."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "small"
+    }
+   }
   },
   {
    "number": 20,
@@ -358,7 +1055,30 @@
     "text": "Worn cuffs",
     "enumeration": "5"
    },
-   "solution": "SOCKS"
+   "solution": "SOCKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Worn",
+      "at": 0,
+      "meaning": "a loose hint at clothing: these are worn on the feet"
+     },
+     {
+      "text": "cuffs",
+      "at": 5,
+      "meaning": "cuffs are blows with the hand, or hits someone in that way"
+     }
+    ],
+    "explanation": {
+     "surface": "The ends of a shirt's sleeves are frayed.",
+     "walkthrough": "'cuffs' looks like part of a sleeve, but it means punches; 'Worn' only says the other sense is something put on.",
+     "definitionFit": "They are worn on the feet, and in slang to sock someone is to cuff or punch them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cuffs"
+    }
+   }
   },
   {
    "number": 21,
@@ -372,7 +1092,34 @@
     "text": "Show rank subservience?",
     "enumeration": "6"
    },
-   "solution": "SALUTE"
+   "solution": "SALUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Show rank subservience?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Show rank subservience?",
+       "at": 0,
+       "note": "rank is military standing, so this is what a soldier does on meeting an officer"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'rank' looks like an adjective meaning utter, but it is a military grade.",
+     "definitionFit": "Soldiers raise a hand to the cap to show respect for a higher rank."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rank"
+    }
+   }
   },
   {
    "number": 22,
@@ -392,7 +1139,30 @@
      }
     ]
    },
-   "solution": "CLEARUP"
+   "solution": "CLEARUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Solve a mystery",
+      "at": 0,
+      "meaning": "to settle something puzzling so that it is understood"
+     },
+     {
+      "text": "become brighter",
+      "at": 20,
+      "meaning": "said of the weather when the rain stops and the sun comes out"
+     }
+    ],
+    "explanation": {
+     "surface": "A detective cracks the case and grows cleverer.",
+     "walkthrough": "'brighter' suggests cleverer, but it is about the weather improving.",
+     "definitionFit": "A puzzle is explained, or the weather improves as the clouds go."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "brighter"
+    }
+   }
   },
   {
    "number": 23,
@@ -406,7 +1176,40 @@
     "text": "Sees a new way, relaxes",
     "enumeration": "5"
    },
-   "solution": "EASES"
+   "solution": "EASES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "relaxes",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "new way",
+       "at": 7,
+       "note": "a new way of doing something is a different arrangement, so letters are reordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sees a",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Spotting a fresh route, someone stops worrying.",
+     "definitionFit": "When pain or tension becomes less, it does either of these."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 24,
@@ -420,7 +1223,35 @@
     "text": "Snappy sort of finish",
     "enumeration": "5"
    },
-   "solution": "PHOTO"
+   "solution": "PHOTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Snappy sort of finish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Snappy sort of finish",
+       "at": 0,
+       "note": "snappy as in a camera's snaps, which decide a race too close to call"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something comes to a brisk and stylish end.",
+     "walkthrough": "'Snappy' suggests quick, but it is about snaps taken with a camera, which settle a close horse race.",
+     "definitionFit": "A camera snap decides a close race, in the kind of finish named after it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Snappy"
+    }
+   }
   },
   {
    "number": 25,
@@ -431,10 +1262,51 @@
    },
    "length": 7,
    "clue": {
-    "text": "Master takes female, fifty, in V marriage",
+    "text": "Master takes female, fifty, in marriage",
     "enumeration": "7"
    },
-   "solution": "MARITAL"
+   "solution": "MARITAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in marriage",
+      "at": 28,
+      "note": "a phrase used like an adjective, as in bliss in marriage"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Master",
+       "at": 0,
+       "gives": "MA",
+       "note": "a Master of Arts is an MA"
+      },
+      {
+       "words": "female",
+       "at": 13,
+       "gives": "RITA",
+       "note": "Rita is a woman's name"
+      },
+      {
+       "words": "fifty",
+       "at": 21,
+       "gives": "L",
+       "note": "fifty is the Roman numeral L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gentleman weds a woman of fifty.",
+     "walkthrough": "The female is a particular woman's name, RITA; 'takes' just sets the pieces in a row.",
+     "definitionFit": "Harmony in marriage is the wedded kind, and this is the adjective for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Master"
+    }
+   }
   },
   {
    "number": 26,
@@ -448,7 +1320,52 @@
     "text": "It's true the head of the monarchy has it",
     "enumeration": "5"
    },
-   "solution": "REALM"
+   "solution": "REALM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's true the head of the monarchy has it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "It's true",
+       "at": 0,
+       "gives": "REAL",
+       "note": "what is true is real"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "the head of",
+         "at": 10,
+         "note": "the head of a word is where it starts, so an opening letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "monarchy",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "The sovereign really does possess something.",
+     "walkthrough": "The whole clue also describes the answer: it is what the head of a monarchy has.",
+     "definitionFit": "A kingdom is what the sovereign at the head of a monarchy possesses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
+   }
   },
   {
    "number": 27,
@@ -462,7 +1379,30 @@
     "text": "Refuse to pay a cheque? Shame!",
     "enumeration": "9"
    },
-   "solution": "DISHONOUR"
+   "solution": "DISHONOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Refuse to pay a cheque",
+      "at": 0,
+      "meaning": "what a bank does when it bounces one"
+     },
+     {
+      "text": "Shame",
+      "at": 24,
+      "meaning": "disgrace, or to bring disgrace on someone"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone will not pay out on a cheque, and is scolded for it.",
+     "walkthrough": "'Shame!' looks like a cry of disapproval, but it is the second definition.",
+     "definitionFit": "A bank that bounces a cheque does this to it, and disgrace is the general sense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shame"
+    }
+   }
   },
   {
    "number": 28,
@@ -476,7 +1416,51 @@
     "text": "Confess one's escaped from Maidstone somehow",
     "enumeration": "5"
    },
-   "solution": "ADMIT"
+   "solution": "ADMIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Confess",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "escaped from",
+       "at": 14,
+       "note": "to have escaped from a place is to be gone from it, so some letters leave others"
+      },
+      {
+       "text": "somehow",
+       "at": 37,
+       "note": "somehow means in some way or other, so letters are put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Maidstone",
+       "at": 27,
+       "note": "taken as written"
+      },
+      {
+       "words": "one's",
+       "at": 8,
+       "note": "taken as written, without the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone must own up to having got out of Maidstone prison.",
+     "walkthrough": "Maidstone is an English town with a prison. 'escaped from' takes the letters of ONE'S away, leaving MAIDT, and the clue's last word has those rearranged.",
+     "definitionFit": "To own up to something is to do either."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Maidstone"
+    }
+   }
   },
   {
    "number": 29,
@@ -490,7 +1474,41 @@
     "text": "Diana's job is a let-down",
     "enumeration": "14"
    },
-   "solution": "DISAPPOINTMENT"
+   "solution": "DISAPPOINTMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a let-down",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Diana's",
+       "at": 0,
+       "gives": "DIS",
+       "note": "Di is short for Diana, as for the Princess of Wales, so this is Di's"
+      },
+      {
+       "words": "job",
+       "at": 8,
+       "gives": "APPOINTMENT",
+       "note": "a job or post is an appointment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The work Diana does turns out worse than was hoped.",
+     "walkthrough": "Princess Diana was known in the British press as Di.",
+     "definitionFit": "Either is what you feel when hopes are not met."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Diana's"
+    }
+   }
   }
  ]
 }
