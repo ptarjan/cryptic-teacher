@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-08",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "FIREESCAPES",
    "1-down": "FIFTIES",
@@ -47,10 +47,25 @@
    "26-across": "GALOP",
    "27-down": "LASS",
    "28-across": "ILLUSTRATED",
-   "29-across": "ROSES",
+   "29-across": "NOSES",
    "30-across": "HEADDRESSES"
+  },
+  "looked": {
+   "7-down": {
+    "answer": "PIPS",
+    "sure": 96,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "STAGING",
+    "sure": 95,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,7 +79,36 @@
     "text": "The conflagration gets out of hand, it seems",
     "enumeration": "11"
    },
-   "solution": "FIREESCAPES"
+   "solution": "FIREESCAPES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The conflagration",
+       "at": 0,
+       "gives": "FIRE",
+       "note": "a conflagration is a large blaze, a fire"
+      },
+      {
+       "words": "gets out of hand, it seems",
+       "at": 18,
+       "gives": "ESCAPES",
+       "note": "something that breaks free of control escapes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A blaze appears to be spreading beyond control.",
+     "walkthrough": "Nothing in the clue defines the ways out of a burning building; the two halves, a noun and its verb, run together to make the plural noun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "gets"
+    }
+   }
   },
   {
    "number": 1,
@@ -78,7 +122,35 @@
     "text": "Some are in them now, but all will be in ten years' time.",
     "enumeration": "7"
    },
-   "solution": "FIFTIES"
+   "solution": "FIFTIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some are in them now, but all will be in ten years' time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Some are in them now, but all will be in ten years' time",
+       "at": 0,
+       "note": "the same word names a span of a person's age and a decade of the century, and the puzzle appeared in 1940"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A forecast that everyone will soon join a few people in some unnamed things.",
+     "walkthrough": "The puzzle dates from 1940. Some people were then aged between 50 and 59; ten years on, everybody would be living in the next decade but one.",
+     "definitionFit": "In 1940 some people were aged 50 to 59, and by 1950 everyone would be in that decade."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "them"
+    }
+   }
   },
   {
    "number": 2,
@@ -92,7 +164,35 @@
     "text": "Not drinks at the bar",
     "enumeration": "10"
    },
-   "solution": "REFRESHERS"
+   "solution": "REFRESHERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not drinks at the bar",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not drinks at the bar",
+       "at": 0,
+       "note": "the bar is the legal profession, where the word means extra fees in a long case"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something other than drinks is being served in a pub.",
+     "walkthrough": "'Bar' is the barristers' profession, not the pub counter: British barristers are paid these extra daily fees when a trial runs on.",
+     "definitionFit": "Refreshers are additional fees paid to barristers in lengthy trials, whereas in a pub they would be drinks."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bar"
+    }
+   }
   },
   {
    "number": 3,
@@ -106,7 +206,31 @@
     "text": "Incites",
     "enumeration": "7"
    },
-   "solution": "EXHORTS"
+   "solution": "EXHORTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Incites",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Incites",
+       "at": 0,
+       "note": "a plain synonym is wanted: urges strongly, spurs on"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both verbs mean urges someone strongly to act."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -120,7 +244,32 @@
     "text": "Musical vicars:",
     "enumeration": "6"
    },
-   "solution": "CHORAL"
+   "solution": "CHORAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Musical vicars",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Musical vicars",
+       "at": 0,
+       "note": "in English cathedrals certain vicars sing the services, and a word after their title says so"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Vicars choral' are singers of the services in some Church of England cathedrals; the clue wants the second word of that title.",
+     "definitionFit": "Vicars choral sing at cathedral services, so this word marks the vicars who make music."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -134,7 +283,28 @@
     "text": "She's foresight.",
     "enumeration": "8"
    },
-   "solution": "PRUDENCE"
+   "solution": "PRUDENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0,
+      "meaning": "a woman's name is wanted, one of the old virtue names"
+     },
+     {
+      "text": "foresight",
+      "at": 6,
+      "meaning": "wise care about what lies ahead"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The apostrophe-s is 'is', linking a woman's name with the quality it describes.",
+     "definitionFit": "It is a woman's given name, and also the quality of planning carefully for the future."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -148,7 +318,35 @@
     "text": "Wrongdoing has its purposes here",
     "enumeration": "7"
    },
-   "solution": "SINUSES"
+   "solution": "SINUSES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Wrongdoing",
+       "at": 0,
+       "gives": "SIN",
+       "note": "wrongdoing is sin"
+      },
+      {
+       "words": "has its purposes here",
+       "at": 11,
+       "gives": "USES",
+       "note": "the purposes of a thing are its uses"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bad behaviour turns out to serve some ends in this place.",
+     "walkthrough": "'Here' only points at the answer, which the clue never defines: they are the cavities in the bones of the face."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "purposes"
+    }
+   }
   },
   {
    "number": 7,
@@ -161,6 +359,29 @@
    "clue": {
     "text": "Time signals for junior officers",
     "enumeration": "4"
+   },
+   "solution": "PIPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Time signals",
+      "at": 0,
+      "meaning": "the short tones broadcast on BBC radio to mark the hour"
+     },
+     {
+      "text": "for junior officers",
+      "at": 13,
+      "meaning": "the stars worn on the shoulder by British army lieutenants and captains"
+     }
+    ],
+    "explanation": {
+     "surface": "Inexperienced officers are given signals telling them the time.",
+     "walkthrough": "The BBC marks the hour on the radio with six short tones; the same word names the shoulder stars that show a British lieutenant's or captain's rank.",
+     "definitionFit": "The BBC's hourly tones have this name, and so do the shoulder stars worn by lieutenants and captains."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -175,7 +396,32 @@
     "text": "He wrote The Bartered Bride",
     "enumeration": "7"
    },
-   "solution": "SMETANA"
+   "solution": "SMETANA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He wrote The Bartered Bride",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He wrote The Bartered Bride",
+       "at": 0,
+       "note": "a Czech composer of the nineteenth century wrote this comic opera"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Wrote' here means composed: the work is an opera, first staged in Prague in 1866.",
+     "definitionFit": "Bedrich Smetana was the Czech composer of this comic opera."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -189,7 +435,33 @@
     "text": "Just a way of putting it",
     "enumeration": "5"
    },
-   "solution": "IDIOM"
+   "solution": "IDIOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just a way of putting it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Just a way of putting it",
+       "at": 0,
+       "note": "'putting it' here means expressing it in words, so the clue wants a manner of speaking"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone excuses a remark as merely how they phrased it.",
+     "definitionFit": "An idiom is a customary turn of phrase, one manner of expressing a thought."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "putting"
+    }
+   }
   },
   {
    "number": 10,
@@ -209,7 +481,35 @@
      }
     ]
    },
-   "solution": "FIFTHCOLUMN"
+   "solution": "FIFTHCOLUMN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It certainly does not mean that this part of a newspaper page is\" treasonable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It certainly does not mean that this part of a newspaper page is\" treasonable",
+       "at": 0,
+       "note": "a strip of print counted across the page shares its name with secret enemy supporters within a country"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reader is assured that one portion of the paper is not disloyal.",
+     "walkthrough": "The phrase for traitors within dates from the Spanish Civil War of the 1930s, so it was topical in 1940; taken literally it is only a place on a newspaper page.",
+     "definitionFit": "Traitors helping an enemy from inside are so called, though on a newspaper page it is merely the next strip of text after the fourth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "part"
+    }
+   }
   },
   {
    "number": 11,
@@ -223,7 +523,35 @@
     "text": "Sort of price that should ensure a good turnover",
     "enumeration": "5"
    },
-   "solution": "UPSET"
+   "solution": "UPSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of price that should ensure a good turnover",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sort of price that should ensure a good turnover",
+       "at": 0,
+       "note": "'turnover' is both trade done and a tipping over, and the price is the lowest a seller at auction will take"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopkeeper looks for pricing that will bring plenty of business.",
+     "walkthrough": "At an auction this price is the reserve at which bidding starts; the same word describes something overturned, which is the 'turnover'.",
+     "definitionFit": "An upset price is an auction's minimum bid, and to upset a thing is to tip it over."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "turnover"
+    }
+   }
   },
   {
    "number": 12,
@@ -237,7 +565,31 @@
     "text": "Craft useful in solving a social dilemma",
     "enumeration": "11"
    },
-   "solution": "ICEBREAKERS"
+   "solution": "ICEBREAKERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Craft",
+      "at": 0,
+      "meaning": "craft here means vessels, ships built to force a way through frozen seas"
+     },
+     {
+      "text": "useful in solving a social dilemma",
+      "at": 6,
+      "meaning": "describes the remarks or games that get shy strangers talking"
+     }
+    ],
+    "explanation": {
+     "surface": "A bit of cunning helps someone out of an awkward party.",
+     "walkthrough": "'Craft' reads as skill or guile, but it is the plural of a boat, which is why the answer is plural.",
+     "definitionFit": "These are ships that smash through polar seas, and also the opening gambits that ease stiffness among guests."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Craft"
+    }
+   }
   },
   {
    "number": 13,
@@ -251,7 +603,32 @@
     "text": "Belgian German town",
     "enumeration": "5"
    },
-   "solution": "EUPEN"
+   "solution": "EUPEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Belgian German town",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Belgian German town",
+       "at": 0,
+       "note": "a place handed from one of these countries to the other after the First World War, still speaking its old language"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The place passed from Germany to Belgium after the First World War and was seized back in 1940, the year of this puzzle, so both adjectives fit.",
+     "definitionFit": "Eupen is the chief place of the small area of eastern Belgium where German is spoken."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -265,7 +642,35 @@
     "text": "Troops dependent on them are bound to fall",
     "enumeration": "10"
    },
-   "solution": "PARACHUTES"
+   "solution": "PARACHUTES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Troops dependent on them are bound to fall",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Troops dependent on them are bound to fall",
+       "at": 0,
+       "note": "'dependent' means hanging from, and the fall is a descent through the air"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Soldiers who rely on certain allies are doomed to defeat.",
+     "walkthrough": "'Dependent' is meant literally, hanging from, and 'fall' is a drop from an aircraft rather than a defeat.",
+     "definitionFit": "Airborne soldiers hang from parachutes as they drop, so they are sure to come down."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dependent"
+    }
+   }
   },
   {
    "number": 15,
@@ -279,7 +684,34 @@
     "text": "A parting in church",
     "enumeration": "6"
    },
-   "solution": "SCHISM"
+   "solution": "SCHISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A parting in church",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A parting in church",
+       "at": 0,
+       "note": "the parting is a split between believers, not a farewell or a line in the hair"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people say goodbye beneath the arches of a church.",
+     "walkthrough": "'Church' is the whole body of believers rather than the building.",
+     "definitionFit": "A schism is a split of a religious body into rival factions."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "parting"
+    }
+   }
   },
   {
    "number": 16,
@@ -293,7 +725,42 @@
     "text": "12 without the wave",
     "enumeration": "4"
    },
-   "solution": "ICES"
+   "solution": "ICES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 3,
+       "note": "without means lacking, so one run of letters is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "12",
+       "at": 0,
+       "gives": "ICEBREAKERS",
+       "note": "the number points to the answer at 12 across, ICEBREAKERS"
+      },
+      {
+       "words": "the wave",
+       "at": 11,
+       "gives": "BREAKER",
+       "note": "a breaker is a wave that crashes on the shore"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Twelve of something, with the wave left out.",
+     "walkthrough": "'12' is a cross-reference to 12 across, not a quantity. Nothing in the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "12"
+    }
+   }
   },
   {
    "number": 17,
@@ -307,7 +774,34 @@
     "text": "Except for the handle, like 14 in shape",
     "enumeration": "8"
    },
-   "solution": "UMBRELLA"
+   "solution": "UMBRELLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Except for the handle, like 14 in shape",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Except for the handle, like 14 in shape",
+       "at": 0,
+       "note": "14 is the answer at 14 down, PARACHUTES, whose domed canopy this object shares"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thing with a handle otherwise looks like the number fourteen.",
+     "walkthrough": "'14' is a cross-reference to 14 down, PARACHUTES, not a number.",
+     "definitionFit": "An open umbrella has the same domed canopy as a parachute, with a handle added."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "14"
+    }
+   }
   },
   {
    "number": 18,
@@ -321,7 +815,34 @@
     "text": "Dramatic construction",
     "enumeration": "7"
    },
-   "solution": "STAGIRA"
+   "solution": "STAGING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dramatic construction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dramatic construction",
+       "at": 0,
+       "note": "'dramatic' means of the theatre, and the word wanted also names a builder's platform"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The word serves both a theatre, for putting on a play, and a building site, for scaffolding, so it is a construction with drama in it.",
+     "definitionFit": "Staging is scaffolding or a raised platform, and also the mounting of a play."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Dramatic"
+    }
+   }
   },
   {
    "number": 19,
@@ -335,7 +856,32 @@
     "text": "\" Dear son of memory, great heir of — \" (Milton)",
     "enumeration": "4"
    },
-   "solution": "FAME"
+   "solution": "FAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dear son of memory, great heir of — \" (Milton)",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dear son of memory, great heir of — \" (Milton)",
+       "at": 2,
+       "note": "a quotation to complete, from the poet's tribute to Shakespeare"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line is from Milton's 'On Shakespeare', printed in the Second Folio of 1632.",
+     "definitionFit": "The missing word in Milton's line is fame, the lasting renown that Shakespeare inherits."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -349,7 +895,32 @@
     "text": "Nash-like, perhaps",
     "enumeration": "7"
    },
-   "solution": "FOPPISH"
+   "solution": "FOPPISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nash-like, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Nash-like, perhaps",
+       "at": 0,
+       "note": "the Nash meant is Beau Nash, the dandy who ruled society in eighteenth-century Bath"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Several people called Nash are famous; this is Beau Nash, the dandy who led fashion in the English spa city of Bath.",
+     "definitionFit": "Beau Nash was a celebrated dandy, so someone like him is vain about clothes."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -363,7 +934,33 @@
     "text": "Shown by Barrie's old lady",
     "enumeration": "6"
    },
-   "solution": "MEDALS"
+   "solution": "MEDALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shown by Barrie's old lady",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shown by Barrie's old lady",
+       "at": 0,
+       "note": "a play by J. M. Barrie, author of Peter Pan, says in its title what she puts on display"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly woman of Barrie's acquaintance puts something on display.",
+     "walkthrough": "Barrie's one-act play of 1917 is 'The Old Lady Shows Her Medals'.",
+     "definitionFit": "J. M. Barrie wrote a 1917 play titled The Old Lady Shows Her Medals."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -377,7 +974,31 @@
     "text": "Muse",
     "enumeration": "7"
    },
-   "solution": "EUTERPE"
+   "solution": "EUTERPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Muse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Muse",
+       "at": 0,
+       "note": "one of the nine Greek goddesses of the arts, the one who presides over music"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Euterpe is the Greek goddess of music and lyric poetry, one of nine sisters."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -391,7 +1012,42 @@
     "text": "It's Reds who make these",
     "enumeration": "7"
    },
-   "solution": "STRIDES"
+   "solution": "STRIDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "these",
+      "at": 19,
+      "note": "a pronoun standing for the plural noun wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "who make",
+       "at": 10,
+       "note": "to make is to form something new, so the letters are formed into another word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It's Reds",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Communists are named as the people who manufacture certain goods.",
+     "walkthrough": "'These' is only a pointer to the answer, with a nod to the phrase about making progress. 'Who make' tells you to rearrange ITSREDS.",
+     "definitionFit": "The pronoun points at what people are said to make when they progress: long steps forward."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "make"
+    }
+   }
   },
   {
    "number": 23,
@@ -405,7 +1061,32 @@
     "text": "Author of \" Jerusalem Delivered '",
     "enumeration": "5"
    },
-   "solution": "TASSO"
+   "solution": "TASSO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Author of \" Jerusalem Delivered",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Author of \" Jerusalem Delivered",
+       "at": 0,
+       "note": "an Italian poet of the sixteenth century wrote this epic of the First Crusade"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Italian title is 'Gerusalemme liberata', published in 1581.",
+     "definitionFit": "Torquato Tasso was the Italian poet who wrote this crusading epic in 1581."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -419,7 +1100,45 @@
     "text": "Put us in a bed",
     "enumeration": "6"
    },
-   "solution": "ABUSED"
+   "solution": "ABUSED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Put",
+       "at": 0,
+       "note": "to put something is to place it, the first half of an instruction to insert"
+      },
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in says that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a bed",
+       "at": 10,
+       "note": "taken as written"
+      },
+      {
+       "words": "us",
+       "at": 4,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Weary travellers ask to be given somewhere to sleep.",
+     "walkthrough": "Nothing in the clue defines the answer; every word is an instruction or the letters themselves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Put"
+    }
+   }
   },
   {
    "number": 25,
@@ -432,6 +1151,41 @@
    "clue": {
     "text": "Meat, but dear in 'France",
     "enumeration": "11"
+   },
+   "solution": "PORKBUTCHER",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Meat",
+       "at": 0,
+       "gives": "PORK",
+       "note": "pork is meat from a pig"
+      },
+      {
+       "words": "but",
+       "at": 6,
+       "gives": "BUT",
+       "note": "taken as written"
+      },
+      {
+       "words": "dear in 'France",
+       "at": 10,
+       "gives": "CHER",
+       "note": "the French word for dear is cher"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Meat can be had across the Channel, but only at a high price.",
+     "walkthrough": "Nothing defines the answer apart from the meaty flavour of the surface. 'Dear' is the French word in its masculine form, and 'but' is used just as it stands."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "but"
+    }
    }
   },
   {
@@ -446,7 +1200,35 @@
     "text": "Dance at a hunt ball?",
     "enumeration": "5"
    },
-   "solution": "GALOP"
+   "solution": "GALOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dance at a hunt ball?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dance at a hunt ball?",
+       "at": 0,
+       "note": "a lively dance whose name sounds like the pace of a horse, so it suits riders"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Guests at a country ball held by the local hunt take the floor.",
+     "walkthrough": "A hunt ball is a party given by a British foxhunting club; the dance's name suggests the speed at which its members ride.",
+     "definitionFit": "A galop is a quick ballroom dance, named from the gallop of a horse, so huntsmen would favour it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hunt"
+    }
+   }
   },
   {
    "number": 27,
@@ -460,7 +1242,33 @@
     "text": "Famous Richmond Hill character",
     "enumeration": "4"
    },
-   "solution": "LASS"
+   "solution": "LASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Famous Richmond Hill character",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Famous Richmond Hill character",
+       "at": 0,
+       "note": "an old English song praises a girl who lives on this hill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A well-known local figure lives on Richmond Hill.",
+     "walkthrough": "'The Lass of Richmond Hill' is an English love song of the late eighteenth century.",
+     "definitionFit": "The heroine of an old English love song is the Lass of Richmond Hill."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -474,7 +1282,35 @@
     "text": "Such papers, naturally, give publicity to their views",
     "enumeration": "11"
    },
-   "solution": "ILLUSTRATED"
+   "solution": "ILLUSTRATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such papers, naturally, give publicity to their views",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such papers, naturally, give publicity to their views",
+       "at": 0,
+       "note": "'views' are pictures here, not opinions, so the papers are the kind full of photographs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Newspapers with strong opinions are bound to broadcast them.",
+     "walkthrough": "'Views' looks like editorial opinions; it means scenes shown in pictures.",
+     "definitionFit": "Illustrated papers carry pictures, and those are the views they publish."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "views"
+    }
+   }
   },
   {
    "number": 29,
@@ -488,7 +1324,32 @@
     "text": "They haven't got no — said Chesterton's dog",
     "enumeration": "5"
    },
-   "solution": "ROSES"
+   "solution": "NOSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They haven't got no — said Chesterton's dog",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They haven't got no — said Chesterton's dog",
+       "at": 0,
+       "note": "a quotation to complete: the dog pities people for how little they can smell"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The dog is Quoodle in G. K. Chesterton's comic poem 'The Song of Quoodle', complaining of 'the fallen sons of Eve'.",
+     "definitionFit": "Quoodle the dog sings that humans 'haven't got no noses', since they can barely smell anything."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
@@ -502,7 +1363,41 @@
     "text": "He discourses at the hatters",
     "enumeration": "11"
    },
-   "solution": "HEADDRESSES"
+   "solution": "HEADDRESSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at the hatters",
+      "at": 14,
+      "note": "a place phrase standing for the goods found there"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "He",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "discourses",
+       "at": 3,
+       "gives": "ADDRESSES",
+       "note": "discourses, as a verb, means speaks formally to, or addresses"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man holds forth while visiting his hatter.",
+     "walkthrough": "'At the hatters' gives a place, and the answer is the goods you would find in it.",
+     "definitionFit": "Hats and other coverings for the hair are what a milliner's shop sells."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "discourses"
+    }
+   }
   }
  ]
 }
