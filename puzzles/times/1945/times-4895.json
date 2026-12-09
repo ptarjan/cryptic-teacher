@@ -16,11 +16,11 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "30 entries, 58 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
-   "1-across": "CHARTERHOUSE",
+   "1-across": "CHAPTERHOUSE",
    "2-down": "HEART",
    "4-down": "ESTATES",
    "5-down": "HOPPERS",
@@ -48,8 +48,18 @@
    "26-across": "HELLEBORE",
    "27-across": "HORSE",
    "28-across": "YELLOWHAMMER"
+  },
+  "looked": {
+   "20-down": {
+    "answer": "PRAYETH",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +73,35 @@
     "text": "An instalment of the publisher's abode ?",
     "enumeration": "12"
    },
-   "solution": "CHARTERHOUSE"
+   "solution": "CHAPTERHOUSE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An instalment",
+       "at": 0,
+       "gives": "CHAPTER",
+       "note": "a book published in parts comes out a chapter at a time"
+      },
+      {
+       "words": "of the publisher's abode",
+       "at": 14,
+       "gives": "HOUSE",
+       "note": "a publisher's firm is a publishing house, and an abode is also a house"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Part of a publisher's home is being handed over or paid for in stages.",
+     "walkthrough": "No word defines the answer, which is the meeting building of a cathedral's clergy. The two parts simply run together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "abode"
+    }
+   }
   },
   {
    "number": 2,
@@ -74,10 +112,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "Oh, oh blood that freezes, blood that burns!*\" (Browning)",
+    "text": "\"Oh ____! oh blood that freezes, blood that burns!\" (Browning)",
     "enumeration": "5"
    },
-   "solution": "HEART"
+   "solution": "HEART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oh ____! oh blood that freezes, blood that burns",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Oh ____! oh blood that freezes, blood that burns",
+       "at": 1,
+       "note": "a line from Browning's poem Love Among the Ruins; supply what the poet cries out to before the blood"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet cries out in passion.",
+     "walkthrough": "A quotation to complete, from the last stanza of Robert Browning's Love Among the Ruins.",
+     "definitionFit": "Browning's line calls first on the organ that pumps the blood it goes on to mention."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -88,8 +152,63 @@
    },
    "length": 10,
    "clue": {
-    "text": "Not a clear plan with the Dionn children",
+    "text": "Not a clear plan with the Dionne children",
     "enumeration": "10"
+   },
+   "solution": "PALANQUINS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 17,
+       "note": "joins one part to the next, side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Not",
+         "at": 0,
+         "note": "with the word that completes it, this says something is muddled and needs rearranging"
+        },
+        {
+         "text": "clear",
+         "at": 6,
+         "note": "taken with the negative before it, this describes a confused jumble to be sorted out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a",
+         "at": 4
+        },
+        {
+         "words": "plan",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "words": "the Dionne children",
+       "at": 22,
+       "gives": "QUINS",
+       "note": "the Dionne sisters, born in Canada in 1934, were famous quintuplets, or quins"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's arrangement with a famous set of siblings is rather vague.",
+     "walkthrough": "'Not ... clear' wraps around its 'a': A PLAN is muddled into PALAN. No word defines the answer, the covered litters carried on poles in the East."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clear"
+    }
    }
   },
   {
@@ -104,7 +223,40 @@
     "text": "Broken tea-sets produce property",
     "enumeration": "7"
    },
-   "solution": "ESTATES"
+   "solution": "ESTATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "property",
+      "at": 24,
+      "note": "the clue's word is a collective singular, while the answer is plural: large holdings of land"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Broken",
+       "at": 0,
+       "note": "something broken is in pieces, so the letters are put together in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tea-sets",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Smashed crockery somehow yields something worth owning.",
+     "definitionFit": "Large landed holdings, or all that people own at death, are what the law calls property."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Broken"
+    }
+   }
   },
   {
    "number": 5,
@@ -118,7 +270,31 @@
     "text": "Plucky people, they go on one foot",
     "enumeration": "7"
    },
-   "solution": "HOPPERS"
+   "solution": "HOPPERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plucky people",
+      "at": 0,
+      "meaning": "people who pluck: the pickers of a crop used in brewing beer"
+     },
+     {
+      "text": "they go on one foot",
+      "at": 15,
+      "meaning": "people who bounce along using a single leg"
+     }
+    ],
+    "explanation": {
+     "surface": "Brave people manage to get about on one leg.",
+     "walkthrough": "'Plucky' is not brave here: these people pluck. Picking hops in Kent was the traditional working holiday of poor Londoners.",
+     "definitionFit": "Pickers of hops pluck them from the vine, and anyone hopping moves on a single leg."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Plucky"
+    }
+   }
   },
   {
    "number": 6,
@@ -132,7 +308,32 @@
     "text": "Employs",
     "enumeration": "4"
    },
-   "solution": "USES"
+   "solution": "USES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Employs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Employs",
+       "at": 0,
+       "note": "a plain definition: puts to work, makes something serve a purpose"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition with no wordplay.",
+     "definitionFit": "To employ a tool or method is to put it to work."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -143,10 +344,36 @@
    },
    "length": 9,
    "clue": {
-    "text": "\"There the snake throws her skin \"(M.N.D.)",
+    "text": "\"There the snake throws her ____ skin\" (M.N.D.)",
     "enumeration": "9"
    },
-   "solution": "ENAMELLED"
+   "solution": "ENAMELLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There the snake throws her ____ skin",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There the snake throws her ____ skin",
+       "at": 1,
+       "note": "from Oberon's speech in A Midsummer Night's Dream; supply the adjective Shakespeare gives the skin, glossy and coloured"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A snake sheds its skin on a bank.",
+     "walkthrough": "A quotation to complete, from Oberon's 'I know a bank' speech in A Midsummer Night's Dream (M.N.D.).",
+     "definitionFit": "Shakespeare's adjective for the shed skin means glossy and brightly coloured, like glazed metalwork."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -160,7 +387,35 @@
     "text": "The price of liberty",
     "enumeration": "6"
    },
-   "solution": "RANSOM"
+   "solution": "RANSOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The price of liberty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The price of liberty",
+       "at": 0,
+       "note": "not the noble sacrifice of the old saying, but money handed to kidnappers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lofty saying about what freedom costs a nation.",
+     "walkthrough": "The saying is that the price of liberty is eternal vigilance; here the price is literal cash.",
+     "definitionFit": "A captive's freedom is bought with a sum paid to the captors."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "price"
+    }
+   }
   },
   {
    "number": 9,
@@ -174,7 +429,34 @@
     "text": "Time machines",
     "enumeration": "6"
    },
-   "solution": "CYCLES"
+   "solution": "CYCLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Time machines",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Time machines",
+       "at": 0,
+       "note": "one word names both recurring stretches of time and machines that are pedalled"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "H. G. Wells's novel The Time Machine is the decoy: the two words point to two senses of the answer.",
+     "definitionFit": "Recurring periods of time share their name with bicycles, which are machines."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Time"
+    }
+   }
   },
   {
    "number": 10,
@@ -188,7 +470,32 @@
     "text": "Benefit",
     "enumeration": "5"
    },
-   "solution": "AVAIL"
+   "solution": "AVAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Benefit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Benefit",
+       "at": 0,
+       "note": "a plain definition: advantage or use, as in 'to no ...'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition with no wordplay.",
+     "definitionFit": "Something to no benefit is of no use or advantage, the old noun in 'to no avail'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -202,7 +509,35 @@
     "text": "A remote place reputed to contain.2",
     "enumeration": "9"
    },
-   "solution": "TIPPERARY"
+   "solution": "TIPPERARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A remote place reputed to contain.2",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A remote place reputed to contain.2",
+       "at": 0,
+       "note": "a marching song of the First World War says it is a long way to this place, and that what 2 down names is right there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A far-off spot is said to hold a pair of something.",
+     "walkthrough": "The '2' is the answer to 2 down. The soldiers' song begins 'It's a long way to' this Irish place and ends with 'my heart's right there'.",
+     "definitionFit": "The song says this Irish county is a long way off and that the singer's heart is there."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "remote"
+    }
+   }
   },
   {
    "number": 12,
@@ -216,7 +551,11 @@
     "text": "A nest I test for pigeons",
     "enumeration": "10"
    },
-   "solution": "SATINETTES"
+   "solution": "SATINETTES",
+   "annotationWithheld": {
+    "why": "'A nest I test for pigeons': A NEST I TEST is an anagram of SATINETTES (pigeons), but the clue prints no anagram indicator.",
+    "clue": "A nest I test for pigeons"
+   }
   },
   {
    "number": 13,
@@ -230,7 +569,31 @@
     "text": "Strip a statesman",
     "enumeration": "4"
    },
-   "solution": "PEEL"
+   "solution": "PEEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strip",
+      "at": 0,
+      "meaning": "to take the skin or outer layer off"
+     },
+     {
+      "text": "a statesman",
+      "at": 6,
+      "meaning": "Sir Robert, the British prime minister who founded the Metropolitan Police"
+     }
+    ],
+    "explanation": {
+     "surface": "Undress a politician.",
+     "walkthrough": "The statesman is Sir Robert, the nineteenth-century British prime minister whose first name gave policemen the nickname 'bobbies'.",
+     "definitionFit": "Taking the skin off fruit strips it, and Sir Robert was a British prime minister."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Strip"
+    }
+   }
   },
   {
    "number": 14,
@@ -244,7 +607,34 @@
     "text": "Essex cricketer from Kent",
     "enumeration": "10"
    },
-   "solution": "GILLINGHAM"
+   "solution": "GILLINGHAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Essex cricketer from Kent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Essex cricketer from Kent",
+       "at": 0,
+       "note": "a clergyman who batted for Essex before and after the First World War shared his surname with a town in Kent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A player for one English county was born in another.",
+     "walkthrough": "The Rev. Frank of this surname batted for Essex, a county in eastern England; the name belongs to a town in Kent, the county across the Thames.",
+     "definitionFit": "Frank, the cricketing clergyman of Essex, bore the name of a Kent town on the Medway."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "from"
+    }
+   }
   },
   {
    "number": 15,
@@ -258,7 +648,34 @@
     "text": "Sounds of a repeated syllable",
     "enumeration": "7"
    },
-   "solution": "MURMURS"
+   "solution": "MURMURS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sounds of a repeated syllable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sounds of a repeated syllable",
+       "at": 0,
+       "note": "low continuous sounds, whose name is one syllable said twice (with a plural ending)"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is stammering over part of a word.",
+     "walkthrough": "The syllable is MUR, written twice, with the S of the plural.",
+     "definitionFit": "Low indistinct noises, and the word for one is the same three letters twice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "repeated"
+    }
+   }
   },
   {
    "number": 16,
@@ -272,7 +689,35 @@
     "text": "A catchy sort of song.",
     "enumeration": "9"
    },
-   "solution": "ROUNDELAY"
+   "solution": "ROUNDELAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A catchy sort of song.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A catchy sort of song.",
+       "at": 0,
+       "note": "a catch is a song for voices entering in turn, so 'catchy' hints at that kind of song"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tune sticks in the mind.",
+     "walkthrough": "'Catchy' plays on the catch, a song in which voices follow one another; another name for it begins the answer.",
+     "definitionFit": "A short song with a refrain, its name suggesting the round, or catch, that singers take up in turn."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "catchy"
+    }
+   }
   },
   {
    "number": 17,
@@ -286,7 +731,35 @@
     "text": "Its inhabitants are not necessarily protectionists",
     "enumeration": "7"
    },
-   "solution": "SHIELDS"
+   "solution": "SHIELDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its inhabitants are not necessarily protectionists",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its inhabitants are not necessarily protectionists",
+       "at": 0,
+       "note": "a place in north-east England whose name suggests that everyone there would be in favour of defence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People in some place do not all support taxes on imports.",
+     "walkthrough": "North and South of this name face each other across the mouth of the Tyne, in north-east England; as an ordinary word it means things that protect.",
+     "definitionFit": "The Tyneside town has the same name as pieces of armour that protect."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "protectionists"
+    }
+   }
   },
   {
    "number": 18,
@@ -300,7 +773,35 @@
     "text": "Coventry folk are not inevitably so treated",
     "enumeration": "7"
    },
-   "solution": "SHUNNED"
+   "solution": "SHUNNED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coventry folk are not inevitably so treated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Coventry folk are not inevitably so treated",
+       "at": 0,
+       "note": "being sent to Coventry is a British idiom for being ignored by everyone, though residents of the city need not be"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The people of an English city do not always receive a certain treatment.",
+     "walkthrough": "Coventry is a city in the English Midlands; to be 'sent to Coventry' is to have nobody speak to you.",
+     "definitionFit": "Someone sent to Coventry is ostracised, as the real citizens need not be."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Coventry"
+    }
+   }
   },
   {
    "number": 18,
@@ -314,7 +815,35 @@
     "text": "Observe the article",
     "enumeration": "6"
    },
-   "solution": "SEETHE"
+   "solution": "SEETHE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Observe",
+       "at": 0,
+       "gives": "SEE",
+       "note": "to observe is to see"
+      },
+      {
+       "words": "the article",
+       "at": 8,
+       "gives": "THE",
+       "note": "the definite article in grammar is 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You are told to look at an object or a newspaper piece.",
+     "walkthrough": "No word defines the answer, which means to boil with anger."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   },
   {
    "number": 19,
@@ -328,7 +857,35 @@
     "text": "This pastime was never much more than a toss-up",
     "enumeration": "7"
    },
-   "solution": "DIABOLO"
+   "solution": "DIABOLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This pastime was never much more than a toss-up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This pastime was never much more than a toss-up",
+       "at": 0,
+       "note": "a game in which a two-headed spinning top is thrown into the air from a string and caught"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hobby was always pretty much a matter of chance.",
+     "walkthrough": "'Toss-up' is literal: the player tosses a double cone up from a string held between two sticks, a craze of the 1900s.",
+     "definitionFit": "The game consists of throwing a spinning double cone up off a string and catching it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "toss-up"
+    }
+   }
   },
   {
    "number": 20,
@@ -342,7 +899,11 @@
     "text": "A dull pa gets bogged",
     "enumeration": "7"
    },
-   "solution": "PALUDAL"
+   "solution": "PALUDAL",
+   "annotationWithheld": {
+    "why": "'A dull pa gets bogged': A DULL PA is an anagram of PALUDAL (marshy), but 'bogged' would have to be both the definition and the only anagram indicator.",
+    "clue": "A dull pa gets bogged"
+   }
   },
   {
    "number": 20,
@@ -353,13 +914,39 @@
    },
    "length": 7,
    "clue": {
-    "text": "\"He well, who loveth well Both man and bird and beast \"(Coleridge)",
+    "text": "\"He ____ well, who loveth well Both man and bird and beast\" (Coleridge)",
     "enumeration": "7",
     "asPrinted": [
      "loveth"
     ]
    },
-   "solution": "PRAYETH"
+   "solution": "PRAYETH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He ____ well, who loveth well Both man and bird and beast",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He ____ well, who loveth well Both man and bird and beast",
+       "at": 1,
+       "note": "from the end of The Rime of the Ancient Mariner; supply the old-fashioned verb for speaking to God"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet praises kindness to every creature.",
+     "walkthrough": "A quotation to complete, from the moral at the end of Coleridge's The Rime of the Ancient Mariner.",
+     "definitionFit": "Coleridge's Mariner says that loving all creatures is the best way of addressing God."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -373,7 +960,35 @@
     "text": "With the medical officer they would be simply sweet",
     "enumeration": "6"
    },
-   "solution": "LASSES"
+   "solution": "LASSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With the medical officer they would be simply sweet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "With the medical officer they would be simply sweet",
+       "at": 0,
+       "note": "put the abbreviation for a medical officer in front of these young women and you have a thick syrup"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people would be charming company for the army doctor.",
+     "walkthrough": "A medical officer is an MO; MO put before the answer makes MOLASSES, the sugary syrup.",
+     "definitionFit": "Girls preceded by the doctor's MO turn into treacle, which is certainly sweet."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sweet"
+    }
+   }
   },
   {
    "number": 22,
@@ -387,7 +1002,33 @@
     "text": "____ all our month-long love in this?\" (Bridges)",
     "enumeration": "4"
    },
-   "solution": "ENDS"
+   "solution": "ENDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "____ all our month-long love in this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "____ all our month-long love in this",
+       "at": 0,
+       "note": "a line by Robert Bridges; supply the verb asking whether the love finishes this way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lover asks whether a month's romance comes to no more than this.",
+     "walkthrough": "A quotation to complete, from a poem by Robert Bridges, then lately Britain's Poet Laureate.",
+     "definitionFit": "The poet asks whether love is to finish here, so the missing verb means comes to a close."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -401,7 +1042,34 @@
     "text": "Very early example of displaced persons",
     "enumeration": "10"
    },
-   "solution": "CANAANITES"
+   "solution": "CANAANITES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very early example of displaced persons",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Very early example of displaced persons",
+       "at": 0,
+       "note": "a biblical people driven from their land by the Israelites, described in the language of 1945"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The first of Europe's wartime refugees.",
+     "walkthrough": "'Displaced persons' was the 1945 official term for refugees; the clue carries it back to the Old Testament.",
+     "definitionFit": "This Bible people lost their homeland when Joshua's Israelites conquered it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "early"
+    }
+   }
   },
   {
    "number": 24,
@@ -415,7 +1083,32 @@
     "text": "Succinct",
     "enumeration": "5"
    },
-   "solution": "TERSE"
+   "solution": "TERSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Succinct",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Succinct",
+       "at": 0,
+       "note": "a plain definition: brief and to the point"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition with no wordplay.",
+     "definitionFit": "Both words describe speech or writing that is brief and wastes nothing."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -429,7 +1122,35 @@
     "text": "An impressive beast.",
     "enumeration": "4"
    },
-   "solution": "SEAL"
+   "solution": "SEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An impressive beast.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An impressive beast.",
+       "at": 0,
+       "note": "impressive as in making an impression, the way a stamp marks hot wax"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A magnificent animal inspires awe.",
+     "walkthrough": "'Impressive' is literal: the sea animal shares its name with the stamp pressed into wax.",
+     "definitionFit": "The sea mammal's name also means a stamp that leaves an impression in wax."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "impressive"
+    }
+   }
   },
   {
    "number": 26,
@@ -443,7 +1164,33 @@
     "text": "Christmas rose",
     "enumeration": "9"
    },
-   "solution": "HELLEBORE"
+   "solution": "HELLEBORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Christmas rose",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Christmas rose",
+       "at": 0,
+       "note": "a plain definition: the garden plant with white flowers that blooms in winter"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition with no wordplay: the plant is no rose, but a poisonous relation of the buttercup.",
+     "definitionFit": "The white winter-flowering garden plant has this botanical name, Helleborus niger."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rose"
+    }
+   }
   },
   {
    "number": 27,
@@ -454,10 +1201,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "\" Something better than his dog, a little dearer than his\" (Tennyson)",
+    "text": "\"Something better than his dog, a little dearer than his ____\" (Tennyson)",
     "enumeration": "5"
    },
-   "solution": "HORSE"
+   "solution": "HORSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something better than his dog, a little dearer than his ____",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Something better than his dog, a little dearer than his ____",
+       "at": 1,
+       "note": "from Tennyson's Locksley Hall; supply the other animal a country gentleman values"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A squire ranks somebody among his animals.",
+     "walkthrough": "A quotation to complete, from Tennyson's Locksley Hall: how a coarse husband will value his wife.",
+     "definitionFit": "Tennyson pairs the squire's hound with the animal he rides."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -471,7 +1244,35 @@
     "text": "Just the bird to come down, to brass tacks",
     "enumeration": "12"
    },
-   "solution": "YELLOWHAMMER"
+   "solution": "YELLOWHAMMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just the bird to come down, to brass tacks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Just the bird to come down, to brass tacks",
+       "at": 0,
+       "note": "a bird whose name suggests brass by its colour and a tool to come down on tacks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is ideally suited to dealing with the practical facts.",
+     "walkthrough": "Brass is yellow and tacks are struck with a hammer, so the bunting's name fits 'brass tacks', the idiom for basic facts.",
+     "definitionFit": "The songbird has brass's colour and, for tacks, a tool that knocks them in."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tacks"
+    }
+   }
   }
  ]
 }
