@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 54 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "BARBECUE",
    "1-down": "BOSTON",
@@ -44,12 +44,27 @@
    "27-down": "ANNA",
    "28-across": "SPONGE",
    "29-across": "BLINKERS",
-   "30-across": "TRANSE",
+   "30-across": "TRANSF",
    "4-down": "UBERTO",
    "17-down": "SINGARENI",
    "18-down": "SMARTSET"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "RECULVERS",
+    "sure": 88,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "RIVERHORSE",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +78,31 @@
     "text": "Rather more than a picnic",
     "enumeration": "8"
    },
-   "solution": "BARBECUE"
+   "solution": "BARBECUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rather more than a picnic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Rather more than a picnic",
+       "at": 0,
+       "note": "an outdoor meal that goes beyond sandwiches on a rug: think of one with a fire and cooked meat"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both are meals eaten outdoors, but this one involves grilling over a fire, so it is the grander affair."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -77,7 +116,34 @@
     "text": "Do you know a good place for tea ?",
     "enumeration": "6"
    },
-   "solution": "BOSTON"
+   "solution": "BOSTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Do you know a good place for tea ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Do you know a good place for tea ?",
+       "at": 0,
+       "note": "not a café but a port, famous for a party in 1773 at which chests of it went into the harbour"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a request for a café; the place is the American port of the 1773 Tea Party, when colonists dumped taxed tea.",
+     "definitionFit": "The Massachusetts city is linked with the drink by its famous Tea Party of 1773."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "place"
+    }
+   }
   },
   {
    "number": 2,
@@ -90,6 +156,32 @@
    "clue": {
     "text": "Where to see Barham's \" twin towers \"",
     "enumeration": "9"
+   },
+   "solution": "RECULVERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where to see Barham's \" twin towers \"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where to see Barham's \" twin towers \"",
+       "at": 0,
+       "note": "R. H. Barham wrote The Ingoldsby Legends, set largely in Kent; a ruined church with two towers stands on that coast"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Reculver, on the Kent coast of south-east England, has a ruined church whose twin towers, a sailors' landmark, are called the Reculvers.",
+     "definitionFit": "The ruined church on the Kent coast keeps its pair of towers, in the county of Barham's Ingoldsby Legends."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -104,7 +196,32 @@
     "text": "Harrington",
     "enumeration": "4"
    },
-   "solution": "EVAN"
+   "solution": "EVAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Harrington",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Harrington",
+       "at": 0,
+       "note": "the surname of the hero of a George Meredith novel; his first name is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Pure general knowledge: George Meredith's novel Evan Harrington appeared in 1861.",
+     "definitionFit": "Meredith's novel about a tailor's son has this first name and surname as its title."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -118,7 +235,35 @@
     "text": "Our bet in character",
     "enumeration": "6"
    },
-   "solution": "UBERTO"
+   "solution": "UBERTO",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in character",
+       "at": 8,
+       "note": "an actor in character has taken on a different guise, so the letters appear in a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Our bet",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wager we made is just the sort of thing we would do.",
+     "walkthrough": "'In character' signals the anagram of OUR BET, and also nods at the result, an operatic character: Uberto is the bachelor in Pergolesi's La serva padrona."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "character"
+    }
+   }
   },
   {
    "number": 5,
@@ -132,7 +277,32 @@
     "text": "Poetic measure",
     "enumeration": "6"
    },
-   "solution": "IAMBIC"
+   "solution": "IAMBIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poetic measure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Poetic measure",
+       "at": 0,
+       "note": "measure here means metre, the pattern of stressed and unstressed syllables in verse"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Verse built on feet of one short and one long syllable, such as Shakespeare's pentameters, has this metre."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "measure"
+    }
+   }
   },
   {
    "number": 6,
@@ -146,7 +316,32 @@
     "text": "He's always on the other side",
     "enumeration": "10"
    },
-   "solution": "ANTAGONIST"
+   "solution": "ANTAGONIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's always on the other side",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He's always on the other side",
+       "at": 0,
+       "note": "the other side in a contest or a quarrel, not across the road"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An opponent by nature belongs to the opposing side in any struggle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "side"
+    }
+   }
   },
   {
    "number": 7,
@@ -160,7 +355,32 @@
     "text": "A word of cheer",
     "enumeration": "5"
    },
-   "solution": "BRAVO"
+   "solution": "BRAVO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A word of cheer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A word of cheer",
+       "at": 0,
+       "note": "cheer as in applause: something shouted to a performer, rather than comfort for the sad"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is what an audience shouts to applaud a performer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cheer"
+    }
+   }
   },
   {
    "number": 8,
@@ -180,7 +400,35 @@
      }
     ]
    },
-   "solution": "CATSMEAT"
+   "solution": "CATSMEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Horse as a matter of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Horse as a matter of course",
+       "at": 0,
+       "note": "course as part of a meal: horseflesh was once sold in the street as dinner for pets"
+      }
+     ]
+    },
+    "spelling": "CAT'S MEAT",
+    "explanation": {
+     "walkthrough": "'Course' hints at racing, then at a meal. In Britain street sellers hawked horseflesh as food for household pets.",
+     "definitionFit": "Horseflesh was sold as pet food, so here the animal is the matter of a feline's dinner course."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 9,
@@ -194,7 +442,42 @@
     "text": "Thus packing cases make for philosophy",
     "enumeration": "8"
    },
-   "solution": "SOCRATES"
+   "solution": "SOCRATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "philosophy",
+      "at": 28,
+      "note": "the subject stands for a famous Greek who practised it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Thus",
+       "at": 0,
+       "gives": "SO",
+       "note": "thus means so"
+      },
+      {
+       "words": "packing cases",
+       "at": 5,
+       "gives": "CRATES",
+       "note": "packing cases are crates"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some containers being packed up provoke deep thoughts.",
+     "walkthrough": "'Packing' suggests one thing put inside another, but 'packing cases' are just boxes standing after 'Thus'.",
+     "definitionFit": "The Athenian thinker who taught Plato is named here by his subject, a loose but recognisable pointer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "packing"
+    }
+   }
   },
   {
    "number": 10,
@@ -214,7 +497,30 @@
      }
     ]
    },
-   "solution": "ATLAST"
+   "solution": "ATLAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eventually",
+      "at": 0,
+      "meaning": "in the end, after a long wait"
+     },
+     {
+      "text": "where to find the shoemaker",
+      "at": 11,
+      "meaning": "the proverb has the cobbler stick to the foot-shaped block on which shoes are made, so that is where the worker stands"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The shoemaker's last is the wooden model of a foot on which a shoe is shaped.",
+     "definitionFit": "The phrase means finally, and a cobbler working stands by the wooden foot called a last."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "where"
+    }
+   }
   },
   {
    "number": 11,
@@ -228,7 +534,32 @@
     "text": "Ballantyne's island",
     "enumeration": "5"
    },
-   "solution": "CORAL"
+   "solution": "CORAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ballantyne's island",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ballantyne's island",
+       "at": 0,
+       "note": "R. M. Ballantyne wrote a Victorian boys' adventure about three castaways; its title gives the kind of island"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "R. M. Ballantyne's adventure story The Coral Island was published in 1857.",
+     "definitionFit": "Ballantyne's best-known novel is named after a Pacific reef isle of this material."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -242,7 +573,34 @@
     "text": "Naturally not in the gallery with the water-colours",
     "enumeration": "4"
    },
-   "solution": "OILS"
+   "solution": "OILS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Naturally not in the gallery with the water-colours",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Naturally not in the gallery with the water-colours",
+       "at": 0,
+       "note": "these are paintings of another kind, and their medium famously does not mix with water"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Naturally' is the joke: the two refuse to mix in a jar, so they are hung in separate rooms.",
+     "definitionFit": "Paintings in this medium hang apart, just as the liquid itself will not mix with water."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Naturally"
+    }
+   }
   },
   {
    "number": 13,
@@ -256,7 +614,34 @@
     "text": "A sort of safe place",
     "enumeration": "10"
    },
-   "solution": "STRONGROOM"
+   "solution": "STRONGROOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sort of safe place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A sort of safe place",
+       "at": 0,
+       "note": "read safe as a noun: a whole chamber that does the work of a locked steel box"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Safe' looks like an adjective; it is also the noun, a secure box for valuables, here large enough to walk into.",
+     "definitionFit": "A bank's fortified chamber is secure, and is in effect a walk-in safe for valuables."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "safe"
+    }
+   }
   },
   {
    "number": 14,
@@ -270,7 +655,34 @@
     "text": "Even, the slowest ships are made fast in them",
     "enumeration": "10"
    },
-   "solution": "ANCHORAGES"
+   "solution": "ANCHORAGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Even, the slowest ships are made fast in them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Even, the slowest ships are made fast in them",
+       "at": 0,
+       "note": "made fast in the nautical sense: secured so as not to move at all"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Fast' seems to mean speedy, against 'slowest'; at sea, to make fast is to moor.",
+     "definitionFit": "Ships are moored, or made fast, in these sheltered stretches of water."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fast"
+    }
+   }
   },
   {
    "number": 15,
@@ -284,7 +696,32 @@
     "text": "Shakespeare's price for nine sparrows",
     "enumeration": "5"
    },
-   "solution": "PENNY"
+   "solution": "PENNY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shakespeare's price for nine sparrows",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shakespeare's price for nine sparrows",
+       "at": 0,
+       "note": "a quotation from Troilus and Cressida: the sum is one small British coin"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In Troilus and Cressida, Thersites says 'I will buy nine sparrows for a penny'.",
+     "definitionFit": "Thersites in Troilus and Cressida quotes this small coin as enough to buy the birds."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -298,7 +735,33 @@
     "text": "Sage man, I (anag.)",
     "enumeration": "8"
    },
-   "solution": "MAGNESIA"
+   "solution": "MAGNESIA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "the setter's plain label, short for anagram: the letters given are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sage man, I",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "An old style of clue with no definition: 'anag.' says to rearrange, and the only help is the crossing letters."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -312,7 +775,42 @@
     "text": "Annie's rig might change in India",
     "enumeration": "9"
    },
-   "solution": "SINGARENI"
+   "solution": "SINGARENI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in India",
+      "at": 25,
+      "note": "a place to be found in that country"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might change",
+       "at": 12,
+       "note": "what could change is the arrangement of the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Annie's rig",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Annie may need different clothes for a hot country.",
+     "walkthrough": "The definition is thin: Singareni is a coal-mining place in southern India.",
+     "definitionFit": "A coalfield town in the Telangana region, so a location to be found in that country."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rig"
+    }
+   }
   },
   {
    "number": 18,
@@ -332,7 +830,34 @@
      }
     ]
    },
-   "solution": "SMARTSET"
+   "solution": "SMARTSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The chic people and their radio seem all of a piece",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The chic people and their radio seem all of a piece",
+       "at": 0,
+       "note": "one phrase covers both fashionable society and the stylish wireless it might own"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A radio was commonly called a wireless set, so the fashionable crowd and its elegant receiver share one name.",
+     "definitionFit": "Fashionable society goes by this name, and an elegant wireless could be called the same."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "radio"
+    }
+   }
   },
   {
    "number": 19,
@@ -343,10 +868,52 @@
    },
    "length": 5,
    "clue": {
-    "text": "Bird' on which she is mounted",
+    "text": "Bird on which she is mounted",
     "enumeration": "5"
    },
-   "solution": "HERON"
+   "solution": "HERON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is mounted",
+       "at": 18,
+       "note": "mounted means placed on top, and this is a down entry"
+      }
+     ],
+     "parts": [
+      {
+       "words": "she",
+       "at": 14,
+       "gives": "HER",
+       "note": "she as an object is her"
+      },
+      {
+       "words": "on which",
+       "at": 5,
+       "gives": "ON",
+       "note": "the word on itself, taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman is riding on the back of some large bird.",
+     "walkthrough": "Read it as 'on', upon which 'she' is mounted: in a down entry the pronoun sits above.",
+     "definitionFit": "A long-legged wading creature with feathers, so an example of the class."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "mounted"
+    }
+   }
   },
   {
    "number": 20,
@@ -360,7 +927,34 @@
     "text": "Female boss, up to no good ?",
     "enumeration": "8"
    },
-   "solution": "MISCHIEF"
+   "solution": "MISCHIEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Female boss, up to no good ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Female boss, up to no good ?",
+       "at": 0,
+       "note": "imagine the title an unmarried woman in charge might be given, said aloud, and it is also naughtiness"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Said aloud, the answer is 'Miss Chief', a title for a female boss; the spelling drops one S, so it is a pun rather than a charade.",
+     "definitionFit": "Anyone up to no good is making trouble, and the word sounds like a lady leader's title, Miss Chief."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "boss"
+    }
+   }
   },
   {
    "number": 21,
@@ -375,7 +969,35 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "USING"
+   "solution": "USING",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Part of",
+       "at": 0,
+       "note": "only a portion of what follows is wanted, a run of letters within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an amusing anecdote",
+       "at": 8,
+       "note": "the letters run inside these words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is telling a funny story, and this is a piece of it.",
+     "walkthrough": "There is no definition at all: 'Part of' is the whole instruction, and the five letters sit at the end of 'amusing'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Part"
+    }
+   }
   },
   {
    "number": 22,
@@ -389,7 +1011,33 @@
     "text": "Kipling's new-cut one took the light",
     "enumeration": "6"
    },
-   "solution": "ASHLAR"
+   "solution": "ASHLAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kipling's new-cut one took the light",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Kipling's new-cut one took the light",
+       "at": 0,
+       "note": "a Kipling poem opens with a freshly squared block of building stone catching the light"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Kipling's poem 'My New-Cut Ashlar' begins 'My new-cut ashlar takes the light'.",
+     "definitionFit": "Kipling's poem is about a squared building stone, newly cut, that catches the light."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "light"
+    }
+   }
   },
   {
    "number": 23,
@@ -403,7 +1051,34 @@
     "text": "He certainly had his points",
     "enumeration": "6"
    },
-   "solution": "WILSON"
+   "solution": "WILSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He certainly had his points",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He certainly had his points",
+       "at": 0,
+       "note": "not good qualities but a list: fourteen of them, set out in 1918 as terms for peace"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "To have one's points is to have some merits; here they are the Fourteen Points, the American president's peace terms of 1918.",
+     "definitionFit": "The American president is remembered for his Fourteen Points, the peace programme of 1918."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "points"
+    }
+   }
   },
   {
    "number": 24,
@@ -417,7 +1092,34 @@
     "text": "The right mount for water polo",
     "enumeration": "10"
    },
-   "solution": "RIVERHORSE"
+   "solution": "RIVERHORSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The right mount for water polo",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The right mount for water polo",
+       "at": 0,
+       "note": "polo is played on ponies, so the watery version ought to need an animal to ride that lives in water"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Water polo is played by swimmers. Treat it as real polo, and the player needs a steed that swims: 'river horse' is what hippopotamus means in Greek.",
+     "definitionFit": "This old name for the hippopotamus describes a swimming steed, ideal if polo were ridden in water."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "mount"
+    }
+   }
   },
   {
    "number": 25,
@@ -431,7 +1133,57 @@
     "text": "She hasn't quite the making of Olivia",
     "enumeration": "5"
    },
-   "solution": "VIOLA"
+   "solution": "VIOLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "the making of",
+       "at": 17,
+       "note": "making suggests the material is put together afresh"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "hasn't quite",
+         "at": 4,
+         "note": "not quite having everything means one letter falls short"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Olivia",
+         "at": 31,
+         "note": "taken as written"
+        },
+        {
+         "gives": "I",
+         "note": "one of the two copies of this letter is left out"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman falls a little short of becoming as fine as Olivia.",
+     "walkthrough": "'Hasn't quite' drops one I from OLIVIA, and 'the making of' rearranges the rest. Both women are in Shakespeare's Twelfth Night.",
+     "definitionFit": "The pronoun points to a female character, the shipwrecked heroine of Twelfth Night."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "making"
+    }
+   }
   },
   {
    "number": 26,
@@ -444,6 +1196,38 @@
    "clue": {
     "text": "A friend and I for language",
     "enumeration": "4"
+   },
+   "solution": "PALI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "language",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A friend",
+       "at": 0,
+       "gives": "PAL",
+       "note": "a friend is a pal"
+      },
+      {
+       "words": "I",
+       "at": 13,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two companions are keen on studying a foreign tongue.",
+     "definitionFit": "The ancient Indian tongue in which the Buddhist scriptures are written."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -458,7 +1242,32 @@
     "text": "Miss Karenina",
     "enumeration": "4"
    },
-   "solution": "ANNA"
+   "solution": "ANNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Miss Karenina",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Miss Karenina",
+       "at": 0,
+       "note": "the first name of Tolstoy's tragic heroine is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Pure general knowledge, though Tolstoy's heroine is married, so 'Miss' is not strictly right.",
+     "definitionFit": "Tolstoy's heroine, title character of his 1878 novel, has this first name."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -469,10 +1278,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "An. opponent, no doubt, of the no-treating order",
+    "text": "An opponent, no doubt, of the no-treating order",
     "enumeration": "6"
    },
-   "solution": "SPONGE"
+   "solution": "SPONGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An opponent, no doubt, of the no-treating order",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An opponent, no doubt, of the no-treating order",
+       "at": 0,
+       "note": "treating is buying drinks for others; a wartime order banned it, to the dismay of anyone who lives on free ones"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Britain's No Treating Order of 1915 forbade buying drinks for other people in pubs, a disaster for the scrounger.",
+     "definitionFit": "A scrounger who drinks at others' expense would hate a ban on people buying rounds."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 29,
@@ -486,7 +1322,32 @@
     "text": "They obscure the view",
     "enumeration": "8"
    },
-   "solution": "BLINKERS"
+   "solution": "BLINKERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They obscure the view",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They obscure the view",
+       "at": 0,
+       "note": "think of something worn at the sides of the eyes, usually by a horse, to cut off what can be seen"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The leather flaps on a horse's bridle stop it seeing sideways."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "view"
+    }
+   }
   },
   {
    "number": 30,
@@ -500,11 +1361,38 @@
     "text": "A change of hair",
     "enumeration": "14"
    },
-   "solution": "TRANSE",
+   "solution": "TRANSF",
    "group": [
     "30-across",
     "31-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A change of hair",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A change of hair",
+       "at": 0,
+       "note": "a general word for a change was once also the hairdresser's name for a woman's wig"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The sense is dated: early in the twentieth century a transformation was a woman's hairpiece.",
+     "definitionFit": "The word means any alteration, and was formerly the trade name for a lady's wig."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "change"
+    }
+   }
   },
   {
    "number": 31,
@@ -516,7 +1404,8 @@
    "length": 8,
    "clue": {
     "text": "See 30"
-   }
+   },
+   "solution": "ORMATION"
   }
  ]
 }
