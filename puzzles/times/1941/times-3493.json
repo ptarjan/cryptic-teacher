@@ -15,8 +15,47 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 31 answers the paper printed",
+  "printed": {
+   "1-across": "WATERCRESS",
+   "1-down": "WILDFLOWER",
+   "2-down": "TUNIS",
+   "3-down": "ROSE",
+   "4-down": "ROOKERIES",
+   "5-down": "STYLE",
+   "6-across": "LIAR",
+   "7-down": "INSURGENT",
+   "8-down": "RING",
+   "9-down": "IMITATIVE",
+   "10-across": "LONGSTORY",
+   "11-across": "MASON",
+   "12-across": "FISH",
+   "13-across": "DEBENTURE",
+   "14-down": "GRACENOTE",
+   "15-down": "STARGAZERS",
+   "16-across": "OTTER",
+   "17-down": "THEBOWERY",
+   "18-across": "IMPATIENT",
+   "19-down": "PASTILLES",
+   "20-across": "EXERCISES",
+   "21-across": "VOTER",
+   "22-across": "DOWNTRAIN",
+   "23-down": "ROWER",
+   "24-across": "ASIA",
+   "25-down": "SWIFT",
+   "27-down": "PEEL",
+   "28-across": "ANENT",
+   "29-across": "WOLVERINE",
+   "30-across": "SKYE",
+   "31-across": "PROSELYTES"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +69,33 @@
     "text": "War secrets (anag.)",
     "enumeration": "10"
    },
-   "solution": "WATERCRESS"
+   "solution": "WATERCRESS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "short for anagram, a plain instruction to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "War secrets",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Old Times clues sometimes gave only letters and the label 'anag.', with no definition: rearranged, they make a salad plant."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +109,35 @@
     "text": "An apt description of the tiger-lily-or isn't it ?",
     "enumeration": "10"
    },
-   "solution": "WILDFLOWER"
+   "solution": "WILDFLOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An apt description of the tiger-lily-or isn't it ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An apt description of the tiger-lily-or isn't it ?",
+       "at": 0,
+       "note": "take the two halves of the plant's name separately: one is a savage beast, the other a bloom"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener wonders whether a label really suits the tiger-lily.",
+     "walkthrough": "A tiger is wild and a lily is a flower, so the label suits the name; yet the plant is mostly grown in gardens, hence the doubt.",
+     "definitionFit": "A tiger is untamed and a lily blooms, though the tiger-lily is usually a cultivated garden plant."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tiger-lily"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +151,11 @@
     "text": "North African units",
     "enumeration": "5"
    },
-   "solution": "TUNIS"
+   "solution": "TUNIS",
+   "annotationWithheld": {
+    "why": "Clue as held: 'North African units'. TUNIS is an anagram of 'units', but no word of the clue signals an anagram: 'North African' is needed as the definition.",
+    "clue": "North African units"
+   }
   },
   {
    "number": 3,
@@ -69,10 +166,45 @@
    },
    "length": 4,
    "clue": {
-    "text": "The flower of 3I",
+    "text": "The flower of 31",
     "enumeration": "4"
    },
-   "solution": "ROSE"
+   "solution": "ROSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The flower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 11,
+       "note": "of can mean belonging to or coming out of, so look inside what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "31",
+       "at": 14,
+       "gives": "PROSELYTES",
+       "note": "the number points to the answer at 31 across"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The finest of some numbered company.",
+     "walkthrough": "'31' means the answer to 31 across; 'of' says the flower is found within its letters. Solve that one first.",
+     "definitionFit": "A rose is a garden bloom, one of the best known of all."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flower"
+    }
+   }
   },
   {
    "number": 4,
@@ -86,7 +218,42 @@
     "text": "Birds round a big lake",
     "enumeration": "9"
    },
-   "solution": "ROOKERIES"
+   "solution": "ROOKERIES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 6,
+       "note": "to be round something is to surround it, so one piece goes about another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Birds",
+       "at": 0,
+       "gives": "ROOKS",
+       "note": "rooks are birds of the crow family"
+      },
+      {
+       "words": "a big lake",
+       "at": 12,
+       "gives": "ERIE",
+       "note": "Erie is one of the Great Lakes of North America"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Waterfowl gather on the shores of a broad lake.",
+     "walkthrough": "There is no separate definition: 'round' wraps the birds about the lake, giving the places where such birds nest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 5,
@@ -100,7 +267,35 @@
     "text": "Used by writers of fashion articles ?",
     "enumeration": "5"
    },
-   "solution": "STYLE"
+   "solution": "STYLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Used by writers of fashion articles ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Used by writers of fashion articles ?",
+       "at": 0,
+       "note": "one word covers what is in vogue, a manner of writing and an old pointed writing tool"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Journalists on a dress magazine need some piece of equipment.",
+     "walkthrough": "The one word is both a writer's manner and what is in fashion, and it once named a pointed writing tool as well.",
+     "definitionFit": "Every author writes in some style, and style is also a word for what is fashionable."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fashion"
+    }
+   }
   },
   {
    "number": 6,
@@ -114,7 +309,34 @@
     "text": "Familiar ending",
     "enumeration": "4"
    },
-   "solution": "LIAR"
+   "solution": "LIAR",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "last",
+     "indicators": [
+      {
+       "text": "ending",
+       "at": 9,
+       "note": "an ending is the closing part, so keep only the final stretch of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Familiar",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A story closes in a way we have all met before.",
+     "walkthrough": "There is no definition: 'ending' keeps the last four letters, and they spell a person who tells untruths."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ending"
+    }
+   }
   },
   {
    "number": 7,
@@ -128,7 +350,40 @@
     "text": "Heartless insurance agent",
     "enumeration": "9"
    },
-   "solution": "INSURGENT"
+   "solution": "INSURGENT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Heartless",
+       "at": 0,
+       "note": "having no heart, so the middle is taken out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "insurance agent",
+       "at": 10,
+       "note": "taken as written"
+      },
+      {
+       "gives": "ANCEA",
+       "note": "the run in the middle, across the gap between the two words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A callous salesman of policies shows no sympathy.",
+     "walkthrough": "There is no definition. 'Heartless' removes the middle letters ANCEA from 'insurance agent', and what remains is a rebel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Heartless"
+    }
+   }
   },
   {
    "number": 8,
@@ -142,7 +397,29 @@
     "text": "Sound circle",
     "enumeration": "4"
    },
-   "solution": "RING"
+   "solution": "RING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sound",
+      "at": 0,
+      "meaning": "the noise of a bell or telephone"
+     },
+     {
+      "text": "circle",
+      "at": 6,
+      "meaning": "a round shape, or a round band such as one worn on a finger"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Sound' looks like an adjective describing the circle, but the two words are separate definitions.",
+     "definitionFit": "A bell's ring is what is heard from it, and a ring is also anything circular."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sound"
+    }
+   }
   },
   {
    "number": 9,
@@ -156,7 +433,33 @@
     "text": "Showing sincerest flattery",
     "enumeration": "9"
    },
-   "solution": "IMITATIVE"
+   "solution": "IMITATIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Showing sincerest flattery",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Showing sincerest flattery",
+       "at": 0,
+       "note": "recall the proverb about which form of flattery is the most sincere"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone pays heartfelt compliments.",
+     "walkthrough": "The proverb says imitation is the sincerest form of flattery; 'Showing' asks for the adjective.",
+     "definitionFit": "Copying others is proverbially the sincerest form of flattery, and this adjective describes one who copies."
+    },
+    "features": {
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 10,
@@ -176,7 +479,35 @@
      }
     ]
    },
-   "solution": "LONGSTORY"
+   "solution": "LONGSTORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Often cut short in conversation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Often cut short in conversation",
+       "at": 0,
+       "note": "think of the stock phrase speakers use when they skip to the point of what happened"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is always being interrupted while talking.",
+     "walkthrough": "The surface suggests a person interrupted; the phrase meant is 'to cut a long story short'.",
+     "definitionFit": "People say 'to cut a long story short' when they abridge a tale they are telling."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cut"
+    }
+   }
   },
   {
    "number": 11,
@@ -190,7 +521,41 @@
     "text": "Parent and child in the building trade",
     "enumeration": "5"
    },
-   "solution": "MASON"
+   "solution": "MASON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the building trade",
+      "at": 17,
+      "note": "a description of someone by their work, standing for the worker"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Parent",
+       "at": 0,
+       "gives": "MA",
+       "note": "ma is an informal word for mother"
+      },
+      {
+       "words": "child",
+       "at": 11,
+       "gives": "SON",
+       "note": "a son is a male child"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A family firm of builders, two generations working together.",
+     "definitionFit": "A mason works with stone or brick, so is one of those employed in construction."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Parent"
+    }
+   }
   },
   {
    "number": 12,
@@ -204,7 +569,33 @@
     "text": "Angle",
     "enumeration": "4"
    },
-   "solution": "FISH"
+   "solution": "FISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Angle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Angle",
+       "at": 0,
+       "note": "not the corner of a geometry diagram but the verb for what someone does with rod and line"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "One word is the whole clue: geometry is the false trail, and the riverbank is where to look.",
+     "definitionFit": "To angle is to try to catch something from the water with a hook and line."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Angle"
+    }
+   }
   },
   {
    "number": 13,
@@ -218,7 +609,35 @@
     "text": "A matter of interest above the ordinary",
     "enumeration": "9"
    },
-   "solution": "DEBENTURE"
+   "solution": "DEBENTURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A matter of interest above the ordinary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A matter of interest above the ordinary",
+       "at": 0,
+       "note": "interest is the money a lender earns, and the ordinary are the shares that are paid after it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something unusually fascinating has turned up.",
+     "walkthrough": "'Interest' is money paid on a loan, and 'the ordinary' means ordinary shares (common stock), whose holders are paid only after the lenders.",
+     "definitionFit": "A debenture is a company loan bond whose fixed payments rank ahead of ordinary shareholders' dividends."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "interest"
+    }
+   }
   },
   {
    "number": 14,
@@ -238,7 +657,35 @@
      }
     ]
    },
-   "solution": "GRACENOTE"
+   "solution": "GRACENOTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In which the singer is paid a tip?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In which the singer is paid a tip?",
+       "at": 0,
+       "note": "a tip is a little extra given as a favour, and paper money shares its name with something sung"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A performer gets a gratuity from a grateful audience.",
+     "walkthrough": "'Note' is both sung and spent, and 'grace' suggests something given as a favour, so the musical ornament sounds like a banknote tip.",
+     "definitionFit": "A grace note is a small musical ornament, read here as a banknote given out of kindness."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tip"
+    }
+   }
   },
   {
    "number": 15,
@@ -252,7 +699,35 @@
     "text": "They must be far-sighted people",
     "enumeration": "10"
    },
-   "solution": "STARGAZERS"
+   "solution": "STARGAZERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They must be far-sighted people",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They must be far-sighted people",
+       "at": 0,
+       "note": "far-sighted is meant literally: these people look at things an immense distance away"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some role calls for people who plan wisely ahead.",
+     "walkthrough": "'Far-sighted' sounds like wise planning; here it is seeing things unimaginably distant in the night sky.",
+     "definitionFit": "Astronomers and astrologers look at objects immensely far off, so their sight must reach a long way."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "far-sighted"
+    }
+   }
   },
   {
    "number": 16,
@@ -266,7 +741,41 @@
     "text": "Chevy Chase doesn't burn",
     "enumeration": "5"
    },
-   "solution": "OTTER"
+   "solution": "OTTER",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "doesn't",
+       "at": 12,
+       "note": "a negative: what follows is not there, so it is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Chevy Chase",
+       "at": 0,
+       "gives": "OTTERBURN",
+       "note": "the old ballad about the Border battle of 1388, named here by the Northumberland village where it was fought"
+      },
+      {
+       "words": "burn",
+       "at": 20,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hunting ground somehow survives the flames.",
+     "walkthrough": "There is no definition. 'Chevy Chase' is a ballad of the battle of Otterburn, fought between English and Scots; 'doesn't' removes BURN, leaving the river animal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "burn"
+    }
+   }
   },
   {
    "number": 17,
@@ -286,7 +795,35 @@
      }
     ]
    },
-   "solution": "THEBOWERY"
+   "solution": "THEBOWERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shady side of New York?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shady side of New York?",
+       "at": 0,
+       "note": "shady is both disreputable and leafy, and a once notorious Manhattan district has a name suggesting leafy shelter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cool spot out of the sun in the big city.",
+     "walkthrough": "A bower is a leafy shelter, so the name sounds shaded; the Manhattan street was also long known for its seedy bars and lodging houses.",
+     "definitionFit": "The Bowery was a disreputable Manhattan district, and its name also suggests being sheltered by leaves."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Shady"
+    }
+   }
   },
   {
    "number": 18,
@@ -300,7 +837,35 @@
     "text": "Condition of one who says he's the reverse",
     "enumeration": "9"
    },
-   "solution": "IMPATIENT"
+   "solution": "IMPATIENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Condition of one who says he's the reverse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Condition of one who says he's the reverse",
+       "at": 0,
+       "note": "the speaker claims the opposite quality in two words, and closing up that claim gives the very state he denies"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone insists on being the opposite of what they plainly are.",
+     "walkthrough": "Close up the apostrophe and space in \"I'm patient\" and the boast becomes its own contradiction.",
+     "definitionFit": "Anyone claiming \"I'm patient\" spells out the opposite temper, that of a person who cannot wait."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "reverse"
+    }
+   }
   },
   {
    "number": 19,
@@ -314,7 +879,53 @@
     "text": "Father's going down to sell it up",
     "enumeration": "9"
    },
-   "solution": "PASTILLES"
+   "solution": "PASTILLES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "going down to",
+       "at": 9,
+       "note": "in a column, one piece descends until it meets the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Father's",
+       "at": 0,
+       "gives": "PAS",
+       "note": "pa is an informal word for father, with the possessive s"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 31,
+         "note": "in a column, up means read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sell it",
+         "at": 23,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dad is off to dispose of the business for good.",
+     "walkthrough": "There is no definition. 'going down to' sets PAS above, and 'up' turns 'sell it' into TILLES, giving sweets for a sore throat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 20,
@@ -328,7 +939,34 @@
     "text": "They are not written in the gymnasium",
     "enumeration": "9"
    },
-   "solution": "EXERCISES"
+   "solution": "EXERCISES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are not written in the gymnasium",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are not written in the gymnasium",
+       "at": 0,
+       "note": "the same word names a pupil's written tasks and something physical, and only the physical kind is done here"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rule about what may not be written in a sports hall.",
+     "walkthrough": "Schoolwork is written in a classroom; the same word in a gym means bodily training.",
+     "definitionFit": "School exercises are done on paper, but those in a gym are done with the body."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "written"
+    }
+   }
   },
   {
    "number": 21,
@@ -343,7 +981,35 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "VOTER"
+   "solution": "VOTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "By implication, Hobson could not have been one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "By implication, Hobson could not have been one",
+       "at": 0,
+       "note": "Hobson's name stands for having no choice at all, so think of a person whose role is to choose"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something about Hobson's story rules out a job or title.",
+     "walkthrough": "Hobson was a Cambridge stable keeper whose customers had to take the horse offered, so 'Hobson's choice' is no choice.",
+     "definitionFit": "A voter picks between candidates, and Hobson's choice means having nothing to pick between."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 22,
@@ -363,7 +1029,34 @@
      }
     ]
    },
-   "solution": "DOWNTRAIN"
+   "solution": "DOWNTRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One cannot take it to London",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One cannot take it to London",
+       "at": 0,
+       "note": "take as in travel by: British railways name their two directions by whether they lead to the capital or away"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some possession must be left behind on a trip to the capital.",
+     "walkthrough": "'Take' means ride in. On British railways 'up' is towards London and 'down' is away from it.",
+     "definitionFit": "A down train runs away from London in British railway language, so it never carries passengers there."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "take"
+    }
+   }
   },
   {
    "number": 23,
@@ -377,7 +1070,35 @@
     "text": "He doesn't use the edge of the blade",
     "enumeration": "5"
    },
-   "solution": "ROWER"
+   "solution": "ROWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He doesn't use the edge of the blade",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He doesn't use the edge of the blade",
+       "at": 0,
+       "note": "the blade is not a knife's or a sword's but the flat end that pushes against water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A swordsman refuses to cut with his weapon.",
+     "walkthrough": "A sword is the false trail: an oar has a blade too, and its flat face does the work.",
+     "definitionFit": "Someone pulling an oar pushes the water with the flat of its blade."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blade"
+    }
+   }
   },
   {
    "number": 24,
@@ -391,7 +1112,34 @@
     "text": "It occurs in all cantatas I agree",
     "enumeration": "4"
    },
-   "solution": "ASIA"
+   "solution": "ASIA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "It occurs in",
+       "at": 0,
+       "note": "to occur in something is to be found inside it, so look within the letters that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "all cantatas I agree",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A listener concedes that some musical feature turns up in every cantata.",
+     "walkthrough": "There is no definition: 'It occurs in' says the continent is found inside the words, running from the end of 'cantatas'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "agree"
+    }
+   }
   },
   {
    "number": 25,
@@ -405,7 +1153,35 @@
     "text": "Ornithological storyteller",
     "enumeration": "5"
    },
-   "solution": "SWIFT"
+   "solution": "SWIFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ornithological storyteller",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ornithological storyteller",
+       "at": 0,
+       "note": "an author whose surname is also the name of a bird"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody spins yarns about birds.",
+     "walkthrough": "The writer is Jonathan, author of Gulliver's Travels; the bird is a fast flier.",
+     "definitionFit": "Jonathan Swift wrote Gulliver's Travels, and a swift is a fast-flying bird."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Ornithological"
+    }
+   }
   },
   {
    "number": 26,
@@ -418,6 +1194,36 @@
    "clue": {
     "text": "Wound up",
     "enumeration": "4"
+   },
+   "solution": "BATS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 6,
+       "note": "in a column, up means read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wound",
+       "at": 0,
+       "gives": "STAB",
+       "note": "to stab is to injure with a knife"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Wound up' reads like finished or tense. There is no definition: 'Wound' is an injury, and 'up' turns STAB round."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Wound"
+    }
    }
   },
   {
@@ -432,7 +1238,30 @@
     "text": "A strip of a statesman",
     "enumeration": "4"
    },
-   "solution": "PEEL"
+   "solution": "PEEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A strip",
+      "at": 0,
+      "meaning": "a piece of rind taken off a fruit"
+     },
+     {
+      "text": "a statesman",
+      "at": 11,
+      "meaning": "Sir Robert, the British prime minister who founded London's police"
+     }
+    ],
+    "explanation": {
+     "surface": "A lanky politician, or perhaps a newspaper cartoon about one.",
+     "walkthrough": "Sir Robert was the prime minister whose name gave British police the nickname 'bobbies'.",
+     "definitionFit": "A piece of orange peel is a thin strip, and Sir Robert Peel was a British prime minister."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "strip"
+    }
+   }
   },
   {
    "number": 28,
@@ -446,7 +1275,44 @@
     "text": "An enterprising start",
     "enumeration": "5"
    },
-   "solution": "ANENT"
+   "solution": "ANENT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start",
+         "at": 16,
+         "note": "a start is the opening part, so only the first few letters are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "enterprising",
+         "at": 3
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody begins a venture with plenty of initiative.",
+     "walkthrough": "There is no definition. 'start' takes the first three letters of 'enterprising'; the result is an old, chiefly Scottish word for 'about'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "start"
+    }
+   }
   },
   {
    "number": 29,
@@ -460,7 +1326,34 @@
     "text": "American glutton",
     "enumeration": "9"
    },
-   "solution": "WOLVERINE"
+   "solution": "WOLVERINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "American glutton",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "American glutton",
+       "at": 0,
+       "note": "not a greedy person: glutton is also the name of a fierce northern animal of the weasel family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in the United States eats far too much.",
+     "walkthrough": "'Glutton' is the European name for an animal that North Americans call by another.",
+     "definitionFit": "The wolverine is the North American name for the animal known in Europe as the glutton."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "glutton"
+    }
+   }
   },
   {
    "number": 30,
@@ -474,7 +1367,35 @@
     "text": "An assortment of keys",
     "enumeration": "4"
    },
-   "solution": "SKYE"
+   "solution": "SKYE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "An assortment of",
+       "at": 0,
+       "note": "an assortment is a jumbled mixture, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "keys",
+       "at": 17,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bunch of different keys on a ring.",
+     "walkthrough": "There is no definition: mix the letters and a Scottish island appears."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "keys"
+    }
+   }
   },
   {
    "number": 31,
@@ -488,7 +1409,35 @@
     "text": "They can hardly be expected to keep faith",
     "enumeration": "10"
    },
-   "solution": "PROSELYTES"
+   "solution": "PROSELYTES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They can hardly be expected to keep faith",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They can hardly be expected to keep faith",
+       "at": 0,
+       "note": "keeping faith is holding on to a religion here, and these people have given one up for another"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A complaint about people who cannot be trusted to stay loyal.",
+     "walkthrough": "'Keep faith' sounds like being loyal; here it is literally keeping the religion they started with.",
+     "definitionFit": "Proselytes are converts, so they have by nature abandoned the religion they used to hold."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "faith"
+    }
+   }
   }
  ]
 }
