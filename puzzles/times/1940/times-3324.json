@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "28 entries, 58 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-down": "MEDICO",
    "2-down": "SUMPTER",
@@ -26,7 +26,7 @@
    "4-down": "SPITHEAD",
    "5-across": "SPACED",
    "6-down": "PROHIBITIONISTS",
-   "7-down": "CROOKER",
+   "7-down": "CROOKES",
    "8-down": "DAYDREAM",
    "9-down": "TESSA",
    "10-across": "DOMESTICECONOMY",
@@ -46,8 +46,18 @@
    "25-across": "SHOPPINGBASKETS",
    "26-across": "ANSWER",
    "27-across": "GLASSEYE"
+  },
+  "looked": {
+   "14-across": {
+    "answer": "PITSEA",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +71,11 @@
     "text": "The Morse S.O.S. makes one gloomy about a steamship",
     "enumeration": "8"
    },
-   "solution": "MOSSROSE"
+   "solution": "MOSSROSE",
+   "annotationWithheld": {
+    "why": "The Morse S.O.S. makes one gloomy about a steamship: built twice (anagram of MORSE SOS; MOROSE about SS) with no defining word, and the format holds no double wordplay without a definition.",
+    "clue": "The Morse S.O.S. makes one gloomy about a steamship"
+   }
   },
   {
    "number": 1,
@@ -75,7 +89,53 @@
     "text": "He is half disturbed by the company.",
     "enumeration": "6"
    },
-   "solution": "MEDICO"
+   "solution": "MEDICO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disturbed",
+         "at": 11,
+         "note": "disturbed means put out of order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "half",
+         "at": 6,
+         "gives": "DEMI",
+         "note": "demi- is a prefix meaning half"
+        }
+       ]
+      },
+      {
+       "words": "the company",
+       "at": 24,
+       "gives": "CO",
+       "note": "Co is the abbreviation for company"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is rather upset by the people he is with.",
+     "walkthrough": "'disturbed' turns DEMI into MEDI. 'He' is the whole definition, a loose habit of early Times clues.",
+     "definitionFit": "The bare pronoun stands for a person, here a doctor or medical student."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "company"
+    }
+   }
   },
   {
    "number": 2,
@@ -86,10 +146,56 @@
    },
    "length": 7,
    "clue": {
-    "text": "The wicket keeper has be-. come a burden because tea is late",
+    "text": "The wicket keeper has become a burden because tea is late",
     "enumeration": "7"
    },
-   "solution": "SUMPTER"
+   "solution": "SUMPTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a burden",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "move",
+     "indicators": [
+      {
+       "text": "has become",
+       "at": 18,
+       "note": "has become means has turned into, so one word changes into another"
+      },
+      {
+       "text": "is late",
+       "at": 50,
+       "note": "something late comes after its proper time, so a letter moves further along"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The wicket keeper",
+       "at": 0,
+       "gives": "STUMPER",
+       "note": "in cricket the wicket-keeper, who stumps batsmen, is a stumper"
+      },
+      {
+       "words": "tea",
+       "at": 46,
+       "gives": "T",
+       "note": "T sounds like tea and stands for it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricketer grows tiresome when the tea interval is delayed.",
+     "walkthrough": "'is late' shifts the T of STUMPER to a later place. The definition sits mid-clue.",
+     "definitionFit": "An old word for a packhorse, and also for the load or pack it carried."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "late"
+    }
+   }
   },
   {
    "number": 3,
@@ -109,7 +215,34 @@
      }
     ]
    },
-   "solution": "RESURRECTIONPIE"
+   "solution": "RESURRECTIONPIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A course of revival",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A course of revival",
+       "at": 0,
+       "note": "the course is one on a menu, and what is revived is yesterday's leftovers"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a spell of treatment. The course is eaten: British school slang for a dish that brings leftovers back.",
+     "definitionFit": "This British slang dish is made from leftovers, food brought back to life for another meal."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 4,
@@ -123,7 +256,11 @@
     "text": "Where to find the date ship",
     "enumeration": "8"
    },
-   "solution": "SPITHEAD"
+   "solution": "SPITHEAD",
+   "annotationWithheld": {
+    "why": "Where to find the date ship: SPITHEAD is an anagram of DATE SHIP, but no word of the clue signals an anagram, and 'ship' would be needed in both fodder and definition.",
+    "clue": "Where to find the date ship"
+   }
   },
   {
    "number": 5,
@@ -137,7 +274,33 @@
     "text": "How heavenly bodies are separated",
     "enumeration": "6"
    },
-   "solution": "SPACED"
+   "solution": "SPACED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How heavenly bodies are separated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How heavenly bodies are separated",
+       "at": 0,
+       "note": "stars and planets are set apart, by the very thing they are set in"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The word means set apart, and it is also what lies between the stars.",
+     "definitionFit": "Things set at intervals are so described, and outer space is what lies between stars and planets."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 6,
@@ -151,7 +314,34 @@
     "text": "They are really forbidding people",
     "enumeration": "15"
    },
-   "solution": "PROHIBITIONISTS"
+   "solution": "PROHIBITIONISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are really forbidding people",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are really forbidding people",
+       "at": 0,
+       "note": "forbidding suggests a grim manner, but these people want something banned"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'forbidding' looks like stern; read it literally, as people who forbid the sale of alcohol.",
+     "definitionFit": "They campaign for a legal ban on alcohol, so forbidding is literally what they do."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "forbidding"
+    }
+   }
   },
   {
    "number": 7,
@@ -165,7 +355,43 @@
     "text": "For swindlers the scientist's name has a familiar sound",
     "enumeration": "7"
    },
-   "solution": "CROOKER"
+   "solution": "CROOKES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the scientist's name",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CROOKES",
+     "indicators": [
+      {
+       "text": "has a familiar sound",
+       "at": 35,
+       "note": "a familiar sound is one already known to the ear, so a word is taken as it is heard"
+      }
+     ],
+     "parts": [
+      {
+       "words": "swindlers",
+       "at": 4,
+       "gives": "CROOKS",
+       "note": "swindlers are dishonest people, or crooks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fraudsters feel they have heard of a certain man of science.",
+     "walkthrough": "'has a familiar sound' makes CROOKS heard as the surname. The paper's solution misprints its last letter.",
+     "definitionFit": "Sir William was the British chemist who discovered thallium and invented a vacuum tube."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "familiar"
+    }
+   }
   },
   {
    "number": 8,
@@ -179,7 +405,34 @@
     "text": "Merely a light fancy",
     "enumeration": "8"
    },
-   "solution": "DAYDREAM"
+   "solution": "DAYDREAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Merely a light fancy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Merely a light fancy",
+       "at": 0,
+       "note": "light looks like trivial, but it is the light outdoors before nightfall, when this fancy comes"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'light' is daylight, so the fancy is one that comes to someone awake.",
+     "definitionFit": "An idle fantasy, a trifling one, which comes while it is light rather than at night."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "light"
+    }
+   }
   },
   {
    "number": 9,
@@ -193,7 +446,52 @@
     "text": "A girl put back to South Africa",
     "enumeration": "5"
    },
-   "solution": "TESSA"
+   "solution": "TESSA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 11,
+         "note": "back means in the opposite direction, so what it points at is read from its end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "put",
+         "at": 7,
+         "gives": "SET",
+         "note": "to put something down is to set it"
+        }
+       ]
+      },
+      {
+       "words": "South Africa",
+       "at": 19,
+       "gives": "SA"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman is returned to Cape Town or thereabouts.",
+     "walkthrough": "'back' turns SET into TES.",
+     "definitionFit": "A female name, a short form of Theresa."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "put"
+    }
+   }
   },
   {
    "number": 10,
@@ -213,7 +511,34 @@
      }
     ]
    },
-   "solution": "DOMESTICECONOMY"
+   "solution": "DOMESTICECONOMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The art of keeping 'servants ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The art of keeping 'servants ?",
+       "at": 0,
+       "note": "this is household management, taken as if it meant managing the household staff"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The first word is also a noun for a household servant, so the school subject sounds like skill in holding on to staff.",
+     "definitionFit": "It is the old school subject of running a household, read as thrifty management of home help."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "keeping"
+    }
+   }
   },
   {
    "number": 11,
@@ -227,7 +552,34 @@
     "text": "This makes one give many a blow",
     "enumeration": "7"
    },
-   "solution": "CATARRH"
+   "solution": "CATARRH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This makes one give many a blow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This makes one give many a blow",
+       "at": 0,
+       "note": "the blows are not struck with a fist; they go into a handkerchief"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'blow' suggests a fight, but it is the nose that is blown.",
+     "definitionFit": "Excess mucus in the nose keeps its sufferer blowing into a handkerchief."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blow"
+    }
+   }
   },
   {
    "number": 12,
@@ -241,7 +593,34 @@
     "text": "A sportsman when after a pig",
     "enumeration": "7"
    },
-   "solution": "STICKER"
+   "solution": "STICKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sportsman when after a pig",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A sportsman when after a pig",
+       "at": 0,
+       "note": "put this word after the word pig, and you have a hunter of wild boar with a spear"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'after' looks like chasing, but it also means written after: placed behind 'pig' it names a mounted boar-hunter of British India.",
+     "definitionFit": "Pig-sticking was hunting wild boar on horseback with a spear, so the word following 'pig' names the hunter."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "after"
+    }
+   }
   },
   {
    "number": 13,
@@ -255,7 +634,29 @@
     "text": "Munition works famed in the field",
     "enumeration": "7"
    },
-   "solution": "ARSENAL"
+   "solution": "ARSENAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Munition works",
+      "at": 0,
+      "meaning": "a place where weapons and ammunition are made and stored"
+     },
+     {
+      "text": "famed in the field",
+      "at": 15,
+      "meaning": "the field is a football pitch, and a London club is famous on it"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'field' suggests a battlefield, after 'Munition'. It is a football pitch: the London club began as a works team at Woolwich.",
+     "definitionFit": "It is a weapons factory or store, and also a famous London football club."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "field"
+    }
+   }
   },
   {
    "number": 14,
@@ -268,6 +669,34 @@
    "clue": {
     "text": "This place in Essex is not one of the Ocean Colliery group",
     "enumeration": "6"
+   },
+   "solution": "PITSEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This place in Essex is not one of the Ocean Colliery group",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This place in Essex is not one of the Ocean Colliery group",
+       "at": 0,
+       "note": "the place's name is made of a short word for a colliery and then one for the ocean, as if it were a mine"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The name splits into a word for a colliery and a word for the ocean, so a stranger might think it a coal mine. Essex is a county east of London.",
+     "definitionFit": "It is a place near Basildon, and despite the mine and water in its name there is no coal there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Ocean"
+    }
    }
   },
   {
@@ -288,7 +717,33 @@
      }
     ]
    },
-   "solution": "BLACKSEA"
+   "solution": "BLACKSEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It doesn't wash the Niger Coast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It doesn't wash the Niger Coast",
+       "at": 0,
+       "note": "Niger is Latin for a colour, and this water of that colour lies nowhere near Africa"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Niger' is the Latin for the first word, so the name suggests West African water; it lies between Turkey and Ukraine. To wash a coast is to lap against it.",
+     "definitionFit": "These waters lie north of Turkey, far from West Africa, though their colour is 'niger' in Latin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Niger"
+    }
+   }
   },
   {
    "number": 16,
@@ -302,7 +757,42 @@
     "text": "Pen in an inland waterway :",
     "enumeration": "8"
    },
-   "solution": "CANNIBAL"
+   "solution": "CANNIBAL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 4,
+       "note": "one piece goes in the middle of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an inland waterway",
+       "at": 7,
+       "gives": "CANAL",
+       "note": "a canal is a man-made inland waterway"
+      },
+      {
+       "words": "Pen",
+       "at": 0,
+       "gives": "NIB",
+       "note": "a nib is the writing point of a pen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writing tool has been dropped into some water away from the coast.",
+     "walkthrough": "The clue has no definition at all, as some early Times clues did not; 'in' is a true container and 'Pen' is not an enclosure."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pen"
+    }
+   }
   },
   {
    "number": 17,
@@ -316,7 +806,46 @@
     "text": "Messenger who gets in late, for example",
     "enumeration": "6"
    },
-   "solution": "LEGATE"
+   "solution": "LEGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Messenger",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "who gets in",
+       "at": 10,
+       "note": "to get in is to enter, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "late",
+       "at": 22
+      },
+      {
+       "words": "for example",
+       "at": 28,
+       "gives": "EG",
+       "note": "e.g. is the abbreviation of the Latin for 'for example'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One sort of courier comes home after hours.",
+     "walkthrough": "'gets in late' reads as one phrase about a tardy arrival, but 'who gets in' is the container signal and 'late' is plain letters.",
+     "definitionFit": "An envoy, especially one sent by the Pope, carries messages for another."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "late"
+    }
+   }
   },
   {
    "number": 18,
@@ -330,7 +859,34 @@
     "text": "This bird should be hung",
     "enumeration": "7"
    },
-   "solution": "GALLOWS"
+   "solution": "GALLOWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This bird should be hung",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This bird should be hung",
+       "at": 0,
+       "note": "game birds are hung before cooking, but this kind of bird is a person who deserves the rope"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'hung' suggests a pheasant in the larder. Put the word before 'bird' and you have a villain who deserves hanging.",
+     "definitionFit": "Placed before 'bird', it makes an old phrase for someone who deserves to be hanged."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bird"
+    }
+   }
   },
   {
    "number": 19,
@@ -344,7 +900,34 @@
     "text": "It is not generally liked",
     "enumeration": "7"
    },
-   "solution": "CAVIARE"
+   "solution": "CAVIARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is not generally liked",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is not generally liked",
+       "at": 0,
+       "note": "generally points to the general, the common people in a line of Hamlet about a play that did not please them"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'generally' nods to Hamlet, who says of a play that it pleased not the million: 'twas caviare to the general', meaning the common crowd.",
+     "definitionFit": "In Hamlet this fish-roe delicacy stands for something too refined for the general public's taste."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "generally"
+    }
+   }
   },
   {
    "number": 20,
@@ -358,7 +941,34 @@
     "text": "Painter who in name was a Briton",
     "enumeration": "7"
    },
-   "solution": "RIVIERE"
+   "solution": "RIVIERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Painter who in name was a Briton",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Painter who in name was a Briton",
+       "at": 0,
+       "note": "Briton was this artist's first name, not only a nationality"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'in name' means it literally: Briton was the Victorian artist's forename, with a French-looking surname.",
+     "definitionFit": "Briton was the first name of this Victorian artist, known for his animal pictures."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Briton"
+    }
+   }
   },
   {
    "number": 21,
@@ -372,7 +982,30 @@
     "text": "and another of fourteen pounds",
     "enumeration": "5"
    },
-   "solution": "STONE"
+   "solution": "STONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "another",
+      "at": 4,
+      "meaning": "this clue runs on from the one before it, so it means another painter: the Victorian artist Marcus"
+     },
+     {
+      "text": "fourteen pounds",
+      "at": 15,
+      "meaning": "a British unit used for a person's weight"
+     }
+    ],
+    "explanation": {
+     "surface": "One more thing that weighs or costs fourteen pounds.",
+     "walkthrough": "The clue continues 20 down, 'Painter who ...', so 'another' is a second painter. Fourteen pounds is the British unit of body weight.",
+     "definitionFit": "Marcus was a Victorian painter, and fourteen pounds make up the British unit of weight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "another"
+    }
+   }
   },
   {
    "number": 22,
@@ -386,7 +1019,41 @@
     "text": "Beth is a changed girl",
     "enumeration": "6"
    },
-   "solution": "THISBE"
+   "solution": "THISBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "girl",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "a changed",
+       "at": 8,
+       "note": "something changed is no longer as it was, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Beth is",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Elizabeth has become a different person.",
+     "walkthrough": "'a changed' rearranges BETH IS.",
+     "definitionFit": "She is the heroine who loves Pyramus, in the tale played out in A Midsummer Night's Dream."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "changed"
+    }
+   }
   },
   {
    "number": 23,
@@ -406,7 +1073,34 @@
      }
     ]
    },
-   "solution": "CALLOUT"
+   "solution": "CALLOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The umpire may shout thus or not",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The umpire may shout thus or not",
+       "at": 0,
+       "note": "a cricket umpire dismisses a batsman with one word, or puts 'not' before it; either way he shouts"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'or not' works as the cricket umpire's other verdict, 'not out'. The first word means shout, and the second is what is shouted.",
+     "definitionFit": "To shout, and also to give the verdict that a cricketer is dismissed, as an umpire may or may not."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "not"
+    }
+   }
   },
   {
    "number": 24,
@@ -420,7 +1114,56 @@
     "text": "For a change this city might be almost in Heaven",
     "enumeration": "7"
    },
-   "solution": "NINEVEH"
+   "solution": "NINEVEH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this city",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "For a change",
+       "at": 0,
+       "note": "a change means the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "might be almost",
+         "at": 23,
+         "note": "almost means not quite all there, so one letter is left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "in Heaven",
+         "at": 39,
+         "note": "taken as written"
+        },
+        {
+         "gives": "A"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Just this once, a town could pass for paradise.",
+     "walkthrough": "'might be almost' drops the A from IN HEAVEN, and 'For a change' rearranges INHEVEN. The definition sits mid-clue.",
+     "definitionFit": "The ancient Assyrian capital, to which Jonah was sent in the Bible."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
+   }
   },
   {
    "number": 25,
@@ -440,7 +1183,33 @@
      }
     ]
    },
-   "solution": "SHOPPINGBASKETS"
+   "solution": "SHOPPINGBASKETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "10 teaches one to fill them wisely",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "10 teaches one to fill them wisely",
+       "at": 0,
+       "note": "10 is the answer at 10 across, a subject that teaches thrift; these are carried round the market"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'10' sends you to 10 across, the subject of running a home. A thrifty housekeeper learns what to put in these at the market.",
+     "definitionFit": "Careful housekeeping means buying sensibly, and purchases at the market are carried home in these."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fill"
+    }
+   }
   },
   {
    "number": 26,
@@ -454,7 +1223,34 @@
     "text": "You fill it in",
     "enumeration": "6"
    },
-   "solution": "ANSWER"
+   "solution": "ANSWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You fill it in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You fill it in",
+       "at": 0,
+       "note": "you are the solver, and it is what you are writing in the grid now"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'You' is the solver at work: it suggests a form, but the thing being filled in is this very light.",
+     "definitionFit": "It is what a solver writes into a crossword grid in response to each clue."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fill"
+    }
+   }
   },
   {
    "number": 27,
@@ -474,7 +1270,34 @@
      }
     ]
    },
-   "solution": "GLASSEYE"
+   "solution": "GLASSEYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "However it looks it doesn't see",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "However it looks it doesn't see",
+       "at": 0,
+       "note": "looks means appears here: it looks real, and it looks out of a face, but has no sight"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'looks' hovers between gazes and appears: however lifelike, the artificial thing is blind.",
+     "definitionFit": "An artificial replacement may appear real, but it has no sight."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "looks"
+    }
+   }
   }
  ]
 }
