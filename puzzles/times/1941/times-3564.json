@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), or as the one past answer its crossings left that the printed letters allow, agrees with the 20 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 20 answers the paper printed",
   "printed": {
    "1-across": "PASSBOOK",
    "2-down": "SENTENTIOUSNESS",
@@ -40,8 +40,47 @@
    "24-down": "WEAR",
    "26-across": "DESIRE",
    "27-across": "BENSUSAN"
+  },
+  "reopened": {
+   "6-down": "ABLE",
+   "19-across": "REHORSE"
+  },
+  "looked": {
+   "5-across": {
+    "answer": "GAMBIT",
+    "sure": 98,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "ABLE",
+    "sure": 50,
+    "flag": true
+   },
+   "16-down": {
+    "answer": "SHADOWED",
+    "sure": 80,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "BEMOUSE",
+    "sure": 4,
+    "flag": true
+   },
+   "22-across": {
+    "answer": "DASH",
+    "sure": 97,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "WEEKENDVISITORS",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -55,7 +94,35 @@
     "text": "A volume of some account",
     "enumeration": "8"
    },
-   "solution": "PASSBOOK"
+   "solution": "PASSBOOK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A volume of some account",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A volume of some account",
+       "at": 0,
+       "note": "the account is one held at a bank, and the volume is the small one its holder keeps"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A book of real importance is being recommended.",
+     "walkthrough": "'Of some account' sounds like praise for an important book; here the account is a bank account.",
+     "definitionFit": "It is a little volume in which a bank or savings society records a customer's deposits and withdrawals."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "account"
+    }
+   }
   },
   {
    "number": 1,
@@ -69,7 +136,47 @@
     "text": "Ancient Briton who has got on as a general",
     "enumeration": "6"
    },
-   "solution": "PICTON"
+   "solution": "PICTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a general",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "who has got",
+       "at": 15,
+       "note": "having got something means it is added on to what is there"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ancient Briton",
+       "at": 0,
+       "gives": "PICT",
+       "note": "the Picts were an ancient people of northern Britain"
+      },
+      {
+       "words": "on",
+       "at": 27,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An early Briton rose to high rank in the army.",
+     "walkthrough": "'got on' reads as 'succeeded', but 'who has got' simply attaches the word ON.",
+     "definitionFit": "Sir Thomas Picton was the Welsh lieutenant-general killed at Waterloo."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
+   }
   },
   {
    "number": 2,
@@ -83,7 +190,35 @@
     "text": "What the convicted prisoner thought the judge was full of?",
     "enumeration": "15"
    },
-   "solution": "SENTENTIOUSNESS"
+   "solution": "SENTENTIOUSNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the convicted prisoner thought the judge was full of?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What the convicted prisoner thought the judge was full of?",
+       "at": 0,
+       "note": "a judge hands out jail terms, and the word for those lurks in a term for pompous moralising"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man in the dock has a rude opinion of the judge.",
+     "walkthrough": "A pun on 'sentence': the prisoner has just been given one, and the answer comes from the same Latin root but means pompous moralising.",
+     "definitionFit": "It means pompous moralising, as a judge might do, and it sounds like being full of sentences."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "full"
+    }
+   }
   },
   {
    "number": 3,
@@ -97,7 +232,35 @@
     "text": "Their dealings are spiritless",
     "enumeration": "10"
    },
-   "solution": "BEERHOUSES"
+   "solution": "BEERHOUSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Their dealings are spiritless",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Their dealings are spiritless",
+       "at": 0,
+       "note": "the spirits are gin, whisky and the like, which certain licensed premises may not sell"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "These people do business without any energy.",
+     "walkthrough": "'Spiritless' suggests listless; here it means selling no spirits. In Britain some premises were licensed for weaker drink only.",
+     "definitionFit": "These were British premises licensed to sell ale and stout but no gin or whisky."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spiritless"
+    }
+   }
   },
   {
    "number": 4,
@@ -111,7 +274,42 @@
     "text": "Best coal here takes some getting over",
     "enumeration": "8"
    },
-   "solution": "OBSTACLE"
+   "solution": "OBSTACLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "takes some getting over",
+      "at": 15,
+      "note": "a verb phrase used for the thing it describes, one that is hard to pass"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "here",
+       "at": 10,
+       "note": "in this place, meaning in the grid, where the same letters stand in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Best coal",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The finest coal is hard to obtain from this pit.",
+     "walkthrough": "'here' is the only signal to rearrange BEST COAL, a loose one typical of old puzzles.",
+     "definitionFit": "A barrier in your way is a thing that needs effort to climb or overcome."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "getting"
+    }
+   }
   },
   {
    "number": 5,
@@ -124,6 +322,34 @@
    "clue": {
     "text": "This opening involves some sacrifice",
     "enumeration": "6"
+   },
+   "solution": "GAMBIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This opening involves some sacrifice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This opening involves some sacrifice",
+       "at": 0,
+       "note": "the opening is at chess, where a player gives up a pawn or so early on for a better position"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Taking up a new job opportunity will mean giving something up.",
+     "walkthrough": "'Opening' suggests a career opportunity, but it belongs to the chessboard.",
+     "definitionFit": "In chess it names a start to the game that offers up a pawn or piece for advantage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "opening"
+    }
    }
   },
   {
@@ -157,7 +383,35 @@
      }
     ]
    },
-   "solution": "BOARDINGSCHOOLS"
+   "solution": "BOARDINGSCHOOLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where pupils are taught how to get on in the Navy?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where pupils are taught how to get on in the Navy?",
+       "at": 0,
+       "note": "to get on in the Navy is taken as climbing on to a ship, so the lessons would be in doing that"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A college prepares young people for a successful naval career.",
+     "walkthrough": "'Get on' suggests promotion, but it means to go on to a ship. The question mark admits the pun on places where pupils live in.",
+     "definitionFit": "Pupils live at these, and the name could suggest lessons in stepping on to ships."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "get"
+    }
+   }
   },
   {
    "number": 8,
@@ -171,7 +425,35 @@
     "text": "He presumably is not lacking in will-power",
     "enumeration": "8"
    },
-   "solution": "TESTATOR"
+   "solution": "TESTATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He presumably is not lacking in will-power",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He presumably is not lacking in will-power",
+       "at": 0,
+       "note": "the will is the legal document that disposes of property after a death"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Here is a man of firm resolve.",
+     "walkthrough": "'Will-power' suggests determination; here it is the power to make a legal will.",
+     "definitionFit": "A person who leaves a legal will has the power to bequeath property."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "will-power"
+    }
+   }
   },
   {
    "number": 9,
@@ -185,7 +467,34 @@
     "text": "A place laid for 17",
     "enumeration": "5"
    },
-   "solution": "COVER"
+   "solution": "COVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A place laid for 17",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A place laid for 17",
+       "at": 0,
+       "note": "the number is another clue's answer, an hour for eating, so the place is one set at table"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The table is being set for seventeen guests.",
+     "walkthrough": "'17' looks like a head count, but it points to the answer at 17 down, when people sit down to eat.",
+     "definitionFit": "In a restaurant it is the setting of cutlery and so on for one diner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "17"
+    }
+   }
   },
   {
    "number": 10,
@@ -205,7 +514,35 @@
      }
     ]
    },
-   "solution": "CONVERSIONLOANS"
+   "solution": "CONVERSIONLOANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not money advanced for missionary effort",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not money advanced for missionary effort",
+       "at": 0,
+       "note": "a warning against a tempting misreading: a Treasury term might sound as if it paid for winning souls"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is refusing to fund a mission to the heathen.",
+     "walkthrough": "The clue says what the answer is not: missionaries change people's faith, but the change in this financial term is from one government stock to another.",
+     "definitionFit": "Governments issued these to swap old debt for new stock; they do not finance the winning of religious converts."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "missionary"
+    }
+   }
   },
   {
    "number": 11,
@@ -219,7 +556,46 @@
     "text": "A dove there becomes too warm like this",
     "enumeration": "10"
    },
-   "solution": "OVERHEATED"
+   "solution": "OVERHEATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "too warm",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "becomes",
+       "at": 13,
+       "note": "becoming is turning into something else, so the letters take a new order"
+      },
+      {
+       "text": "like this",
+       "at": 30,
+       "note": "in this fashion: points to the altered arrangement that is to be written in"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A dove there",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dove in a certain spot suffers from the heat.",
+     "walkthrough": "'becomes' and 'like this' together tell you to rearrange A DOVE THERE, ten letters.",
+     "definitionFit": "Something heated beyond a comfortable or safe point is hotter than it should be."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "becomes"
+    }
+   }
   },
   {
    "number": 12,
@@ -233,7 +609,34 @@
     "text": "\" Teach the young how to shoot \" (Thomson)",
     "enumeration": "4"
    },
-   "solution": "IDEA"
+   "solution": "IDEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" Teach the young how to shoot \" (Thomson)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\" Teach the young how to shoot \" (Thomson)",
+       "at": 0,
+       "note": "a line of James Thomson's poem The Seasons with one word left out after 'young'; shooting here is sprouting"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet wants children to be trained with guns.",
+     "walkthrough": "A word is missing from the quotation, after 'young'. Thomson's poem 'Spring' is about educating children, and 'shoot' means to sprout like a plant.",
+     "definitionFit": "Thomson wrote 'To teach the young idea how to shoot', meaning to help a child's thoughts grow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shoot"
+    }
+   }
   },
   {
    "number": 13,
@@ -247,7 +650,58 @@
     "text": "At or back to towns",
     "enumeration": "10"
    },
-   "solution": "ATROCITIES"
+   "solution": "ATROCITIES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 11,
+       "note": "adding one thing to another, so the next piece is joined on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "At",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 6,
+         "note": "going back means the letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "or",
+         "at": 3,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "towns",
+       "at": 14,
+       "gives": "CITIES",
+       "note": "cities are large towns"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is in, or returning to, built-up places.",
+     "walkthrough": "The clue has no definition. 'back' turns OR into RO, and 'to' joins it to CITIES."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 14,
@@ -261,7 +715,48 @@
     "text": "The tinker sets about the canvasser in good form",
     "enumeration": "7"
    },
-   "solution": "STOUTLY"
+   "solution": "STOUTLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in good form",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "sets about",
+       "at": 11,
+       "note": "to set something about another is to place it around, so one piece encloses the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The tinker",
+       "at": 0,
+       "gives": "SLY",
+       "note": "Christopher Sly is the drunken tinker in Shakespeare's The Taming of the Shrew"
+      },
+      {
+       "words": "the canvasser",
+       "at": 22,
+       "gives": "TOUT",
+       "note": "a tout is someone who canvasses for custom"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tinker gives a doorstep canvasser a vigorous thrashing.",
+     "walkthrough": "'sets about' looks like an attack but is the container signal. The tinker is a particular one: Christopher Sly, from Shakespeare's The Taming of the Shrew.",
+     "definitionFit": "Doing something sturdily and with vigour is doing it as a person in fine condition would."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 15,
@@ -275,7 +770,41 @@
     "text": "Potable form of ingots",
     "enumeration": "6"
    },
-   "solution": "STINGO"
+   "solution": "STINGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Potable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "form of",
+       "at": 8,
+       "note": "a different form means the same letters in another shape"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ingots",
+       "at": 16,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bars of metal have been turned into something drinkable.",
+     "walkthrough": "'form of' rearranges INGOTS. 'Potable' is used as a noun, a thing to drink.",
+     "definitionFit": "It is an old English name for strong ale, and a potable is any drink."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Potable"
+    }
+   }
   },
   {
    "number": 16,
@@ -288,6 +817,35 @@
    "clue": {
     "text": "The man who is obviously has something to keep dark",
     "enumeration": "8"
+   },
+   "solution": "SHADOWED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The man who is obviously has something to keep dark",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The man who is obviously has something to keep dark",
+       "at": 0,
+       "note": "pause after 'is': a man followed by detectives must have a secret, and darkness also hints at lack of light"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man plainly has a secret to hide.",
+     "walkthrough": "Pause after 'is', where the answer fits: a man being tailed must have a secret. 'Dark' also suits its other sense, put in the shade.",
+     "definitionFit": "Someone followed secretly by detectives is suspected of hiding something, and the word also means darkened."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dark"
+    }
    }
   },
   {
@@ -302,7 +860,34 @@
     "text": "Its near approach is often gonged",
     "enumeration": "8"
    },
-   "solution": "MEALTIME"
+   "solution": "MEALTIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its near approach is often gonged",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its near approach is often gonged",
+       "at": 0,
+       "note": "in a large house or hotel a gong was struck to call everyone to the table"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is coming close, and a gong warns of it.",
+     "walkthrough": "In British country houses and hotels a gong was sounded to say that dinner was about to be served.",
+     "definitionFit": "A dinner gong announces that the hour for eating is close."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "approach"
+    }
+   }
   },
   {
    "number": 18,
@@ -315,6 +900,48 @@
    "clue": {
     "text": "The statesman seems to remain in suspense about nothing",
     "enumeration": "6"
+   },
+   "solution": "HOOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The statesman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 42,
+       "note": "about can mean around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "remain in suspense",
+       "at": 23,
+       "gives": "HOVER",
+       "note": "to hover is to hang in the air, staying suspended"
+      },
+      {
+       "words": "nothing",
+       "at": 48,
+       "gives": "O",
+       "note": "nothing is zero, which looks like the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician is kept anxious over a trifle.",
+     "walkthrough": "'about' reads as 'concerning', but it puts HOVER round O.",
+     "definitionFit": "Herbert Hoover was the American president from 1929 to 1933."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -342,7 +969,33 @@
     "text": "Cash in hand, perhaps",
     "enumeration": "5"
    },
-   "solution": "READY"
+   "solution": "READY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cash in hand, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cash in hand, perhaps",
+       "at": 0,
+       "note": "an informal British word for money that can be spent at once"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worker may be getting paid in notes.",
+     "walkthrough": "In British slang 'the ready' is money available to spend.",
+     "definitionFit": "Slang uses it for available money, and it also means prepared or to hand."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -356,7 +1009,35 @@
     "text": "The place for a stretch",
     "enumeration": "6"
    },
-   "solution": "PRISON"
+   "solution": "PRISON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The place for a stretch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The place for a stretch",
+       "at": 0,
+       "note": "a stretch is slang for a term served by a convict"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Here is a good spot to loosen your limbs.",
+     "walkthrough": "'Stretch' suggests exercise, but in slang it is time served behind bars.",
+     "definitionFit": "Convicts serve their time, slangily a stretch, in jail."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stretch"
+    }
+   }
   },
   {
    "number": 22,
@@ -369,6 +1050,29 @@
    "clue": {
     "text": "Such enthusiasm marks a pause",
     "enumeration": "4"
+   },
+   "solution": "DASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such enthusiasm",
+      "at": 0,
+      "meaning": "lively spirit and vigour, as in an attack made with great verve"
+     },
+     {
+      "text": "marks a pause",
+      "at": 16,
+      "meaning": "describes a punctuation stroke that shows a break in a sentence"
+     }
+    ],
+    "explanation": {
+     "surface": "Keen applause brings everything to a halt.",
+     "definitionFit": "Dash is spirited vigour, and it is also the punctuation line that shows a break in a sentence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "marks"
+    }
    }
   },
   {
@@ -383,7 +1087,36 @@
     "text": "This amiable fellow should employ a dowser",
     "enumeration": "10"
    },
-   "solution": "WELLWISHER"
+   "solution": "WELLWISHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This amiable fellow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "WELL WISHER",
+     "parts": [
+      {
+       "words": "should employ a dowser",
+       "at": 20,
+       "note": "a dowser finds underground water with a rod, so is hired by someone longing for a supply of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pleasant man is advised to hire a water diviner.",
+     "walkthrough": "Cut the answer in two: someone who wants a well would hire a dowser, a person who finds water with a rod.",
+     "definitionFit": "A kindly person hopes that good things will happen to others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dowser"
+    }
+   }
   },
   {
    "number": 24,
@@ -397,7 +1130,30 @@
     "text": "A couponed river",
     "enumeration": "4"
    },
-   "solution": "WEAR"
+   "solution": "WEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "couponed",
+      "at": 2,
+      "meaning": "in wartime Britain clothing was rationed, so garments had to be bought with coupons"
+     },
+     {
+      "text": "river",
+      "at": 11,
+      "meaning": "a river of north-east England that flows through Durham and Sunderland"
+     }
+    ],
+    "explanation": {
+     "surface": "A stretch of water is being rationed.",
+     "walkthrough": "Clothes rationing began in Britain in June 1941, so 'couponed' was topical for clothing.",
+     "definitionFit": "Clothing was wear that needed ration coupons in wartime, and the Wear is the river at Durham."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "couponed"
+    }
+   }
   },
   {
    "number": 25,
@@ -416,6 +1172,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WEEKENDVISITORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They stay from one week to another",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They stay from one week to another",
+       "at": 0,
+       "note": "the stay is short, beginning as one week closes and finishing as the next one starts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "These guests linger on for week after week.",
+     "walkthrough": "It sounds like guests who never leave, yet a stay from Friday to Monday already goes from one week into another.",
+     "definitionFit": "Guests from Friday or Saturday until Monday arrive in one week and leave in the next."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "week"
+    }
    }
   },
   {
@@ -430,7 +1215,34 @@
     "text": "Eugene O'Neill's was under the elms",
     "enumeration": "6"
    },
-   "solution": "DESIRE"
+   "solution": "DESIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eugene O'Neill's was under the elms",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Eugene O'Neill's was under the elms",
+       "at": 0,
+       "note": "the American dramatist wrote a 1924 play whose title ends with the last three words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The playwright had left something of his beneath some trees.",
+     "walkthrough": "The clue needs the missing first word of a play title by O'Neill; the rest of the title is 'under the elms'.",
+     "definitionFit": "O'Neill's 1924 tragedy is called 'Desire Under the Elms'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "under"
+    }
+   }
   },
   {
    "number": 27,
@@ -444,7 +1256,47 @@
     "text": "Susan and Benjamin in collaboration as a nature writer",
     "enumeration": "8"
    },
-   "solution": "BENSUSAN"
+   "solution": "BENSUSAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a nature writer",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "in collaboration",
+       "at": 19,
+       "note": "people in collaboration work together, so the parts are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Benjamin",
+       "at": 10,
+       "gives": "BEN",
+       "note": "Ben is the short form of Benjamin"
+      },
+      {
+       "words": "Susan",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two friends write jointly about the countryside.",
+     "walkthrough": "The two names are joined in the opposite order to the clue's, with Benjamin shortened.",
+     "definitionFit": "S. L. Bensusan was an English author known for his books on Essex country life."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "collaboration"
+    }
+   }
   }
  ]
 }
