@@ -15,9 +15,60 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published",
-  "previousOrigin": "model"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
+  "printed": {
+   "1-across": "LATTICEWINDOW",
+   "2-down": "ANTHEMS",
+   "3-down": "TELL",
+   "4-down": "CHARITY",
+   "5-down": "WINDSOR",
+   "6-down": "NEWS",
+   "7-down": "OPENSEA",
+   "9-down": "SENSELESSNESS",
+   "10-across": "MATILDA",
+   "11-across": "NOWHERE",
+   "12-across": "REED",
+   "13-across": "FIRST",
+   "14-across": "ISIS",
+   "15-down": "ADORE",
+   "16-down": "SPASM",
+   "17-across": "FASTDAY",
+   "18-across": "RAPHAEL",
+   "19-across": "EARDROP",
+   "20-down": "RUSHMAT",
+   "22-across": "CASSIUS",
+   "22-down": "CONCAVE",
+   "23-down": "INVADER",
+   "25-across": "POINT",
+   "26-across": "AVON",
+   "28-down": "ICES",
+   "29-across": "TOMBOLA",
+   "30-across": "ARCADES"
+  },
+  "looked": {
+   "8-down": {
+    "answer": "AMEREFLEABITE",
+    "sure": 96,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "BASS",
+    "sure": 96,
+    "flag": false
+   },
+   "31-across": {
+    "answer": "STRONGMEASURE",
+    "sure": 82,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -37,7 +88,11 @@
      }
     ]
    },
-   "solution": "LATTICEWINDOW"
+   "solution": "LATTICEWINDOW",
+   "annotationWithheld": {
+    "why": "'Highlight of the low attic, Edwin': LOW ATTIC EDWIN is the anagram fodder and 'Highlight' the definition, but no clue word signals the anagram",
+    "clue": "Highlight of the low attic, Edwin"
+   }
   },
   {
    "number": 2,
@@ -51,7 +106,11 @@
     "text": "The man's contribution to music",
     "enumeration": "7"
    },
-   "solution": "ANTHEMS"
+   "solution": "ANTHEMS",
+   "annotationWithheld": {
+    "why": "'The man's contribution to music': THE MANS is the anagram fodder and 'contribution to music' the definition, but no clue word signals the anagram",
+    "clue": "The man's contribution to music"
+   }
   },
   {
    "number": 3,
@@ -65,7 +124,29 @@
     "text": "Carry weight as bank-clerks do",
     "enumeration": "4"
    },
-   "solution": "TELL"
+   "solution": "TELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Carry weight",
+      "at": 0,
+      "meaning": "to have an effect or to count for something, as experience does in a contest"
+     },
+     {
+      "text": "as bank-clerks do",
+      "at": 13,
+      "meaning": "to count out money over the counter, an old verb for the job"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone lugs heavy loads in the manner of bank staff.",
+     "definitionFit": "Something that counts has force, as in 'every blow told'; a teller is the cashier who counts the money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "weight"
+    }
+   }
   },
   {
    "number": 4,
@@ -79,7 +160,46 @@
     "text": "Cautious about it, though a great virtue",
     "enumeration": "7"
    },
-   "solution": "CHARITY"
+   "solution": "CHARITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a great virtue",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 9,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cautious",
+       "at": 0,
+       "gives": "CHARY",
+       "note": "chary means wary or cautious"
+      },
+      {
+       "words": "it",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is wary of a thing even though it is very admirable.",
+     "walkthrough": "'about' reads as 'concerning', but it wraps CHARY around IT.",
+     "definitionFit": "St Paul names it alongside faith and hope, and calls it the greatest of the three."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 5,
@@ -93,7 +213,40 @@
     "text": "Turns alternatively to the castle?",
     "enumeration": "7"
    },
-   "solution": "WINDSOR"
+   "solution": "WINDSOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the castle?",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Turns",
+       "at": 0,
+       "gives": "WINDS",
+       "note": "a road that winds turns this way and that"
+      },
+      {
+       "words": "alternatively",
+       "at": 6,
+       "gives": "OR",
+       "note": "or introduces an alternative"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller takes another route towards the fortress.",
+     "definitionFit": "The royal residence in Berkshire, west of London, is one of England's best-known fortresses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Turns"
+    }
+   }
   },
   {
    "number": 6,
@@ -107,7 +260,35 @@
     "text": "Four points of interest",
     "enumeration": "4"
    },
-   "solution": "NEWS"
+   "solution": "NEWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Four points of interest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Four points of interest",
+       "at": 0,
+       "note": "the points are those of the compass, one letter each, and together they name something people want to hear"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tourist has four sights worth seeing.",
+     "walkthrough": "The points of interest look like tourist sights, but they are north, east, west and south, written as their initials.",
+     "definitionFit": "Fresh information is of interest to people, and the four compass initials spell it out."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "points"
+    }
+   }
   },
   {
    "number": 7,
@@ -127,7 +308,35 @@
      }
     ]
    },
-   "solution": "OPENSEA"
+   "solution": "OPENSEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prospect following land clearance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Prospect following land clearance",
+       "at": 0,
+       "note": "the clearance is a ship getting clear of the coast, and the prospect is the view from its deck"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A developer weighs up what a site will offer once it has been cleared.",
+     "walkthrough": "Land clearance suggests bulldozers or felled trees; here a ship has cleared the land, and the prospect is the view ahead.",
+     "definitionFit": "Once a ship leaves the coast behind, unbroken water is all there is to look at."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "clearance"
+    }
+   }
   },
   {
    "number": 8,
@@ -154,6 +363,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "AMEREFLEABITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slight irritation caused by one lakeside insect?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Slight irritation caused by one lakeside insect?",
+       "at": 0,
+       "note": "a phrase for a trifling annoyance has a word meaning 'only' that is also an old word for a lake"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A walker by the water gets a small sting from a bug.",
+     "walkthrough": "'lakeside' puns on MERE, which means both 'only' and a lake, as in England's Windermere; so the insect by the water leaves its nip.",
+     "definitionFit": "The idiom means a trivial nuisance, and a tiny bloodsucker's nip is just that."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lakeside"
+    }
    }
   },
   {
@@ -168,7 +406,50 @@
     "text": "State in which the headland appears to have no point",
     "enumeration": "13"
    },
-   "solution": "SENSELESSNESS"
+   "solution": "SENSELESSNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "State in which the headland appears to have no point",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "appears",
+       "at": 28,
+       "note": "appears says one part shows up beside another part"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to have no point",
+       "at": 36,
+       "gives": "SENSELESS",
+       "note": "something without a point is senseless"
+      },
+      {
+       "words": "the headland",
+       "at": 15,
+       "gives": "NESS",
+       "note": "a ness is a headland, as in Orford Ness on the Suffolk coast"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A coastal promontory seems to lack its tip.",
+     "walkthrough": "The point is purpose, not a tip of land. The whole clue describes the state of having none, while 'the headland' supplies the ending NESS.",
+     "definitionFit": "Being without purpose or meaning is the condition of having no point."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 10,
@@ -182,7 +463,35 @@
     "text": "Queen of the waltz?",
     "enumeration": "7"
    },
-   "solution": "MATILDA"
+   "solution": "MATILDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Queen of the waltz?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Queen of the waltz?",
+       "at": 0,
+       "note": "a medieval English queen's name is also in the title of Australia's best-known song, after 'Waltzing'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dancer is the finest in the ballroom.",
+     "walkthrough": "The waltz is the song 'Waltzing Matilda', in which a matilda is a tramp's bundle; the queen is the Empress Matilda, who fought Stephen for the English throne.",
+     "definitionFit": "The name belongs both to royal women of Norman England and to the Australian song about waltzing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "waltz"
+    }
+   }
   },
   {
    "number": 11,
@@ -193,10 +502,38 @@
    },
    "length": 7,
    "clue": {
-    "text": "Just come in, out of the run ing",
+    "text": "Just come in, out of the running",
     "enumeration": "7"
    },
-   "solution": "NOWHERE"
+   "solution": "NOWHERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "out of the running",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "NOW HERE",
+     "parts": [
+      {
+       "words": "Just come in",
+       "at": 0,
+       "note": "someone who has just come in has arrived at this moment, at this place"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A runner has just got indoors after dropping out of a race.",
+     "walkthrough": "Someone who has just come in is NOW HERE; close the gap.",
+     "definitionFit": "In racing, a horse that finishes well behind the leaders, with no chance, is said to come this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 12,
@@ -210,7 +547,41 @@
     "text": "Instrument to bring back an animal",
     "enumeration": "4"
    },
-   "solution": "REED"
+   "solution": "REED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Instrument",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "to bring back",
+       "at": 11,
+       "note": "bringing something back returns it, so letters run the other way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an animal",
+       "at": 25,
+       "gives": "DEER",
+       "note": "a deer is an animal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tool is used for retrieving a lost beast.",
+     "definitionFit": "A woodwind such as the oboe or clarinet is called this after its vibrating strip."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Instrument"
+    }
+   }
   },
   {
    "number": 13,
@@ -224,7 +595,41 @@
     "text": "Tree a little way ahead of the others",
     "enumeration": "5"
    },
-   "solution": "FIRST"
+   "solution": "FIRST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ahead of the others",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Tree",
+       "at": 0,
+       "gives": "FIR",
+       "note": "a fir is an evergreen tree"
+      },
+      {
+       "words": "a little way",
+       "at": 5,
+       "gives": "ST",
+       "note": "a way is a street, and 'little' asks for its short form, ST"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One tree stands slightly in front of the rest.",
+     "walkthrough": "'a little way' seems to say how far ahead the tree is, but it is a short STREET.",
+     "definitionFit": "Whoever leads a race or a queue is in front of everyone else."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 14,
@@ -238,7 +643,41 @@
     "text": "A river of double existence",
     "enumeration": "4"
    },
-   "solution": "ISIS"
+   "solution": "ISIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A river",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "repeat",
+     "indicators": [
+      {
+       "text": "double",
+       "at": 11,
+       "note": "double means two of something, so it is written out twice"
+      }
+     ],
+     "parts": [
+      {
+       "words": "existence",
+       "at": 18,
+       "gives": "IS",
+       "note": "to say a thing is, is to say that it exists"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A river seems to lead two lives.",
+     "definitionFit": "The Thames goes by this name where it flows through Oxford."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "double"
+    }
+   }
   },
   {
    "number": 15,
@@ -252,7 +691,38 @@
     "text": "Worship a well-known illustrator",
     "enumeration": "5"
    },
-   "solution": "ADORE"
+   "solution": "ADORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Worship",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 8
+      },
+      {
+       "words": "well-known illustrator",
+       "at": 10,
+       "gives": "DORE",
+       "note": "Gustave Doré was the French illustrator of Dante and the Bible"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fans idolise a famous artist.",
+     "definitionFit": "Both verbs mean to love or revere deeply, as one does a god."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Worship"
+    }
+   }
   },
   {
    "number": 16,
@@ -266,7 +736,41 @@
     "text": "Resort to the sergeant major for muscular action!",
     "enumeration": "5"
    },
-   "solution": "SPASM"
+   "solution": "SPASM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "muscular action!",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Resort",
+       "at": 0,
+       "gives": "SPA",
+       "note": "a spa is a resort with mineral springs"
+      },
+      {
+       "words": "the sergeant major",
+       "at": 10,
+       "gives": "SM",
+       "note": "SM is the army abbreviation for sergeant major"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "When force is needed, turn to the tough army drill instructor.",
+     "walkthrough": "'Resort to' reads as a verb, but the resort is a place: a SPA.",
+     "definitionFit": "A sudden cramp or twitch is a muscle contracting by itself."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Resort"
+    }
+   }
   },
   {
    "number": 17,
@@ -286,7 +790,31 @@
      }
     ]
    },
-   "solution": "FASTDAY"
+   "solution": "FASTDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's not a drag, apparently",
+      "at": 0,
+      "meaning": "something that drags is slow, so this is a period that seems to go by quickly"
+     },
+     {
+      "text": "when abstinence is called for",
+      "at": 29,
+      "meaning": "a date in the religious calendar on which people go without food"
+     }
+    ],
+    "explanation": {
+     "surface": "Giving things up seems to be no bore.",
+     "walkthrough": "A drag is slow and tedious, so twenty-four hours that are not a drag go FAST.",
+     "definitionFit": "Religious observers go without food on it, and one that did not drag would be a quick one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drag"
+    }
+   }
   },
   {
    "number": 18,
@@ -300,7 +828,46 @@
     "text": "Her pal turned into a celebrated cartoonist",
     "enumeration": "7"
    },
-   "solution": "RAPHAEL"
+   "solution": "RAPHAEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "celebrated cartoonist",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "turned into",
+       "at": 8,
+       "note": "turning into something else means changing form, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Her pal",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "a",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman's friend became a famous drawer of comic pictures.",
+     "walkthrough": "'turned into' signals the anagram of HER PAL and A. A cartoon is also a full-size drawing for a painting or tapestry.",
+     "definitionFit": "The Renaissance artist's seven tapestry designs, now in a London museum, are known as his Cartoons."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cartoonist"
+    }
+   }
   },
   {
    "number": 19,
@@ -314,7 +881,48 @@
     "text": "Ornament a listener comes to fall for",
     "enumeration": "7"
    },
-   "solution": "EARDROP"
+   "solution": "EARDROP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ornament",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "comes to",
+       "at": 20,
+       "note": "coming to something means arriving next to it, so the parts are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a listener",
+       "at": 9,
+       "gives": "EAR",
+       "note": "an ear does the listening"
+      },
+      {
+       "words": "fall",
+       "at": 29,
+       "gives": "DROP",
+       "note": "to drop is to fall"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hearing about a trinket ends up loving it.",
+     "walkthrough": "'fall for' reads as becoming fond of something, but only a literal fall is needed.",
+     "definitionFit": "It is a piece of jewellery that hangs from the lobe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "listener"
+    }
+   }
   },
   {
    "number": 20,
@@ -334,7 +942,35 @@
      }
     ]
    },
-   "solution": "RUSHMAT"
+   "solution": "RUSHMAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Express order from the carpet store?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Express order from the carpet store?",
+       "at": 0,
+       "note": "read as a command, the name of a woven floor covering asks for one to be sent in a hurry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A customer wants a floor covering delivered quickly.",
+     "walkthrough": "The RUSH is a marsh plant woven into floor coverings, but also the hurry in an express order.",
+     "definitionFit": "A floor covering woven from marsh stems sounds like one ordered for speedy delivery."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Express"
+    }
+   }
   },
   {
    "number": 21,
@@ -345,8 +981,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "In favour of fa report, even one stuffed down one's throat!",
+    "text": "In favour of a report, even one stuffed down one's throat!",
     "enumeration": "7"
+   },
+   "solution": "PROBANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one stuffed down one's throat!",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "In favour of",
+       "at": 0,
+       "gives": "PRO",
+       "note": "pro means in favour of"
+      },
+      {
+       "words": "a report",
+       "at": 13,
+       "gives": "BANG",
+       "note": "a report is the bang of a gun"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone backs a document even when it is forced on them.",
+     "walkthrough": "The report is the noise of a gun, not a document. The throat is meant literally: the answer is a medical instrument.",
+     "definitionFit": "It is a flexible rod with a sponge on the end, pushed down the gullet to clear a blockage."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "report"
+    }
    }
   },
   {
@@ -361,7 +1033,62 @@
     "text": "Conspirator starting Sunday School in a Cambridge college",
     "enumeration": "7"
    },
-   "solution": "CASSIUS"
+   "solution": "CASSIUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conspirator",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 35,
+       "note": "in means inside, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a Cambridge college",
+       "at": 38,
+       "gives": "CAIUS",
+       "note": "Caius, short for Gonville and Caius, is a college of Cambridge University"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "starting",
+         "at": 12,
+         "note": "starting points to the beginnings of words, so initials are taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sunday",
+         "at": 21
+        },
+        {
+         "words": "School",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plotter sets up children's Bible classes at a university.",
+     "walkthrough": "'in' puts SS, the letters starting Sunday and School, inside CAIUS, a Cambridge college whose name is said 'keys'.",
+     "definitionFit": "He plotted with Brutus to murder Julius Caesar, and has a 'lean and hungry look' in Shakespeare."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "starting"
+    }
+   }
   },
   {
    "number": 22,
@@ -375,7 +1102,11 @@
     "text": "Hollow to look well over",
     "enumeration": "7"
    },
-   "solution": "CONCAVE"
+   "solution": "CONCAVE",
+   "annotationWithheld": {
+    "why": "'Hollow to look well over': CON is 'to look well over', but CAVE can only come from 'Hollow', which is also the definition, so one word does two jobs",
+    "clue": "Hollow to look well over"
+   }
   },
   {
    "number": 23,
@@ -389,7 +1120,57 @@
     "text": "Enemy in Virginia turning colour",
     "enumeration": "7"
    },
-   "solution": "INVADER"
+   "solution": "INVADER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Enemy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 6
+      },
+      {
+       "words": "Virginia",
+       "at": 9,
+       "gives": "VA",
+       "note": "VA is the postal abbreviation for the state of Virginia"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning",
+         "at": 18,
+         "note": "turning round means facing the other way, so letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "colour",
+         "at": 26,
+         "gives": "RED",
+         "note": "red is a colour"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A foe in an American state blushes or goes pale.",
+     "walkthrough": "'turning colour' suggests a changing face, but 'turning' makes RED into DER.",
+     "definitionFit": "A hostile force that enters your country is the foe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turning"
+    }
+   }
   },
   {
    "number": 24,
@@ -402,6 +1183,30 @@
    "clue": {
     "text": "Fish of the deep sound",
     "enumeration": "4"
+   },
+   "solution": "BASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fish",
+      "at": 0,
+      "meaning": "a spiny-finned swimmer, good to eat"
+     },
+     {
+      "text": "the deep sound",
+      "at": 8,
+      "meaning": "a low voice or a low range of notes"
+     }
+    ],
+    "explanation": {
+     "surface": "A fish lives in a deep channel of the sea.",
+     "walkthrough": "The deep and the sound both suggest stretches of sea, but here they mean a low note.",
+     "definitionFit": "The sea perch is spelt the same as the lowest singing voice, though the two are pronounced differently."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
    }
   },
   {
@@ -416,7 +1221,35 @@
     "text": "Position for a sharp fielder",
     "enumeration": "5"
    },
-   "solution": "POINT"
+   "solution": "POINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Position for a sharp fielder",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Position for a sharp fielder",
+       "at": 0,
+       "note": "a place on the cricket field is also the name for the sharp end of something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricketer with quick reactions is given a place in the field.",
+     "walkthrough": "A cricket fielder at POINT stands square of the batsman on the off side. 'sharp' praises the reactions needed there and hints at a sharp end.",
+     "definitionFit": "The cricket position near the batsman needs an alert player, and the word also means a sharp tip."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sharp"
+    }
+   }
   },
   {
    "number": 26,
@@ -430,7 +1263,40 @@
     "text": "English banker with a German title",
     "enumeration": "4"
    },
-   "solution": "AVON"
+   "solution": "AVON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "English banker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 20
+      },
+      {
+       "words": "German title",
+       "at": 22,
+       "gives": "VON",
+       "note": "von comes before the surname of a German noble"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A London financier holds a foreign noble rank.",
+     "walkthrough": "A banker in a crossword is often a river, since it has banks.",
+     "definitionFit": "The river through Shakespeare's Stratford has banks, which makes it a banker."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "banker"
+    }
+   }
   },
   {
    "number": 27,
@@ -443,6 +1309,51 @@
    "clue": {
     "text": "Go and restore a wizard place in the Mediterranean",
     "enumeration": "4"
+   },
+   "solution": "GOZO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "place in the Mediterranean",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Go",
+       "at": 0
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "restore",
+         "at": 7,
+         "note": "to restore is to put back, so letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a wizard",
+         "at": 15,
+         "gives": "OZ",
+         "note": "the wizard of L. Frank Baum's story is known as Oz"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to go and repair a marvellous spot by the sea.",
+     "walkthrough": "'restore' means put back, turning OZ, the wizard, into ZO. 'wizard place' is old slang for a marvellous spot, but the two words part company.",
+     "definitionFit": "It is the second largest island of Malta."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wizard"
+    }
    }
   },
   {
@@ -457,7 +1368,11 @@
     "text": "Sweet sounding",
     "enumeration": "4"
    },
-   "solution": "ICES"
+   "solution": "ICES",
+   "annotationWithheld": {
+    "why": "'Sweet sounding': ICES are a sweet course, but no word that sounds like it is clued, so 'sounding' has no job",
+    "clue": "Sweet sounding"
+   }
   },
   {
    "number": 29,
@@ -468,10 +1383,58 @@
    },
    "length": 7,
    "clue": {
-    "text": "Game in which Jerry's pursuer takes over, one bears",
+    "text": "Game in which Jerry's pursuer takes over, one hears",
     "enumeration": "7"
    },
-   "solution": "TOMBOLA"
+   "solution": "TOMBOLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Jerry's pursuer",
+       "at": 14,
+       "gives": "TOM",
+       "note": "Tom is the cat who chases the mouse Jerry in the cartoons"
+      },
+      {
+       "op": "homophone",
+       "spelt": "BOLA",
+       "indicators": [
+        {
+         "text": "one hears",
+         "at": 42,
+         "note": "what one hears is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "takes over",
+         "at": 30,
+         "gives": "BOWLER",
+         "note": "the person who takes an over in cricket is a bowler"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The cartoon cat gets control of the game, rumour says.",
+     "walkthrough": "An over is six balls in cricket, so the one who takes it is a BOWLER, which 'one hears' as BOLA.",
+     "definitionFit": "It is a lottery played at British fairs, with tickets drawn from a drum."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 30,
@@ -485,7 +1448,41 @@
     "text": "Walks from a sacred setting",
     "enumeration": "7"
    },
-   "solution": "ARCADES"
+   "solution": "ARCADES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Walks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "setting",
+       "at": 20,
+       "note": "setting means arranging or putting in place, so letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a sacred",
+       "at": 11,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone strolls away from a holy place.",
+     "walkthrough": "'Walks' looks like a verb, but it is a plural noun; 'setting' signals the anagram of A SACRED.",
+     "definitionFit": "Covered passages lined with arches or shops are places for strolling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Walks"
+    }
+   }
   },
   {
    "number": 31,
@@ -504,6 +1501,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "STRONGMEASURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drastic action",
+      "at": 0,
+      "meaning": "a severe step taken to deal with a problem"
+     },
+     {
+      "text": "taken by the hardened drinker",
+      "at": 15,
+      "meaning": "a stiff helping of spirits, as poured in a bar"
+     }
+    ],
+    "explanation": {
+     "surface": "An alcoholic does something desperate.",
+     "walkthrough": "'taken' means swallowed: the drinker's helping of spirits is a measure.",
+     "definitionFit": "A severe step to fix a problem, and a stiff tot of spirits, both go by this phrase."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "taken"
+    }
    }
   }
  ]
