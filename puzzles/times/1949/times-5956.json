@@ -15,8 +15,51 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "29 entries, 48 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
+  "printed": {
+   "1-across": "ELBOWGREASE",
+   "2-down": "LUPIN",
+   "3-down": "OLDSARUM",
+   "4-down": "GOUT",
+   "5-down": "EELPIE",
+   "6-down": "SACKCLOTH",
+   "7-down": "COXCOMBS",
+   "9-across": "ROMP",
+   "10-across": "DOUBLECHIN",
+   "11-across": "SCANDAL",
+   "12-across": "KITCHEN",
+   "13-down": "CURIO",
+   "14-across": "IMPETUOUS",
+   "15-down": "ENERGUMEN",
+   "16-across": "HOUSE",
+   "17-down": "SUNDERED",
+   "18-down": "SHALIMAR",
+   "19-across": "USHER",
+   "20-across": "RIGHTHAND",
+   "21-down": "RIENZI",
+   "22-across": "PILGRIM",
+   "23-down": "IRIS",
+   "24-across": "FLECKER",
+   "25-down": "CLARA",
+   "26-down": "THOU",
+   "27-across": "BIRMINGHAM",
+   "28-across": "AMEN",
+   "29-across": "ANTIQUARIAN"
+  },
+  "looked": {
+   "8-down": {
+    "answer": "FINE",
+    "sure": 93,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,7 +79,11 @@
      }
     ]
    },
-   "solution": "ELBOWGREASE"
+   "solution": "ELBOWGREASE",
+   "annotationWithheld": {
+    "why": "Held as 'It helps the work and has drama the advantage of noting on the fats ration': 'drama' is a stray word from another column and 'noting' looks like a damaged 'not being'; no scan to restore it.",
+    "clue": "It helps the work and has drama the advantage of noting on the fats ration"
+   }
   },
   {
    "number": 2,
@@ -47,10 +94,57 @@
    },
    "length": 5,
    "clue": {
-    "text": "The' aspiration of nothing holding up",
+    "text": "The aspiration of nothing holding up",
     "enumeration": "5"
    },
-   "solution": "LUPIN"
+   "solution": "LUPIN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 26,
+       "note": "holding means having something inside, so one piece contains another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "The aspiration of",
+         "at": 0,
+         "note": "to aspire is to rise, so in a down entry what follows climbs and is read from the bottom"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nothing",
+         "at": 18,
+         "gives": "NIL",
+         "note": "nil is nothing, as in a football score"
+        }
+       ]
+      },
+      {
+       "words": "up",
+       "at": 34,
+       "gives": "UP",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gloomy hope is that nothing at all will stay in place.",
+     "walkthrough": "There is no definition. 'The aspiration of' sends NIL upwards to make LIN, and 'holding' puts UP inside it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "aspiration"
+    }
+   }
   },
   {
    "number": 3,
@@ -70,7 +164,47 @@
      }
     ]
    },
-   "solution": "OLDSARUM"
+   "solution": "OLDSARUM",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "it seems",
+       "at": 22,
+       "note": "it seems says that the parts appear to be simply set side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Old",
+       "at": 0,
+       "gives": "OLD",
+       "note": "taken as written"
+      },
+      {
+       "words": "South Africa",
+       "at": 4,
+       "gives": "SA"
+      },
+      {
+       "words": "rum",
+       "at": 17,
+       "gives": "RUM",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is guessing that a bottle of spirits is vintage stuff from the Cape.",
+     "walkthrough": "There is no definition: the pieces spell the name of an ancient hill fort near Salisbury, England, once notorious for sending two MPs to Parliament with hardly a voter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rum"
+    }
+   }
   },
   {
    "number": 4,
@@ -84,7 +218,36 @@
     "text": "This malady could reduce the alphabet by a letter",
     "enumeration": "4"
    },
-   "solution": "GOUT"
+   "solution": "GOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This malady",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "G OUT",
+     "parts": [
+      {
+       "words": "could reduce the alphabet by a letter",
+       "at": 12,
+       "note": "split the illness after its first letter and it says that this letter has been removed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An illness is so bad that it might even shrink the alphabet.",
+     "walkthrough": "Read as a letter and a word, the name of the illness says that G has been dropped from the alphabet.",
+     "definitionFit": "It is a painful disease of the joints, often felt in the big toe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "reduce"
+    }
+   }
   },
   {
    "number": 5,
@@ -104,7 +267,33 @@
      }
     ]
    },
-   "solution": "EELPIE"
+   "solution": "EELPIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An insular serpentine dish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An insular serpentine dish",
+       "at": 0,
+       "note": "insular means of an island: a dish made from a snake-shaped fish shares its name with an island in the Thames"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Insular' points to an island in the Thames at Twickenham, London, named after the dish; 'serpentine' describes the snaky fish in it.",
+     "definitionFit": "The pastry is filled with a snake-like fish, and gives its name to a Thames island."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "insular"
+    }
+   }
   },
   {
    "number": 6,
@@ -118,7 +307,42 @@
     "text": "Dry wine to the clergy is, a matter of regret",
     "enumeration": "9"
    },
-   "solution": "SACKCLOTH"
+   "solution": "SACKCLOTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a matter of regret",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Dry wine",
+       "at": 0,
+       "gives": "SACK",
+       "note": "sack is an old name for a dry white wine from Spain, Falstaff's favourite"
+      },
+      {
+       "words": "the clergy",
+       "at": 12,
+       "gives": "CLOTH",
+       "note": "the clergy are known collectively as the cloth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Giving the local priests an unsweetened drink turns out to be a mistake.",
+     "walkthrough": "The regret is penitence, and 'matter' is material: this is what penitents wore, with ashes.",
+     "definitionFit": "Penitents wore this coarse fabric, so it is literally material that shows remorse."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "matter"
+    }
+   }
   },
   {
    "number": 7,
@@ -132,7 +356,34 @@
     "text": "Used to reduce the water wave and make steering easier?",
     "enumeration": "8"
    },
-   "solution": "COXCOMBS"
+   "solution": "COXCOMBS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Used to reduce the water wave and make steering easier?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Used to reduce the water wave and make steering easier?",
+       "at": 0,
+       "note": "a water wave is a hairstyle, so think of the hairdressing tools a boat's steersman might carry"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A water wave is hair set while wet. The word splits into the one who steers a rowing boat and the things that smooth hair; it really means vain dandies.",
+     "definitionFit": "Split in two, the word for conceited fops suggests hair-tidying tools belonging to a boat's steersman."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wave"
+    }
+   }
   },
   {
    "number": 8,
@@ -145,6 +396,28 @@
    "clue": {
     "text": "Impost for pleasant weather",
     "enumeration": "4"
+   },
+   "solution": "FINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Impost",
+      "at": 0,
+      "meaning": "a sum of money that one is made to pay"
+     },
+     {
+      "text": "pleasant weather",
+      "at": 11,
+      "meaning": "dry, bright conditions, as a forecast might put it"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "An imposed payment is a penalty in money, and a forecast of sunshine uses the same word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "for"
+    }
    }
   },
   {
@@ -159,7 +432,44 @@
     "text": "It shows into what a promenade concert might deteriorate",
     "enumeration": "4"
    },
-   "solution": "ROMP"
+   "solution": "ROMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It shows into what a promenade concert might deteriorate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might deteriorate",
+       "at": 39,
+       "note": "to deteriorate is to fall out of good order, so the letters fall into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "promenade concert",
+       "at": 21,
+       "gives": "PROM",
+       "note": "a promenade concert is a prom, as in the London summer season where some of the audience stand"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A dignified evening of music is in danger of descending into rowdy play.",
+     "walkthrough": "The whole clue both defines and builds the answer: 'might deteriorate' rearranges PROM, and a concert that got out of hand would become just this.",
+     "definitionFit": "Boisterous, rough-and-tumble play is what a sedate musical evening might turn into."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "deteriorate"
+    }
+   }
   },
   {
    "number": 10,
@@ -179,7 +489,34 @@
      }
     ]
    },
-   "solution": "DOUBLECHIN"
+   "solution": "DOUBLECHIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does it raise the price of shaving 100 per cent. ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does it raise the price of shaving 100 per cent. ?",
+       "at": 0,
+       "note": "a rise of 100 per cent is twice as much, so ask what would give a barber twice the usual area to shave"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue sounds like a complaint about inflation, but the rise of 100 per cent is in the amount of face to be shaved.",
+     "definitionFit": "A fold of flesh under the jaw gives a barber two surfaces to shave, so he might charge twice."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "raise"
+    }
+   }
   },
   {
    "number": 11,
@@ -193,7 +530,33 @@
     "text": "\"Her tea she sweetens as she sips, with —\" (Rogers)",
     "enumeration": "7"
    },
-   "solution": "SCANDAL"
+   "solution": "SCANDAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Her tea she sweetens as she sips, with —\" (Rogers)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Her tea she sweetens as she sips, with —\" (Rogers)",
+       "at": 0,
+       "note": "a line of verse by Samuel Rogers with its last word missing: not sugar, but the malicious talk that goes with the teacups"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a quotation to complete, common in old Times puzzles. The poet is Samuel Rogers (1763-1855).",
+     "definitionFit": "Rogers's tea-drinker finds malicious gossip sweeter than sugar, and this word finishes the line."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sweetens"
+    }
+   }
   },
   {
    "number": 12,
@@ -207,7 +570,49 @@
     "text": "Where one gets to know about irritation",
     "enumeration": "7"
    },
-   "solution": "KITCHEN"
+   "solution": "KITCHEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where one gets to know about irritation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 23,
+       "note": "about can mean around, so one piece goes round the outside of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "know",
+       "at": 18,
+       "gives": "KEN",
+       "note": "to ken is to know, chiefly in Scotland"
+      },
+      {
+       "words": "irritation",
+       "at": 29,
+       "gives": "ITCH",
+       "note": "an itch is an irritation of the skin"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Some place is where a person learns all about annoyance.",
+     "walkthrough": "The whole clue serves as the definition as well: 'about' wraps KEN round ITCH, and a hot, busy cook's room is where tempers fray.",
+     "definitionFit": "The room where meals are cooked is a place in which one soon learns how annoying things can be."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 13,
@@ -221,7 +626,33 @@
     "text": "Available from — 29, perhaps",
     "enumeration": "5"
    },
-   "solution": "CURIO"
+   "solution": "CURIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Available from — 29, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Available from — 29, perhaps",
+       "at": 0,
+       "note": "29 is the answer at 29 across, a person who deals in old things, so think of what such a person might sell"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The number is a cross-reference to 29 across, not a date or a price.",
+     "definitionFit": "A rare or unusual collectable object is the sort of thing a dealer in old things sells."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "29"
+    }
+   }
   },
   {
    "number": 14,
@@ -232,10 +663,38 @@
    },
    "length": 9,
    "clue": {
-    "text": "Emu soup it might make Nos",
+    "text": "Emu soup it might make",
     "enumeration": "9"
    },
-   "solution": "IMPETUOUS"
+   "solution": "IMPETUOUS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might make",
+       "at": 12,
+       "note": "might make says these letters could be made into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Emu soup it",
+       "at": 0,
+       "note": "taken as written, nine letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is wondering what a broth of large Australian bird could produce.",
+     "walkthrough": "There is no definition: 'might make' simply says that EMU SOUP IT can be rearranged into the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "soup"
+    }
+   }
   },
   {
    "number": 15,
@@ -249,7 +708,11 @@
     "text": "The enthusiast is almost -entirely taken up' with a green emu",
     "enumeration": "9"
    },
-   "solution": "ENERGUMEN"
+   "solution": "ENERGUMEN",
+   "annotationWithheld": {
+    "why": "Held as 'The enthusiast is almost -entirely taken up' with a green emu': GREEN EMU gives only eight of the nine letters, and no clue word supplies the second N ('almost entirely' just admits one is missing).",
+    "clue": "The enthusiast is almost -entirely taken up' with a green emu"
+   }
   },
   {
    "number": 16,
@@ -263,7 +726,11 @@
     "text": "Possibly more easily found in, the puzzle than in fact th may",
     "enumeration": "5"
    },
-   "solution": "HOUSE"
+   "solution": "HOUSE",
+   "annotationWithheld": {
+    "why": "Held as 'Possibly more easily found in, the puzzle than in fact th may': the end 'th may' is garbled or stray and no scan shows what was printed.",
+    "clue": "Possibly more easily found in, the puzzle than in fact th may"
+   }
   },
   {
    "number": 17,
@@ -277,7 +744,11 @@
     "text": "Divided",
     "enumeration": "8"
    },
-   "solution": "SUNDERED"
+   "solution": "SUNDERED",
+   "annotationWithheld": {
+    "why": "Held as the single word 'Divided': a bare definition with no wordplay, probably a clue cut short, and no scan shows the rest.",
+    "clue": "Divided"
+   }
   },
   {
    "number": 18,
@@ -291,7 +762,32 @@
     "text": "Gardens associated with .. pale hands",
     "enumeration": "8"
    },
-   "solution": "SHALIMAR"
+   "solution": "SHALIMAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gardens associated with .. pale hands",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gardens associated with .. pale hands",
+       "at": 0,
+       "note": "the song 'Kashmiri Song' begins 'Pale hands I loved', and goes on to name the place where they were loved"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Pale hands I loved' opens the once hugely popular Edwardian 'Kashmiri Song', with words by Laurence Hope; the rest of the line names the gardens.",
+     "definitionFit": "These Mughal gardens in Kashmir and Lahore are where the song's singer loved the pale hands."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -305,7 +801,11 @@
     "text": "Missioner The fall of the 16 of this was a matter of fiction",
     "enumeration": "5"
    },
-   "solution": "USHER"
+   "solution": "USHER",
+   "annotationWithheld": {
+    "why": "Held as 'Missioner The fall of the 16 of this was a matter of fiction': 'Missioner' is a stray word from another column, and no scan shows the clue as printed.",
+    "clue": "Missioner The fall of the 16 of this was a matter of fiction"
+   }
   },
   {
    "number": 20,
@@ -325,7 +825,34 @@
      }
     ]
    },
-   "solution": "RIGHTHAND"
+   "solution": "RIGHTHAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Should have no sinister information",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Should have no sinister information",
+       "at": 0,
+       "note": "sinister is Latin for left, and the Gospel advice is that one side should not know what the other is doing"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Sinister' is the Latin for 'left'. Matthew's Gospel says not to let one hand know what the other does.",
+     "definitionFit": "By the proverb about secret giving, one of the pair of palms should know nothing of the left's doings."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sinister"
+    }
+   }
   },
   {
    "number": 21,
@@ -339,7 +866,33 @@
     "text": "A Mitford-Lytton-Wagner production",
     "enumeration": "6"
    },
-   "solution": "RIENZI"
+   "solution": "RIENZI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A Mitford-Lytton-Wagner production",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A Mitford-Lytton-Wagner production",
+       "at": 0,
+       "note": "three people each wrote a work with the same title: a play, a novel and an opera"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a Hollywood credit, but Mary Russell Mitford's play, Bulwer-Lytton's novel and Wagner's opera are separate works on one Roman leader.",
+     "definitionFit": "The medieval Roman tribune is the title figure of Mitford's tragedy, Lytton's novel and Wagner's early opera."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "production"
+    }
+   }
   },
   {
    "number": 22,
@@ -353,7 +906,34 @@
     "text": "A progressive figure",
     "enumeration": "7"
    },
-   "solution": "PILGRIM"
+   "solution": "PILGRIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A progressive figure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A progressive figure",
+       "at": 0,
+       "note": "not a political reformer but a character making a Progress, in the title of John Bunyan's book"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Progressive' suggests politics; it points to the Progress in the title of Bunyan's 1678 religious allegory.",
+     "definitionFit": "The traveller Christian in Bunyan's allegory is the one whose Progress the title announces."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "progressive"
+    }
+   }
   },
   {
    "number": 23,
@@ -367,7 +947,33 @@
     "text": "Now, according to Tennyson, it should be livelier on the burnished dove",
     "enumeration": "4"
    },
-   "solution": "IRIS"
+   "solution": "IRIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Now, according to Tennyson, it should be livelier on the burnished dove",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Now, according to Tennyson, it should be livelier on the burnished dove",
+       "at": 0,
+       "note": "a line from Tennyson's 'Locksley Hall' about what changes on the bird in spring: its rainbow sheen"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Tennyson's 'Locksley Hall' says what happens in the spring; 'Now' means the puzzle appeared in that season.",
+     "definitionFit": "Tennyson has a livelier rainbow sheen changing on the dove in spring, and this is his word for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Now"
+    }
+   }
   },
   {
    "number": 24,
@@ -381,7 +987,11 @@
     "text": "Express He wrote \"Hassan\"",
     "enumeration": "7"
    },
-   "solution": "FLECKER"
+   "solution": "FLECKER",
+   "annotationWithheld": {
+    "why": "Held as 'Express He wrote \"Hassan\"': 'Express' is a stray word from another column, and no scan shows the clue as printed.",
+    "clue": "Express He wrote \"Hassan\""
+   }
   },
   {
    "number": 25,
@@ -395,7 +1005,33 @@
     "text": "Miss Bright",
     "enumeration": "5"
    },
-   "solution": "CLARA"
+   "solution": "CLARA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Miss Bright",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Miss Bright",
+       "at": 0,
+       "note": "not a surname: a girl's name that comes from the Latin for bright"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Bright' looks like a surname, but it translates the girl's name from Latin.",
+     "definitionFit": "The girl's name is the feminine of the Latin adjective for clear or shining."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bright"
+    }
+   }
   },
   {
    "number": 26,
@@ -409,7 +1045,34 @@
     "text": "999 gone with the sand",
     "enumeration": "4"
    },
-   "solution": "THOU"
+   "solution": "THOU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "999 gone with the sand",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "999 gone with the sand",
+       "at": 0,
+       "note": "spell out the number one above 999 and take its last four letters away: what stays also means just one part, the other 999 having gone"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The title 'Gone with the Wind' lies behind it. Take SAND from the word for 1,000; what is left is the engineer's word for a thousandth of an inch.",
+     "definitionFit": "It is one thousandth of an inch, so the other 999 parts of the whole have gone."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sand"
+    }
+   }
   },
   {
    "number": 27,
@@ -423,7 +1086,34 @@
     "text": "Hannay urbanized",
     "enumeration": "10"
    },
-   "solution": "BIRMINGHAM"
+   "solution": "BIRMINGHAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hannay urbanized",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hannay urbanized",
+       "at": 0,
+       "note": "Canon James Owen Hannay, the Irish novelist, wrote under a pen name whose surname is also that of a big city"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "John Buchan's hero Richard Hannay is the tempting thought. This is Canon J. O. Hannay, who published as 'George A.' followed by the name of an English Midlands city.",
+     "definitionFit": "The novelist Canon Hannay took this English city as the surname of his pseudonym, so he became a town."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "urbanized"
+    }
+   }
   },
   {
    "number": 28,
@@ -437,7 +1127,41 @@
     "text": "So let it be a name perhaps published",
     "enumeration": "4"
    },
-   "solution": "AMEN"
+   "solution": "AMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "So let it be",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps published",
+       "at": 20,
+       "note": "published means put out, so the letters may be put out in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "name",
+       "at": 15,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gives resigned consent to a name appearing in print.",
+     "walkthrough": "'So let it be' looks like permission to print the name, but it is the definition; 'perhaps published' rearranges NAME.",
+     "definitionFit": "The word that closes a prayer comes from the Hebrew for 'truly' and means 'so be it'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "published"
+    }
+   }
   },
   {
    "number": 29,
@@ -451,7 +1175,11 @@
     "text": "Editor censure No enthusiast for the advertise new look, evidently",
     "enumeration": "11"
    },
-   "solution": "ANTIQUARIAN"
+   "solution": "ANTIQUARIAN",
+   "annotationWithheld": {
+    "why": "Held as 'Editor censure No enthusiast for the advertise new look, evidently': 'Editor censure' and 'advertise' are stray words from another column, and no scan shows the clue as printed.",
+    "clue": "Editor censure No enthusiast for the advertise new look, evidently"
+   }
   }
  ]
 }
