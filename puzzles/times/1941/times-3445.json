@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "5-down": "LIKABLE",
    "6-down": "PURSE",
@@ -48,8 +48,18 @@
    "9-across": "FANCYWORK",
    "11-across": "EMMET",
    "18-across": "ECTASIS"
+  },
+  "looked": {
+   "23-across": {
+    "answer": "MOLTO",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +73,33 @@
     "text": "A sound piscine criterion",
     "enumeration": "5"
    },
-   "solution": "ROACH"
+   "solution": "ROACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sound piscine criterion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A sound piscine criterion",
+       "at": 0,
+       "note": "a proverbial comparison says someone healthy is as sound as a certain freshwater fish, which makes that fish the standard of soundness"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Sound' means healthy here, not a noise: the old British saying is 'sound as a roach', roach being a common freshwater fish.",
+     "definitionFit": "In the saying 'sound as a roach', this fish is the yardstick of good health."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 1,
@@ -83,7 +119,34 @@
      }
     ]
    },
-   "solution": "RIFLEFIRE"
+   "solution": "RIFLEFIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The result of this should be a divided bulletin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The result of this should be a divided bulletin",
+       "at": 0,
+       "note": "split the last word in two, 'bullet in', and ask what would put one there"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Divided' tells you to cut 'bulletin' into 'bullet in': a shot has reached its target.",
+     "definitionFit": "Shooting at a target should end with a bullet in it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bulletin"
+    }
+   }
   },
   {
    "number": 2,
@@ -96,6 +159,43 @@
    "clue": {
     "text": "Food from heaven turned up in Asia",
     "enumeration": "5"
+   },
+   "solution": "ANNAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Asia",
+      "at": 27,
+      "note": "stands for a place to be found in that continent"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turned up",
+       "at": 17,
+       "note": "in a down clue, turning something upwards means it is read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Food from heaven",
+       "at": 0,
+       "gives": "MANNA",
+       "note": "manna is the food God sent the Israelites in the wilderness"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A miraculous meal has appeared somewhere in the East.",
+     "walkthrough": "'Turned up' looks like 'appeared', but it reverses MANNA. The place is a former kingdom, now central Vietnam.",
+     "definitionFit": "Annam was a kingdom, later a French protectorate, in what is now Vietnam."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turned"
+    }
    }
   },
   {
@@ -110,7 +210,42 @@
     "text": "Dietician's sailing manoeuvres are also food for some",
     "enumeration": "9"
    },
-   "solution": "HAYSTACKS"
+   "solution": "HAYSTACKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "also food for some",
+      "at": 35,
+      "note": "'some' means certain animals, such as cattle and horses"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Dietician's",
+       "at": 0,
+       "gives": "HAYS",
+       "note": "Dr William Hay devised the Hay diet, popular in the 1930s, so the possessive gives Hay's"
+      },
+      {
+       "words": "sailing manoeuvres",
+       "at": 12,
+       "gives": "TACKS",
+       "note": "tacks are zigzag turns made to sail against the wind"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nutrition expert's tricks in a boat somehow nourish people too.",
+     "walkthrough": "The dietician is Dr Hay, whose diet of not mixing starch and protein was a 1930s craze. 'Some' are farm animals, not people.",
+     "definitionFit": "Piles of dried grass feed cattle and horses through the winter."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "some"
+    }
+   }
   },
   {
    "number": 4,
@@ -124,7 +259,48 @@
     "text": "Sounds like Pan in a pickle",
     "enumeration": "9"
    },
-   "solution": "SALTPETRE"
+   "solution": "SALTPETRE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in a pickle",
+       "at": 16,
+       "gives": "SALT",
+       "note": "salt is a pickle, the preserving brine or cure for meat"
+      },
+      {
+       "op": "homophone",
+       "spelt": "PETRE",
+       "indicators": [
+        {
+         "text": "Sounds like",
+         "at": 0,
+         "note": "tells you that a word is taken by its noise rather than its spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Pan",
+         "at": 12,
+         "gives": "PETER",
+         "note": "Peter is the first name of Pan, the boy who never grew up"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone imagines the goat-footed god getting into trouble.",
+     "walkthrough": "The clue has no separate definition. 'Sounds like' applies to Peter only, which is respelt PETRE."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pan"
+    }
+   }
   },
   {
    "number": 4,
@@ -138,7 +314,33 @@
     "text": "Light supports",
     "enumeration": "7"
    },
-   "solution": "SCONCES"
+   "solution": "SCONCES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Light supports",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Light supports",
+       "at": 0,
+       "note": "take 'light' as a noun: these are brackets that hold a candle or lamp"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Light' looks like an adjective meaning not heavy, but it is a candle or lamp.",
+     "definitionFit": "Wall brackets that hold candles or lamps are called sconces."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Light"
+    }
+   }
   },
   {
    "number": 5,
@@ -152,7 +354,32 @@
     "text": "To one's taste",
     "enumeration": "7"
    },
-   "solution": "LIKABLE"
+   "solution": "LIKABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To one's taste",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "To one's taste",
+       "at": 0,
+       "note": "a straight definition: pleasing, agreeable"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a plain definition with no wordplay.",
+     "definitionFit": "Anything that suits your preferences is easy to enjoy."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -166,7 +393,30 @@
     "text": "Sum of money obtained by lip service perhaps",
     "enumeration": "5"
    },
-   "solution": "PURSE"
+   "solution": "PURSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sum of money",
+      "at": 0,
+      "meaning": "a prize, such as the one a boxer fights for"
+     },
+     {
+      "text": "obtained by lip service perhaps",
+      "at": 13,
+      "meaning": "points to a verb for what lips do when drawn together in a pucker"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Lip service' is not insincere respect: it is what lips can be made to do, in disapproval or before a whistle.",
+     "definitionFit": "Prize money in boxing is a purse, and to pucker the lips is to purse them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "service"
+    }
+   }
   },
   {
    "number": 7,
@@ -180,7 +430,33 @@
     "text": "Turner pictured her fighting",
     "enumeration": "9"
    },
-   "solution": "TEMERAIRE"
+   "solution": "TEMERAIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turner pictured her fighting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Turner pictured her fighting",
+       "at": 0,
+       "note": "'her' is a ship: J. M. W. Turner's famous canvas has the word 'Fighting' in its title"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Her' is a warship, not a woman. Turner's painting in London's National Gallery is The Fighting Temeraire, though it shows her being towed to the breakers.",
+     "definitionFit": "Turner's celebrated painting of this old warship is titled The Fighting Temeraire."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "her"
+    }
+   }
   },
   {
    "number": 8,
@@ -194,7 +470,30 @@
     "text": "Of course famous, but often taken with a pinch of salt",
     "enumeration": "5"
    },
-   "solution": "EPSOM"
+   "solution": "EPSOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Of course famous",
+      "at": 0,
+      "meaning": "well known for its racecourse, where the Derby is run"
+     },
+     {
+      "text": "often taken with a pinch of salt",
+      "at": 22,
+      "meaning": "a place name put before 'salts' in the name of an old laxative medicine"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Of course' is about a racecourse: this English town hosts the Derby. The salt is the laxative Epsom salts, not a sign of doubt.",
+     "definitionFit": "Epsom in Surrey has the Derby racecourse, and gives its name to medicinal Epsom salts."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 9,
@@ -208,7 +507,30 @@
     "text": "An imaginary job or so much embroidery?",
     "enumeration": "9"
    },
-   "solution": "FANCYWORK"
+   "solution": "FANCYWORK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An imaginary job",
+      "at": 0,
+      "meaning": "employment that exists only in someone's dreams, read as two separate words"
+     },
+     {
+      "text": "so much embroidery",
+      "at": 20,
+      "meaning": "ornamental needlework, as a single word"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Split in two, the answer is a job that is only imagined; run together, it is decorative sewing.",
+     "definitionFit": "Fancy can mean imagination, making this a dreamed-up job; as one word it is ornamental needlework."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "imaginary"
+    }
+   }
   },
   {
    "number": 10,
@@ -222,7 +544,32 @@
     "text": "Twin of civic founder",
     "enumeration": "5"
    },
-   "solution": "REMUS"
+   "solution": "REMUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Twin of civic founder",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Twin of civic founder",
+       "at": 0,
+       "note": "a brother in legend of the man who founded a great city and gave it his name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The founder is Romulus, who gave his name to Rome after killing his brother.",
+     "definitionFit": "Romulus, legendary founder of Rome, had this twin brother."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -236,7 +583,53 @@
     "text": "Let me go both ways to the square",
     "enumeration": "5"
    },
-   "solution": "EMMET"
+   "solution": "EMMET",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "go both ways",
+         "at": 7,
+         "note": "travelling in both directions means the piece is written once backwards and once forwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Let me",
+         "at": 0,
+         "gives": "ME",
+         "note": "the pronoun as it stands, used for the backward copy"
+        }
+       ]
+      },
+      {
+       "words": "Let me",
+       "at": 0,
+       "gives": "ME",
+       "note": "the same pronoun again, used for the forward copy"
+      },
+      {
+       "words": "to the square",
+       "at": 20,
+       "gives": "T",
+       "note": "a T-square is a draughtsman's instrument, so square gives T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks to be allowed to reach the town square by either route.",
+     "walkthrough": "The clue has no definition; the word is an old name for an ant. 'Go both ways' gives EM, the reversal of ME, followed by ME itself."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "square"
+    }
+   }
   },
   {
    "number": 12,
@@ -250,7 +643,32 @@
     "text": "Car gamble (anag.)",
     "enumeration": "9"
    },
-   "solution": "CABLEGRAM"
+   "solution": "CABLEGRAM",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "the printed label says outright that the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Car gamble",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition; the answer is a telegram sent by undersea cable."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -264,7 +682,34 @@
     "text": "Powerful numbers mathematics",
     "enumeration": "7"
    },
-   "solution": "INDICES"
+   "solution": "INDICES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Powerful numbers mathematics",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Powerful numbers mathematics",
+       "at": 0,
+       "note": "in mathematics a number is raised to a power, and these are the small figures that show which power"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Powerful' does not mean mighty: it points to mathematical powers, such as squares and cubes.",
+     "definitionFit": "Exponents, the small raised figures that show powers in algebra, are called indices."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Powerful"
+    }
+   }
   },
   {
    "number": 14,
@@ -284,7 +729,34 @@
      }
     ]
    },
-   "solution": "DATEPALMS"
+   "solution": "DATEPALMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Their leaves should presumably contain historical records",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Their leaves should presumably contain historical records",
+       "at": 0,
+       "note": "the leaves are on trees, not in books; part of the trees' name is also what a history book is full of"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Leaves' suggests the pages of a book. They belong to trees, whose fruit shares its name with the days and years of history.",
+     "definitionFit": "These trees bear dates, and dates are also what history records, so their leaves ought to be pages."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "leaves"
+    }
+   }
   },
   {
    "number": 15,
@@ -298,7 +770,11 @@
     "text": "Found in the beard of a travelling student",
     "enumeration": "7"
    },
-   "solution": "EARRING"
+   "solution": "EARRING",
+   "annotationWithheld": {
+    "why": "Clue held: 'Found in the beard of a travelling student'. The crossings E?R?I?G suggest EARRING (EAR is in 'beard'; a scholar gipsy might wear one), but nothing in the clue accounts for RING, and no honest parse was found.",
+    "clue": "Found in the beard of a travelling student"
+   }
   },
   {
    "number": 16,
@@ -318,7 +794,34 @@
      }
     ]
    },
-   "solution": "ROADMETAL"
+   "solution": "ROADMETAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It makes way for the traffic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It makes way for the traffic",
+       "at": 0,
+       "note": "'makes way' is literal: this is the stuff from which a highway is made"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Makes way' does not mean stands aside: the answer is the British term for the broken stone that surfaces highways.",
+     "definitionFit": "Broken stone used to build highways literally makes the way that vehicles travel on."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 17,
@@ -332,7 +835,34 @@
     "text": "This is not used for sewing up the breeches",
     "enumeration": "9"
    },
-   "solution": "GUNCOTTON"
+   "solution": "GUNCOTTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is not used for sewing up the breeches",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This is not used for sewing up the breeches",
+       "at": 0,
+       "note": "the breeches are the rear ends of firearms, not trousers, and what goes in them only sounds like thread"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Breeches' are not trousers but the loading ends of weapons; the answer is an explosive, despite having a sewing thread in its name.",
+     "definitionFit": "Nitrated cellulose, an explosive propellant, goes into a weapon's breech and is no sewing thread."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "breeches"
+    }
+   }
   },
   {
    "number": 18,
@@ -346,7 +876,33 @@
     "text": "Cases it changes",
     "enumeration": "7"
    },
-   "solution": "ECTASIS"
+   "solution": "ECTASIS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changes",
+       "at": 9,
+       "note": "something that changes takes a new form, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cases it",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition; the answer is a medical word for the swelling or dilation of a tube in the body."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "changes"
+    }
+   }
   },
   {
    "number": 19,
@@ -360,7 +916,33 @@
     "text": "Shaw set differently",
     "enumeration": "7"
    },
-   "solution": "SWATHES"
+   "solution": "SWATHES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "differently",
+       "at": 9,
+       "note": "in another way, so the letters are to be set out in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Shaw set",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition; the answer means wraps in bandages, or strips of mown grass."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shaw"
+    }
+   }
   },
   {
    "number": 20,
@@ -373,6 +955,32 @@
    "clue": {
     "text": "A tenner (anag.)",
     "enumeration": "7"
+   },
+   "solution": "TRANEEN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 10,
+       "note": "the printed label says outright that the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A tenner",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition; the answer is an Irish word for a withered grass stalk, or something worthless."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -387,7 +995,34 @@
     "text": "Went like a two-year-old",
     "enumeration": "7"
    },
-   "solution": "TODDLED"
+   "solution": "TODDLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Went like a two-year-old",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Went like a two-year-old",
+       "at": 0,
+       "note": "the two-year-old is a small child learning to walk, not a racehorse"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A two-year-old suggests a young racehorse at full gallop, but this one is a human infant.",
+     "definitionFit": "Small children of that age walk with short unsteady steps."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "two-year-old"
+    }
+   }
   },
   {
    "number": 21,
@@ -411,7 +1046,34 @@
      }
     ]
    },
-   "solution": "CAPINHAND"
+   "solution": "CAPINHAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beggarly approach to the hall-stand",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Beggarly approach to the hall-stand",
+       "at": 0,
+       "note": "a humble way to ask for something, and also how you might come up to the piece of furniture where hats are hung"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A hall-stand is where hats and coats are hung, so you walk up to it holding your headgear, just as a humble beggar does.",
+     "definitionFit": "Someone begging humbly holds a hat, as does anyone about to hang it up indoors."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "approach"
+    }
+   }
   },
   {
    "number": 21,
@@ -425,7 +1087,32 @@
     "text": "For me, my lords, I love him not, nor fear him; there's my (Shakespeare)",
     "enumeration": "5"
    },
-   "solution": "CREED"
+   "solution": "CREED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For me, my lords, I love him not, nor fear him; there's my (Shakespeare)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "For me, my lords, I love him not, nor fear him; there's my (Shakespeare)",
+       "at": 0,
+       "note": "a quotation to complete: the missing last word is a statement of what one believes"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line is from Shakespeare's Henry VIII, where Suffolk is speaking of Cardinal Wolsey; supply the missing final word.",
+     "definitionFit": "Suffolk's line in Henry VIII ends with this word for a statement of belief."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -439,7 +1126,33 @@
     "text": "Time being",
     "enumeration": "5"
    },
-   "solution": "NONCE"
+   "solution": "NONCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Time being",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Time being",
+       "at": 0,
+       "note": "take it from the phrase 'for the time being', and find another word that follows 'for the'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Put 'for the' in front: both phrases then mean 'for now'.",
+     "definitionFit": "'For the nonce' means for the present occasion, just as 'for the time being' does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "being"
+    }
+   }
   },
   {
    "number": 23,
@@ -453,7 +1166,33 @@
     "text": "Very musical",
     "enumeration": "5"
    },
-   "solution": "MOLTO"
+   "solution": "MOLTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very musical",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Very musical",
+       "at": 0,
+       "note": "read it as the word for 'very' in musical scores, which is Italian"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is not describing someone gifted at music: it wants the Italian word that a composer writes for 'very'.",
+     "definitionFit": "Scores use this Italian adverb for 'very', as in molto allegro."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "musical"
+    }
+   }
   },
   {
    "number": 24,
@@ -473,7 +1212,34 @@
      }
     ]
    },
-   "solution": "LEGUP"
+   "solution": "LEGUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of help always given by the Arms of Man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sort of help always given by the Arms of Man",
+       "at": 0,
+       "note": "the arms are heraldic, those of the Isle of Man, whose three limbs always have one in the air"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Isle of Man, in the Irish Sea, has three bent limbs joined in a wheel as its coat of arms, so one always points skyward.",
+     "definitionFit": "A boost is a leg up, and the Isle of Man's three-legged emblem always has one raised."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Arms"
+    }
+   }
   },
   {
    "number": 25,
@@ -487,7 +1253,32 @@
     "text": "Her isle is in Loch Katrine",
     "enumeration": "5"
    },
-   "solution": "ELLEN"
+   "solution": "ELLEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Her isle is in Loch Katrine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Her isle is in Loch Katrine",
+       "at": 0,
+       "note": "an island in this Scottish lake is named after the heroine of a poem by Walter Scott"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Scott's poem The Lady of the Lake is set at Loch Katrine in Scotland; its heroine is Ellen Douglas.",
+     "definitionFit": "Ellen's Isle in the Scottish lake is named after the heroine of Scott's The Lady of the Lake."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -507,7 +1298,34 @@
      }
     ]
    },
-   "solution": "HOLDTIGHT"
+   "solution": "HOLDTIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In such circumstances the cargo should not shift",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In such circumstances the cargo should not shift",
+       "at": 0,
+       "note": "think of the part of a ship where goods are stowed, and of its being packed without any room to move"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The familiar warning to passengers is reread: its first word becomes the cargo space of a ship, its second says how closely that is packed.",
+     "definitionFit": "A ship's hold that is packed tight leaves its freight no room to slide."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "circumstances"
+    }
+   }
   },
   {
    "number": 27,
@@ -521,7 +1339,32 @@
     "text": "Scattered",
     "enumeration": "9"
    },
-   "solution": "DISPERSED"
+   "solution": "DISPERSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scattered",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Scattered",
+       "at": 0,
+       "note": "a straight definition: sent off in different directions"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a plain definition with no wordplay, as old Times puzzles allowed.",
+     "definitionFit": "A crowd that has broken up and gone in all directions has scattered."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -535,7 +1378,33 @@
     "text": "Mr. Pooter's flower boy",
     "enumeration": "5"
    },
-   "solution": "LUPIN"
+   "solution": "LUPIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mr. Pooter's flower boy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mr. Pooter's flower boy",
+       "at": 0,
+       "note": "the son of the hero of The Diary of a Nobody shares his name with a garden flower"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Mr Pooter keeps the comic Diary of a Nobody (1892). His son has the name of a tall garden flower.",
+     "definitionFit": "Pooter's son in The Diary of a Nobody is Lupin, also a garden plant."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "flower"
+    }
+   }
   }
  ]
 }
