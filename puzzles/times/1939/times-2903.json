@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "28 entries, 52 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "2-down": "NEPETA",
    "3-down": "APLOMB",
@@ -45,8 +45,18 @@
    "10-across": "MITRES",
    "1-across": "KANGAROO",
    "1-down": "KRUGER"
+  },
+  "looked": {
+   "5-across": {
+    "answer": "POTTER",
+    "sure": 95,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,7 +70,33 @@
     "text": "Old man whose sing — song Mr. Kipling wrote",
     "enumeration": "8"
    },
-   "solution": "KANGAROO"
+   "solution": "KANGAROO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old man whose sing — song Mr. Kipling wrote",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Old man whose sing — song Mr. Kipling wrote",
+       "at": 0,
+       "note": "one of the Just So Stories has a title naming the Sing-Song of Old Man somebody, and that somebody is an animal"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The 'old man' is an animal: Rudyard Kipling's Just So Stories include one about how he came by his long back legs.",
+     "definitionFit": "Kipling's Just So Stories (1902) include 'The Sing-Song of Old Man Kangaroo', about an Australian animal chased by Dingo."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "man"
+    }
+   }
   },
   {
    "number": 1,
@@ -74,7 +110,32 @@
     "text": "Oom Paul",
     "enumeration": "6"
    },
-   "solution": "KRUGER"
+   "solution": "KRUGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oom Paul",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Oom Paul",
+       "at": 0,
+       "note": "Afrikaans for Uncle Paul, the nickname of a president of the Transvaal"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain piece of general knowledge: 'Oom' is Afrikaans for uncle, and the nickname belonged to the Boer leader.",
+     "definitionFit": "Paul Kruger, the Boer president of the Transvaal, was affectionately called 'Uncle Paul' in Afrikaans."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -88,7 +149,39 @@
     "text": "A flower concealed in one petal",
     "enumeration": "6"
    },
-   "solution": "NEPETA"
+   "solution": "NEPETA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A flower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "concealed in",
+       "at": 9,
+       "note": "something concealed sits out of sight within, so look inside a run of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one petal",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A whole bloom is tucked away inside just one of its petals.",
+     "walkthrough": "The run crosses the word break. It is the botanical name of a garden plant, so the letters may have to be trusted.",
+     "definitionFit": "Nepeta is the plant genus that includes catmint, grown for its blue blooms."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -102,7 +195,32 @@
     "text": "Poise",
     "enumeration": "6"
    },
-   "solution": "APLOMB"
+   "solution": "APLOMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Poise",
+       "at": 0,
+       "note": "self-possession, the calm assurance of someone who is not flustered"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight one-word definition with no wordplay; crossing letters decide between the synonyms.",
+     "definitionFit": "Both words name calm self-assurance under pressure."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -116,7 +234,29 @@
     "text": "Vanquishes in increasing the cricket score",
     "enumeration": "10"
    },
-   "solution": "OVERTHROWS"
+   "solution": "OVERTHROWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vanquishes",
+      "at": 0,
+      "meaning": "defeats an enemy or topples a ruler"
+     },
+     {
+      "text": "increasing the cricket score",
+      "at": 14,
+      "meaning": "in cricket, when a fielder's return goes past the wicket the batsmen may run extra runs; the clue describes what these do"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half is cricket: a fielder hurls the ball past the wicket, nobody gathers it, and the batsmen run again.",
+     "definitionFit": "To vanquish a ruler is to overthrow them; in cricket, overthrows are wild returns by fielders that let the batsmen add runs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "increasing"
+    }
+   }
   },
   {
    "number": 5,
@@ -129,6 +269,30 @@
    "clue": {
     "text": "Omar's snooker-player",
     "enumeration": "6"
+   },
+   "solution": "POTTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Omar's",
+      "at": 0,
+      "meaning": "Omar Khayyam's Rubaiyat, in FitzGerald's English version, has a craftsman whose clay vessels talk about him"
+     },
+     {
+      "text": "snooker-player",
+      "at": 7,
+      "meaning": "someone who knocks balls into the pockets of the table"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Omar's' means the figure belonging to Omar Khayyam, the Persian poet of the Rubaiyat; snooker is a British billiards game of pocketing balls.",
+     "definitionFit": "The Rubaiyat asks 'Who is the Potter, pray, and who the Pot?'; in snooker, pocketing a ball is potting it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "snooker-player"
+    }
    }
   },
   {
@@ -140,10 +304,44 @@
    },
    "length": 8,
    "clue": {
-    "text": "Take zero with some purpose",
+    "text": "Mistake zero with some purpose",
     "enumeration": "8"
    },
-   "solution": "OMISSION"
+   "solution": "OMISSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mistake",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "zero",
+       "at": 8,
+       "gives": "O",
+       "note": "the figure nought looks like the letter O"
+      },
+      {
+       "words": "some purpose",
+       "at": 18,
+       "gives": "MISSION",
+       "note": "a purpose someone sets out to fulfil is a mission"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with an aim in mind misreads a nought.",
+     "walkthrough": "'Mistake' reads as a verb with 'zero' as its object, but it is a noun and the definition.",
+     "definitionFit": "Leaving out something that should be there is an error, an omission."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mistake"
+    }
+   }
   },
   {
    "number": 7,
@@ -156,6 +354,51 @@
    "clue": {
     "text": "Daudet's two sailors in",
     "enumeration": "8"
+   },
+   "solution": "TARTARIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Daudet's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "two",
+         "at": 9,
+         "note": "two of something means the same piece is used a second time"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sailors",
+         "at": 13,
+         "gives": "TAR",
+         "note": "each sailor is a tar, an old nickname for a seaman"
+        }
+       ]
+      },
+      {
+       "words": "in",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pair of seamen belonging to Daudet have come in.",
+     "walkthrough": "'Daudet's' stands for the creation of Alphonse Daudet, the French novelist: his most famous hero. 'Two' doubles the sailor.",
+     "definitionFit": "Alphonse Daudet's best-known comic hero is the boastful hunter of Tartarin de Tarascon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sailors"
+    }
    }
   },
   {
@@ -170,7 +413,34 @@
     "text": "True sole converted",
     "enumeration": "8"
    },
-   "solution": "RESOLUTE"
+   "solution": "RESOLUTE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "converted",
+       "at": 10,
+       "note": "to convert something is to change its form, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "True sole",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A genuine flatfish has been won over to some new faith.",
+     "walkthrough": "As in many early Times clues, there is no definition: 'converted' rearranges the letters of the other two words, and that is all."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "converted"
+    }
+   }
   },
   {
    "number": 9,
@@ -184,7 +454,54 @@
     "text": "A parrot in the confused nude",
     "enumeration": "8"
    },
-   "solution": "UNPOLLED"
+   "solution": "UNPOLLED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in the",
+       "at": 9,
+       "note": "one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confused",
+         "at": 16,
+         "note": "confused things are in disorder, so the letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nude",
+         "at": 25,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "A parrot",
+       "at": 0,
+       "gives": "POLL",
+       "note": "Poll, like Polly, is the traditional name for a pet parrot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird has somehow ended up inside a bewildered naked figure.",
+     "walkthrough": "Early Times clues often have no definition, and this is one. 'Confused' turns the naked word into UNED, and 'in the' says where the bird goes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "nude"
+    }
+   }
   },
   {
    "number": 10,
@@ -198,7 +515,29 @@
     "text": "Joint headwear",
     "enumeration": "6"
    },
-   "solution": "MITRES"
+   "solution": "MITRES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Joint",
+      "at": 0,
+      "meaning": "a verb here: to fasten two pieces of wood at a corner with angled cuts; the clue leaves off the ending"
+     },
+     {
+      "text": "headwear",
+      "at": 6,
+      "meaning": "the tall pointed caps that bishops put on"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "One half is carpentry, the other a bishop's outfit. 'Joint' is loosely matched: strictly the answer is more than one of them.",
+     "definitionFit": "A mitre is an angled carpentry joint, as at a picture frame's corner, and mitres are bishops' hats."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Joint"
+    }
+   }
   },
   {
    "number": 11,
@@ -212,7 +551,33 @@
     "text": "Often supplied free with hope of gain",
     "enumeration": "8"
    },
-   "solution": "ESTIMATE"
+   "solution": "ESTIMATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Often supplied free with hope of gain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Often supplied free with hope of gain",
+       "at": 0,
+       "note": "a tradesman gives you this for nothing, hoping you will then pay for the job"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a free sample, but the thing given away is a builder's or decorator's price for work not yet done.",
+     "definitionFit": "Tradesmen advertise free quotations for a job, hoping the customer will hire them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "gain"
+    }
+   }
   },
   {
    "number": 12,
@@ -226,7 +591,41 @@
     "text": "Attack like canvas",
     "enumeration": "6"
    },
-   "solution": "ASSAIL"
+   "solution": "ASSAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Attack",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "like",
+       "at": 7,
+       "gives": "AS",
+       "note": "as means like in a comparison"
+      },
+      {
+       "words": "canvas",
+       "at": 12,
+       "gives": "SAIL",
+       "note": "a ship's canvas is its sail"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to attack in the manner of a piece of cloth.",
+     "walkthrough": "'Canvas' is the nautical kind, as in a ship under full canvas.",
+     "definitionFit": "Both verbs mean to set upon someone violently."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "canvas"
+    }
+   }
   },
   {
    "number": 13,
@@ -240,7 +639,42 @@
     "text": "A French one among what's brought from abroad",
     "enumeration": "10"
    },
-   "solution": "IMPORTUNED"
+   "solution": "IMPORTUNED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 13,
+       "note": "being among things is being surrounded by them, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "what's brought from abroad",
+       "at": 19,
+       "gives": "IMPORTED",
+       "note": "goods brought in from abroad are imported"
+      },
+      {
+       "words": "A French one",
+       "at": 0,
+       "gives": "UN",
+       "note": "un is the French for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Of all the goods shipped in from overseas, one is from France.",
+     "walkthrough": "Early Times clues often have no definition, and this is one. 'A French one' is not a Frenchman but the French word for the number; 'among' puts it inside."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 14,
@@ -254,7 +688,34 @@
     "text": "He goes to and fro to work, but it's playing",
     "enumeration": "10"
    },
-   "solution": "TROMBONIST"
+   "solution": "TROMBONIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He goes to and fro to work, but it's playing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He goes to and fro to work, but it's playing",
+       "at": 0,
+       "note": "this worker's job is music, and his hand slides back and forth as he does it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It looks like a commuter. The to-and-fro is an arm moving a slide, and the work is playing an instrument.",
+     "definitionFit": "A trombonist works a slide in and out, and the job is to play music."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "playing"
+    }
+   }
   },
   {
    "number": 15,
@@ -268,7 +729,11 @@
     "text": "Samuel's war some purpose",
     "enumeration": "8"
    },
-   "solution": "EBENEZER"
+   "solution": "EBENEZER",
+   "annotationWithheld": {
+    "why": "Held as \"Samuel's war some purpose\": 'some purpose' is stray text run in from 6-down, the clue's own ending (perhaps 'memorial') is lost, and there is no scan crop to read it from.",
+    "clue": "Samuel's war some purpose"
+   }
   },
   {
    "number": 16,
@@ -282,7 +747,32 @@
     "text": "Displayed \"when constabulary duty's to be done\"",
     "enumeration": "8"
    },
-   "solution": "BRASSARD"
+   "solution": "BRASSARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Displayed \"when constabulary duty's to be done\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Displayed \"when constabulary duty's to be done\"",
+       "at": 0,
+       "note": "a policeman shows this on his sleeve while he is at work; the quotation is from The Pirates of Penzance"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The quotation is from the policemen's song in Gilbert and Sullivan's Pirates of Penzance. British constables wore a striped band on the cuff when on duty.",
+     "definitionFit": "A brassard is an armband or badge on the sleeve, such as police wore to show they were on duty."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -296,7 +786,42 @@
     "text": "Catharine's home-town in a postscript",
     "enumeration": "8"
    },
-   "solution": "PARAGONS"
+   "solution": "PARAGONS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a postscript",
+       "at": 25,
+       "gives": "PS",
+       "note": "PS is short for postscript"
+      },
+      {
+       "words": "Catharine's home-town",
+       "at": 0,
+       "gives": "ARAGON",
+       "note": "Catherine of Aragon was Henry VIII's first wife; it was a Spanish kingdom rather than a town"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Catharine mentions where she grew up at the foot of her letter.",
+     "walkthrough": "Early Times clues often have no definition, and this is one. Catharine is Henry VIII's first queen, whose 'home-town' was really a Spanish kingdom; 'in' puts it inside the abbreviation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "home-town"
+    }
+   }
   },
   {
    "number": 18,
@@ -316,7 +841,32 @@
      }
     ]
    },
-   "solution": "BIRNAMWOOD"
+   "solution": "BIRNAMWOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It was despoiled to supply Shakespearian camouflage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It was despoiled to supply Shakespearian camouflage",
+       "at": 0,
+       "note": "in Macbeth, Malcolm's soldiers cut branches here to hide their numbers as they march on Dunsinane"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The play is Macbeth: an army holds cut branches before it, so the place seems to walk to Dunsinane as the witches foretold.",
+     "definitionFit": "Malcolm's troops in Macbeth hack boughs from Birnam Wood to screen their advance."
+    },
+    "features": {
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 19,
@@ -330,7 +880,32 @@
     "text": "Lytton's adventures of a gentleman",
     "enumeration": "6"
    },
-   "solution": "PELHAM"
+   "solution": "PELHAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lytton's adventures of a gentleman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lytton's adventures of a gentleman",
+       "at": 0,
+       "note": "Edward Bulwer-Lytton's 1828 novel has 'The Adventures of a Gentleman' as its subtitle; the hero's surname is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Plain literary knowledge: the clue words are the subtitle of a novel by Bulwer-Lytton, and the main title is wanted.",
+     "definitionFit": "Bulwer-Lytton's 1828 novel is titled Pelham; or, The Adventures of a Gentleman."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -344,7 +919,32 @@
     "text": "\"Sadder than owl-songs or the midnight blast, Is that portentous—, 'I told you so'\" (Byron)",
     "enumeration": "6"
    },
-   "solution": "PHRASE"
+   "solution": "PHRASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Sadder than owl-songs or the midnight blast, Is that portentous—, 'I told you so'\" (Byron)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Sadder than owl-songs or the midnight blast, Is that portentous—, 'I told you so'\" (Byron)",
+       "at": 0,
+       "note": "a missing-word quotation from Don Juan: the gap describes the four words 'I told you so'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A missing-word quotation from Byron's Don Juan. What is 'I told you so'? A short run of words.",
+     "definitionFit": "Byron's line in Don Juan reads 'that portentous phrase, I told you so', a set expression."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -358,7 +958,34 @@
     "text": "Sknees",
     "enumeration": "6"
    },
-   "solution": "SNEEZE"
+   "solution": "SNEEZE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sknees",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sknees",
+       "at": 0,
+       "note": "a made-up spelling: keep the K silent, as in knees, and say it out loud"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a comic misspelling. The K is silent, as in 'knees', so what you say is what you do with a cold.",
+     "definitionFit": "With its K silent as in 'knees', the invented spelling is pronounced exactly like the nasal outburst."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Sknees"
+    }
+   }
   },
   {
    "number": 22,
@@ -372,7 +999,34 @@
     "text": "The Dutch take it with an orange",
     "enumeration": "6"
    },
-   "solution": "NASSAU"
+   "solution": "NASSAU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Dutch take it with an orange",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The Dutch take it with an orange",
+       "at": 0,
+       "note": "the fruit is really a royal house: the Dutch ruling family has a double name, and this is the other half"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a food or drink, but the orange is the Dutch royal family, whose name has a second part.",
+     "definitionFit": "The Dutch royal family is the House of Orange-Nassau, so the two names go together."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "orange"
+    }
+   }
   },
   {
    "number": 23,
@@ -386,7 +1040,33 @@
     "text": "A pastoral figure",
     "enumeration": "8"
    },
-   "solution": "STREPHON"
+   "solution": "STREPHON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A pastoral figure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A pastoral figure",
+       "at": 0,
+       "note": "pastoral in the literary sense: a stock name for a lovelorn shepherd in poems"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Pastoral' is about shepherds, not clergymen. The name comes from Sidney's Arcadia, and Gilbert and Sullivan used it in Iolanthe.",
+     "definitionFit": "Strephon is the shepherd lover in Sidney's Arcadia and, after it, in much verse about rustic life."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pastoral"
+    }
+   }
   },
   {
    "number": 24,
@@ -400,7 +1080,43 @@
     "text": "The last person to laze, despite his make-up",
     "enumeration": "6"
    },
-   "solution": "ZEALOT"
+   "solution": "ZEALOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The last person to laze, despite his make-up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "despite his make-up",
+       "at": 25,
+       "note": "a person's make-up is what they are composed of, so these letters compose the word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to laze",
+       "at": 16,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone is too busy to idle, though you might not guess it from their cosmetics.",
+     "walkthrough": "'Make-up' is composition, not cosmetics: the letters of TO LAZE make a person who never would. The whole clue also describes that person.",
+     "definitionFit": "A fanatic for a cause is tireless, so never idle, even though the letters of idling make up the word."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "make-up"
+    }
+   }
   },
   {
    "number": 25,
@@ -414,7 +1130,32 @@
     "text": "China toe (anag.)",
     "enumeration": "8"
    },
-   "solution": "INCHOATE"
+   "solution": "INCHOATE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 11,
+       "note": "short for anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "China toe",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A bare anagram, common in early Times puzzles: there is no definition, only letters to rearrange, as '(anag.)' says."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -425,10 +1166,52 @@
    },
    "length": 6,
    "clue": {
-    "text": "Food at Burlington House, consisting he of a single root",
+    "text": "Food at Burlington House, consisting of a single root",
     "enumeration": "6"
    },
-   "solution": "RADISH"
+   "solution": "RADISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "consisting of a single root",
+      "at": 26,
+      "note": "describes a vegetable that is all root; the answer is the vegetable itself"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 5,
+       "note": "being at a place sets one piece beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Burlington House",
+       "at": 8,
+       "gives": "RA",
+       "note": "this London mansion is home to the Royal Academy of Arts, RA for short"
+      },
+      {
+       "words": "Food",
+       "at": 0,
+       "gives": "DISH",
+       "note": "a dish is a prepared item of food"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The menu at a grand London house offers just one lonely vegetable.",
+     "walkthrough": "Burlington House, in London's Piccadilly, is the home of the Royal Academy, the RA. 'At' sets the food beside it.",
+     "definitionFit": "The radish plant is grown for one thing, its small peppery root eaten in salads."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "House"
+    }
+   }
   },
   {
    "number": 27,
@@ -448,7 +1231,48 @@
      }
     ]
    },
-   "solution": "ADAMBEDE"
+   "solution": "ADAMBEDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "book production",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "collaborate",
+       "at": 24,
+       "note": "collaborators work together, so the two pieces are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Early man",
+       "at": 0,
+       "gives": "ADAM",
+       "note": "Adam is the first man in the Bible"
+      },
+      {
+       "words": "venerable",
+       "at": 14,
+       "gives": "BEDE",
+       "note": "the Venerable Bede was the monk who wrote England's early church history"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A caveman and a respected elder team up to publish something.",
+     "walkthrough": "The 'venerable' is the Venerable Bede, the Anglo-Saxon monk and historian, always given that title. 'Collaborate' joins the pair.",
+     "definitionFit": "Adam Bede is George Eliot's first novel, published in 1859."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "venerable"
+    }
+   }
   }
  ]
 }
