@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-08",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "30 entries, 56 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "PEEPINGTOM",
    "2-down": "EVIDENCE",
@@ -48,8 +48,18 @@
    "26-across": "SHIREHORSE",
    "27-across": "CAMERA",
    "28-across": "NIGHTDRESS"
+  },
+  "looked": {
+   "21-down": {
+    "answer": "ILLDOER",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -69,7 +79,34 @@
      }
     ]
    },
-   "solution": "PEEPINGTOM"
+   "solution": "PEEPINGTOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He looked his last at Leofric's wife",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He looked his last at Leofric's wife",
+       "at": 0,
+       "note": "Leofric's wife was Lady Godiva; in the legend one tailor spied on her naked ride through Coventry and was struck blind, so it was his last look at anything"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Looked his last' sounds like a fond farewell, perhaps at a deathbed. Lady Godiva rode naked through Coventry, and the one man who spied on her lost his sight.",
+     "definitionFit": "In the Lady Godiva legend, this tailor spied on her naked ride and was struck blind, so she was the last thing he saw."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "last"
+    }
+   }
   },
   {
    "number": 2,
@@ -83,7 +120,34 @@
     "text": "It is generally given in a box",
     "enumeration": "8"
    },
-   "solution": "EVIDENCE"
+   "solution": "EVIDENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is generally given in a box",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is generally given in a box",
+       "at": 0,
+       "note": "the box is the witness box, the British courtroom stand, and something is given there under oath"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It looks like a wrapped present; the box is a British court's witness box, or witness stand.",
+     "definitionFit": "Witnesses give their testimony from the witness box in court."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "box"
+    }
+   }
   },
   {
    "number": 3,
@@ -97,7 +161,33 @@
     "text": "Bunyan's not inflexible character",
     "enumeration": "7"
    },
-   "solution": "PLIABLE"
+   "solution": "PLIABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bunyan's not inflexible character",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bunyan's not inflexible character",
+       "at": 0,
+       "note": "John Bunyan named the people in The Pilgrim's Progress after their qualities; this one is easily bent"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Character' is a person in The Pilgrim's Progress, not Bunyan's own nature. His people are named for their qualities.",
+     "definitionFit": "In The Pilgrim's Progress this neighbour of Christian is easily swayed, and his name is an adjective for something that bends."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "character"
+    }
+   }
   },
   {
    "number": 4,
@@ -111,7 +201,42 @@
     "text": "A dark time by a classic sea",
     "enumeration": "9"
    },
-   "solution": "NIGHTMARE"
+   "solution": "NIGHTMARE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 12,
+       "note": "by means beside, so the two pieces stand next to each other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A dark time",
+       "at": 0,
+       "gives": "NIGHT",
+       "note": "night is the dark time of the day"
+      },
+      {
+       "words": "a classic sea",
+       "at": 15,
+       "gives": "MARE",
+       "note": "mare is Latin, a classical language, for sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody spends a gloomy spell on the shores of the Mediterranean.",
+     "walkthrough": "There is no separate definition, though 'a dark time' hints at one. 'Classic' points to Latin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "classic"
+    }
+   }
   },
   {
    "number": 5,
@@ -125,7 +250,42 @@
     "text": "God and Marshal in a prickly island",
     "enumeration": "7"
    },
-   "solution": "THORNEY"
+   "solution": "THORNEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a prickly island",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "God",
+       "at": 0,
+       "gives": "THOR",
+       "note": "Thor is the Norse god of thunder"
+      },
+      {
+       "words": "Marshal",
+       "at": 8,
+       "gives": "NEY",
+       "note": "Michel Ney was one of Napoleon's marshals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A deity and a military commander find themselves on a thorn-covered island.",
+     "walkthrough": "'Prickly' is a pun on the sound of the island's name.",
+     "definitionFit": "Thorney Island is in Chichester Harbour on England's south coast, and its name sounds like 'thorny'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "prickly"
+    }
+   }
   },
   {
    "number": 6,
@@ -139,7 +299,34 @@
     "text": "It's a swell complaint",
     "enumeration": "5"
    },
-   "solution": "MUMPS"
+   "solution": "MUMPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's a swell complaint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's a swell complaint",
+       "at": 0,
+       "note": "'swell' is not slang for splendid: the complaint is an illness that makes the face puff up"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Swell' poses as slang for splendid and 'complaint' as a grumble; really it is an illness with swelling.",
+     "definitionFit": "It is an infectious illness that makes the glands of the neck and face puff up."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "swell"
+    }
+   }
   },
   {
    "number": 7,
@@ -153,7 +340,34 @@
     "text": "Diana's musical party",
     "enumeration": "7"
    },
-   "solution": "DISBAND"
+   "solution": "DISBAND",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Diana's",
+       "at": 0,
+       "gives": "DIS",
+       "note": "Di is short for Diana, and the possessive adds an S"
+      },
+      {
+       "words": "musical party",
+       "at": 8,
+       "gives": "BAND",
+       "note": "a band is a party of musicians"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition: the two pieces run together give a verb for breaking up a group. 'Party' is a group of people, not a celebration."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "party"
+    }
+   }
   },
   {
    "number": 8,
@@ -167,7 +381,33 @@
     "text": "The exchange we want",
     "enumeration": "6"
    },
-   "solution": "DOLLAR"
+   "solution": "DOLLAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The exchange we want",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The exchange we want",
+       "at": 0,
+       "note": "the exchange is foreign currency, and in 1941 Britain badly needed the American kind to pay for supplies"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Exchange' is foreign currency, not a swap. The clue dates from 1941, when Britain was desperate for American money to buy war supplies.",
+     "definitionFit": "In 1941 Britain was short of American currency, the foreign exchange it needed to buy war supplies."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "exchange"
+    }
+   }
   },
   {
    "number": 9,
@@ -181,7 +421,33 @@
     "text": "In this there are no parts",
     "enumeration": "6"
    },
-   "solution": "UNISON"
+   "solution": "UNISON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In this there are no parts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In this there are no parts",
+       "at": 0,
+       "note": "parts are the separate lines that different voices sing in harmony; think what it is called when everyone has the same notes"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Parts' suggests components or acting roles; these are the separate vocal lines of a piece of music.",
+     "definitionFit": "When singers all take the same melody together, the music is not divided into separate harmony lines."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "parts"
+    }
+   }
   },
   {
    "number": 10,
@@ -195,7 +461,34 @@
     "text": "German apartment",
     "enumeration": "10"
    },
-   "solution": "LIVINGROOM"
+   "solution": "LIVINGROOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "German apartment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "German apartment",
+       "at": 0,
+       "note": "an apartment can be a single chamber of a house, and the German one hints at Lebensraum, the territory Nazi Germany claimed it needed; translate that literally"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue dates from 1941. Lebensraum, Hitler's word for the territory Germany claimed it needed, is turned word for word into English and becomes part of a house.",
+     "definitionFit": "An apartment can mean a single chamber, and Lebensraum, Nazi Germany's demand for territory, translates literally into this one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "apartment"
+    }
+   }
   },
   {
    "number": 11,
@@ -209,7 +502,32 @@
     "text": "He had no toes'",
     "enumeration": "6"
    },
-   "solution": "POBBLE"
+   "solution": "POBBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He had no toes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He had no toes",
+       "at": 0,
+       "note": "this is a creature in an Edward Lear nonsense poem, who loses his toes while swimming the Bristol Channel"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is literary knowledge: Edward Lear's nonsense poem about a creature who lost his toes swimming the Bristol Channel.",
+     "definitionFit": "Edward Lear's nonsense poem tells of this creature, whose toes vanish as he swims the Bristol Channel."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -223,7 +541,41 @@
     "text": "These are made of broken sets",
     "enumeration": "10"
    },
-   "solution": "KERBSTONES"
+   "solution": "KERBSTONES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These are made of broken sets",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "made of",
+       "at": 10,
+       "note": "being made of something means built from it as raw material, so these letters are built into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "broken sets",
+       "at": 18
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Something has been put together out of incomplete collections.",
+     "walkthrough": "'Broken' looks like the anagram signal, but it is part of the fodder; 'made of' is the signal. The whole clue also describes the answer, since 'sets' (or setts) are paving blocks of stone.",
+     "definitionFit": "Setts, or sets, are stone paving blocks, and pieces of such stone could edge a pavement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sets"
+    }
+   }
   },
   {
    "number": 13,
@@ -237,7 +589,33 @@
     "text": "The bellman had a leading part in its hunt",
     "enumeration": "5"
    },
-   "solution": "SNARK"
+   "solution": "SNARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The bellman had a leading part in its hunt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The bellman had a leading part in its hunt",
+       "at": 0,
+       "note": "the Bellman is the captain of the crew in a Lewis Carroll nonsense poem, and its title names the quarry they pursue"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The bellman is not a town crier but the captain in Lewis Carroll's nonsense poem about the pursuit of an imaginary creature.",
+     "definitionFit": "Lewis Carroll's poem has the Bellman captain a crew that pursues this imaginary creature."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bellman"
+    }
+   }
   },
   {
    "number": 14,
@@ -251,7 +629,34 @@
     "text": "It is long in London",
     "enumeration": "4"
    },
-   "solution": "ACRE"
+   "solution": "ACRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is long in London",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is long in London",
+       "at": 0,
+       "note": "'long' is half of a street name in London's Covent Garden; the other half is a measure of land"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Long' reads as a length or a wait, but it is the first word of a street name in London's Covent Garden.",
+     "definitionFit": "Long Acre is a street in Covent Garden, so in the capital this unit of land takes the adjective as its name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "long"
+    }
+   }
   },
   {
    "number": 15,
@@ -264,6 +669,41 @@
    "clue": {
     "text": "A girl like a Kingsley character",
     "enumeration": "5"
+   },
+   "solution": "AMYAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a Kingsley character",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A girl",
+       "at": 0,
+       "gives": "AMY",
+       "note": "Amy is a girl's name"
+      },
+      {
+       "words": "like",
+       "at": 7,
+       "gives": "AS",
+       "note": "'as' can mean like, in the way that"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl resembles somebody out of a Charles Kingsley novel.",
+     "walkthrough": "'Like' seems to compare the girl with the character, but it supplies letters of its own.",
+     "definitionFit": "Amyas Leigh is the hero of Charles Kingsley's novel Westward Ho!"
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "like"
+    }
    }
   },
   {
@@ -278,7 +718,42 @@
     "text": "Two courses in one",
     "enumeration": "9"
    },
-   "solution": "SWEETMEAT"
+   "solution": "SWEETMEAT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "in one",
+       "at": 12,
+       "note": "two things in one are joined into a single whole, so the pieces run together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Two courses",
+       "at": 0,
+       "gives": "SWEET",
+       "note": "one course of a British meal is the sweet, meaning dessert"
+      },
+      {
+       "words": "Two courses",
+       "at": 0,
+       "gives": "MEAT",
+       "note": "the other course is the meat, the main dish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thrifty cook serves a pair of dishes together.",
+     "walkthrough": "There is no separate definition. The courses are parts of a meal, and the dessert, which the British call the sweet, comes first."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "courses"
+    }
+   }
   },
   {
    "number": 17,
@@ -292,7 +767,54 @@
     "text": "The prophet is upset about the meadows",
     "enumeration": "8"
    },
-   "solution": "RELEASES"
+   "solution": "RELEASES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 21,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "is upset",
+         "at": 12,
+         "note": "upset means turned over, so in a down clue the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The prophet",
+         "at": 0,
+         "gives": "SEER",
+         "note": "a seer is a prophet"
+        }
+       ]
+      },
+      {
+       "words": "the meadows",
+       "at": 27,
+       "gives": "LEAS",
+       "note": "leas are meadows"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holy man is distressed over the state of the fields.",
+     "walkthrough": "There is no definition: 'is upset' makes REES, and 'about' wraps it round the fields. The surface's 'upset about' reads as one phrase, but its words do separate jobs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 18,
@@ -306,7 +828,32 @@
     "text": "\"Hamelin town's in Brunswick by famous city\" (Browning)",
     "enumeration": "7"
    },
-   "solution": "HANOVER"
+   "solution": "HANOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Hamelin town's in Brunswick by famous city\" (Browning)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hamelin town's in Brunswick by famous city",
+       "at": 1,
+       "note": "this is the opening of Robert Browning's The Pied Piper of Hamelin, with the German city's name left out before its last word"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a quotation to complete: the missing name belongs between 'famous' and 'city' in the opening of The Pied Piper of Hamelin.",
+     "definitionFit": "Browning's The Pied Piper of Hamelin opens by placing the town near this German city, the word left out of the line."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -320,7 +867,33 @@
     "text": "A double one equals 20 8s",
     "enumeration": "5"
    },
-   "solution": "EAGLE"
+   "solution": "EAGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A double one equals 20 8s",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A double one equals 20 8s",
+       "at": 0,
+       "note": "'8s' points to the answer at 8 down, a unit of money; the double version of this old American gold coin was worth twenty of them"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The sum is not arithmetic: '8s' stands for the answer at 8 down. You need the old American gold coin whose double was worth twenty of those.",
+     "definitionFit": "The old American gold coin was worth ten dollars, and its double version twenty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "8s"
+    }
+   }
   },
   {
    "number": 20,
@@ -334,7 +907,42 @@
     "text": "Departing, though he hesitates in the course of it",
     "enumeration": "7"
    },
-   "solution": "GOERING"
+   "solution": "GOERING",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in the course of it",
+       "at": 31,
+       "note": "in the course of something means during it, so one piece comes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Departing",
+       "at": 0,
+       "gives": "GOING",
+       "note": "going means departing"
+      },
+      {
+       "words": "though he hesitates",
+       "at": 11,
+       "gives": "ER",
+       "note": "'er' is the noise of someone hesitating"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A guest is on the way out but keeps dithering at the door.",
+     "walkthrough": "There is no definition beyond a possible 'he': in 1941 the Nazi air chief's name was familiar to every reader."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hesitates"
+    }
+   }
   },
   {
    "number": 21,
@@ -348,7 +956,52 @@
     "text": "Half of them follow it",
     "enumeration": "4"
    },
-   "solution": "ITEM"
+   "solution": "ITEM",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follow",
+       "at": 13,
+       "note": "to follow is to come behind, so one piece stands after the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it",
+       "at": 20,
+       "gives": "IT",
+       "note": "taken as written"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "Half of",
+         "at": 0,
+         "note": "half of a word is two of its four letters, here the second two"
+        }
+       ],
+       "parts": [
+        {
+         "words": "them",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Only some of a crowd go along with a thing.",
+     "walkthrough": "There is no definition here: the clue is all wordplay, with 'them' cut in two and its second half used."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "them"
+    }
+   }
   },
   {
    "number": 21,
@@ -362,7 +1015,34 @@
     "text": "His acts may well find their reward in time",
     "enumeration": "7"
    },
-   "solution": "ILLDOER"
+   "solution": "ILLDOER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His acts may well find their reward in time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His acts may well find their reward in time",
+       "at": 0,
+       "note": "'time' is slang for a prison sentence, so the reward is a spell in jail"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a promise that good deeds will be repaid eventually. 'Time' is a prison sentence, so the deeds are bad ones.",
+     "definitionFit": "A wrongdoer's crimes may be repaid with a spell in prison, which is slang 'time'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "time"
+    }
+   }
   },
   {
    "number": 22,
@@ -377,7 +1057,32 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "OFFAL"
+   "solution": "OFFAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What trash is Rome, What rubbish and, what 99",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What trash is Rome, What rubbish and, what 99",
+       "at": 0,
+       "note": "this is Cassius's speech in Julius Caesar with its last word left out; that word, like trash and rubbish, means waste"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a quotation to complete: the '99' stands where the missing word goes. Cassius is raging at Rome in Act 1 of Julius Caesar.",
+     "definitionFit": "Cassius's line in Julius Caesar ends with this word for waste meat, the third in his list of refuse."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -391,7 +1096,34 @@
     "text": "This is good only once a year",
     "enumeration": "6"
    },
-   "solution": "FRIDAY"
+   "solution": "FRIDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is good only once a year",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This is good only once a year",
+       "at": 0,
+       "note": "'good' is part of a name: think of the day before Easter weekend that carries the word"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Good' is not praise but part of a name, the Christian holy day two days before Easter Sunday.",
+     "definitionFit": "It comes every week, but only the one just before Easter is called Good."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "good"
+    }
+   }
   },
   {
    "number": 24,
@@ -411,7 +1143,35 @@
      }
     ]
    },
-   "solution": "SWEETALOES"
+   "solution": "SWEETALOES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in play",
+       "at": 14,
+       "note": "something in play is in motion and free to move, so the letters move about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Seat 'we lose",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A political party fears losing a constituency that is up for grabs.",
+     "walkthrough": "There is no separate definition: 'in play' is the anagram signal. It also nods at the answer, a 1934 stage play by Joyce Carey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "play"
+    }
+   }
   },
   {
    "number": 24,
@@ -425,7 +1185,59 @@
     "text": "She reveals the states from South to North",
     "enumeration": "5"
    },
-   "solution": "SUSAN"
+   "solution": "SUSAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 23,
+       "note": "from marks a starting point, so what follows it comes first"
+      },
+      {
+       "text": "to",
+       "at": 34,
+       "note": "to marks an end point, so what follows it comes last"
+      }
+     ],
+     "parts": [
+      {
+       "words": "South",
+       "at": 28,
+       "gives": "S",
+       "note": "S is the compass abbreviation for South"
+      },
+      {
+       "words": "the states",
+       "at": 12,
+       "gives": "USA",
+       "note": "the States is the USA"
+      },
+      {
+       "words": "North",
+       "at": 37,
+       "gives": "N",
+       "note": "N is the compass abbreviation for North"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman uncovers the whole of America, from bottom to top.",
+     "walkthrough": "The compass journey is the order of the pieces, with the country between its two ends.",
+     "definitionFit": "It is a woman's name, so 'she' can stand for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "states"
+    }
+   }
   },
   {
    "number": 25,
@@ -439,7 +1251,35 @@
     "text": "Not a capital letter for a Derby winner",
     "enumeration": "6"
    },
-   "solution": "MINORU"
+   "solution": "MINORU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a Derby winner",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "MINOR U",
+     "parts": [
+      {
+       "words": "Not a capital letter",
+       "at": 0,
+       "note": "a letter that is not a capital is a small one, so take a word for lesser and then a single letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A winning racehorse's name should not be written with an upper-case initial.",
+     "walkthrough": "The clue does not say which letter it wants; the Derby, England's great flat race at Epsom, has to settle that.",
+     "definitionFit": "Minoru, racing in the colours of King Edward VII, won the Epsom race in 1909."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 26,
@@ -450,7 +1290,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "County transport (two +words)",
+    "text": "County transport (two words)",
     "enumeration": "5,5",
     "separators": [
      {
@@ -459,7 +1299,35 @@
      }
     ]
    },
-   "solution": "SHIREHORSE"
+   "solution": "SHIREHORSE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "County",
+       "at": 0,
+       "gives": "SHIRE",
+       "note": "a shire is an English county"
+      },
+      {
+       "words": "transport",
+       "at": 7,
+       "gives": "HORSE",
+       "note": "a horse is a means of transport"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A local council's buses get people around the area.",
+     "walkthrough": "There is no separate definition: the two pieces name a large English breed of draught animal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "transport"
+    }
+   }
   },
   {
    "number": 27,
@@ -473,7 +1341,49 @@
     "text": "A picture-taker arrived at the Academy",
     "enumeration": "6"
    },
-   "solution": "CAMERA"
+   "solution": "CAMERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A picture-taker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 24,
+       "note": "being at something means being next to it, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "arrived",
+       "at": 16,
+       "gives": "CAME",
+       "note": "came means arrived"
+      },
+      {
+       "words": "the Academy",
+       "at": 27,
+       "gives": "RA",
+       "note": "RA is the Royal Academy of Arts in London"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A photographer, or perhaps an art thief, turned up at the Royal Academy.",
+     "walkthrough": "The 'picture-taker' sounds like a person, even a thief, but it is a thing. The Academy is the Royal Academy, London's art institution.",
+     "definitionFit": "It is the device that takes photographs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "picture-taker"
+    }
+   }
   },
   {
    "number": 28,
@@ -487,7 +1397,34 @@
     "text": "It may wear out, but is never worn out",
     "enumeration": "10"
    },
-   "solution": "NIGHTDRESS"
+   "solution": "NIGHTDRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may wear out, but is never worn out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It may wear out, but is never worn out",
+       "at": 0,
+       "note": "the second 'out' means out of doors: think of a garment that gets threadbare but stays in the bedroom"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The contradiction goes once 'worn out' means 'worn when going out'. It grows threadbare like any garment, but nobody leaves the house in it.",
+     "definitionFit": "It is clothing for bed, so it can become threadbare but is not put on for going outdoors."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "out"
+    }
+   }
   }
  ]
 }
