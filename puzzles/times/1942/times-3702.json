@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 23 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 23 answers the paper printed",
   "printed": {
    "1-across": "HABERDASHERS",
    "3-down": "RATAFIA",
@@ -43,8 +43,28 @@
    "25-across": "IVORIES",
    "26-down": "OLE",
    "27-across": "CHESTERFIELD"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "HARBINGER",
+    "sure": 99,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "BEE",
+    "sure": 96,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "SUSIE",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -58,7 +78,41 @@
     "text": "Ah, she's barred from this company",
     "enumeration": "12"
    },
-   "solution": "HABERDASHERS"
+   "solution": "HABERDASHERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this company",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 17,
+       "note": "what is got from something is made out of its materials, so the letters are there to be rebuilt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ah, she's barred",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman is, regrettably, banned from joining some select circle.",
+     "walkthrough": "'barred from' reads as one phrase, but it splits: the letters of 'Ah, she's barred' are to be got 'from' the name of a company, rearranged.",
+     "definitionFit": "The Haberdashers' Company is one of the historic livery companies, or trade guilds, of the City of London."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "company"
+    }
+   }
   },
   {
    "number": 1,
@@ -72,7 +126,32 @@
     "text": "\"Yonder shines Aurora's\" (Shakespeare Midsummer Night's Dream)",
     "enumeration": "9"
    },
-   "solution": "HARBINGER"
+   "solution": "HARBINGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Yonder shines Aurora's\" (Shakespeare Midsummer Night's Dream)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Yonder shines Aurora's\" (Shakespeare Midsummer Night's Dream)",
+       "at": 0,
+       "note": "a quotation to finish: Puck says the forerunner of dawn, the morning star, is shining"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight quotation from Act 3 scene 2, where Puck warns Oberon that dawn is near; the missing word follows 'Aurora's'.",
+     "definitionFit": "Puck means the morning star, the herald that announces Aurora, goddess of dawn."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -85,6 +164,34 @@
    "clue": {
     "text": "This insect seems to have a slightly longer existence than the rest of us",
     "enumeration": "3"
+   },
+   "solution": "BEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This insect seems to have a slightly longer existence than the rest of us",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This insect seems to have a slightly longer existence than the rest of us",
+       "at": 0,
+       "note": "take the little verb meaning to exist and make it one letter longer"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The rest of us merely BE; the insect stretches that verb by one letter. 'longer existence' is about spelling, not lifespan.",
+     "definitionFit": "The honey-maker's name is the verb of existing with an extra letter, so it exists at greater length."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "longer"
+    }
    }
   },
   {
@@ -99,7 +206,11 @@
     "text": "Here one require the right flavour",
     "enumeration": "7"
    },
-   "solution": "RATAFIA"
+   "solution": "RATAFIA",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Here one require the right flavour'. The grammar shows the OCR is corrupt ('one require'), and no wordplay for RATAFIA can be found in the words as held.",
+    "clue": "Here one require the right flavour"
+   }
   },
   {
    "number": 4,
@@ -113,7 +224,32 @@
     "text": "\"How foolish do your fears seem now Calpurnia! I am — I did yield to them\" (Shakespeare: Julius Caesar)",
     "enumeration": "7"
    },
-   "solution": "ASHAMED"
+   "solution": "ASHAMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"How foolish do your fears seem now Calpurnia! I am — I did yield to them\" (Shakespeare: Julius Caesar)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"How foolish do your fears seem now Calpurnia! I am — I did yield to them\" (Shakespeare: Julius Caesar)",
+       "at": 0,
+       "note": "a quotation with a gap to fill: how Caesar feels about having given way to his wife's fears"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight quotation from Act 2 scene 2, when Caesar decides to go to the Capitol after all; there is no wordplay.",
+     "definitionFit": "Caesar is embarrassed at having given in to his wife's dread of omens."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -124,7 +260,7 @@
    },
    "length": 11,
    "clue": {
-    "text": "A prot of John Jarndyce (two words)",
+    "text": "A protégé of John Jarndyce (two words)",
     "enumeration": "6,8",
     "separators": [
      {
@@ -133,10 +269,36 @@
      }
     ]
    },
+   "solution": "HAROLDSKIMP",
    "group": [
     "5-down",
     "26-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A protégé of John Jarndyce",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A protégé of John Jarndyce",
+       "at": 0,
+       "note": "a literary reference: the sponging friend whom the kindly guardian supports in Dickens's Bleak House"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight literary question: John Jarndyce is the benevolent guardian in Dickens's Bleak House, and this idle aesthete lives at his expense.",
+     "definitionFit": "Bleak House's charming sponger lives off the generosity of Jarndyce, his patron."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -150,7 +312,32 @@
     "text": "\"This blessed plot, this earth, this —, this England\" (Shakespeare: Richard II)",
     "enumeration": "5"
    },
-   "solution": "REALM"
+   "solution": "REALM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"This blessed plot, this earth, this —, this England\" (Shakespeare: Richard II)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"This blessed plot, this earth, this —, this England\" (Shakespeare: Richard II)",
+       "at": 0,
+       "note": "a quotation with a gap to fill: John of Gaunt's dying speech in praise of his country"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight quotation from John of Gaunt's speech in Act 2 scene 1; there is no wordplay.",
+     "definitionFit": "Gaunt calls his country a kingdom in this famous list."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -164,10 +351,39 @@
     "text": "P.M.T. (two words)",
     "enumeration": "9,3"
    },
+   "solution": "AFTE",
    "group": [
     "7-down",
     "14-down"
-   ]
+   ],
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "P.M.",
+       "at": 0,
+       "gives": "AFTERNOON",
+       "note": "post meridiem, the half of the day following noon"
+      },
+      {
+       "words": "T.",
+       "at": 4,
+       "gives": "TEA",
+       "note": "the letter's name sounds the same as a hot drink"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bare set of initials.",
+     "walkthrough": "The three initials split: P.M. is a time of day, and T is said like the drink. Together they name a British light meal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 8,
@@ -181,7 +397,44 @@
     "text": "Irene needs an emu to make it",
     "enumeration": "8"
    },
-   "solution": "MEUNIERE"
+   "solution": "MEUNIERE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "needs an",
+       "at": 6,
+       "note": "one requires the other, so the two sets of letters are pooled"
+      },
+      {
+       "text": "to make it",
+       "at": 19,
+       "note": "to make something is to build it, so the pooled letters are assembled into a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Irene",
+       "at": 0
+      },
+      {
+       "words": "emu",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook called Irene is short of one large Australian bird for her recipe.",
+     "walkthrough": "'needs an' joins IRENE to EMU and 'to make it' rearranges them. Nothing defines the result, a way of cooking fish in butter with lemon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "make"
+    }
+   }
   },
   {
    "number": 9,
@@ -195,7 +448,34 @@
     "text": "Wine must before it does",
     "enumeration": "7"
    },
-   "solution": "FERMENT"
+   "solution": "FERMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wine must before it does",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wine must before it does",
+       "at": 0,
+       "note": "must looks like a verb, but it is also the noun for fresh grape juice; ask what that juice does on the way to becoming wine"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'must' is also the noun for unfermented grape juice.",
+     "definitionFit": "Grape juice, called must, has to undergo this change by yeast before it can become a drink with alcohol."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "must"
+    }
+   }
   },
   {
    "number": 10,
@@ -209,7 +489,34 @@
     "text": "When we ate grass ?",
     "enumeration": "7"
    },
-   "solution": "HERBAGE"
+   "solution": "HERBAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When we ate grass ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When we ate grass ?",
+       "at": 0,
+       "note": "a word for grazing plants, which can also be split in two to suggest an era of eating greenery"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The word for pasture splits into HERB and AGE, as if it named a period of history when people lived on plants.",
+     "definitionFit": "Pasture plants eaten by grazing animals go by this name, which also looks like an era of plant-eating."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "When"
+    }
+   }
   },
   {
    "number": 11,
@@ -223,7 +530,45 @@
     "text": "No morning in America",
     "enumeration": "5"
    },
-   "solution": "ERICA"
+   "solution": "ERICA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "No",
+       "at": 0,
+       "note": "a denial that something is present, so some letters are missing"
+      },
+      {
+       "text": "in",
+       "at": 11,
+       "note": "shows where the missing letters would otherwise be found"
+      }
+     ],
+     "parts": [
+      {
+       "words": "America",
+       "at": 14
+      },
+      {
+       "words": "morning",
+       "at": 3,
+       "gives": "AM",
+       "note": "a.m. marks the hours before noon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Across the Atlantic, the sun apparently never rises.",
+     "walkthrough": "'No ... in' takes AM out of AMERICA. Nothing in the clue defines what is left, a woman's name and the heather genus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "morning"
+    }
+   }
   },
   {
    "number": 12,
@@ -237,7 +582,32 @@
     "text": "Spite in cats (anag.)",
     "enumeration": "11"
    },
-   "solution": "ANTISEPTICS"
+   "solution": "ANTISEPTICS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 15,
+       "note": "the printed abbreviation says outright that the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Spite in cats",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue gives only the letters and the label 'anag.'; nothing defines the result, which means germ-killing substances."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -257,7 +627,34 @@
      }
     ]
    },
-   "solution": "FAMILYMAN"
+   "solution": "FAMILYMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Our old friend the Swiss Mr. Robinson was one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Our old friend the Swiss Mr. Robinson was one",
+       "at": 0,
+       "note": "think of the title of the children's classic about shipwrecked Swiss castaways, and what its father figure must be"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Swiss Family Robinson (1812) is Johann Wyss's novel of a shipwrecked household; the word missing between 'Swiss' and 'Robinson' supplies the joke.",
+     "definitionFit": "The father in The Swiss Family Robinson lives with his wife and sons, so he is devoted to domestic life."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Swiss"
+    }
+   }
   },
   {
    "number": 14,
@@ -277,7 +674,32 @@
      }
     ]
    },
-   "solution": "RIGHTHAND"
+   "solution": "RIGHTHAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Still in thy — carry gentle peace To silence envious tongues\" (Shakespeare: King Henry VIII)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Still in thy — carry gentle peace To silence envious tongues\" (Shakespeare: King Henry VIII)",
+       "at": 0,
+       "note": "a quotation with a gap to fill: Wolsey tells Cromwell where to carry peace"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight quotation from Act 3 scene 2, where the fallen Cardinal Wolsey advises Cromwell; there is no wordplay.",
+     "definitionFit": "Wolsey's line has peace borne in the hand that would normally wield a sword."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -295,7 +717,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "RNOONTEA"
   },
   {
    "number": 15,
@@ -308,6 +731,32 @@
    "clue": {
     "text": "Is she sewing shirts again ?",
     "enumeration": "5"
+   },
+   "solution": "SUSIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is she sewing shirts again ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is she sewing shirts again ?",
+       "at": 0,
+       "note": "recall the tongue-twisting song of the First World War about a sister who stitched for soldiers"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The 1914 song ran 'Sister Susie's sewing shirts for soldiers'; by 1942 there was another war, hence 'again'.",
+     "definitionFit": "The girl in the 1914 music-hall tongue-twister made garments for soldiers, and a new war might set her stitching once more."
+    },
+    "features": {
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -328,7 +777,34 @@
      }
     ]
    },
-   "solution": "SOUTHWIND"
+   "solution": "SOUTHWIND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A blow delivered by Mr. Norman Douglas",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A blow delivered by Mr. Norman Douglas",
+       "at": 0,
+       "note": "the blow is not a punch but moving air, named in the title of this author's best-known novel"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'blow' suggests a punch; it is moving air. Norman Douglas published his Capri-inspired novel in 1917.",
+     "definitionFit": "Norman Douglas's 1917 novel is named after a Mediterranean breeze, the sirocco, so he delivered a blow of air."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blow"
+    }
+   }
   },
   {
    "number": 17,
@@ -342,7 +818,34 @@
     "text": "Part of the nine men's morris",
     "enumeration": "5"
    },
-   "solution": "ORRIS"
+   "solution": "ORRIS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Part of",
+       "at": 0,
+       "note": "only a portion of the text is wanted, so look for a run of consecutive letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the nine men's morris",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something belonging to an old board game played with counters.",
+     "walkthrough": "Nine men's morris is an old board game, but 'Part of' wants only letters of its name. Nothing defines the result, an iris root used in perfume."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Part"
+    }
+   }
   },
   {
    "number": 18,
@@ -356,7 +859,32 @@
     "text": "Cruet diet (anag.)",
     "enumeration": "9"
    },
-   "solution": "RECTITUDE"
+   "solution": "RECTITUDE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "the printed abbreviation says outright that the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cruet diet",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue gives only the letters and the label 'anag.'; nothing defines the result, which means moral uprightness."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -370,7 +898,32 @@
     "text": "Rejoinder",
     "enumeration": "7"
    },
-   "solution": "RIPOSTE"
+   "solution": "RIPOSTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rejoinder",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Rejoinder",
+       "at": 0,
+       "note": "a plain definition: a quick, sharp reply"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a single plain definition with no wordplay.",
+     "definitionFit": "Both are sharp replies; the answer comes from a fencer's quick return thrust."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -384,7 +937,35 @@
     "text": "Pasteboard if extended",
     "enumeration": "7"
    },
-   "solution": "CARDIFF"
+   "solution": "CARDIFF",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Pasteboard",
+       "at": 0,
+       "gives": "CARD",
+       "note": "pasteboard is stiff material made of pasted sheets, also slang for a visiting or playing card"
+      },
+      {
+       "words": "if extended",
+       "at": 11,
+       "gives": "IFF",
+       "note": "the word if made longer by doubling its last letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stiff paper sheeting, provided that it is stretched out.",
+     "walkthrough": "'extended' lengthens IF to IFF by repeating its F. Nothing in the clue defines the result, the Welsh capital."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "extended"
+    }
+   }
   },
   {
    "number": 20,
@@ -398,7 +979,34 @@
     "text": "There are fewer pages employed here than there were",
     "enumeration": "9"
    },
-   "solution": "NEWSPAPER"
+   "solution": "NEWSPAPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There are fewer pages employed here than there were",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There are fewer pages employed here than there were",
+       "at": 0,
+       "note": "the pages sound like uniformed boys at a hotel, but they are sheets, cut back by wartime rationing"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'pages employed' suggests errand boys in a hotel; they are printed pages, reduced by paper rationing in 1942.",
+     "definitionFit": "Wartime rationing in 1942 shrank dailies such as The Times to far fewer printed sheets."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pages"
+    }
+   }
   },
   {
    "number": 21,
@@ -412,7 +1020,33 @@
     "text": "The solution might have been found at Endor",
     "enumeration": "5"
    },
-   "solution": "WITCH"
+   "solution": "WITCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The solution might have been found at Endor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The solution might have been found at Endor",
+       "at": 0,
+       "note": "a Bible reference: Endor is where King Saul went to consult a woman who raised spirits"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In the first book of Samuel, Saul visits a medium at Endor to summon Samuel's ghost. 'solution' just means this answer, not the key to Saul's problem.",
+     "definitionFit": "Saul consulted a sorceress at Endor in the Bible, so that is where to find one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "solution"
+    }
+   }
   },
   {
    "number": 22,
@@ -425,6 +1059,57 @@
    "clue": {
     "text": "The notorious broadcaster is cut after the postscript",
     "enumeration": "5"
+   },
+   "solution": "PSHAW",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 33,
+       "note": "fixes the order: what is mentioned first in the clue comes second"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the postscript",
+       "at": 39,
+       "gives": "PS",
+       "note": "PS is the abbreviation that heads an addition to a letter"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "is cut",
+         "at": 26,
+         "note": "something cut is shortened, so part of it is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The notorious broadcaster",
+         "at": 0,
+         "gives": "HAWHAW",
+         "note": "Lord Haw-Haw was the nickname of William Joyce, who broadcast Nazi propaganda to Britain"
+        },
+        {
+         "gives": "HAW"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A radio villain is taken off the air once the closing remarks are over.",
+     "walkthrough": "'is cut' keeps one half of Lord Haw-Haw, and 'after' puts it second. Nothing defines the result, a cry of contempt. In wartime the 'Postscript' was also a BBC radio talk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "postscript"
+    }
    }
   },
   {
@@ -439,7 +1124,33 @@
     "text": "Showing a divergence of interest between Mr. Douglas and Shelley",
     "enumeration": "4"
    },
-   "solution": "WEST"
+   "solution": "WEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Showing a divergence of interest between Mr. Douglas and Shelley",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Showing a divergence of interest between Mr. Douglas and Shelley",
+       "at": 0,
+       "note": "both wrote about winds, but from different quarters: think of the one in Shelley's famous ode"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Norman Douglas, also in 16 down, wrote a novel about a wind from one quarter; Shelley wrote an ode to a wind from another.",
+     "definitionFit": "Shelley's ode addresses the wind from this compass point, unlike the one in Norman Douglas's novel."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "divergence"
+    }
+   }
   },
   {
    "number": 24,
@@ -453,7 +1164,34 @@
     "text": "A silent change",
     "enumeration": "7"
    },
-   "solution": "ENTAILS"
+   "solution": "ENTAILS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "change",
+       "at": 9,
+       "note": "to change something is to alter it, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A silent",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something alters without a sound.",
+     "walkthrough": "'change' rearranges A SILENT. Nothing in the clue defines the result, which means involves as a consequence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
+   }
   },
   {
    "number": 25,
@@ -467,7 +1205,34 @@
     "text": "Rather low keys, some think",
     "enumeration": "7"
    },
-   "solution": "IVORIES"
+   "solution": "IVORIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rather low keys, some think",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Rather low keys, some think",
+       "at": 0,
+       "note": "low here means vulgar, not deep in pitch: a slang name for the keys of a piano"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'low keys' suggests deep notes or a low key; 'low' really means vulgar, since the word is slang.",
+     "definitionFit": "Piano keys, once topped with elephant tusk, get this slang name, which fastidious speakers might find vulgar."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "low"
+    }
+   }
   },
   {
    "number": 26,
@@ -494,7 +1259,34 @@
     "text": "One might, perhaps, expect couch-grass to grow in it",
     "enumeration": "12"
    },
-   "solution": "CHESTERFIELD"
+   "solution": "CHESTERFIELD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One might, perhaps, expect couch-grass to grow in it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One might, perhaps, expect couch-grass to grow in it",
+       "at": 0,
+       "note": "couch-grass is a weed, but take couch as furniture: a kind of sofa whose name ends in a place for grass"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Couch-grass is a creeping weed. The answer is a padded sofa, a couch, whose name ends in FIELD, where grass grows.",
+     "definitionFit": "This stuffed leather sofa is a couch with a field in its name, so a suitable home for the weed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "couch-grass"
+    }
+   }
   }
  ]
 }
