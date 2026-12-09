@@ -16,8 +16,31 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "28 entries, 48 crossings, 0 conflicts",
+  "looked": {
+   "2-down": {
+    "answer": "STAY",
+    "sure": 95,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "COMPOUND",
+    "sure": 82,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "STRIPTEASE",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +53,41 @@
    "clue": {
     "text": "Investigative journalist points to plasterer's implement",
     "enumeration": "8"
+   },
+   "solution": "NEWSHAWK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Investigative journalist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "points",
+       "at": 25,
+       "gives": "NEWS",
+       "note": "the four compass points are N, E, W and S"
+      },
+      {
+       "words": "plasterer's implement",
+       "at": 35,
+       "gives": "HAWK",
+       "note": "a hawk is the flat board with a handle that holds a plasterer's wet mix"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reporter draws attention to a trowel.",
+     "walkthrough": "'Points' reads as a verb, but it is a plural noun: all four points of the compass.",
+     "definitionFit": "Slang for a reporter who swoops on stories like a bird of prey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "points"
+    }
    }
   },
   {
@@ -43,6 +101,27 @@
    "clue": {
     "text": "Support for visit",
     "enumeration": "4"
+   },
+   "solution": "STAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Support",
+      "at": 0,
+      "meaning": "a prop or brace, such as a rope holding up a mast"
+     },
+     {
+      "text": "visit",
+      "at": 12,
+      "meaning": "a spell spent as a guest somewhere"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A rope bracing a mast holds it up; a spell as someone's guest is a call on them."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -56,6 +135,59 @@
    "clue": {
     "text": "Unsuccessful strike affected his standing in famous American school",
     "enumeration": "6"
+   },
+   "solution": "MISHIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unsuccessful strike",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "standing in",
+       "at": 33,
+       "note": "what stands in something is inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "famous American school",
+       "at": 45,
+       "gives": "MIT",
+       "note": "MIT is the Massachusetts Institute of Technology"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "affected",
+         "at": 20,
+         "note": "something affected has been changed, so letters are altered in order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "his",
+         "at": 29,
+         "note": "the letters as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A failed walkout damaged a man's reputation at a well-known US college.",
+     "walkthrough": "'Standing' looks like reputation, but 'standing in' is the container signal, placing SHI (HIS, 'affected') in MIT.",
+     "definitionFit": "A ball struck badly, in cricket or golf, is a blow that fails."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "strike"
+    }
    }
   },
   {
@@ -69,6 +201,29 @@
    "clue": {
     "text": "Copper sulphate, typically pale, perhaps",
     "enumeration": "8"
+   },
+   "solution": "COMPOUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Copper sulphate, typically",
+      "at": 0,
+      "meaning": "an example of a substance made of several elements chemically joined"
+     },
+     {
+      "text": "pale, perhaps",
+      "at": 27,
+      "meaning": "a pale can be a fenced enclosure, as in 'beyond the pale'"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Pale' invites thoughts of the chemical's colour, but it is a noun: an enclosed area.",
+     "definitionFit": "Copper sulphate combines copper, sulphur and oxygen; a pale is an area fenced in."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pale"
+    }
    }
   },
   {
@@ -82,6 +237,34 @@
    "clue": {
     "text": "Concluding there's nothing on in the way of entertainment?",
     "enumeration": "10"
+   },
+   "solution": "STRIPTEASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Concluding there's nothing on in the way of entertainment?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Concluding there's nothing on in the way of entertainment",
+       "at": 0,
+       "note": "the show is one that ends with nothing on the performer"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue sounds like someone deciding there are no shows worth seeing; really the show finishes when the performer has no clothes left.",
+     "definitionFit": "A performer undresses slowly to music, and by the close is wearing nothing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "on"
+    }
    }
   },
   {
@@ -95,6 +278,42 @@
    "clue": {
     "text": "It's bound to impair a drink",
     "enumeration": "6"
+   },
+   "solution": "MARGIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's bound",
+      "at": 0,
+      "note": "here bound is a noun, a limit"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to impair",
+       "at": 11,
+       "gives": "MAR",
+       "note": "to mar is to impair or spoil"
+      },
+      {
+       "words": "a drink",
+       "at": 21,
+       "gives": "GIN",
+       "note": "gin is an alcoholic spirit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is certain to spoil a tipple.",
+     "walkthrough": "'Bound to' reads as 'certain to', but 'bound' is a noun: a limit.",
+     "definitionFit": "A bound is a limit or edge, like the blank border of a page."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bound"
+    }
    }
   },
   {
@@ -114,6 +333,75 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WESTWIND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bit of a blow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 44,
+       "note": "out here means on the outside, surrounding the rest"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "cut short",
+         "at": 48,
+         "note": "something cut short loses its closing part, as in a calendar abbreviation"
+        }
+       ],
+       "parts": [
+        {
+         "words": "day",
+         "at": 40,
+         "gives": "WEDNESDAY",
+         "note": "Wednesday is one of the seven days"
+        },
+        {
+         "gives": "NESDAY"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unfortunately",
+         "at": 25,
+         "note": "unfortunately suggests things have gone wrong, so letters fall out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "twins",
+         "at": 18,
+         "note": "the letters as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is a small disappointment for two siblings when their trip ends early.",
+     "walkthrough": "'Day out' looks like a trip, but the day goes outside: 'cut short' makes it WED, and 'out' wraps it round STWIN, from TWINS ('unfortunately').",
+     "definitionFit": "A blow can be a spell of breezy weather, here coming from one compass direction."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "blow"
+    }
    }
   },
   {
@@ -127,6 +415,64 @@
    "clue": {
     "text": "Remove, and arrange date to have central heating connected",
     "enumeration": "6"
+   },
+   "solution": "DETACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Remove",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to have",
+       "at": 25,
+       "note": "having something means it is added on"
+      },
+      {
+       "text": "connected",
+       "at": 49,
+       "note": "things connected are joined one to the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "arrange",
+         "at": 12,
+         "note": "to arrange things is to set them in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "date",
+         "at": 20,
+         "note": "the letters as written"
+        }
+       ]
+      },
+      {
+       "words": "central heating",
+       "at": 33,
+       "gives": "CH",
+       "note": "CH is the property-advert abbreviation for central heating"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Take out the old system and book a day for the new radiators.",
+     "walkthrough": "'Arrange date' seems to be a booking, but 'arrange' is the anagram signal, making DETA; 'to have' and 'connected' add the rest.",
+     "definitionFit": "To unfasten a part and take it away is to separate it from the whole."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "arrange"
+    }
    }
   },
   {
@@ -140,6 +486,48 @@
    "clue": {
     "text": "Public act concertedly to secure criminal",
     "enumeration": "6"
+   },
+   "solution": "OUTLAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "criminal",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "concertedly to secure",
+       "at": 11,
+       "note": "concertedly means jointly, so two parts are set together to obtain the result"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Public",
+       "at": 0,
+       "gives": "OUT",
+       "note": "something public is out, known to everyone"
+      },
+      {
+       "words": "act",
+       "at": 7,
+       "gives": "LAW",
+       "note": "an act of Parliament is a law"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A community joins forces to catch a villain.",
+     "walkthrough": "'Public' looks like a noun and 'act' its verb; they are an adjective and a noun. 'Concertedly to secure' joins the two parts.",
+     "definitionFit": "Someone placed beyond legal protection, a bandit, lives by breaking the rules."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "act"
+    }
    }
   },
   {
@@ -153,6 +541,42 @@
    "clue": {
     "text": "Cut hay's of a greyish colour",
     "enumeration": "4"
+   },
+   "solution": "ASHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of a greyish colour",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Cut",
+       "at": 0,
+       "note": "to cut something up leaves it in pieces, ready for a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hay's",
+       "at": 4,
+       "gives": "HAYS",
+       "note": "the letters as written, with the S kept"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mown grass has dried to a dull grey.",
+     "walkthrough": "'Cut' looks like mowing, but it signals the anagram, and here the S after the apostrophe is needed too.",
+     "definitionFit": "The pale grey left behind after a fire gives this adjective for similar shades."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cut"
+    }
    }
   },
   {
@@ -172,6 +596,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HOTSPRINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "which may be experienced in New Zealand",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Tropical",
+       "at": 0,
+       "gives": "HOT",
+       "note": "tropical weather is hot"
+      },
+      {
+       "words": "periods",
+       "at": 9,
+       "gives": "SPRINGS",
+       "note": "seasons of the year that come after winter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sultry spells of weather that visitors to New Zealand might meet.",
+     "walkthrough": "The clue talks of climate, but what visitors find in New Zealand is geothermal water, at places such as Rotorua.",
+     "definitionFit": "Naturally heated pools are a famous tourist attraction around Rotorua."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "periods"
+    }
    }
   },
   {
@@ -185,6 +644,51 @@
    "clue": {
     "text": "Prestige store used by Tory leader",
     "enumeration": "6"
+   },
+   "solution": "CACHET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prestige",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "store used by",
+       "at": 9,
+       "gives": "CACHE",
+       "note": "a cache is a hidden store of things"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 28,
+         "note": "the leader of a word is the letter that stands at its front"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tory",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An upmarket shop where the head of the Conservatives buys things.",
+     "walkthrough": "'Prestige store' reads as a posh shop, but the two words split: one defines, the other is a hoard. 'Leader' takes the T of Tory, and 'used by' places it alongside.",
+     "definitionFit": "Both words mean the respect and distinction that attach to an admired name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "store"
+    }
    }
   },
   {
@@ -204,6 +708,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HOMEGROUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What could be an advantage for sportsmen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "within",
+       "at": 42,
+       "gives": "HOME",
+       "note": "to be home is to be in, or within"
+      },
+      {
+       "words": "reason, we're told",
+       "at": 49,
+       "gives": "GROUND",
+       "note": "a ground is a reason that is stated, as in 'grounds for complaint'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We hear that athletes may use an edge, so long as it's not excessive.",
+     "walkthrough": "'Within reason' reads as 'not to excess', but its two words give one part each.",
+     "definitionFit": "Teams playing at their own stadium tend to win more often."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reason"
+    }
    }
   },
   {
@@ -217,6 +756,52 @@
    "clue": {
     "text": "Aristocrat's gin sling proving effective",
     "enumeration": "8"
+   },
+   "solution": "COUNTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "proving effective",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Aristocrat's",
+       "at": 0,
+       "gives": "COUNT",
+       "note": "a count is a European nobleman"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "sling",
+         "at": 17,
+         "note": "to sling things is to throw them about, so letters are flung into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gin",
+         "at": 13,
+         "note": "the letters as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nobleman's cocktail is doing its job.",
+     "walkthrough": "A gin sling is a cocktail, but 'sling' is really the anagram signal, turning GIN into ING.",
+     "definitionFit": "Something that matters or carries weight, as in 'every vote is ...', is having an effect."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sling"
+    }
    }
   },
   {
@@ -230,6 +815,62 @@
    "clue": {
     "text": "Exotic cover put on Kipling novel, or almost?",
     "enumeration": "6"
+   },
+   "solution": "KIMONO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exotic cover",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Kipling novel",
+       "at": 20,
+       "gives": "KIM",
+       "note": "Kim is Rudyard Kipling's 1901 novel set in India"
+      },
+      {
+       "words": "put on",
+       "at": 13,
+       "gives": "ON",
+       "note": "a garment that has been put on is on"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 38,
+         "note": "almost means not quite all, so the last letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "or",
+         "at": 35,
+         "gives": "OR",
+         "note": "the word as written"
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A colourful jacket design for a Kipling book, or something near it.",
+     "walkthrough": "'Cover' suggests a book jacket, but it is clothing. 'Almost' trims OR to O.",
+     "definitionFit": "The Japanese robe is a garment, which covers the body, and foreign to Western eyes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "cover"
+    }
    }
   },
   {
@@ -243,6 +884,74 @@
    "clue": {
     "text": "Unaware one's left top off perfume one's imported",
     "enumeration": "8"
+   },
+   "solution": "NESCIENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unaware",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "left top off",
+         "at": 14,
+         "note": "a word that has left its top off lacks its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one's",
+         "at": 8,
+         "gives": "ONE",
+         "note": "one, with the 's meaning 'has'"
+        },
+        {
+         "gives": "O"
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "imported",
+         "at": 41,
+         "note": "something imported is brought in from outside"
+        }
+       ],
+       "parts": [
+        {
+         "words": "perfume",
+         "at": 27,
+         "gives": "SCENT",
+         "note": "perfume is scent"
+        },
+        {
+         "words": "one's",
+         "at": 35,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone forgetfully leaves the stopper off a foreign scent.",
+     "walkthrough": "'Left top off' cuts ONE to NE, and 'imported' brings I into SCENT.",
+     "definitionFit": "From the Latin for not knowing, so ignorant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "imported"
+    }
    }
   },
   {
@@ -256,6 +965,48 @@
    "clue": {
     "text": "Nowadays, service is required by the buying public",
     "enumeration": "6"
+   },
+   "solution": "ADMASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the buying public",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is required by",
+       "at": 18,
+       "note": "needing something means having it alongside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nowadays",
+       "at": 0,
+       "gives": "AD",
+       "note": "our present era is AD, Anno Domini"
+      },
+      {
+       "words": "service",
+       "at": 10,
+       "gives": "MASS",
+       "note": "Mass is a church service"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Today's shoppers expect to be well looked after.",
+     "walkthrough": "'Service' suggests helpful shop staff, but it is held in church. 'Is required by' links the parts.",
+     "definitionFit": "J. B. Priestley's coinage for consumers swayed by advertising, the people at whom commercials are aimed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "service"
+    }
    }
   },
   {
@@ -269,6 +1020,60 @@
    "clue": {
     "text": "Condition in which poor nag's' become stale",
     "enumeration": "8"
+   },
+   "solution": "STAGNATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "become stale",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in which",
+       "at": 10,
+       "note": "tells you that something goes inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Condition",
+       "at": 0,
+       "gives": "STATE",
+       "note": "a state is a condition"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "poor",
+         "at": 19,
+         "note": "something poor is in bad shape, so letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nag's",
+         "at": 24,
+         "gives": "NAG",
+         "note": "the letters of nag, without the 's"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The state in which worn-out old horses go off.",
+     "walkthrough": "'Poor' describes a tired horse, but it is the anagram signal; 'in which' puts GNA, from NAG, inside STATE.",
+     "definitionFit": "Water that stops flowing goes stale, and so does a life without change."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "poor"
+    }
    }
   },
   {
@@ -282,6 +1087,47 @@
    "clue": {
     "text": "Robbery only takes seconds, of course",
     "enumeration": "6"
+   },
+   "solution": "SNATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Robbery",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "only takes",
+       "at": 8,
+       "note": "to take something is to pick it up and have it alongside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "seconds",
+       "at": 19,
+       "gives": "S"
+      },
+      {
+       "words": "of course",
+       "at": 28,
+       "gives": "NATCH",
+       "note": "natch is slang, short for naturally"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is hardly surprising how quickly a theft is over.",
+     "walkthrough": "'Of course' is slang here, a shortening of 'naturally'. 'Only takes' joins the two parts, and the whole also describes a quick grab.",
+     "definitionFit": "In British slang a wages theft by quick grabbing is called this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "seconds"
+    }
    }
   },
   {
@@ -301,6 +1147,44 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WEIGHSIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What, for instance, boxer does",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "WEIGHSIN",
+     "indicators": [
+      {
+       "text": "some say",
+       "at": 44,
+       "note": "what people say is heard, so go by the pronunciation"
+      }
+     ],
+     "parts": [
+      {
+       "words": "entrances",
+       "at": 33,
+       "gives": "WAYSIN",
+       "note": "entrances to a building are the ways in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people think a boxer casts a spell over his audience.",
+     "walkthrough": "'Entrances' looks like a verb, to enchant, but it is the plural noun for doorways. 'Some say' signals the homophone.",
+     "definitionFit": "Before a fight each contestant steps on the scales, as jockeys do after a race."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "entrances"
+    }
    }
   },
   {
@@ -314,6 +1198,39 @@
    "clue": {
     "text": "Female counsellor in the geriatric department",
     "enumeration": "6"
+   },
+   "solution": "EGERIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Female counsellor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "the letters wanted lie within the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the geriatric department",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman gives advice to elderly hospital patients.",
+     "walkthrough": "The run starts at the end of 'the' and stops inside 'geriatric'; 'in' signals it.",
+     "definitionFit": "In Roman legend this nymph advised King Numa, so her name came to mean any woman adviser."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -327,6 +1244,62 @@
    "clue": {
     "text": "Term given to direct ancestor, going back all the way?",
     "enumeration": "6"
+   },
+   "solution": "APEMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Term given to direct ancestor, going back all the way?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "going back all the way",
+       "at": 31,
+       "note": "going back means reading in the opposite direction, all the way through"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "given to",
+         "at": 5,
+         "note": "one part is handed to the other, so they stand together"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Term",
+         "at": 0,
+         "gives": "NAME",
+         "note": "a term for something is its name"
+        },
+        {
+         "words": "direct ancestor",
+         "at": 14,
+         "gives": "PA",
+         "note": "your father, or pa, is an ancestor in the direct line"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "What we call the forebear at the very start of our family line.",
+     "walkthrough": "The whole clue is both wordplay and definition: 'given to' joins the pieces, and 'going back all the way' reverses NAMEPA.",
+     "definitionFit": "A primitive creature part way to being human is what our line of descent reaches if traced far enough."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -340,6 +1313,48 @@
    "clue": {
     "text": "Esoteric English composer about to assume central position",
     "enumeration": "6"
+   },
+   "solution": "ARCANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Esoteric",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to assume central position",
+       "at": 32,
+       "note": "taking the central position means going into the middle"
+      }
+     ],
+     "parts": [
+      {
+       "words": "English composer",
+       "at": 9,
+       "gives": "ARNE",
+       "note": "Thomas Arne wrote 'Rule, Britannia!'"
+      },
+      {
+       "words": "about",
+       "at": 26,
+       "gives": "CA",
+       "note": "ca is short for circa, about"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An obscure musician from England is on the point of taking centre stage.",
+     "walkthrough": "'About to' reads as 'on the point of', but 'about' gives letters of its own and 'to assume central position' is the container signal.",
+     "definitionFit": "Both describe knowledge that only a few initiates understand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -353,6 +1368,73 @@
    "clue": {
     "text": "Pleasure-seeking English fellow is gripped by uncontrollable itch",
     "enumeration": "10"
+   },
+   "solution": "HEDONISTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pleasure-seeking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "gripped by",
+       "at": 35,
+       "note": "something gripped is held on both sides by what grips it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "uncontrollable",
+         "at": 46,
+         "note": "something uncontrollable runs wild, so letters lose their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "itch",
+         "at": 61,
+         "note": "the letters as written"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "English",
+         "at": 17,
+         "gives": "E"
+        },
+        {
+         "words": "fellow",
+         "at": 25,
+         "gives": "DON",
+         "note": "a don is a fellow of an Oxford or Cambridge college"
+        },
+        {
+         "words": "is",
+         "at": 32
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fun-loving Englishman is seized by an urge he cannot resist.",
+     "walkthrough": "'Fellow' is a university don, not just any man. 'Gripped by' puts EDONIS inside HTIC, the anagram of ITCH signalled by 'uncontrollable'.",
+     "definitionFit": "Someone devoted to enjoyment, from the Greek for delight, lives this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fellow"
+    }
    }
   },
   {
@@ -366,6 +1448,48 @@
    "clue": {
     "text": "Pity about new character in Icelandic saga?",
     "enumeration": "4"
+   },
+   "solution": "RUNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "character in Icelandic saga?",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 5,
+       "note": "about can mean on both sides of, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pity",
+       "at": 0,
+       "gives": "RUE",
+       "note": "rue is an old word for pity or sorrow"
+      },
+      {
+       "words": "new",
+       "at": 11,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It's a shame about the latest hero to appear in a Norse tale.",
+     "walkthrough": "'Character' is a written letter, not a person in the story. 'About' is the container signal.",
+     "definitionFit": "The old Norse alphabet was made up of these angular letters."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "character"
+    }
    }
   },
   {
@@ -379,6 +1503,44 @@
    "clue": {
     "text": "Study scripture to get a degree",
     "enumeration": "4"
+   },
+   "solution": "READ",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Study",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "scripture",
+       "at": 6,
+       "gives": "RE",
+       "note": "RE is religious education, the British school subject once called scripture"
+      },
+      {
+       "words": "a",
+       "at": 23
+      },
+      {
+       "words": "degree",
+       "at": 25,
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Work at the Bible for a university qualification.",
+     "walkthrough": "'Get' is only a link; the degree is just an abbreviation.",
+     "definitionFit": "British students say this of their university subject, as in to ... law."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "degree"
+    }
    }
   },
   {
@@ -390,7 +1552,7 @@
    },
    "length": 6,
    "clue": {
-    "text": "Accept a berth on a vessel G needs nosing out",
+    "text": "Accept a berth on a vessel — needs nosing out",
     "enumeration": "4,2",
     "separators": [
      {
@@ -398,6 +1560,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SIGNON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Accept a berth on a vessel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 42,
+       "note": "out can mean disordered or wrong, so letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nosing",
+       "at": 35,
+       "note": "the letters as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Taking a place on a ship that has to be eased out of harbour.",
+     "walkthrough": "'Nosing out' looks like a ship edging from its mooring, but 'out' is the anagram signal.",
+     "definitionFit": "A sailor joining a ship's crew puts a signature to its articles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nosing"
+    }
    }
   },
   {
@@ -417,6 +1614,48 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HENPARTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gathering for bride's friends",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "invited into",
+       "at": 14,
+       "note": "someone invited into a place goes inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "enthusiastic",
+       "at": 27,
+       "gives": "HEARTY",
+       "note": "a hearty welcome is an enthusiastic one"
+      },
+      {
+       "words": "Notary Public",
+       "at": 0,
+       "gives": "NP",
+       "note": "NP is the abbreviation for this legal official"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A legal official is asked along to the bridesmaids' lively get-together.",
+     "walkthrough": "'Enthusiastic' seems to describe the gathering, but belongs to the wordplay. 'Invited into' is the container signal.",
+     "definitionFit": "The British name for a bachelorette night, held for women before a wedding."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "enthusiastic"
+    }
    }
   }
  ]
