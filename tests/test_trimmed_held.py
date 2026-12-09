@@ -67,5 +67,21 @@ check("a stray figure", False, fa.fuller_reading("Take shelter here.", "Take she
 check("a notice row is the notice alone, for columns() to drop", [fa.NOTICE], [l[4] for l in fa.merge_rows(
     [(10, 30, 0, 100, "The nine hundred and tenth"), (12, 32, 120, 300, fa.NOTICE)])])
 
+def seven(clues, answer="REDWINE"):
+    return {"source": {"acquiredBy": fa.TOOL}, "dimensions": {"cols": len(answer), "rows": len(clues)},
+            "entries": [{"number": i + 1, "direction": "across", "position": {"x": 0, "y": i}, "length": len(answer),
+                         "clue": c, "solution": answer} for i, c in enumerate(clues)]}
+
+
+# BLANK_FOREIGN_COUNT (ftcryptic-5525): a blank clue is not filled with a line whose printed count is another light's.
+blank = seven([{"text": "", "enumeration": "7"}, {"text": "Wine colour", "enumeration": "7"}])
+fill = seven([{"text": "Draws dissected Eastern insect (5)", "enumeration": "7"}, {"text": "Wine colour", "enumeration": "7"}])
+check("a blank clue stays blank under a line whose count is another light's",
+      [["1-across"], ["", "Wine colour"]],
+      [fa.keep_held_clues(fill, blank), [e["clue"]["text"] for e in fill["entries"]]])
+fits = seven([{"text": "Draws dissected Eastern insect (7)", "enumeration": "7"}, {"text": "Wine colour", "enumeration": "7"}])
+check("a blank clue is filled with a line whose count fits", [[], "Draws dissected Eastern insect (7)"],
+      [fa.keep_held_clues(fits, blank), fits["entries"][0]["clue"]["text"]])
+
 print("FAILED" if fails else "ok")
 sys.exit(1 if fails else 0)

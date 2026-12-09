@@ -41419,6 +41419,12 @@ def keep_held_clues(puzzle, old):
     for e in puzzle["entries"]:
         lid, h = entry_id(e), was.get(entry_id(e))
         held, now = (h or {}).get("clue") or {}, e.get("clue") or {}
+        if h is not None and lid not in lost and not (held.get("text") or "").strip() and (now.get("text") or "").strip():
+            cells = sum((was.get(g) or {}).get("length") or 0 for g in (h.get("group") or [lid]) if g in was) or h.get("length")
+            if foreign_count(now["text"], cells):
+                e["clue"] = held  # BLANK_FOREIGN_COUNT: a blank clue is not filled with a line whose printed count is another light's
+                kept.append(lid)
+                continue
         if h is None or lid in lost or not (held.get("text") or "").strip() or ocr_clues.bled(held["text"]):
             continue
         if linked_head_mended(h, e, was):
