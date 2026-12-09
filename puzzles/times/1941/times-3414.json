@@ -15,8 +15,55 @@
   "gridOrigin": "reconstructed"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "26 entries, 49 crossings, 0 conflicts, agrees with the 22 answers the paper printed",
+  "printed": {
+   "2-down": "ECARTE",
+   "3-down": "SENILE",
+   "4-down": "REALMS",
+   "5-down": "TIGHTROPEWALKER",
+   "6-down": "PALLIASSE",
+   "10-across": "RAINGAUGE",
+   "11-across": "PLEDGE",
+   "12-across": "STALEMATE",
+   "13-across": "PANINI",
+   "14-down": "EMBRASURE",
+   "15-down": "ASSISTANT",
+   "16-down": "MARINADES",
+   "17-across": "MUSTARDPLASTERS",
+   "18-across": "RAISIN",
+   "19-down": "LISPED",
+   "20-down": "WELLER",
+   "21-down": "STATEN",
+   "22-across": "SATINETTE",
+   "23-across": "SATRAP",
+   "24-across": "SKYPILOTS",
+   "25-across": "RANGER",
+   "26-across": "GRADGRIND"
+  },
+  "looked": {
+   "7-down": {
+    "answer": "HEADLINES",
+    "sure": 92,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "GREEDIEST",
+    "sure": 80,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "CAREER",
+    "sure": 88,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +76,53 @@
    "clue": {
     "text": "Fellows bring an action about a rat",
     "enumeration": "9"
+   },
+   "solution": "MENSURATE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fellows",
+       "at": 0,
+       "gives": "MEN",
+       "note": "fellows are men"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 24,
+         "note": "about means around, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bring an action",
+         "at": 8,
+         "gives": "SUE",
+         "note": "to bring an action in court is to sue"
+        },
+        {
+         "words": "a rat",
+         "at": 30,
+         "gives": "RAT",
+         "note": "the rodent named as it stands, the article giving nothing"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some chaps go to court over a rodent.",
+     "walkthrough": "No word defines the answer, which means to measure; the wordplay has to do it all. 'about' puts RAT inside SUE."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -43,7 +137,11 @@
     "text": "Vehicle in case made of cards",
     "enumeration": "6"
    },
-   "solution": "ECARTE"
+   "solution": "ECARTE",
+   "annotationWithheld": {
+    "why": "'Vehicle in case made of cards': CART is the vehicle and 'cards' the definition, but no clue word gives the outer letters E and E that 'case' would have to supply.",
+    "clue": "Vehicle in case made of cards"
+   }
   },
   {
    "number": 3,
@@ -57,7 +155,48 @@
     "text": "South East on the river and getting silly",
     "enumeration": "6"
    },
-   "solution": "SENILE"
+   "solution": "SENILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "getting silly",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 11,
+       "note": "on sets one piece on top of another in a down answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "South East",
+       "at": 0,
+       "gives": "SE",
+       "note": "SE is the compass abbreviation"
+      },
+      {
+       "words": "the river",
+       "at": 14,
+       "gives": "NILE",
+       "note": "the Nile is a river"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone by the Thames estuary is starting to act foolishly.",
+     "walkthrough": "'on' stacks the pieces, since this is a down clue. The river wanted is in Egypt, not England.",
+     "definitionFit": "A mind failing with old age grows foolish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "river"
+    }
+   }
   },
   {
    "number": 4,
@@ -71,7 +210,33 @@
     "text": "Concerning charity",
     "enumeration": "6"
    },
-   "solution": "REALMS"
+   "solution": "REALMS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Concerning",
+       "at": 0,
+       "gives": "RE",
+       "note": "re means about or concerning"
+      },
+      {
+       "words": "charity",
+       "at": 11,
+       "gives": "ALMS",
+       "note": "alms are charitable gifts to the poor"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "No word defines the answer, which means kingdoms; the two clue words only build it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -91,7 +256,34 @@
      }
     ]
    },
-   "solution": "TIGHTROPEWALKER"
+   "solution": "TIGHTROPEWALKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Surely the pedestrian in mid-air would' be wiser to be sober !",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Surely the pedestrian in mid-air would' be wiser to be sober !",
+       "at": 0,
+       "note": "a performer who goes on foot high above the ground, and whose name begins with a slang word for drunk"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The circus performer walks in mid-air, and the first syllable of the name is slang for drunk: hence the advice to be sober.",
+     "definitionFit": "The circus artist goes on foot high above the ground, and 'tight' is slang for drunk."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pedestrian"
+    }
+   }
   },
   {
    "number": 6,
@@ -105,7 +297,11 @@
     "text": "The donkey sounds matey in bed",
     "enumeration": "9"
    },
-   "solution": "PALLIASSE"
+   "solution": "PALLIASSE",
+   "annotationWithheld": {
+    "why": "The donkey sounds matey in bed: PALLY (matey) + ASS (donkey) said aloud, but the two words heard stand either side of their one indicator, sounds, in the wrong order, so no single leaf can hold what is said aloud.",
+    "clue": "The donkey sounds matey in bed"
+   }
   },
   {
    "number": 7,
@@ -118,6 +314,34 @@
    "clue": {
     "text": "Work for the phrenologist on a newspaper",
     "enumeration": "9"
+   },
+   "solution": "HEADLINES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Work for the phrenologist on a newspaper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Work for the phrenologist on a newspaper",
+       "at": 0,
+       "note": "a phrenologist reads the shape of the skull; think what a paper prints that suggests such contours"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Phrenologists judged character from the contours of the skull, so the large type in a newspaper sounds like their business.",
+     "definitionFit": "Newspapers print these in large type, and the contours of a skull are what a phrenologist reads."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Work"
+    }
    }
   },
   {
@@ -131,6 +355,32 @@
    "clue": {
     "text": "Even he must be rationed like the rest",
     "enumeration": "9"
+   },
+   "solution": "GREEDIEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Even he must be rationed like the rest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Even he must be rationed like the rest",
+       "at": 0,
+       "note": "the person who wants more food than anyone else gets only the same share"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue dates from wartime food rationing in Britain; 'even he' points to whoever has the biggest appetite of all.",
+     "definitionFit": "Whoever wants food most would mind rationing most, yet gets the same share."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -144,6 +394,33 @@
    "clue": {
     "text": "It might not be very orderly progress",
     "enumeration": "6"
+   },
+   "solution": "CAREER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It might not be very orderly progress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It might not be very orderly progress",
+       "at": 0,
+       "note": "a word for someone's advancement through working life also means a wild headlong rush"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The same word covers steady advancement in a profession and a headlong, uncontrolled rush, so this kind of progress might be far from orderly.",
+     "definitionFit": "A person's working life is their progress, yet as a verb or old noun the word means rushing wildly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "progress"
+    }
    }
   },
   {
@@ -164,7 +441,33 @@
      }
     ]
    },
-   "solution": "RAINGAUGE"
+   "solution": "RAINGAUGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Isn't it wet ! Ask this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Isn't it wet ! Ask this",
+       "at": 0,
+       "note": "the instrument you would consult to learn just how wet the weather has been"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The small talk about the weather is taken literally: an instrument can tell you how wet it is.",
+     "definitionFit": "The instrument measures how much water has fallen, so it can confirm that the weather is wet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ask"
+    }
+   }
   },
   {
    "number": 11,
@@ -178,7 +481,32 @@
     "text": "\" Drink to me only with thine eyes And I will with mine ' (Jonson)",
     "enumeration": "6"
    },
-   "solution": "PLEDGE"
+   "solution": "PLEDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drink to me only with thine eyes And I will with mine ' (Jonson)",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Drink to me only with thine eyes And I will with mine ' (Jonson)",
+       "at": 2,
+       "note": "a quotation with one word left out after 'I will': a verb for drinking a toast"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The gap falls after 'I will' in the opening lines of Ben Jonson's poem 'To Celia', where the speaker promises to return the toast.",
+     "definitionFit": "Jonson's missing verb means to drink someone's health, or to vow."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -192,7 +520,36 @@
     "text": "A suggestion of connubial infelicity from chess",
     "enumeration": "9"
    },
-   "solution": "STALEMATE"
+   "solution": "STALEMATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from chess",
+      "at": 37,
+      "note": "a term taken from the game, for a kind of draw"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "STALE MATE",
+     "parts": [
+      {
+       "words": "A suggestion of connubial infelicity",
+       "at": 0,
+       "note": "a spouse who has lost all freshness hints at an unhappy marriage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A game of chess hints that a marriage is going badly.",
+     "walkthrough": "'Connubial' means to do with marriage: split the chess term in two and it describes a partner one has tired of.",
+     "definitionFit": "The term comes from the board game: a draw in which the player to move has no legal move."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 13,
@@ -206,7 +563,41 @@
     "text": "The grammarian might be in pain",
     "enumeration": "6"
    },
-   "solution": "PANINI"
+   "solution": "PANINI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The grammarian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might be",
+       "at": 15,
+       "note": "might be suggests the letters could turn out in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in pain",
+       "at": 24,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scholar of language may be suffering.",
+     "walkthrough": "'might be' rearranges IN PAIN. The grammarian is the ancient Indian scholar who set out the rules of Sanskrit.",
+     "definitionFit": "The ancient Indian scholar wrote the classic description of Sanskrit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pain"
+    }
+   }
   },
   {
    "number": 14,
@@ -220,7 +611,57 @@
     "text": "Make sure after broken amber",
     "enumeration": "9"
    },
-   "solution": "EMBRASURE"
+   "solution": "EMBRASURE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Make",
+       "at": 0,
+       "note": "an instruction to the solver to build the pieces into one word"
+      },
+      {
+       "text": "after",
+       "at": 10,
+       "note": "after says that one piece follows the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 16,
+         "note": "broken means in bits, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "amber",
+         "at": 23,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "sure",
+       "at": 5,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone double-checks once the amber has been smashed.",
+     "walkthrough": "'Make' tells the solver to build: 'broken' rearranges AMBER into EMBRA, and 'after' puts SURE last. Nothing defines the answer, an opening in a wall for guns."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Make"
+    }
+   }
   },
   {
    "number": 15,
@@ -234,7 +675,34 @@
     "text": "Dispensed with by the author of Self Help?",
     "enumeration": "9"
    },
-   "solution": "ASSISTANT"
+   "solution": "ASSISTANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dispensed with by the author of Self Help?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dispensed with by the author of Self Help?",
+       "at": 0,
+       "note": "someone who believes in self-help has no need of a person who helps"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Self-Help' is Samuel Smiles's Victorian book. Read as a principle, helping yourself means doing without any helper.",
+     "definitionFit": "A believer in self-help would do without a helper."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Help"
+    }
+   }
   },
   {
    "number": 16,
@@ -248,7 +716,33 @@
     "text": "As in dream (anag.)",
     "enumeration": "9"
    },
-   "solution": "MARINADES"
+   "solution": "MARINADES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "the usual abbreviation telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "As in dream",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition, only letters marked 'anag.' to rearrange; the answer means steeps food before cooking."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -268,7 +762,32 @@
      }
     ]
    },
-   "solution": "MUSTARDPLASTERS"
+   "solution": "MUSTARDPLASTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sinapisms",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sinapisms",
+       "at": 0,
+       "note": "an old medical word, from the Latin 'sinapis', for hot dressings put on the skin"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain vocabulary test: the Latin 'sinapis' names the hot yellow condiment once spread on cloth and laid on the chest.",
+     "definitionFit": "Both are names for the hot poultices once laid on the skin to ease congestion."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -282,7 +801,47 @@
     "text": "Fruit is in the wet",
     "enumeration": "6"
    },
-   "solution": "RAISIN"
+   "solution": "RAISIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "in places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the wet",
+       "at": 12,
+       "gives": "RAIN",
+       "note": "wet weather is rain"
+      },
+      {
+       "words": "is",
+       "at": 6,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some fruit has been left out in bad weather.",
+     "walkthrough": "'is' looks like a mere link but supplies letters: 'in' puts IS inside RAIN.",
+     "definitionFit": "It is a dried grape, so an example of a fruit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "is"
+    }
+   }
   },
   {
    "number": 19,
@@ -296,7 +855,33 @@
     "text": "Pope said he did in numbers",
     "enumeration": "6"
    },
-   "solution": "LISPED"
+   "solution": "LISPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pope said he did in numbers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pope said he did in numbers",
+       "at": 0,
+       "note": "Alexander Pope the poet, on speaking in verse as a small child; numbers are lines of metre"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Pope is the poet Alexander, and 'numbers' are verses: his line about childhood runs 'I ... in numbers, for the numbers came'.",
+     "definitionFit": "The poet Alexander Pope used this verb of his childish speech, which came out in verse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pope"
+    }
+   }
   },
   {
    "number": 20,
@@ -310,7 +895,29 @@
     "text": "Dickensian dowser ?",
     "enumeration": "6"
    },
-   "solution": "WELLER"
+   "solution": "WELLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dickensian",
+      "at": 0,
+      "meaning": "a character from Dickens: Mr Pickwick's servant Sam, or Sam's father"
+     },
+     {
+      "text": "dowser",
+      "at": 11,
+      "meaning": "one who finds underground water, so whimsically someone concerned with wells"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "A dowser searches for underground water with a rod; the question mark admits that the word for one is made up from 'well'.",
+     "definitionFit": "Sam is Pickwick's servant in Dickens, and a dowser finds sites for wells, so might be called this."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 21,
@@ -324,7 +931,34 @@
     "text": "At least one State is in this island",
     "enumeration": "6"
    },
-   "solution": "STATEN"
+   "solution": "STATEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "At least one State is in this island",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "At least one State is in this island",
+       "at": 0,
+       "note": "look at the island's name, not its map: the word 'state' is found there"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Geography would put the island in a state; the clue puts 'state' in the island, as the first five letters of its name. It is part of New York.",
+     "definitionFit": "The New York island's name has the word 'state' in it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "State"
+    }
+   }
   },
   {
    "number": 22,
@@ -339,7 +973,33 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "SATINETTE"
+   "solution": "SATINETTE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 14,
+       "note": "the usual abbreviation telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It's a tenet",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition, only letters marked 'anag.' to rearrange; the answer is a thin fabric."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -353,7 +1013,60 @@
     "text": "Equal return next Saturday for a governor",
     "enumeration": "6"
    },
-   "solution": "SATRAP"
+   "solution": "SATRAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "governor",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "next",
+       "at": 13,
+       "note": "next to means alongside, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Saturday",
+       "at": 18,
+       "gives": "SAT",
+       "note": "Sat is the short form of the day's name"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return",
+         "at": 6,
+         "note": "return means going back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Equal",
+         "at": 0,
+         "gives": "PAR",
+         "note": "to be on a par is to be equal"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A governor is to get the same result again next weekend.",
+     "walkthrough": "'return' turns PAR into RAP, and 'next' sets it beside SAT.",
+     "definitionFit": "The title belonged to the ruler of a province in ancient Persia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
+   }
   },
   {
    "number": 24,
@@ -373,7 +1086,33 @@
      }
     ]
    },
-   "solution": "SKYPILOTS"
+   "solution": "SKYPILOTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Padres, not airmen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Padres, not airmen",
+       "at": 0,
+       "note": "old services slang for clergymen that sounds like a job in the air"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Slang for chaplains, who guide souls towards heaven; taken literally it would describe airmen, so the clue rules them out.",
+     "definitionFit": "Service slang for military chaplains, though the words suggest people who fly planes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "airmen"
+    }
+   }
   },
   {
    "number": 25,
@@ -387,7 +1126,11 @@
     "text": "\"Young Stranger! I've been a — In search of pleasure through every clime\" (Keats)",
     "enumeration": "6"
    },
-   "solution": "RANGER"
+   "solution": "RANGER",
+   "annotationWithheld": {
+    "why": "A Keats quotation with a blank and no wordplay: the answer is the missing word, but its letters happen to sit inside the printed Stranger with no word to signal a hidden answer.",
+    "clue": "\"Young Stranger! I've been a — In search of pleasure through every clime\" (Keats)"
+   }
   },
   {
    "number": 26,
@@ -401,7 +1144,32 @@
     "text": "A man of \" facts' and calculations\" from \"Hard Times \"",
     "enumeration": "9"
    },
-   "solution": "GRADGRIND"
+   "solution": "GRADGRIND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A man of \" facts' and calculations\" from \"Hard Times",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A man of \" facts' and calculations\" from \"Hard Times",
+       "at": 0,
+       "note": "a character in the Dickens novel who cares for nothing but hard fact"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Hard Times' is the novel by Charles Dickens, and the man wanted is its fact-obsessed school superintendent, Thomas.",
+     "definitionFit": "Dickens's school superintendent describes himself as a man of facts and calculations."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
