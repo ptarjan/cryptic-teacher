@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-13",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 19 answers the paper printed; printed-crossing fills: 16-down",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "28 entries, 60 crossings, 0 conflicts, agrees with the 19 answers the paper printed",
   "printed": {
    "14-across": "STRAITENED",
    "16-across": "INTHETOILS",
@@ -39,8 +39,38 @@
    "18-down": "SPANKED",
    "19-down": "DETAIL",
    "22-down": "ISIS"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "HEADOFF",
+    "sure": 88,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "TIVOLI",
+    "sure": 95,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "HAHA",
+    "sure": 99,
+    "flag": false
+   },
+   "12-down": {
+    "answer": "DAILYPAPER",
+    "sure": 96,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "INSIPID",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -53,6 +83,42 @@
    "clue": {
     "text": "The rice in this form doesn't agree with people",
     "enumeration": "7"
+   },
+   "solution": "HERETIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "doesn't agree with people",
+      "at": 22,
+      "note": "a verb phrase standing for the person who behaves so: one who dissents from what everyone else believes"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in this form",
+       "at": 9,
+       "note": "a thing in some form has taken a particular arrangement, so letters are put into a new one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The rice",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rice cooked in a certain way upsets people's stomachs.",
+     "walkthrough": "'in this form' signals the anagram. 'Agree with' suggests digestion, but here it is about sharing opinions.",
+     "definitionFit": "Such a person holds opinions contrary to the accepted belief, especially in religion, so is at odds with everyone."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "agree"
+    }
    }
   },
   {
@@ -72,6 +138,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HEADOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A turning manoeuvre",
+      "at": 0,
+      "meaning": "a noun phrase for an action: getting in front of something so as to make it change course"
+     },
+     {
+      "text": "to be executed",
+      "at": 20,
+      "meaning": "what would happen to one's topmost part under the axe"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Executed' seems to mean carried out, as a manoeuvre is; here it means beheaded.",
+     "definitionFit": "To head off sheep is to turn them aside; someone executed by the axe has the head off."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "executed"
+    }
    }
   },
   {
@@ -99,6 +189,32 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "RELIEFOFTHEPOOR",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 20,
+       "note": "the printed abbreviation says outright that the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Either oof or pelf",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue has no strict definition, though 'oof' (old slang) and 'pelf' both mean money, which is what the answer would take."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -112,6 +228,29 @@
    "clue": {
     "text": "Italian villa in the Strand",
     "enumeration": "6"
+   },
+   "solution": "TIVOLI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Italian villa",
+      "at": 0,
+      "meaning": "a hill town near Rome, famous for Hadrian's villa and the Villa d'Este"
+     },
+     {
+      "text": "in the Strand",
+      "at": 14,
+      "meaning": "a music hall, later a cinema, that stood in the Strand, a main street in London"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The Strand is a London street, not a beach; a well-known music hall there took the name of the Italian town.",
+     "definitionFit": "Tivoli near Rome is the site of famous villas, and the Tivoli was a music hall and cinema in London's Strand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Strand"
+    }
    }
   },
   {
@@ -125,7 +264,34 @@
    "clue": {
     "text": "Crowning glory"
    },
-   "solution": "CORONATION"
+   "solution": "CORONATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crowning glory",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Crowning glory",
+       "at": 0,
+       "note": "usually a supreme achievement or a fine head of hair; take the first word literally, as putting a crown on a monarch"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The stock phrase means a supreme achievement; read literally, it is the splendour of making a king or queen.",
+     "definitionFit": "It is the glorious ceremony at which a monarch receives the crown."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Crowning"
+    }
+   }
   },
   {
    "number": 5,
@@ -139,7 +305,35 @@
     "text": "Rumour consists of the two sides of conversation",
     "enumeration": "7"
    },
-   "solution": "HEARSAY"
+   "solution": "HEARSAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rumour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "HEAR SAY",
+     "parts": [
+      {
+       "words": "the two sides of conversation",
+       "at": 19,
+       "note": "in any talk one person listens while the other speaks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gossip is made up of what both parties to a chat contribute.",
+     "walkthrough": "The two sides are not two people's opinions but the two activities, listening and speaking.",
+     "definitionFit": "Both are unverified gossip, passed on from one person to another."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sides"
+    }
+   }
   },
   {
    "number": 5,
@@ -152,6 +346,30 @@
    "clue": {
     "text": "The ditch seems amused",
     "enumeration": "4"
+   },
+   "solution": "HAHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The ditch",
+      "at": 0,
+      "meaning": "a sunken boundary in a landscaped garden, made so that it does not spoil the view"
+     },
+     {
+      "text": "seems amused",
+      "at": 10,
+      "meaning": "a verb phrase pointing at the sound of someone laughing"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The sunken boundary of a country-house garden has a name that sounds like laughter.",
+     "definitionFit": "A ha-ha is a ditch with a wall in it bounding a garden, and 'ha ha' is written laughter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "seems"
+    }
    }
   },
   {
@@ -166,7 +384,34 @@
     "text": "I try peas in the rough state",
     "enumeration": "8"
    },
-   "solution": "ASPERITY"
+   "solution": "ASPERITY",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in the rough state",
+       "at": 11,
+       "note": "something in a rough state is untidy and not yet in order, so letters need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I try peas",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone samples green vegetables that have not been cooked.",
+     "walkthrough": "'in the rough state' is needed as the anagram signal, so nothing is left to define the answer, though 'rough' also hints at its meaning, harshness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rough"
+    }
+   }
   },
   {
    "number": 7,
@@ -190,7 +435,34 @@
      }
     ]
    },
-   "solution": "STANDONCEREMONY"
+   "solution": "STANDONCEREMONY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It doesn't mean to put one's foot down on formality, on the contrary.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It doesn't mean to put one's foot down on formality, on the contrary",
+       "at": 0,
+       "note": "putting one's foot down on a thing suppresses it; the phrase wanted also sounds like having feet upon formality, yet means insisting on it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Taken literally, the phrase has someone's feet planted upon formality as if to crush it; as an idiom it means the opposite.",
+     "definitionFit": "The idiom means to insist on formal behaviour, the opposite of stamping it out."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "foot"
+    }
+   }
   },
   {
    "number": 8,
@@ -204,7 +476,33 @@
     "text": "Bore",
     "enumeration": "7"
    },
-   "solution": "YIELDED"
+   "solution": "YIELDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bore",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bore",
+       "at": 0,
+       "note": "not a tedious person or a drill: the past tense of bear, as a tree bears fruit"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Bore' looks like a present-tense verb or a dull person; it is the past tense of 'bear'.",
+     "definitionFit": "A tree that bore fruit produced it, gave it as a crop."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bore"
+    }
+   }
   },
   {
    "number": 9,
@@ -231,6 +529,48 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ALLOVERTHEPLACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such disorder",
+      "at": 0,
+      "note": "a noun phrase pointing at an idiom that describes things being in disorder"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "everything",
+       "at": 17,
+       "gives": "ALL",
+       "note": "everything means the whole lot, all"
+      },
+      {
+       "words": "above",
+       "at": 28,
+       "gives": "OVER",
+       "note": "above means over"
+      },
+      {
+       "words": "a locality",
+       "at": 34,
+       "gives": "THEPLACE",
+       "note": "a locality is a place, here written with the definite article"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The mess in some district rises higher than anything else.",
+     "walkthrough": "The article changes: the clue's 'a locality' becomes THE PLACE.",
+     "definitionFit": "Things scattered everywhere are in a mess, which is what the idiom describes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "above"
+    }
    }
   },
   {
@@ -245,7 +585,34 @@
     "text": "The Australian one of eight balls is, perhaps, for the bowler",
     "enumeration": "8"
    },
-   "solution": "OVERLONG"
+   "solution": "OVERLONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Australian one of eight balls is, perhaps, for the bowler",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The Australian one of eight balls is, perhaps, for the bowler",
+       "at": 0,
+       "note": "in cricket a bowler delivers a set of balls in turn, six in England but then eight in Australia: too many for a tired arm"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'One' is the cricket term for a bowler's set of balls, six in England, and eight in Australia at the time. The answer opens with that term while meaning excessive in length.",
+     "definitionFit": "Eight deliveries rather than the English six may go on excessively for a weary bowler."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 11,
@@ -259,7 +626,32 @@
     "text": "Eggs are nowadays",
     "enumeration": "6"
    },
-   "solution": "GRADED"
+   "solution": "GRADED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eggs are nowadays",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Eggs are nowadays",
+       "at": 0,
+       "note": "think of what the modern marketing of the 1930s did to eggs before sale, sorting them by size and quality"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue dates from 1936, when Britain's scheme for sorting eggs by weight and quality was still a novelty.",
+     "definitionFit": "Eggs on sale had come to be sorted into classes by size and quality."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -278,6 +670,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DAILYPAPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Historian of yesterday",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Historian of yesterday",
+       "at": 0,
+       "note": "not a scholar of former times, but something that records just the events of the day before"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Of yesterday' suggests a historian from the past; take it literally as the thing that reports the previous day's events.",
+     "definitionFit": "Each morning's newspaper is a record of what happened the previous day."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "yesterday"
+    }
    }
   },
   {
@@ -291,6 +711,42 @@
    "clue": {
     "text": "Progress of a backward beast",
     "enumeration": "4"
+   },
+   "solution": "FLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Progress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "backward",
+       "at": 14,
+       "note": "backward means in the opposite direction, so letters are read from the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "beast",
+       "at": 23,
+       "gives": "WOLF",
+       "note": "a wolf is a wild beast"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An animal that is slow to learn makes some headway.",
+     "walkthrough": "'backward' suggests a slow learner, but it turns WOLF round.",
+     "definitionFit": "Both mean to move steadily along, as a stream or a conversation does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "backward"
+    }
    }
   },
   {
@@ -305,7 +761,32 @@
     "text": "It needs art (anag.)",
     "enumeration": "10"
    },
-   "solution": "STRAITENED"
+   "solution": "STRAITENED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 14,
+       "note": "the printed abbreviation says outright that the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It needs art",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue has no definition: the answer, meaning restricted or hard up, comes from the letters alone."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -319,7 +800,34 @@
     "text": "Changed one's room in hospital?",
     "enumeration": "8"
    },
-   "solution": "REWARDED"
+   "solution": "REWARDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Changed one's room in hospital?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Changed one's room in hospital?",
+       "at": 0,
+       "note": "imagine a verb for moving a patient to a different sleeping quarter; the question mark admits that it is invented"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The answer really means given a prize; the pun reads it as RE- plus a verb made from the name of a hospital room.",
+     "definitionFit": "A patient put in a ward again has, by a punning reading, been moved to another hospital room."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Changed"
+    }
+   }
   },
   {
    "number": 16,
@@ -332,7 +840,29 @@
    "clue": {
     "text": "Ensnared, in the works apparently (three words)"
    },
-   "solution": "INTHETOILS"
+   "solution": "INTHETOILS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ensnared",
+      "at": 0,
+      "meaning": "caught fast, as an animal is in a net"
+     },
+     {
+      "text": "in the works apparently",
+      "at": 10,
+      "meaning": "works can be labours, so this is being amid one's labours; 'apparently' admits that it is only how the phrase looks"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The same noun means nets or snares and also labours; the second sense gives the pun on 'works'.",
+     "definitionFit": "Toils are nets for trapping game, so one caught is ensnared; toils are also labours, or works."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "works"
+    }
+   }
   },
   {
    "number": 16,
@@ -346,7 +876,33 @@
     "text": "Tasteless",
     "enumeration": "7"
    },
-   "solution": "INSIPID"
+   "solution": "INSIPID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tasteless",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tasteless",
+       "at": 0,
+       "note": "take it of food that has no flavour, rather than of vulgar behaviour"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Tasteless' could mean vulgar; here it means lacking flavour.",
+     "definitionFit": "Food without flavour is bland, which is the Latin root sense of the word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tasteless"
+    }
+   }
   },
   {
    "number": 17,
@@ -360,7 +916,45 @@
     "text": "It gives a communication with age",
     "enumeration": "4"
    },
-   "solution": "MESS"
+   "solution": "MESS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "It gives",
+       "at": 0,
+       "note": "the thing wanted yields a longer word, so start from that word and work back"
+      },
+      {
+       "text": "with",
+       "at": 25,
+       "note": "with means something has been added, so it must be taken off again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a communication",
+       "at": 9,
+       "gives": "MESSAGE",
+       "note": "a communication is a message"
+      },
+      {
+       "words": "age",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something sends out a piece of news as it grows older.",
+     "walkthrough": "'It gives' and 'with' say the answer plus AGE makes MESSAGE, so AGE comes off. The answer itself is never defined."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "age"
+    }
+   }
   },
   {
    "number": 18,
@@ -374,7 +968,34 @@
     "text": "Hand-beaten",
     "enumeration": "7"
    },
-   "solution": "SPANKED"
+   "solution": "SPANKED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hand-beaten",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hand-beaten",
+       "at": 0,
+       "note": "it sounds like a description of craftsman's metalwork; think instead of a naughty child being punished"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Hand-beaten' suggests a silversmith's copper or silver; it is a child smacked with the palm.",
+     "definitionFit": "A child smacked on the bottom with an open palm has been beaten by hand."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Hand-beaten"
+    }
+   }
   },
   {
    "number": 19,
@@ -388,7 +1009,33 @@
     "text": "Trifle",
     "enumeration": "6"
    },
-   "solution": "DETAIL"
+   "solution": "DETAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trifle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Trifle",
+       "at": 0,
+       "note": "not the pudding of sponge and custard, but a small point of little importance"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A trifle is also a British pudding of sponge, custard and cream; here it is a minor matter.",
+     "definitionFit": "Both can be a minor point, as in 'a mere' one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Trifle"
+    }
+   }
   },
   {
    "number": 20,
@@ -402,7 +1049,36 @@
     "text": "A contrivance one may at the carpenter's",
     "enumeration": "6"
    },
-   "solution": "SEESAW"
+   "solution": "SEESAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A contrivance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SEE SAW",
+     "parts": [
+      {
+       "words": "one may at the carpenter's",
+       "at": 14,
+       "note": "what a visitor may do in a woodworker's shop: look at a cutting tool there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gadget that a person might be permitted to use in a woodworking shop.",
+     "walkthrough": "'may' has no verb after it: the missing verb and its object are the answer split in two.",
+     "definitionFit": "A plank balanced on a pivot for children to ride is a simple device."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "may"
+    }
+   }
   },
   {
    "number": 21,
@@ -416,7 +1092,34 @@
     "text": "These at any rate do not live from day to day",
     "enumeration": "8"
    },
-   "solution": "EPHEMERA"
+   "solution": "EPHEMERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These at any rate do not live from day to day",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "These at any rate do not live from day to day",
+       "at": 0,
+       "note": "living from day to day normally means barely scraping by; taken literally, these creatures never reach a second day"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'From day to day' usually means hand to mouth; read literally, it needs two days, and mayflies get only one.",
+     "definitionFit": "Mayflies are insects whose adult life lasts a single day, so they cannot go on to another."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "live"
+    }
+   }
   },
   {
    "number": 22,
@@ -430,7 +1133,29 @@
     "text": "What is the third person singular, present indicative, of the verb \" to be\"?",
     "enumeration": "4"
    },
-   "solution": "ISIS"
+   "solution": "ISIS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IS IS",
+     "parts": [
+      {
+       "words": "What is the third person singular, present indicative, of the verb \" to be\"?",
+       "at": 0,
+       "note": "answer the grammar question with a full sentence: the form asked for, then the verb again"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A schoolteacher sets a question on English grammar.",
+     "walkthrough": "The reply to the question is the sentence 'Is is'. The answer itself, the goddess or the Thames at Oxford, is never defined."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 23,
@@ -458,7 +1183,34 @@
      }
     ]
    },
-   "solution": "PROUDASAPEACOCK"
+   "solution": "PROUDASAPEACOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tails up, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tails up, perhaps",
+       "at": 0,
+       "note": "having one's tail up is being in high spirits; picture too the bird best known for raising and showing off its tail"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Tails up' suggests a tossed coin or good spirits; it is really a vain bird displaying its feathers.",
+     "definitionFit": "The bird in the simile lifts its splendid tail in display, a picture of vanity."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Tails"
+    }
+   }
   },
   {
    "number": 24,
@@ -472,7 +1224,36 @@
     "text": "The red side is confused",
     "enumeration": "7"
    },
-   "solution": "DERIDES"
+   "solution": "DERIDES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is confused",
+       "at": 13,
+       "note": "something confused is muddled up, so letters are put out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The red side",
+       "at": 0,
+       "gives": "REDSIDE",
+       "note": "the two words 'red side' give the letters; the article is only there for the sentence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The political left does not know what it is doing.",
+     "walkthrough": "'is confused' signals an anagram of RED SIDE. There is no definition: the answer, meaning mocks, comes from the letters alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "confused"
+    }
+   }
   },
   {
    "number": 25,
@@ -486,7 +1267,34 @@
     "text": "Programmes are but not eggs",
     "enumeration": "7"
    },
-   "solution": "RELAYED"
+   "solution": "RELAYED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Programmes are but not eggs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Programmes are but not eggs",
+       "at": 0,
+       "note": "radio programmes are passed on by other stations; pretend the same word means what a hen would do a second time"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Radio programmes are passed on by transmitters. The pun reads the answer as RE- plus what a hen does, which cannot be done twice with one egg.",
+     "definitionFit": "Broadcasts are passed on from station to station, while a hen cannot produce the same egg again."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "eggs"
+    }
+   }
   }
  ]
 }
