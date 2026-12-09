@@ -15,8 +15,46 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "EVELYN",
+    "sure": 98,
+    "flag": false
+   },
+   "12-down": {
+    "answer": "ESS",
+    "sure": 95,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "OPENHOUSE",
+    "sure": 88,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "SPY",
+    "sure": 98,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "POLYGLOT",
+    "sure": 98,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "SENTRYBOX",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +67,28 @@
    "clue": {
     "text": "Name that could be given to a male or female diarist",
     "enumeration": "6"
+   },
+   "solution": "EVELYN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Name that could be given to a male or female",
+      "at": 0,
+      "meaning": "a first name that is used for either sex"
+     },
+     {
+      "text": "diarist",
+      "at": 45,
+      "meaning": "the surname of John, the 17th-century English writer who kept a famous journal"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'male or female' seems to describe the diarist, but the clue splits before that word; the diarist is Samuel Pepys's contemporary John.",
+     "definitionFit": "The novelist Waugh and his first wife shared this forename; John of that surname was a 17th-century English journal-keeper."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -42,6 +102,61 @@
    "clue": {
     "text": "Not what I show when I'm backward in Latin composition?",
     "enumeration": "7"
+   },
+   "solution": "PROMISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not what I show when I'm backward in Latin composition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 34,
+       "note": "one part sits inside another, which is split to hold it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Latin composition",
+       "at": 37,
+       "gives": "PROSE",
+       "note": "translating English into Latin as a school exercise is called Latin prose"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backward",
+         "at": 25,
+         "note": "something backward runs the wrong way, so the letters are read from the end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I'm",
+         "at": 21,
+         "gives": "IM",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A slow pupil admits to doing badly at Latin.",
+     "walkthrough": "'in' puts MI, which is I'M turned by 'backward', into PROSE, the old school name for Latin composition. The whole clue also defines the answer.",
+     "definitionFit": "A pupil who lags behind in a school subject shows no sign of future success."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "backward"
+    }
    }
   },
   {
@@ -55,6 +170,65 @@
    "clue": {
     "text": "Message held up by corpulent Spanish right-winger",
     "enumeration": "9"
+   },
+   "solution": "FALANGIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spanish right-winger",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "held",
+       "at": 8,
+       "note": "something held is gripped on both sides, so it goes inside another part"
+      },
+      {
+       "text": "by",
+       "at": 16,
+       "note": "names what does the gripping, the part that goes on the outside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "corpulent",
+       "at": 19,
+       "gives": "FAT",
+       "note": "corpulent means fat"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 13,
+         "note": "in a down entry, up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Message",
+         "at": 0,
+         "gives": "SIGNAL",
+         "note": "a signal is a message sent"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fat Spanish politician delays an important communication.",
+     "walkthrough": "'held up' looks like 'delayed', but it splits: 'up' turns SIGNAL to LANGIS, and 'held by' puts that inside FAT.",
+     "definitionFit": "A member of the Falange, the fascist movement that backed Franco."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "held"
+    }
    }
   },
   {
@@ -68,6 +242,48 @@
    "clue": {
     "text": "Gaudy insect going round a tree",
     "enumeration": "6"
+   },
+   "solution": "FLASHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gaudy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "going round",
+       "at": 13,
+       "note": "to go round something is to circle it, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "insect",
+       "at": 6,
+       "gives": "FLY",
+       "note": "a fly is an insect"
+      },
+      {
+       "words": "tree",
+       "at": 27,
+       "gives": "ASH",
+       "note": "the ash is a common tree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bright bug circles a tree.",
+     "walkthrough": "'going round' puts FLY around ASH.",
+     "definitionFit": "Both mean showy in a bright, tasteless way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Gaudy"
+    }
    }
   },
   {
@@ -81,6 +297,57 @@
    "clue": {
     "text": "A pound in money for a low-, wheeled carriage",
     "enumeration": "6"
+   },
+   "solution": "CALASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "low-, wheeled carriage",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "one part sits inside another, so something is placed within the letters around it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "money",
+       "at": 11,
+       "gives": "CASH",
+       "note": "money in hand is cash"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "pound",
+         "at": 2,
+         "gives": "L",
+         "note": "L is the abbreviation for a pound sterling, from the Latin libra"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone buys a low carriage at the bargain price of one pound.",
+     "walkthrough": "'in' puts A and L inside CASH; the L is the old sign for the pound, from Latin libra.",
+     "definitionFit": "A light horse-drawn vehicle with small wheels and a folding hood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pound"
+    }
    }
   },
   {
@@ -94,6 +361,49 @@
    "clue": {
     "text": "Explanatory guide for old lady holding something easy to slip on",
     "enumeration": "8"
+   },
+   "solution": "CICERONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Explanatory guide",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 31,
+       "note": "to hold something is to have it within your grasp, so one part contains another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "old lady",
+       "at": 22,
+       "gives": "CRONE",
+       "note": "a crone is an old woman"
+      },
+      {
+       "words": "something easy to slip on",
+       "at": 39,
+       "gives": "ICE",
+       "note": "ice is a surface where it is easy to lose your footing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An instruction sheet helps an elderly woman clutching a loose garment.",
+     "walkthrough": "'slip on' suggests an easy garment, but you slip on it and fall. 'holding' puts ICE inside CRONE.",
+     "definitionFit": "A person who shows visitors the sights and explains them, named after the orator Cicero."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "slip"
+    }
    }
   },
   {
@@ -107,6 +417,52 @@
    "clue": {
     "text": "A point raised in a tropical forest, maybe",
     "enumeration": "5"
+   },
+   "solution": "LIANA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in a tropical forest, maybe",
+      "at": 15,
+      "note": "the phrase gives the place where the thing is found, not a name for it"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "raised",
+       "at": 8,
+       "note": "in a down entry, raised means the letters are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "point",
+         "at": 2,
+         "gives": "NAIL",
+         "note": "a nail is a sharp spike, or point"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes a remark in the middle of the jungle.",
+     "walkthrough": "'raised' turns A NAIL upwards as one run; the definition only says where the plant might be found.",
+     "definitionFit": "A climbing vine typical of the jungle, which hangs from the trees."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
    }
   },
   {
@@ -120,6 +476,48 @@
    "clue": {
     "text": "A little illumination in cunning?",
     "enumeration": "8"
+   },
+   "solution": "SLIGHTLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A little",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "one part sits inside another, which is split to hold it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cunning",
+       "at": 25,
+       "gives": "SLY",
+       "note": "cunning, as an adjective, means sly"
+      },
+      {
+       "words": "illumination",
+       "at": 9,
+       "gives": "LIGHT",
+       "note": "illumination is light"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small insight is offered into the art of craftiness.",
+     "walkthrough": "'A little' seems to describe the illumination, but it is the whole definition. 'in' puts LIGHT inside SLY.",
+     "definitionFit": "Both are adverbs of degree, as in feeling somewhat better."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cunning"
+    }
    }
   },
   {
@@ -133,6 +531,71 @@
    "clue": {
     "text": "Six proficient gunners turning in a forecast of the English weather?",
     "enumeration": "8"
+   },
+   "solution": "VARIABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a forecast of the English weather",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 31,
+         "note": "one part goes inside another, splitting the letters that hold it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Six",
+         "at": 0,
+         "gives": "VI",
+         "note": "VI is six in Roman numerals"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "turning",
+           "at": 23,
+           "note": "to turn is to face the other way, so the letters are read backwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "gunners",
+           "at": 15,
+           "gives": "RA",
+           "note": "the RA, Royal Artillery, are the British Army's gunners"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "proficient",
+       "at": 4,
+       "gives": "ABLE",
+       "note": "someone proficient is able"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Half a dozen skilled artillerymen hand over their prediction of rain or shine.",
+     "walkthrough": "'turning' makes AR from RA, the Royal Artillery, and 'in' puts it between the V and I of the Roman six; ABLE follows.",
+     "definitionFit": "English weather is famously changeable, so this one word is always a safe prediction."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -146,6 +609,41 @@
    "clue": {
     "text": "Cocaine newly derived from the sea",
     "enumeration": "7"
+   },
+   "solution": "OCEANIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "derived from the sea",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "newly",
+       "at": 8,
+       "note": "done newly means done afresh, so the letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cocaine",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drug has just been found in seawater.",
+     "walkthrough": "'newly' rearranges all seven letters of COCAINE; it seems to belong with 'derived', but that word starts the definition.",
+     "definitionFit": "Describes what comes from or lives in the great bodies of salt water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "newly"
+    }
    }
   },
   {
@@ -159,6 +657,50 @@
    "clue": {
     "text": "Mail distributed to a bloodsucking witch",
     "enumeration": "5"
+   },
+   "solution": "LAMIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bloodsucking witch",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "distributed",
+         "at": 5,
+         "note": "things distributed are spread about, so the letters are scattered into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Mail",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The post is delivered to a vampire sorceress.",
+     "walkthrough": "'distributed' rearranges MAIL to LAMI, and the clue's own A follows.",
+     "definitionFit": "In classical myth she was a female demon said to prey on children and drink their blood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "distributed"
+    }
    }
   },
   {
@@ -172,6 +714,80 @@
    "clue": {
     "text": "Mental anguish of male twins describing a rickety cart?",
     "enumeration": "9"
+   },
+   "solution": "HEARTACHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mental anguish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "describing",
+       "at": 29,
+       "note": "to describe a circle is to draw round it, so one part goes around another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "twins",
+         "at": 23,
+         "note": "twins are a matching pair, so the piece appears two times"
+        }
+       ],
+       "parts": [
+        {
+         "words": "male",
+         "at": 18,
+         "gives": "HE",
+         "note": "a male is a he"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 40
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "rickety",
+           "at": 42,
+           "note": "something rickety is shaky and coming apart, so the letters are unsettled"
+          }
+         ],
+         "parts": [
+          {
+           "words": "cart",
+           "at": 50,
+           "note": "taken as written"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two brothers suffer agonies as they tell of a wobbly old wagon.",
+     "walkthrough": "'describing' means drawing a line around: two HEs ('twins') surround A and RTAC, the anagram of CART from 'rickety'.",
+     "definitionFit": "Deep emotional pain, such as grief or lost love brings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "describing"
+    }
    }
   },
   {
@@ -185,6 +801,34 @@
    "clue": {
     "text": "Sinuous character",
     "enumeration": "3"
+   },
+   "solution": "ESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sinuous character",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sinuous character",
+       "at": 0,
+       "note": "a character can be a letter of the alphabet, here one that curves like a snake"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The character is a letter, not a person: the snaking S, with its name spelt out.",
+     "definitionFit": "The spelt-out name of the letter S, which winds like a snake."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "character"
+    }
    }
   },
   {
@@ -198,6 +842,48 @@
    "clue": {
     "text": "Is too inquisitive about brightly-coloured posies",
     "enumeration": "8"
+   },
+   "solution": "NOSEGAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "posies",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 19,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Is too inquisitive",
+       "at": 0,
+       "gives": "NOSES",
+       "note": "someone who pries or snoops noses"
+      },
+      {
+       "words": "brightly-coloured",
+       "at": 25,
+       "gives": "GAY",
+       "note": "gay, in its older sense, means bright and colourful"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A busybody asks too many questions about some vivid flowers.",
+     "walkthrough": "'about' reads as 'concerning', but it means 'around': NOSES, meaning pries, goes around GAY.",
+     "definitionFit": "Both are small bunches of sweet-smelling flowers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -211,6 +897,36 @@
    "clue": {
     "text": "Dry area provides an old-fashioned Christmas",
     "enumeration": "6"
+   },
+   "solution": "NOWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an old-fashioned Christmas",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "NO WELL",
+     "parts": [
+      {
+       "words": "Dry area",
+       "at": 0,
+       "note": "a place without water lacks any shaft to draw it from; say so in two words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A snowless place offers a traditional Christmas.",
+     "walkthrough": "A dry area has NO WELL; close the gap between the words.",
+     "definitionFit": "An archaic spelling of Noel, as in old carols."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Dry"
+    }
    }
   },
   {
@@ -230,6 +946,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "OPENHOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Liberal party celebration to which everybody is invited",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Liberal party celebration to which everybody is invited",
+       "at": 0,
+       "note": "liberal means generous rather than political, so this is hospitality for all comers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Liberal politicians throw a victory bash and let anyone attend.",
+     "walkthrough": "'Liberal party' looks like the British political party, but the party is a social one and liberal in its welcome.",
+     "definitionFit": "Keeping one means offering generous hospitality to anyone who cares to call."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Liberal"
+    }
    }
   },
   {
@@ -243,6 +988,42 @@
    "clue": {
     "text": "Superhuman sea-lord poisoned by mistake",
     "enumeration": "8"
+   },
+   "solution": "POSEIDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Superhuman sea-lord",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "by mistake",
+       "at": 29,
+       "note": "something done by mistake comes out wrong, so the letters are in the wrong order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "poisoned",
+       "at": 20,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A heroic admiral has accidentally been given a toxic dose.",
+     "walkthrough": "A Sea Lord is a senior officer of Britain's Royal Navy, but this one is a god. 'by mistake' rearranges POISONED.",
+     "definitionFit": "The Greek god who ruled the oceans, so more than human and lord of the waves."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sea-lord"
+    }
    }
   },
   {
@@ -256,6 +1037,29 @@
    "clue": {
     "text": "Catch sight of an agent who can't be trusted",
     "enumeration": "3"
+   },
+   "solution": "SPY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Catch sight of",
+      "at": 0,
+      "meaning": "to notice or glimpse something, as a verb"
+     },
+     {
+      "text": "an agent who can't be trusted",
+      "at": 15,
+      "meaning": "someone who gathers secrets by deceit, as a noun"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue reads as one action, but it splits after 'of' into a verb and a noun.",
+     "definitionFit": "The verb means to notice; the noun is a secret gatherer of intelligence, whose job is deception."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "agent"
+    }
    }
   },
   {
@@ -269,6 +1073,34 @@
    "clue": {
     "text": "More than one language master?",
     "enumeration": "8"
+   },
+   "solution": "POLYGLOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More than one language master",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "More than one language master",
+       "at": 0,
+       "note": "read it as a master of more than one language, not as several teachers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A school employs several teachers of French or German.",
+     "walkthrough": "'More than one' seems to count the masters, but it counts the languages that a single person has mastered.",
+     "definitionFit": "A person fluent in several tongues has mastered more than one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "master"
+    }
    }
   },
   {
@@ -282,6 +1114,48 @@
    "clue": {
     "text": "Go very quietly round the Orient",
     "enumeration": "3"
+   },
+   "solution": "PEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 16,
+       "note": "round means on every side of, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "very quietly",
+       "at": 3,
+       "gives": "PP",
+       "note": "PP, pianissimo, is the musical instruction for very quietly"
+      },
+      {
+       "words": "the Orient",
+       "at": 22,
+       "gives": "E",
+       "note": "the Orient is the East, abbreviated E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Instructions to tour the Far East without making a noise.",
+     "walkthrough": "'Go' looks like an order to travel, but it is a noun meaning energy. 'round' puts the musical PP around E.",
+     "definitionFit": "Someone with plenty of get-up-and-go has energy and vigour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Go"
+    }
    }
   },
   {
@@ -295,6 +1169,71 @@
    "clue": {
     "text": "Starchy food dad is about to turn to",
     "enumeration": "6"
+   },
+   "solution": "POTATO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Starchy food",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "is about",
+         "at": 17,
+         "note": "being about something can mean being around it, so one part surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dad",
+         "at": 13,
+         "gives": "PA",
+         "note": "pa is an informal word for dad"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "turn",
+           "at": 29,
+           "note": "to turn is to face the other way, so the letters are read backwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "to",
+           "at": 26,
+           "gives": "TO",
+           "note": "taken as written"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "to",
+       "at": 34,
+       "gives": "TO",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Father is on the point of resorting to stodge.",
+     "walkthrough": "'is about' means 'is around': PA surrounds OT, the first 'to' reversed by 'turn', and the second 'to' ends it.",
+     "definitionFit": "A tuber that is rich in starch, eaten as a staple vegetable."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -308,6 +1247,41 @@
    "clue": {
     "text": "A doctor on the box? How odd!",
     "enumeration": "3"
+   },
+   "solution": "WHO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A doctor on the box",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "odd",
+       "at": 25,
+       "note": "something odd is strange or irregular, so the letters are out of their usual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "How",
+       "at": 21,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is surprised to see a physician standing on a box.",
+     "walkthrough": "The box is British slang for television, and the doctor is the BBC's time traveller. 'odd' rearranges HOW.",
+     "definitionFit": "The BBC's long-running science-fiction series follows a time-travelling Doctor of this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "box"
+    }
    }
   },
   {
@@ -321,6 +1295,59 @@
    "clue": {
     "text": "A game little girl holding bat incorrectly",
     "enumeration": "7"
+   },
+   "solution": "NETBALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 19,
+       "note": "to hold something is to have it within your grasp, so one part contains another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "little girl",
+       "at": 7,
+       "gives": "NELL",
+       "note": "Little Nell is the child heroine of Dickens's The Old Curiosity Shop"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "incorrectly",
+         "at": 31,
+         "note": "something done incorrectly goes wrong, so the letters are in the wrong order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bat",
+         "at": 27,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plucky young girl grips her cricket bat the wrong way.",
+     "walkthrough": "'game' looks like 'plucky', but it is the definition. 'holding' puts TBA, the anagram of BAT from 'incorrectly', inside NELL, Dickens's Little Nell.",
+     "definitionFit": "A team sport like basketball, played mostly by girls and women in Britain and the Commonwealth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "game"
+    }
    }
   },
   {
@@ -334,6 +1361,48 @@
    "clue": {
     "text": "The tree that throws light on a hooter?",
     "enumeration": "8"
+   },
+   "solution": "HORNBEAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The tree",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 27,
+       "note": "one part is attached to another, so the two are joined together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hooter",
+       "at": 32,
+       "gives": "HORN",
+       "note": "a hooter is a car's horn"
+      },
+      {
+       "words": "that throws light",
+       "at": 9,
+       "gives": "BEAM",
+       "note": "a ray from a lamp or torch is a beam"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tree somehow shines a light on an owl.",
+     "walkthrough": "The hooter suggests an owl or a nose, but it is a car's horn; 'on' fixes BEAM after it.",
+     "definitionFit": "A European hardwood of the birch family, often grown as hedging."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hooter"
+    }
    }
   },
   {
@@ -347,6 +1416,71 @@
    "clue": {
     "text": "University vote for breaking reactionary party",
     "enumeration": "6"
+   },
+   "solution": "OXFORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "University",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "breaking",
+       "at": 20,
+       "note": "to break something is to split it, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "reactionary",
+         "at": 29,
+         "note": "a reactionary wants to go back, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "party",
+         "at": 41,
+         "gives": "DO",
+         "note": "a do is an informal word for a party"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "vote",
+         "at": 11,
+         "gives": "X",
+         "note": "X is the cross marked on a ballot paper"
+        },
+        {
+         "words": "for",
+         "at": 16,
+         "gives": "FOR",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Students at a college vote to break up a right-wing party.",
+     "walkthrough": "'reactionary' turns DO, a social party rather than a political one, to OD; 'breaking' puts X and FOR inside it.",
+     "definitionFit": "The oldest seat of learning in the English-speaking world is an example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "party"
+    }
    }
   },
   {
@@ -360,6 +1494,48 @@
    "clue": {
     "text": "Indian city doctor dividing Dutch currency",
     "enumeration": "6"
+   },
+   "solution": "MADRAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indian city",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "dividing",
+       "at": 19,
+       "note": "to divide something is to come between its parts, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dutch currency",
+       "at": 28,
+       "gives": "MAAS",
+       "note": "currency here is something with a current: the Maas is the Dutch name for the river Meuse"
+      },
+      {
+       "words": "doctor",
+       "at": 12,
+       "gives": "DR"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doctor in India shares out some guilders.",
+     "walkthrough": "The currency is not money but a river, which has a current: the Dutch MAAS. 'dividing' puts DR inside it.",
+     "definitionFit": "The former name of Chennai, on the Bay of Bengal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "currency"
+    }
    }
   },
   {
@@ -379,6 +1555,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SENTRYBOX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A watch-case specifically designed for one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A watch-case specifically designed for one",
+       "at": 0,
+       "note": "the watch is guard duty, and the case is a shelter with room for a single soldier"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bespoke case is made to hold a single timepiece.",
+     "walkthrough": "The watch is kept by a soldier on guard, not worn on the wrist, and 'one' is the person standing inside.",
+     "definitionFit": "A narrow upright shelter in which a lone guard stands on duty."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "watch-case"
+    }
    }
   },
   {
@@ -392,6 +1597,47 @@
    "clue": {
     "text": "A sign he has dropped out of the race",
     "enumeration": "5"
+   },
+   "solution": "TRACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sign",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "has dropped out of",
+       "at": 10,
+       "note": "to drop out is to leave, so some letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the race",
+       "at": 29,
+       "note": "taken as written"
+      },
+      {
+       "words": "he",
+       "at": 7,
+       "gives": "HE",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is evidence that a runner has abandoned the contest.",
+     "walkthrough": "'has dropped out of' takes HE away from THE RACE, whose remaining letters close up.",
+     "definitionFit": "A mark or indication left behind, as in vanishing without one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dropped"
+    }
    }
   },
   {
@@ -405,6 +1651,48 @@
    "clue": {
     "text": "Spherical couch crowned with gold?",
     "enumeration": "5"
+   },
+   "solution": "ORBED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spherical",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "crowned with",
+       "at": 16,
+       "note": "a crown sits on top, so one part goes ahead of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gold",
+       "at": 29,
+       "gives": "OR",
+       "note": "or is the heraldic word for gold"
+      },
+      {
+       "words": "couch",
+       "at": 10,
+       "gives": "BED",
+       "note": "a couch can be a bed, a place to lie"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A round sofa is topped with gilt.",
+     "walkthrough": "'crowned with' puts OR, heraldry's gold, in front of BED.",
+     "definitionFit": "Formed into an orb, which is a globe or ball."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crowned"
+    }
    }
   },
   {
@@ -418,6 +1706,41 @@
    "clue": {
     "text": "A dye I'll sort out in theory .",
     "enumeration": "7"
+   },
+   "solution": "IDEALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in theory",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "sort out",
+       "at": 11,
+       "note": "to sort things out is to arrange them, so the letters get a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A dye I'll",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone promises, at least on paper, to choose a colouring.",
+     "walkthrough": "'sort out' rearranges the seven letters of A DYE I'LL.",
+     "definitionFit": "Both say how things would be under perfect conditions, as opposed to in practice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sort"
+    }
    }
   },
   {
@@ -431,6 +1754,59 @@
    "clue": {
     "text": "Patient wife inordinately glad about pay increment",
     "enumeration": "8"
+   },
+   "solution": "GRISELDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Patient wife",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 31,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "inordinately",
+         "at": 13,
+         "note": "read literally as in a disordered way, so the letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "glad",
+         "at": 26,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "pay increment",
+       "at": 37,
+       "gives": "RISE",
+       "note": "a rise is the British word for an increase in wages (a raise in America)"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A long-suffering spouse is overjoyed at a salary increase.",
+     "walkthrough": "'about' puts GLDA, the anagram of GLAD from 'inordinately', around RISE.",
+     "definitionFit": "In Boccaccio and Chaucer's Clerk's Tale, she is the spouse who meekly endures her husband's cruel tests."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -444,6 +1820,36 @@
    "clue": {
     "text": "What Switzerland doesn't have to throw out of Parliament?",
     "enumeration": "6"
+   },
+   "solution": "UNSEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "throw out of Parliament",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "UN SEAT",
+     "parts": [
+      {
+       "words": "What Switzerland doesn't have",
+       "at": 0,
+       "note": "when this was set, the neutral Swiss had no place in the world body in New York"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Switzerland lacks something it could eject from its legislature.",
+     "walkthrough": "Neutral Switzerland had no UN SEAT when this clue appeared; it joined the United Nations only in 2002.",
+     "definitionFit": "Voters who remove a sitting MP at an election deprive that member of a place in the Commons."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "throw"
+    }
    }
   }
  ]
