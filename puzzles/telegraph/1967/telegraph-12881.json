@@ -15,8 +15,91 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "28 entries, 52 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "GOINGOFF",
+    "sure": 93,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "FIGURESOUT",
+    "sure": 95,
+    "flag": false
+   },
+   "5-across": {
+    "answer": "STOPIT",
+    "sure": 95,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "TEATABLE",
+    "sure": 96,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "TRAPPIST",
+    "sure": 98,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "FASCIA",
+    "sure": 94,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "AVENGERS",
+    "sure": 95,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "HARDUP",
+    "sure": 97,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "USEFULARTS",
+    "sure": 94,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "LOSTCAUSES",
+    "sure": 98,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "TORNUP",
+    "sure": 94,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "FIANCE",
+    "sure": 97,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "EVENTS",
+    "sure": 98,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "OUTERS",
+    "sure": 95,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "KISMET",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -35,6 +118,28 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GOINGOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exploding",
+      "at": 0,
+      "meaning": "what a bomb is doing as it detonates"
+     },
+     {
+      "text": "exit",
+      "at": 10,
+      "meaning": "a departure, such as an actor's from the stage"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A bomb detonates when it goes off, and an actor leaving the stage goes off too."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "exit"
+    }
    }
   },
   {
@@ -48,6 +153,59 @@
    "clue": {
     "text": "Law broken in light-hearted Irish seaport",
     "enumeration": "6"
+   },
+   "solution": "GALWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Irish seaport",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in places one piece within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "light-hearted",
+       "at": 14,
+       "gives": "GAY",
+       "note": "gay in its older sense means merry"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 4,
+         "note": "something broken has its parts out of order, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Law",
+         "at": 0,
+         "note": "these three letters are the ones to rearrange"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone commits an offence in a cheerful Irish harbour town.",
+     "walkthrough": "'light-hearted' seems to describe the port, but the definition is only the last two words. 'broken' makes LWA, which 'in' places inside.",
+     "definitionFit": "A port on Ireland's west coast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "broken"
+    }
    }
   },
   {
@@ -59,8 +217,49 @@
    },
    "length": 6,
    "clue": {
-    "text": "Objects worshipped one thou sand times?",
+    "text": "Objects worshipped one thousand times?",
     "enumeration": "6"
+   },
+   "solution": "IMAGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Objects worshipped",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one",
+       "at": 19,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "thousand",
+       "at": 23,
+       "gives": "M",
+       "note": "M is the Roman numeral for a thousand"
+      },
+      {
+       "words": "times",
+       "at": 32,
+       "gives": "AGES",
+       "note": "long periods of history are ages"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sacred things have been adored on a thousand occasions.",
+     "walkthrough": "'one thousand' reads as a single number but must be split into two Roman numerals.",
+     "definitionFit": "Statues or pictures of gods, such as graven idols, are venerated."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "times"
+    }
    }
   },
   {
@@ -74,6 +273,53 @@
    "clue": {
     "text": "A call having to go out for a foreigner in Mexico",
     "enumeration": "6"
+   },
+   "solution": "GRINGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a foreigner in Mexico",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "having",
+       "at": 7,
+       "note": "having means holding or possessing, which links the two parts of the container"
+      },
+      {
+       "text": "out",
+       "at": 20,
+       "note": "out means on the outside, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to go",
+       "at": 14,
+       "gives": "GO",
+       "note": "go is the verb with its 'to' removed"
+      },
+      {
+       "words": "A call",
+       "at": 0,
+       "gives": "RING",
+       "note": "a telephone call is a ring"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A summons must be issued for someone from abroad in Mexico.",
+     "walkthrough": "'to go out' is read as GO placed on the outside.",
+     "definitionFit": "A Spanish American name, often scornful, for an English-speaking outsider."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -93,6 +339,29 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FIGURESOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Makes a calculation",
+      "at": 0,
+      "meaning": "works a sum to its result"
+     },
+     {
+      "text": "gets the wrong answer",
+      "at": 25,
+      "meaning": "does the sum but ends up in error, since 'out' can mean inaccurate"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second sense takes 'out' as meaning inaccurate, as in 'the total was out by ten', so the sum is done and comes to the wrong result.",
+     "definitionFit": "Solving a sum is working it to a result; read afresh, the calculating is 'out', meaning inaccurate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -112,6 +381,29 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "STOPIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Don't",
+      "at": 0,
+      "meaning": "a plain order to cease"
+     },
+     {
+      "text": "don't take my tooth out",
+      "at": 7,
+      "meaning": "a plea to the dentist for the alternative to extraction, which is a filling"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "To 'stop' a tooth is an older British expression for filling it, so a patient who wants to keep the tooth asks the dentist for that instead.",
+     "definitionFit": "As a command it tells someone to cease; said to a dentist, it asks for the tooth to be filled rather than pulled."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -131,6 +423,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "TEATABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It holds up the afternoon refreshments",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It holds up the afternoon refreshments",
+       "at": 0,
+       "note": "holds up means supports rather than delays: think of the furniture the cups and cakes stand on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is delaying the sandwiches and cakes.",
+     "walkthrough": "'holds up' suggests a delay, but it literally means supports. Tea is the British afternoon snack.",
+     "definitionFit": "The furniture that supports cups, sandwiches and cakes at four o'clock."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "holds"
+    }
    }
   },
   {
@@ -144,6 +465,40 @@
    "clue": {
     "text": "Curiously sporadic characters in the bull-ring",
     "enumeration": "8"
+   },
+   "solution": "PICADORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "characters in the bull-ring",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Curiously",
+       "at": 0,
+       "note": "curiously means in a strange way, so letters are oddly arranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sporadic",
+       "at": 10,
+       "note": "this word supplies all eight letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Figures appear only now and then in the bullfighting arena.",
+     "definitionFit": "Mounted bullfighters who jab the animal with lances."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "characters"
+    }
    }
   },
   {
@@ -157,6 +512,35 @@
    "clue": {
     "text": "He obeys an order without saying a word",
     "enumeration": "8"
+   },
+   "solution": "TRAPPIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He obeys an order without saying a word",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He obeys an order without saying a word",
+       "at": 0,
+       "note": "the order is a religious one, whose members are known for keeping silence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dutiful man does what he is told without complaint.",
+     "walkthrough": "The 'order' is a community of monks, not a command.",
+     "definitionFit": "A monk of a Cistercian branch famous for its rule of silence."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "order"
+    }
    }
   },
   {
@@ -170,6 +554,41 @@
    "clue": {
     "text": "Tendencies in angles, possibly",
     "enumeration": "8"
+   },
+   "solution": "LEANINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tendencies",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 22,
+       "note": "possibly suggests one arrangement among several, so letters may be put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in angles",
+       "at": 11,
+       "note": "these two words supply all eight letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain trends may show up in geometrical angles.",
+     "walkthrough": "'in' looks like a joining word, but its two letters are needed along with ANGLES for 'possibly' to rearrange.",
+     "definitionFit": "A person's inclinations, political or otherwise, are the ways they tend."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "angles"
+    }
    }
   },
   {
@@ -183,6 +602,35 @@
    "clue": {
     "text": "Superior kind of board for shopkeepers?",
     "enumeration": "6"
+   },
+   "solution": "FASCIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Superior kind of board for shopkeepers?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Superior kind of board for shopkeepers",
+       "at": 0,
+       "note": "superior means placed higher up here, so this is the board above the shop window that carries the owner's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shopkeepers enjoy better meals or lodging than other people.",
+     "walkthrough": "'Superior' is about position rather than quality: the board is fixed overhead, above the shop front.",
+     "definitionFit": "The long nameboard over a British shop front has this name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Superior"
+    }
    }
   },
   {
@@ -196,6 +644,35 @@
    "clue": {
     "text": "Even they insist on getting…",
     "enumeration": "8"
+   },
+   "solution": "AVENGERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Even they insist on getting…",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Even they insist on getting",
+       "at": 0,
+       "note": "put the first word last: these people insist on getting even"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Even those people demand to have something.",
+     "walkthrough": "'Even' looks like an adverb, but it belongs after 'getting': to get even is to take revenge.",
+     "definitionFit": "People who take revenge are determined to get even with those who wronged them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Even"
+    }
    }
   },
   {
@@ -215,6 +692,32 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HARDUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "… short of money!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "short of money",
+       "at": 2,
+       "note": "a straight description of someone with little cash to spend"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The dots only carry on the sentence from the clue before; on its own this is a straight definition.",
+     "definitionFit": "An informal phrase for being poor or lacking cash."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -228,6 +731,41 @@
    "clue": {
     "text": "In search of a little subsequent drama?",
     "enumeration": "10"
+   },
+   "solution": "AFTERPIECE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "subsequent drama",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "In search of",
+       "at": 0,
+       "gives": "AFTER",
+       "note": "to be after something is to be looking for it"
+      },
+      {
+       "words": "a little",
+       "at": 13,
+       "gives": "PIECE",
+       "note": "a little of something is a bit or piece of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is hoping for a bit of excitement later on.",
+     "walkthrough": "'a little' also helps the definition, since the drama in question was usually a short one.",
+     "definitionFit": "A short farce or other entertainment staged following the main play."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drama"
+    }
    }
   },
   {
@@ -247,6 +785,32 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "USEFULARTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Skills capable of profitable application",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Skills capable of profitable application",
+       "at": 0,
+       "note": "a straight description: crafts with a practical purpose, as opposed to the fine ones"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no trick wordplay: one word answers 'Skills' and the other 'capable of profitable application'.",
+     "definitionFit": "Crafts such as weaving and metalwork, practised for practical benefit rather than beauty, are traditionally grouped under this phrase."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -266,6 +830,40 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "BLUEBOOK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Government report",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "dismal",
+       "at": 29,
+       "gives": "BLUE",
+       "note": "someone dismal or sad is feeling blue"
+      },
+      {
+       "words": "reading",
+       "at": 36,
+       "gives": "BOOK",
+       "note": "reading matter can be a book"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An official publication is gloomy stuff to get through.",
+     "walkthrough": "British parliamentary reports were traditionally issued in covers of that colour.",
+     "definitionFit": "British official publications issued by Parliament got this name from their covers."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -279,6 +877,57 @@
    "clue": {
     "text": "A broadcast appeal about the finest precaution against fire",
     "enumeration": "8"
+   },
+   "solution": "ASBESTOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "precaution against fire",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 19,
+         "note": "about means around, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "broadcast appeal",
+         "at": 2,
+         "gives": "SOS",
+         "note": "an SOS is a call for help sent out by radio"
+        },
+        {
+         "words": "the finest",
+         "at": 25,
+         "gives": "BEST",
+         "note": "the finest is the best"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A radio message publicises the top way to prevent fires.",
+     "walkthrough": "'about' looks like 'concerning' but means around. 'broadcast' is no anagram signal here: it describes a radio call.",
+     "definitionFit": "A mineral once widely used for fireproofing buildings and clothing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -298,6 +947,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SCOTFREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "escaping all punishment",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Odd",
+       "at": 0,
+       "note": "odd means strange, so letters fall in an unusual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "secret of",
+       "at": 4,
+       "note": "these two words supply all eight letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a strange trick to never being penalised.",
+     "walkthrough": "'of' looks like a joining word, but its letters are needed with SECRET for 'Odd' to rearrange.",
+     "definitionFit": "Getting off without any penalty; the first half is an old word for a tax or payment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Odd"
+    }
    }
   },
   {
@@ -317,6 +1001,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LOSTCAUSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oxford has fought many a battle in vain for them!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Oxford has fought many a battle in vain for them",
+       "at": 0,
+       "note": "Matthew Arnold famously called the university the home of these hopeless campaigns"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The city of Oxford has been defeated in many wars on others' behalf.",
+     "walkthrough": "The poet Matthew Arnold described Oxford as the 'home of' these, and the battles are of ideas rather than armies.",
+     "definitionFit": "Campaigns fought in vain are hopeless ones, and Matthew Arnold made Oxford their proverbial home."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "battle"
+    }
    }
   },
   {
@@ -336,6 +1048,32 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TORNUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pulled to pieces?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pulled to pieces",
+       "at": 0,
+       "note": "take it literally, as of a letter ripped into scraps, rather than as harsh criticism"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase often means harshly criticised; here it is literal, as of a sheet of paper.",
+     "definitionFit": "Paper ripped into scraps has been pulled apart."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -349,6 +1087,36 @@
    "clue": {
     "text": "He's been promised a hand!",
     "enumeration": "6"
+   },
+   "solution": "FIANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's been promised a hand!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He's been promised a hand",
+       "at": 0,
+       "note": "the hand is one given in marriage, not an offer of assistance"
+      }
+     ]
+    },
+    "spelling": "FIANCÉ",
+    "explanation": {
+     "surface": "Someone has been told that help is on the way.",
+     "walkthrough": "The 'hand' is not help but the one a bride gives in marriage.",
+     "definitionFit": "A man engaged to be married has the pledge of his beloved's hand."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hand"
+    }
    }
   },
   {
@@ -362,6 +1130,48 @@
    "clue": {
     "text": "Parts always on board",
     "enumeration": "6"
+   },
+   "solution": "SEVERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Parts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 13,
+       "note": "on is taken with the sense of aboard, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "board",
+       "at": 16,
+       "gives": "SS",
+       "note": "to be on board is to be on a ship, and SS stands for steamship"
+      },
+      {
+       "words": "always",
+       "at": 6,
+       "gives": "EVER",
+       "note": "always means ever, as in 'ever ready'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship carries its spare components all the time.",
+     "walkthrough": "'Parts' looks like a noun but is a verb. 'on board' means inside a ship, the crossword's usual steamship.",
+     "definitionFit": "To part things is to separate or cut them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Parts"
+    }
    }
   },
   {
@@ -373,8 +1183,34 @@
    },
    "length": 6,
    "clue": {
-    "text": "All strange and terrible are welcome, But comforts we despise\" (Antony and Cleopatra)",
+    "text": "\"All strange and terrible ------ are welcome, But comforts we despise\" (Antony and Cleopatra)",
     "enumeration": "6"
+   },
+   "solution": "EVENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"All strange and terrible ------ are welcome, But comforts we despise\" (Antony and Cleopatra)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "All strange and terrible ------ are welcome, But comforts we despise\" (Antony and Cleopatra",
+       "at": 1,
+       "note": "a line of Shakespeare with a word left out, to be supplied from memory or from the sense: happenings"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A fill-in quotation: Cleopatra speaks the line as the dying Antony is brought to her monument.",
+     "definitionFit": "Shakespeare's missing word means happenings, the strange and terrible things Cleopatra would welcome."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -388,6 +1224,51 @@
    "clue": {
     "text": "A quiet little post office situation of a suitable character?",
     "enumeration": "8"
+   },
+   "solution": "APPOSITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of a suitable character",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "quiet",
+       "at": 2,
+       "gives": "P",
+       "note": "P stands for piano, the musical direction for quiet"
+      },
+      {
+       "words": "little post office",
+       "at": 8,
+       "gives": "PO",
+       "note": "little asks for the short form, and PO abbreviates post office"
+      },
+      {
+       "words": "situation",
+       "at": 27,
+       "gives": "SITE",
+       "note": "a situation is a location, or site"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone seeks a peaceful job in a small post office that would suit them.",
+     "walkthrough": "'situation' suggests a job behind the counter, but here it is simply a place.",
+     "definitionFit": "Both describe something fitting or appropriate, like a well-chosen remark."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "situation"
+    }
    }
   },
   {
@@ -401,6 +1282,35 @@
    "clue": {
     "text": "They won't count for so much as the big shots that get bull!",
     "enumeration": "6"
+   },
+   "solution": "OUTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They won't count for so much as the big shots that get bull!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They won't count for so much as the big shots that get bull",
+       "at": 0,
+       "note": "think of target shooting: these score fewer points than shots that hit the bullseye"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ordinary people matter less than the important folk who get flattered with nonsense.",
+     "walkthrough": "The 'shots' are real ones and the 'bull' is the centre of a target; 'count' is about scoring.",
+     "definitionFit": "Shots landing in a target's outside ring score less than bullseyes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shots"
+    }
    }
   },
   {
@@ -420,6 +1330,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DEANINGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Satirical churchman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 20,
+       "note": "from says the thing wanted is made out of these letters, rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Engadine",
+       "at": 25,
+       "note": "this Swiss valley supplies all eight letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman with a mocking wit comes from a Swiss valley.",
+     "walkthrough": "'from' looks like the man's place of origin, but it says his name is made out of ENGADINE. William Ralph Inge was head of St Paul's Cathedral in London.",
+     "definitionFit": "William Ralph Inge of St Paul's Cathedral wrote sharp, pessimistic newspaper articles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "from"
+    }
    }
   },
   {
@@ -433,6 +1378,34 @@
    "clue": {
     "text": "The fate of Mohammed's followers",
     "enumeration": "6"
+   },
+   "solution": "KISMET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The fate of Mohammed's followers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The fate of Mohammed's followers",
+       "at": 0,
+       "note": "not what became of them, but their word for destiny"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "History records what became of the Prophet's disciples.",
+     "walkthrough": "It asks for the word itself: the term for destiny used in Muslim countries, which came into English through Turkish from Arabic.",
+     "definitionFit": "A Turkish word from Arabic for destiny, the will of Allah."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fate"
+    }
    }
   },
   {
@@ -446,6 +1419,47 @@
    "clue": {
     "text": "Unable to cope without servants?",
     "enumeration": "8"
+   },
+   "solution": "HELPLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unable to cope",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 15,
+       "note": "the ending -less means without"
+      }
+     ],
+     "parts": [
+      {
+       "words": "servants",
+       "at": 23,
+       "gives": "HELP",
+       "note": "domestic staff are known as the help"
+      },
+      {
+       "words": "servants",
+       "at": 23,
+       "gives": "LESS",
+       "note": "domestic staff are known as the help"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rich household falls apart once the staff have gone.",
+     "definitionFit": "Someone powerless to manage alone cannot cope."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   }
  ]
