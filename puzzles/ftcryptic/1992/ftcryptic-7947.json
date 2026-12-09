@@ -18,6 +18,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -37,7 +40,31 @@
      }
     ]
    },
-   "solution": "REFUSETIP"
+   "solution": "REFUSETIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Taxi driver certainly won't",
+      "at": 0,
+      "meaning": "a cabbie never says no to extra money on top of the fare"
+     },
+     {
+      "text": "get rid of rubbish here",
+      "at": 28,
+      "meaning": "a dump, the place where household waste is thrown"
+     }
+    ],
+    "explanation": {
+     "surface": "A cabbie is sure not to dump rubbish in this spot.",
+     "walkthrough": "The surface runs straight over the join after \"won't\". The first half is a thing no cabbie would do; the second is a British name for a rubbish dump.",
+     "definitionFit": "Turning down a gratuity is what no cabbie does, and in Britain a dump for household waste goes by the same two words."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "won't"
+    }
+   }
   },
   {
    "number": 1,
@@ -51,7 +78,59 @@
     "text": "Mobile grocer caught missing man",
     "enumeration": "5"
    },
-   "solution": "ROGER"
+   "solution": "ROGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "man",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Mobile",
+       "at": 0,
+       "note": "mobile means able to move about, so the letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "missing",
+         "at": 21,
+         "note": "missing means lacking, so something has to be left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "grocer",
+         "at": 7,
+         "note": "taken as written"
+        },
+        {
+         "words": "caught",
+         "at": 14,
+         "gives": "C",
+         "note": "C is the cricket scorebook abbreviation for caught"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A travelling shopkeeper nabs a man who had disappeared.",
+     "walkthrough": "'missing' takes C out of GROCER, leaving GROER, which 'Mobile' rearranges. \"Missing man\" reads as a phrase but splits.",
+     "definitionFit": "A male first name, so any such fellow is an example of the clue's general word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "caught"
+    }
+   }
   },
   {
    "number": 2,
@@ -65,7 +144,47 @@
     "text": "Copy a hundred families travelling around",
     "enumeration": "9"
    },
-   "solution": "FACSIMILE"
+   "solution": "FACSIMILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Copy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "travelling around",
+       "at": 24,
+       "note": "things that travel around move from place to place, so the letters do too"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a hundred",
+       "at": 5,
+       "gives": "C",
+       "note": "C is the Roman numeral for 100"
+      },
+      {
+       "words": "families",
+       "at": 15,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to imitate a hundred households on tour.",
+     "walkthrough": "\"a hundred\" together is the single letter C; the \"a\" adds nothing. 'travelling around' rearranges CFAMILIES.",
+     "definitionFit": "An exact reproduction of a document, as in the machine name shortened to fax."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Copy"
+    }
+   }
   },
   {
    "number": 3,
@@ -79,7 +198,59 @@
     "text": "Push inside vessel with own tool",
     "enumeration": "10"
    },
-   "solution": "SPOKESHAVE"
+   "solution": "SPOKESHAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tool",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "inside",
+         "at": 5,
+         "note": "inside says one piece sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "vessel",
+         "at": 12,
+         "gives": "SS",
+         "note": "SS, short for steamship, is put before a ship's name"
+        },
+        {
+         "words": "Push",
+         "at": 0,
+         "gives": "POKE",
+         "note": "to poke is to push or prod with something"
+        }
+       ]
+      },
+      {
+       "words": "own",
+       "at": 24,
+       "gives": "HAVE",
+       "note": "to own something is to have it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to force their way into a ship, bringing their own equipment.",
+     "walkthrough": "\"own tool\" reads as one phrase, but \"own\" is a verb and only \"tool\" defines. 'inside' is the container signal.",
+     "definitionFit": "A two-handled plane used by woodworkers to smooth curved surfaces, originally wheel parts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "own"
+    }
+   }
   },
   {
    "number": 4,
@@ -93,7 +264,67 @@
     "text": "Three pointlessly silly sad yarns",
     "enumeration": "7"
    },
-   "solution": "THREADS"
+   "solution": "THREADS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "yarns",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "pointlessly",
+         "at": 6,
+         "note": "read as 'without a point': a compass point is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Three",
+         "at": 0,
+         "note": "taken as written"
+        },
+        {
+         "gives": "E",
+         "note": "E is east, a point of the compass"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "silly",
+         "at": 18,
+         "note": "silly means foolish or muddled, so the letters get mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sad",
+         "at": 24,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Three tales are gloomy, daft and have no purpose.",
+     "walkthrough": "'pointlessly' takes a compass point, E for east, off THREE, and 'silly' turns SAD into ADS.",
+     "definitionFit": "Strands of spun fibre used for sewing or weaving, rather than the tales the surface suggests."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "yarns"
+    }
+   }
   },
   {
    "number": 5,
@@ -107,7 +338,40 @@
     "text": "Bill has name for back door",
     "enumeration": "7"
    },
-   "solution": "POSTERN"
+   "solution": "POSTERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "back door",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bill",
+       "at": 0,
+       "gives": "POSTER",
+       "note": "a bill is a printed notice stuck on a wall"
+      },
+      {
+       "words": "name",
+       "at": 9,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Bill has his own term for the rear entrance.",
+     "walkthrough": "The capital makes \"Bill\" look like a man; it is the kind in \"stick no bills\".",
+     "definitionFit": "A rear or side entrance, especially the small private gate of a castle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bill"
+    }
+   }
   },
   {
    "number": 6,
@@ -121,7 +385,47 @@
     "text": "So takes to a disciple of Zeno",
     "enumeration": "5"
    },
-   "solution": "STOIC"
+   "solution": "STOIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a disciple of Zeno",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 3,
+       "note": "takes means accepts or takes in, so one piece holds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "So",
+       "at": 0,
+       "gives": "SIC",
+       "note": "sic is Latin for 'so' or 'thus'"
+      },
+      {
+       "words": "to",
+       "at": 9,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone therefore grows fond of a philosopher's follower.",
+     "walkthrough": "\"takes to\" reads as 'grows fond of', but it splits: 'takes' is the container signal. \"So\" is in Latin, as editors use it in brackets.",
+     "definitionFit": "Zeno of Citium founded the ancient Greek school that taught calm endurance, so his follower belonged to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "takes"
+    }
+   }
   },
   {
    "number": 6,
@@ -135,7 +439,53 @@
     "text": "Selling by turning up like the French",
     "enumeration": "4"
    },
-   "solution": "SALE"
+   "solution": "SALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Selling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning up",
+         "at": 11,
+         "note": "in a down clue, turning up means being read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "like",
+         "at": 22,
+         "gives": "AS",
+         "note": "as can stand for like in a comparison"
+        }
+       ]
+      },
+      {
+       "words": "the French",
+       "at": 27,
+       "gives": "LE",
+       "note": "le is a French word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Getting business done by arriving in the manner of French people.",
+     "walkthrough": "'turning up' reverses AS to SA. \"the French\" means the French word for 'the'.",
+     "definitionFit": "The noun for the act of exchanging goods for money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 7,
@@ -149,7 +499,48 @@
     "text": "Starts entering very big enclosure",
     "enumeration": "5"
    },
-   "solution": "OPENS"
+   "solution": "OPENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Starts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "entering",
+       "at": 7,
+       "note": "entering means going in, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "very big",
+       "at": 16,
+       "gives": "OS",
+       "note": "OS, short for outsize, is a label for very large clothes"
+      },
+      {
+       "words": "enclosure",
+       "at": 25,
+       "gives": "PEN",
+       "note": "a pen is an enclosure for animals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone begins to go into an enormous paddock.",
+     "walkthrough": "\"very big\" seems to describe the enclosure, but it is a clothing label, and 'entering' is the container signal.",
+     "definitionFit": "A show or a meeting that does this begins."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "entering"
+    }
+   }
   },
   {
    "number": 8,
@@ -163,7 +554,41 @@
     "text": "Cry of cat running at a curlew",
     "enumeration": "9"
    },
-   "solution": "CATERWAUL"
+   "solution": "CATERWAUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cry of cat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "running",
+       "at": 11,
+       "note": "running means moving freely, so the letters move about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "at a curlew",
+       "at": 19,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cat yowls as it charges at a wading bird.",
+     "walkthrough": "The running animal seems to be the cat, but the definition ends there; 'running' rearranges AT A CURLEW.",
+     "definitionFit": "The long shrill wail a tom makes at night."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "running"
+    }
+   }
   },
   {
    "number": 9,
@@ -177,7 +602,66 @@
     "text": "Run round deck having lost dead lizard",
     "enumeration": "5"
    },
-   "solution": "GECKO"
+   "solution": "GECKO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lizard",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 4,
+       "note": "round means surrounding, so one piece goes about another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Run",
+       "at": 0,
+       "gives": "GO",
+       "note": "to run, of a machine, is to go"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "having lost",
+         "at": 15,
+         "note": "having lost means something is no longer there, so it is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "deck",
+         "at": 10,
+         "note": "taken as written"
+        },
+        {
+         "words": "dead",
+         "at": 27,
+         "gives": "D",
+         "note": "D is the abbreviation for dead or died"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A frantic sailor dashes about the ship after mislaying a dead reptile.",
+     "walkthrough": "\"dead lizard\" splits: 'having lost' drops only the D for dead, and 'round' is the container signal.",
+     "definitionFit": "A small wall-climbing reptile of warm countries."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "dead"
+    }
+   }
   },
   {
    "number": 10,
@@ -191,7 +675,41 @@
     "text": "Neil tries making elastic",
     "enumeration": "9"
    },
-   "solution": "RESILIENT"
+   "solution": "RESILIENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "elastic",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "making",
+       "at": 11,
+       "note": "making means building something new out of the materials supplied"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Neil tries",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Neil has a go at manufacturing stretchy material.",
+     "walkthrough": "\"elastic\" looks like a noun, the stretchy band, but is an adjective. 'making' is the anagram signal.",
+     "definitionFit": "Both adjectives describe something that springs back to shape after being stretched or bent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "elastic"
+    }
+   }
   },
   {
    "number": 11,
@@ -205,7 +723,66 @@
     "text": "Scolded after note during ceremony's repeated",
     "enumeration": "10"
    },
-   "solution": "REITERATED"
+   "solution": "REITERATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "repeated",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 8,
+       "note": "after says which piece comes later in the order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "during",
+         "at": 19,
+         "note": "during means in the course of, so one piece falls within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ceremony",
+         "at": 26,
+         "gives": "RITE",
+         "note": "a rite is a solemn ceremony"
+        },
+        {
+         "words": "note",
+         "at": 14,
+         "gives": "E",
+         "note": "E is a note of the musical scale"
+        }
+       ]
+      },
+      {
+       "words": "Scolded",
+       "at": 0,
+       "gives": "RATED",
+       "note": "to rate someone is an old word for scolding them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told off yet again for what followed a note passed at a ceremony.",
+     "walkthrough": "'during' is the container signal and 'after' fixes the order. The old verb for scolding survives in \"berate\".",
+     "definitionFit": "Said once more, perhaps for emphasis."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 12,
@@ -219,7 +796,40 @@
     "text": "Drug addict got exercise right",
     "enumeration": "4"
    },
-   "solution": "USER"
+   "solution": "USER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drug addict",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "exercise",
+       "at": 16,
+       "gives": "USE",
+       "note": "to exercise a power or right is to use it"
+      },
+      {
+       "words": "right",
+       "at": 25,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hooked on drugs finally managed to work out properly.",
+     "walkthrough": "\"exercise\" looks like physical training but has the sense of employing something, as in exercising caution.",
+     "definitionFit": "Slang for a person who regularly takes narcotics."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "exercise"
+    }
+   }
   },
   {
    "number": 13,
@@ -239,7 +849,58 @@
      }
     ]
    },
-   "solution": "SALADCREAM"
+   "solution": "SALADCREAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dressing",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Laugh",
+       "at": 0,
+       "gives": "SCREAM",
+       "note": "a very funny person or thing can be called a scream or a laugh"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 12,
+         "note": "taken as written"
+        },
+        {
+         "words": "boy",
+         "at": 14,
+         "gives": "LAD",
+         "note": "a lad is a boy"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to giggle at a youngster putting on his clothes.",
+     "walkthrough": "The boy is not putting clothes on: this is a bottled British condiment like a thin, tangy mayonnaise. 'about' is the container signal.",
+     "definitionFit": "A creamy bottled sauce the British pour over lettuce and tomato."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dressing"
+    }
+   }
   },
   {
    "number": 14,
@@ -253,7 +914,48 @@
     "text": "Gets off when outside fair",
     "enumeration": "7"
    },
-   "solution": "ALIGHTS"
+   "solution": "ALIGHTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gets off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 14,
+       "note": "outside says one piece stands around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "when",
+       "at": 9,
+       "gives": "AS",
+       "note": "as can mean when, at the moment that"
+      },
+      {
+       "words": "fair",
+       "at": 22,
+       "gives": "LIGHT",
+       "note": "fair hair or skin is light in colour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A passenger leaves the bus on reaching the funfair.",
+     "walkthrough": "\"fair\" reads as a funfair but describes a colour; 'outside' is the container signal.",
+     "definitionFit": "Steps down from a bus or train."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fair"
+    }
+   }
   },
   {
    "number": 14,
@@ -267,7 +969,53 @@
     "text": "Go with accountant backing firm",
     "enumeration": "9"
    },
-   "solution": "ACCOMPANY"
+   "solution": "ACCOMPANY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go with",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backing",
+         "at": 19,
+         "note": "backing means going backwards, so it is read the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "accountant",
+         "at": 8,
+         "gives": "CA",
+         "note": "CA stands for chartered accountant, a British qualification"
+        }
+       ]
+      },
+      {
+       "words": "firm",
+       "at": 27,
+       "gives": "COMPANY",
+       "note": "a firm is a business"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is advised to choose the accountant who supports the business.",
+     "walkthrough": "'backing' looks like financial support, but it turns the accountant's initials round to AC.",
+     "definitionFit": "To travel alongside someone as an escort or companion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "backing"
+    }
+   }
   },
   {
    "number": 15,
@@ -281,7 +1029,59 @@
     "text": "Falls for artist after returning again",
     "enumeration": "7"
    },
-   "solution": "NIAGARA"
+   "solution": "NIAGARA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Falls",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 17,
+       "note": "after says which piece comes later in the order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returning",
+         "at": 23,
+         "note": "returning means coming back, so it is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "again",
+         "at": 33,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "artist",
+       "at": 10,
+       "gives": "RA",
+       "note": "an RA is a Royal Academician, a member of Britain's Royal Academy of Arts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone comes back once more and then becomes smitten with a painter.",
+     "walkthrough": "\"Falls for\" reads as becoming smitten, but \"Falls\" is a noun. 'returning' makes NIAGA, and 'after' fixes the order.",
+     "definitionFit": "The great waterfalls on the border of Canada and the United States."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Falls"
+    }
+   }
   },
   {
    "number": 16,
@@ -295,7 +1095,53 @@
     "text": "After a party limit making love",
     "enumeration": "9"
    },
-   "solution": "ADORATION"
+   "solution": "ADORATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "love",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "After says which pieces come earlier in the order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 6,
+       "note": "taken as written"
+      },
+      {
+       "words": "party",
+       "at": 8,
+       "gives": "DO",
+       "note": "a do is a British word for a party"
+      },
+      {
+       "words": "limit",
+       "at": 14,
+       "gives": "RATION",
+       "note": "to ration something is to limit how much people get"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is warned to cut down on sex when the party is over.",
+     "walkthrough": "\"making love\" splits: \"making\" just joins and \"love\" is the definition. 'After' fixes the order.",
+     "definitionFit": "Deep devotion, or worship of someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "making"
+    }
+   }
   },
   {
    "number": 17,
@@ -309,7 +1155,47 @@
     "text": "Bright coating on a chopper",
     "enumeration": "7"
    },
-   "solution": "CLEAVER"
+   "solution": "CLEAVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "chopper",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "coating on",
+       "at": 7,
+       "note": "a coating on something covers it, so one piece wraps another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bright",
+       "at": 0,
+       "gives": "CLEVER",
+       "note": "a bright child is a clever one"
+      },
+      {
+       "words": "a",
+       "at": 18,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A helicopter has been painted in a vivid colour.",
+     "walkthrough": "The chopper is not a helicopter. 'coating on' wraps CLEVER round A.",
+     "definitionFit": "The heavy broad-bladed knife a butcher hacks through bones with."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "chopper"
+    }
+   }
   },
   {
    "number": 18,
@@ -323,7 +1209,70 @@
     "text": "Managed to get officer on tour to forget spite",
     "enumeration": "7"
    },
-   "solution": "RANCOUR"
+   "solution": "RANCOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "spite",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 23,
+       "note": "in a down clue, on says one piece sits above another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Managed",
+       "at": 0,
+       "gives": "RAN",
+       "note": "someone who managed a business ran it"
+      },
+      {
+       "words": "officer",
+       "at": 15,
+       "gives": "CO",
+       "note": "a CO is a commanding officer"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "forget",
+         "at": 34,
+         "note": "to forget something is to leave it behind, so letters are dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tour",
+         "at": 26,
+         "note": "taken as written"
+        },
+        {
+         "words": "to",
+         "at": 31,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody persuaded a bitter soldier on a tour of duty to let go of a grudge.",
+     "walkthrough": "'forget' drops TO from TOUR, leaving UR, and 'on' sets CO above it.",
+     "definitionFit": "Both are nouns for lasting bitterness or ill will."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Managed"
+    }
+   }
   },
   {
    "number": 19,
@@ -337,7 +1286,47 @@
     "text": "Pheasant takes seed to fellow bird",
     "enumeration": "7"
    },
-   "solution": "PEAFOWL"
+   "solution": "PEAFOWL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pheasant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "seed",
+       "at": 15,
+       "gives": "PEA",
+       "note": "a pea is the edible seed from a pod"
+      },
+      {
+       "words": "fellow",
+       "at": 23,
+       "gives": "F",
+       "note": "F is the abbreviation for fellow, as of a learned society"
+      },
+      {
+       "words": "bird",
+       "at": 30,
+       "gives": "OWL",
+       "note": "an owl is a night-hunting bird"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A kindly game bird carries food to a feathered friend.",
+     "walkthrough": "\"fellow bird\" reads as one companion, but the two words give separate pieces.",
+     "definitionFit": "The peacock and its mate belong to the same bird family as the game bird named."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fellow"
+    }
+   }
   },
   {
    "number": 19,
@@ -351,7 +1340,41 @@
     "text": "Excuses journalist as satisfied",
     "enumeration": "7"
    },
-   "solution": "PLEASED"
+   "solution": "PLEASED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "satisfied",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Excuses",
+       "at": 0,
+       "gives": "PLEAS",
+       "note": "pleas can be excuses, as in a plea of illness"
+      },
+      {
+       "words": "journalist",
+       "at": 8,
+       "gives": "ED",
+       "note": "an ed is an editor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone lets a reporter off, being content.",
+     "walkthrough": "\"Excuses\" looks like a verb but is a plural noun.",
+     "definitionFit": "Both describe somebody happy with how things turned out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Excuses"
+    }
+   }
   },
   {
    "number": 20,
@@ -365,7 +1388,48 @@
     "text": "Elizabeth removed employer's pig-food",
     "enumeration": "4"
    },
-   "solution": "MAST"
+   "solution": "MAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pig-food",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "removed",
+       "at": 10,
+       "note": "removed means taken away, so letters are cut out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "employer",
+       "at": 18,
+       "gives": "MASTER",
+       "note": "a servant's employer is his master"
+      },
+      {
+       "words": "Elizabeth",
+       "at": 0,
+       "gives": "ER",
+       "note": "ER is Elizabeth Regina, the late Queen's royal cipher"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farm worker called Elizabeth took away her boss's swill.",
+     "walkthrough": "'removed' takes ER, Queen Elizabeth's cipher, off MASTER.",
+     "definitionFit": "Fallen acorns and beechnuts, on which swine were fattened in the woods."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "removed"
+    }
+   }
   },
   {
    "number": 21,
@@ -379,7 +1443,70 @@
     "text": "Wrap up a great deal before Easter starts",
     "enumeration": "5"
    },
-   "solution": "STOLE"
+   "solution": "STOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wrap",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 21,
+       "note": "before says which piece comes earlier in the order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 5,
+         "note": "in a down clue, up means read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a great deal",
+         "at": 8,
+         "gives": "LOTS",
+         "note": "lots means a great deal"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "starts",
+         "at": 35,
+         "note": "where a word starts is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Easter",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone must pack lots of things, perhaps eggs, before the holiday.",
+     "walkthrough": "\"Wrap up\" splits: 'up' makes STOL, 'before' fixes the order, and 'starts' takes only the first letter of Easter.",
+     "definitionFit": "A long scarf or shawl worn round the shoulders."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wrap"
+    }
+   }
   },
   {
    "number": 22,
@@ -393,7 +1520,31 @@
     "text": "Paints where pegs are found?",
     "enumeration": "10"
    },
-   "solution": "UNDERCOATS"
+   "solution": "UNDERCOATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Paints",
+      "at": 0,
+      "meaning": "layers applied first, beneath the finishing one"
+     },
+     {
+      "text": "where pegs are found",
+      "at": 7,
+      "meaning": "hooks in a hallway are hidden by the outdoor garments hanging over them"
+     }
+    ],
+    "explanation": {
+     "surface": "An artist depicts the place where pegs are kept.",
+     "walkthrough": "\"Paints\" looks like a verb but is a plural noun. The second half is read as two words: where a hallway peg is once clothes hang on it.",
+     "definitionFit": "Base layers applied before the gloss; and, split in two, the position of hallway hooks beneath hung jackets."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Paints"
+    }
+   }
   },
   {
    "number": 23,
@@ -407,7 +1558,43 @@
     "text": "Appears to provide sound joints",
     "enumeration": "5"
    },
-   "solution": "SEEMS"
+   "solution": "SEEMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Appears",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SEEMS",
+     "indicators": [
+      {
+       "text": "sound",
+       "at": 19,
+       "note": "sound tells you to go by what is heard rather than the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "joints",
+       "at": 25,
+       "gives": "SEAMS",
+       "note": "seams are the joins where two edges meet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A carpenter looks as though they make solid joints.",
+     "walkthrough": "'sound' reads as solid and reliable, but it signals a homophone: SEAMS, the joints in cloth or welded metal.",
+     "definitionFit": "Both verbs mean gives the impression of being so."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 24,
@@ -421,7 +1608,48 @@
     "text": "One not noticed when rushed",
     "enumeration": "4"
    },
-   "solution": "SPED"
+   "solution": "SPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rushed",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not",
+       "at": 4,
+       "note": "not denies something its place, so it is left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "noticed",
+       "at": 8,
+       "gives": "SPIED",
+       "note": "spied means caught sight of"
+      },
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody gets overlooked when everyone is in a hurry.",
+     "walkthrough": "\"One not noticed\" reads as an overlooked person; instead 'not' drops the I (one) from SPIED.",
+     "definitionFit": "Past tenses for going very fast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "One"
+    }
+   }
   },
   {
    "number": 25,
@@ -435,7 +1663,64 @@
     "text": "Shapeless old lady rejected change in our shop",
     "enumeration": "9"
    },
-   "solution": "AMORPHOUS"
+   "solution": "AMORPHOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shapeless",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rejected",
+         "at": 19,
+         "note": "rejected means thrown back, so it is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "old lady",
+         "at": 10,
+         "gives": "MA",
+         "note": "old lady is slang for one's mother, or ma"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "change in",
+         "at": 28,
+         "note": "a change in something alters it, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "our shop",
+         "at": 38,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dumpy elderly customer turned down the coins at our store.",
+     "walkthrough": "The change is not coins: 'change in' makes ORPHOUS, and 'rejected' turns the mother round.",
+     "definitionFit": "From the Greek for 'without form'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
+   }
   },
   {
    "number": 26,
@@ -449,7 +1734,41 @@
     "text": "Some novel items will be chosen",
     "enumeration": "5"
    },
-   "solution": "ELITE"
+   "solution": "ELITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "will be chosen",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "Some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "novel items",
+       "at": 5,
+       "gives": "ELITE",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A few of the new and unusual objects are going to be selected.",
+     "definitionFit": "The select few picked out as best; the word comes from the French for 'selected'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Some"
+    }
+   }
   },
   {
    "number": 27,
@@ -463,7 +1782,65 @@
     "text": "Give up suggesting why eccentric lied",
     "enumeration": "5"
    },
-   "solution": "YIELD"
+   "solution": "YIELD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "Y",
+       "indicators": [
+        {
+         "text": "suggesting",
+         "at": 8,
+         "note": "suggesting means calling to mind, here by having the same sound"
+        }
+       ],
+       "parts": [
+        {
+         "words": "why",
+         "at": 19,
+         "gives": "WHY",
+         "note": "taken as written, the word to be said"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "eccentric",
+         "at": 23,
+         "note": "eccentric means odd or off-centre, so the letters go out of their usual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lied",
+         "at": 33,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to stop guessing at an oddball's reasons for telling untruths.",
+     "walkthrough": "'suggesting' says WHY sounds like the letter Y, and 'eccentric' rearranges LIED to IELD.",
+     "definitionFit": "To surrender or concede."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "eccentric"
+    }
+   }
   },
   {
    "number": 28,
@@ -477,7 +1854,41 @@
     "text": "Tim's under orders to provide elements",
     "enumeration": "9"
    },
-   "solution": "RUDIMENTS"
+   "solution": "RUDIMENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "elements",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "orders",
+       "at": 12,
+       "note": "to order things is to arrange them, so the letters get a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tim's under",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Tim has been commanded to supply the components.",
+     "walkthrough": "\"under orders\" reads as one phrase, but UNDER joins TIM'S as the letters that 'orders' rearranges.",
+     "definitionFit": "The first basic principles of a subject, as in Euclid's famous textbook."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "orders"
+    }
+   }
   }
  ]
 }
