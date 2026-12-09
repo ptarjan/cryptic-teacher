@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "31 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "31 entries, 68 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "2-down": "ITERATED",
    "3-down": "CATARACT",
@@ -51,6 +51,9 @@
    "30-across": "WESTERN"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -74,10 +77,34 @@
      }
     ]
    },
+   "solution": "PIECEDE",
    "group": [
     "1-across",
     "10-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bit of underground work, it seems",
+      "at": 0,
+      "meaning": "the underground is the secret wartime movement in occupied France, and this would be one item of its work"
+     },
+     {
+      "text": "the main thing",
+      "at": 40,
+      "meaning": "the chief item or showpiece, in a phrase borrowed from French"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Underground' suggests mining or the London Tube; it is the French wartime movement against the occupation. 'It seems' admits the phrase only looks as if it meant that.",
+     "definitionFit": "The French phrase names the showpiece of a meal or collection; taken literally it suggests one job done by wartime partisans."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "underground"
+    }
+   }
   },
   {
    "number": 2,
@@ -91,7 +118,11 @@
     "text": "Tried tea, repeatedly",
     "enumeration": "8"
    },
-   "solution": "ITERATED"
+   "solution": "ITERATED",
+   "annotationWithheld": {
+    "why": "'Tried tea, repeatedly': an anagram of TRIED TEA, but 'repeatedly' is the only other word and would have to be both the definition and the anagram indicator",
+    "clue": "Tried tea, repeatedly"
+   }
   },
   {
    "number": 3,
@@ -105,7 +136,32 @@
     "text": "\"The wild leaps in glory \" (Tennyson)",
     "enumeration": "8"
    },
-   "solution": "CATARACT"
+   "solution": "CATARACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"The wild leaps in glory \" (Tennyson)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The wild leaps in glory \" (Tennyson)",
+       "at": 1,
+       "note": "a line of verse with one word left out after 'wild': name the thing in the landscape that leaps"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line is from 'The splendour falls on castle walls', a song in Tennyson's poem The Princess; supply the noun missing after 'wild'.",
+     "definitionFit": "Tennyson's missing noun is a great waterfall, which plunges and leaps down the rocks."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -119,7 +175,49 @@
     "text": "He obviously has the essentials of medicine",
     "enumeration": "8"
    },
-   "solution": "DRUGGIST"
+   "solution": "DRUGGIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He obviously has the essentials of medicine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 32,
+       "note": "the first-named part belongs to what follows, so it is placed after it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "medicine",
+       "at": 35,
+       "gives": "DRUG",
+       "note": "a medicine is a drug"
+      },
+      {
+       "words": "the essentials",
+       "at": 17,
+       "gives": "GIST",
+       "note": "the gist of a matter is its essentials"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A man is said to have a firm grasp of basic medical knowledge.",
+     "walkthrough": "'Of' hangs one part on the other: the gist of a drug. The whole clue also describes the man who stocks such things.",
+     "definitionFit": "A pharmacist keeps and sells the basic remedies people need."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "essentials"
+    }
+   }
   },
   {
    "number": 5,
@@ -133,7 +231,36 @@
     "text": "It's in the 12 I enjoy",
     "enumeration": "5"
    },
-   "solution": "EERIE"
+   "solution": "EERIE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "It's in",
+       "at": 0,
+       "note": "says the word wanted lies inside what comes next, as a run of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the 12 I enjoy",
+       "at": 8,
+       "gives": "THEGINGERBEERIENJOY",
+       "note": "replace the number with the answer to 12 across before reading the letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone says that a quality is found in a thing they like.",
+     "walkthrough": "'It's in' points inside the phrase once 12 is replaced by that answer. Nothing in the clue defines the word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "12"
+    }
+   }
   },
   {
    "number": 6,
@@ -153,7 +280,34 @@
      }
     ]
    },
-   "solution": "SINGLEMEN"
+   "solution": "SINGLEMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bats who just break their duck?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bats who just break their duck",
+       "at": 0,
+       "note": "in cricket, bats are batters, and a duck is a score of nought; to just break it is to score one run and no more"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is cricket: a batter's 'duck' is a score of nought, and one run is enough to break it. Neither animal is involved.",
+     "definitionFit": "A batter with only one run has made a single; the phrase ordinarily means bachelors."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bats"
+    }
+   }
   },
   {
    "number": 7,
@@ -167,7 +321,34 @@
     "text": "Unyielding",
     "enumeration": "7"
    },
-   "solution": "STERILE"
+   "solution": "STERILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unyielding",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Unyielding",
+       "at": 0,
+       "note": "not stubborn, but giving no yield: producing no crop or offspring"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Unyielding' looks like stubborn; take yield as produce.",
+     "definitionFit": "Barren land or stock gives no yield."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Unyielding"
+    }
+   }
   },
   {
    "number": 8,
@@ -181,7 +362,40 @@
     "text": "Dean and cartoonist as a poet",
     "enumeration": "7"
    },
-   "solution": "INGELOW"
+   "solution": "INGELOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a poet",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Dean",
+       "at": 0,
+       "gives": "INGE",
+       "note": "William Inge was Dean of St Paul's Cathedral, the 'Gloomy Dean'"
+      },
+      {
+       "words": "cartoonist",
+       "at": 9,
+       "gives": "LOW",
+       "note": "David Low was a famous newspaper cartoonist of the 1930s and 1940s"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A churchman and an artist together try their hand at verse.",
+     "walkthrough": "Both names were household words in 1940s Britain: the Gloomy Dean of St Paul's, and the newspaper cartoonist who drew Colonel Blimp.",
+     "definitionFit": "Jean Ingelow was a Victorian writer of verse, popular in her day."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -195,7 +409,29 @@
     "text": "Demeanour in arms",
     "enumeration": "7"
    },
-   "solution": "BEARING"
+   "solution": "BEARING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Demeanour",
+      "at": 0,
+      "meaning": "the way a person carries themselves"
+     },
+     {
+      "text": "in arms",
+      "at": 10,
+      "meaning": "something found in a coat of arms: a heraldic device"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'In arms' suggests soldiers or babies; these arms are heraldic.",
+     "definitionFit": "Your manner or carriage is one sense; a charge shown on a heraldic shield is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "arms"
+    }
+   }
   },
   {
    "number": 10,
@@ -222,7 +458,34 @@
     "text": "Classic horseman",
     "enumeration": "7"
    },
-   "solution": "CENTAUR"
+   "solution": "CENTAUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Classic horseman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Classic horseman",
+       "at": 0,
+       "note": "not a jockey in a famous race: a figure of classical myth, horse and man at once"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Classic' suggests the great English horse races, such as the Derby; it means from classical Greece.",
+     "definitionFit": "The creature of Greek myth is literally half horse, half man."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "horseman"
+    }
+   }
   },
   {
    "number": 12,
@@ -242,7 +505,35 @@
      }
     ]
    },
-   "solution": "GINGERBEER"
+   "solution": "GINGERBEER",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Give an urge to",
+       "at": 0,
+       "gives": "GINGER",
+       "note": "to ginger someone, or ginger them up, is to spur them on"
+      },
+      {
+       "words": "drink",
+       "at": 16,
+       "gives": "BEER",
+       "note": "beer is an alcoholic drink"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something makes a person want to have a drink.",
+     "walkthrough": "'Urge to drink' reads as one idea, but the break comes after 'to'. No words are set apart as a definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "urge"
+    }
+   }
   },
   {
    "number": 13,
@@ -256,7 +547,34 @@
     "text": "Not the theatre fire-curtain",
     "enumeration": "7"
    },
-   "solution": "BARRAGE"
+   "solution": "BARRAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the theatre fire-curtain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the theatre fire-curtain",
+       "at": 0,
+       "note": "a curtain made of fire, not one that stops it: the fire is from guns"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A theatre's fire-curtain keeps flames from the audience; this curtain is of gunfire.",
+     "definitionFit": "An artillery bombardment lays down a curtain of shellfire."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fire-curtain"
+    }
+   }
   },
   {
    "number": 14,
@@ -276,7 +594,34 @@
      }
     ]
    },
-   "solution": "WELLBORN"
+   "solution": "WELLBORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Truth is, of course, in origin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Truth is, of course, in origin",
+       "at": 0,
+       "note": "an old proverb says where truth lies: deep at the bottom of a water source. Think of something coming from there"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The proverb says truth lies at the bottom of a well, so that is where truth has its birth; the phrase normally means from a good family.",
+     "definitionFit": "By the proverb truth comes out of a well, while someone of good family has noble birth."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "origin"
+    }
+   }
   },
   {
    "number": 15,
@@ -296,7 +641,40 @@
      }
     ]
    },
-   "solution": "NETCOST"
+   "solution": "NETCOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a clear figure",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "make",
+       "at": 9,
+       "note": "to make something is to form it anew from the materials given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Scent to",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A perfume is meant to bring out somebody's outline.",
+     "walkthrough": "'To' is part of the letters that 'make' reworks: SCENT TO.",
+     "definitionFit": "Clear, as in clear profit, means after all deductions, and the figure is a sum of money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "figure"
+    }
+   }
   },
   {
    "number": 16,
@@ -310,7 +688,34 @@
     "text": "A device for one who is close with his money?",
     "enumeration": "9"
    },
-   "solution": "TINOPENER"
+   "solution": "TINOPENER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A device for one who is close with his money?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A device for one who is close with his money",
+       "at": 0,
+       "note": "a miser keeps money shut up tight; take an old slang word for money and think of a kitchen gadget"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Tin is old British slang for money, so a miser who keeps it shut needs something to get at it.",
+     "definitionFit": "Tin is slang for cash, so this kitchen gadget would prise it from a miser."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "close"
+    }
+   }
   },
   {
    "number": 17,
@@ -324,7 +729,54 @@
     "text": "A musical interval returns without one",
     "enumeration": "5"
    },
-   "solution": "TIMES"
+   "solution": "TIMES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returns",
+       "at": 19,
+       "note": "to return is to come back, so the letters run the other way"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 27,
+         "note": "without means lacking, so some letters are taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A musical interval",
+         "at": 0,
+         "gives": "SEMITONE",
+         "note": "a semitone is the smallest step in ordinary Western music"
+        },
+        {
+         "words": "one",
+         "at": 35,
+         "gives": "ONE",
+         "note": "the number, spelt out"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gap in some music comes round again, but alone.",
+     "walkthrough": "'Without' takes ONE from the end, leaving SEMIT, and 'returns' turns that round. Nothing in the clue defines the word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "interval"
+    }
+   }
   },
   {
    "number": 18,
@@ -344,7 +796,36 @@
      }
     ]
    },
-   "solution": "SETASIDE"
+   "solution": "SETASIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disregard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SET A SIDE",
+     "parts": [
+      {
+       "words": "level scoring at tennis",
+       "at": 10,
+       "note": "each player or pair has won one of the main divisions of the match"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tennis spectator is told to pay no attention to the match being all square.",
+     "walkthrough": "Divide the letters afresh: at one set all, the score is a set to each side.",
+     "definitionFit": "To dismiss or ignore a matter is to put it to one side."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "level"
+    }
+   }
   },
   {
    "number": 19,
@@ -358,7 +839,30 @@
     "text": "Vegetable for the last meal of the day ?",
     "enumeration": "8"
    },
-   "solution": "SUPPLANT"
+   "solution": "SUPPLANT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SUP PLANT",
+     "parts": [
+      {
+       "words": "Vegetable for the last meal of the day",
+       "at": 0,
+       "note": "something that grows, to be eaten when you take your evening meal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook wonders which greens to serve in the evening.",
+     "walkthrough": "To sup is to eat supper, so a vegetable for that meal would be a sup plant. Nothing in the clue defines the real word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Vegetable"
+    }
+   }
   },
   {
    "number": 20,
@@ -372,7 +876,34 @@
     "text": "St. Aldate's record, perhaps",
     "enumeration": "8"
    },
-   "solution": "CALENDAR"
+   "solution": "CALENDAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "St. Aldate's record, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "St. Aldate's record, perhaps",
+       "at": 0,
+       "note": "look at the end of the saint's name: this is a record of such things, and saints have their days in it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "St Aldate's is an Oxford street and church. The saint's name contains 'date', and the record is one of dates, saints' days among them.",
+     "definitionFit": "A list of dates, including the feast days of saints, is what the pun on Aldate's name describes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "record"
+    }
+   }
   },
   {
    "number": 21,
@@ -386,7 +917,40 @@
     "text": "Spring festival in London",
     "enumeration": "7"
    },
-   "solution": "MAYFAIR"
+   "solution": "MAYFAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in London",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Spring",
+       "at": 0,
+       "gives": "MAY",
+       "note": "May is a spring month"
+      },
+      {
+       "words": "festival",
+       "at": 7,
+       "gives": "FAIR",
+       "note": "a fair is a festive public gathering"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The capital puts on a celebration as winter ends.",
+     "walkthrough": "The London district takes its name from the fair once held there each May.",
+     "definitionFit": "The name belongs to a smart district of the capital's West End."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -400,7 +964,33 @@
     "text": "Tidings noised abroad",
     "enumeration": "7"
    },
-   "solution": "REPORTS"
+   "solution": "REPORTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tidings noised abroad",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tidings noised abroad",
+       "at": 0,
+       "note": "news that is spread about; 'noised' also hints at loud bangs, as of guns"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Abroad' means far and wide, not overseas, and 'noised' nods to the sense of gunshots.",
+     "definitionFit": "News accounts are tidings spread about, and the same word names the bangs of guns."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "abroad"
+    }
+   }
   },
   {
    "number": 23,
@@ -414,7 +1004,33 @@
     "text": "26s, in matters of drink",
     "enumeration": "7"
    },
-   "solution": "TASTERS"
+   "solution": "TASTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "26s, in matters of drink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "26s, in matters of drink",
+       "at": 0,
+       "note": "put the answer to 26 across in the plural: people who try a little wine or tea to judge it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "26 is the answer at 26 across, read as a person who tries things.",
+     "definitionFit": "People who sample wine or tea for a living judge it by its flavour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "26s"
+    }
+   }
   },
   {
    "number": 24,
@@ -428,7 +1044,34 @@
     "text": "Misty nightlights",
     "enumeration": "7"
    },
-   "solution": "NEBULAE"
+   "solution": "NEBULAE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Misty nightlights",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Misty nightlights",
+       "at": 0,
+       "note": "not bedside lamps: hazy patches of light in the night sky"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Nightlights suggest lamps in a child's bedroom; these are seen in the sky.",
+     "definitionFit": "Glowing clouds of gas in space look like blurs of light after dark; the Latin word means mists."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "nightlights"
+    }
+   }
   },
   {
    "number": 25,
@@ -442,7 +1085,40 @@
     "text": "Where many waters join a river in Wales",
     "enumeration": "8"
    },
-   "solution": "ABERAVON"
+   "solution": "ABERAVON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Wales",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Where many waters join",
+       "at": 0,
+       "gives": "ABER",
+       "note": "aber is Welsh for a river mouth or a meeting of waters"
+      },
+      {
+       "words": "a river",
+       "at": 23,
+       "gives": "AVON",
+       "note": "the Avon is a river, as at Stratford or Bristol"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several streams flow together into a Welsh river.",
+     "walkthrough": "Aber starts many Welsh place names, such as Aberystwyth, and means a river mouth or confluence.",
+     "definitionFit": "The name belongs to a seaside district of Port Talbot, on the South Welsh coast."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -456,7 +1132,30 @@
     "text": "Needlework for a person of taste",
     "enumeration": "7"
    },
-   "solution": "SAMPLER"
+   "solution": "SAMPLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Needlework",
+      "at": 0,
+      "meaning": "a piece of embroidery worked to show off various stitches"
+     },
+     {
+      "text": "a person of taste",
+      "at": 15,
+      "meaning": "someone who tries a little of the food or drink"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'A person of taste' suggests refinement; this one is doing the tasting.",
+     "definitionFit": "One is an embroidered panel showing a stitcher's skill; the other is somebody who tries food or drink."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "taste"
+    }
+   }
   },
   {
    "number": 26,
@@ -470,7 +1169,32 @@
     "text": "\"Shall on thee rose or rue or laurel?\" (Swinburne)",
     "enumeration": "5"
    },
-   "solution": "STREW"
+   "solution": "STREW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Shall on thee rose or rue or laurel?\" (Swinburne)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shall on thee rose or rue or laurel?\" (Swinburne)",
+       "at": 1,
+       "note": "a line of verse with its verb left out: what might a mourner do with flowers and leaves over a grave"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line opens Swinburne's elegy for Baudelaire, 'Ave atque Vale': 'Shall I', then the missing verb, then 'on thee rose or rue or laurel'.",
+     "definitionFit": "Swinburne's missing verb means to scatter, as mourners do with flowers."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -490,7 +1214,34 @@
      }
     ]
    },
-   "solution": "FRONTSEATS"
+   "solution": "FRONTSEATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In these one need not overlook anyone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In these one need not overlook anyone",
+       "at": 0,
+       "note": "overlook here means look over the top of: think where an audience member has nobody's head in the way"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Overlook' reads as ignore; it means look over other people's heads.",
+     "definitionFit": "Those nearest the stage have nobody before them to peer over."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "overlook"
+    }
+   }
   },
   {
    "number": 28,
@@ -504,7 +1255,32 @@
     "text": "Indications of honour",
     "enumeration": "7"
    },
-   "solution": "RIBANDS"
+   "solution": "RIBANDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indications of honour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Indications of honour",
+       "at": 0,
+       "note": "visible signs worn to show a decoration or award"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "An old spelling: think of coloured strips worn with medals and orders.",
+     "definitionFit": "Coloured strips of silk are worn to mark a medal or an order."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -518,7 +1294,34 @@
     "text": "It might become a cert, indeed",
     "enumeration": "10"
    },
-   "solution": "INTERCEDED"
+   "solution": "INTERCEDED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It might become a",
+       "at": 0,
+       "note": "what is wanted could turn into the words that follow, so the same letters are in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cert, indeed",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something now doubtful could turn out to be a sure thing.",
+     "walkthrough": "'It might become a' says the unknown word can be rearranged as CERT INDEED. Nothing in the clue defines it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "become"
+    }
+   }
   },
   {
    "number": 30,
@@ -532,7 +1335,29 @@
     "text": "Cowboy film direction",
     "enumeration": "7"
    },
-   "solution": "WESTERN"
+   "solution": "WESTERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cowboy film",
+      "at": 0,
+      "meaning": "a picture about the American frontier, with ranches and gunfights"
+     },
+     {
+      "text": "direction",
+      "at": 12,
+      "meaning": "as a describing word, lying towards the sunset side of the compass"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Film direction' suggests what a director does; it is a compass direction.",
+     "definitionFit": "One is the genre of ranches and gunfights; the other describes the side where the sun sets."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "direction"
+    }
+   }
   }
  ]
 }
