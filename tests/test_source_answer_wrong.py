@@ -33,6 +33,7 @@
 import copy
 import io
 import os
+import re
 import sys
 from contextlib import redirect_stderr
 from datetime import datetime, timezone
@@ -200,6 +201,16 @@ same("and named as stale",
      sum("SOURCE_LIGHT_WRONG cryptic-21730 11-across is STALE" in x
          for x in slw_err.getvalue().splitlines()), 1)
 
+def doubled_start(served, printed, why):
+    """Whether a row only drops one fragment that begins the very word after it ("for print printing"),
+    its evidence being an earlier reading and the page text: a line break read twice, not a reword."""
+    if not why.startswith("OCR doubled the start of a word"):
+        return False
+    return any(served[:m.start(1)] + served[m.end():] == printed
+               and served[m.end():].lower().startswith(m.group(1).lower())
+               for m in re.finditer(r"([^\W\d_]{2,})[-',]*\s*", served))
+
+
 print("every SOURCE_CLUE_WRONG key holds its printed clue on disk")
 bad = []
 for (pid, eid), (served_clue, printed, why) in fetcher.SOURCE_CLUE_WRONG.items():
@@ -217,7 +228,7 @@ for (pid, eid), (served_clue, printed, why) in fetcher.SOURCE_CLUE_WRONG.items()
     # unless it was read off the scan.
     puz = path and fetcher.read_puzzle_file(path)
     if puz and puz["source"].get("retrievedFrom") in provenance.OCR_CHANNELS and \
-            not why.startswith(V.SCAN_READ) and \
+            not why.startswith(V.SCAN_READ) and not doubled_start(served_clue, printed, why) and \
             V.ocr_misread_edits(served_clue, printed) > V.OCR_MISREAD_EDITS:
         bad.append(f"{pid} {eid}: an OCR clue reworded, not a misread mended")
 same("every clue key holds on disk and corrects something", "; ".join(bad) or "none", "none")
