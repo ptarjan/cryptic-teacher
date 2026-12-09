@@ -6,9 +6,11 @@ here in a child that exits, so its heap goes with it. edition_queue.plan_forked
 is the caller; it ships back what the parent reads from the caches the plan
 fills (fa._PLANNED_DIRS, the time of the last cache save)."""
 import ctypes
+import fcntl
 import os
 import pickle
 import signal
+import stat
 import tempfile
 import threading
 import time
@@ -74,6 +76,26 @@ def fresh_locks(locks):
             setattr(mod, name, threading.Lock())
 
 
+def drop_pipes():
+    """In the child, point every inherited pipe write end past stderr at /dev/null. Another thread of the parent
+    may be inside subprocess's Popen at the fork: this child never execs, so close-on-exec does not close its copy
+    of that pipe, and the parent's read waits for an end of file until the plan is made (12-09: 12 min with no unit
+    started or reaped, behind mem_gate's ps). Replaced, not closed: a file object still holding the number cannot
+    then close a file the child opens later."""
+    try:
+        fds = [int(n) for n in os.listdir("/proc/self/fd")]
+        null = os.open(os.devnull, os.O_RDWR)
+    except OSError:
+        return
+    for fd in fds:
+        try:
+            if fd > 2 and stat.S_ISFIFO(os.fstat(fd).st_mode) and fcntl.fcntl(fd, fcntl.F_GETFL) & os.O_ACCMODE != os.O_RDONLY:
+                os.dup2(null, fd, inheritable=False)
+        except OSError:
+            continue
+    os.close(null)
+
+
 def run(fn, locks=()):
     """("ok", fn()'s answer), ("err", the exception fn raised) or ("failed", why: no fork, the child died,
     timed out or left an answer that would not load); the caller plans in-process on "failed"."""
@@ -96,6 +118,7 @@ def run(fn, locks=()):
             except (OSError, AttributeError):
                 pass
             fresh_locks(locks)
+            drop_pipes()
             if os.environ.get("CT_DROP_READ_CACHE", "1") != "0":
                 try:  # its reads leave ~3 GB in the VM's page cache, which Windows only gets back by a drop
                     import mem_frugal
