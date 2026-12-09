@@ -27992,8 +27992,14 @@ def interleaved_lights(puzzle):
     share whole is left out: it does not say which of the two is the spliced one, and a good held clue must not go."""
     texts = {entry_id(e): (e.get("clue") or {}).get("text") for e in puzzle.get("entries") or ()
              if isinstance(e.get("clue"), dict) and e.get("number") and e.get("direction")}
-    return {k: why for k, why in interleaved_clues({k: t for k, t in texts.items() if t}).items()
-            if "in pieces" in why or "line-end hyphen" in why}
+    out = {k: why for k, why in interleaved_clues({k: t for k, t in texts.items() if t}).items()
+           if "in pieces" in why or "line-end hyphen" in why}
+    # MARKER_HELD: a clue carrying the notice marker (a NUL, the VLM's "across the columns" note: columns()' NOTICE joined to a clue by
+    # merge_rows before NOTICE_ROW) is damaged, never a clue the file has: it takes the reread's clue and no reread without it loses to it.
+    for k, t in texts.items():
+        if t and _STRAY_MARK.search(t):
+            out.setdefault(k, "holds the page's notice marker (a NUL, or the note 'across the columns')")
+    return out
 
 
 def faults(puzzle):
@@ -41883,6 +41889,15 @@ def fuller_reading(was, now, others, printed=()):
         gained.extend(region)
     if not changed:
         return False
+    # A word the reread broke in two ("sug" "gests") is the reader's slip, not the fuller clue: joined, a fragment and the word after it
+    # make a word. A figure it gained stands at the clue's end or before "across"/"down" ("sort of 26", "7 across"), else it is a clue's
+    # number opening another line ("A picturesque 29 corps").
+    if any(not ocr_clues.is_word(x) and ocr_clues.is_word(x + y) for x, y in zip(b, b[1:])):
+        return False
+    if any(w in ("across", "down") and w not in a[:2] for w in b[:2]):
+        return False  # a list's heading ahead of the clue ("And across Dramatic ...") is the page's furniture
+    if any(w.isdigit() and w not in a and k + 1 < len(b) and b[k + 1] not in ("across", "down") for k, w in enumerate(b)):
+        return False
     pool = {w for t in others.values() for w in CLUE_TOKEN.findall((t or "").lower())}
     new = content_words(" ".join(gained))
     # A run of gained words that is a run of another clue, word for word, is that clue's line.
@@ -42896,6 +42911,11 @@ def corrected_clues(puzzle, old, skip=()):
     fixed, lights = {}, {e["number"] for e in old["entries"]}
     swapped, glued, spliced = mend_lights(old, puzzle)
     held_lights, new_entries = by_light(old), by_light(puzzle)
+    # FULLER_READING (this gate too: a reread that fills no more lights than the file holds does not improves() it, so only these
+    # corrections reach it; tls-414's 5d "Reportedly by Benjamin" stayed while 16d and 22d, which corrects() took, went): every other
+    # clue's held and reread words ("~" marks the held ones) are where a gained word may have come from.
+    texts = {k + "~": (e.get("clue") or {}).get("text") or "" for k, e in held_lights.items()}
+    texts.update({k: c["text"] for k, c in now.items()})
     for e in old["entries"]:
         lid, was = entry_id(e), e.get("clue") or {}
         if lid not in skip and not e.get("annotation") and (old.get("id"), lid) not in rows and lid in new_entries \
@@ -42910,6 +42930,8 @@ def corrected_clues(puzzle, old, skip=()):
         if lid in skip or lid not in now or (e.get("annotation") and not runon) or (old.get("id"), lid) in rows \
                 or one_gained(was.get("text"), now[lid]["text"]) \
                 or not (runon or lid in spliced or corrects(was.get("text"), now[lid]["text"], now[lid].get("asPrinted") or ())
+                        or fuller_reading(was.get("text"), now[lid]["text"], {k: t for k, t in texts.items() if k.rstrip("~") != lid},
+                                          now[lid].get("asPrinted") or ()) and not count_slipped(was, now[lid], e.get("solution"))
                         or ft_cut_restored((old.get("source") or {}).get("publisher"), was.get("text"), now[lid]["text"],
                                            now[lid].get("asPrinted") or ())
                         or ft_fragments_mended((old.get("source") or {}).get("publisher"), was.get("text"), now[lid]["text"],
