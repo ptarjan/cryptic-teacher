@@ -41097,6 +41097,7 @@ def keep_held_clues(puzzle, old):
         return []
     lost = {i for ids in duplicated_clues(old["entries"], times=(old.get("source") or {}).get("publisher") == "Times")
             for i in ids} | strayed(old, spaces=False) | set(faults(old))
+    lost -= named_lights(old)  # a light a source_clue_wrong row names keeps its held words (named_lights)
     was = {entry_id(e): e for e in old["entries"]}
     kept = []
     publisher = (old.get("source") or {}).get("publisher")
@@ -41169,6 +41170,14 @@ def guard_held(puzzle, path, verdict, tool=TOOL):
     return kept
 
 
+def named_lights(old):
+    """{light} of the file `old` a source_clue_wrong / setter_error row names: its words are a correction's, never a misread,
+    so no reread or mend path may blank the clue or drop the annotation (mend_held, fetch_puzzle.mend_left_counts)."""
+    from fetch_puzzle import SOURCE_CLUE_WRONG, load_source_table
+    rows = set(SOURCE_CLUE_WRONG) | set(load_source_table("setter_error"))
+    return {entry_id(e) for e in old.get("entries") or () if (old.get("id"), entry_id(e)) in rows}
+
+
 def mend_held(puzzle, path, tool=TOOL):
     """(the held file at `path` mended, {light: its clue now}), or None: each
     light the file gives a clue it gives another light too
@@ -41195,7 +41204,10 @@ def mend_held(puzzle, path, tool=TOOL):
             or puzzle["entries"] and trove_solution_ocr.puzzle_grid(old) != trove_solution_ocr.puzzle_grid(puzzle):
         return None
     times = (old.get("source") or {}).get("publisher") == "Times"
-    shared = {i for ids in duplicated_clues(old["entries"], times=times) for i in ids}
+    # A light a source_clue_wrong / setter_error row names holds the print's own words (a clue printed twice on purpose,
+    # across and down, is no misread): no mend blanks it or drops its annotation, whatever else faults it.
+    named = named_lights(old)
+    shared = {i for ids in duplicated_clues(old["entries"], times=times) for i in ids} - named
     # A held clue's run of spaces (edition_commit.spaced) is cut to one, and
     # its punctuation's certain mends made (punctuation.mend_puzzle), in
     # place, annotation and all: the words stand.
@@ -41205,9 +41217,9 @@ def mend_held(puzzle, path, tool=TOOL):
     # is not made: the held words stand as they were, which the gate passes, for the re-read. Made, the
     # write was refused whole and its answers with it (10-25: 17 Times grids).
     collapsed = punctuation.unmend_refused(old, before, {**collapse_held_spaces(old), **punctuation.mend_puzzle(old)})
-    stray = strayed(old, spaces=False)
-    spliced = set(interleaved_lights(old))
-    lost = shared | stray | set(faults(old))
+    stray = strayed(old, spaces=False) - named
+    spliced = set(interleaved_lights(old)) - named
+    lost = (shared | stray | set(faults(old))) - named
     # A reading that improves() the file replaces it, its words and all.
     fixed = {} if not puzzle["entries"] or improves(puzzle, path, tool) else corrected_clues(puzzle, old, skip=lost)
     fixed = {**collapsed, **fixed}

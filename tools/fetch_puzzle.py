@@ -2690,6 +2690,8 @@ def mend_left_counts(puzzle):
         if len(strays) == len(ids):
             continue  # no light of them holds it by its count: none to keep
         for lid in strays:
+            if (puzzle.get("id"), lid) in SOURCE_CLUE_WRONG or (puzzle.get("id"), lid) in load_source_table("setter_error"):
+                continue  # a light a correction row names keeps its words, whatever its list repeats
             e = {k: v for k, v in out[misfit[lid]].items() if k != "annotation"}
             e["clue"] = {**{k: e["clue"][k] for k in ("enumeration", "separators") if k in e["clue"]}, "missing": True}
             out[misfit[lid]] = e
