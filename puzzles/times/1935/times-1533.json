@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-17",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed; printed-crossing fills: 20-across",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "POSTOFFICE",
    "1-down": "PICK",
@@ -48,8 +48,23 @@
    "29-across": "NATTY",
    "30-across": "LOSS",
    "31-across": "TARADIDDLE"
+  },
+  "looked": {
+   "20-across": {
+    "answer": "OCEANIC",
+    "sure": 97,
+    "flag": false
+   },
+   "26-down": {
+    "answer": "RANJI",
+    "sure": 95,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -69,7 +84,36 @@
      }
     ]
    },
-   "solution": "POSTOFFICE"
+   "solution": "POSTOFFICE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "mail",
+       "at": 8,
+       "gives": "POST",
+       "note": "mail is the letters and parcels delivered to your door"
+      },
+      {
+       "words": "Chilled",
+       "at": 0,
+       "gives": "OFFICE",
+       "note": "something chilled has just come 'off ice'; run the two words together"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Letters that have been kept in a refrigerator.",
+     "walkthrough": "There is no definition: the second word of the answer has to be split in two before it has anything to do with cold."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Chilled"
+    }
+   }
   },
   {
    "number": 1,
@@ -83,7 +127,29 @@
     "text": "Choice implement",
     "enumeration": "4"
    },
-   "solution": "PICK"
+   "solution": "PICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Choice",
+      "at": 0,
+      "meaning": "the selection you make, or the best of the bunch"
+     },
+     {
+      "text": "implement",
+      "at": 7,
+      "meaning": "a tool for breaking up hard ground"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Choice' looks like an adjective praising the tool, but it is a noun with its own meaning.",
+     "definitionFit": "Your pick is what you select, and a pick is a pointed tool for breaking hard ground."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Choice"
+    }
+   }
   },
   {
    "number": 2,
@@ -97,7 +163,28 @@
     "text": "A vessel and its whereabouts",
     "enumeration": "9"
    },
-   "solution": "SUBMARINE"
+   "solution": "SUBMARINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A vessel",
+      "at": 0,
+      "meaning": "a craft that can dive"
+     },
+     {
+      "text": "its whereabouts",
+      "at": 13,
+      "meaning": "an adjective for somewhere beneath the waves"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The same word names the craft and, as an adjective, says where it travels.",
+     "definitionFit": "A submarine is a diving craft, and as an adjective the word means beneath the ocean surface."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -111,7 +198,33 @@
     "text": "Maid of the mountains",
     "enumeration": "5"
    },
-   "solution": "OREAD"
+   "solution": "OREAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Maid of the mountains",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Maid of the mountains",
+       "at": 0,
+       "note": "a nymph of Greek myth who lived among the peaks"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Maid of the Mountains was a hit London musical of 1917, but the clue wants a nymph from Greek myth.",
+     "definitionFit": "In Greek mythology an oread was a nymph who lived on hills and peaks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Maid"
+    }
+   }
   },
   {
    "number": 4,
@@ -125,7 +238,58 @@
     "text": "A show that goes far at the beginning of the century",
     "enumeration": "5"
    },
-   "solution": "FARCE"
+   "solution": "FARCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A show",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 21,
+       "note": "at sets one piece right next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "goes far",
+       "at": 12,
+       "gives": "FAR",
+       "note": "the word 'far' is taken as written"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "the beginning of the",
+         "at": 24,
+         "note": "only the opening letters of what follows are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "century",
+         "at": 45
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A theatrical production that was a great success around 1900.",
+     "walkthrough": "'the beginning of the century' is not a date: it is the first two letters of the word.",
+     "definitionFit": "A farce is a stage comedy full of ridiculous situations."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "beginning"
+    }
+   }
   },
   {
    "number": 5,
@@ -139,7 +303,35 @@
     "text": "Not a hen-fish",
     "enumeration": "9"
    },
-   "solution": "COCKROACH"
+   "solution": "COCKROACH",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Not a hen",
+       "at": 0,
+       "gives": "COCK",
+       "note": "a bird that is not a hen is a male one, a cock"
+      },
+      {
+       "words": "fish",
+       "at": 10,
+       "gives": "ROACH",
+       "note": "a roach is a freshwater fish common in British rivers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fish that is not female.",
+     "walkthrough": "There is no definition: the pieces name a male bird and a fish, but the whole is an insect."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 6,
@@ -153,7 +345,32 @@
     "text": "A judge",
     "enumeration": "4"
    },
-   "solution": "CADI"
+   "solution": "CADI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A judge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A judge",
+       "at": 0,
+       "note": "a plain definition: a magistrate in a Muslim country"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight definition with no wordplay; the word comes from Arabic.",
+     "definitionFit": "In Muslim countries a cadi is a magistrate who decides cases under religious law."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -167,7 +384,34 @@
     "text": "It's the fisherman's turn",
     "enumeration": "5"
    },
-   "solution": "ANGLE"
+   "solution": "ANGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's the fisherman's turn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's the fisherman's turn",
+       "at": 0,
+       "note": "one word is both what someone with a rod does and a corner where a line changes direction"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like someone waiting for a go, but 'turn' is a change of direction, and the same word means to fish with rod and line.",
+     "definitionFit": "To angle is to fish with a hook, and an angle is a corner or bend."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 8,
@@ -181,7 +425,32 @@
     "text": "Foolishness",
     "enumeration": "10"
    },
-   "solution": "INEPTITUDE"
+   "solution": "INEPTITUDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foolishness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Foolishness",
+       "at": 0,
+       "note": "a plain definition: clumsy silliness or lack of skill"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight definition with no wordplay.",
+     "definitionFit": "Ineptitude is clumsy incompetence, or silly and unsuitable behaviour."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -194,6 +463,41 @@
    "clue": {
     "text": "Distant object of little worth",
     "enumeration": "8"
+   },
+   "solution": "FARTHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of little worth",
+      "at": 15,
+      "note": "a phrase describing a coin of tiny value, so it points to a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Distant",
+       "at": 0,
+       "gives": "FAR",
+       "note": "distant means far away"
+      },
+      {
+       "words": "object",
+       "at": 8,
+       "gives": "THING",
+       "note": "an object is a thing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something far away that is hardly worth having.",
+     "walkthrough": "A farthing was an old British coin, a quarter of a penny, so the whole object is worth very little.",
+     "definitionFit": "A farthing was the smallest old British coin, a quarter of a penny, and stood for something nearly valueless."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -208,7 +512,33 @@
     "text": "Not the author of telegrams",
     "enumeration": "5"
    },
-   "solution": "CABLE"
+   "solution": "CABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the author of telegrams",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the author of telegrams",
+       "at": 0,
+       "note": "a novelist shares his surname with a message sent by wire; the clue wants the message"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "George Washington Cable was an American novelist; the clue rules him out and leaves the word for a telegram.",
+     "definitionFit": "A cable is a message sent by undersea wire, and also the surname of an American novelist."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "author"
+    }
+   }
   },
   {
    "number": 11,
@@ -222,7 +552,34 @@
     "text": "The right turning",
     "enumeration": "9"
    },
-   "solution": "RECTANGLE"
+   "solution": "RECTANGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The right turning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The right turning",
+       "at": 0,
+       "note": "not the correct road: think of geometry, and a figure whose every corner turns through ninety degrees"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like directions to a motorist, but the turning is a corner of ninety degrees.",
+     "definitionFit": "Every corner of this four-sided figure is ninety degrees, and its name comes from the Latin for a straight corner."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 12,
@@ -236,7 +593,33 @@
     "text": "Apparently not a painter of seascapes",
     "enumeration": "8"
    },
-   "solution": "LANDSEER"
+   "solution": "LANDSEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Apparently not a painter of seascapes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Apparently not a painter of seascapes",
+       "at": 0,
+       "note": "a Victorian painter whose surname, split in two, suggests someone who looks only at the shore"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Apparently' tells you to judge the artist by the surname alone: it splits into LAND and SEER, one who sees dry ground.",
+     "definitionFit": "Sir Edwin Landseer was a Victorian artist known for animals, and his name suggests a viewer of dry ground."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 13,
@@ -250,7 +633,28 @@
     "text": "River detective",
     "enumeration": "5"
    },
-   "solution": "TRENT"
+   "solution": "TRENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "River",
+      "at": 0,
+      "meaning": "the long English one that flows through Stoke and Nottingham"
+     },
+     {
+      "text": "detective",
+      "at": 6,
+      "meaning": "the sleuth of a famous 1913 novel by E. C. Bentley"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The detective is Philip Trent, hero of E. C. Bentley's Trent's Last Case.",
+     "definitionFit": "The Trent flows through the English Midlands, and Philip Trent is the amateur sleuth in E. C. Bentley's novels."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -263,6 +667,32 @@
    "clue": {
     "text": "Violent ado (anag.)",
     "enumeration": "10"
+   },
+   "solution": "DEVOTIONAL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "(anag.)",
+       "at": 12,
+       "note": "the printed label says outright that the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Violent ado",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition: the label '(anag.)' says to rearrange VIOLENT ADO."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -277,7 +707,61 @@
     "text": "Horse upset about a pig in a matter of few words",
     "enumeration": "7"
    },
-   "solution": "EPIGRAM"
+   "solution": "EPIGRAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a matter of few words",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 12,
+       "note": "about means around, so one piece goes round the outside of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 6,
+         "note": "upset means overturned, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Horse",
+         "at": 0,
+         "gives": "MARE",
+         "note": "a mare is a female horse"
+        }
+       ]
+      },
+      {
+       "words": "a pig",
+       "at": 18,
+       "gives": "PIG",
+       "note": "the animal as named in the clue"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A horse troubled by a pig, told very briefly.",
+     "walkthrough": "'upset' sounds like a worried animal and 'about' like its reason; instead 'upset' turns the first animal round, and 'about' wraps it round the second.",
+     "definitionFit": "An epigram is a short, witty saying, so it takes very little language to make one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 16,
@@ -288,10 +772,36 @@
    },
    "length": 8,
    "clue": {
-    "text": "Rennurif readaright",
+    "text": "Rennur if read aright",
     "enumeration": "8"
    },
-   "solution": "RUNNERUP"
+   "solution": "RUNNERUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rennur if read aright",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Rennur if read aright",
+       "at": 0,
+       "note": "the odd first word is a competitor in a race, spelt the wrong way; say which direction it has been turned"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "RENNUR is RUNNER written upwards, and describing that gives the person who comes second.",
+     "definitionFit": "The odd word is a racer spelt upwards, and the phrase saying so is the name for whoever finishes second."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 17,
@@ -305,7 +815,32 @@
     "text": "A country that called for help",
     "enumeration": "9"
    },
-   "solution": "MACEDONIA"
+   "solution": "MACEDONIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A country that called for help",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A country that called for help",
+       "at": 0,
+       "note": "in the Bible, St Paul dreams of a man from here begging him to come over and help"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The call is in Acts 16: in St Paul's vision a man says 'Come over into Macedonia, and help us.'",
+     "definitionFit": "In Acts, St Paul has a vision of a man from this land north of Greece begging his aid."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -319,7 +854,40 @@
     "text": "Food that makes Tim lean",
     "enumeration": "7"
    },
-   "solution": "ALIMENT"
+   "solution": "ALIMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Food",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "makes",
+       "at": 10,
+       "note": "these letters are the raw material, to be made up into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tim lean",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diet that slims down someone called Tim.",
+     "walkthrough": "'lean' is not about being thin: 'makes' rearranges the letters of TIM LEAN.",
+     "definitionFit": "Aliment is an old-fashioned word for nourishment, related to 'alimentary canal'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lean"
+    }
+   }
   },
   {
    "number": 19,
@@ -330,13 +898,35 @@
    },
    "length": 9,
    "clue": {
-    "text": "Over-lcan",
-    "enumeration": "9",
-    "asPrinted": [
-     "Over-lcan"
-    ]
+    "text": "Over-lean",
+    "enumeration": "9"
    },
-   "solution": "EMACIATED"
+   "solution": "EMACIATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Over-lean",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Over-lean",
+       "at": 0,
+       "note": "a plain definition: far too thin"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight definition with no wordplay; 'lean' means thin here, not tilting.",
+     "definitionFit": "An emaciated person is dangerously thin, wasted by hunger or illness."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -350,7 +940,32 @@
     "text": "Concerned with the sea",
     "enumeration": "7"
    },
-   "solution": "OCEANIC"
+   "solution": "OCEANIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Concerned with the sea",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Concerned with the sea",
+       "at": 0,
+       "note": "a plain definition: an adjective for anything to do with the great waters"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight definition with no wordplay.",
+     "definitionFit": "The adjective describes whatever belongs to or lives in the great bodies of salt water."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -364,7 +979,29 @@
     "text": "Rider looking tired",
     "enumeration": "7"
    },
-   "solution": "HAGGARD"
+   "solution": "HAGGARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rider",
+      "at": 0,
+      "meaning": "a writer's forename: the author of King Solomon's Mines"
+     },
+     {
+      "text": "looking tired",
+      "at": 6,
+      "meaning": "drawn and worn out in the face"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Rider' is not on horseback: it names H. Rider Haggard, who wrote King Solomon's Mines.",
+     "definitionFit": "H. Rider Haggard wrote adventure novels, and a haggard face is worn and exhausted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rider"
+    }
+   }
   },
   {
    "number": 22,
@@ -378,7 +1015,40 @@
     "text": "The outcome is to go 'to law",
     "enumeration": "5"
    },
-   "solution": "ISSUE"
+   "solution": "ISSUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The outcome",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "is",
+       "at": 12,
+       "gives": "IS"
+      },
+      {
+       "words": "to go 'to law",
+       "at": 15,
+       "gives": "SUE",
+       "note": "to go to law against someone is to sue them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dispute ends up in court.",
+     "walkthrough": "'is' looks like a link between definition and wordplay, but it supplies letters. The stray quotation mark is a printing slip.",
+     "definitionFit": "An issue is what comes out of something, its result."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "is"
+    }
+   }
   },
   {
    "number": 23,
@@ -392,7 +1062,34 @@
     "text": "A defeated sort of gift",
     "enumeration": "5"
    },
-   "solution": "SOCKS"
+   "solution": "SOCKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A defeated sort of gift",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A defeated sort of gift",
+       "at": 0,
+       "note": "a stock Christmas present; the sound of 'feet' inside the second word says what part of the body it is for"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The pun is in 'defeated': hear 'feet' in it, and think of the dullest Christmas present.",
+     "definitionFit": "Socks are a standard present, and they go on the feet heard in 'defeated'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "defeated"
+    }
+   }
   },
   {
    "number": 24,
@@ -406,7 +1103,41 @@
     "text": "Seize for debt Pluto and his followers",
     "enumeration": "8"
    },
-   "solution": "DISTRAIN"
+   "solution": "DISTRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seize for debt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Pluto",
+       "at": 15,
+       "gives": "DIS",
+       "note": "Dis is another Roman name for Pluto, god of the underworld"
+      },
+      {
+       "words": "his followers",
+       "at": 25,
+       "gives": "TRAIN",
+       "note": "a great person's train is the body of attendants following behind"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bailiffs take away the god of the underworld and his retinue.",
+     "walkthrough": "Pluto is the god, not the planet, and goes by his other name.",
+     "definitionFit": "To distrain is the legal term for taking someone's goods to make them pay what they owe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 25,
@@ -420,7 +1151,34 @@
     "text": "The chemist doesn't sell this tonic",
     "enumeration": "5"
    },
-   "solution": "SOLFA"
+   "solution": "SOLFA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The chemist doesn't sell this tonic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The chemist doesn't sell this tonic",
+       "at": 0,
+       "note": "not a medicine: 'tonic' is the first word of the name of a system for teaching singing"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Tonic' suggests a bottle of medicine, but tonic sol-fa is the do-re-mi method of teaching singers.",
+     "definitionFit": "Tonic sol-fa is the do-re-mi system of naming musical notes, not a medicine."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tonic"
+    }
+   }
   },
   {
    "number": 26,
@@ -431,8 +1189,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "Asahibwho took jam",
+    "text": "A sahib who took jam",
     "enumeration": "5"
+   },
+   "solution": "RANJI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sahib who took jam",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A sahib who took jam",
+       "at": 0,
+       "note": "nothing to eat: Jam Sahib is the title of an Indian prince, here one famous as a cricketer"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The jam is a title: the great cricketer Ranjitsinhji, known by a short form of his name, became Jam Sahib of Nawanagar.",
+     "definitionFit": "Ranji was the nickname of K. S. Ranjitsinhji, the England cricketer who became Jam Sahib of Nawanagar."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "jam"
+    }
    }
   },
   {
@@ -447,7 +1233,30 @@
     "text": "City that adopted inflation",
     "enumeration": "4"
    },
-   "solution": "TYRE"
+   "solution": "TYRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "City",
+      "at": 0,
+      "meaning": "an ancient Phoenician port, now in Lebanon"
+     },
+     {
+      "text": "that adopted inflation",
+      "at": 5,
+      "meaning": "a thing that took to being pumped up with air"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'inflation' is not about prices: it is the air pumped into the rubber round a wheel.",
+     "definitionFit": "Tyre was a Phoenician port, and a wheel's tyre went from solid rubber to being pumped full of air."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "inflation"
+    }
+   }
   },
   {
    "number": 28,
@@ -461,7 +1270,32 @@
     "text": "Run on talc (anag.)",
     "enumeration": "9"
    },
-   "solution": "NOCTURNAL"
+   "solution": "NOCTURNAL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "(anag.)",
+       "at": 12,
+       "note": "the printed label says outright that the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Run on talc",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition: the label '(anag.)' says to rearrange RUN ON TALC."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -475,7 +1309,33 @@
     "text": "Smart",
     "enumeration": "5"
    },
-   "solution": "NATTY"
+   "solution": "NATTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Smart",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Smart",
+       "at": 0,
+       "note": "a plain definition: smart in dress, not in brain"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight definition with no wordplay; 'Smart' could be clever or stinging, but here it is about clothes.",
+     "definitionFit": "A natty dresser is neat and stylish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Smart"
+    }
+   }
   },
   {
    "number": 30,
@@ -486,10 +1346,42 @@
    },
    "length": 4,
    "clue": {
-    "text": "See, the ship is 3 total wreck",
+    "text": "See, the ship is a total wreck",
     "enumeration": "4"
    },
-   "solution": "LOSS"
+   "solution": "LOSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a total wreck",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "See",
+       "at": 0,
+       "gives": "LO",
+       "note": "'Lo!' is an old way of saying 'see!' or 'look!'"
+      },
+      {
+       "words": "the ship",
+       "at": 5,
+       "gives": "SS",
+       "note": "SS, short for steamship, stands before a ship's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone points out a vessel that is beyond repair.",
+     "definitionFit": "Insurers call a ship damaged beyond saving a total loss."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 31,
@@ -500,10 +1392,36 @@
    },
    "length": 10,
    "clue": {
-    "text": "Notawhopper",
+    "text": "Not a whopper",
     "enumeration": "10"
    },
-   "solution": "TARADIDDLE"
+   "solution": "TARADIDDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a whopper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a whopper",
+       "at": 0,
+       "note": "a whopper is a huge lie; this is only a small one"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A whopper is slang for an outrageous lie, so the clue wants the word for a trivial one.",
+     "definitionFit": "A taradiddle is a petty lie or fib, the opposite of an outrageous one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "whopper"
+    }
+   }
   }
  ]
 }
