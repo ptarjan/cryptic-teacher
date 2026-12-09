@@ -19507,7 +19507,7 @@ def clear_outvoted(old, puzzle, verdict):
     if not held_outvoted(old["entries"], read, both):
         return []
     hand = provenance.hand_lights(old)
-    vouched = vouched_held(old.get("id"), old["entries"])
+    vouched = vouched_held(old.get("id"), old["entries"], printed_named(old))
     changed = {}
     for e in old["entries"]:
         lid = entry_id(e)
@@ -40894,7 +40894,14 @@ def far_lag_ids():
     return frozenset(json.loads((Path(__file__).resolve().parent / "data" / "solution_far_lag.json").read_text()))
 
 
-def vouched_held(pid, entries):
+def printed_named(old):
+    """{light: word} of solutions.printed in the held file `old`: the answers the paper printed, as a model-solved
+    file lists them. {} where none (a file whose every answer is the source's has no such list)."""
+    listed = (old.get("solutions") or {}).get("printed") if isinstance(old, dict) else None
+    return dict(listed) if isinstance(listed, dict) else {}
+
+
+def vouched_held(pid, entries, printed=None):
     """{light: held answer} of the `entries`' answers that something besides a grid's reading stands behind,
     which no reading of a grid may drop for not giving it back (a misread filter, a far-lag clear):
     - an annotation: written against the clue's words and this answer, its wordplay and definition built the
@@ -40910,7 +40917,8 @@ def vouched_held(pid, entries):
         if not a or len(a) != e.get("length"):
             continue
         served, corrected = (SOURCE_ANSWER_WRONG.get((pid, lid)) or (None, None, None))[:2]
-        if a != served and (a == corrected or isinstance(e.get("annotation"), dict) and any(e["annotation"].values())):
+        if a != served and (a == corrected or (printed or {}).get(lid) == a
+                            or isinstance(e.get("annotation"), dict) and any(e["annotation"].values())):
             out[lid] = a
     return out
 
@@ -40929,7 +40937,7 @@ def vouched_standing(old, read, hand=(), conflicts=None):
     {light: {"held", "read", "took": "read"}} for it, as _backed_by_held's get "held"; a one-letter reading
     that stands is noted with "took": "held"."""
     out = {}
-    for lid, held in vouched_held(old.get("id"), old["entries"]).items():
+    for lid, held in vouched_held(old.get("id"), old["entries"], printed_named(old)).items():
         word = read.get(lid)
         if lid in hand or word == held:
             continue
@@ -40949,7 +40957,7 @@ def keep_vouched_answers(puzzle, old):
     take their held word back (blank, where the file held none). The annotation follows through
     keep_held_annotations."""
     held = old.get("entries") or ()
-    vouched = vouched_held(old.get("id"), held)
+    vouched = vouched_held(old.get("id"), held, printed_named(old))
     if not vouched:
         return []
     hand = provenance.hand_lights(old)
@@ -41026,7 +41034,7 @@ def clear_unvouched(old, pid):
     if (old.get("source") or {}).get("acquiredBy") != TOOL or "blog" in (old.get("solutions") or {}):
         return []
     hand = provenance.hand_lights(old)
-    vouched = vouched_held(pid, old["entries"])
+    vouched = vouched_held(pid, old["entries"], printed_named(old))
     changed = {}
     for e in old["entries"]:
         lid = entry_id(e)
@@ -41109,7 +41117,7 @@ def lone_cleared(verdict, pid, held_path, before=None):
     if (old.get("source") or {}).get("acquiredBy") != TOOL or "blog" in (old.get("solutions") or {}):
         return None
     hand = provenance.hand_lights(old)
-    vouched = vouched_held(pid, old["entries"])
+    vouched = vouched_held(pid, old["entries"], printed_named(old))
     restored = provenance.restored_lights(old)  # put back by a review (solutions.restored): that very word stands
     going = {entry_id(e) for e in old["entries"]
              if e.get("solution") and e["solution"] == lone.get(entry_id(e)) and entry_id(e) not in hand
@@ -41152,7 +41160,7 @@ def foreign_cleared(verdict, puzzle, series, held_path, load=None):
         return None
     shared = set(found[1])
     hand = provenance.hand_lights(old)
-    vouched = vouched_held(puzzle["id"], old["entries"])
+    vouched = vouched_held(puzzle["id"], old["entries"], printed_named(old))
     restored = provenance.restored_lights(old)
     going = {entry_id(e) for e in old["entries"]
              if e.get("solution") and f'{e["position"]["x"]},{e["position"]["y"]} {e["direction"]} {e["solution"]}' in shared
@@ -41191,7 +41199,7 @@ def guessed_cleared(verdict, puzzle, held_path):
     if (old.get("source") or {}).get("acquiredBy") != TOOL or "blog" in (old.get("solutions") or {}):
         return None
     hand = provenance.hand_lights(old)
-    vouched = vouched_held(puzzle["id"], old["entries"])
+    vouched = vouched_held(puzzle["id"], old["entries"], printed_named(old))
     restored = provenance.restored_lights(old)
     going = {entry_id(e) for e in old["entries"]
              if e.get("solution") and e["solution"] == wrong.get(entry_id(e)) and entry_id(e) not in hand
