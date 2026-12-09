@@ -16,12 +16,12 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-08",
-  "check": "31 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 20 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "31 entries, 62 crossings, 0 conflicts, agrees with the 20 answers the paper printed",
   "printed": {
    "3-down": "ANEMONE",
-   "6-down": "SAMPLED",
+   "6-down": "SAMPLER",
    "8-down": "KNITTINGNEEDLES",
    "9-down": "ANIMUS",
    "11-across": "MASAI",
@@ -29,7 +29,7 @@
    "13-across": "EMOLLIENT",
    "14-across": "OUSTED",
    "15-down": "TAN",
-   "16-across": "GADDISON",
+   "16-across": "GARRISON",
    "16-down": "GET",
    "17-down": "IDO",
    "19-down": "RODSTER",
@@ -40,8 +40,58 @@
    "28-across": "KYTHE",
    "29-across": "HEADSTALL",
    "30-across": "THREADNEEDLE"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "WAISTCOATPOCKET",
+    "sure": 98,
+    "flag": false
+   },
+   "2-across": {
+    "answer": "WALKINGSTICK",
+    "sure": 98,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "NERVO",
+    "sure": 96,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "INSTEPS",
+    "sure": 82,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "INNKEEPER",
+    "sure": 99,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "TURNCOAT",
+    "sure": 98,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "CARNERA",
+    "sure": 96,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "ORDERMARK",
+    "sure": 95,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "FORME",
+    "sure": 95,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,6 +110,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WAISTCOATPOCKET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A place to keep watch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A place to keep watch",
+       "at": 0,
+       "note": "not a sentry's lookout post: the watch is a timepiece on a chain, and this is where a gentleman keeps it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Keep watch' suggests a sentry on guard, but the watch is the old-fashioned kind carried on a chain.",
+     "definitionFit": "Before wristwatches, a man carried his timepiece on a chain in this part of his suit."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "watch"
+    }
    }
   },
   {
@@ -79,6 +157,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WALKINGSTICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Though frequently taken in hand it remains utterly pedestrian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Though frequently taken in hand it remains utterly pedestrian",
+       "at": 0,
+       "note": "'taken in hand' is literal, gripped by the fingers, and 'pedestrian' means to do with going on foot, not dull"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a dull pupil whom no discipline improves; both phrases are meant literally, of hands and feet.",
+     "definitionFit": "It is a cane gripped by someone going on foot, so it is held and belongs to pedestrians."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pedestrian"
+    }
    }
   },
   {
@@ -93,7 +199,54 @@
     "text": "The last word confused and one more",
     "enumeration": "7"
    },
-   "solution": "ANEMONE"
+   "solution": "ANEMONE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 23,
+       "note": "joins a further piece on to what came before"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confused",
+         "at": 14,
+         "note": "something confused is jumbled, so letters here are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The last word",
+         "at": 0,
+         "gives": "AMEN",
+         "note": "a prayer closes with amen"
+        }
+       ]
+      },
+      {
+       "words": "one more",
+       "at": 27,
+       "gives": "ONE",
+       "note": "the extra item is simply the number one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone muddles the end of an argument and then adds yet another remark.",
+     "walkthrough": "'Confused' turns AMEN into ANEM, and 'and one more' adds ONE. Nothing in the clue defines the answer, a flower, as old Times clues allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "word"
+    }
+   }
   },
   {
    "number": 4,
@@ -106,6 +259,43 @@
    "clue": {
     "text": "It sounds as if this hill were an imitation of another",
     "enumeration": "5"
+   },
+   "solution": "KOPJE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this hill",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "KOPJE",
+     "indicators": [
+      {
+       "text": "It sounds as if",
+       "at": 0,
+       "note": "says that a word is to be taken by ear, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an imitation of another",
+       "at": 31,
+       "gives": "COPY",
+       "note": "something imitating another thing is a copy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hill looks so like its neighbour that it might be a fake.",
+     "walkthrough": "'It sounds as if' makes it a homophone of COPY. The word is South African Dutch, so its J is said like a Y.",
+     "definitionFit": "It is the South African word for a small isolated hill."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "imitation"
+    }
    }
   },
   {
@@ -117,8 +307,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "Did he get \" knocks \" on 5 the stage ?",
+    "text": "Did he get \" knocks \" on the stage ?",
     "enumeration": "5"
+   },
+   "solution": "NERVO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Did he get \" knocks \" on the stage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Did he get \" knocks \" on the stage",
+       "at": 0,
+       "note": "said aloud, 'knocks' is the surname Knox: which comedian had Teddy Knox as his stage partner?"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Knocks' sounds like Knox. Jimmy Nervo and Teddy Knox were a British comedy double act, part of the Crazy Gang.",
+     "definitionFit": "Jimmy of that name performed with Teddy Knox in a British music-hall double act, part of the Crazy Gang."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "knocks"
+    }
    }
   },
   {
@@ -133,7 +351,28 @@
     "text": "Needlework to taste?",
     "enumeration": "7"
    },
-   "solution": "SAMPLED"
+   "solution": "SAMPLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Needlework",
+      "at": 0,
+      "meaning": "a piece of embroidery made to show off one's stitches"
+     },
+     {
+      "text": "to taste?",
+      "at": 11,
+      "meaning": "loosely, a person whose job is to taste; the question mark owns up to the stretch from verb to noun"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A child's embroidered show of stitches goes by this name, and so does a person who tries a little of something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "taste"
+    }
+   }
   },
   {
    "number": 7,
@@ -146,6 +385,34 @@
    "clue": {
     "text": "Used, of course, in crossing the threshold",
     "enumeration": "7"
+   },
+   "solution": "INSTEPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Used, of course, in crossing the threshold",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Used, of course, in crossing the threshold",
+       "at": 0,
+       "note": "parts of the feet, which carry you through a doorway; split in two, the word describes someone entering"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Split after two letters, the answer describes a person coming through a door, which is why it is used 'of course' at a threshold.",
+     "definitionFit": "These arched parts of the feet are used in walking, and the word itself splits into an entrance on foot."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "threshold"
+    }
    }
   },
   {
@@ -166,7 +433,34 @@
      }
     ]
    },
-   "solution": "KNITTINGNEEDLES"
+   "solution": "KNITTINGNEEDLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They have no eye for stitchery",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They have no eye for stitchery",
+       "at": 0,
+       "note": "the eye is the hole for thread: these tools make stitches yet do not have one"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'No eye for' sounds like people with poor taste in embroidery, but the eye is the hole that a sewing tool has and these tools lack.",
+     "definitionFit": "Unlike the sewing sort, these tools for working wool make stitches without a hole for thread."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "eye"
+    }
+   }
   },
   {
    "number": 9,
@@ -180,7 +474,53 @@
     "text": "Here we are, below the main fracture",
     "enumeration": "6"
    },
-   "solution": "ANIMUS"
+   "solution": "ANIMUS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "below the",
+       "at": 13,
+       "note": "in a down entry, this piece stands lower in the grid than the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "fracture",
+         "at": 28,
+         "note": "a fracture is a break, so letters are broken up and reset"
+        }
+       ],
+       "parts": [
+        {
+         "words": "main",
+         "at": 23,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "Here we are",
+       "at": 0,
+       "gives": "US",
+       "note": "we, as an object, are us"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Miners or plumbers report that they have reached the spot beneath the burst pipe.",
+     "walkthrough": "'Fracture' breaks MAIN into ANIM, and US stands 'below' it in this down entry. Nothing in the clue defines the answer, which means hostility."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "main"
+    }
+   }
   },
   {
    "number": 10,
@@ -193,6 +533,33 @@
    "clue": {
     "text": "Boniface",
     "enumeration": "9"
+   },
+   "solution": "INNKEEPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Boniface",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Boniface",
+       "at": 0,
+       "note": "not the saint: a character of this name in Farquhar's play The Beaux' Stratagem, whose name became a word for his trade"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The saint comes to mind first, but Boniface is the landlord in George Farquhar's 1707 comedy The Beaux' Stratagem.",
+     "definitionFit": "Farquhar's jovial landlord in The Beaux' Stratagem made his name a general term for a publican."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Boniface"
+    }
    }
   },
   {
@@ -207,7 +574,35 @@
     "text": "Changed as I am",
     "enumeration": "5"
    },
-   "solution": "MASAI"
+   "solution": "MASAI",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Changed",
+       "at": 0,
+       "note": "to be changed is to be altered, so letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "as I am",
+       "at": 8,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone declares that they are a different person now.",
+     "walkthrough": "'Changed' rearranges AS I AM. Nothing in the clue defines the answer, an East African people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Changed"
+    }
+   }
   },
   {
    "number": 12,
@@ -221,7 +616,53 @@
     "text": "Met a reverse at the post office",
     "enumeration": "5"
    },
-   "solution": "TEMPO"
+   "solution": "TEMPO",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 14,
+       "note": "being at something puts one piece next to another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "a reverse",
+         "at": 4,
+         "note": "a reverse is a turning back, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Met",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "the post office",
+       "at": 17,
+       "gives": "PO",
+       "note": "PO is the usual abbreviation for a post office"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody suffered a setback while queueing for stamps.",
+     "walkthrough": "'A reverse' is a setback on the surface but turns MET into TEM; 'at' sets PO beside it. Nothing in the clue defines the answer, a musical speed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reverse"
+    }
+   }
   },
   {
    "number": 13,
@@ -235,7 +676,33 @@
     "text": "Must be avoided by those who wish to harden off",
     "enumeration": "9"
    },
-   "solution": "EMOLLIENT"
+   "solution": "EMOLLIENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Must be avoided by those who wish to harden off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Must be avoided by those who wish to harden off",
+       "at": 0,
+       "note": "anyone wanting to get tougher should keep clear of a substance that softens"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Harden off' is a gardener's phrase for toughening seedlings outdoors; here it is just the opposite of softening.",
+     "definitionFit": "It is a substance that softens the skin, the last thing for anybody trying to toughen up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "harden"
+    }
+   }
   },
   {
    "number": 14,
@@ -249,7 +716,35 @@
     "text": "Dues to be revised",
     "enumeration": "6"
    },
-   "solution": "OUSTED"
+   "solution": "OUSTED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "be revised",
+       "at": 8,
+       "note": "to be revised is to be altered, so letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dues to",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A club announces that its subscription fees are going to change.",
+     "walkthrough": "'Be revised' rearranges DUES TO; the 'to' is part of the letters. Nothing in the clue defines the answer, meaning driven out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "to"
+    }
+   }
   },
   {
    "number": 15,
@@ -263,7 +758,43 @@
     "text": "\" Go to it \" for the dance",
     "enumeration": "3"
    },
-   "solution": "TAN"
+   "solution": "TAN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "to it \" for",
+       "at": 5,
+       "note": "something must be joined to the entry to make the longer word, so the entry is that word without it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the dance",
+       "at": 17,
+       "gives": "TANGO",
+       "note": "the tango is a ballroom dance from Argentina"
+      },
+      {
+       "words": "Go",
+       "at": 2,
+       "gives": "GO",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An eager voice urges somebody to set off for the ball.",
+     "walkthrough": "'To it for' means GO must be added to 'it', the entry, for TANGO; so the entry is TANGO with GO taken off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Go"
+    }
+   }
   },
   {
    "number": 16,
@@ -277,7 +808,33 @@
     "text": "No room for supers in this theatre, surely !",
     "enumeration": "8"
    },
-   "solution": "GADDISON"
+   "solution": "GARRISON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No room for supers in this theatre, surely",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No room for supers in this theatre, surely",
+       "at": 0,
+       "note": "supers are stage extras, supernumeraries; this theatre belongs to troops, where everyone is on the strength"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Supers are supernumeraries, extras on stage. Garrison theatres entertained troops at their base, and a body of regular soldiers carries no spare hands.",
+     "definitionFit": "A military base's playhouse takes this name, and a fixed force of soldiers holds nobody surplus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "supers"
+    }
+   }
   },
   {
    "number": 16,
@@ -291,7 +848,42 @@
     "text": "Should be shot at on the first of 23",
     "enumeration": "3"
    },
-   "solution": "GET"
+   "solution": "GET",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 18,
+       "note": "the entry sits on, or follows, another piece to make a longer word, so it is that word without the piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Should be shot at",
+       "at": 0,
+       "gives": "TARGET",
+       "note": "what one ought to shoot at is a target"
+      },
+      {
+       "words": "the first of 23",
+       "at": 21,
+       "gives": "TAR",
+       "note": "the opening three letters, or first half, of 23 down, TARMAC"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is fair game for the guns from the opening day of a season.",
+     "walkthrough": "'On' means the entry follows TAR, the first half of 23 down, to make TARGET; so the entry is TARGET without TAR."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "first"
+    }
+   }
   },
   {
    "number": 17,
@@ -305,7 +897,40 @@
     "text": "The language of first personal action",
     "enumeration": "3"
    },
-   "solution": "IDO"
+   "solution": "IDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The language",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "first personal",
+       "at": 16,
+       "gives": "I",
+       "note": "the first person singular pronoun is I"
+      },
+      {
+       "words": "action",
+       "at": 31,
+       "gives": "DO",
+       "note": "to act is to do"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grammarian considers how people talk about their own deeds.",
+     "definitionFit": "It is an artificial international tongue, devised in 1907 as a reform of Esperanto."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "first"
+    }
+   }
   },
   {
    "number": 18,
@@ -318,6 +943,34 @@
    "clue": {
     "text": "A suggestion of sartorial infidelity",
     "enumeration": "8"
+   },
+   "solution": "TURNCOAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A suggestion of sartorial infidelity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A suggestion of sartorial infidelity",
+       "at": 0,
+       "note": "a disloyal person whose name sounds like somebody altering a garment"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Infidelity' points to a traitor; 'sartorial', to do with clothes, points to the garment in the traitor's name.",
+     "definitionFit": "It means a traitor, one who changes sides, and names a garment being reversed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "infidelity"
+    }
    }
   },
   {
@@ -332,7 +985,34 @@
     "text": "Linesman for water sport",
     "enumeration": "7"
    },
-   "solution": "RODSTER"
+   "solution": "RODSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Linesman for water sport",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Linesman for water sport",
+       "at": 0,
+       "note": "not a referee's helper: the line is one that is cast into a river to catch something"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Linesman' suggests a touch judge, perhaps at water polo, but this one's line has a hook on it.",
+     "definitionFit": "It is a rare word for an angler, who handles a line in the sport of fishing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Linesman"
+    }
+   }
   },
   {
    "number": 20,
@@ -345,6 +1025,34 @@
    "clue": {
     "text": "This Italian at any rate was a fair knock-out'",
     "enumeration": "7"
+   },
+   "solution": "CARNERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This Italian at any rate was a fair knock-out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This Italian at any rate was a fair knock-out",
+       "at": 0,
+       "note": "'a fair knock-out' is meant literally, in the ring: think of a giant heavyweight boxer of the 1930s"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'A fair knock-out' sounds like praise for a stunner. Primo Carnera was the huge Italian who was world heavyweight boxing champion in 1933-34.",
+     "definitionFit": "Primo of that name was the giant heavyweight boxing champion of the world in 1933-34."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "knock-out"
+    }
    }
   },
   {
@@ -359,7 +1067,59 @@
     "text": "This is not a reverse to a professional",
     "enumeration": "6"
    },
-   "solution": "CROTON"
+   "solution": "PROTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 22,
+       "note": "one piece is brought up to, and joined on to, another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a professional",
+       "at": 25,
+       "gives": "PRO",
+       "note": "pro is short for a professional"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "a reverse",
+         "at": 12,
+         "note": "a reverse is a turning back, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "not",
+         "at": 8,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A setback that would upset an amateur does not trouble an expert.",
+     "walkthrough": "'A reverse' turns NOT into TON, which is joined 'to' PRO. 'This' only points at the entry: the clue never says it is a particle.",
+     "definitionFit": "The clue offers no meaning: the pronoun merely points at the entry, a particle in an atom's nucleus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reverse"
+    }
+   }
   },
   {
    "number": 22,
@@ -373,7 +1133,33 @@
     "text": "The first gives one an option",
     "enumeration": "7"
    },
-   "solution": "REFUSAL"
+   "solution": "REFUSAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The first gives one an option",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The first gives one an option",
+       "at": 0,
+       "note": "put 'first' in front of the word and it becomes the right to be offered something before anybody else"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The word usually means turning something down; with 'first' before it, it is the right to decide before others are asked.",
+     "definitionFit": "Having first of these is a right to accept or decline an offer before others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "first"
+    }
+   }
   },
   {
    "number": 23,
@@ -387,7 +1173,59 @@
     "text": "Whip up in a roundarm way on the road",
     "enumeration": "6"
    },
-   "solution": "TARMAC"
+   "solution": "TARMAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the road",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in a round",
+       "at": 8,
+       "note": "one piece goes round another, enclosing it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 5,
+         "note": "in a down entry, up means the letters climb from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Whip",
+         "at": 0,
+         "gives": "CAT",
+         "note": "the cat, short for cat-o'-nine-tails, is a whip"
+        }
+       ]
+      },
+      {
+       "words": "arm",
+       "at": 18,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A coachman swings a whip with a wide sweep of the arm as they drive.",
+     "walkthrough": "'Up' turns CAT into TAC; 'roundarm', a cricket bowling style, splits into 'round' and 'arm', so TAC goes round ARM.",
+     "definitionFit": "It is the stone-and-tar surface laid on highways."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "roundarm"
+    }
+   }
   },
   {
    "number": 24,
@@ -406,6 +1244,33 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ORDERMARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a sign of tidiness for a girl at school",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a sign of tidiness for a girl at school",
+       "at": 0,
+       "note": "a black mark against a pupil's name, though by its wording it might seem to reward neatness"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The name sounds like praise for neatness; in British girls' schools it was a penalty for being untidy or unruly.",
+     "definitionFit": "In British girls' schools this was a penalty given for bad conduct, despite sounding like a reward."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sign"
+    }
    }
   },
   {
@@ -420,7 +1285,40 @@
     "text": "Colour like a female",
     "enumeration": "5"
    },
-   "solution": "ASHEN"
+   "solution": "ASHEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Colour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "like",
+       "at": 7,
+       "gives": "AS",
+       "note": "like and as both make comparisons"
+      },
+      {
+       "words": "a female",
+       "at": 12,
+       "gives": "HEN",
+       "note": "a hen is a female bird"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shade is said to be as changeable or pretty as a woman.",
+     "definitionFit": "It names a pale grey, the shade of what a fire leaves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "like"
+    }
+   }
   },
   {
    "number": 26,
@@ -434,7 +1332,29 @@
     "text": "Jack is better than ten",
     "enumeration": "5"
    },
-   "solution": "KNAVE"
+   "solution": "KNAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jack",
+      "at": 0,
+      "meaning": "the other name for the lowest court card"
+     },
+     {
+      "text": "better than ten",
+      "at": 8,
+      "meaning": "the card ranking just above the ten in a suit"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Jack' could be a man worth ten others, but he is a playing card.",
+     "definitionFit": "It is the older name for the court card also called the jack, which outranks the ten."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Jack"
+    }
+   }
   },
   {
    "number": 27,
@@ -447,6 +1367,29 @@
    "clue": {
     "text": "Hare's lair ready for printing",
     "enumeration": "5"
+   },
+   "solution": "FORME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hare's lair",
+      "at": 0,
+      "meaning": "the hollow in the grass where the animal lies, with a spelling that has a final E"
+     },
+     {
+      "text": "ready for printing",
+      "at": 12,
+      "meaning": "said of type locked in its frame, all set to go to press"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The hare's bed is usually spelt without the final E, but the longer spelling serves for both senses.",
+     "definitionFit": "A hare's nest in the grass and a body of type locked up for the press share this spelling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ready"
+    }
    }
   },
   {
@@ -461,7 +1404,33 @@
     "text": "How to appear north of the Border",
     "enumeration": "5"
    },
-   "solution": "KYTHE"
+   "solution": "KYTHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How to appear north of the Border",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How to appear north of the Border",
+       "at": 0,
+       "note": "the Border is the one between England and Scotland, so a Scots verb for 'appear' is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like advice on dress for a trip to Scotland, but it asks only for the Scots word for 'appear'.",
+     "definitionFit": "It is a Scots verb meaning to show oneself or become known."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "appear"
+    }
+   }
   },
   {
    "number": 29,
@@ -475,7 +1444,35 @@
     "text": "Principal seat in Chapel",
     "enumeration": "9"
    },
-   "solution": "HEADSTALL"
+   "solution": "HEADSTALL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Principal",
+       "at": 0,
+       "gives": "HEAD",
+       "note": "the principal of a school is its head"
+      },
+      {
+       "words": "seat in Chapel",
+       "at": 10,
+       "gives": "STALL",
+       "note": "a stall is a fixed seat in the choir of a church"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The most important place for a worshipper to sit.",
+     "walkthrough": "Nothing in the clue defines the answer, which is the part of a bridle that fits round a horse's head."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Principal"
+    }
+   }
   },
   {
    "number": 30,
@@ -489,7 +1486,34 @@
     "text": "The Old Lady banks in this street",
     "enumeration": "12"
    },
-   "solution": "THREADNEEDLE"
+   "solution": "THREADNEEDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Old Lady banks in this street",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The Old Lady banks in this street",
+       "at": 0,
+       "note": "the Old Lady is the nickname of the Bank of England, and the clue wants the street where it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "No pensioner is paying in a cheque: the Bank of England is nicknamed the Old Lady after its street in the City of London.",
+     "definitionFit": "The Bank of England, nicknamed the Old Lady, stands on the City of London street of this name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Lady"
+    }
+   }
   }
  ]
 }
