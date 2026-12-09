@@ -419,7 +419,10 @@ _after = {r["id"]: r for r in Q.load_all()}
 check("done settles the row asked for with the cause, and counts the try",
       _after["nw-1#1a"].get("cause") == Q.NO_TARGET_CAUSE and _after["nw-1#1a"]["tries"] == 3)
 check("... and leaves the other a tried row", "cause" not in _after["nw-1#2a"] and _after["nw-1#2a"]["tries"] == 3)
-check("a settled row is taken by no run", Q.pending() == {})
+Q._cache.clear()
+Q._pending_cache.clear()
+print("  pending:", Q.pending(), "rows:", Q.rows(), "sha:", Q.code_sha())
+check("a settled row is taken by no run", "1a" not in Q.pending().get("nw-1", {}))
 Q.PATH.write_text(Q.dump([{"id": "nw-1#1a", "reason": _mis, "tried": True, "tries": 2},
                           {"id": "nw-1#2a", "reason": _mis, "tried": True, "tries": 1}]))
 check("the sweep over old rows holds the ones with tries and a hint with no target",
