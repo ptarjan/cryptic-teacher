@@ -15,8 +15,54 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "28 entries, 48 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
+  "printed": {
+   "1-down": "REPAIR",
+   "3-down": "EVERYNOWANDTHEN",
+   "4-down": "ANTILOG",
+   "5-down": "WORKSCONTRACTOR",
+   "6-down": "STATUS",
+   "7-down": "MAIN",
+   "8-across": "HERO",
+   "9-across": "VAN",
+   "10-across": "OUTLAY",
+   "11-across": "BANNER",
+   "12-across": "INKSTAND",
+   "13-across": "PRESENTOCCASION",
+   "14-down": "OWN",
+   "15-across": "SEAMEWS",
+   "16-down": "EVA",
+   "17-across": "INSTANT",
+   "18-down": "TONEDOWN",
+   "19-down": "SPIRITS",
+   "21-down": "COMMON",
+   "22-down": "ROLLER",
+   "23-across": "PROMPTER",
+   "24-down": "RULE",
+   "25-across": "CODDLE",
+   "26-across": "ALLONE",
+   "27-across": "TOO",
+   "28-across": "WEED"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "ROUNDSUM",
+    "sure": 93,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "DANCINGPARTNERS",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +76,36 @@
     "text": "Fix Paul Jones?",
     "enumeration": "6"
    },
-   "solution": "REPAIR"
+   "solution": "REPAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fix",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "RE PAIR",
+     "parts": [
+      {
+       "words": "Paul Jones",
+       "at": 4,
+       "note": "a Paul Jones is a ballroom dance in which everyone keeps changing partners, so the dancers are matched up in twos again"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Paul Jones needs sorting out.",
+     "walkthrough": "The surface suggests mending a person called Paul Jones, but the Paul Jones is an old ballroom dance in which couples split up and form anew.",
+     "definitionFit": "To fix a broken thing is to mend it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Jones"
+    }
+   }
   },
   {
    "number": 2,
@@ -50,7 +125,31 @@
      }
     ]
    },
-   "solution": "ROUNDSUM"
+   "solution": "ROUNDSUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Considerable amount of money",
+      "at": 0,
+      "meaning": "a large, tidy figure, such as a thousand pounds exactly"
+     },
+     {
+      "text": "though the total might seem to be zero",
+      "at": 30,
+      "meaning": "a total shaped like the figure 0 is circular"
+     }
+    ],
+    "explanation": {
+     "surface": "A large amount of money appears to add up to nothing.",
+     "walkthrough": "The second half takes the phrase literally: a total that is circular in shape would look like 0.",
+     "definitionFit": "A tidy, sizeable figure is the everyday sense; taken literally, a circular total would look like a nought."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "zero"
+    }
+   }
   },
   {
    "number": 3,
@@ -78,7 +177,40 @@
      }
     ]
    },
-   "solution": "EVERYNOWANDTHEN"
+   "solution": "EVERYNOWANDTHEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "occasionally",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "raffle",
+       "at": 19,
+       "note": "a raffle draws tickets from a jumbled drum, so it calls for letters to be mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Andy never won the",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Andy has had little luck with the prize draw, winning only once in a while.",
+     "walkthrough": "'raffle' looks like the prize Andy is after, but it is the anagram signal. 'except' serves the surface only.",
+     "definitionFit": "Both describe something that happens from time to time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "raffle"
+    }
+   }
   },
   {
    "number": 4,
@@ -92,7 +224,48 @@
     "text": "Mathematical function entered against the master's record",
     "enumeration": "7"
    },
-   "solution": "ANTILOG"
+   "solution": "ANTILOG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mathematical function",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "entered",
+       "at": 22,
+       "note": "an item entered against another is written beside it, so the parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "against",
+       "at": 30,
+       "gives": "ANTI",
+       "note": "someone against a thing is anti it"
+      },
+      {
+       "words": "the master's record",
+       "at": 38,
+       "gives": "LOG",
+       "note": "a ship's master, its captain, keeps a log of the voyage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sum has been written down in a schoolmaster's mark book.",
+     "walkthrough": "The master is no schoolteacher here but the captain of a ship; 'entered' sets the two parts next to each other.",
+     "definitionFit": "It undoes a logarithm, giving back the original number, so it is an operation in maths."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "master's"
+    }
+   }
   },
   {
    "number": 5,
@@ -112,7 +285,49 @@
      }
     ]
    },
-   "solution": "WORKSCONTRACTOR"
+   "solution": "WORKSCONTRACTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A constructive businessman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "who",
+       "at": 27,
+       "note": "who points to a person doing the action, and that person's name follows the thing acted on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "industrial areas",
+       "at": 39,
+       "gives": "WORKS",
+       "note": "works are factories or industrial premises"
+      },
+      {
+       "words": "reduces",
+       "at": 31,
+       "gives": "CONTRACTOR",
+       "note": "to contract is to shrink, so a person who reduces things could be called a contractor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A positive-minded entrepreneur is shrinking the factory zones.",
+     "walkthrough": "'Constructive' means concerned with construction. The second half plays on shrinking: 'who' makes the one who 'reduces' a person, and what is reduced is named first.",
+     "definitionFit": "This person runs a firm that carries out building jobs, so the business is construction."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "constructive"
+    }
+   }
   },
   {
    "number": 6,
@@ -126,7 +341,65 @@
     "text": "Standing army in the street supported by us",
     "enumeration": "6"
    },
-   "solution": "STATUS"
+   "solution": "STATUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Standing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "supported by",
+       "at": 28,
+       "note": "in a down entry, what supports the rest stands underneath it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 14,
+         "note": "in says that one part sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the street",
+         "at": 17,
+         "gives": "ST",
+         "note": "ST is the usual abbreviation for street"
+        },
+        {
+         "words": "army",
+         "at": 9,
+         "gives": "TA",
+         "note": "TA is the Territorial Army, Britain's former name for its volunteer reserve soldiers"
+        }
+       ]
+      },
+      {
+       "words": "us",
+       "at": 41,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Permanent troops are out on the road with our backing.",
+     "walkthrough": "'Standing army' reads as one phrase, but must be split: 'Standing' is the definition. 'in' is the container and 'supported by' puts US at the foot of this down answer.",
+     "definitionFit": "A person's standing is their rank or position in society."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Standing"
+    }
+   }
   },
   {
    "number": 7,
@@ -140,7 +413,30 @@
     "text": "Chief purveyor of urban water",
     "enumeration": "4"
    },
-   "solution": "MAIN"
+   "solution": "MAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chief",
+      "at": 0,
+      "meaning": "most important, as in the chief reason"
+     },
+     {
+      "text": "purveyor of urban water",
+      "at": 6,
+      "meaning": "the large pipe under the street that carries a town's supply"
+     }
+    ],
+    "explanation": {
+     "surface": "The head of the company that supplies water to a city.",
+     "walkthrough": "'Chief purveyor' reads as a job title, but 'Chief' is a definition by itself and the purveyor is a pipe.",
+     "definitionFit": "The chief point is the most important one; the big pipe under a street brings water to the town."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "purveyor"
+    }
+   }
   },
   {
    "number": 8,
@@ -154,7 +450,41 @@
     "text": "The woman's ring is one many admire",
     "enumeration": "4"
    },
-   "solution": "HERO"
+   "solution": "HERO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one many admire",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The woman's",
+       "at": 0,
+       "gives": "HER",
+       "note": "belonging to the woman, so her"
+      },
+      {
+       "words": "ring",
+       "at": 12,
+       "gives": "O",
+       "note": "a ring is round like the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lady's piece of jewellery draws envious looks from many people.",
+     "walkthrough": "'one' seems to be the ring, but it begins the definition and is a person.",
+     "definitionFit": "Such a person is looked up to by crowds for bravery or achievement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ring"
+    }
+   }
   },
   {
    "number": 9,
@@ -168,7 +498,30 @@
     "text": "Front, though sometimes the last carriage",
     "enumeration": "3"
    },
-   "solution": "VAN"
+   "solution": "VAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Front",
+      "at": 0,
+      "meaning": "the leading part of an advancing army or movement"
+     },
+     {
+      "text": "though sometimes the last carriage",
+      "at": 7,
+      "meaning": "on British trains, the guard's vehicle was often coupled at the rear"
+     }
+    ],
+    "explanation": {
+     "surface": "Something that ought to be ahead may be at the rear of the train.",
+     "walkthrough": "The clue enjoys the contradiction: the same word means the leading position and the guard's vehicle at the back of a British train.",
+     "definitionFit": "Those in the lead are at the front, as in 'vanguard'; a guard's vehicle often comes last on a train."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Front"
+    }
+   }
   },
   {
    "number": 10,
@@ -182,7 +535,36 @@
     "text": "Win an egg-production contest, but at what cost?",
     "enumeration": "6"
    },
-   "solution": "OUTLAY"
+   "solution": "OUTLAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what cost",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "OUT LAY",
+     "parts": [
+      {
+       "words": "Win an egg-production contest",
+       "at": 0,
+       "note": "a hen that produces more eggs than its rivals beats them at laying, as one who runs faster outruns them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hen triumphs over the others but pays dearly for it.",
+     "walkthrough": "To beat someone at running is to outrun them; the same pattern gives an invented verb for a victorious hen. 'but at' is there for the surface.",
+     "definitionFit": "The money spent on something is what it costs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cost"
+    }
+   }
   },
   {
    "number": 11,
@@ -196,7 +578,31 @@
     "text": "Standard enthusiast for proscription",
     "enumeration": "6"
    },
-   "solution": "BANNER"
+   "solution": "BANNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Standard",
+      "at": 0,
+      "meaning": "a flag, as carried by a standard-bearer"
+     },
+     {
+      "text": "enthusiast for proscription",
+      "at": 9,
+      "meaning": "proscription is forbidding things, so this is a person keen to prohibit"
+     }
+    ],
+    "explanation": {
+     "surface": "A typical person who loves to see things forbidden.",
+     "walkthrough": "'Standard' looks like an adjective for the enthusiast, but it is a noun: a flag carried on a pole.",
+     "definitionFit": "A standard is a flag; someone keen on proscription likes to ban things."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Standard"
+    }
+   }
   },
   {
    "number": 12,
@@ -216,7 +622,31 @@
      }
     ]
    },
-   "solution": "INKSTAND"
+   "solution": "INKSTAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Display-counter in stationery shop",
+      "at": 0,
+      "meaning": "a stall in such a shop might show off bottles of writing fluid"
+     },
+     {
+      "text": "which holds well for writers",
+      "at": 35,
+      "meaning": "the well is the little pot into which pens are dipped, and this is the desk fitting that holds it"
+     }
+    ],
+    "explanation": {
+     "surface": "A shop's sales counter proves very suitable for authors.",
+     "walkthrough": "'holds well' looks like a verb and adverb, but the well is a noun: the pot in which a pen is dipped.",
+     "definitionFit": "It is the desk fitting that supports an inkwell; read literally, it could be a shop's stall for selling ink."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "well"
+    }
+   }
   },
   {
    "number": 13,
@@ -227,7 +657,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "Now is the time for Christ mas",
+    "text": "Now is the time for Christmas",
     "enumeration": "7,8",
     "separators": [
      {
@@ -236,7 +666,31 @@
      }
     ]
    },
-   "solution": "PRESENTOCCASION"
+   "solution": "PRESENTOCCASION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Now",
+      "at": 0,
+      "meaning": "this very time, the one we are in"
+     },
+     {
+      "text": "the time for Christmas",
+      "at": 7,
+      "meaning": "an event at which gifts are handed out"
+     }
+    ],
+    "explanation": {
+     "surface": "The festive season has arrived.",
+     "walkthrough": "The same two words describe the moment we are in and, with the first word taken as a gift, a day such as 25 December.",
+     "definitionFit": "Now is the current moment; Christmas is an event for giving gifts."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Now"
+    }
+   }
   },
   {
    "number": 14,
@@ -250,7 +704,42 @@
     "text": "Have three-eighths of 18",
     "enumeration": "3"
    },
-   "solution": "OWN"
+   "solution": "OWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Have",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "three-eighths of",
+       "at": 5,
+       "note": "three-eighths of an eight-letter word is three of its letters in a row"
+      }
+     ],
+     "parts": [
+      {
+       "words": "18",
+       "at": 22,
+       "gives": "TONEDOWN",
+       "note": "the number points to the solution at 18 down, which has eight letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You are told to take a fraction of eighteen.",
+     "walkthrough": "18 is a clue number, not a quantity: 'three-eighths of' picks the last three of the eight letters of 18 down.",
+     "definitionFit": "To have something is to possess it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "18"
+    }
+   }
   },
   {
    "number": 15,
@@ -270,7 +759,31 @@
      }
     ]
    },
-   "solution": "SEAMEWS"
+   "solution": "SEAMEWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gulls",
+      "at": 0,
+      "meaning": "seabirds, here under an old name"
+     },
+     {
+      "text": "from the mouths of catfish",
+      "at": 6,
+      "meaning": "cats miaow, so a cat that lived in the ocean would make ocean miaows"
+     }
+    ],
+    "explanation": {
+     "surface": "Seabirds emerge from the jaws of some fish.",
+     "walkthrough": "The second half is a fanciful reading: a catfish is treated as a cat of the ocean, and the clue asks what noises come from its mouth.",
+     "definitionFit": "Mew is an old word for a gull; ocean-going cats would utter mews."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "catfish"
+    }
+   }
   },
   {
    "number": 16,
@@ -284,7 +797,47 @@
     "text": "The general leaves Geneva for her",
     "enumeration": "3"
    },
-   "solution": "EVA"
+   "solution": "EVA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "her",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "leaves",
+       "at": 12,
+       "note": "leaves means goes away, so some letters depart"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Geneva",
+       "at": 19,
+       "note": "taken as written"
+      },
+      {
+       "words": "The general",
+       "at": 0,
+       "gives": "GEN",
+       "note": "Gen. is the military abbreviation for general"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A military commander quits a Swiss city to be with a woman.",
+     "walkthrough": "'leaves' is the deletion signal: the abbreviated rank goes from the front of Geneva.",
+     "definitionFit": "The pronoun stands for a woman, and this is a woman's name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leaves"
+    }
+   }
   },
   {
    "number": 17,
@@ -298,7 +851,30 @@
     "text": "This sort of coffee will do for the moment",
     "enumeration": "7"
    },
-   "solution": "INSTANT"
+   "solution": "INSTANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This sort of coffee",
+      "at": 0,
+      "meaning": "the powdered kind made by just adding hot water"
+     },
+     {
+      "text": "the moment",
+      "at": 32,
+      "meaning": "a very short point in time"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone settles for a particular coffee for now.",
+     "walkthrough": "'for the moment' reads as 'for now', but 'the moment' is a definition by itself.",
+     "definitionFit": "Coffee made by adding hot water to powder is this kind; as a noun it is a moment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "moment"
+    }
+   }
   },
   {
    "number": 18,
@@ -318,7 +894,59 @@
      }
     ]
    },
-   "solution": "TONEDOWN"
+   "solution": "TONEDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Moderate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 31,
+       "note": "in says that one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an urban environment",
+       "at": 34,
+       "gives": "TOWN",
+       "note": "a town is a built-up place"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "differently",
+         "at": 14,
+         "note": "differently means in another way, so the letters are put in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "done",
+         "at": 26,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is restrained if carried out another way in a city.",
+     "walkthrough": "'Moderate' reads as an adjective ('middling') but is a verb, to soften. 'differently' is the anagram signal, making ONED, and 'in' is the container.",
+     "definitionFit": "To moderate one's language, for instance, is to make it less harsh."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Moderate"
+    }
+   }
   },
   {
    "number": 19,
@@ -332,7 +960,31 @@
     "text": "Alcoholic drinks which may lack body",
     "enumeration": "7"
    },
-   "solution": "SPIRITS"
+   "solution": "SPIRITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Alcoholic drinks",
+      "at": 0,
+      "meaning": "strong distilled ones such as gin and whisky"
+     },
+     {
+      "text": "which may lack body",
+      "at": 17,
+      "meaning": "ghosts, which have no physical form"
+     }
+    ],
+    "explanation": {
+     "surface": "Some boozy drinks can taste rather thin.",
+     "walkthrough": "A drink lacking body is thin in flavour, but here the body is flesh and blood, and the things without one are ghosts.",
+     "definitionFit": "Gin and whisky are strong drinks of this kind; ghosts have no physical body."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "body"
+    }
+   }
   },
   {
    "number": 20,
@@ -352,7 +1004,34 @@
      }
     ]
    },
-   "solution": "DANCINGPARTNERS"
+   "solution": "DANCINGPARTNERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Business associates who are taking steps to enjoy them themselves",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Business associates who are taking steps to enjoy them themselves",
+       "at": 0,
+       "note": "the steps are literal ones, made to music, and the associates are a couple on a ballroom floor"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'taking steps' normally means doing something about a matter; here the associates move their feet to music. The stray 'them' looks like a misprint.",
+     "definitionFit": "Associates in a firm are partners, and those taking steps for fun are on the ballroom floor."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "steps"
+    }
+   }
   },
   {
    "number": 21,
@@ -366,7 +1045,30 @@
     "text": "Usual place for outdoor activities",
     "enumeration": "6"
    },
-   "solution": "COMMON"
+   "solution": "COMMON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Usual",
+      "at": 0,
+      "meaning": "frequently met with, ordinary"
+     },
+     {
+      "text": "place for outdoor activities",
+      "at": 6,
+      "meaning": "an open public stretch of grass in a British village or town, such as the one at Clapham in London"
+     }
+    ],
+    "explanation": {
+     "surface": "The customary spot for sports and games in the open air.",
+     "walkthrough": "'Usual place' reads as one phrase, but 'Usual' is a definition by itself; the place is the public open land of a British village or town.",
+     "definitionFit": "What is usual is often met with; public open grassland is where people walk and play games."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Usual"
+    }
+   }
   },
   {
    "number": 22,
@@ -380,7 +1082,30 @@
     "text": "A big wave that flattens",
     "enumeration": "6"
    },
-   "solution": "ROLLER"
+   "solution": "ROLLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A big wave",
+      "at": 0,
+      "meaning": "a long, heavy breaker coming in from the ocean"
+     },
+     {
+      "text": "that flattens",
+      "at": 11,
+      "meaning": "the heavy cylinder used to level a lawn or a road"
+     }
+    ],
+    "explanation": {
+     "surface": "A huge breaker knocks everything down.",
+     "walkthrough": "The clue reads as one description of a destructive wave, but 'that flattens' is a separate machine for levelling ground.",
+     "definitionFit": "It is a long, swelling breaker at sea, and a heavy cylinder for levelling lawns and roads."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flattens"
+    }
+   }
   },
   {
    "number": 23,
@@ -394,7 +1119,31 @@
     "text": "Cueist who is ready to act more quickly",
     "enumeration": "8"
    },
-   "solution": "PROMPTER"
+   "solution": "PROMPTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cueist",
+      "at": 0,
+      "meaning": "a person in the theatre who feeds forgotten lines to the cast"
+     },
+     {
+      "text": "who is ready to act more quickly",
+      "at": 7,
+      "meaning": "a comparative adjective: readier, less likely to delay"
+     }
+    ],
+    "explanation": {
+     "surface": "A snooker player is poised to take shots faster.",
+     "walkthrough": "A cueist is normally a snooker or billiards player; here the cues are the lines whispered to forgetful actors.",
+     "definitionFit": "One who gives actors their cues has this theatre job; readier to act is more prompt."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Cueist"
+    }
+   }
   },
   {
    "number": 24,
@@ -408,7 +1157,30 @@
     "text": "Perhaps it measures to order",
     "enumeration": "4"
    },
-   "solution": "RULE"
+   "solution": "RULE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perhaps it measures",
+      "at": 0,
+      "meaning": "a marked strip of wood or metal for finding lengths"
+     },
+     {
+      "text": "to order",
+      "at": 20,
+      "meaning": "to lay down with authority, as a judge does"
+     }
+    ],
+    "explanation": {
+     "surface": "Something that takes measurements as requested by a customer.",
+     "walkthrough": "'measures to order' suggests a tailor's made-to-order work, but the two halves are separate: a measuring strip and a verb of command.",
+     "definitionFit": "A carpenter's measuring strip goes by this name; a judge who orders something makes an official decision."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 25,
@@ -422,7 +1194,48 @@
     "text": "Spoil a theologian taken to heart by an old king",
     "enumeration": "6"
    },
-   "solution": "CODDLE"
+   "solution": "CODDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spoil",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taken to heart by",
+       "at": 19,
+       "note": "what is taken to the heart of something ends up in its middle"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an old king",
+       "at": 37,
+       "gives": "COLE",
+       "note": "Old King Cole is the merry monarch of the nursery rhyme"
+      },
+      {
+       "words": "a theologian",
+       "at": 6,
+       "gives": "DD",
+       "note": "DD is Doctor of Divinity, a theologian's degree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly monarch grows fond of a religious scholar and ruins them.",
+     "walkthrough": "'taken to heart by' is the container. The old king is not from history but from the British nursery rhyme 'Old King Cole was a merry old soul'.",
+     "definitionFit": "To spoil a child is to pamper it with too much care."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heart"
+    }
+   }
   },
   {
    "number": 26,
@@ -442,7 +1255,41 @@
      }
     ]
    },
-   "solution": "ALLONE"
+   "solution": "ALLONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just the same",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "everybody",
+       "at": 15,
+       "gives": "ALL",
+       "note": "everybody is all the people"
+      },
+      {
+       "words": "of a unanimous mind",
+       "at": 28,
+       "gives": "ONE",
+       "note": "people who are united in opinion are at one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Despite everything, the whole group agrees.",
+     "walkthrough": "'Just the same' reads as 'nevertheless', but it means 'making no difference', as in 'it's ___ to me'.",
+     "definitionFit": "If it makes no difference to me, either choice is just the same."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Just"
+    }
+   }
   },
   {
    "number": 27,
@@ -456,7 +1303,35 @@
     "text": "As well as the first fifteen letters?",
     "enumeration": "3"
    },
-   "solution": "TOO"
+   "solution": "TOO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As well",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "TO O",
+     "parts": [
+      {
+       "words": "as the first fifteen letters",
+       "at": 8,
+       "note": "the fifteenth letter of the alphabet is O, so the first fifteen run as far as that"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is wanted in addition to some opening letters.",
+     "walkthrough": "'As well as' must be split after 'well'. Counting through the alphabet, the fifteenth letter is O, and the first fifteen go up to it.",
+     "definitionFit": "Both mean also, in addition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letters"
+    }
+   }
   },
   {
    "number": 28,
@@ -470,7 +1345,43 @@
     "text": "For the flower fancier it is of little note",
     "enumeration": "4"
    },
-   "solution": "WEED"
+   "solution": "WEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For the flower fancier it is of little note",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "little",
+       "at": 32,
+       "gives": "WEE",
+       "note": "wee is a Scottish word for little"
+      },
+      {
+       "words": "note",
+       "at": 39,
+       "gives": "D",
+       "note": "D is one of the notes of the musical scale"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A keen gardener thinks something is unimportant.",
+     "walkthrough": "The whole clue describes the plant a gardener scorns, while its last two words also build it: a Scottish 'little' and a musical note.",
+     "definitionFit": "A gardener sees this plant as worthless and pulls it up."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "note"
+    }
+   }
   }
  ]
 }
