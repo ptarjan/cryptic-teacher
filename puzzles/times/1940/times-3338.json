@@ -15,8 +15,53 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
+  "printed": {
+   "1-across": "FREES",
+   "1-down": "FALSEFIRE",
+   "2-down": "EVESHAM",
+   "3-down": "SAHIB",
+   "4-across": "BARBARIAN",
+   "4-down": "BASUTOS",
+   "5-down": "ROSTRUM",
+   "7-down": "IMITATE",
+   "8-down": "NEGUS",
+   "9-across": "LEECHES",
+   "10-across": "SORTING",
+   "11-across": "EXHIBITOR",
+   "13-across": "INMATES",
+   "14-down": "TOMMYGUNS",
+   "15-across": "MASHERS",
+   "16-down": "SIGNPOSTS",
+   "17-across": "ERASMUS",
+   "18-down": "ABELARD",
+   "19-down": "STABLES",
+   "20-across": "POSTBAG",
+   "20-down": "PIKEMEN",
+   "21-down": "BEELINE",
+   "22-across": "CRECY",
+   "22-down": "CASTE",
+   "23-across": "ANKLEDEEP",
+   "24-down": "EIGHT",
+   "25-across": "SEAGULL",
+   "26-across": "MAGPIES",
+   "27-across": "ELDESTSON",
+   "28-across": "TRESS"
+  },
+  "looked": {
+   "6-down": {
+    "answer": "AIRLOSSES",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +75,11 @@
     "text": "Liberates 'round the top of the wall ?",
     "enumeration": "5"
    },
-   "solution": "FREES"
+   "solution": "FREES",
+   "annotationWithheld": {
+    "why": "Held as \"Liberates 'round the top of the wall ?\": FREES sounds like FRIEZE (round the top of the wall), but no word in the clue signals a homophone.",
+    "clue": "Liberates 'round the top of the wall ?"
+   }
   },
   {
    "number": 1,
@@ -50,7 +99,32 @@
      }
     ]
    },
-   "solution": "FALSEFIRE"
+   "solution": "FALSEFIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"The king rises: What, frighted with!\" (Shakespeare)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The king rises: What, frighted with!\" (Shakespeare)",
+       "at": 1,
+       "note": "a quotation to complete: Hamlet's taunt when Claudius breaks up the play"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Ophelia says 'The king rises' and Hamlet jeers that he is scared by a mere blank shot; supply his last two words.",
+     "definitionFit": "Hamlet mocks Claudius for taking fright at a gun discharged without shot."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -64,7 +138,41 @@
     "text": "A' woman doesn't have a real following in Worcestershire",
     "enumeration": "7"
    },
-   "solution": "EVESHAM"
+   "solution": "EVESHAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Worcestershire",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A' woman",
+       "at": 0,
+       "gives": "EVE",
+       "note": "Eve, the first woman in the Bible"
+      },
+      {
+       "words": "doesn't have a real following",
+       "at": 9,
+       "gives": "SHAM",
+       "note": "if what follows is not real, it is a sham"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman in an English county has no genuine supporters.",
+     "walkthrough": "The 'following' is simply what comes next after the woman's name, not her admirers.",
+     "definitionFit": "It is a market town in that English county, on the River Avon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "following"
+    }
+   }
   },
   {
    "number": 3,
@@ -78,7 +186,32 @@
     "text": "European in India",
     "enumeration": "5"
    },
-   "solution": "SAHIB"
+   "solution": "SAHIB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "European in India",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "European in India",
+       "at": 0,
+       "note": "a plain description: the title Indians used under British rule when addressing a white man"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay; it is a straight definition from the days of the Raj, British rule in India.",
+     "definitionFit": "Under the Raj this was the respectful term for a white man."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -92,7 +225,48 @@
     "text": "A Scotsman' doubly barred",
     "enumeration": "9"
    },
-   "solution": "BARBARIAN"
+   "solution": "BARBARIAN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "doubly",
+         "at": 12,
+         "note": "doubly means two times over, so a piece is written out twice"
+        }
+       ],
+       "parts": [
+        {
+         "words": "barred",
+         "at": 19,
+         "gives": "BAR",
+         "note": "something barred is fitted with a BAR"
+        }
+       ]
+      },
+      {
+       "words": "A Scotsman'",
+       "at": 0,
+       "gives": "IAN",
+       "note": "Ian is a typically Scottish man's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man from Scotland is shut out by two separate bans.",
+     "walkthrough": "There is no definition: the pieces alone give the answer. The Scotsman comes last, behind the two bars."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "barred"
+    }
+   }
   },
   {
    "number": 4,
@@ -106,7 +280,41 @@
     "text": "They can make us boast",
     "enumeration": "7"
    },
-   "solution": "BASUTOS"
+   "solution": "BASUTOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "can make",
+       "at": 5,
+       "note": "can make means can be turned into, so the letters may be reordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "us boast",
+       "at": 14,
+       "note": "taken as written, these are the seven letters to work on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain people inspire the rest of us to brag.",
+     "walkthrough": "'can make' rearranges US BOAST. The definition is only 'They', so the solver must recognise a people.",
+     "definitionFit": "The pronoun stands for a people, those of southern Africa's present-day Lesotho."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "make"
+    }
+   }
   },
   {
    "number": 5,
@@ -120,7 +328,34 @@
     "text": "It's useless to those who can't stand speaking",
     "enumeration": "7"
    },
-   "solution": "ROSTRUM"
+   "solution": "ROSTRUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's useless to those who can't stand speaking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's useless to those who can't stand speaking",
+       "at": 0,
+       "note": "'can't stand' is literal: they are unable to be on their feet as they talk"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Can't stand' suggests hating speeches; here it means being unable to stand up and make one.",
+     "definitionFit": "A public speaker's platform is no help to anyone unable to stand on it and talk."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stand"
+    }
+   }
   },
   {
    "number": 6,
@@ -139,6 +374,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "AIRLOSSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suffered by Göring and punctured tyres",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Suffered by Göring and punctured tyres",
+       "at": 0,
+       "note": "one phrase fits both: the Luftwaffe chief's planes shot down, and what escapes from a flat"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Göring commanded the German air force, so in this wartime puzzle he is losing aircraft; a tyre loses what keeps it inflated.",
+     "definitionFit": "Göring's Luftwaffe had planes destroyed in battle, while a flat tyre leaks what inflated it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Suffered"
+    }
    }
   },
   {
@@ -153,7 +416,33 @@
     "text": "Ape.",
     "enumeration": "7"
    },
-   "solution": "IMITATE"
+   "solution": "IMITATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ape",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ape",
+       "at": 0,
+       "note": "take it as a verb, to copy, rather than as the animal"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "One word, read as a verb and not the animal.",
+     "definitionFit": "To ape someone is to copy what they do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ape"
+    }
+   }
   },
   {
    "number": 8,
@@ -167,7 +456,60 @@
     "text": "Drink, for example, in the \" Rising Sun \"",
     "enumeration": "5"
    },
-   "solution": "NEGUS"
+   "solution": "NEGUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in the",
+       "at": 20,
+       "note": "one piece is found within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Rising",
+         "at": 29,
+         "note": "in a down entry, rising means reading upwards, from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sun",
+         "at": 36,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "for example",
+       "at": 7,
+       "gives": "EG",
+       "note": "e.g. is short for the Latin for 'for example'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An invitation to have a drink at a pub called the Rising Sun.",
+     "walkthrough": "The pub name hides its instruction: 'Rising' turns SUN into NUS, and 'in the' puts EG inside.",
+     "definitionFit": "It is hot sweetened wine with lemon and spice, named after a Colonel Francis of that surname."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Rising"
+    }
+   }
   },
   {
    "number": 9,
@@ -181,7 +523,34 @@
     "text": "Medical hangers-on",
     "enumeration": "7"
    },
-   "solution": "LEECHES"
+   "solution": "LEECHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Medical hangers-on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Medical hangers-on",
+       "at": 0,
+       "note": "these hang on literally: doctors once fixed the creatures to a patient's skin to draw blood"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Hangers-on suggests people who tag along with doctors; here they really do cling.",
+     "definitionFit": "Doctors applied these bloodsucking worms, which cling to the skin as they feed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hangers-on"
+    }
+   }
   },
   {
    "number": 10,
@@ -195,7 +564,35 @@
     "text": "One way to sing rot",
     "enumeration": "7"
    },
-   "solution": "SORTING"
+   "solution": "SORTING",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "One way to",
+       "at": 0,
+       "note": "one way to write something suggests another arrangement of the same letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sing rot",
+       "at": 11,
+       "note": "taken as written, these seven letters are the raw material"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A suggestion for how to perform a nonsensical song.",
+     "walkthrough": "There is no definition. 'One way to' says the letters of SING ROT can be put in another order, and the result itself means putting in order."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 11,
@@ -209,7 +606,34 @@
     "text": "It's natural for him to show off",
     "enumeration": "9"
    },
-   "solution": "EXHIBITOR"
+   "solution": "EXHIBITOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's natural for him to show off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's natural for him to show off",
+       "at": 0,
+       "note": "showing off here is no vanity: he puts things on display because that is his role"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Showing off suggests a boastful person; this one merely has goods or pictures on public view.",
+     "definitionFit": "A person displaying work at a gallery or fair shows it off as a matter of course."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "show"
+    }
+   }
   },
   {
    "number": 12,
@@ -222,6 +646,41 @@
    "clue": {
     "text": "Stones from Shropshire",
     "enumeration": "5"
+   },
+   "solution": "OPALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stones",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 7,
+       "note": "from can mean made out of, so new letters are formed out of the old ones"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Shropshire",
+       "at": 12,
+       "gives": "SALOP",
+       "note": "Salop is the old short name for this English county"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'from' makes the stones out of the letters of SALOP, an alternative name for Shropshire, a county on the Welsh border.",
+     "definitionFit": "They are milky, iridescent gems used in jewellery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "from"
+    }
    }
   },
   {
@@ -236,7 +695,43 @@
     "text": "Companions who are not found out ?",
     "enumeration": "7"
    },
-   "solution": "INMATES"
+   "solution": "INMATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Companions who are not found out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "who are not found out",
+       "at": 11,
+       "gives": "IN",
+       "note": "people not found to be out must be in"
+      },
+      {
+       "words": "Companions",
+       "at": 0,
+       "gives": "MATES",
+       "note": "companions are mates, or pals"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Friends whose misdeeds have never been discovered.",
+     "walkthrough": "'Found out' suggests being caught; read it as 'found to be out'. The whole clue also defines the answer.",
+     "definitionFit": "People shut up together in an institution are companions who are never out."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "found"
+    }
+   }
   },
   {
    "number": 14,
@@ -256,7 +751,34 @@
      }
     ]
    },
-   "solution": "TOMMYGUNS"
+   "solution": "TOMMYGUNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Our 'soldiers should have them naturally",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Our 'soldiers should have them naturally",
+       "at": 0,
+       "note": "think of the nickname for a British private soldier, and the weapon that seems to be named after him"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The British private is nicknamed Tommy, so a weapon bearing that name is naturally his; it really comes from its inventor, Thompson.",
+     "definitionFit": "British privates are called Tommies, so a firearm of that name should be theirs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "naturally"
+    }
+   }
   },
   {
    "number": 15,
@@ -270,7 +792,41 @@
     "text": "She goes to the heart of the God of War",
     "enumeration": "7"
    },
-   "solution": "MASHERS"
+   "solution": "MASHERS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "goes to the heart of",
+       "at": 4,
+       "note": "to go to the heart of something is to enter its middle"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the God of War",
+       "at": 25,
+       "gives": "MARS",
+       "note": "Mars was the Roman god of war"
+      },
+      {
+       "words": "She",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman wins the love of Mars.",
+     "walkthrough": "There is no definition: 'goes to the heart of' puts one piece inside the other. The answer is an old word for dandies who pursued women."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heart"
+    }
+   }
   },
   {
    "number": 16,
@@ -284,7 +840,34 @@
     "text": "They are nameless and pointless, nowadays",
     "enumeration": "9"
    },
-   "solution": "SIGNPOSTS"
+   "solution": "SIGNPOSTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are nameless and pointless, nowadays",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are nameless and pointless, nowadays",
+       "at": 0,
+       "note": "'pointless' is literal: in 1940 the place names were taken off them and they no longer pointed anywhere"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Nowadays' is 1940: Britain stripped its roads of direction markers to confuse any German invaders.",
+     "definitionFit": "Wartime Britain removed the place names and pointing arms from its roadside markers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pointless"
+    }
+   }
   },
   {
    "number": 17,
@@ -298,7 +881,32 @@
     "text": "Dutch scholar and satirist",
     "enumeration": "7"
    },
-   "solution": "ERASMUS"
+   "solution": "ERASMUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dutch scholar and satirist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dutch scholar and satirist",
+       "at": 0,
+       "note": "a general-knowledge description: the Rotterdam humanist who wrote In Praise of Folly"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay here; it is a straight knowledge question.",
+     "definitionFit": "The Renaissance humanist from Rotterdam wrote the satire In Praise of Folly."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -313,7 +921,32 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "ABELARD"
+   "solution": "ABELARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heloise and",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Heloise and",
+       "at": 0,
+       "note": "a famous pair of medieval lovers to complete: supply her tutor's name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay; the clue names one of a pair of twelfth-century French lovers.",
+     "definitionFit": "The medieval philosopher was Heloise's tutor and lover, and their names are always paired."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -327,7 +960,34 @@
     "text": "Buildings for the 'firm ?",
     "enumeration": "7"
    },
-   "solution": "STABLES"
+   "solution": "STABLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Buildings for the 'firm",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Buildings for the 'firm",
+       "at": 0,
+       "note": "firm is an adjective, steady, and the same word as a noun is a place for horses"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'The firm' suggests a company; it really means steady, or stable.",
+     "definitionFit": "They house horses, and the singular form as an adjective means firm."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "firm"
+    }
+   }
   },
   {
    "number": 20,
@@ -341,7 +1001,34 @@
     "text": "Its contents are not for the unlettered",
     "enumeration": "7"
    },
-   "solution": "POSTBAG"
+   "solution": "POSTBAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its contents are not for the unlettered",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its contents are not for the unlettered",
+       "at": 0,
+       "note": "unlettered normally means illiterate; here it means people who get no letters"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Unlettered' suggests those who cannot read; here they are the people with no mail coming.",
+     "definitionFit": "It carries mail, which is only for people who have been sent something."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "unlettered"
+    }
+   }
   },
   {
    "number": 20,
@@ -355,7 +1042,34 @@
     "text": "Soldierly fellows after big fish",
     "enumeration": "7"
    },
-   "solution": "PIKEMEN"
+   "solution": "PIKEMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soldierly fellows after big fish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Soldierly fellows after big fish",
+       "at": 0,
+       "note": "old foot soldiers, whose name would suit anglers hunting a large freshwater predator"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The old infantry weapon shares its name with a big freshwater fish, so the soldiers sound like anglers.",
+     "definitionFit": "Infantry armed with long spears could by name be anglers seeking a large predatory fish."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "after"
+    }
+   }
   },
   {
    "number": 21,
@@ -366,10 +1080,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "As, a also, the crow flies",
+    "text": "As, also, the crow flies",
     "enumeration": "7"
    },
-   "solution": "BEELINE"
+   "solution": "BEELINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As, also, the crow flies",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "As, also, the crow flies",
+       "at": 0,
+       "note": "the crow proverbially flies straight; another creature gives its name to the same direct route"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Also' hints that a second flier, an insect, is known for taking the direct route.",
+     "definitionFit": "Both the crow and a certain insect are proverbial for taking the shortest route."
+    },
+    "features": {
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 22,
@@ -383,7 +1122,32 @@
     "text": "Where the Black Prince won his spurs",
     "enumeration": "5"
    },
-   "solution": "CRECY"
+   "solution": "CRECY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where the Black Prince won his spurs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where the Black Prince won his spurs",
+       "at": 0,
+       "note": "a history question: the 1346 battle in France where Edward III let his young son prove himself"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay. The Black Prince was Edward III's eldest son, and the king is said to have refused him help, saying 'Let the boy win his spurs'.",
+     "definitionFit": "The English victory of 1346 was where the sixteen-year-old Edward earned his knightly fame."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -397,7 +1161,30 @@
     "text": "A play of some distinction",
     "enumeration": "5"
    },
-   "solution": "CASTE"
+   "solution": "CASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A play",
+      "at": 0,
+      "meaning": "a Victorian stage comedy of 1867 by T. W. Robertson"
+     },
+     {
+      "text": "of some distinction",
+      "at": 7,
+      "meaning": "a distinction of social class or rank"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Of some distinction' seems to praise the play; the distinction is one of social rank.",
+     "definitionFit": "Robertson's 1867 comedy bears this name, which means a division between social classes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "distinction"
+    }
+   }
   },
   {
    "number": 23,
@@ -417,7 +1204,34 @@
      }
     ]
    },
-   "solution": "ANKLEDEEP"
+   "solution": "ANKLEDEEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just over a foot down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Just over a foot down",
+       "at": 0,
+       "note": "the foot is the part of the body, not twelve inches: think what lies just above it when you wade"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue seems to measure thirteen inches or so; the foot is really the wader's own.",
+     "definitionFit": "Water reaching the joint above the foot covers you to just over the foot."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "foot"
+    }
+   }
   },
   {
    "number": 24,
@@ -431,7 +1245,34 @@
     "text": "They are in the-height of fashion",
     "enumeration": "5"
    },
-   "solution": "EIGHT"
+   "solution": "EIGHT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "They are in",
+       "at": 0,
+       "note": "they are in says that the letters wanted lie inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the-height of fashion",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people are wearing the very latest styles.",
+     "walkthrough": "There is no real definition: 'They are in' says the letters stand in a row within 'height'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 25,
@@ -445,7 +1286,35 @@
     "text": "Deceive at the seaside",
     "enumeration": "7"
    },
-   "solution": "SEAGULL"
+   "solution": "SEAGULL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "at the seaside",
+       "at": 8,
+       "gives": "SEA",
+       "note": "what you find at the seaside is the sea"
+      },
+      {
+       "words": "Deceive",
+       "at": 0,
+       "gives": "GULL",
+       "note": "to gull someone is to trick them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody plays a trick on a beach holiday.",
+     "walkthrough": "There is no separate definition: the two pieces, taken in the opposite order to the clue, name a bird of the coast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Deceive"
+    }
+   }
   },
   {
    "number": 26,
@@ -459,7 +1328,30 @@
     "text": "Scores of birds",
     "enumeration": "7"
    },
-   "solution": "MAGPIES"
+   "solution": "MAGPIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scores",
+      "at": 0,
+      "meaning": "in rifle shooting, hits on the target's second-outermost ring"
+     },
+     {
+      "text": "birds",
+      "at": 10,
+      "meaning": "black-and-white members of the crow family"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Scores of' suggests a great many; here the scores are shots on a target.",
+     "definitionFit": "In target shooting it is a hit on the outer ring but one; it is also a black-and-white crow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Scores"
+    }
+   }
   },
   {
    "number": 27,
@@ -479,7 +1371,34 @@
      }
     ]
    },
-   "solution": "ELDESTSON"
+   "solution": "ELDESTSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Senior member of a brotherhood",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Senior member of a brotherhood",
+       "at": 0,
+       "note": "the brotherhood is a family of boys, not a monastery or a guild"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A brotherhood suggests monks; here the brothers are real siblings.",
+     "definitionFit": "Among siblings, the boy born first is the senior brother."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "brotherhood"
+    }
+   }
   },
   {
    "number": 28,
@@ -493,7 +1412,34 @@
     "text": "But this is outstanding in architecture",
     "enumeration": "5"
    },
-   "solution": "TRESS"
+   "solution": "TRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But this is outstanding in architecture",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But this is outstanding in architecture",
+       "at": 0,
+       "note": "write the first word and then 'this' straight after it: together they name a support that stands out from a wall"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'But' is part of the building feature, not a conjunction; 'outstanding' means sticking out.",
+     "definitionFit": "Placed after 'But', a lock of hair becomes a masonry support projecting from a wall."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "But"
+    }
+   }
   }
  ]
 }
