@@ -15,8 +15,71 @@
   "gridOrigin": "reconstructed"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "28 entries, 58 crossings, 0 conflicts, agrees with the 18 answers the paper printed",
+  "printed": {
+   "1-down": "DOGBERRY",
+   "2-down": "SCONCES",
+   "4-across": "STOPCOCK",
+   "5-down": "TRUSTS",
+   "6-down": "PRIVATEPROPERTY",
+   "7-down": "OVERACT",
+   "11-across": "ENCORES",
+   "12-across": "TEACAKE",
+   "13-across": "RESPONDS",
+   "14-across": "LEITH",
+   "16-down": "UNVERSED",
+   "18-down": "HUMDRUM",
+   "20-down": "MARVELL",
+   "22-down": "CANDLE",
+   "23-across": "RUMANIA",
+   "25-across": "MARRIEDQUARTERS",
+   "26-across": "ROMANCER",
+   "27-across": "EYELID"
+  },
+  "looked": {
+   "3-down": {
+    "answer": "RETIREONPENSION",
+    "sure": 96,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "KISSES",
+    "sure": 98,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "GOOUTOFBUSINESS",
+    "sure": 98,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "TAKEOUT",
+    "sure": 88,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "DAIRYMAN",
+    "sure": 90,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "CROMER",
+    "sure": 93,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "EXPARTE",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +92,11 @@
    "clue": {
     "text": "Rested in a good place for the caravan",
     "enumeration": "6"
+   },
+   "solution": "DESERT",
+   "annotationWithheld": {
+    "why": "'Rested in a good place for the caravan': RESTED is an anagram of DESERT, but no word of the clue signals an anagram; 'in a good place' is needed for the definition",
+    "clue": "Rested in a good place for the caravan"
    }
   },
   {
@@ -43,7 +111,60 @@
     "text": "He has transformed a bog in an Irish town",
     "enumeration": "8"
    },
-   "solution": "DOGBERRY"
+   "solution": "DOGBERRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an Irish town",
+       "at": 28,
+       "gives": "DERRY",
+       "note": "Derry is a town in the north of Ireland"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "transformed",
+         "at": 7,
+         "note": "something transformed takes a new form, so letters change their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a bog",
+         "at": 19,
+         "gives": "BOG",
+         "note": "the word bog supplies the letters"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man has turned an Irish town's marsh into something new.",
+     "walkthrough": "'transformed' makes OGB from BOG, and 'in' puts it inside DERRY. 'He' is all the definition given: the bumbling constable in Shakespeare's Much Ado About Nothing.",
+     "definitionFit": "The comic constable of Shakespeare's Much Ado About Nothing is a man, though the pronoun says no more."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "transformed"
+    }
+   }
   },
   {
    "number": 2,
@@ -57,7 +178,33 @@
     "text": "They hold up 22 in the plural",
     "enumeration": "7"
    },
-   "solution": "SCONCES"
+   "solution": "SCONCES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They hold up 22 in the plural",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They hold up 22 in the plural",
+       "at": 0,
+       "note": "22 points to the answer at 22 down; make it plural and ask what holds such things on a wall"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The number is not a quantity but a reference to 22 down.",
+     "definitionFit": "These wall brackets are made to support lights of wax."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "22"
+    }
+   }
   },
   {
    "number": 3,
@@ -80,6 +227,33 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "RETIREONPENSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Draw back with' security",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Draw back with' security",
+       "at": 0,
+       "note": "to draw back is to withdraw, here from working life, and the security is a regular income"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a military withdrawal, but it is leaving work with money guaranteed. 'Draw' also hints at collecting payments.",
+     "definitionFit": "Someone who withdraws from work with a guaranteed income does so securely."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Draw"
+    }
    }
   },
   {
@@ -94,7 +268,35 @@
     "text": "Arrest the rooster",
     "enumeration": "8"
    },
-   "solution": "STOPCOCK"
+   "solution": "STOPCOCK",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Arrest",
+       "at": 0,
+       "gives": "STOP",
+       "note": "to arrest something is to stop it"
+      },
+      {
+       "words": "the rooster",
+       "at": 7,
+       "gives": "COCK",
+       "note": "a rooster is a cock, the male farmyard fowl"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue has no definition: the two pieces simply name a tap that shuts off the flow in a pipe. 'Arrest' looks like a police matter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Arrest"
+    }
+   }
   },
   {
    "number": 5,
@@ -108,7 +310,33 @@
     "text": "Some of them are fixed",
     "enumeration": "6"
    },
-   "solution": "TRUSTS"
+   "solution": "TRUSTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some of them are fixed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Some of them are fixed",
+       "at": 0,
+       "note": "fixed is an investment term here: a type of fund whose holdings are set from the start"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue leans on 1930s British investing: a 'fixed' fund held an unchanging list of shares, as against a 'flexible' one.",
+     "definitionFit": "Some unit funds were of the fixed kind, holding an unchanging list of shares."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fixed"
+    }
+   }
   },
   {
    "number": 6,
@@ -128,7 +356,34 @@
      }
     ]
    },
-   "solution": "PRIVATEPROPERTY"
+   "solution": "PRIVATEPROPERTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The very opposite of general ownership",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The very opposite of general ownership",
+       "at": 0,
+       "note": "general means shared by all, but it is also an army rank, and its opposite is the lowest one"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'General' works twice: as shared by everyone, and as the army officer at the other end of the scale from the humblest soldier.",
+     "definitionFit": "Things held by individuals are not held in common, and the lowest soldier is a general's opposite."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "general"
+    }
+   }
   },
   {
    "number": 7,
@@ -142,7 +397,33 @@
     "text": "Hamlet told the players not to",
     "enumeration": "7"
    },
-   "solution": "OVERACT"
+   "solution": "OVERACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hamlet told the players not to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hamlet told the players not to",
+       "at": 0,
+       "note": "the players are the visiting actors, whom the prince warns against ranting and sawing the air"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In Hamlet Act 3 the prince tells the actors not to 'tear a passion to tatters'.",
+     "definitionFit": "The prince's advice to the actors was not to ham up their performance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "players"
+    }
+   }
   },
   {
    "number": 8,
@@ -155,6 +436,32 @@
    "clue": {
     "text": "\"Soft bastard Latin Which melts like from a female mouth \"(Byron)",
     "enumeration": "6"
+   },
+   "solution": "KISSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soft bastard Latin Which melts like from a female mouth \"(Byron)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Soft bastard Latin Which melts like from a female mouth \"(Byron)",
+       "at": 1,
+       "note": "a quotation with a word missing after 'like': something soft that comes from a mouth"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line is from Byron's Beppo, praising the Italian language; the word left out comes after 'like'.",
+     "definitionFit": "The word completes Byron's line in Beppo, comparing Italian speech to a caress of the lips."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -168,6 +475,34 @@
    "clue": {
     "text": "The right bias",
     "enumeration": "7"
+   },
+   "solution": "OFFSIDE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The right",
+       "at": 0,
+       "gives": "OFF",
+       "note": "of a horse or vehicle in Britain, off means on the right"
+      },
+      {
+       "words": "bias",
+       "at": 10,
+       "gives": "SIDE",
+       "note": "side is the billiards word for the spin that makes a ball swerve, as bias does a bowl"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue has no separate definition. In Britain the right of a car is this part of it, and 'bias' only looks like prejudice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bias"
+    }
    }
   },
   {
@@ -195,6 +530,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GOOUTOFBUSINESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A firm would seem to belie its name if it does",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A firm would seem to belie its name if it does",
+       "at": 0,
+       "note": "firm means both a company and something steady; a company that fails turns out not to be steady at all"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Firm' plays two parts: the company, and the adjective meaning solid, which the company stops being when it closes.",
+     "definitionFit": "A company that closes for good has collapsed, so calling it 'firm' no longer suits it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "firm"
+    }
    }
   },
   {
@@ -209,7 +572,33 @@
     "text": "Oliver Twistian demands",
     "enumeration": "7"
    },
-   "solution": "ENCORES"
+   "solution": "ENCORES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oliver Twistian demands",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Oliver Twistian demands",
+       "at": 0,
+       "note": "Dickens's workhouse boy Oliver Twist is famous for asking for more; an audience may ask for the same"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Oliver wanted more gruel; here it is the concert audience that wants more.",
+     "definitionFit": "Calls from an audience for a further performance ask for more, as Dickens's hungry boy did."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 12,
@@ -223,7 +612,36 @@
     "text": "Tea and cake",
     "enumeration": "7"
    },
-   "solution": "TEACAKE"
+   "solution": "TEACAKE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 4,
+       "note": "it joins one thing to another, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tea",
+       "at": 0
+      },
+      {
+       "words": "cake",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue has no definition: the pieces run together name a flat, sweet currant bun, eaten toasted in Britain."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -237,7 +655,32 @@
     "text": "Answers",
     "enumeration": "8"
    },
-   "solution": "RESPONDS"
+   "solution": "RESPONDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Answers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Answers",
+       "at": 0,
+       "note": "a verb here: what someone does when asked a question"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A one-word clue with no wordplay; the only doubt is whether 'Answers' is a noun or a verb, and it is the verb.",
+     "definitionFit": "Both verbs mean to reply or react to a question."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -251,7 +694,33 @@
     "text": "A capital port",
     "enumeration": "5"
    },
-   "solution": "LEITH"
+   "solution": "LEITH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A capital port",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A capital port",
+       "at": 0,
+       "note": "capital is not praise for a harbour or a wine: the docks are those serving a capital city"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Capital' suggests excellent, or a port that is itself a capital. The capital is Edinburgh, whose harbour district this is.",
+     "definitionFit": "It is the harbour of Edinburgh, Scotland's chief city."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 15,
@@ -270,6 +739,33 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TAKEOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Extract",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Extract",
+       "at": 0,
+       "note": "a verb here: what a dentist does to a tooth"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A one-word clue with no wordplay; 'Extract' could be a noun, a passage from a book, but it is the verb.",
+     "definitionFit": "Both mean to remove something from where it is, as with a tooth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Extract"
+    }
    }
   },
   {
@@ -284,7 +780,33 @@
     "text": "Translated into prose ?",
     "enumeration": "8"
    },
-   "solution": "UNVERSED"
+   "solution": "UNVERSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Translated into prose ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Translated into prose ?",
+       "at": 0,
+       "note": "imagine poetry being undone, and give that a word which normally means inexperienced"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The answer normally means inexperienced; the clue pretends it is what happens to a poem when its poetry is undone.",
+     "definitionFit": "A poem put into prose has had its poetic form undone, taking the prefix literally."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 17,
@@ -297,6 +819,41 @@
    "clue": {
     "text": "A hundred hops don't make beer",
     "enumeration": "5"
+   },
+   "solution": "CHOPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "don't make beer",
+      "at": 15,
+      "note": "a loose description: things of no use to a brewer"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A hundred",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred"
+      },
+      {
+       "words": "hops",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A remark on brewing: even a hundred hops are not enough to produce beer.",
+     "walkthrough": "The Roman numeral turns a brewer's ingredient into a butcher's cut, so the clue's statement comes true: these have no place in a brewery.",
+     "definitionFit": "They are cuts of meat, which have no part in brewing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hops"
+    }
    }
   },
   {
@@ -311,7 +868,47 @@
     "text": "Bee music with a percussion accompaniment, but very dull",
     "enumeration": "7"
    },
-   "solution": "HUMDRUM"
+   "solution": "HUMDRUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very dull",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 10,
+       "note": "it sets one thing alongside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bee music",
+       "at": 0,
+       "gives": "HUM",
+       "note": "the sound a bee makes is a hum"
+      },
+      {
+       "words": "a percussion accompaniment",
+       "at": 15,
+       "gives": "DRUM",
+       "note": "a drum is a percussion instrument"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tedious concert in which bees perform, backed by percussion.",
+     "definitionFit": "Both describe something monotonous and lacking excitement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 19,
@@ -324,6 +921,34 @@
    "clue": {
     "text": "He doesn't do such a \"canny trade as he did",
     "enumeration": "8"
+   },
+   "solution": "DAIRYMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He doesn't do such a \"canny trade as he did",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He doesn't do such a \"canny trade as he did",
+       "at": 0,
+       "note": "canny means shrewd, but here it is a trade done with cans, a container since replaced by bottles"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Canny' is usually shrewd; here it means full of cans. Milk was once carried round in cans and ladled out, before bottles took over.",
+     "definitionFit": "The milk seller once delivered from cans, and now uses bottles."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "canny"
+    }
    }
   },
   {
@@ -338,7 +963,48 @@
     "text": "He was a wonder at fifty",
     "enumeration": "7"
    },
-   "solution": "MARVELL"
+   "solution": "MARVELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 16,
+       "note": "it places one thing next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a wonder",
+       "at": 7,
+       "gives": "MARVEL",
+       "note": "a marvel is a wonder"
+      },
+      {
+       "words": "fifty",
+       "at": 19,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man was still remarkable when he reached the age of fifty.",
+     "walkthrough": "'Fifty' seems to be his age but is a Roman numeral. 'He' is Andrew, the 17th-century poet of To His Coy Mistress.",
+     "definitionFit": "Andrew, the English poet of To His Coy Mistress, was a man, though the pronoun says no more."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fifty"
+    }
+   }
   },
   {
    "number": 21,
@@ -351,6 +1017,33 @@
    "clue": {
     "text": "Old viceregal resort",
     "enumeration": "6"
+   },
+   "solution": "CROMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old viceregal resort",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Old viceregal resort",
+       "at": 0,
+       "note": "a seaside town whose name was the title of an earl who once governed Egypt for Britain"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "India's Simla is the tempting thought, but the viceroy-like figure is the earl who ran Egypt until 1907, and the resort is in Norfolk, England.",
+     "definitionFit": "The Norfolk seaside town shares its name with the earl who once ruled Egypt for Britain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "viceregal"
+    }
    }
   },
   {
@@ -365,7 +1058,34 @@
     "text": "A thing of power in the light industries",
     "enumeration": "6"
    },
-   "solution": "CANDLE"
+   "solution": "CANDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A thing of power in the light industries",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A thing of power in the light industries",
+       "at": 0,
+       "note": "light is illumination, not the opposite of heavy; its power was once measured by this thing"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Light industries' suggests small factories; here the light is what you see by, and its strength was measured by this object's 'power'.",
+     "definitionFit": "Its power was the old unit for measuring the brightness of lamps."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "light"
+    }
+   }
   },
   {
    "number": 23,
@@ -379,7 +1099,33 @@
     "text": "Here at least one might strike oil",
     "enumeration": "7"
    },
-   "solution": "RUMANIA"
+   "solution": "RUMANIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Here at least one might strike oil",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Here at least one might strike oil",
+       "at": 0,
+       "note": "to strike oil can mean to get lucky, but take it literally: a country with oil wells"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "When this puzzle appeared in 1940, the country (then often spelt this way) had Europe's best-known oilfields, at Ploesti.",
+     "definitionFit": "The Balkan country was famous for its wells and refineries around Ploesti."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "strike"
+    }
+   }
   },
   {
    "number": 24,
@@ -398,6 +1144,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "EXPARTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This statement is merely a side-issue",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This statement is merely a side-issue",
+       "at": 0,
+       "note": "not a minor matter: a statement that issues from one side only, in a court of law"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Side-issue' normally means something unimportant; here it is what issues from one side of a legal case. The answer is lawyers' Latin.",
+     "definitionFit": "In law the Latin phrase describes a statement made by one party alone."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "side-issue"
+    }
    }
   },
   {
@@ -418,7 +1192,34 @@
      }
     ]
    },
-   "solution": "MARRIEDQUARTERS"
+   "solution": "MARRIEDQUARTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Are they only half as good as better halves?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Are they only half as good as better halves?",
+       "at": 0,
+       "note": "a better half is a husband or wife; half of a half is a smaller fraction, which is also a word for lodgings"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The joke is arithmetical: a spouse is a 'better half', and a fraction half that size is also the word for military lodgings.",
+     "definitionFit": "Army housing for couples; a fourth part is half of a half, and spouses are better halves."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "halves"
+    }
+   }
   },
   {
    "number": 26,
@@ -432,7 +1233,33 @@
     "text": "Corner ma (anag.)",
     "enumeration": "8"
    },
-   "solution": "ROMANCER"
+   "solution": "ROMANCER",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 11,
+       "note": "short for anagram: the letters printed are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Corner ma",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue gives only letters and a label, with no definition; the answer is a teller of fanciful tales."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -446,7 +1273,34 @@
     "text": "A sort of natural over-sight",
     "enumeration": "6"
    },
-   "solution": "EYELID"
+   "solution": "EYELID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sort of natural over-sight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A sort of natural over-sight",
+       "at": 0,
+       "note": "the hyphen matters: not a mistake, but a part of the body that comes over the sight"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "An oversight is a slip, but the hyphen splits it: something that nature has placed over your sight.",
+     "definitionFit": "The fold of skin closes over the organ of vision."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "over-sight"
+    }
+   }
   }
  ]
 }
