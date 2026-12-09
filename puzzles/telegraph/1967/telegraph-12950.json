@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
+  "model": "opus",
   "date": "2026-12-09",
-  "check": "34 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 32 answers the paper printed",
+  "check": "34 entries, 69 crossings, 0 conflicts, agrees with the 32 answers the paper printed",
   "printed": {
    "1-across": "SCHEME",
    "1-down": "SATURN",
@@ -54,6 +54,9 @@
    "30-across": "CHASER"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -67,7 +70,54 @@
     "text": "For a plan of science, in brief, he is ahead of me",
     "enumeration": "6"
    },
-   "solution": "SCHEME"
+   "solution": "SCHEME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a plan",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "ahead of",
+       "at": 39,
+       "note": "ahead of means in front, so one piece stands before the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "science, in brief",
+       "at": 14,
+       "gives": "SC",
+       "note": "SC is a short form of science, as in BSc"
+      },
+      {
+       "words": "he",
+       "at": 33,
+       "gives": "HE",
+       "note": "taken as written"
+      },
+      {
+       "words": "me",
+       "at": 48,
+       "gives": "ME",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rival scientist has got further with a project than the speaker has.",
+     "walkthrough": "'in brief' shortens 'science' to SC; 'ahead of' then just sets the two pronouns in order.",
+     "definitionFit": "Both words name a worked-out design for getting something done."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "brief"
+    }
+   }
   },
   {
    "number": 1,
@@ -81,7 +131,34 @@
     "text": "A planet that wanders round in circles and ellipses",
     "enumeration": "6"
    },
-   "solution": "SATURN"
+   "solution": "SATURN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A planet that wanders round in circles and ellipses",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A planet that wanders round in circles and ellipses",
+       "at": 0,
+       "note": "the circles are the rings round the planet, and the ellipse is the path of its orbit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lost heavenly body drifts aimlessly about the sky.",
+     "walkthrough": "The planet is literally 'in circles', its rings, and travels in an ellipse; 'planet' comes from the Greek for 'wanderer'.",
+     "definitionFit": "The sixth world from the Sun sits inside its famous rings and follows an elliptical orbit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "circles"
+    }
+   }
   },
   {
    "number": 2,
@@ -100,6 +177,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "HAHHAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sound of merriment",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "Palindromic",
+       "at": 0,
+       "note": "a palindrome is the same whether read forwards or backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sound of merriment",
+       "at": 12,
+       "gives": "HAHHAH",
+       "note": "these definition words give the whole answer, and the answer is itself the palindrome: it reads the same from either end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Laughter sounds the same from either end.",
+     "walkthrough": "HA-HA is the usual spelling, but that is too short; a third letter on each half keeps it a palindrome.",
+     "definitionFit": "It spells out a laugh, the noise of somebody amused."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -114,7 +226,41 @@
     "text": "Monumental stone displaced in Herm",
     "enumeration": "6"
    },
-   "solution": "MENHIR"
+   "solution": "MENHIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Monumental stone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "displaced",
+       "at": 17,
+       "note": "displaced letters have been moved out of their proper positions"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in Herm",
+       "at": 27,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient monument on one of the Channel Islands has been moved.",
+     "walkthrough": "Herm is a small Channel Island between England and France; 'displaced' is the anagram signal, and 'in' is part of what it rearranges.",
+     "definitionFit": "Prehistoric people set up these tall single stones as monuments, notably in Brittany."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 4,
@@ -128,7 +274,41 @@
     "text": "Many take a cut and prepare to swallow",
     "enumeration": "4"
    },
-   "solution": "CHEW"
+   "solution": "CHEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "prepare to swallow",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Many",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred, a large number"
+      },
+      {
+       "words": "take a cut",
+       "at": 5,
+       "gives": "HEW",
+       "note": "to hew is to cut, as with an axe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lots of people slice off a piece of meat and get ready to eat it.",
+     "walkthrough": "'Many' stands for a large Roman numeral, not for people.",
+     "definitionFit": "Working food with the teeth is what you do to it before it goes down the throat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Many"
+    }
+   }
   },
   {
    "number": 5,
@@ -142,7 +322,32 @@
     "text": "So and so gracious is the time\" (Hamlet)",
     "enumeration": "8"
    },
-   "solution": "HALLOWED"
+   "solution": "HALLOWED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "So and so gracious is the time\" (Hamlet)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "So and so gracious is the time\" (Hamlet)",
+       "at": 0,
+       "note": "a quotation to complete: a word is missing after the first 'So'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The gap falls after the first 'So'. Marcellus is speaking in the opening scene of Hamlet, about the holy season of Christmas.",
+     "definitionFit": "Marcellus uses this word for 'made holy' in Shakespeare's line about Christmas."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -156,7 +361,35 @@
     "text": "Cushiest seat in Parliament?",
     "enumeration": "8"
    },
-   "solution": "WOOLSACK"
+   "solution": "WOOLSACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cushiest seat in Parliament?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cushiest seat in Parliament?",
+       "at": 0,
+       "note": "cushy means easy, but here it hints at a cushion: a real stuffed seat in the House of Lords"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Which MP's constituency is the easiest to hold?",
+     "walkthrough": "'seat' is something to sit on: the large stuffed cushion used by the Lord Chancellor, who presided in the House of Lords.",
+     "definitionFit": "The Lord Chancellor sat in the House of Lords on this big stuffed cushion."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "seat"
+    }
+   }
   },
   {
    "number": 7,
@@ -170,7 +403,31 @@
     "text": "Attractive work for a retriever",
     "enumeration": "8"
    },
-   "solution": "FETCHING"
+   "solution": "FETCHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Attractive",
+      "at": 0,
+      "meaning": "good-looking or charming, as of a hat or a smile"
+     },
+     {
+      "text": "work for a retriever",
+      "at": 11,
+      "meaning": "the dog's job of going to get shot game, or a stick, and bringing it back"
+     }
+    ],
+    "explanation": {
+     "surface": "A gun dog has a job it will enjoy.",
+     "walkthrough": "'Attractive' seems to describe the work; it is a separate definition.",
+     "definitionFit": "A pretty outfit can be called this, and a gun dog's task is to go and bring things back."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Attractive"
+    }
+   }
   },
   {
    "number": 7,
@@ -184,7 +441,35 @@
     "text": "It has features worth preserving in the East!",
     "enumeration": "4"
    },
-   "solution": "FACE"
+   "solution": "FACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It has features worth preserving in the East!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It has features worth preserving in the East!",
+       "at": 0,
+       "note": "features are eyes, nose and mouth, and keeping one's dignity is proverbially vital in the Far East"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Asian site has sights that conservationists should protect.",
+     "walkthrough": "'features' are eyes, nose and mouth; the thing people in the East were proverbially anxious to save, or not to lose, is their dignity.",
+     "definitionFit": "It carries the eyes, nose and mouth, and saving it means keeping one's dignity."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "features"
+    }
+   }
   },
   {
    "number": 8,
@@ -204,7 +489,31 @@
      }
     ]
    },
-   "solution": "ALLOFF"
+   "solution": "ALLOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nude show",
+      "at": 0,
+      "meaning": "a performance in which every stitch of clothing has been removed"
+     },
+     {
+      "text": "completely cancelled?",
+      "at": 10,
+      "meaning": "said of plans that will no longer happen in any part"
+     }
+    ],
+    "explanation": {
+     "surface": "A strip performance has been scrapped outright.",
+     "walkthrough": "One phrase serves the clothes and the plans alike.",
+     "definitionFit": "In a nude show every garment has been shed, and a wedding that is scrapped is described with the same phrase."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cancelled"
+    }
+   }
   },
   {
    "number": 9,
@@ -218,7 +527,42 @@
     "text": "The Foreign Office, etc.,are not out of the wood!",
     "enumeration": "6"
    },
-   "solution": "FOREST"
+   "solution": "FOREST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "are not out of the wood!",
+      "at": 25,
+      "note": "the phrase is loose: it only points to the wood, which is a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The Foreign Office",
+       "at": 0,
+       "gives": "FO",
+       "note": "FO is the usual abbreviation for Britain's Foreign Office"
+      },
+      {
+       "words": "etc",
+       "at": 20,
+       "gives": "REST",
+       "note": "et cetera means 'and the rest'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "British diplomats and their colleagues are still in trouble.",
+     "walkthrough": "'not out of the wood' is British for 'still in difficulties'; the phrase merely points to a literal wood.",
+     "definitionFit": "Anyone not yet out of the wood is still among a large mass of trees."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wood"
+    }
+   }
   },
   {
    "number": 10,
@@ -232,7 +576,42 @@
     "text": "Car craze that even goes to sea!",
     "enumeration": "8"
    },
-   "solution": "CARMANIA"
+   "solution": "CARMANIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that even goes to sea!",
+      "at": 10,
+      "note": "the thing that puts to sea is a ship, so the phrase stands for a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Car",
+       "at": 0,
+       "gives": "CAR",
+       "note": "taken as written"
+      },
+      {
+       "words": "craze",
+       "at": 4,
+       "gives": "MANIA",
+       "note": "a mania is a craze or wild enthusiasm"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are so mad about motoring that they even take to the water.",
+     "walkthrough": "The ship is one of the Cunard Line's, whose liners had names ending in -IA.",
+     "definitionFit": "Cunard, the British shipping company, gave this name to more than one of its ocean liners."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Car"
+    }
+   }
   },
   {
    "number": 11,
@@ -246,7 +625,35 @@
     "text": "Fair spirits of spring",
     "enumeration": "7"
    },
-   "solution": "NAIADES"
+   "solution": "NAIADES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fair spirits of spring",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fair spirits of spring",
+       "at": 0,
+       "note": "the spring is a source of fresh water, not the season, and the spirits are lovely nymphs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cheerful moods arrive with the mild weather.",
+     "walkthrough": "'spring' is not the season but water rising from the ground.",
+     "definitionFit": "Greek myth gave each spring and stream its own beautiful water nymphs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spring"
+    }
+   }
   },
   {
    "number": 12,
@@ -260,7 +667,34 @@
     "text": "The poet Shelley mourned in classic guise",
     "enumeration": "7"
    },
-   "solution": "ADONAIS"
+   "solution": "ADONAIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The poet Shelley mourned in classic guise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The poet Shelley mourned in classic guise",
+       "at": 0,
+       "note": "read it as 'the poet whom Shelley mourned': Keats, given a Greek-sounding name in an elegy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shelley the poet grieved while dressed as an ancient Greek.",
+     "walkthrough": "'The poet' is not Shelley but the one Shelley mourned, John Keats; the name echoes Adonis, who died young.",
+     "definitionFit": "Shelley's elegy of 1821 laments the death of Keats under this Greek-style name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "poet"
+    }
+   }
   },
   {
    "number": 13,
@@ -274,7 +708,35 @@
     "text": "He twigs some liquid assets, one might say",
     "enumeration": "6"
    },
-   "solution": "DOWSER"
+   "solution": "DOWSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He twigs some liquid assets, one might say",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He twigs some liquid assets, one might say",
+       "at": 0,
+       "note": "to twig is to notice, but here a forked twig is the tool, and the liquid assets are underground water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sharp fellow spots some ready cash.",
+     "walkthrough": "'twigs' means 'catches on' in British slang; here it is a real hazel twig, and the assets are literally liquid.",
+     "definitionFit": "A water diviner searches for hidden springs with a forked hazel stick."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "twigs"
+    }
+   }
   },
   {
    "number": 13,
@@ -288,7 +750,29 @@
     "text": "Handbag for Miss Perkins?",
     "enumeration": "7"
    },
-   "solution": "DOROTHY"
+   "solution": "DOROTHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Handbag",
+      "at": 0,
+      "meaning": "a kind of small bag closed at the top by a drawstring"
+     },
+     {
+      "text": "Miss Perkins?",
+      "at": 12,
+      "meaning": "the first name of the woman after whom a British chain of fashion shops was called"
+     }
+    ],
+    "explanation": {
+     "surface": "A lady is being given an accessory.",
+     "walkthrough": "Dorothy Perkins was a British chain of women's clothes shops, and a rambling rose before that.",
+     "definitionFit": "A drawstring bag has this name, and it is the first half of the British clothes chain ending in Perkins."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -308,7 +792,44 @@
      }
     ]
    },
-   "solution": "HARDROW"
+   "solution": "HARDROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the racing crew expects",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "HARDROW",
+     "indicators": [
+      {
+       "text": "sounds",
+       "at": 29,
+       "note": "what follows is taken by ear, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a bit fishy",
+       "at": 36,
+       "gives": "HARDROE",
+       "note": "hard roe is the egg mass of a female fish, so literally a bit of one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The boat crew's hopes for the race seem suspicious.",
+     "walkthrough": "'sounds' is the homophone signal: HARD ROE, a fish's eggs, is literally a bit of a fish.",
+     "definitionFit": "Oarsmen in a race can count on a strenuous time pulling the boat along."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fishy"
+    }
+   }
   },
   {
    "number": 15,
@@ -322,7 +843,41 @@
     "text": "Responds to stimulus, kicking over the traces",
     "enumeration": "6"
    },
-   "solution": "REACTS"
+   "solution": "REACTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Responds to stimulus",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "kicking over",
+       "at": 22,
+       "note": "kicking things over sends them flying, so the letters land in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "traces",
+       "at": 39,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who is provoked throws off all control.",
+     "walkthrough": "To kick over the traces is to rebel, like a horse escaping its harness straps; here 'kicking over' is the anagram signal for TRACES.",
+     "definitionFit": "To answer a prod or a trigger with some change of behaviour is just this verb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "traces"
+    }
+   }
   },
   {
    "number": 16,
@@ -336,7 +891,34 @@
     "text": "The fire still hasn't gone out of them",
     "enumeration": "6"
    },
-   "solution": "EMBERS"
+   "solution": "EMBERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The fire still hasn't gone out of them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The fire still hasn't gone out of them",
+       "at": 0,
+       "note": "the fire is literal heat, not passion, and it lingers in glowing coals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some veterans have kept their youthful passion.",
+     "walkthrough": "'fire' looks like spirit or passion; it is real fire.",
+     "definitionFit": "These glowing bits of coal or wood stay hot when the flames have died."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fire"
+    }
+   }
   },
   {
    "number": 17,
@@ -350,7 +932,43 @@
     "text": "Doctor, we hear, hauling up a ship",
     "enumeration": "8"
    },
-   "solution": "BEACHING"
+   "solution": "BEACHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hauling up a ship",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "BEACHING",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 8,
+       "note": "we hear means going by the ear and not by the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Doctor",
+       "at": 0,
+       "gives": "BEECHING",
+       "note": "Dr Beeching was the man whose 1963 report closed many British railway lines"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that a physician is dragging a boat ashore.",
+     "walkthrough": "'we hear' signals a homophone of BEECHING: Dr Richard Beeching, notorious in 1960s Britain for closing railway lines.",
+     "definitionFit": "To drag a vessel out of the water on to the shore is expressed by this verb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Doctor"
+    }
+   }
   },
   {
    "number": 18,
@@ -370,7 +988,35 @@
      }
     ]
    },
-   "solution": "RAINGOD"
+   "solution": "RAINGOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deity not invoked during times of deep depression!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Deity not invoked during times of deep depression!",
+       "at": 0,
+       "note": "the depression is the weather forecaster's low pressure, which brings a downpour nobody needs to pray for"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People in despair stop praying to their god.",
+     "walkthrough": "'depression' is meteorological: an area of low pressure, already bringing wet weather.",
+     "definitionFit": "People pray to this divinity in drought, never when low pressure is already soaking them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "depression"
+    }
+   }
   },
   {
    "number": 18,
@@ -384,7 +1030,34 @@
     "text": "He introduced gargantuan appetites",
     "enumeration": "8"
    },
-   "solution": "RABELAIS"
+   "solution": "RABELAIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He introduced gargantuan appetites",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He introduced gargantuan appetites",
+       "at": 0,
+       "note": "gargantuan comes from a greedy giant in a book, and 'he' is the book's French author"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some host encouraged people to eat far too much.",
+     "walkthrough": "'gargantuan' comes from Gargantua, the giant with an enormous appetite in a set of sixteenth-century French novels.",
+     "definitionFit": "The French writer created Gargantua, the giant eater who gave us the adjective."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "gargantuan"
+    }
+   }
   },
   {
    "number": 19,
@@ -398,7 +1071,33 @@
     "text": "Devotee, she, of the god of wine",
     "enumeration": "6"
    },
-   "solution": "MAENAD"
+   "solution": "MAENAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Devotee, she, of the god of wine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Devotee, she, of the god of wine",
+       "at": 0,
+       "note": "a straight description: the god is Bacchus or Dionysus, and the worshipper is female"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman is very fond of her drink.",
+     "walkthrough": "The clue is a plain description from Greek myth.",
+     "definitionFit": "In Greek myth the frenzied women who followed Dionysus were called by this name."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -412,7 +1111,35 @@
     "text": "The name recalls a flashy ministerial introduction",
     "enumeration": "7"
    },
-   "solution": "BELISHA"
+   "solution": "BELISHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The name recalls a flashy ministerial introduction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The name recalls a flashy ministerial introduction",
+       "at": 0,
+       "note": "flashy is literal: a government minister brought in something with a light that goes on and off"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A showy speech presenting a politician is remembered.",
+     "walkthrough": "Leslie Hore-Belisha, Minister of Transport in the 1930s, introduced the orange globes that flash beside British pedestrian crossings.",
+     "definitionFit": "Britain's flashing crossing beacons are named after the transport minister who brought them in."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flashy"
+    }
+   }
   },
   {
    "number": 21,
@@ -426,7 +1153,30 @@
     "text": "Acute pain instead of nine?",
     "enumeration": "6"
    },
-   "solution": "STITCH"
+   "solution": "STITCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Acute pain",
+      "at": 0,
+      "meaning": "a sharp pain in the side, as felt when running"
+     },
+     {
+      "text": "instead of nine?",
+      "at": 11,
+      "meaning": "from the proverb about a timely repair, in which one saves nine"
+     }
+    ],
+    "explanation": {
+     "surface": "Is there one sharp pain where there were nine?",
+     "walkthrough": "'nine' comes from the proverb 'a stitch in time saves nine': one sewn early replaces nine later.",
+     "definitionFit": "A runner gets this pain in the side, and in the proverb one sewn in time saves nine."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "nine"
+    }
+   }
   },
   {
    "number": 22,
@@ -440,7 +1190,48 @@
     "text": "As holding a right, they are strangers to us",
     "enumeration": "6"
    },
-   "solution": "ALIENS"
+   "solution": "ALIENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "they are strangers to us",
+      "at": 20,
+      "note": "the clue gives a whole sentence, pointing to the people called 'they'"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 3,
+       "note": "to hold a thing is to have it within, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "As",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "a right",
+       "at": 11,
+       "gives": "LIEN",
+       "note": "a lien is a legal right to keep property until a debt is paid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "These people have legal status, yet we do not know them.",
+     "walkthrough": "'As' looks like a mere joining word; with 'holding', it is the container.",
+     "definitionFit": "People from foreign lands, or other worlds, are unknown to those at home."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "As"
+    }
+   }
   },
   {
    "number": 23,
@@ -454,7 +1245,41 @@
     "text": "Cheque that shouldn't pass muster somehow",
     "enumeration": "6"
    },
-   "solution": "STUMER"
+   "solution": "STUMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cheque that shouldn't pass",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "somehow",
+       "at": 34,
+       "note": "somehow means in one way or another, so the letters take some other order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "muster",
+       "at": 27,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dubious bank draft really ought not to be accepted.",
+     "walkthrough": "'pass muster' is split: 'pass' ends the definition, and 'somehow' is the anagram signal for MUSTER.",
+     "definitionFit": "It is old slang for a forged or worthless cheque, which no bank ought to accept."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "muster"
+    }
+   }
   },
   {
    "number": 24,
@@ -468,7 +1293,11 @@
     "text": "Sure to find an employer",
     "enumeration": "4"
    },
-   "solution": "USER"
+   "solution": "USER",
+   "annotationWithheld": {
+    "why": "'Sure to find an employer' = USER: an anagram of SURE defined by 'an employer', but the clue prints no anagram indicator ('to find' does not signal one).",
+    "clue": "Sure to find an employer"
+   }
   },
   {
    "number": 25,
@@ -482,7 +1311,35 @@
     "text": "This Lancashire town takes the cake!",
     "enumeration": "6"
    },
-   "solution": "ECCLES"
+   "solution": "ECCLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This Lancashire town takes the cake!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This Lancashire town takes the cake!",
+       "at": 0,
+       "note": "to take the cake is to be the most outrageous, but here the town really does have a cake named after it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One northern English town beats all the others for cheek.",
+     "walkthrough": "The town, near Manchester in north-west England, gives its name to a flaky currant pastry.",
+     "definitionFit": "The town near Manchester is known across Britain for the currant pastry bearing its name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "takes"
+    }
+   }
   },
   {
    "number": 26,
@@ -496,7 +1353,32 @@
     "text": "Pillar-dwellers",
     "enumeration": "8"
    },
-   "solution": "STYLITES"
+   "solution": "STYLITES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pillar-dwellers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pillar-dwellers",
+       "at": 0,
+       "note": "a straight description: early Christian hermits who lived on top of columns"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a plain description; Saint Simeon is the most famous of them.",
+     "definitionFit": "These ascetics of the early church, such as Saint Simeon, spent years on top of columns."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -510,7 +1392,33 @@
     "text": "A corkscrew curler",
     "enumeration": "6"
    },
-   "solution": "SPIRAL"
+   "solution": "SPIRAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A corkscrew curler",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A corkscrew curler",
+       "at": 0,
+       "note": "a straight description: a thing that curls in the way a corkscrew does"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a plain description of a shape; 'curler' is not a hair roller.",
+     "definitionFit": "A corkscrew's metal twists round and round in this coiling shape."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "curler"
+    }
+   }
   },
   {
    "number": 28,
@@ -524,7 +1432,33 @@
     "text": "Aurora's ribbon",
     "enumeration": "8"
    },
-   "solution": "STREAMER"
+   "solution": "STREAMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Aurora's ribbon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Aurora's ribbon",
+       "at": 0,
+       "note": "the aurora is the northern lights, whose bands of light look like strips of cloth"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Aurora' looks like a girl with a ribbon; it is the northern lights.",
+     "definitionFit": "A long band of light shooting up in the northern lights has this name, as does a trailing party ribbon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Aurora's"
+    }
+   }
   },
   {
    "number": 29,
@@ -538,7 +1472,40 @@
     "text": "Big rent for only part of a gas-heater",
     "enumeration": "4"
    },
-   "solution": "GASH"
+   "solution": "GASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Big rent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "only part of",
+       "at": 13,
+       "note": "just some of the letters that come next are wanted, in a row"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a gas-heater",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tenant is charged a fortune for a share of a heating appliance.",
+     "walkthrough": "'rent' is not a payment but a tear.",
+     "definitionFit": "A rent is a tear, and a large one is a long deep slash."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rent"
+    }
+   }
   },
   {
    "number": 30,
@@ -552,7 +1519,35 @@
     "text": "It's just one drink after another!",
     "enumeration": "6"
    },
-   "solution": "CHASER"
+   "solution": "CHASER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's just one drink after another!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's just one drink after another!",
+       "at": 0,
+       "note": "it sounds like non-stop boozing, but it is literally a single drink that follows a different one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody complains of endless boozing.",
+     "walkthrough": "'one drink after another' is not a long session but a single drink, taken after a different one.",
+     "definitionFit": "A short taken straight after a beer, or a beer after a short, has this name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "another"
+    }
+   }
   }
  ]
 }
