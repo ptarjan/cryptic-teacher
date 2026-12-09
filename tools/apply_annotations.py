@@ -937,9 +937,13 @@ def apply(path, annotations, by=None, only=None, partial=False):
     # after the hint (shape_queue.PREAMBLE_FILED): the row is settled. A refused redo is not
     # "unchanged": it is in `refused`, its row stays.
     same = {k for k in unchanged if not shape_queue.confirms_on_same(relisted.get(k))}
+    # A misplacedIndicator row whose redo kept the hint, with no op in the charade of the type the word
+    # signals, is settled for good (shape_queue.indicator_no_target): the word has nowhere to move to.
+    by_eid = {entry_id(e): e for e in puzzle["entries"]}
+    nowhere = {k for k in same if shape_queue.indicator_no_target(by_eid.get(k), relisted.get(k))}
     shape_queue.done(puzzle, {k for k, v in annotations.items() if v is not None and k not in held
                       and k not in same and k not in refused and (only is None or k in only)},
-                     {k for k in [*held, *same, *refused] if k in relisted})
+                     {k for k in [*held, *same, *refused] if k in relisted}, nowhere)
     for eid, new in fixes.items():
         print(f"apply_annotations: {eid} corrected to {new} — it agrees with every "
               f"crossing and printed answer (solutions.corrected)")

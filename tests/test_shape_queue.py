@@ -395,5 +395,36 @@ check("a redo of the same tree settles a preamble row", Q.confirms_on_same(Q.PRE
 check("... and a mended clue's", Q.confirms_on_same(Q.CLUE_MENDED))
 check("... but not a detector's row", not Q.confirms_on_same("linkVocab: a word filed as a link") and not Q.confirms_on_same(None))
 
+# misplacedIndicator whose redo kept the hint: the word has nowhere to move when the charade holds no op of the type it
+# signals, so the row is held for good (NO_TARGET_CAUSE, taken by no run); with such an op in it, the row stays for a run.
+def _charade(*extra):
+    return {"op": "charade", "indicators": [{"text": "returned"}],
+            "parts": [{"words": "a", "gives": "A"}, {"words": "b", "gives": "B"}, *extra]}
+_mis = "misplacedIndicator: an indicator is filed on the charade but signals another op: put it on that op"
+_ent = lambda tree: {"number": 1, "direction": "across", "annotation": {"wordplay": tree}}
+check("a flagged word on a charade with no op of its type is settled", Q.indicator_no_target(_ent(_charade()), _mis))
+check("... not when a reversal sits inside the charade to take it",
+      not Q.indicator_no_target(_ent(_charade({"op": "reversal", "indicators": [{"text": "back"}],
+                                               "parts": [{"words": "c", "gives": "C"}]})), _mis))
+check("... not for another rule's row", not Q.indicator_no_target(_ent(_charade()), "noIndicator: x"))
+check("... not for a row that names another rule as well", not Q.indicator_no_target(_ent(_charade()), _mis + "; noIndicator: x"))
+check("... not for a clue with no hint", not Q.indicator_no_target({"number": 1, "direction": "across"}, _mis))
+Q.PATH = tmp / "nowhere.json"
+Q.PATH.write_text(Q.dump([{"id": "nw-1#1a", "reason": _mis, "tried": True, "tries": 2},
+                          {"id": "nw-1#2a", "reason": _mis, "tried": True, "tries": 2}]))
+_nw = {"id": "nw-1", "entries": [_ent(_charade()), {**_ent(_charade()), "number": 2}]}
+_nw["entries"][0]["annotation"]["wordplay"] = _charade()
+Q.done(_nw, set(), {"1-across", "2-across"}, {"1-across"})
+_after = {r["id"]: r for r in Q.load_all()}
+check("done settles the row asked for with the cause, and counts the try",
+      _after["nw-1#1a"].get("cause") == Q.NO_TARGET_CAUSE and _after["nw-1#1a"]["tries"] == 3)
+check("... and leaves the other a tried row", "cause" not in _after["nw-1#2a"] and _after["nw-1#2a"]["tries"] == 3)
+check("a settled row is taken by no run", Q.pending() == {})
+Q.PATH.write_text(Q.dump([{"id": "nw-1#1a", "reason": _mis, "tried": True, "tries": 2},
+                          {"id": "nw-1#2a", "reason": _mis, "tried": True, "tries": 1}]))
+check("the sweep over old rows holds the ones with tries and a hint with no target",
+      Q.settle_no_target(lambda pid: _nw) == ["nw-1#1a"] and {r["id"] for r in Q.load_all() if r.get("cause")} == {"nw-1#1a"})
+Q.PATH = tmp / "shape_reannotate.json"
+
 print("FAILED" if fails else "shape queue: all pass")
 raise SystemExit(1 if fails else 0)

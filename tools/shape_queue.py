@@ -20,7 +20,10 @@ every listed row, tried or not).
 A row a reader found no run can fix holds a "cause": the hint is right and a rule
 refuses it, or the format has no form for the clue. No run takes it, at any tries; a rule or
 form that changes settles it as ever, or `shape_queue.py --release CAUSE` puts that cause's
-rows back in the queue together, untried. `--causes` counts them.
+rows back in the queue together, untried. `--causes` counts them. A misplacedIndicator redo that comes
+back unchanged, its charade holding no op of the type the word signals, takes the cause
+"rule-indicator-no-target" by itself (indicator_no_target, apply_annotations); `--settle-no-target`
+holds the older tried rows that qualify.
 
 The row changes ship in the puzzle's own commit (tools/own_rows.py), so a
 pruned row reaches master with the tree that settled it, and a discarded run
@@ -726,6 +729,45 @@ def confirms_on_same(reason):
     return str(reason or "").strip() in CONFIRMED_BY_SAME
 
 
+#: The cause a misplacedIndicator row is held under once a redo came back unchanged and the charade has no
+#: op of the type its word signals (indicator_no_target): the word joins pieces ("assembly", "arrange"),
+#: so there is nowhere to move it. A cause row is taken by no run, and the sweeps that file rows keep it.
+NO_TARGET_CAUSE = "rule-indicator-no-target"
+
+
+def indicator_no_target(entry, reason):
+    """True when `reason` is a misplacedIndicator row alone and every indicator the rule flags on the
+    entry's hint sits on a charade holding no op (at any depth) of a type the word signals, so a redo
+    that kept the hint kept the only place the word can go. The checker is not asked for anything
+    new: this reads what V.misplaced_indicators flags and settles only a row it flags now."""
+    names = re.findall(r"(?:^|; )([A-Za-z][\w-]*)(?=:|;|$)", str(reason or ""))
+    if names != ["misplacedIndicator"]:
+        return False
+    import annotation
+    import fix_shape_base as B
+    import fix_shape_indicators as FI
+    import validate_annotations as V
+    ann = (entry or {}).get("annotation")
+    if not ann:
+        return False
+    for route in annotation.routes(ann):
+        tree = route.get("wordplay")
+        if not isinstance(tree, dict):
+            continue
+        flagged = 0
+        for node, _ in B.walk(tree):
+            if node.get("op") != "charade" or node.get("unchecked"):
+                continue
+            kinds = {V._OP_LEXICON.get(d.get("op")) for d, _ in list(B.walk(node))[1:] if "op" in d}
+            for ind in FI._misplaced_keys(node):
+                flagged += 1
+                if FI._lex_types(ind) & kinds:
+                    return False
+        if flagged != V.misplaced_indicators(tree):
+            return False    # the tree's own count differs from the per-node reading: leave it to a run
+    return True
+
+
 #: A leader whose hint was written for its own light, before tools/link_see_pointers.py joined the continuation
 #: that finishes its answer. The old hint parsed half an answer: only a new one settles the row.
 LINK_JOINED = "clue joined to its continuation light: hint read the first light alone"
@@ -1202,18 +1244,21 @@ def still_flagged(entry, pid=None):
     return bool(findings(entry, pid=pid))
 
 
-def done(puzzle, written, held=()):
+def done(puzzle, written, held=(), nowhere=()):
     """Account for the clues a run just filed: `written` is the entry ids it
     gave an annotation, `held` the ones whose null kept the old hint. A written
     clue the detectors pass is pruned; a held one (or a written one they still
     flag, which apply refuses before it gets here) is marked tried. Every
-    listed row counts, tried or not, so a fix later in the run still prunes.
+    listed row counts, tried or not, so a fix later in the run still prunes. A held clue also in
+    `nowhere` (indicator_no_target: its redo kept a hint with nowhere to move the word) is settled for
+    good: its row takes NO_TARGET_CAUSE, which no run takes and the sweeps that file rows keep.
     Returns how many listed clues it settled."""
     by_id = {f"{e['number']}-{e['direction']}": e for e in puzzle["entries"]}
     mine = {k for k in listed(puzzle) if (k in written or k in held) and k in by_id}
     if not mine:
         return 0
     verdict = {clue_key(by_id[k]): k in held or still_flagged(by_id[k], puzzle["id"]) for k in mine}
+    stuck = {clue_key(by_id[k]) for k in nowhere if k in mine and k in held}
     sha = code_sha()
     with locked():
         out = []
@@ -1222,7 +1267,8 @@ def done(puzzle, written, held=()):
             p, _, c = r["id"].partition("#")
             if p == puzzle["id"] and c in verdict:
                 if verdict[c]:
-                    out.append({**r, "tried": True, "tries": tries(r) + 1, "tried_code": sha})
+                    r = {**r, "tried": True, "tries": tries(r) + 1, "tried_code": sha}
+                    out.append({**r, "cause": NO_TARGET_CAUSE} if c in stuck else r)
                 continue
             out.append(r)
         put(path, out)
@@ -1249,6 +1295,31 @@ def mark_tried(pid):
         if marked:
             put(path, out)
     return marked
+
+
+def settle_no_target(load, min_tries=2):
+    """Hold under NO_TARGET_CAUSE every tried misplacedIndicator row (at least `min_tries` tries, no cause
+    yet) that indicator_no_target() says has nowhere to move its word: the rows a redo kept before
+    apply settled such a row itself. `load(pid)` gives the puzzle. Returns the ids it held."""
+    with locked():
+        rs = load_all()
+        hit = []
+        cache = {}
+        for r in rs:
+            if r.get("cause") or tries(r) < min_tries or not r.get("tried"):
+                continue
+            pid, _, c = r["id"].partition("#")
+            if not str(r.get("reason", "")).startswith("misplacedIndicator"):
+                continue
+            puzzle = cache.get(pid) or cache.setdefault(pid, load(pid))
+            entry = next((e for e in puzzle.get("entries") or [] if clue_key(e) == c), None)
+            if entry and indicator_no_target(entry, r["reason"]):
+                hit.append(r["id"])
+        for path in files():    # only the files holding a hit, each rewritten as it is
+            part = read(path)
+            if any(r["id"] in hit for r in part):
+                put(path, [{**r, "cause": NO_TARGET_CAUSE} if r["id"] in hit else r for r in part])
+    return hit
 
 
 def unshipped(pid):
@@ -1352,9 +1423,14 @@ if __name__ == "__main__":
         print(unshipped(sys.argv[2]))
     elif len(sys.argv) == 3 and sys.argv[1] == "--release":
         print("\n".join(release(sys.argv[2])))
+    elif sys.argv[1:] == ["--settle-no-target"]:
+        import puzzle_paths
+        import validate_annotations
+        print("\n".join(settle_no_target(
+            lambda pid: validate_annotations.read_puzzle_file(puzzle_paths.resolve_puzzle(pid)))))
     elif sys.argv[1:] == ["--causes"]:
         import collections
         for c, n in sorted(collections.Counter(r["cause"] for r in load_all() if r.get("cause")).items()):
             print(n, c)
     else:
-        sys.exit("usage: shape_queue.py --mark-tried|--unshipped PUZZLE | --causes | --release CAUSE")
+        sys.exit("usage: shape_queue.py --mark-tried|--unshipped PUZZLE | --causes | --release CAUSE | --settle-no-target")
