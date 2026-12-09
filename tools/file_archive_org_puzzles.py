@@ -3751,6 +3751,14 @@ def pooled_sub_cuts(readings, wins, height=None):
     return tuple(out)
 
 
+def set_sub_cuts(readings, gbox, third, m, above, left, split, lead, right, strip):
+    """SUB_CUTS for the page's columns() calls: the pooled cuts of `readings` (lists of rows of boxes, every reader's) in the windows
+    these arguments make. Called again wherever the windows or the readings change (lead_retried), so a cut is never one a
+    window no longer has; _read_window_routed clears it, so no page's cuts reach the next page's columns()."""
+    SUB_CUTS.set(pooled_sub_cuts(readings, [e for e in windows(gbox, third, m, above, left, split, lead, right, strip) if len(e) == 4],
+                                 median_height(readings)))
+
+
 def sub_columns(rows, height=None):
     """[rows of each sub-column] of `rows` (the boxes of each row of one clue window), the rows themselves in a one-item list when
     the window is not cut (SUB_NUMBERED)."""
@@ -6162,6 +6170,7 @@ def lead_retried(img, gbox, title, lead, rapid, cols, lines, g, key, third, m, t
         more = {which: rapid_lines(img, gbox, which, CROPS / "rapid" / f"{key}.{reader_key(which)}.json",
                                    third, m, top, crop, tried, x0, right) for which in READERS}
         tried = lead_split(lines + [ws for r in more.values() for ws in r], gbox, tried, m)
+        set_sub_cuts([lines, *more.values()], gbox, third, m, above, left, split, tried, right, strip)
         again = {"djvu": columns(lines, gbox, third, m, above, left, split, tried, right, strip)}
         for which in READERS:
             again[which] = columns(more[which], gbox, third, m, above, left, split, tried, right, strip)
@@ -22923,6 +22932,7 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
     try."""
     cols = None  # each reader's column boxes, when this window is read by columns
     NOTICE_BOXES.set(())  # the page's own (across_notices) is set once its windows are
+    SUB_CUTS.set(())  # SUB_POOLED: the page's own (set_sub_cuts) is set once its windows are
     JOINED_GAPS.set(())
     kind, alt_x = alt or (None, None)
     # CENTRED_WORDS: the layout's own window, its words assigned to the clue columns by their centres (centred_lines).
@@ -23899,15 +23909,14 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         # JOINED_GAPS: the word-level reading's rows with white at a gutter, where a recogniser's box across it is two columns' lines.
         JOINED_GAPS.set(gap_rows([w for name in READERS if name in ocr_clues.TESS_MODELS for ws in rapid[name] for w in ws],
                                  [e[1] for e in main_edges[:-1]]))
-        SUB_CUTS.set(pooled_sub_cuts([lines, *(rapid[w] for w in READERS)],
-                                     [e for e in windows(gbox, third, m, above, left, split, lead, right, strip) if len(e) == 4],
-                                     median_height([lines, *(rapid[w] for w in READERS)])))
+        set_sub_cuts([lines, *(rapid[w] for w in READERS)], gbox, third, m, above, left, split, lead, right, strip)
         cols = {"djvu": columns(lines, gbox, third, m, above, left, split, lead, right, strip)}
         for which in READERS:
             cols[which] = columns(rapid[which], gbox, third, m, above, left, split, lead, right, strip)
         if lead and g and paper.key == "gale" and not over and kind != "quarters":
             lead, rapid, cols = lead_retried(img, gbox, hit["box"], lead, rapid, cols, lines, g, key, third, m, top,
                                              crop, x0, right, above, left, split, strip, verdict)
+            set_sub_cuts([lines, *(rapid[w] for w in READERS)], gbox, third, m, above, left, split, lead, right, strip)
         wins = windows(gbox, third, m, above, left, split, lead, right, strip)
         # A light number no reading opened a clue on: each clue window is read alone, in
         # tiles, for the line the whole crop's read lost (alone_words).
@@ -41386,6 +41395,7 @@ def keep_held_clues(puzzle, old):
     kept = []
     publisher = (old.get("source") or {}).get("publisher")
     swapped, glued, spliced = mend_lights(old, puzzle)
+    trimmed = trimmed_lights(old, puzzle)
     for e in puzzle["entries"]:
         lid, h = entry_id(e), was.get(entry_id(e))
         held, now = (h or {}).get("clue") or {}, e.get("clue") or {}
@@ -41393,6 +41403,13 @@ def keep_held_clues(puzzle, old):
             continue
         if linked_head_mended(h, e, was):
             continue  # LINKED_HEAD_MENDED: the reading's linked clue (head, words, count) replaces the held clue's
+        if lid in trimmed and lid not in spliced and lid not in swapped:
+            # TRIMMED_HELD: the held clue less the words the reread lays in another clue; the words no clue has stay.
+            e["clue"] = {**held, "text": trimmed[lid]}
+            if h.get("annotation"):
+                e["annotation"] = h["annotation"]
+            kept.append(lid)
+            continue
         # A count that trades word breaks the answer bears out for other breaks
         # ("2,3,2,3,2" to "5,7"), a count no reader printed (countFrom "grid": the
         # light's length) over a held count with breaks ("4,2,3,6" to "15")
@@ -42036,6 +42053,69 @@ def neighbour_words_dropped(old, now):
         others = {k: t for k, t in texts.items() if k != lid}
         if reread_clean(c["text"], c.get("enumeration"), cells, others, c.get("asPrinted") or ()):
             out.add(lid)
+    return out
+
+
+def trimmed_lights(old, puzzle):
+    """{light: text} of the held file `old`'s clues that the reread `puzzle` has only the neighbour's words out of (TRIMMED_HELD):
+    the held clue with each run of words the reread lays in ANOTHER clue of its own taken out, and the words that stand in no
+    clue of the reread left in. neighbour_words_dropped takes the reread's clue whole when every deleted word is placed, and
+    mend_lights leaves the held clue whole when one is lost (drops_orphans), so a spliced clue the reread also read short stayed
+    spliced (times-940's 5d "China town, to find bred in the", whose reread "China town." lost nothing 17d's own words do not hold,
+    and 8d "City famed for its dogs are in the war-good temper, ren already hidden"). A run is placed when it holds a content
+    word and every content word of it (or the two halves of a word at a line end) stands in another clue of the reread; a run holding a
+    word no other clue has is the clue's own and stays. Nothing gained, nothing reordered in the reread, or the held clue is left."""
+    from fetch_puzzle import SOURCE_CLUE_WRONG, load_source_table
+    rows = set(SOURCE_CLUE_WRONG) | set(load_source_table("setter_error"))
+    now = {entry_id(e): e["clue"] for e in puzzle.get("entries") or () if isinstance(e.get("clue"), dict) and e["clue"].get("text")}
+    out = {}
+    for e in old.get("entries") or ():
+        lid, was = entry_id(e), (e.get("clue") or {}).get("text") or ""
+        c = now.get(lid)
+        if c is None or not was or c["text"] == was or e.get("annotation") or (old.get("id"), lid) in rows \
+                or (e.get("clue") or {}).get("enumeration") != c.get("enumeration"):
+            continue
+        spans = [(m.start(), m.end(), m.group().lower()) for m in CLUE_TOKEN.finditer(was)]
+        a, b = [t for _, _, t in spans], [m.group().lower() for m in CLUE_TOKEN.finditer(c["text"])]
+        ops = SequenceMatcher(None, a, b, autojunk=False).get_opcodes()
+        if not b or any(op not in ("equal", "delete") for op, *_ in ops):
+            continue
+        others = {k: t["text"] for k, t in now.items() if k != lid}
+        pool = {w for t in others.values() for w in CLUE_TOKEN.findall(t.lower())}
+        gone = [w for op, i0, i1, _, _ in ops if op == "delete" for w in a[i0:i1]]
+        halves = {x for u, v in zip(gone, gone[1:]) if u + v in pool for x in (u, v)}
+        # Each deleted run is cut into the stretches between its own words (a content word no other clue has: "for its" of
+        # "for its dogs are in the war-"); a stretch holding a word another clue has goes, its function words with it.
+        cut = []
+        for op, i0, i1, _, _ in ops:
+            if op != "delete":
+                continue
+            start, placed = i0, False
+            for k in range(i0, i1 + 1):
+                own = k < i1 and a[k] not in halves and a[k] in content_words(a[k]) and a[k] not in pool
+                if k == i1 or own:
+                    if placed:
+                        cut.append((start, k))
+                    start, placed = k + 1, False
+                elif a[k] in halves or a[k] in content_words(a[k]):
+                    placed = True
+        if not cut:
+            continue
+        text, last = [], 0
+        for i0, i1 in cut:
+            text.append(was[last:spans[i0][0]])
+            last = spans[i1 - 1][1]
+            if was[last:last + 1] == "-":
+                last += 1  # the hyphen a line end left on the half
+        text.append(was[last:])
+        text = re.sub(r"\s+", " ", "".join(text))
+        text = re.sub(r"\s+([,.;:?!])", r"\1", text)
+        text = re.sub(r"[,;:]\s*([.?!])", r"\1", text)
+        text = text.strip(" ,;")
+        if text and text[-1] not in ".?!" and c["text"].rstrip()[-1:] in (".", "?", "!"):
+            text += c["text"].rstrip()[-1]
+        if text and text != was and CLUE_TOKEN.search(text):
+            out[lid] = text
     return out
 
 
