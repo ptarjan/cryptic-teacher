@@ -15,8 +15,76 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "WICKET",
+    "sure": 98,
+    "flag": false
+   },
+   "1-down": {
+    "answer": "WELLDONE",
+    "sure": 99,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "MONOGLOT",
+    "sure": 98,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "UPPERCRUST",
+    "sure": 99,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "LEAKAGE",
+    "sure": 96,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "CRESCENDO",
+    "sure": 99,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "OPENDOOR",
+    "sure": 96,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "ANDIRON",
+    "sure": 98,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "SPRING",
+    "sure": 98,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "APPLE",
+    "sure": 99,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "ORLANDO",
+    "sure": 99,
+    "flag": false
+   },
+   "30-across": {
+    "answer": "GREATEST",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +97,30 @@
    "clue": {
     "text": "A small door protected by the willow",
     "enumeration": "6"
+   },
+   "solution": "WICKET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A small door",
+      "at": 0,
+      "meaning": "a little gate or door, often set in or beside a larger one"
+     },
+     {
+      "text": "protected by the willow",
+      "at": 13,
+      "meaning": "willow is the wood of a cricket bat, which the batsman uses to guard the three stumps behind"
+     }
+    ],
+    "explanation": {
+     "surface": "A little door sheltered by a willow tree.",
+     "walkthrough": "The willow is not a tree but a cricket bat, traditionally made of that wood; the batsman's job is to keep the ball off the stumps.",
+     "definitionFit": "It names a little gate or door, and also the cricket stumps that a batsman defends with the bat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "willow"
+    }
    }
   },
   {
@@ -48,6 +140,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WELLDONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A word of praise",
+      "at": 0,
+      "meaning": "what you say to congratulate someone"
+     },
+     {
+      "text": "it is not rare",
+      "at": 19,
+      "meaning": "rare in the steak sense: this meat has been cooked right through"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'rare' is not about scarcity: it is how lightly a steak is cooked, and this is the other extreme.",
+     "definitionFit": "Said to congratulate someone, and said of a steak cooked right through."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rare"
+    }
    }
   },
   {
@@ -61,6 +177,48 @@
    "clue": {
     "text": "It's cleaner when lady president dispenses with one",
     "enumeration": "9"
+   },
+   "solution": "CHARWOMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's cleaner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "dispenses with",
+       "at": 33,
+       "note": "to dispense with something is to do without it, so it is taken out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lady president",
+       "at": 18,
+       "gives": "CHAIRWOMAN",
+       "note": "a woman who presides over a meeting is a chairwoman"
+      },
+      {
+       "words": "one",
+       "at": 48,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A place is tidier after the female president gets rid of somebody.",
+     "walkthrough": "'cleaner' reads as a comparative, but it is a noun; 'dispenses with' takes the I out of CHAIRWOMAN.",
+     "definitionFit": "A woman paid to scrub and tidy a house or office."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cleaner"
+    }
    }
   },
   {
@@ -74,6 +232,43 @@
    "clue": {
     "text": "Finished up in the Netherlands",
     "enumeration": "4"
+   },
+   "solution": "EDAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the Netherlands",
+      "at": 12,
+      "note": "a place-style description standing for something found there"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 9,
+       "note": "in a down entry, up means the letters climb from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Finished",
+       "at": 0,
+       "gives": "MADE",
+       "note": "something finished has been made"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller ended the trip on Dutch soil.",
+     "walkthrough": "'Finished up' reads as one phrase; split it, and 'up' turns MADE over.",
+     "definitionFit": "A Dutch town, north of Amsterdam, famous for its cheese."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -87,6 +282,68 @@
    "clue": {
     "text": "Brazen-faced M.P. upsets nude inside it",
     "enumeration": "8"
+   },
+   "solution": "IMPUDENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brazen-faced",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 30,
+       "note": "inside says that one part is enclosed by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it",
+       "at": 37,
+       "gives": "IT"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "M.P.",
+         "at": 13,
+         "gives": "MP",
+         "note": "the abbreviation as printed, without its full stops"
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "upsets",
+           "at": 18,
+           "note": "to upset things is to knock them out of order, so letters are rearranged"
+          }
+         ],
+         "parts": [
+          {
+           "words": "nude",
+           "at": 25
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shameless politician causes a stir among naked people.",
+     "walkthrough": "The surface makes the politician the one who 'upsets' people; really that word scrambles the naked letters into UDEN, and the final 'it' is the container for what is 'inside'.",
+     "definitionFit": "Someone brazen-faced is shamelessly cheeky and disrespectful."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upsets"
+    }
    }
   },
   {
@@ -100,6 +357,32 @@
    "clue": {
     "text": "He speaks no foreign language",
     "enumeration": "8"
+   },
+   "solution": "MONOGLOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He speaks no foreign language",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He speaks no foreign language",
+       "at": 0,
+       "note": "someone who has only their mother tongue"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A near-literal description: the Greek roots mean 'single' and 'tongue'.",
+     "definitionFit": "A person with just one tongue, the opposite of a polyglot."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -119,6 +402,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "UPPERCRUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a crumb for the aristocracy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a crumb for the aristocracy",
+       "at": 0,
+       "note": "crumb is also the soft inside of a loaf, so think of the rest of the loaf and of a nickname for high society"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Not a crumb' suggests nothing to eat, but crumb is the soft inner part of bread; the nobility are named after the outside.",
+     "definitionFit": "A slang name for high society, taken from the top of a loaf rather than its soft middle."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "crumb"
+    }
    }
   },
   {
@@ -132,6 +443,48 @@
    "clue": {
     "text": "Escape from forensic lord among orientals",
     "enumeration": "5"
+   },
+   "solution": "ELUDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Escape",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 26,
+       "note": "among means in the midst of, so one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "orientals",
+       "at": 32,
+       "gives": "EE",
+       "note": "easterners: E for east, taken twice for the plural"
+      },
+      {
+       "words": "forensic lord",
+       "at": 12,
+       "gives": "LUD",
+       "note": "forensic means of the law courts, where a British judge is addressed as m'lud, my lord"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone flees a legal peer living in the Far East.",
+     "walkthrough": "British barristers call a judge 'm'lud', so a courtroom lord is LUD; 'among' sets it between two Easts.",
+     "definitionFit": "To dodge or slip away from a pursuer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "forensic"
+    }
    }
   },
   {
@@ -145,6 +498,60 @@
    "clue": {
     "text": "Fly — the Roman is coming up round the group",
     "enumeration": "6"
+   },
+   "solution": "TSETSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 29,
+       "note": "round means surrounding, so one part encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "coming up",
+         "at": 19,
+         "note": "in a down entry, coming up means the letters rise from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the Roman is",
+         "at": 6,
+         "gives": "EST",
+         "note": "the Latin for 'is' is est"
+        }
+       ]
+      },
+      {
+       "words": "the group",
+       "at": 35,
+       "gives": "SET",
+       "note": "a group of things is a set"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Run for it: a Roman is approaching to surround the party.",
+     "walkthrough": "'Fly' looks like an order to run, and 'is' like part of 'is coming up'; but the verb belongs with 'Roman', as Latin. 'coming up' turns it into TSE, and 'round' makes that the container.",
+     "definitionFit": "The African insect that carries sleeping sickness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fly"
+    }
    }
   },
   {
@@ -158,6 +565,43 @@
    "clue": {
     "text": "Goes up and down, but it's flat",
     "enumeration": "5"
+   },
+   "solution": "LEVEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's flat",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "Goes up and down",
+       "at": 0,
+       "note": "in a down entry, the word reads the same going upwards as going downwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it's flat",
+       "at": 22,
+       "gives": "LEVEL",
+       "note": "these definition words give the whole answer, and the answer is itself the palindrome: it reads the same from either end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something rises and falls, yet has no bumps in it.",
+     "walkthrough": "'Goes up and down' contradicts 'flat' only in the surface: it says the down entry reads the same in both directions.",
+     "definitionFit": "Even and horizontal, with no slope."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Goes"
+    }
    }
   },
   {
@@ -171,6 +615,29 @@
    "clue": {
     "text": "Unauthorised release of information allowed for in the brewery",
     "enumeration": "7"
+   },
+   "solution": "LEAKAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unauthorised release of information",
+      "at": 0,
+      "meaning": "secrets getting out to the press or public"
+     },
+     {
+      "text": "allowed for in the brewery",
+      "at": 36,
+      "meaning": "the loss of liquid from casks, for which brewers and merchants are granted an allowance"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'allowed for' suggests permission, but in a brewery it means a deduction made for beer lost from the casks.",
+     "definitionFit": "Secrets seeping out and beer seeping from casks are both escapes; the trade makes a standard deduction for the second."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "allowed"
+    }
    }
   },
   {
@@ -184,6 +651,54 @@
    "clue": {
     "text": "Swan turns to song in the solar system",
     "enumeration": "7"
+   },
+   "solution": "NEPTUNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the solar system",
+      "at": 19,
+      "note": "a place-style description standing for something found there"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns",
+         "at": 5,
+         "note": "turns means goes round to face the other way, so something is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Swan",
+         "at": 0,
+         "gives": "PEN",
+         "note": "a pen is a female swan"
+        }
+       ]
+      },
+      {
+       "words": "song",
+       "at": 14,
+       "gives": "TUNE",
+       "note": "a song can be called a tune"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A swan bursts into song somewhere among the planets.",
+     "walkthrough": "'turns' makes PEN, a female swan, into NEP.",
+     "definitionFit": "It is the outermost planet orbiting our Sun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
    }
   },
   {
@@ -197,6 +712,41 @@
    "clue": {
     "text": "Bird finds quarter in the beginning",
     "enumeration": "4"
+   },
+   "solution": "DAWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the beginning",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bird",
+       "at": 0,
+       "gives": "DAW",
+       "note": "a daw is a jackdaw, a small crow"
+      },
+      {
+       "words": "quarter",
+       "at": 11,
+       "gives": "N",
+       "note": "a quarter is a compass point, here N for north"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird finds somewhere to lodge at the start.",
+     "walkthrough": "'Bird' looks like the definition, but it is only the first piece.",
+     "definitionFit": "The first light of day stands for the start of anything, as in the birth of civilisation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quarter"
+    }
    }
   },
   {
@@ -216,6 +766,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "KEWGARDENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grand weeks arranged botanically",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arranged botanically",
+       "at": 12,
+       "note": "arranged means put into a new order, and the adverb says the result has to do with plants"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Grand weeks",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone has organised a splendid few weeks of plant events.",
+     "walkthrough": "The whole clue serves as a loose definition: this London attraction holds a huge collection of living plants, laid out for science and for show.",
+     "definitionFit": "The Royal Botanic site in west London is a splendid display of plants."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "weeks"
+    }
    }
   },
   {
@@ -235,6 +820,46 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ROWINGBOAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "water craft",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Quarrelling",
+       "at": 0,
+       "gives": "ROWING",
+       "note": "a row is a quarrel, so quarrelling is rowing"
+      },
+      {
+       "words": "fellow",
+       "at": 12,
+       "gives": "BO",
+       "note": "bo is an old American slang address for a fellow"
+      },
+      {
+       "words": "at",
+       "at": 24,
+       "gives": "AT"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An argumentative man takes aim at vessels on the river.",
+     "walkthrough": "'Quarrelling' uses the row that rhymes with 'cow', while the answer needs the one that rhymes with 'go'.",
+     "definitionFit": "A small vessel moved through the water with oars."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Quarrelling"
+    }
    }
   },
   {
@@ -248,6 +873,39 @@
    "clue": {
     "text": "Margosa stick for a hunter",
     "enumeration": "6"
+   },
+   "solution": "NIMROD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a hunter",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Margosa",
+       "at": 0,
+       "gives": "NIM",
+       "note": "the margosa is an Indian tree also called the neem or nim"
+      },
+      {
+       "words": "stick",
+       "at": 8,
+       "gives": "ROD",
+       "note": "a rod is a straight stick"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hunter's stick is cut from an Indian tree.",
+     "definitionFit": "In Genesis he is the 'mighty hunter before the Lord', so his name came to mean any hunter."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -261,6 +919,47 @@
    "clue": {
     "text": "Irish police in additional dance",
     "enumeration": "7"
+   },
+   "solution": "MORRICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dance",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in says that one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "additional",
+       "at": 16,
+       "gives": "MORE",
+       "note": "additional means more, as in more time"
+      },
+      {
+       "words": "Irish police",
+       "at": 0,
+       "gives": "RIC",
+       "note": "the RIC was the Royal Irish Constabulary, which policed Ireland until 1922"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Officers in Ireland perform one further dance.",
+     "walkthrough": "The police are neither the Garda nor the RUC but the older Royal Irish Constabulary; 'in' places their initials within MORE.",
+     "definitionFit": "It is an old spelling of morris, the English folk dance done with bells and sticks."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -274,6 +973,34 @@
    "clue": {
     "text": "Getting louder by the score",
     "enumeration": "9"
+   },
+   "solution": "CRESCENDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Getting louder by the score",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Getting louder by the score",
+       "at": 0,
+       "note": "the score is sheet music, and this is an instruction printed in it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'by the score' suggests in large numbers or by goals, but it means according to the printed music.",
+     "definitionFit": "The musical direction for a gradual increase in volume."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "score"
+    }
    }
   },
   {
@@ -287,6 +1014,52 @@
    "clue": {
     "text": "Giant company incurs damage with us",
     "enumeration": "8"
+   },
+   "solution": "COLOSSUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Giant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "incurs",
+       "at": 14,
+       "note": "to incur something is to take it on, so one part is followed by the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "company",
+       "at": 6,
+       "gives": "CO"
+      },
+      {
+       "words": "damage",
+       "at": 21,
+       "gives": "LOSS",
+       "note": "damage suffered is a loss"
+      },
+      {
+       "words": "us",
+       "at": 33,
+       "gives": "US"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A huge corporation suffers harm in its dealings with our side.",
+     "walkthrough": "'Giant company' reads as one phrase, but 'Giant' alone is the definition; 'incurs' simply adds the next piece.",
+     "definitionFit": "A gigantic statue or figure, like the one at ancient Rhodes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Giant"
+    }
    }
   },
   {
@@ -306,6 +1079,28 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "OPENDOOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A welcome sign",
+      "at": 0,
+      "meaning": "an entrance left like this tells visitors to come in"
+     },
+     {
+      "text": "lacking in security",
+      "at": 15,
+      "meaning": "an entrance left like this lets anyone, including thieves, walk in"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The same entrance seen twice: friendly to a guest, careless to a guard.",
+     "definitionFit": "An entrance left unlocked invites guests in, and is also a gift to burglars."
+    },
+    "features": {
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -319,6 +1114,34 @@
    "clue": {
     "text": "A hot dog?",
     "enumeration": "7"
+   },
+   "solution": "ANDIRON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A hot dog?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A hot dog?",
+       "at": 0,
+       "note": "this dog is a metal support that holds burning logs in a fireplace"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Neither snack nor pet: a firedog is one of a pair of metal stands for logs in a hearth, so it gets hot.",
+     "definitionFit": "Also called a firedog, this log support stands in the flames."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dog"
+    }
    }
   },
   {
@@ -332,6 +1155,48 @@
    "clue": {
     "text": "Unconscious snake round the shelter",
     "enumeration": "6"
+   },
+   "solution": "ASLEEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unconscious",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 18,
+       "note": "round means surrounding, so one part encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "snake",
+       "at": 12,
+       "gives": "ASP",
+       "note": "an asp is a venomous snake"
+      },
+      {
+       "words": "the shelter",
+       "at": 24,
+       "gives": "LEE",
+       "note": "the lee is the side sheltered from the wind"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A snake lies knocked out, coiled about the hut.",
+     "walkthrough": "'round' wraps the snake about the sheltered side.",
+     "definitionFit": "Anyone slumbering is not conscious of what goes on around them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -345,6 +1210,34 @@
    "clue": {
     "text": "It's bound to be in season",
     "enumeration": "6"
+   },
+   "solution": "SPRING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's bound to be in season",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's bound to be in season",
+       "at": 0,
+       "note": "bound is a leap rather than a certainty, and one of the four seasons shares its name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'bound to be' reads as 'certain to be', but a bound is a leap, and the same word is a quarter of the year.",
+     "definitionFit": "A leap or bound that is also the time of year after winter."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bound"
+    }
    }
   },
   {
@@ -358,6 +1251,48 @@
    "clue": {
     "text": "Fillet a number in turf",
     "enumeration": "5"
+   },
+   "solution": "SNOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fillet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in says that one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "turf",
+       "at": 19,
+       "gives": "SOD",
+       "note": "a piece of turf is a sod"
+      },
+      {
+       "words": "a number",
+       "at": 7,
+       "gives": "NO",
+       "note": "no is the abbreviation of number"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to bone several fish on the grass.",
+     "walkthrough": "'Fillet' suggests meat or fish, but it is a band for the hair; 'in' puts the number within the turf.",
+     "definitionFit": "A band or ribbon worn to hold the hair, which a fillet also is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fillet"
+    }
    }
   },
   {
@@ -371,6 +1306,41 @@
    "clue": {
     "text": "Gary Dunlop changes for games",
     "enumeration": "10"
+   },
+   "solution": "PLAYGROUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for games",
+      "at": 20,
+      "note": "a description of purpose standing for the place itself"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changes",
+       "at": 12,
+       "note": "changes means becomes different, so letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gary Dunlop",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A schoolboy called Gary Dunlop gets into his sports kit.",
+     "walkthrough": "'changes' suggests putting on sports kit, but it scrambles the name.",
+     "definitionFit": "It is the outdoor area where schoolchildren run about at break time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "changes"
+    }
    }
   },
   {
@@ -384,6 +1354,32 @@
    "clue": {
     "text": "\" A goodly rotten at the heart\" (Merchant of Venice)",
     "enumeration": "5"
+   },
+   "solution": "APPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A goodly rotten at the heart\" (Merchant of Venice)",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A goodly rotten at the heart\" (Merchant of Venice)",
+       "at": 2,
+       "note": "a quotation with a word missing after 'goodly': Antonio likens Shylock to a fruit that looks sound outside"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Fill the gap after 'goodly' in Antonio's line about Shylock quoting scripture, from Act 1 of Shakespeare's play.",
+     "definitionFit": "Antonio compares a smiling villain to this fruit, fair outside and decayed within."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -397,6 +1393,39 @@
    "clue": {
     "text": "Agree with rules of metre found in disc and tape",
     "enumeration": "4"
+   },
+   "solution": "SCAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Agree with rules of metre",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 26,
+       "note": "found in says to look for the word within the letters that are printed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "disc and tape",
+       "at": 35
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Recorded verse on disc and tape obeys the rules of poetic rhythm.",
+     "definitionFit": "Verse that has the correct poetic rhythm is said to do this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "found"
+    }
    }
   },
   {
@@ -410,6 +1439,42 @@
    "clue": {
     "text": "Rebuke for friends making their way to the top",
     "enumeration": "4"
+   },
+   "solution": "SLAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rebuke",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "making their way to the top",
+       "at": 19,
+       "note": "in a down entry, heading for the top means the letters run upwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "friends",
+       "at": 11,
+       "gives": "PALS",
+       "note": "friends are pals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ambitious friends get a telling-off as they climb the ladder.",
+     "walkthrough": "'making their way to the top' suggests ambition, but it turns PALS upside down.",
+     "definitionFit": "A sharp rebuff, as in a figurative blow to the face or wrist."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "top"
+    }
    }
   },
   {
@@ -423,6 +1488,41 @@
    "clue": {
     "text": "I'm religious but irreverent",
     "enumeration": "7"
+   },
+   "solution": "IMPIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "irreverent",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I'm",
+       "at": 0,
+       "gives": "IM",
+       "note": "the letters as printed, without the apostrophe"
+      },
+      {
+       "words": "religious",
+       "at": 4,
+       "gives": "PIOUS",
+       "note": "a religious person is pious"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone claims to be devout while being disrespectful about it.",
+     "walkthrough": "The wordplay says the opposite of the definition, and 'but' marks the contradiction as it joins them.",
+     "definitionFit": "Lacking reverence for God or sacred things."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -436,6 +1536,32 @@
    "clue": {
     "text": "Rosalind's lover",
     "enumeration": "7"
+   },
+   "solution": "ORLANDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rosalind's lover",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Rosalind's lover",
+       "at": 0,
+       "note": "Rosalind is the heroine of Shakespeare's As You Like It, and this is the man who hangs love poems to her on trees"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain literary reference: Rosalind is the heroine of Shakespeare's As You Like It.",
+     "definitionFit": "He is the hero of As You Like It, who woos and marries the disguised heroine."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -449,6 +1575,28 @@
    "clue": {
     "text": "What Ali claims to be, to the highest degree",
     "enumeration": "8"
+   },
+   "solution": "GREATEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What Ali claims to be",
+      "at": 0,
+      "meaning": "the boxer Muhammad Ali's famous boast about himself"
+     },
+     {
+      "text": "to the highest degree",
+      "at": 23,
+      "meaning": "describes a superlative: the utmost in size or importance"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Ali is the boxer Muhammad Ali, whose boast 'I am the ...' became his nickname.",
+     "definitionFit": "Muhammad Ali gave himself this nickname, and the superlative means of the utmost size or importance."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -462,6 +1610,40 @@
    "clue": {
     "text": "High bellow causes an outcry",
     "enumeration": "6"
+   },
+   "solution": "UPROAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an outcry",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "High",
+       "at": 0,
+       "gives": "UP",
+       "note": "something high is up"
+      },
+      {
+       "words": "bellow",
+       "at": 5,
+       "gives": "ROAR",
+       "note": "to bellow is to roar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shrill shout causes a public fuss.",
+     "definitionFit": "A noisy public protest or commotion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "High"
+    }
    }
   }
  ]
