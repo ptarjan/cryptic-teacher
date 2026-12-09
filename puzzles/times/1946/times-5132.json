@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-31",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "30 entries, 56 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "THISANDTHAT",
    "1-down": "TWIST",
@@ -48,8 +48,18 @@
    "26-across": "BEDIGHT",
    "27-across": "MAZARIN",
    "28-across": "SMALLWONDER"
+  },
+  "looked": {
+   "12-across": {
+    "answer": "BILL",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -73,7 +83,33 @@
      }
     ]
    },
-   "solution": "THISANDTHAT"
+   "solution": "THISANDTHAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Subjects of discursive colloquy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Subjects of discursive colloquy",
+       "at": 0,
+       "note": "a rambling chat wanders over assorted unnamed topics, so think of the vague phrase for what people talked about"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Asked what they discussed in a rambling chat, people give this vague reply, naming no topic at all.",
+     "definitionFit": "People who chatted about nothing in particular say they talked of this and that, a phrase for miscellaneous topics."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Subjects"
+    }
+   }
   },
   {
    "number": 1,
@@ -87,7 +123,34 @@
     "text": "What Oliver had when he asked for more ?",
     "enumeration": "5"
    },
-   "solution": "TWIST"
+   "solution": "TWIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What Oliver had when he asked for more ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What Oliver had when he asked for more ?",
+       "at": 0,
+       "note": "the hungry workhouse boy of Dickens had a surname, and it is also old slang for a hearty appetite"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Dickens's workhouse orphan asks for more gruel. He had his surname then as always, and the same word is old slang for a keen appetite.",
+     "definitionFit": "Dickens's boy had Twist as his surname, and a twist is also old slang for a hearty appetite."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "had"
+    }
+   }
   },
   {
    "number": 2,
@@ -101,7 +164,30 @@
     "text": "What the sensation in the wrist said",
     "enumeration": "7"
    },
-   "solution": "IMPULSE"
+   "solution": "IMPULSE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IM PULSE",
+     "parts": [
+      {
+       "words": "What the sensation in the wrist said",
+       "at": 0,
+       "note": "the beat felt at the wrist introduces itself, in the first person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something felt in the wrist is passing on a message.",
+     "walkthrough": "The throb a doctor feels at the wrist introduces itself, so the answer splits as 'I'm' plus its name. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "said"
+    }
+   }
   },
   {
    "number": 3,
@@ -115,7 +201,11 @@
     "text": "Silver halo; we don't like the feel of it",
     "enumeration": "10"
    },
-   "solution": "ALLOVERISH"
+   "solution": "ALLOVERISH",
+   "annotationWithheld": {
+    "why": "Silver halo; we don't like the feel of it: ALLOVERISH is an anagram of SILVER HALO defined by the rest, but the clue prints no anagram indicator.",
+    "clue": "Silver halo; we don't like the feel of it"
+   }
   },
   {
    "number": 4,
@@ -129,7 +219,33 @@
     "text": "Forbear",
     "enumeration": "6"
    },
-   "solution": "DESIST"
+   "solution": "DESIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Forbear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Forbear",
+       "at": 0,
+       "note": "a verb here: to hold back from doing something"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The whole clue is a straight definition, a verb meaning to hold back; it is not the noun for an ancestor, usually spelt 'forebear'.",
+     "definitionFit": "Both verbs mean to refrain or hold back from an action."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Forbear"
+    }
+   }
   },
   {
    "number": 5,
@@ -143,7 +259,43 @@
     "text": "Insincere word of assent, .to which women are sometimes reluctantly driven",
     "enumeration": "8"
    },
-   "solution": "HOLLOWAY"
+   "solution": "HOLLOWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to which women are sometimes reluctantly driven",
+      "at": 27,
+      "note": "a place some women were taken by vehicle, against their will"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Insincere",
+       "at": 0,
+       "gives": "HOLLOW",
+       "note": "an insincere promise or laugh is a hollow one"
+      },
+      {
+       "words": "word of assent",
+       "at": 10,
+       "gives": "AY",
+       "note": "ay is an old word for yes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Women are sometimes pushed into saying a yes they do not mean.",
+     "walkthrough": "'Driven' is literal: a prison van took them. Holloway in north London was Britain's best-known women's prison.",
+     "definitionFit": "Holloway was the London women's prison, so female convicts were driven there unwillingly in a police van."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "driven"
+    }
+   }
   },
   {
    "number": 6,
@@ -157,7 +309,32 @@
     "text": "Master Lumpkin",
     "enumeration": "4"
    },
-   "solution": "TONY"
+   "solution": "TONY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Master Lumpkin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Master Lumpkin",
+       "at": 0,
+       "note": "the young squire and prankster in Goldsmith's comedy She Stoops to Conquer, whose first name is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is general knowledge: Lumpkin is the mischievous young squire in Oliver Goldsmith's play She Stoops to Conquer, and his first name is wanted.",
+     "definitionFit": "Tony Lumpkin is the loutish young squire in Goldsmith's comedy She Stoops to Conquer."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -171,7 +348,34 @@
     "text": "It has its ups and downs",
     "enumeration": "9"
    },
-   "solution": "ESCALATOR"
+   "solution": "ESCALATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It has its ups and downs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It has its ups and downs",
+       "at": 0,
+       "note": "the idiom for mixed fortunes is meant literally: a machine that carries people in both directions"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The idiom suggests changing luck, but the ups and downs are the moving stairs of a shop or Underground station.",
+     "definitionFit": "Moving staircases carry passengers up and down, so they literally have ups and downs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "downs"
+    }
+   }
   },
   {
    "number": 8,
@@ -185,7 +389,32 @@
     "text": "Scourge of God",
     "enumeration": "6"
    },
-   "solution": "ATTILA"
+   "solution": "ATTILA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scourge of God",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Scourge of God",
+       "at": 0,
+       "note": "the traditional nickname of a fifth-century king who ravaged the Roman Empire"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is general knowledge: the nickname, in Latin Flagellum Dei, belongs to the king of the Huns.",
+     "definitionFit": "Attila, king of the Huns, was nicknamed this by Christians who thought his invasions a divine punishment."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -199,7 +428,34 @@
     "text": "A simple arrangement",
     "enumeration": "7"
    },
-   "solution": "IMPALES"
+   "solution": "IMPALES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arrangement",
+       "at": 9,
+       "note": "an arrangement is a new ordering, so letters are to be put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A simple",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has been set out in an uncomplicated way.",
+     "walkthrough": "There is no definition: 'arrangement' is the anagram signal, and the letters of A SIMPLE make a verb meaning 'runs through with a stake'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "arrangement"
+    }
+   }
   },
   {
    "number": 10,
@@ -213,7 +469,33 @@
     "text": "He. is afflicted with 16",
     "enumeration": "7"
    },
-   "solution": "LUNATIC"
+   "solution": "LUNATIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He. is afflicted with 16",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He. is afflicted with 16",
+       "at": 0,
+       "note": "16 stands for the answer at 16 down, a mental illness; an old-fashioned name for a sufferer is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The number sends you to 16 down, a mental condition. The word wanted is the old, now offensive, name for a person who has it.",
+     "definitionFit": "In the dated language of the day, anyone suffering from madness was called a lunatic."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "16"
+    }
+   }
   },
   {
    "number": 11,
@@ -227,7 +509,34 @@
     "text": "It just shows what goes on elsewhere",
     "enumeration": "10"
    },
-   "solution": "TELEVISION"
+   "solution": "TELEVISION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It just shows what goes on elsewhere",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It just shows what goes on elsewhere",
+       "at": 0,
+       "note": "'it just shows' sounds like a remark drawing a moral, but here something displays distant events"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'It just shows' is usually a remark drawing a moral. Read literally, it is a device that displays pictures of things happening far away.",
+     "definitionFit": "Broadcast pictures let viewers at home see events happening far away."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shows"
+    }
+   }
   },
   {
    "number": 12,
@@ -240,6 +549,30 @@
    "clue": {
     "text": "Account for a trimming implement",
     "enumeration": "4"
+   },
+   "solution": "BILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Account",
+      "at": 0,
+      "meaning": "a statement of money owed, such as a restaurant brings"
+     },
+     {
+      "text": "a trimming implement",
+      "at": 12,
+      "meaning": "a long-handled tool with a hooked blade, used for pruning hedges and trees"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone must explain what a clipping tool is doing there.",
+     "walkthrough": "'Account for' looks like a verb meaning explain; 'Account' is a noun and 'for' only joins the two definitions.",
+     "definitionFit": "A bill is a statement of money owed, and also a hooked pruning blade, better known as a billhook."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Account"
+    }
    }
   },
   {
@@ -254,7 +587,34 @@
     "text": "A musical go-between",
     "enumeration": "10"
    },
-   "solution": "INTERMEZZO"
+   "solution": "INTERMEZZO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A musical go-between",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A musical go-between",
+       "at": 0,
+       "note": "not a messenger who hums, but a short piece played between two larger parts of a work"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A go-between is normally a messenger; here it is music that goes between the acts of an opera.",
+     "definitionFit": "An intermezzo is a short piece played between the acts or sections of a larger work."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "go-between"
+    }
+   }
   },
   {
    "number": 14,
@@ -267,7 +627,32 @@
    "clue": {
     "text": "\"As — As morning roses newly washed with dew\""
    },
-   "solution": "CLEAR"
+   "solution": "CLEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As — As morning roses newly washed with dew",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "As — As morning roses newly washed with dew",
+       "at": 1,
+       "note": "a line from Shakespeare's The Taming of the Shrew with one adjective left out"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In The Taming of the Shrew, Petruchio plans to flatter Katharina: if she frowns, he will say she looks like this.",
+     "definitionFit": "Petruchio's line in The Taming of the Shrew runs 'she looks as clear as morning roses', and the dash hides that adjective."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -287,7 +672,35 @@
      }
     ]
    },
-   "solution": "CUPIDSBOW"
+   "solution": "CUPIDSBOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does it put forth tender shoots ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does it put forth tender shoots ?",
+       "at": 0,
+       "note": "not a plant in spring: the shoots are shots fired, and they are tender because they cause love"
+      }
+     ]
+    },
+    "spelling": "CUPID'S BOW",
+    "explanation": {
+     "walkthrough": "It looks like a budding plant. The shoots are shots from a weapon, tender because they make people fall in love.",
+     "definitionFit": "The love god's weapon shoots arrows that make their targets feel tender."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shoots"
+    }
+   }
   },
   {
    "number": 15,
@@ -298,10 +711,46 @@
    },
    "length": 8,
    "clue": {
-    "text": "Staplefare forpigs on shipboard ?",
+    "text": "Staple fare for pigs on shipboard ?",
     "enumeration": "8"
    },
-   "solution": "MAINMAST"
+   "solution": "MAINMAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on shipboard",
+      "at": 21,
+      "note": "this points to something found on board a ship"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Staple",
+       "at": 0,
+       "gives": "MAIN",
+       "note": "staple as an adjective means chief or main"
+      },
+      {
+       "words": "fare for pigs",
+       "at": 7,
+       "gives": "MAST",
+       "note": "mast is the fallen nuts of beech and oak, traditionally fed to pigs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pigs travelling by sea are given their usual feed.",
+     "walkthrough": "'On shipboard' seems to say where the pigs dine, but it is the definition, loosely pointing to a thing found on a ship.",
+     "definitionFit": "The mainmast is the principal upright spar carrying sails, so it is found on board a ship."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Staple"
+    }
+   }
   },
   {
    "number": 16,
@@ -315,7 +764,32 @@
     "text": "I made ten (anag.)",
     "enumeration": "8"
    },
-   "solution": "DEMENTIA"
+   "solution": "DEMENTIA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "the usual short form of anagram, so letters are to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I made ten",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a bare anagram with no definition: '(anag.)' tells you to rearrange I MADE TEN."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -329,7 +803,48 @@
     "text": "One column to continue in another",
     "enumeration": "8"
    },
-   "solution": "PILASTER"
+   "solution": "PILASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One column",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in says one piece goes inside another piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "another",
+       "at": 26,
+       "gives": "PIER",
+       "note": "another column: a pier is a supporting pillar"
+      },
+      {
+       "words": "to continue",
+       "at": 11,
+       "gives": "LAST",
+       "note": "to continue is to last"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper article runs over from one column to the next.",
+     "walkthrough": "The columns look like newsprint but are architectural. 'Another' means another column, a second pillar, and 'in' is the container signal.",
+     "definitionFit": "A pilaster is a flat rectangular column set partly into a wall."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "column"
+    }
+   }
   },
   {
    "number": 18,
@@ -343,7 +858,41 @@
     "text": "Boy and girl make a swell though vulgar combination",
     "enumeration": "6"
    },
-   "solution": "LADIDA"
+   "solution": "LADIDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a swell though vulgar combination",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Boy",
+       "at": 0,
+       "gives": "LAD",
+       "note": "a lad is a boy"
+      },
+      {
+       "words": "girl",
+       "at": 8,
+       "gives": "IDA",
+       "note": "Ida is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young couple make a splendid if rather common pair.",
+     "walkthrough": "'Swell' is the old word for a showily fashionable person, so the definition means a slangy expression for posh affectation.",
+     "definitionFit": "La-di-da is a slang term for a swell, one who affects posh manners, put together from mocking syllables."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "swell"
+    }
+   }
   },
   {
    "number": 19,
@@ -357,7 +906,33 @@
     "text": "It cannot be right",
     "enumeration": "5"
    },
-   "solution": "ERROR"
+   "solution": "ERROR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It cannot be right",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It cannot be right",
+       "at": 0,
+       "note": "read flatly: a thing that is wrong by its very nature"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase sounds like an exclamation of disbelief; taken literally, it describes a thing that is wrong by its nature.",
+     "definitionFit": "A mistake is by its nature wrong, so an error can never be right."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 20,
@@ -371,7 +946,32 @@
     "text": "Milton's leisure",
     "enumeration": "7"
    },
-   "solution": "RETIRED"
+   "solution": "RETIRED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Milton's leisure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Milton's leisure",
+       "at": 0,
+       "note": "the adjective John Milton puts before Leisure in his poem Il Penseroso"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Milton's poem Il Penseroso has a line about Leisure, 'That in trim gardens takes his pleasure'. The adjective before Leisure is wanted.",
+     "definitionFit": "Milton's Il Penseroso speaks of 'retired Leisure', a figure who enjoys trim gardens."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -385,7 +985,34 @@
     "text": "A coat, as one might say, of many colours",
     "enumeration": "6"
    },
-   "solution": "ENAMEL"
+   "solution": "ENAMEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A coat, as one might say, of many colours",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A coat, as one might say, of many colours",
+       "at": 0,
+       "note": "not Joseph's garment in the Bible, but a glossy covering that comes in all sorts of shades"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Joseph's coat in the Bible is the decoy; this coat is a glossy layer put on metal or pottery, made in many shades.",
+     "definitionFit": "Enamel is a hard glossy coating for metal or pottery, made in many different shades."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "coat"
+    }
+   }
   },
   {
    "number": 22,
@@ -399,7 +1026,32 @@
     "text": "\" In such a night Stood — with a willow in her hand \" (Mer. of Ven.)",
     "enumeration": "4"
    },
-   "solution": "DIDO"
+   "solution": "DIDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In such a night Stood — with a willow in her hand \" (Mer. of Ven.)",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In such a night Stood — with a willow in her hand \" (Mer. of Ven.)",
+       "at": 2,
+       "note": "a line from The Merchant of Venice with the name of a deserted queen left out"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Lorenzo speaks the line to Jessica in the last act of The Merchant of Venice, recalling the queen of Carthage deserted by Aeneas.",
+     "definitionFit": "Lorenzo's line names Dido, queen of Carthage, beckoning her lover Aeneas to return."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -413,7 +1065,41 @@
     "text": "Enter a maid, much revived",
     "enumeration": "10"
    },
-   "solution": "REANIMATED"
+   "solution": "REANIMATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Enter a maid, much revived",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "much revived",
+       "at": 14,
+       "note": "to be revived is to be given new life, so letters take on a fresh form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Enter a maid",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A stage direction brings on a servant girl who has come round from a faint.",
+     "walkthrough": "The whole clue does both jobs: 'much revived' signals an anagram of ENTER A MAID, and the stage direction shows somebody in the state the answer describes.",
+     "definitionFit": "A maid who comes on much revived has been reanimated, brought back to life or liveliness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "revived"
+    }
+   }
   },
   {
    "number": 24,
@@ -427,7 +1113,34 @@
     "text": "One would associate him with the present rather than the past or future",
     "enumeration": "5"
    },
-   "solution": "DONOR"
+   "solution": "DONOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One would associate him with the present rather than the past or future",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One would associate him with the present rather than the past or future",
+       "at": 0,
+       "note": "past and future make the present look like a time, but it is a gift"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Past or future' pushes you to read 'present' as time. It is a gift, and he is the person who gives it.",
+     "definitionFit": "A donor gives something away, so he goes with the present in the sense of a gift."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "present"
+    }
+   }
   },
   {
    "number": 25,
@@ -441,7 +1154,33 @@
     "text": "They lapse in course of time",
     "enumeration": "4"
    },
-   "solution": "AGES"
+   "solution": "AGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They lapse in course of time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They lapse in course of time",
+       "at": 0,
+       "note": "not subscriptions or policies running out, but long stretches of history that pass by"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Lapse' suggests expired policies; here it means slip by, as long periods of history do.",
+     "definitionFit": "Long periods of history slip by as time goes on, and ages are just such periods."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lapse"
+    }
+   }
   },
   {
    "number": 26,
@@ -455,7 +1194,34 @@
     "text": "Poetically tired",
     "enumeration": "7"
    },
-   "solution": "BEDIGHT"
+   "solution": "BEDIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poetically tired",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Poetically tired",
+       "at": 0,
+       "note": "not weary: 'tired' is the old short form of 'attired', and an archaic word for dressed is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Tired' is not weary but an old short form of 'attired', so the answer is a poets' word for dressed or adorned.",
+     "definitionFit": "Bedight is an archaic, poetic word for adorned, and 'tired' is an old form of attired."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tired"
+    }
+   }
   },
   {
    "number": 27,
@@ -469,7 +1235,32 @@
     "text": "French Prime Minister of. Sicilian origin",
     "enumeration": "7"
    },
-   "solution": "MAZARIN"
+   "solution": "MAZARIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French Prime Minister of. Sicilian origin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "French Prime Minister of. Sicilian origin",
+       "at": 0,
+       "note": "the Italian-born cardinal who was chief minister of France after Richelieu"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is general knowledge: the cardinal who followed Richelieu and governed France while Louis XIV was a boy came of a Sicilian family.",
+     "definitionFit": "Cardinal Mazarin, whose father was Sicilian, was chief minister to the young Louis XIV."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -489,7 +1280,33 @@
      }
     ]
    },
-   "solution": "SMALLWONDER"
+   "solution": "SMALLWONDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Infant prodigy ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Infant prodigy ?",
+       "at": 0,
+       "note": "a young child of amazing gifts, described by a stock phrase for something that is no surprise"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The stock phrase normally means 'hardly surprising'. Taken literally, it describes a tiny marvel such as Mozart was as a child.",
+     "definitionFit": "A child marvel is literally a little wonder, though the phrase usually means 'hardly surprising'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   }
  ]
 }
