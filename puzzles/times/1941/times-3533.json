@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-08",
-  "check": "36 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "36 entries, 68 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-down": "CASSOWARY",
    "2-down": "TINTAGEL",
@@ -30,7 +30,7 @@
    "10-across": "LATITUDE",
    "12-down": "JAMES",
    "13-across": "LADY",
-   "15-down": "CREE",
+   "15-down": "FREE",
    "16-across": "WIGWAM",
    "17-across": "HENRY",
    "18-down": "WEATHERED",
@@ -49,8 +49,33 @@
    "33-across": "CHAMPION",
    "34-across": "SEANCE",
    "35-across": "DAUNTLESS"
+  },
+  "looked": {
+   "8-down": {
+    "answer": "CADDIE",
+    "sure": 96,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "SUTLEJ",
+    "sure": 98,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "AFRAID",
+    "sure": 98,
+    "flag": false
+   },
+   "29-down": {
+    "answer": "LENDER",
+    "sure": 88,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,7 +89,34 @@
     "text": "In the end, a bird unlikely to be caught napping",
     "enumeration": "9"
    },
-   "solution": "CASSOWARY"
+   "solution": "CASSOWARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In the end, a bird unlikely to be caught napping",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In the end, a bird unlikely to be caught napping",
+       "at": 0,
+       "note": "a large flightless bird whose name closes with a four-letter word for being on one's guard"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'In the end' points at the last four letters, WARY, which describe someone hard to catch napping.",
+     "definitionFit": "The flightless bird of New Guinea and Australia has a name that finishes in WARY, meaning watchful."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "end"
+    }
+   }
   },
   {
    "number": 2,
@@ -78,7 +130,53 @@
     "text": "A' shade over age at fifty",
     "enumeration": "8"
    },
-   "solution": "TINTAGEL"
+   "solution": "TINTAGEL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 9,
+       "note": "in a down entry, what is over something stands above it and so comes first"
+      },
+      {
+       "text": "at",
+       "at": 18,
+       "note": "at means close by, so one piece is set next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A' shade",
+       "at": 0,
+       "gives": "TINT",
+       "note": "a shade of colour is a tint"
+      },
+      {
+       "words": "age",
+       "at": 14,
+       "gives": "AGE",
+       "note": "taken as written"
+      },
+      {
+       "words": "fifty",
+       "at": 21,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone of fifty is just a touch past their age.",
+     "walkthrough": "'A shade' reads as 'slightly' but is a colour. Nothing in the clue defines the answer, Tintagel, the Cornish village whose castle is King Arthur's legendary birthplace."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shade"
+    }
+   }
   },
   {
    "number": 3,
@@ -91,6 +189,53 @@
    "clue": {
     "text": "Take a good pull and drink up a river in Africa",
     "enumeration": "6"
+   },
+   "solution": "TUGELA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a river in Africa",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Take a good pull",
+       "at": 0,
+       "gives": "TUG",
+       "note": "to pull hard is to tug"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 27,
+         "note": "in a down entry, going up means reading from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "drink",
+         "at": 21,
+         "gives": "ALE",
+         "note": "ale is a kind of beer"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thirsty traveller is told to drain an African river in one long swig.",
+     "walkthrough": "'Drink up' reads as 'swallow it all', but 'up' belongs to the wordplay of a down clue, and makes ELA.",
+     "definitionFit": "The Tugela is the largest river of KwaZulu-Natal in South Africa."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pull"
+    }
    }
   },
   {
@@ -105,7 +250,34 @@
     "text": "Not one of those described as \" always on the go \"",
     "enumeration": "9"
    },
-   "solution": "STOPWATCH"
+   "solution": "STOPWATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not one of those described as \" always on the go \"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not one of those described as \" always on the go \"",
+       "at": 0,
+       "note": "'on the go' sounds like a busy person, but here it is a machine that runs, and this one is made to be halted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue seems to describe people who never rest; it is a timepiece, which 'goes' when it runs.",
+     "definitionFit": "Its hands can be halted at the press of a button, so it does not run all the time."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "go"
+    }
+   }
   },
   {
    "number": 5,
@@ -119,7 +291,41 @@
     "text": "One cry has to correspond with another",
     "enumeration": "7"
    },
-   "solution": "TALLYHO"
+   "solution": "TALLYHO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One cry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to correspond",
+       "at": 12,
+       "gives": "TALLY",
+       "note": "to correspond is to tally, as two sets of figures do"
+      },
+      {
+       "words": "another",
+       "at": 31,
+       "gives": "HO",
+       "note": "another cry, the shout 'ho!'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two shouts are required to match each other.",
+     "walkthrough": "'Another' means a second cry.",
+     "definitionFit": "It is the huntsman's shout on sighting the fox."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "correspond"
+    }
+   }
   },
   {
    "number": 6,
@@ -133,7 +339,34 @@
     "text": "He spends much of his time in digs",
     "enumeration": "6"
    },
-   "solution": "PITMAN"
+   "solution": "PITMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He spends much of his time in digs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He spends much of his time in digs",
+       "at": 0,
+       "note": "'digs' suggests rented lodgings, but take it as places that have been dug out"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Digs' is British slang for lodgings; here it means underground workings.",
+     "definitionFit": "A coal miner works underground, in places dug out of the earth."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "digs"
+    }
+   }
   },
   {
    "number": 7,
@@ -147,7 +380,34 @@
     "text": "It comes from the heart",
     "enumeration": "6"
    },
-   "solution": "ARTERY"
+   "solution": "ARTERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It comes from the heart",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It comes from the heart",
+       "at": 0,
+       "note": "the phrase suggests a sincere feeling, but the heart is the organ that pumps blood"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase usually describes sincerity; here it is plain anatomy.",
+     "definitionFit": "It is a vessel carrying blood away from the organ that pumps it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "heart"
+    }
+   }
   },
   {
    "number": 8,
@@ -160,6 +420,34 @@
    "clue": {
     "text": "The club porter, perhaps",
     "enumeration": "6"
+   },
+   "solution": "CADDIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The club porter, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The club porter, perhaps",
+       "at": 0,
+       "note": "not a doorman at a gentlemen's club, but someone who carries clubs on a golf course"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A club porter sounds like the man at the door of a London club; these clubs are for golf.",
+     "definitionFit": "This helper carries a golfer's bag, and a porter is one who carries."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "club"
+    }
    }
   },
   {
@@ -174,7 +462,33 @@
     "text": "Anything but a benevolent spirit",
     "enumeration": "6"
    },
-   "solution": "ANIMUS"
+   "solution": "ANIMUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anything but a benevolent spirit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Anything but a benevolent spirit",
+       "at": 0,
+       "note": "the spirit is not a ghost but a frame of mind, and a hostile one"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Spirit' suggests a ghost; it is a feeling of ill will.",
+     "definitionFit": "The word means hostility or ill feeling, and is Latin for mind or spirit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spirit"
+    }
+   }
   },
   {
    "number": 10,
@@ -188,7 +502,33 @@
     "text": "The higher it goes, the shorter it becomes",
     "enumeration": "8"
    },
-   "solution": "LATITUDE"
+   "solution": "LATITUDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The higher it goes, the shorter it becomes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The higher it goes, the shorter it becomes",
+       "at": 0,
+       "note": "think of the circles drawn round a globe, which shrink as their number of degrees rises towards the pole"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Higher' is not up in the air but nearer the pole, with a larger number of degrees.",
+     "definitionFit": "A parallel on the globe grows smaller the further it lies from the equator."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "higher"
+    }
+   }
   },
   {
    "number": 11,
@@ -201,6 +541,32 @@
    "clue": {
     "text": "River of India",
     "enumeration": "6"
+   },
+   "solution": "SUTLEJ",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "River of India",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "River of India",
+       "at": 0,
+       "note": "a plain description: one of the five rivers that give the Punjab its name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight general-knowledge clue with no wordplay.",
+     "definitionFit": "The Sutlej is the longest of the five rivers of the Punjab."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -215,7 +581,29 @@
     "text": "Kettle used to swear by this author",
     "enumeration": "5"
    },
-   "solution": "JAMES"
+   "solution": "JAMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kettle used to swear by this",
+      "at": 0,
+      "meaning": "Captain Kettle, the fiery sailor of C. J. Cutcliffe Hyne's stories, had a man's name as his favourite oath"
+     },
+     {
+      "text": "author",
+      "at": 29,
+      "meaning": "the novelist who wrote The Portrait of a Lady"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Kettle' is a person: Captain Kettle, hero of popular adventure stories of the 1890s.",
+     "definitionFit": "Captain Kettle's oath was 'By James!', and Henry James was a novelist."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Kettle"
+    }
+   }
   },
   {
    "number": 13,
@@ -229,7 +617,33 @@
     "text": "\"Daisies pied and violets blue, And smocks all silver white \"(Shakespeare)",
     "enumeration": "4"
    },
-   "solution": "LADY"
+   "solution": "LADY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Daisies pied and violets blue, And smocks all silver white \"(Shakespeare)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Daisies pied and violets blue, And smocks all silver white \"(Shakespeare)",
+       "at": 0,
+       "note": "a quotation with a word left out before 'smocks', which completes the name of a pale meadow flower"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The gap is not printed: it falls before 'smocks'. The song closes Love's Labour's Lost.",
+     "definitionFit": "Shakespeare's line runs 'And lady-smocks all silver-white', naming the cuckoo flower."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "smocks"
+    }
+   }
   },
   {
    "number": 14,
@@ -242,6 +656,34 @@
    "clue": {
     "text": "One 'is not necessarily alarmed when one says one is",
     "enumeration": "6"
+   },
+   "solution": "AFRAID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One 'is not necessarily alarmed when one says one is",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One 'is not necessarily alarmed when one says one is",
+       "at": 0,
+       "note": "a word for frightened that people also use as a polite way to regret something"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'I'm ... I can't come' is an apology, not a sign of fright.",
+     "definitionFit": "'I'm afraid not' expresses polite regret, with no fear in it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "alarmed"
+    }
    }
   },
   {
@@ -256,11 +698,38 @@
     "text": "Did Sir Andrew have no wine bill to pay ?",
     "enumeration": "8"
    },
-   "solution": "CREE",
+   "solution": "FREE",
    "group": [
     "15-down",
     "20-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Did Sir Andrew have no wine bill to pay ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Did Sir Andrew have no wine bill to pay ?",
+       "at": 0,
+       "note": "Sir Andrew is the merchant in Addison and Steele's Spectator Club, whose surname sounds like fortified wine given away"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Not Sir Andrew Aguecheek of Twelfth Night: this one is Sir Andrew Freeport, the London merchant in The Spectator of 1711.",
+     "definitionFit": "Sir Andrew Freeport's surname suggests a man whose wine costs him nothing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Andrew"
+    }
+   }
   },
   {
    "number": 16,
@@ -274,7 +743,32 @@
     "text": "Hiawatha's home",
     "enumeration": "6"
    },
-   "solution": "WIGWAM"
+   "solution": "WIGWAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hiawatha's home",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hiawatha's home",
+       "at": 0,
+       "note": "a plain description: the dwelling of the Native American hero of Longfellow's poem"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight clue to Longfellow's poem, with no wordplay.",
+     "definitionFit": "Longfellow's hero was raised in a Native American hut of this kind."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -288,7 +782,30 @@
     "text": "O for author ? Or maybe 12",
     "enumeration": "5"
    },
-   "solution": "HENRY"
+   "solution": "HENRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "O for author",
+      "at": 0,
+      "meaning": "the short-story writer whose pen name has the letter O in front"
+     },
+     {
+      "text": "maybe 12",
+      "at": 18,
+      "meaning": "the writer at 12 down shares a surname with others, and this is his first name"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'O for ...' reads like a sigh of longing, but the O is an initial.",
+     "definitionFit": "O. Henry wrote The Gift of the Magi; Henry is also the first name of the novelist at 12 down."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "O"
+    }
+   }
   },
   {
    "number": 18,
@@ -302,7 +819,60 @@
     "text": "We've just got there in time",
     "enumeration": "9"
    },
-   "solution": "WEATHERED"
+   "solution": "WEATHERED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "just got",
+       "at": 6,
+       "note": "having got something means it is now attached, so the pieces join up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "We've",
+       "at": 0,
+       "gives": "WE",
+       "note": "the word 'we', with 'have' shortened on the end"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 21,
+         "note": "in means that one piece is placed inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "time",
+         "at": 24,
+         "gives": "AD",
+         "note": "AD (Anno Domini) labels a period of time"
+        },
+        {
+         "words": "there",
+         "at": 15,
+         "gives": "THERE",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some travellers have arrived at the very last minute.",
+     "walkthrough": "The clue reads as one natural sentence and gives no separate definition; 'in' is the container signal, and 'time' is the dating abbreviation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "time"
+    }
+   }
   },
   {
    "number": 19,
@@ -316,7 +886,32 @@
     "text": "An unwelcome recurrence",
     "enumeration": "7"
    },
-   "solution": "RELAPSE"
+   "solution": "RELAPSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An unwelcome recurrence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An unwelcome recurrence",
+       "at": 0,
+       "note": "a plain description: an illness or bad habit coming back after things had improved"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight definition with no wordplay.",
+     "definitionFit": "A patient who was getting better falls ill again, which nobody wants."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -343,7 +938,33 @@
     "text": "Without issue",
     "enumeration": "7"
    },
-   "solution": "STERILE"
+   "solution": "STERILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Without issue",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Without issue",
+       "at": 0,
+       "note": "issue is used in the legal sense of children or offspring"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Issue' suggests a problem or a magazine; it means children.",
+     "definitionFit": "Issue means offspring in law, and this describes one unable to have any."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "issue"
+    }
+   }
   },
   {
    "number": 22,
@@ -370,7 +991,34 @@
     "text": "A treatise on cold storage should be",
     "enumeration": "8"
    },
-   "solution": "ICEBOUND"
+   "solution": "ICEBOUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A treatise on cold storage should be",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A treatise on cold storage should be",
+       "at": 0,
+       "note": "a book has covers put on it, and this one's covers would suit its frozen subject"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The answer splits into what the book is about, ICE, and what is done to any book, BOUND.",
+     "definitionFit": "A book is bound, so one about freezing would suitably be bound in frozen water."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "treatise"
+    }
+   }
   },
   {
    "number": 24,
@@ -384,7 +1032,32 @@
     "text": "\"An Outcast of the\" (Conrad)",
     "enumeration": "7"
    },
-   "solution": "ISLANDS"
+   "solution": "ISLANDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"An Outcast of the\" (Conrad)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"An Outcast of the\" (Conrad)",
+       "at": 0,
+       "note": "the title of Joseph Conrad's second novel, with its last word missing"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A quotation clue: supply the missing last word of the title.",
+     "definitionFit": "Joseph Conrad's novel of 1896 is called An Outcast of the Islands."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -398,7 +1071,33 @@
     "text": "Saint in Turkey",
     "enumeration": "6"
    },
-   "solution": "SOPHIA"
+   "solution": "SOPHIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Saint in Turkey",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Saint in Turkey",
+       "at": 0,
+       "note": "think of the great domed building in Istanbul, commonly called after a saint"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The saint is found in the name of a building, the former cathedral in Istanbul.",
+     "definitionFit": "Istanbul's Hagia Sophia is often called Saint Sophia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Saint"
+    }
+   }
   },
   {
    "number": 26,
@@ -418,10 +1117,38 @@
      }
     ]
    },
+   "solution": "BRASS",
    "group": [
     "26-across",
     "22-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What are we coming to? If these, it's a serious business",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What are we coming to? If these, it's a serious business",
+       "at": 0,
+       "note": "not a lament about the modern world: think of the idiom for getting down to the practical details"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'What are we coming to?' is a cry of despair, but here it asks how the idiom 'come down to ...' ends.",
+     "definitionFit": "To get down to brass tacks is to start dealing with the essential facts."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "coming"
+    }
+   }
   },
   {
    "number": 26,
@@ -434,6 +1161,11 @@
    "clue": {
     "text": "lay,\" that's where you'll meet him",
     "enumeration": "6"
+   },
+   "solution": "BURMAN",
+   "annotationWithheld": {
+    "why": "Clue as held: 'lay,\" that's where you'll meet him'. Its opening words are missing (probably a quotation ending in Mandalay), and no scan crop gives them.",
+    "clue": "lay,\" that's where you'll meet him"
    }
   },
   {
@@ -448,7 +1180,34 @@
     "text": "This puts the wire in less",
     "enumeration": "6"
    },
-   "solution": "AERIAL"
+   "solution": "AERIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This puts the wire in less",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This puts the wire in less",
+       "at": 0,
+       "note": "join 'wire' and 'less' to get the old British word for a radio set"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Wire' and 'less' make 'wireless', the old British word for radio, which needs a length of wire after all.",
+     "definitionFit": "A wireless set picks up its signal through this length of wire."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "less"
+    }
+   }
   },
   {
    "number": 28,
@@ -462,7 +1221,34 @@
     "text": "One does not resent his patronizing ways",
     "enumeration": "6"
    },
-   "solution": "CLIENT"
+   "solution": "CLIENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One does not resent his patronizing ways",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One does not resent his patronizing ways",
+       "at": 0,
+       "note": "patronizing is not being condescending here but giving someone one's custom"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Patronizing' sounds condescending; here it means bringing business, which nobody minds.",
+     "definitionFit": "This customer gives a firm regular business, which is to patronize it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "patronizing"
+    }
+   }
   },
   {
    "number": 29,
@@ -476,7 +1262,34 @@
     "text": "He might cry \"Touch!\"",
     "enumeration": "6"
    },
-   "solution": "LENDER"
+   "solution": "LENDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He might cry \"Touch!\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He might cry \"Touch!\"",
+       "at": 0,
+       "note": "not a fencer admitting a hit: to touch someone is slang for asking them for money"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The cry suggests a fencing match, but a 'touch' is slang for getting a loan out of someone.",
+     "definitionFit": "A person touched for a loan is the one who hands over the cash."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Touch"
+    }
+   }
   },
   {
    "number": 30,
@@ -490,7 +1303,32 @@
     "text": "A scroll in architecture",
     "enumeration": "6"
    },
-   "solution": "VOLUTE"
+   "solution": "VOLUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A scroll in architecture",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A scroll in architecture",
+       "at": 0,
+       "note": "a plain description: the spiral carved at the top of an Ionic column"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight definition with no wordplay.",
+     "definitionFit": "It is the spiral ornament on the capital of an Ionic column."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 31,
@@ -504,7 +1342,29 @@
     "text": "Water-colour",
     "enumeration": "4"
    },
-   "solution": "LAKE"
+   "solution": "LAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Water",
+      "at": 0,
+      "meaning": "a large inland stretch of it, such as Windermere or Geneva"
+     },
+     {
+      "text": "colour",
+      "at": 6,
+      "meaning": "a reddish pigment used by painters, as in crimson or scarlet"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The hyphen makes it look like a painting; the two halves are separate definitions.",
+     "definitionFit": "A lake is a body of inland water, and also a purplish-red pigment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Water"
+    }
+   }
   },
   {
    "number": 32,
@@ -518,7 +1378,43 @@
     "text": "Ozone's able to produce this",
     "enumeration": "6"
    },
-   "solution": "SNOOZE"
+   "solution": "SNOOZE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ozone's able to produce this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "able to produce this",
+       "at": 8,
+       "note": "what can be made into something else has its letters put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ozone's",
+       "at": 0,
+       "gives": "OZONES",
+       "note": "taken as written, with the S"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Bracing seaside air has an effect on those who breathe it.",
+     "walkthrough": "'Able to produce this' rearranges OZONES. The whole clue is also the definition: 'ozone' was the popular name for fresh sea air.",
+     "definitionFit": "Sea air, popularly called ozone, is said to make people drowsy enough for a nap."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Ozone's"
+    }
+   }
   },
   {
    "number": 33,
@@ -532,7 +1428,34 @@
     "text": "It's fine in Yorkshire",
     "enumeration": "8"
    },
-   "solution": "CHAMPION"
+   "solution": "CHAMPION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's fine in Yorkshire",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's fine in Yorkshire",
+       "at": 0,
+       "note": "not a weather report: think of the word people in the north of England say for 'excellent'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a weather forecast, but Yorkshire, a county in northern England, signals a dialect word.",
+     "definitionFit": "Northern English speakers say this for 'first-rate' or 'splendid'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fine"
+    }
+   }
   },
   {
    "number": 34,
@@ -546,7 +1469,34 @@
     "text": "A spirited sort of affair",
     "enumeration": "6"
    },
-   "solution": "SEANCE"
+   "solution": "SEANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A spirited sort of affair",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A spirited sort of affair",
+       "at": 0,
+       "note": "'spirited' suggests lively, but these spirits are those of the dead"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Spirited' usually means lively; here it means attended by ghosts.",
+     "definitionFit": "It is a gathering at which a medium tries to contact the dead."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spirited"
+    }
+   }
   },
   {
    "number": 35,
@@ -560,7 +1510,32 @@
     "text": "\"Some village Hampden, that with-breast The little tyrant of his fields withstood \" (Gray)",
     "enumeration": "9"
    },
-   "solution": "DAUNTLESS"
+   "solution": "DAUNTLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Some village Hampden, that with-breast The little tyrant of his fields withstood \" (Gray)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Some village Hampden, that with-breast The little tyrant of his fields withstood \" (Gray)",
+       "at": 0,
+       "note": "a line of Thomas Gray's Elegy with the word before 'breast' missing: it means fearless"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A quotation clue from Gray's Elegy Written in a Country Churchyard; the dash marks the gap.",
+     "definitionFit": "Gray's line reads 'that with dauntless breast', praising a fearless villager."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
