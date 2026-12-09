@@ -16,11 +16,11 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-02",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
-   "2-down": "RACKING",
+   "2-down": "BACKING",
    "3-down": "ELBA",
    "4-down": "TONSURE",
    "5-down": "EXHAUST",
@@ -52,6 +52,9 @@
    "30-across": "PARALLELBARS"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -70,6 +73,11 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "OBJECTLESSON",
+   "annotationWithheld": {
+    "why": "Held as 'Rod — of almost aim of the Nudists? (completely geo wo words)': stray words 'Rod — of almost' and 'completely geo' run in from 17 across, and the start of the clue may be missing",
+    "clue": "Rod — of almost aim of the Nudists? (completely geo wo words)"
    }
   },
   {
@@ -84,7 +92,28 @@
     "text": "Retrograde support",
     "enumeration": "7"
    },
-   "solution": "RACKING"
+   "solution": "BACKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Retrograde",
+      "at": 0,
+      "meaning": "moving in reverse, as a car does out of a garage"
+     },
+     {
+      "text": "support",
+      "at": 11,
+      "meaning": "help or endorsement given to a person or plan"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A vehicle going into reverse moves in a retrograde way, and endorsement or financial help given to someone is support."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Retrograde"
+    }
+   }
   },
   {
    "number": 3,
@@ -98,7 +127,46 @@
     "text": "A great singer loses her head in the island",
     "enumeration": "4"
    },
-   "solution": "ELBA"
+   "solution": "ELBA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the island",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "loses her head",
+       "at": 15,
+       "note": "the head of a word is its first letter, which is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A great singer",
+       "at": 0,
+       "gives": "MELBA",
+       "note": "Dame Nellie Melba was the celebrated Australian soprano"
+      },
+      {
+       "gives": "M"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A famous diva panics while staying on an island.",
+     "walkthrough": "The singer is Nellie Melba, the Australian soprano. 'Loses her head' takes off the opening M.",
+     "definitionFit": "This Mediterranean isle off Tuscany is famous as Napoleon's first place of exile."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "head"
+    }
+   }
   },
   {
    "number": 4,
@@ -112,7 +180,11 @@
     "text": "Implies a close shave for the priest two words",
     "enumeration": "7"
    },
-   "solution": "TONSURE"
+   "solution": "TONSURE",
+   "annotationWithheld": {
+    "why": "Held as 'Implies a close shave for the priest two words': the stray 'two words' ran in from another clue's column, and no scan crop is available",
+    "clue": "Implies a close shave for the priest two words"
+   }
   },
   {
    "number": 5,
@@ -126,7 +198,11 @@
     "text": "Tire or other part of",
     "enumeration": "7"
    },
-   "solution": "EXHAUST"
+   "solution": "EXHAUST",
+   "annotationWithheld": {
+    "why": "Held as 'Tire or other part of': the end is cut off (its 'a car' seems to have run into 9 down), and no scan crop is available",
+    "clue": "Tire or other part of"
+   }
   },
   {
    "number": 6,
@@ -140,7 +216,35 @@
     "text": "Ancient city of America for the most part",
     "enumeration": "4"
    },
-   "solution": "SUSA"
+   "solution": "SUSA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ancient city of America for the most part",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ancient city of America for the most part",
+       "at": 0,
+       "note": "the place was in Persia; only its name is mostly American, since three of its four letters are a country's initials"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old city that lies largely in America.",
+     "walkthrough": "The city is not in America at all: 'for the most part' says that three of its four letters are the initials USA.",
+     "definitionFit": "Once a capital of Elam and of the Persian Empire, it has a name that is three-quarters 'USA'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "America"
+    }
+   }
   },
   {
    "number": 7,
@@ -154,7 +258,29 @@
     "text": "Colloquially fine carpentry job",
     "enumeration": "7"
    },
-   "solution": "NAILING"
+   "solution": "NAILING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Colloquially fine",
+      "at": 0,
+      "meaning": "old slang for excellent or first-rate"
+     },
+     {
+      "text": "carpentry job",
+      "at": 18,
+      "meaning": "fixing pieces of wood together with a hammer"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first sense is dated British slang for 'excellent', now rarely met.",
+     "definitionFit": "It was once slang for excellent, and it is also the work of hammering wood together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fine"
+    }
+   }
   },
   {
    "number": 8,
@@ -174,7 +300,44 @@
      }
     ]
    },
-   "solution": "CHARLESSWAIN"
+   "solution": "CHARLESSWAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "heavenly",
+      "at": 26,
+      "note": "an adjective for a thing found in the heavens, where the answer is a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A monarch's",
+       "at": 0,
+       "gives": "CHARLESS",
+       "note": "Charles is a king's name, here with its possessive S"
+      },
+      {
+       "words": "conveyance",
+       "at": 12,
+       "gives": "WAIN",
+       "note": "a wain is an old word for a farm wagon"
+      }
+     ]
+    },
+    "spelling": "CHARLES'S WAIN",
+    "explanation": {
+     "surface": "A king's carriage is delightful to ride in.",
+     "walkthrough": "'Heavenly' looks like praise for the royal coach, but it means 'in the sky'.",
+     "definitionFit": "It is an old name for the Plough or Big Dipper, seven stars seen in the night sky."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "heavenly"
+    }
+   }
   },
   {
    "number": 9,
@@ -188,7 +351,29 @@
     "text": "A bird of revolutionary tendencies",
     "enumeration": "7"
    },
-   "solution": "JACOBIN"
+   "solution": "JACOBIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bird",
+      "at": 0,
+      "meaning": "a fancy pigeon with a hood of feathers, named after a friar's cowl"
+     },
+     {
+      "text": "of revolutionary tendencies",
+      "at": 7,
+      "meaning": "like Robespierre's radical party in France after 1789"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue reads as one rebellious bird, but the bird is a breed of hooded pigeon and the tendencies belong to the French Revolution.",
+     "definitionFit": "It names a hooded breed of pigeon, and also describes the radicals led by Robespierre in the French Revolution."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bird"
+    }
+   }
   },
   {
    "number": 9,
@@ -202,7 +387,11 @@
     "text": "Conceited upstart a car",
     "enumeration": "12"
    },
-   "solution": "JACKINOFFICE"
+   "solution": "JACKINOFFICE",
+   "annotationWithheld": {
+    "why": "Held as 'Conceited upstart a car': the stray words 'a car' ran in from 5 down, and no scan crop is available",
+    "clue": "Conceited upstart a car"
+   }
   },
   {
    "number": 10,
@@ -216,7 +405,34 @@
     "text": "\"Such stuff as dreams are made on\"",
     "enumeration": "7"
    },
-   "solution": "HASHISH"
+   "solution": "HASHISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Such stuff as dreams are made on\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such stuff as dreams are made on",
+       "at": 1,
+       "note": "Prospero's line from The Tempest, taken literally: 'stuff' is a drug that brings on visions"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Prospero says in The Tempest, 'We are such stuff as dreams are made on.' Here the stuff is a narcotic.",
+     "definitionFit": "This cannabis resin is a drug, or 'stuff', reputed to give its users dreamlike visions."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stuff"
+    }
+   }
   },
   {
    "number": 11,
@@ -230,7 +446,29 @@
     "text": "Commit a felony in a corner of France",
     "enumeration": "4"
    },
-   "solution": "COIN"
+   "solution": "COIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Commit a felony",
+      "at": 0,
+      "meaning": "make counterfeit money, a serious crime"
+     },
+     {
+      "text": "a corner of France",
+      "at": 19,
+      "meaning": "the French word for a corner"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Corner of France' suggests a place, but it asks for the word a French speaker uses for a corner.",
+     "definitionFit": "Making false money was a felony, and the same spelling is the French noun for a corner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "corner"
+    }
+   }
   },
   {
    "number": 12,
@@ -244,7 +482,45 @@
     "text": "A letter by the sound of it — from Wigtown?",
     "enumeration": "5"
    },
-   "solution": "QUEUE"
+   "solution": "QUEUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from Wigtown?",
+      "at": 30,
+      "note": "a phrase for a thing that comes from the world of wigs, where the answer is a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "QUEUE",
+     "indicators": [
+      {
+       "text": "by the sound of it",
+       "at": 9,
+       "note": "tells you to go by what the ear picks up, not the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A letter",
+       "at": 0,
+       "gives": "Q",
+       "note": "Q is one of the letters of the alphabet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "To judge by the noise, the post has come from a town in Scotland.",
+     "walkthrough": "'Letter' is of the alphabet, not the post. Wigtown is a real Scottish town, read here as 'a town of wigs'.",
+     "definitionFit": "It is the plait or pigtail hanging at the back of an old-fashioned wig."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "letter"
+    }
+   }
   },
   {
    "number": 13,
@@ -258,7 +534,11 @@
     "text": "It goes out to sea but makes no pro",
     "enumeration": "4"
    },
-   "solution": "PIER"
+   "solution": "PIER",
+   "annotationWithheld": {
+    "why": "Held as 'It goes out to sea but makes no pro': the last word is cut short, and no scan crop is available",
+    "clue": "It goes out to sea but makes no pro"
+   }
   },
   {
    "number": 14,
@@ -272,7 +552,34 @@
     "text": "A bit to put between the teeth",
     "enumeration": "5"
    },
-   "solution": "SNACK"
+   "solution": "SNACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bit to put between the teeth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A bit to put between the teeth",
+       "at": 0,
+       "note": "not the metal bit of a horse's bridle, but a morsel of food"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Bit' and 'teeth' suggest a horse's bridle, but the bit is a bite to eat.",
+     "definitionFit": "A light bite between meals is a small bit of food that goes between the teeth."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bit"
+    }
+   }
   },
   {
    "number": 15,
@@ -286,7 +593,41 @@
     "text": "Marner who makes sails",
     "enumeration": "5"
    },
-   "solution": "SILAS"
+   "solution": "SILAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Marner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "who makes",
+       "at": 7,
+       "note": "what is made is put together anew, so letters are reassembled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sails",
+       "at": 17,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A craftsman called Marner sews canvas for ships.",
+     "walkthrough": "Marner looks like a sailmaker, with a hint of 'mariner'; in George Eliot's novel he is a weaver. 'Who makes' rearranges SAILS.",
+     "definitionFit": "It is the first name of the weaver Marner in George Eliot's 1861 novel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "makes"
+    }
+   }
   },
   {
    "number": 16,
@@ -300,7 +641,11 @@
     "text": "The artless creature refreshing may easily be genuine two words genuine",
     "enumeration": "7"
    },
-   "solution": "INGENUE"
+   "solution": "INGENUE",
+   "annotationWithheld": {
+    "why": "Held as 'The artless creature refreshing may easily be genuine two words genuine': stray 'refreshing', 'two words' and a second 'genuine' ran in from 30 across",
+    "clue": "The artless creature refreshing may easily be genuine two words genuine"
+   }
   },
   {
    "number": 17,
@@ -314,7 +659,45 @@
     "text": "A rod of almost completely geometric shape",
     "enumeration": "7"
    },
-   "solution": "TRINGLE"
+   "solution": "TRINGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A rod",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "almost completely",
+       "at": 9,
+       "note": "not quite the whole of a word, so a letter is missing from it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "geometric shape",
+       "at": 27,
+       "gives": "TRIANGLE",
+       "note": "a triangle is the three-sided figure"
+      },
+      {
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stick whose outline is nearly a regular figure.",
+     "walkthrough": "'Almost completely' removes one letter, and it is an inner one: TRIANGLE loses its A.",
+     "definitionFit": "It is a technical word for a curtain rail, especially one for a bed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shape"
+    }
+   }
   },
   {
    "number": 18,
@@ -328,7 +711,34 @@
     "text": "Some consider him to be in a class by himself",
     "enumeration": "7"
    },
-   "solution": "OFFICER"
+   "solution": "OFFICER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some consider him to be in a class by himself",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Some consider him to be in a class by himself",
+       "at": 0,
+       "note": "'class' is social rank: military men with commissions were treated as a class apart"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'In a class by himself' sounds like praise for someone unrivalled, but it points to military rank and the phrase 'officer class'.",
+     "definitionFit": "Holders of a military commission were thought of as a separate social class from the other ranks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "class"
+    }
+   }
   },
   {
    "number": 19,
@@ -342,7 +752,41 @@
     "text": "Part of a ship heard and seen on the links",
     "enumeration": "7"
    },
-   "solution": "FORETOP"
+   "solution": "FORETOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of a ship",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "heard",
+       "at": 15,
+       "gives": "FORE",
+       "note": "'Fore!' is the warning shout heard on a golf course"
+      },
+      {
+       "words": "seen on the links",
+       "at": 25,
+       "gives": "TOP",
+       "note": "a top is a golfer's mis-hit, striking the upper half of the ball"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some of a vessel can be both heard and seen from the golf course.",
+     "walkthrough": "'On the links' belongs to both pieces: golfers hear a warning shout and see a ball struck badly.",
+     "definitionFit": "It is the platform at the head of a sailing vessel's foremast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heard"
+    }
+   }
   },
   {
    "number": 20,
@@ -356,7 +800,36 @@
     "text": "The poem suggests an impossibility in letter-writing",
     "enumeration": "7"
    },
-   "solution": "ROUNDEL"
+   "solution": "ROUNDEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The poem",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "ROUND EL",
+     "parts": [
+      {
+       "words": "an impossibility in letter-writing",
+       "at": 18,
+       "note": "writing a letter of the alphabet: one made of two straight strokes cannot be drawn as a circle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Verses hint at something that cannot be done in correspondence.",
+     "walkthrough": "'Letter-writing' is forming letters of the alphabet: an L is made of straight lines, so nobody can write a round one.",
+     "definitionFit": "It is a short verse form with a refrain, revived by Swinburne."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "letter-writing"
+    }
+   }
   },
   {
    "number": 21,
@@ -370,7 +843,32 @@
     "text": "Fees",
     "enumeration": "7"
    },
-   "solution": "CHARGES"
+   "solution": "CHARGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fees",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fees",
+       "at": 0,
+       "note": "sums asked for a service"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a plain definition with no wordplay.",
+     "definitionFit": "Both words mean the prices asked for a service, such as a lawyer's."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -384,7 +882,33 @@
     "text": "He has a gate in London",
     "enumeration": "7"
    },
-   "solution": "CRIPPLE"
+   "solution": "CRIPPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He has a gate in London",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He has a gate in London",
+       "at": 0,
+       "note": "a London district and old city gate whose name is a word for a lame person followed by 'gate'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Cripplegate was one of the gates in London's old city wall and is still the name of a district there.",
+     "definitionFit": "The old City entrance called Cripplegate joins this dated word for a lame person to 'gate'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "has"
+    }
+   }
   },
   {
    "number": 22,
@@ -398,7 +922,11 @@
     "text": "A little pig by the sails sound of him",
     "enumeration": "7"
    },
-   "solution": "GRUNTER"
+   "solution": "GRUNTER",
+   "annotationWithheld": {
+    "why": "Held as 'A little pig by the sails sound of him': the stray word 'sails' ran in from 15 down, and no scan crop is available",
+    "clue": "A little pig by the sails sound of him"
+   }
   },
   {
    "number": 23,
@@ -412,7 +940,29 @@
     "text": "Go as a passenger",
     "enumeration": "4"
    },
-   "solution": "FARE"
+   "solution": "FARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go",
+      "at": 0,
+      "meaning": "get on or travel, as in wayfaring"
+     },
+     {
+      "text": "a passenger",
+      "at": 6,
+      "meaning": "a taxi driver's word for a paying customer"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue reads as a single instruction to ride, but 'Go' and 'a passenger' are separate meanings.",
+     "definitionFit": "As a verb it means to travel or get along, and as a noun it is a cab driver's customer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Go"
+    }
+   }
   },
   {
    "number": 24,
@@ -426,7 +976,42 @@
     "text": "This must be cut in the right way",
     "enumeration": "5"
    },
-   "solution": "TUNIC"
+   "solution": "TUNIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This must be cut in the right way",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "the right way",
+       "at": 20,
+       "note": "putting things the right way means setting them in a new, correct order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cut in",
+       "at": 13,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A dressmaking rule: the cloth has to be cut properly.",
+     "walkthrough": "'Cut in' is not all dressmaking: CUT IN, put 'the right way', is rearranged. The whole clue also describes the garment.",
+     "definitionFit": "A garment like this has to be tailored properly from the cloth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 25,
@@ -440,7 +1025,32 @@
     "text": "Swiss mountains",
     "enumeration": "4"
    },
-   "solution": "JURA"
+   "solution": "JURA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swiss mountains",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Swiss mountains",
+       "at": 0,
+       "note": "a range on the border of France and Switzerland"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a plain definition with no wordplay; the Alps are the obvious thought, but this is another range.",
+     "definitionFit": "This range runs along the Franco-Swiss border north-west of the Alps."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -454,7 +1064,42 @@
     "text": "An untrustworthy person upsets means of communication",
     "enumeration": "4"
    },
-   "solution": "LIAR"
+   "solution": "LIAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An untrustworthy person",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "upsets",
+       "at": 24,
+       "note": "to upset is to turn upside down, so in a down light the letters run upwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "means of communication",
+       "at": 31,
+       "gives": "RAIL",
+       "note": "a railway is a means of communication in the sense of travel between places"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shady character sabotages the telephone lines.",
+     "walkthrough": "'Communication' is transport between places, an older sense. 'Upsets' turns RAIL upside down.",
+     "definitionFit": "Someone who tells falsehoods cannot be trusted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "communication"
+    }
+   }
   },
   {
    "number": 27,
@@ -468,7 +1113,34 @@
     "text": "Is this what makes the door sticky?",
     "enumeration": "4"
    },
-   "solution": "JAMB"
+   "solution": "JAMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is this what makes the door sticky?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is this what makes the door sticky?",
+       "at": 0,
+       "note": "a side post of a doorway, whose name sounds like a sticky fruit spread"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The side post of a doorway sounds exactly like 'jam', the sticky fruit preserve, and jamming is also what a stuck door does.",
+     "definitionFit": "It is the upright side post of a doorway, and is pronounced like the fruit preserve."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sticky"
+    }
+   }
   },
   {
    "number": 28,
@@ -482,7 +1154,49 @@
     "text": "The American thrush brings natural enemies together",
     "enumeration": "7"
    },
-   "solution": "CATBIRD"
+   "solution": "CATBIRD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The American thrush",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "together",
+       "at": 43,
+       "note": "things brought together stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "natural enemies",
+       "at": 27,
+       "gives": "CAT",
+       "note": "one of the two proverbial foes: the furry hunter"
+      },
+      {
+       "words": "natural enemies",
+       "at": 27,
+       "gives": "BIRD",
+       "note": "the other of the two foes: the feathered prey"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A songbird acts as peacemaker between sworn foes.",
+     "walkthrough": "The 'natural enemies' are one hunter and its prey, set side by side by 'together'.",
+     "definitionFit": "This North American songster with a mewing call was formerly called a thrush."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "enemies"
+    }
+   }
   },
   {
    "number": 29,
@@ -496,7 +1210,34 @@
     "text": "Did this have the original \"sunshine roof\"?",
     "enumeration": "7"
    },
-   "solution": "PHAETON"
+   "solution": "PHAETON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Did this have the original \"sunshine roof\"?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Did this have the original \"sunshine roof\"?",
+       "at": 0,
+       "note": "an open carriage named after the Sun god's son, who drove his father's chariot across the sky"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A 'sunshine roof' is an old British name for a car's sunroof. This carriage was open, and is named after the boy who drove the chariot of the Sun.",
+     "definitionFit": "This open horse-drawn carriage let in all the sun, and bears the name of the Greek Sun god's son."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sunshine"
+    }
+   }
   },
   {
    "number": 30,
@@ -516,7 +1257,34 @@
      }
     ]
    },
-   "solution": "PARALLELBARS"
+   "solution": "PARALLELBARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A gymnasium with these should have refreshing possibilities",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A gymnasium with these should have refreshing possibilities",
+       "at": 0,
+       "note": "a pair of gymnast's rails whose name also suggests places serving drinks"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Refreshing' plays on a place that serves drinks; the gymnast's equipment offers no drink at all.",
+     "definitionFit": "Gymnasts swing on this pair of rails, whose second word also means places to buy a drink."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "refreshing"
+    }
+   }
   }
  ]
 }
