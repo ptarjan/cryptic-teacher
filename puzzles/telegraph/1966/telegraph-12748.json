@@ -15,8 +15,53 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
+  "printed": {
+   "1-across": "HOUSEMASTER",
+   "2-down": "OPIE",
+   "3-down": "SPHERES",
+   "4-down": "MAYO",
+   "5-down": "STANDIN",
+   "6-down": "EWER",
+   "7-down": "MARRIEDLIFE",
+   "8-across": "HIGHLYRATED",
+   "8-down": "HOISTEDSAIL",
+   "10-down": "LANDINGGEAR",
+   "11-across": "ALOE",
+   "12-across": "ROTA",
+   "13-across": "RESIDES",
+   "14-down": "SHARP",
+   "15-across": "LIEABED",
+   "15-down": "LEAST",
+   "16-across": "SHEEN",
+   "17-across": "EVER",
+   "18-across": "MEAN",
+   "19-across": "BREST",
+   "19-down": "BARONET",
+   "21-across": "LASTLAP",
+   "22-across": "TRADING",
+   "23-across": "FOIL",
+   "24-down": "LIDO",
+   "25-down": "MATE",
+   "26-across": "ASIA",
+   "26-down": "ANTE",
+   "27-across": "LIONRAMPANT",
+   "28-across": "SOFTHEARTED"
+  },
+  "looked": {
+   "20-down": {
+    "answer": "TRUMPER",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +75,30 @@
     "text": "He doesn't only teach what Petruchio was determined to be when he married!",
     "enumeration": "11"
    },
-   "solution": "HOUSEMASTER"
+   "solution": "HOUSEMASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He doesn't only teach",
+      "at": 0,
+      "meaning": "a schoolteacher who also looks after the pupils in a boarding residence"
+     },
+     {
+      "text": "what Petruchio was determined to be when he married!",
+      "at": 22,
+      "meaning": "in The Taming of the Shrew, Petruchio weds Katherina meaning to rule the home"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Petruchio is the husband in Shakespeare's The Taming of the Shrew; the second definition reads the job title as 'ruler of the home'.",
+     "definitionFit": "At a British boarding school this teacher also has charge of a residence of pupils; Petruchio meant to be boss at home."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "teach"
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +112,41 @@
     "text": "Old painter in a two-piece outfit",
     "enumeration": "4"
    },
-   "solution": "OPIE"
+   "solution": "OPIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old painter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "the letters wanted lie inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a two-piece outfit",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly artist is dressed in a suit, or perhaps a bikini.",
+     "walkthrough": "'Old' means from the past: John Opie (1761-1807) was a Cornish portrait painter.",
+     "definitionFit": "John, the 'Cornish Wonder', painted portraits in eighteenth-century England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "outfit"
+    }
+   }
   },
   {
    "number": 3,
@@ -55,10 +157,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "Stand still you ever-moving of heaven\" (Marlowe: Faustus)",
+    "text": "\"Stand still you ever-moving — of heaven\" (Marlowe: Faustus)",
     "enumeration": "7"
    },
-   "solution": "SPHERES"
+   "solution": "SPHERES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stand still you ever-moving — of heaven\" (Marlowe: Faustus)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stand still you ever-moving — of heaven\" (Marlowe: Faustus)",
+       "at": 1,
+       "note": "a quotation with one word missing: what turned in the sky, in old astronomy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Faustus, about to be damned, begs the heavens to stop turning.",
+     "walkthrough": "The line is from Faustus's last speech in Marlowe's play, as he begs time to stop before midnight.",
+     "definitionFit": "Old astronomy held that transparent globes carried the stars round the Earth; Faustus begs them to halt."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -72,7 +200,41 @@
     "text": "Isn't bound to duck on the West coast of Ireland",
     "enumeration": "4"
    },
-   "solution": "MAYO"
+   "solution": "MAYO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the West coast of Ireland",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Isn't bound to",
+       "at": 0,
+       "gives": "MAY",
+       "note": "someone who may do a thing is free to, but is not obliged"
+      },
+      {
+       "words": "duck",
+       "at": 15,
+       "gives": "O",
+       "note": "a duck is a score of nothing in cricket, so O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in western Ireland has no need to dodge.",
+     "walkthrough": "'Duck' looks like a verb, but it is the cricket score of nought.",
+     "definitionFit": "This county in Connacht faces the Atlantic."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "duck"
+    }
+   }
   },
   {
    "number": 5,
@@ -92,7 +254,31 @@
      }
     ]
    },
-   "solution": "STANDIN"
+   "solution": "STANDIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His job is to act as a deputy",
+      "at": 0,
+      "meaning": "a substitute, such as one who takes an absent actor's part"
+     },
+     {
+      "text": "not to sit out!",
+      "at": 31,
+      "meaning": "take the opposite of each word: the reverse of sitting, and the reverse of out"
+     }
+    ],
+    "explanation": {
+     "surface": "A deputy must get on with the job rather than skip it.",
+     "walkthrough": "The second half works by opposites: 'not to sit' and not 'out'.",
+     "definitionFit": "A deputy substitutes for someone absent; the opposites of 'sit' and 'out' give the same words."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sit"
+    }
+   }
   },
   {
    "number": 6,
@@ -106,7 +292,51 @@
     "text": "A vessel we capsized with little hesitation",
     "enumeration": "4"
    },
-   "solution": "EWER"
+   "solution": "EWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A vessel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "capsized",
+         "at": 12,
+         "note": "a capsized boat is overturned, so the letters are turned the other way up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "we",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "little hesitation",
+       "at": 26,
+       "gives": "ER",
+       "note": "er is a short sound made when hesitating"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some sailors readily tipped their boat over.",
+     "walkthrough": "The 'vessel' is a container, not a boat; 'capsized' turns WE over to EW.",
+     "definitionFit": "It is a wide-mouthed water jug, once kept on a washstand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "vessel"
+    }
+   }
   },
   {
    "number": 7,
@@ -126,7 +356,35 @@
      }
     ]
    },
-   "solution": "MARRIEDLIFE"
+   "solution": "MARRIEDLIFE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Members of a union get first-hand experience of what it is like",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Members of a union get first-hand experience of what it is like",
+       "at": 0,
+       "note": "the union is not for workers; it has just two members, joined by vows"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Trade unionists learn for themselves about something.",
+     "walkthrough": "'Union' suggests a trade union; this one is made at a wedding.",
+     "definitionFit": "Husband and wife form a union, and this is the existence they share."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "union"
+    }
+   }
   },
   {
    "number": 8,
@@ -146,7 +404,31 @@
      }
     ]
    },
-   "solution": "HIGHLYRATED"
+   "solution": "HIGHLYRATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Held in great esteem",
+      "at": 0,
+      "meaning": "thought very well of, admired"
+     },
+     {
+      "text": "like one of those city office blocks?",
+      "at": 22,
+      "meaning": "a tower is tall, and its owners pay a heavy property tax to the council"
+     }
+    ],
+    "explanation": {
+     "surface": "A much-admired person is compared to a city tower.",
+     "walkthrough": "Rates are the British local tax on property, and a tall office block pays a lot of them.",
+     "definitionFit": "Esteem is a good opinion, so the admired are valued well; a tower block is tall and heavily taxed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blocks"
+    }
+   }
   },
   {
    "number": 8,
@@ -166,7 +448,47 @@
      }
     ]
    },
-   "solution": "HOISTEDSAIL"
+   "solution": "HOISTEDSAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prepared to go to sea",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "differently",
+       "at": 40,
+       "note": "differently means in another way, so the letters are put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I do his",
+       "at": 23,
+       "note": "taken as written"
+      },
+      {
+       "words": "15 down",
+       "at": 32,
+       "gives": "LEAST",
+       "note": "the answer to 15 down is used here"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Getting ready for a voyage, someone does a job in their own way.",
+     "walkthrough": "'15 down' stands for that clue's answer, LEAST; 'differently' rearranges it with I DO HIS.",
+     "definitionFit": "A crew that had raised the canvas was ready to leave harbour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Prepared"
+    }
+   }
   },
   {
    "number": 9,
@@ -185,6 +507,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "DOUBLEFIRST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's a brilliant scholar",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to multiply by two",
+       "at": 25,
+       "gives": "DOUBLE",
+       "note": "to multiply by two is to double"
+      },
+      {
+       "words": "before all the others",
+       "at": 44,
+       "gives": "FIRST",
+       "note": "whoever comes before all the others is first"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clever student does a simple sum faster than the rest of the class.",
+     "walkthrough": "At British universities a first is the top class of degree; this scholar has two.",
+     "definitionFit": "A British student who wins top-class honours in two subjects is outstanding."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "multiply"
+    }
    }
   },
   {
@@ -205,7 +562,31 @@
      }
     ]
    },
-   "solution": "LANDINGGEAR"
+   "solution": "LANDINGGEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the salmon fisher will need",
+      "at": 0,
+      "meaning": "equipment, such as a net or gaff, for bringing a catch to the bank"
+     },
+     {
+      "text": "carefully checked before the plane leaves?",
+      "at": 33,
+      "meaning": "the wheels and struts an aircraft comes down on"
+     }
+    ],
+    "explanation": {
+     "surface": "An angler flying off on holiday has the tackle inspected.",
+     "walkthrough": "The angler brings fish ashore and the pilot brings a plane down: the same verb serves both.",
+     "definitionFit": "An angler uses tackle to bring in the salmon; an aircraft's wheels are inspected before take-off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fisher"
+    }
+   }
   },
   {
    "number": 11,
@@ -219,7 +600,40 @@
     "text": "A plant from which the buffalo extracts nourishment",
     "enumeration": "4"
    },
-   "solution": "ALOE"
+   "solution": "ALOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "from which",
+       "at": 8,
+       "note": "something is taken out of the words that follow, so a run of their letters is used"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the buffalo extracts nourishment",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grazing buffalo feeds on some nourishing plant.",
+     "walkthrough": "The letters run across the join of 'buffalo' and 'extracts'.",
+     "definitionFit": "It is a succulent with fleshy leaves, whose juice is used in skin lotions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "extracts"
+    }
+   }
   },
   {
    "number": 12,
@@ -233,7 +647,58 @@
     "text": "A list the artist is about to return",
     "enumeration": "4"
    },
-   "solution": "ROTA"
+   "solution": "ROTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A list",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is about",
+       "at": 18,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the artist",
+       "at": 7,
+       "gives": "RA",
+       "note": "RA is a Royal Academician, a member of Britain's Royal Academy of Arts"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return",
+         "at": 30,
+         "note": "to return is to go back, so the letters it acts on run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 27
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter is on the point of sending back a list.",
+     "walkthrough": "'About to' looks like one phrase, but 'is about' makes RA the container and 'return' turns TO into OT inside it.",
+     "definitionFit": "In Britain this is a roster showing whose turn it is to do each duty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 13,
@@ -247,7 +712,46 @@
     "text": "Dress that is altered and stays in place",
     "enumeration": "7"
    },
-   "solution": "RESIDES"
+   "solution": "RESIDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stays in place",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "altered",
+       "at": 14,
+       "note": "altered means changed, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dress",
+       "at": 0
+      },
+      {
+       "words": "that is",
+       "at": 6,
+       "gives": "IE",
+       "note": "IE is short for the Latin id est, meaning 'that is'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A frock taken in by a dressmaker no longer slips.",
+     "walkthrough": "'That is' belongs to the fodder as IE, though it seems to be part of 'dress that is altered'.",
+     "definitionFit": "Someone who lives permanently somewhere remains there, as a tenant does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dress"
+    }
+   }
   },
   {
    "number": 14,
@@ -261,7 +765,31 @@
     "text": "Quick to observe an unnatural note",
     "enumeration": "5"
    },
-   "solution": "SHARP"
+   "solution": "SHARP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quick to observe",
+      "at": 0,
+      "meaning": "alert and keen, as eyes may be"
+     },
+     {
+      "text": "an unnatural note",
+      "at": 17,
+      "meaning": "in music a natural is neither raised nor lowered; this one is raised"
+     }
+    ],
+    "explanation": {
+     "surface": "An alert listener spots a false note.",
+     "walkthrough": "'Unnatural' is musical: not a natural, so a note raised by a semitone.",
+     "definitionFit": "Keen eyes notice things fast; in music the term is for a note raised by a semitone."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "unnatural"
+    }
+   }
   },
   {
    "number": 15,
@@ -281,7 +809,35 @@
      }
     ]
    },
-   "solution": "LIEABED"
+   "solution": "LIEABED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He believes in a protracted period of retirement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He believes in a protracted period of retirement",
+       "at": 0,
+       "note": "to retire can mean to go upstairs for the night, and this person is slow to get up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone favours leaving work early and enjoying many years on a pension.",
+     "walkthrough": "'Retirement' suggests the end of a career; here it is retiring for the night.",
+     "definitionFit": "It is a late riser, someone who stays under the covers long after morning comes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "retirement"
+    }
+   }
   },
   {
    "number": 15,
@@ -295,7 +851,57 @@
     "text": "The minimum allowed is about a shilling, apparently",
     "enumeration": "5"
    },
-   "solution": "LEAST"
+   "solution": "LEAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The minimum",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is about",
+       "at": 20,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "allowed",
+       "at": 12,
+       "gives": "LET",
+       "note": "let means allowed"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 29
+        },
+        {
+         "words": "shilling, apparently",
+         "at": 31,
+         "gives": "S",
+         "note": "S is how a shilling, the old British coin, appears when abbreviated"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It seems one may pay no less than roughly a shilling.",
+     "walkthrough": "'About' seems to mean roughly, but it puts LET around AS.",
+     "definitionFit": "Both mean the smallest possible amount, as in 'the -- you can do'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 16,
@@ -309,7 +915,41 @@
     "text": "Such radiance is quiet and even poetic",
     "enumeration": "5"
    },
-   "solution": "SHEEN"
+   "solution": "SHEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such radiance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "quiet",
+       "at": 17,
+       "gives": "SH",
+       "note": "sh is what you say to ask for quiet"
+      },
+      {
+       "words": "even poetic",
+       "at": 27,
+       "gives": "EEN",
+       "note": "e'en is the poets' short form of even"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soft, steady glow has something lyrical about it.",
+     "walkthrough": "'Poetic' describes the form of the word 'even', not the radiance.",
+     "definitionFit": "It is a glow or lustre on a surface, such as polished wood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "even"
+    }
+   }
   },
   {
    "number": 17,
@@ -323,7 +963,48 @@
     "text": "Always right behind the first mate!",
     "enumeration": "4"
    },
-   "solution": "EVER"
+   "solution": "EVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Always",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "behind",
+       "at": 13,
+       "note": "behind means after, so one piece follows the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the first mate",
+       "at": 20,
+       "gives": "EVE",
+       "note": "Eve was the first wife, in the Garden of Eden"
+      },
+      {
+       "words": "right",
+       "at": 7,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor sticks close to the ship's second-in-command.",
+     "walkthrough": "The 'first mate' is no ship's officer but the first wife in the Bible; 'behind' puts R after her.",
+     "definitionFit": "Both mean at all times, as in 'for --' or 'happily -- after'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "mate"
+    }
+   }
   },
   {
    "number": 18,
@@ -337,7 +1018,29 @@
     "text": "Intermediate purpose?",
     "enumeration": "4"
    },
-   "solution": "MEAN"
+   "solution": "MEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Intermediate",
+      "at": 0,
+      "meaning": "in the middle between two extremes, like an average"
+     },
+     {
+      "text": "purpose?",
+      "at": 13,
+      "meaning": "an old verb: to purpose to do something is to intend it"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Purpose' looks like a noun but is the rather old verb, 'to intend'.",
+     "definitionFit": "The average lies midway between extremes; to purpose something is to intend it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "purpose"
+    }
+   }
   },
   {
    "number": 19,
@@ -351,7 +1054,46 @@
     "text": "French naval station engineers in British Summer Time",
     "enumeration": "5"
    },
-   "solution": "BREST"
+   "solution": "BREST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French naval station",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 31,
+       "note": "one piece is placed inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "British Summer Time",
+       "at": 34,
+       "gives": "BST",
+       "note": "BST is the abbreviation, Britain's daylight saving time"
+      },
+      {
+       "words": "engineers",
+       "at": 21,
+       "gives": "RE",
+       "note": "RE is the Royal Engineers, a corps of the British Army"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Engineers work at a French port on the wrong side's clock.",
+     "definitionFit": "This port in Brittany is a main base of France's Atlantic fleet."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -365,7 +1107,48 @@
     "text": "He is entitled to exclude a single letter",
     "enumeration": "7"
    },
-   "solution": "BARONET"
+   "solution": "BARONET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He is entitled",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to exclude",
+       "at": 15,
+       "gives": "BAR",
+       "note": "to bar someone is to exclude them"
+      },
+      {
+       "words": "a single",
+       "at": 26,
+       "gives": "ONE",
+       "note": "a single means one"
+      },
+      {
+       "words": "letter",
+       "at": 35,
+       "gives": "T",
+       "note": "a letter of the alphabet, here T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has the right to leave out one letter.",
+     "walkthrough": "'Entitled' is read literally, as having a title; nothing is left out, since 'exclude' gives letters.",
+     "definitionFit": "This British rank, below a baron, carries the title 'Sir'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "entitled"
+    }
+   }
   },
   {
    "number": 20,
@@ -378,6 +1161,31 @@
    "clue": {
     "text": "One-time Australian cricketer who didn't follow suit?",
     "enumeration": "7"
+   },
+   "solution": "TRUMPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One-time Australian cricketer",
+      "at": 0,
+      "meaning": "Victor, a great batsman of the years before the First World War"
+     },
+     {
+      "text": "who didn't follow suit?",
+      "at": 30,
+      "meaning": "a card player with none of the suit led may beat the trick with the ruling suit"
+     }
+    ],
+    "explanation": {
+     "surface": "A former Australian player did not do as the others did.",
+     "walkthrough": "'Follow suit' is literal, from card games such as bridge.",
+     "definitionFit": "Victor was a famous batsman; a whist player who ruffs a trick has not followed suit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "suit"
+    }
    }
   },
   {
@@ -398,7 +1206,35 @@
      }
     ]
    },
-   "solution": "LASTLAP"
+   "solution": "LASTLAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The final round, of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The final round, of course",
+       "at": 0,
+       "note": "the course is a track, and a round is one circuit of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Naturally, this is the deciding round of a contest.",
+     "walkthrough": "'Of course' sounds like 'naturally'; it means 'of the racecourse', whose concluding circuit is wanted.",
+     "definitionFit": "It is the closing circuit of a race, the one signalled by a bell in athletics."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 22,
@@ -412,7 +1248,40 @@
     "text": "Grant I'd converted into mercantile activity",
     "enumeration": "7"
    },
-   "solution": "TRADING"
+   "solution": "TRADING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mercantile activity",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "converted into",
+       "at": 10,
+       "note": "converted means changed into something else, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Grant I'd",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone put their grant money into a business.",
+     "definitionFit": "Mercantile means to do with merchants, whose business is buying and selling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Grant"
+    }
+   }
   },
   {
    "number": 23,
@@ -426,7 +1295,29 @@
     "text": "What the fencer needs to parry",
     "enumeration": "4"
    },
-   "solution": "FOIL"
+   "solution": "FOIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the fencer needs",
+      "at": 0,
+      "meaning": "a light sword with a button on its point, used in the sport"
+     },
+     {
+      "text": "to parry",
+      "at": 22,
+      "meaning": "to ward off or thwart an attack"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue reads as one thought about swordplay, but it splits after 'needs'.",
+     "definitionFit": "A fencer fights with this light blunted sword; to parry an attempt is to frustrate it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "parry"
+    }
+   }
   },
   {
    "number": 24,
@@ -440,7 +1331,49 @@
     "text": "An establishment where much is exposed since nothing is under cover!",
     "enumeration": "4"
    },
-   "solution": "LIDO"
+   "solution": "LIDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An establishment where much is exposed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is under",
+       "at": 53,
+       "note": "in a down clue, what is under comes later"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cover",
+       "at": 62,
+       "gives": "LID",
+       "note": "a lid is a cover"
+      },
+      {
+       "words": "nothing",
+       "at": 45,
+       "gives": "O",
+       "note": "O looks like zero, nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A club of scanty dress leaves nothing hidden.",
+     "walkthrough": "'Is under' places O below LID, since this is a down answer.",
+     "definitionFit": "At this open-air swimming pool the bathers show plenty of bare skin."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "exposed"
+    }
+   }
   },
   {
    "number": 25,
@@ -454,7 +1387,30 @@
     "text": "Game conclusion for a partner in 7 down, maybe",
     "enumeration": "4"
    },
-   "solution": "MATE"
+   "solution": "MATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Game conclusion",
+      "at": 0,
+      "meaning": "the final position in chess, when the king cannot escape"
+     },
+     {
+      "text": "a partner in 7 down, maybe",
+      "at": 20,
+      "meaning": "a husband or wife"
+     }
+    ],
+    "explanation": {
+     "surface": "Sport is over for someone now settled at home.",
+     "walkthrough": "'7 down' stands for that clue's answer, MARRIED LIFE; the game is chess.",
+     "definitionFit": "Chess ends when the king is trapped; a spouse is one's partner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Game"
+    }
+   }
   },
   {
    "number": 26,
@@ -468,7 +1424,57 @@
     "text": "A one-shilling article brought back East of Suez",
     "enumeration": "4"
    },
-   "solution": "ASIA"
+   "solution": "ASIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "East of Suez",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "brought back",
+       "at": 23,
+       "note": "something brought back is returned, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "one-shilling",
+         "at": 2,
+         "gives": "IS",
+         "note": "I is the Roman numeral one and S stands for shilling, an old British coin"
+        },
+        {
+         "words": "article",
+         "at": 15,
+         "gives": "A",
+         "note": "a is the indefinite article in grammar"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller carries a cheap souvenir home from beyond the canal.",
+     "walkthrough": "'Brought back' turns AISA round to make the answer. 'East of Suez' was a British phrase for the lands beyond the canal.",
+     "definitionFit": "The continent begins on the eastern side of the Suez Canal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   },
   {
    "number": 26,
@@ -482,7 +1488,58 @@
     "text": "A stake nothing less than note note",
     "enumeration": "4"
    },
-   "solution": "ANTE"
+   "solution": "ANTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A stake",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "note",
+       "at": 26,
+       "gives": "A",
+       "note": "A is a note in the musical scale"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "less than",
+         "at": 16,
+         "note": "less signals that something is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "note",
+         "at": 31,
+         "note": "taken as written"
+        },
+        {
+         "words": "nothing",
+         "at": 8,
+         "gives": "O",
+         "note": "O looks like zero, nothing"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gambler's bet must be at least a banknote.",
+     "walkthrough": "The two notes work differently: one is the musical A, the other is the word NOTE, which is 'less' its 'nothing', O, leaving NTE.",
+     "definitionFit": "In poker it is the money each player puts in before the deal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 27,
@@ -502,7 +1559,35 @@
      }
     ]
    },
-   "solution": "LIONRAMPANY"
+   "solution": "LIONRAMPANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leo up in arms!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Leo up in arms!",
+       "at": 0,
+       "note": "arms are a heraldic shield, and the beast of the zodiac is rearing up on it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Leo is furious and protesting.",
+     "walkthrough": "'Up in arms' suggests fury; these are coats of arms, with the beast reared on its hind legs.",
+     "definitionFit": "In heraldry this beast, as on Scotland's royal banner, stands on its hind legs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "arms"
+    }
+   }
   },
   {
    "number": 28,
@@ -522,7 +1607,41 @@
      }
     ]
    },
-   "solution": "SOFTHEARTED"
+   "solution": "SOFTHEARTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Compassionate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in such a way",
+       "at": 27,
+       "note": "this says the letters are arranged in a particular, different fashion"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fathers dote",
+       "at": 14,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Kindly dads adore their children like this.",
+     "walkthrough": "'In such a way' is the anagram signal, easily taken for plain comment on the fathers.",
+     "definitionFit": "Both describe someone tender, easily moved to pity by other people's troubles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   }
  ]
 }
