@@ -15,8 +15,58 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
+  "printed": {
+   "1-across": "ALMANACS",
+   "1-down": "AMPERE",
+   "2-down": "MOONSHINE",
+   "3-down": "NISI",
+   "4-down": "CAMPION",
+   "5-across": "CURFEW",
+   "6-down": "UPSIDEDOWN",
+   "7-down": "FREDA",
+   "8-down": "WATCHERS",
+   "9-down": "SAUCES",
+   "10-across": "PEONS",
+   "11-across": "MEANSTEST",
+   "12-across": "ROSE",
+   "15-across": "PINION",
+   "16-across": "SADDLER",
+   "17-down": "LILYWHITE",
+   "18-down": "BEDESMAN",
+   "19-across": "ELECTOR",
+   "20-down": "REDCAR",
+   "21-across": "JEWELS",
+   "21-down": "JANITOR",
+   "22-down": "OSPREY",
+   "23-across": "EASTRIDING",
+   "24-down": "SENSE",
+   "25-across": "OWNS",
+   "26-down": "EPIC",
+   "27-across": "MENDICANT",
+   "28-across": "PRIOR",
+   "29-across": "NEEDLE",
+   "30-across": "CROCKERY"
+  },
+  "looked": {
+   "13-across": {
+    "answer": "MINCEDOATH",
+    "sure": 97,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "BITTERPILL",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,7 +79,60 @@
    "clue": {
     "text": "Look back on a Crimean battle in annual records."
    },
-   "solution": "ALMANACS"
+   "solution": "ALMANACS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "annual records",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 10,
+       "note": "one piece is placed on the end of another, so the two are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a Crimean battle",
+       "at": 13,
+       "gives": "ALMA",
+       "note": "the Alma, fought in 1854, was the first major battle of the Crimean War"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 5,
+         "note": "going back means what it points at is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Look",
+         "at": 0,
+         "gives": "SCAN",
+         "note": "to look over something is to scan it"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone remembers an old battle by leafing through yearly chronicles.",
+     "walkthrough": "'Look back' reads as reminiscing, but 'back' turns SCAN into NACS, and 'on' tacks it to the end of the battle.",
+     "definitionFit": "These are books published every year, full of calendars, tides and facts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 1,
@@ -42,7 +145,33 @@
    "clue": {
     "text": "Current measure."
    },
-   "solution": "AMPERE"
+   "solution": "AMPERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Current measure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Current measure",
+       "at": 0,
+       "note": "current is not 'present-day' here: it is what flows along a wire"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase suggests a law now in force; the current is electric.",
+     "definitionFit": "It is the unit in which electricity's flow is counted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Current"
+    }
+   }
   },
   {
    "number": 2,
@@ -55,7 +184,33 @@
    "clue": {
     "text": "Nocturnal humbug."
    },
-   "solution": "MOONSHINE"
+   "solution": "MOONSHINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nocturnal humbug",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Nocturnal humbug",
+       "at": 0,
+       "note": "a word for nonsense that is also, taken literally, a light seen only at night"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The word means nonsense, and literally it is the pale light of the night sky."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Nocturnal"
+    }
+   }
   },
   {
    "number": 3,
@@ -69,7 +224,32 @@
     "text": "One sort of decree.",
     "enumeration": "4"
    },
-   "solution": "NISI"
+   "solution": "NISI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One sort of decree",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One sort of decree",
+       "at": 0,
+       "note": "think of the divorce court and a provisional order, named with the Latin for 'unless'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In an English divorce the provisional order came first, and the 'decree absolute' made it final.",
+     "definitionFit": "The Latin word labels a divorce order that takes effect unless someone shows cause against it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -82,7 +262,47 @@
    "clue": {
     "text": "Blooming hero with no aspirate."
    },
-   "solution": "CAMPION"
+   "solution": "CAMPION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blooming",
+      "at": 0,
+      "note": "an adjective standing for a thing in bloom: a flower"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "with no aspirate",
+       "at": 14,
+       "note": "an aspirate is the breathed sound at the start of 'hat', so a letter is dropped, Cockney style"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hero",
+       "at": 9,
+       "gives": "CHAMPION",
+       "note": "a champion is a hero"
+      },
+      {
+       "gives": "H"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Cockney hero, flourishing or confounded, drops his aitches.",
+     "walkthrough": "'with no aspirate' takes the H out of CHAMPION.",
+     "definitionFit": "It is a wild flower of the pink family, so it is something that blossoms."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Blooming"
+    }
+   }
   },
   {
    "number": 5,
@@ -95,7 +315,49 @@
    "clue": {
     "text": "Not many follow the dog at dusk."
    },
-   "solution": "CURFEW"
+   "solution": "CURFEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at dusk",
+      "at": 24,
+      "note": "tells you when the thing happens, rather than naming it: an evening bell or order"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follow",
+       "at": 9,
+       "note": "to follow is to come behind, so one piece is written after another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the dog",
+       "at": 16,
+       "gives": "CUR",
+       "note": "a cur is a mongrel or bad-tempered dog"
+      },
+      {
+       "words": "Not many",
+       "at": 0,
+       "gives": "FEW",
+       "note": "not many means few"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In the evening gloom, only one or two people walk behind the dog.",
+     "walkthrough": "'follow' puts the first-named piece second.",
+     "definitionFit": "The medieval bell rang in the evening to tell people to cover their fires, so it belongs to nightfall."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "follow"
+    }
+   }
   },
   {
    "number": 6,
@@ -106,9 +368,33 @@
    },
    "length": 10,
    "clue": {
-    "text": "Sleeping bats arc."
+    "text": "Sleeping bats are."
    },
-   "solution": "UPSIDEDOWN"
+   "solution": "UPSIDEDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sleeping bats are",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sleeping bats are",
+       "at": 0,
+       "note": "finish the sentence by picturing the animals as they rest in a cave"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The animals roost hanging by their feet, heads towards the ground."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -121,7 +407,32 @@
    "clue": {
     "text": "Girl's name."
    },
-   "solution": "FREDA"
+   "solution": "FREDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl's name",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Girl's name",
+       "at": 0,
+       "note": "a plain description: the crossing letters must choose which name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: the crossing letters decide which name is wanted.",
+     "definitionFit": "It is a female forename, popular in Britain in the early twentieth century."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -134,7 +445,33 @@
    "clue": {
     "text": "Rats chew (anag.)."
    },
-   "solution": "WATCHERS"
+   "solution": "WATCHERS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 11,
+       "note": "short for anagram, telling you outright to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rats chew",
+       "at": 0,
+       "note": "the letters to be rearranged, taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition: the clue is just letters to rearrange, as was common in 1930s puzzles."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -147,7 +484,34 @@
    "clue": {
     "text": "Impudent embellishments."
    },
-   "solution": "SAUCES"
+   "solution": "SAUCES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Impudent embellishments",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Impudent embellishments",
+       "at": 0,
+       "note": "things added to a dish for flavour, whose name also means cheek"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Impudent' points to the slang sense, cheek or backchat; the embellishments are added to food.",
+     "definitionFit": "These liquid relishes dress up a dish, and in the singular the word also means cheek."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Impudent"
+    }
+   }
   },
   {
    "number": 10,
@@ -160,7 +524,48 @@
    "clue": {
     "text": "Writes about nothing for labourers."
    },
-   "solution": "PEONS"
+   "solution": "PEONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "labourers",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 7,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Writes",
+       "at": 0,
+       "gives": "PENS",
+       "note": "to write something is to pen it, so writes is pens"
+      },
+      {
+       "words": "nothing",
+       "at": 13,
+       "gives": "O",
+       "note": "nothing is zero, which looks like the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone scribbles pointless stuff for working men to read.",
+     "walkthrough": "'about' looks like the subject of the writing, but it means 'around'.",
+     "definitionFit": "The word is used for unskilled farm workers, especially in Latin America."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 11,
@@ -173,7 +578,34 @@
    "clue": {
     "text": "It certainly shows a person's worth (two words)."
    },
-   "solution": "MEANSTEST"
+   "solution": "MEANSTEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It certainly shows a person's worth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It certainly shows a person's worth",
+       "at": 0,
+       "note": "worth here is money, not character: think of an official check on what someone owns and earns"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In 1930s Britain the unemployed had their household income inspected before they could draw benefit, a hated and very topical measure.",
+     "definitionFit": "It is an official inquiry into someone's income and savings, so it reveals what they are worth in cash."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "worth"
+    }
+   }
   },
   {
    "number": 12,
@@ -186,7 +618,32 @@
    "clue": {
     "text": "Floral emblem of silence."
    },
-   "solution": "ROSE"
+   "solution": "ROSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Floral emblem of silence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Floral emblem of silence",
+       "at": 0,
+       "note": "a flower hung over a table in old times meant that nothing said there was to be repeated"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Latin phrase 'sub rosa', used of something done in secret, comes from this flower.",
+     "definitionFit": "The flower stood for secrecy, which is why confidential talk is called 'sub rosa'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -198,6 +655,34 @@
    "length": 10,
    "clue": {
     "text": "Profanity one might expect from a sausage-maker (two words)."
+   },
+   "solution": "MINCEDOATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Profanity one might expect from a sausage-maker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Profanity one might expect from a sausage-maker",
+       "at": 0,
+       "note": "a mild swear word described by what a sausage-maker does to meat"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase names a softened swear word such as 'darn' or 'crikey'; the sausage-maker is there because chopping meat fine is the job.",
+     "definitionFit": "It is a toned-down curse like 'gosh', and its first word is what happens to sausage meat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sausage-maker"
+    }
    }
   },
   {
@@ -210,6 +695,32 @@
    "length": 10,
    "clue": {
     "text": "Small but unpalatable sphere (two words)."
+   },
+   "solution": "BITTERPILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Small but unpalatable sphere",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Small but unpalatable sphere",
+       "at": 0,
+       "note": "picture a little round dose of medicine that is nasty to swallow"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Medicine was once rolled into little balls, and a nasty-tasting one became the idiom for something hard to accept."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sphere"
+    }
    }
   },
   {
@@ -223,7 +734,27 @@
    "clue": {
     "text": "Wing wheel."
    },
-   "solution": "PINION"
+   "solution": "PINION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wing",
+      "at": 0,
+      "meaning": "a bird's wing, or the outer part of it"
+     },
+     {
+      "text": "wheel",
+      "at": 5,
+      "meaning": "a small cogwheel that engages with a larger one, as in rack-and-something steering"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A bird's outer wing has this name, and so does a small toothed wheel in a gear."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -236,7 +767,42 @@
    "clue": {
     "text": "He might, but doesn't, make ladders."
    },
-   "solution": "SADDLER"
+   "solution": "SADDLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might, but doesn't, make",
+       "at": 3,
+       "note": "something could be made into something else, though only by rearranging its letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ladders",
+       "at": 28,
+       "note": "the letters to be rearranged, taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A craftsman could build ladders if he wanted, but never does.",
+     "walkthrough": "The definition is only 'He': the tradesman makes leather goods for horses, so he doesn't make ladders, but his letters could.",
+     "definitionFit": "The pronoun stands for a tradesman, one who makes leather seats for horses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "make"
+    }
+   }
   },
   {
    "number": 17,
@@ -249,7 +815,32 @@
    "clue": {
     "text": "Lady Clare's doe was."
    },
-   "solution": "LILYWHITE"
+   "solution": "LILYWHITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lady Clare's doe was",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lady Clare's doe was",
+       "at": 0,
+       "note": "a quotation: Tennyson's poem 'Lady Clare' gives the animal's colour in its first verse"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In Tennyson's ballad Lord Ronald brings the doe as a gift for his cousin, Lady Clare. You either know the line or work it out from crossings.",
+     "definitionFit": "Tennyson describes the deer given to the heroine with this flowery word for pure pale colour."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -262,7 +853,33 @@
    "clue": {
     "text": "His petition is not for himself."
    },
-   "solution": "BEDESMAN"
+   "solution": "BEDESMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His petition is not for himself",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His petition is not for himself",
+       "at": 0,
+       "note": "the petition is a prayer, said by a man paid or housed to pray for somebody else"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The petition sounds political, but it is a prayer: an old word for prayer gives this man his name.",
+     "definitionFit": "He was a pensioner or almsman whose duty was to pray for his benefactor's soul."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "petition"
+    }
+   }
   },
   {
    "number": 19,
@@ -275,7 +892,28 @@
    "clue": {
     "text": "Enfranchised German prince."
    },
-   "solution": "ELECTOR"
+   "solution": "ELECTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Enfranchised",
+      "at": 0,
+      "meaning": "having the right to vote; the clue's adjective stands for a person who has it"
+     },
+     {
+      "text": "German prince",
+      "at": 13,
+      "meaning": "one of the princes who chose the Holy Roman Emperor"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue runs on as if the prince had been given the vote; it is two separate descriptions.",
+     "definitionFit": "An enfranchised person can vote, and a few German princes were titled for their right to choose the Emperor."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -288,7 +926,34 @@
    "clue": {
     "text": "This motor may be found in the north-east."
    },
-   "solution": "REDCAR"
+   "solution": "REDCAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This motor may be found in the north-east",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This motor may be found in the north-east",
+       "at": 0,
+       "note": "a seaside town in north-east England whose name, split in two, describes a motor by its colour"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The motor is only in the name: the place is a coastal town in Yorkshire, known for its horse races.",
+     "definitionFit": "It is a resort on England's North Sea coast, and its name splits into a colour and a vehicle."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "motor"
+    }
+   }
   },
   {
    "number": 21,
@@ -301,7 +966,44 @@
    "clue": {
     "text": "These bright things sound like Hebrew measures."
    },
-   "solution": "JEWELS"
+   "solution": "JEWELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These bright things",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "JEWELS",
+     "indicators": [
+      {
+       "text": "sound like",
+       "at": 20,
+       "note": "a direct statement that the words are to be taken by ear, not by spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hebrew measures",
+       "at": 31,
+       "gives": "JEWELLS",
+       "note": "ells are old measures of cloth, and a Hebrew is a Jew: run the two words together"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some shiny objects have a name like ancient biblical units.",
+     "walkthrough": "The ell was an old English cloth measure, 45 inches long.",
+     "definitionFit": "Gems sparkle, so they are bright objects."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "measures"
+    }
+   }
   },
   {
    "number": 21,
@@ -314,7 +1016,34 @@
    "clue": {
     "text": "One sort of wicket-keeper."
    },
-   "solution": "JANITOR"
+   "solution": "JANITOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One sort of wicket-keeper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One sort of wicket-keeper",
+       "at": 0,
+       "note": "not the cricketer: a wicket is also a small door or gate, and somebody looks after it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In cricket the wicket-keeper stands behind the stumps like a baseball catcher. The older sense of 'wicket', a small gate, is the one wanted.",
+     "definitionFit": "He is a doorkeeper, and a wicket is a little door."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wicket-keeper"
+    }
+   }
   },
   {
    "number": 22,
@@ -327,7 +1056,34 @@
    "clue": {
     "text": "It preys on fish, and apparently bone."
    },
-   "solution": "OSPREY"
+   "solution": "OSPREY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It preys on fish, and apparently bone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It preys on fish, and apparently bone",
+       "at": 0,
+       "note": "a fishing bird of prey, whose name begins with the Latin word for bone"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'apparently' means 'to judge by the name': it looks like the Latin OS, a bone, followed by what a hunter hunts.",
+     "definitionFit": "It is a fish-eating hawk, and its name starts with the Latin for a piece of skeleton."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bone"
+    }
+   }
   },
   {
    "number": 23,
@@ -340,7 +1096,34 @@
    "clue": {
     "text": "It suggests the opposite of Wordsworth's \"Stepping Westward\" (two words)."
    },
-   "solution": "EASTRIDING"
+   "solution": "EASTRIDING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It suggests the opposite of Wordsworth's \"Stepping Westward\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It suggests the opposite of Wordsworth's \"Stepping Westward\"",
+       "at": 0,
+       "note": "turn each word of the poem's title round: not on foot, and the other way on the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Stepping Westward' is a Wordsworth poem. The place meant is a division of Yorkshire, whose name has nothing to do with horses: it comes from an old word for a third part.",
+     "definitionFit": "The Yorkshire district's name sounds like travelling on horseback towards the sunrise, the reverse of the poem's title."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "opposite"
+    }
+   }
   },
   {
    "number": 24,
@@ -353,7 +1136,32 @@
    "clue": {
     "text": "Discernment."
    },
-   "solution": "SENSE"
+   "solution": "SENSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Discernment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Discernment",
+       "at": 0,
+       "note": "a plain description: good judgment, the thing a wise person shows"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: this is a straight synonym.",
+     "definitionFit": "Both words mean sound judgment, the ability to tell what is wise."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -366,7 +1174,34 @@
    "clue": {
     "text": "Lost in a brown study."
    },
-   "solution": "OWNS"
+   "solution": "OWNS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Lost in",
+       "at": 0,
+       "note": "what is lost in something is somewhere inside it, waiting to be found"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a brown study",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is deep in gloomy thought.",
+     "walkthrough": "A 'brown study' is an old phrase for a fit of deep thought. The clue has no definition: it only says where the letters are."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lost"
+    }
+   }
   },
   {
    "number": 26,
@@ -379,7 +1214,41 @@
    "clue": {
     "text": "Seen in the pictures."
    },
-   "solution": "EPIC"
+   "solution": "EPIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seen in the pictures",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Seen in",
+       "at": 0,
+       "note": "what can be seen in something is visible inside it, letter by letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the pictures",
+       "at": 8
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Something is on show at the cinema.",
+     "walkthrough": "The whole clue is both definition and wordplay: 'the pictures' is British for the cinema, and the letters run across the join of the two words.",
+     "definitionFit": "A grand, spectacular film is something you watch at the cinema."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pictures"
+    }
+   }
   },
   {
    "number": 27,
@@ -392,7 +1261,41 @@
    "clue": {
     "text": "I am unable to improve the beggar."
    },
-   "solution": "MENDICANT"
+   "solution": "MENDICANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the beggar",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to improve",
+       "at": 12,
+       "gives": "MEND",
+       "note": "to mend is to get better or make better"
+      },
+      {
+       "words": "I am unable",
+       "at": 0,
+       "gives": "ICANT",
+       "note": "I am unable is I can't, written without its apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reformer gives up on a hopeless tramp.",
+     "walkthrough": "The clue gives the two pieces in the opposite order.",
+     "definitionFit": "It is a formal word for someone who lives by asking for alms, such as a friar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "improve"
+    }
+   }
   },
   {
    "number": 28,
@@ -405,7 +1308,28 @@
    "clue": {
     "text": "Former head."
    },
-   "solution": "PRIOR"
+   "solution": "PRIOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Former",
+      "at": 0,
+      "meaning": "coming earlier in time"
+     },
+     {
+      "text": "head",
+      "at": 7,
+      "meaning": "the head of a religious house"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As an adjective it means earlier; as a noun it is the superior of a monastery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
+   }
   },
   {
    "number": 29,
@@ -418,7 +1342,34 @@
    "clue": {
     "text": "Record traveller."
    },
-   "solution": "NEEDLE"
+   "solution": "NEEDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Record traveller",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Record traveller",
+       "at": 0,
+       "note": "not someone who breaks records, but something that travels along one, on a gramophone"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase suggests a champion explorer; the record is a gramophone disc.",
+     "definitionFit": "The gramophone's stylus journeys along the groove of a disc."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Record"
+    }
+   }
   },
   {
    "number": 30,
@@ -431,7 +1382,34 @@
    "clue": {
     "text": "Possessions in China."
    },
-   "solution": "CROCKERY"
+   "solution": "CROCKERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Possessions in China",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Possessions in China",
+       "at": 0,
+       "note": "not colonies in the Far East: china is also a material for household goods"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The capital C makes you think of the country and its treaty ports; the real sense is porcelain.",
+     "definitionFit": "Plates, cups and dishes are household belongings made of porcelain."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "China"
+    }
+   }
   }
  ]
 }
