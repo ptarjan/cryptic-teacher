@@ -120,6 +120,10 @@ check("ft_cut_restored still restores lost words",
       fa.ft_cut_restored(FT, "Intend one entering receive care", "Intend one entering asylum to receive care"))
 check("ft_cut_restored still restores a cut word",
       fa.ft_cut_restored(FT, "Fool pickpockets ment", "Fool pickpockets with deferred payment"))
+# ftcryptic-7408 28A: a line-broken "dormi-" read as "dorm" beside the whole word is no restored text.
+check("ft_cut_restored refuses a fragment of its neighbour",
+      not fa.ft_cut_restored(FT, "session in dormitory?", "session in dorm dormitory?"))
+check("a pair the corpus prints is no fragment gain", not fa.fragment_gained("visits the theatre".split(), 1))
 
 # times-1756: the held clues hold the neighbouring column's lines; the reread's clean clues replace them in a file the
 # reread does not improve whole, and a last word cut at a line's end is whole again only in a file so joined.

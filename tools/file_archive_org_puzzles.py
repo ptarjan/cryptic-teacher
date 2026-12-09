@@ -42550,7 +42550,7 @@ def ft_cut_restored(publisher, was, now, printed=()):
     # A capitalised word gained inside the clue is the neighbouring column's print run in ("kind Peel of
     # rubber", "by Desk, musical instrument", 10-24: ftcryptic-4624) unless a held fragment shows the clue
     # really was cut there: only then is a name the lost words'.
-    return bool(gained) and gaps <= FT_CUT_GAPS and all(
+    return bool(gained) and gaps <= FT_CUT_GAPS and not any(fragment_gained(new, k) for k, _ in gained) and all(
         ocr_clues.is_word(w) and (cut or not tok[k].isupper()) or tok[k].isupper() and cut for k, w in gained)
 
 
@@ -42571,6 +42571,19 @@ def ft_fragment_of(w, word):
     if len(word) - len(w) < FT_FRAGMENT_LEFT or len(w) < 2 or not w.isalpha():
         return False
     return word.startswith(w) or word.endswith(w) or (len(w) >= 5 and word.startswith(w[:-1]))
+
+
+def fragment_gained(words, k):
+    """Whether the word `words[k]`, one a reading gained over a held clue, is the start or end of a longer neighbour
+    ("dorm dormitory": the line-broken "dormi-" read beside the whole word) and no pair the corpus's clues print
+    ("the theatre"): corrects() refuses the same gain, and a held clue lacking it is the print's whole word."""
+    _, pairs, _ = ocr_clues.clue_lm()
+    v = words[k]
+    for n in (k - 1, k + 1):
+        if 0 <= n < len(words) and len(words[n]) > len(v) >= 2 and (words[n].startswith(v) or words[n].endswith(v)):
+            if not pairs.get(f"{words[n]} {v}" if n < k else f"{v} {words[n]}"):
+                return True
+    return False
 
 
 def ft_fragments_mended(publisher, was, now, printed=()):
@@ -42624,7 +42637,8 @@ def ft_fragments_mended(publisher, was, now, printed=()):
     tok = [m.group()[:1] for m in CLUE_TOKEN.finditer(now)]
     gained = [(k, new[k]) for k in range(len(new)) if k not in hit]
     runs = sum(1 for k, _ in gained if k - 1 not in hit and (k - 1, new[k - 1]) not in gained)
-    return runs <= FT_CUT_GAPS and all(ocr_clues.is_word(w) or tok[k].isupper() for k, w in gained)
+    return runs <= FT_CUT_GAPS and not any(fragment_gained(new, k) for k, _ in gained) \
+        and all(ocr_clues.is_word(w) or tok[k].isupper() for k, w in gained)
 
 
 def one_gained(was, now):
