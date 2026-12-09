@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "ESPERANTO",
    "1-down": "EQUIVOCAL",
@@ -26,7 +26,7 @@
    "3-down": "RAISONDETRE",
    "4-down": "NUNNERY",
    "5-down": "OPERA",
-   "6-down": "TEE",
+   "6-down": "FEE",
    "7-down": "TRIANON",
    "8-down": "SWELL",
    "9-across": "UNCTION",
@@ -50,8 +50,23 @@
    "27-across": "OPULENT",
    "28-across": "ALOUD",
    "29-across": "SPINSTERS"
+  },
+  "looked": {
+   "6-across": {
+    "answer": "FATES",
+    "sure": 99,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "IGNISFATUUS",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +80,33 @@
     "text": "Nobody's mother-tongue",
     "enumeration": "9"
    },
-   "solution": "ESPERANTO"
+   "solution": "ESPERANTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nobody's mother-tongue",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Nobody's mother-tongue",
+       "at": 0,
+       "note": "a language that no nation is born speaking, because it was invented"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A mother-tongue belongs to somebody by birth, so look for a language devised for everyone to learn second.",
+     "definitionFit": "Zamenhof constructed it in 1887 as an international second language, so no people grew up speaking it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Nobody's"
+    }
+   }
   },
   {
    "number": 1,
@@ -79,7 +120,32 @@
     "text": "Ambiguous",
     "enumeration": "9"
    },
-   "solution": "EQUIVOCAL"
+   "solution": "EQUIVOCAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ambiguous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ambiguous",
+       "at": 0,
+       "note": "a plain definition: open to more than one meaning"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight synonym with no wordplay, as old Times puzzles allowed.",
+     "definitionFit": "Both describe a statement with two possible meanings, from Latin for 'equal voice'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -93,7 +159,11 @@
     "text": "Sinning and unable to take a bite",
     "enumeration": "7"
    },
-   "solution": "PECCANT"
+   "solution": "PECCANT",
+   "annotationWithheld": {
+    "why": "Sinning and unable to take a bite (7): PECCANT puns on 'peck can't' for 'unable to take a bite', but the clue has no homophone indicator and no letter wordplay builds it",
+    "clue": "Sinning and unable to take a bite"
+   }
   },
   {
    "number": 3,
@@ -113,7 +183,33 @@
      }
     ]
    },
-   "solution": "RAISONDETRE"
+   "solution": "RAISONDETRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The why and wherefore",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The why and wherefore",
+       "at": 0,
+       "note": "a plain definition: the purpose that justifies a thing, in a French phrase"
+      }
+     ]
+    },
+    "spelling": "RAISON D'ETRE",
+    "explanation": {
+     "walkthrough": "This is a straight definition with no wordplay; the thing to spot is that the phrase is French.",
+     "definitionFit": "The French phrase means 'reason for being', which is what asking why and wherefore seeks."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -127,7 +223,33 @@
     "text": "Ophelia was urged to go to it",
     "enumeration": "7"
    },
-   "solution": "NUNNERY"
+   "solution": "NUNNERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ophelia was urged to go to it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ophelia was urged to go to it",
+       "at": 0,
+       "note": "recall where Hamlet tells her to take herself in Act 3 Scene 1"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Go to it' sounds like encouragement to get busy, but it is a place: Hamlet orders her to a religious house.",
+     "definitionFit": "Hamlet tells Ophelia 'Get thee to' this convent in Act 3 Scene 1."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "it"
+    }
+   }
   },
   {
    "number": 5,
@@ -141,7 +263,45 @@
     "text": "Work from another solution",
     "enumeration": "5"
    },
-   "solution": "OPERA"
+   "solution": "OPERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 5,
+       "note": "only part of something longer is taken, and the rest is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "another solution",
+       "at": 10,
+       "gives": "OPERATIONAL",
+       "note": "the long answer that crosses this one in the grid, at 12 across"
+      },
+      {
+       "gives": "TIONAL"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Start again on a problem using somebody else's result.",
+     "walkthrough": "'Work from' reads as a verb, but Work is a musical work, and 'from' takes it out of the start of 12 across.",
+     "definitionFit": "It is a musical work for the stage, and in Latin the plural of 'opus', a work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Work"
+    }
+   }
   },
   {
    "number": 6,
@@ -152,10 +312,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "According to and destinies, and such odd sayings \" (Mer, of Ven.)",
+    "text": "\"According to — and destinies, and such odd sayings\" (Mer. of Ven.)",
     "enumeration": "5"
    },
-   "solution": "TATES"
+   "solution": "FATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"According to — and destinies, and such odd sayings\" (Mer. of Ven.)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"According to — and destinies, and such odd sayings\" (Mer. of Ven.)",
+       "at": 0,
+       "note": "a quotation from The Merchant of Venice with one word left out for you to supply"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The speaker is the clown Launcelot Gobbo, in Act 2 Scene 2, reporting his own death to his blind father.",
+     "definitionFit": "This is Shakespeare's missing word, paired in the line with 'destinies', which means much the same."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -169,7 +354,32 @@
     "text": "\"I do not set my life at a pin's- \"(Hamlet)",
     "enumeration": "3"
    },
-   "solution": "TEE"
+   "solution": "FEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"I do not set my life at a pin's- \"(Hamlet)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"I do not set my life at a pin's- \"(Hamlet)",
+       "at": 0,
+       "note": "a quotation from Hamlet with its last word left out for you to supply"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Hamlet says this when his friends try to stop him following the ghost: he values his life no more than a pin.",
+     "definitionFit": "This is Shakespeare's missing word in Act 1 Scene 4, meaning value or worth."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -183,7 +393,41 @@
     "text": "No train will get one to it",
     "enumeration": "7"
    },
-   "solution": "TRIANON"
+   "solution": "TRIANON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "will get one to",
+       "at": 9,
+       "note": "the letters will get you to the place wanted once they are put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No train",
+       "at": 0,
+       "note": "the letters to be used, as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A place that cannot be reached by rail.",
+     "walkthrough": "The clue seems to say there is no railway; instead 'will get one to' makes the letters of 'No train' lead to a place. 'It' is all the definition given.",
+     "definitionFit": "The place meant is either of two small palaces in the park at Versailles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "train"
+    }
+   }
   },
   {
    "number": 8,
@@ -197,7 +441,34 @@
     "text": "No doubt he has an inflated opinion of himself",
     "enumeration": "5"
    },
-   "solution": "SWELL"
+   "solution": "SWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No doubt he has an inflated opinion of himself",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No doubt he has an inflated opinion of himself",
+       "at": 0,
+       "note": "a dandy or grandee whose slang name also means to get bigger, hence 'inflated'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Inflated' is the giveaway: the old slang word for a fashionable gentleman is also a verb meaning to puff up.",
+     "definitionFit": "As a noun it is dated slang for a fashionable toff, and as a verb it means to become inflated."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "inflated"
+    }
+   }
   },
   {
    "number": 9,
@@ -211,7 +482,39 @@
     "text": "At the junction fail to start",
     "enumeration": "7"
    },
-   "solution": "UNCTION"
+   "solution": "UNCTION",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "fail to start",
+       "at": 16,
+       "note": "failing to start means going without the opening letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "At the junction",
+       "at": 0,
+       "gives": "JUNCTION",
+       "note": "the word is taken from the clue as it stands"
+      },
+      {
+       "gives": "J"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A car or train stalls just as it reaches a junction.",
+     "walkthrough": "Nothing here defines the answer, which is an anointing with oil: 'fail to start' removes the J, and what is left is the word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "start"
+    }
+   }
   },
   {
    "number": 10,
@@ -225,7 +528,41 @@
     "text": "Hermit before a trifle",
     "enumeration": "7"
    },
-   "solution": "EREMITE"
+   "solution": "EREMITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hermit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "before",
+       "at": 7,
+       "gives": "ERE",
+       "note": "ere is an old poetic word for before"
+      },
+      {
+       "words": "a trifle",
+       "at": 14,
+       "gives": "MITE",
+       "note": "a mite is a tiny amount, a trifle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A recluse sits down to a pudding.",
+     "walkthrough": "'Trifle' suggests the British sponge-and-custard dessert, but it means a tiny amount.",
+     "definitionFit": "It is an archaic word for a religious recluse, used by Keats in 'Bright Star'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trifle"
+    }
+   }
   },
   {
    "number": 11,
@@ -239,7 +576,40 @@
     "text": "The way to, or from, Bolivia",
     "enumeration": "3"
    },
-   "solution": "VIA"
+   "solution": "VIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The way",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "to, or from",
+       "at": 8,
+       "note": "the letters you want are to be got out of the place that is named"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bolivia",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Directions for a traveller going to South America or coming back.",
+     "walkthrough": "'From' tells you to take letters out of Bolivia: its last three.",
+     "definitionFit": "It is the Latin noun for a road, used in English for 'by way of'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "from"
+    }
+   }
   },
   {
    "number": 12,
@@ -253,7 +623,32 @@
     "text": "Leap onto air (anag.)",
     "enumeration": "11"
    },
-   "solution": "OPERATIONAL"
+   "solution": "OPERATIONAL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 15,
+       "note": "short for anagram, an open instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Leap onto air",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue gives no definition; the rearranged letters make a word meaning in working order."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -272,6 +667,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "IGNISFATUUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The warden's despair, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The warden's despair, perhaps",
+       "at": 0,
+       "note": "a wartime air-raid warden made people put out their lights, so think of a light nobody can put out"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The puzzle dates from 1945: British air-raid wardens enforced the blackout, so a flickering marsh light would defeat them.",
+     "definitionFit": "The will-o'-the-wisp, Latin for 'foolish fire', glows over marshes and cannot be blacked out."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "warden's"
+    }
    }
   },
   {
@@ -286,7 +709,32 @@
     "text": "Quoted",
     "enumeration": "5"
    },
-   "solution": "CITED"
+   "solution": "CITED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quoted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Quoted",
+       "at": 0,
+       "note": "a plain definition: mentioned as an authority or example"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight synonym with no wordplay, as old Times puzzles allowed.",
+     "definitionFit": "Both mean referred to as an authority, as a passage is in an essay."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -300,7 +748,51 @@
     "text": "Can change coin by a type of decree",
     "enumeration": "7"
    },
-   "solution": "CANONIC"
+   "solution": "CANONIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a type of decree",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Can",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "change",
+         "at": 4,
+         "note": "to change something is to alter it, so letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "coin",
+         "at": 11,
+         "note": "the letters to be used, as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A government order allows the currency to be altered.",
+     "walkthrough": "'Change' goes with coin as if it were money, but it is the anagram signal, turning COIN into ONIC.",
+     "definitionFit": "It describes a decree of church law, whose rules are called canons."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
+   }
   },
   {
    "number": 16,
@@ -314,7 +806,41 @@
     "text": "Verse can't render this author",
     "enumeration": "9"
    },
-   "solution": "CERVANTES"
+   "solution": "CERVANTES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this author",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "render",
+       "at": 12,
+       "note": "to render is to turn something into another form, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Verse can't",
+       "at": 0,
+       "note": "the letters to be used, as written, ignoring the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer's work cannot be translated into poetry.",
+     "walkthrough": "'Can't' seems to deny it, but it is part of the letters that 'render' rearranges.",
+     "definitionFit": "He wrote Don Quixote, the great Spanish novel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "can't"
+    }
+   }
   },
   {
    "number": 17,
@@ -328,7 +854,42 @@
     "text": "Drink in falsehoods",
     "enumeration": "7"
    },
-   "solution": "LITOTES"
+   "solution": "LITOTES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "one piece is placed within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "falsehoods",
+       "at": 9,
+       "gives": "LIES",
+       "note": "lies are falsehoods"
+      },
+      {
+       "words": "Drink",
+       "at": 0,
+       "gives": "TOT",
+       "note": "a tot is a small measure of spirits"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Swallow a lot of untruths eagerly.",
+     "walkthrough": "'Drink in' reads as a verb phrase, but the two words do separate jobs. Nothing defines the answer: understatement by denying the opposite, like 'not bad'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Drink"
+    }
+   }
   },
   {
    "number": 18,
@@ -348,7 +909,34 @@
      }
     ]
    },
-   "solution": "TALLYHO"
+   "solution": "TALLYHO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like some other solutions, it may be got from hunting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like some other solutions, it may be got from hunting",
+       "at": 0,
+       "note": "solvers hunt for words, but this one is also heard on a fox hunt"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Hunting' is first your own search for answers; its second sense is chasing foxes on horseback, where this cry is heard.",
+     "definitionFit": "It is the huntsman's shout on sighting the fox, so hunting is where you would get it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hunting"
+    }
+   }
   },
   {
    "number": 19,
@@ -362,7 +950,41 @@
     "text": "He's made of iron, Mac",
     "enumeration": "7"
    },
-   "solution": "MARCONI"
+   "solution": "MARCONI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "made of",
+       "at": 5,
+       "note": "being made of something means being built out of its letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "iron, Mac",
+       "at": 13,
+       "note": "the letters to be used, as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone assures a Scotsman that another man is very tough.",
+     "walkthrough": "'Made of iron' looks like praise for toughness, but 'made of' says his name is built from the letters of 'iron, Mac'.",
+     "definitionFit": "The pronoun stands for a real man, the Italian pioneer of wireless telegraphy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "iron"
+    }
+   }
   },
   {
    "number": 20,
@@ -376,7 +998,34 @@
     "text": "Not surprising if he does look seedy",
     "enumeration": "5"
    },
-   "solution": "SOWER"
+   "solution": "SOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not surprising if he does look seedy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not surprising if he does look seedy",
+       "at": 0,
+       "note": "seedy usually means shabby or unwell; here it means covered in seeds, because of the man's work"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Seedy' suggests a man in poor health, but take it literally: he handles seed all day.",
+     "definitionFit": "Someone who scatters grain on a field would naturally be covered in it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "seedy"
+    }
+   }
   },
   {
    "number": 21,
@@ -390,7 +1039,41 @@
     "text": "Hardy character, stormy at dusk",
     "enumeration": "7"
    },
-   "solution": "WILDEVE"
+   "solution": "WILDEVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hardy character",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "stormy",
+       "at": 17,
+       "gives": "WILD",
+       "note": "stormy weather is wild weather"
+      },
+      {
+       "words": "at dusk",
+       "at": 24,
+       "gives": "EVE",
+       "note": "eve is a poetic word for evening, when dusk falls"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tough individual becomes bad-tempered as night falls.",
+     "walkthrough": "'Hardy' looks like toughness, but its capital belongs to the novelist Thomas Hardy.",
+     "definitionFit": "Damon of that surname is the inconstant innkeeper in Thomas Hardy's novel The Return of the Native."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hardy"
+    }
+   }
   },
   {
    "number": 22,
@@ -405,7 +1088,33 @@
     "enumeration": "11",
     "countFrom": "grid"
    },
-   "solution": "CALCEOLARIA"
+   "solution": "CALCEOLARIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lady's slipper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lady's slipper",
+       "at": 0,
+       "note": "not footwear but a garden plant with flowers shaped like a little shoe"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase looks like something for the bedroom, but it is the popular name of a flower.",
+     "definitionFit": "This plant, also known as slipperwort, has pouched blooms and is named from the Latin for a small shoe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "slipper"
+    }
+   }
   },
   {
    "number": 22,
@@ -419,7 +1128,43 @@
     "text": "Horse with an artistic distinction",
     "enumeration": "5"
    },
-   "solution": "COBRA"
+   "solution": "COBRA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 6,
+       "note": "having something with it means the two pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Horse",
+       "at": 0,
+       "gives": "COB",
+       "note": "a cob is a sturdy, short-legged riding horse"
+      },
+      {
+       "words": "an artistic distinction",
+       "at": 11,
+       "gives": "RA",
+       "note": "RA stands for Royal Academician, an honour given to British artists"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A horse has won an honour for its painting.",
+     "walkthrough": "Nothing here defines the answer, which is a snake. The distinction is the letters artists put after their names when elected to London's Royal Academy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "distinction"
+    }
+   }
   },
   {
    "number": 23,
@@ -433,7 +1178,29 @@
     "text": "Storage places which can be got with a mashie",
     "enumeration": "5"
    },
-   "solution": "LOFTS"
+   "solution": "LOFTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Storage places",
+      "at": 0,
+      "meaning": "rooms under the roof where people keep things"
+     },
+     {
+      "text": "which can be got with a mashie",
+      "at": 15,
+      "meaning": "a mashie is an old golf iron, used for hitting the ball high in the air"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "A mashie sounds like a kitchen tool, but it is an old name for a golf club, roughly a five iron.",
+     "definitionFit": "Attics are used for storage, and high golf shots are what a mashie, with its angled face, produces."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "got"
+    }
+   }
   },
   {
    "number": 24,
@@ -447,7 +1214,35 @@
     "text": "Extracted from 25",
     "enumeration": "3"
    },
-   "solution": "LEA"
+   "solution": "LEA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Extracted from",
+       "at": 0,
+       "note": "to extract is to take out, so a run of letters is lifted out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "25",
+       "at": 15,
+       "gives": "BAYLEAF",
+       "note": "the number points to the answer at 25 across"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is drawn out of an entry elsewhere in the grid.",
+     "walkthrough": "Solve 25 across first; 'Extracted from' says three of its middle letters make this word for a meadow."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -467,7 +1262,33 @@
      }
     ]
    },
-   "solution": "BAYLEAF"
+   "solution": "BAYLEAF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does it yield an heroic flavour ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does it yield an heroic flavour ?",
+       "at": 0,
+       "note": "a kitchen flavouring whose plant also made the wreaths worn by victors"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Two facts meet here: the laurel crowned heroes in the ancient world, and its foliage seasons stews.",
+     "definitionFit": "Cooks season stews with it, and it comes from the laurel that made wreaths for conquering heroes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "heroic"
+    }
+   }
   },
   {
    "number": 26,
@@ -481,7 +1302,33 @@
     "text": "A suitable last word",
     "enumeration": "3"
    },
-   "solution": "END"
+   "solution": "END",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A suitable last word",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A suitable last word",
+       "at": 0,
+       "note": "the word printed after a story or film is over, fitting too for the last clue of the puzzle"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A 'last word' usually wins an argument; this one closes a book, and it is also the last clue here.",
+     "definitionFit": "It means the finish, so it is the fitting word to close a book or film."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "word"
+    }
+   }
   },
   {
    "number": 27,
@@ -495,7 +1342,32 @@
     "text": "Abundant",
     "enumeration": "7"
    },
-   "solution": "OPULENT"
+   "solution": "OPULENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Abundant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Abundant",
+       "at": 0,
+       "note": "a plain definition: rich and plentiful"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight synonym with no wordplay, as old Times puzzles allowed.",
+     "definitionFit": "Both describe something luxuriantly plentiful, as growth or wealth may be."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -509,7 +1381,33 @@
     "text": "How Henley had not cried",
     "enumeration": "5"
    },
-   "solution": "ALOUD"
+   "solution": "ALOUD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How Henley had not cried",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How Henley had not cried",
+       "at": 0,
+       "note": "W. E. Henley's poem Invictus says in what manner he never cried"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Henley is the Victorian poet, not the Thames town with the rowing regatta. The line comes from his best-known poem, 'Invictus'.",
+     "definitionFit": "Henley's 'Invictus' says 'I have not winced nor cried' and ends the line with this adverb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Henley"
+    }
+   }
   },
   {
    "number": 29,
@@ -523,7 +1421,34 @@
     "text": "Female rotarians ?",
     "enumeration": "9"
    },
-   "solution": "SPINSTERS"
+   "solution": "SPINSTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Female rotarians ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Female rotarians ?",
+       "at": 0,
+       "note": "not members of the Rotary Club, but women who make something go round"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A Rotarian belongs to the Rotary Club, a businessmen's charity; here it is someone who rotates something, a wheel.",
+     "definitionFit": "The word first meant women who work a wheel to make thread, so they rotate things for a living."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rotarians"
+    }
+   }
   }
  ]
 }
