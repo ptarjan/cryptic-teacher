@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 50 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "METALLURGISTS",
    "3-down": "APEX",
@@ -44,13 +44,23 @@
    "24-down": "CALLOW",
    "25-across": "TRIG",
    "26-across": "RADAR",
-   "28-down": "TRAP",
+   "28-down": "TROP",
    "30-across": "REGARD",
    "31-across": "ALLCLEAR",
    "32-across": "WEEPINGWILLOW",
    "20-across": "GISSING"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "ETTRICK",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,7 +74,77 @@
     "text": "Grit's mixed in us after having met everybody",
     "enumeration": "13"
    },
-   "solution": "METALLURGISTS"
+   "solution": "METALLURGISTS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after having",
+       "at": 19,
+       "note": "after having says one part of the build comes later than another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "met",
+       "at": 32,
+       "note": "taken as written"
+      },
+      {
+       "words": "everybody",
+       "at": 36,
+       "gives": "ALL",
+       "note": "everybody is all people"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 13,
+         "note": "one thing in another is placed between its letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "us",
+         "at": 16,
+         "gives": "US",
+         "note": "taken as written"
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "mixed",
+           "at": 7,
+           "note": "mixed things are jumbled, so letters are put in a new order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Grit's",
+           "at": 0,
+           "gives": "GRITS",
+           "note": "the letters as printed, apostrophe ignored"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Once we have been introduced to everyone, we turn out to have courage blended into us.",
+     "walkthrough": "No word defines the answer. 'mixed' makes RGIST from GRITS, 'in' places it between U and S, and 'after having' sets that behind MET and ALL."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Grit's"
+    }
+   }
   },
   {
    "number": 2,
@@ -78,7 +158,32 @@
     "text": "Hogg as shepherd",
     "enumeration": "7"
    },
-   "solution": "ETTRICK"
+   "solution": "ETTRICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hogg as shepherd",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hogg as shepherd",
+       "at": 0,
+       "note": "the Scottish poet James Hogg herded sheep, and his literary nickname joins a Borders place name to that trade"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It is a literary nickname: the place name goes in front of 'shepherd'. No farmyard hog is involved.",
+     "definitionFit": "James Hogg, the Scottish poet, was known as the Ettrick Shepherd, after the Borders valley where he was born."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -92,7 +197,49 @@
     "text": "Vote for the gorilla and put him at the top",
     "enumeration": "4"
    },
-   "solution": "APEX"
+   "solution": "APEX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the top",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "put him at",
+       "at": 25,
+       "note": "putting him somewhere fixes the position of one part beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the gorilla",
+       "at": 9,
+       "gives": "APE",
+       "note": "a gorilla is a great ape"
+      },
+      {
+       "words": "Vote",
+       "at": 0,
+       "gives": "X",
+       "note": "a voter marks a ballot paper with a cross, written X"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Elect the gorilla and make the beast the leader.",
+     "walkthrough": "'put him at' also works with 'the top': in a down answer the animal stands above the voter's cross.",
+     "definitionFit": "The highest point of anything, such as a triangle or a career, is its apex."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Vote"
+    }
+   }
   },
   {
    "number": 4,
@@ -106,7 +253,32 @@
     "text": ", whose bright eyes Rain influence, and judge the prize Of wit or arms (Milton)",
     "enumeration": "6"
    },
-   "solution": "LADIES"
+   "solution": "LADIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "whose bright eyes Rain influence, and judge the prize Of wit or arms (Milton)",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "whose bright eyes Rain influence, and judge the prize Of wit or arms (Milton)",
+       "at": 2,
+       "note": "a quotation from Milton's poem L'Allegro with the word before the comma left out; supply the people with the bright eyes"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A missing-word quotation from L'Allegro, describing the women who watch a tournament and award its prizes.",
+     "definitionFit": "Milton's line in L'Allegro runs 'With store of ladies, whose bright eyes', the women judging knights at a tournament."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -120,7 +292,33 @@
     "text": "It came between the lady and reynard",
     "enumeration": "4"
    },
-   "solution": "INTO"
+   "solution": "INTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It came between the lady and reynard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It came between the lady and reynard",
+       "at": 0,
+       "note": "Reynard is the traditional name for a fox; think of a David Garnett novel whose title has a lady at one end and that animal at the other"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'It' is the middle word of a book title: David Garnett's 1922 novel about a wife who changes into an animal.",
+     "definitionFit": "David Garnett's novel is called Lady into Fox, so this is the word standing in the middle of the title."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "between"
+    }
+   }
   },
   {
    "number": 6,
@@ -134,7 +332,36 @@
     "text": "A bare area most would be glad to have in the coal cellar",
     "enumeration": "7"
    },
-   "solution": "TONSURE"
+   "solution": "TONSURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bare area",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "TON SURE",
+     "parts": [
+      {
+       "words": "most would be glad to have in the coal cellar",
+       "at": 12,
+       "note": "a householder wants a guaranteed large weight of fuel; put the weight first, then a word for guaranteed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Householders wish for some empty space down where the fuel is kept.",
+     "walkthrough": "Coal was rationed in Britain in 1949, so a guaranteed TON, a ton SURE, was something to be glad of.",
+     "definitionFit": "The shaved patch on a monk's head is a tonsure, an area left without hair."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bare"
+    }
+   }
   },
   {
    "number": 7,
@@ -154,7 +381,33 @@
      }
     ]
    },
-   "solution": "SHOOTINGSTAR"
+   "solution": "SHOOTINGSTAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A fine marksman, no doubt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A fine marksman, no doubt",
+       "at": 0,
+       "note": "a leading performer with a gun, described by a phrase that normally belongs in the night sky"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase normally means a meteor; here it is read as a celebrity of the rifle range.",
+     "definitionFit": "A top performer with a gun could be called a shooting star, though the phrase really means a meteor."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 8,
@@ -168,7 +421,34 @@
     "text": "Not necessarily people with ginger hair",
     "enumeration": "8"
    },
-   "solution": "HOTHEADS"
+   "solution": "HOTHEADS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not necessarily people with ginger hair",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not necessarily people with ginger hair",
+       "at": 0,
+       "note": "red hair suggests something burning on top, but the phrase really describes rash people of any colouring"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue plays on the old belief that red hair goes with a fiery temper.",
+     "definitionFit": "Rash, quick-tempered people are hotheads; the fiery colour of red hair is only a stereotype."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ginger"
+    }
+   }
   },
   {
    "number": 9,
@@ -182,7 +462,48 @@
     "text": "Rations of coal provide colour in the ship",
     "enumeration": "6"
    },
-   "solution": "STINTS"
+   "solution": "STINTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rations of coal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 31,
+       "note": "one thing in another is placed between its letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the ship",
+       "at": 34,
+       "gives": "SS",
+       "note": "SS, for steamship, stands in front of ships' names"
+      },
+      {
+       "words": "colour",
+       "at": 24,
+       "gives": "TINT",
+       "note": "a tint is a shade of colour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Allotted fuel brightens up a vessel.",
+     "walkthrough": "'in' puts TINT between the two letters of SS. 'provide' only links the two halves.",
+     "definitionFit": "Stints are fixed allowances, and in mining a stint is a set amount of coal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "colour"
+    }
+   }
   },
   {
    "number": 10,
@@ -202,7 +523,34 @@
      }
     ]
    },
-   "solution": "SAINTBERNARD"
+   "solution": "SAINTBERNARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A large and sometimes spirited dog",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A large and sometimes spirited dog",
+       "at": 0,
+       "note": "spirited suggests lively, but think of brandy: an Alpine rescue animal pictured with a keg at its neck"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'spirited' is the trick: it means supplied with spirits, from the brandy keg of legend.",
+     "definitionFit": "The huge Alpine rescue breed is popularly shown carrying a little barrel of brandy, which makes it 'spirited'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spirited"
+    }
+   }
   },
   {
    "number": 11,
@@ -216,7 +564,34 @@
     "text": "Tom seems to have been a taking sort of fellow",
     "enumeration": "5"
    },
-   "solution": "PINCH"
+   "solution": "PINCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tom seems to have been a taking sort of fellow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tom seems to have been a taking sort of fellow",
+       "at": 0,
+       "note": "a Tom in Dickens's Martin Chuzzlewit has a surname that is also a slang verb for stealing"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'taking' seems to mean charming, but it means stealing, the everyday sense of the Dickens character's surname.",
+     "definitionFit": "Tom Pinch is in Dickens's Martin Chuzzlewit, and to pinch something is to steal it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "taking"
+    }
+   }
   },
   {
    "number": 12,
@@ -230,7 +605,53 @@
     "text": "Do get back about six",
     "enumeration": "4"
    },
-   "solution": "OVID"
+   "solution": "OVID",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 12,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "get back",
+         "at": 3,
+         "note": "getting back is returning, so letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Do",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "six",
+       "at": 18,
+       "gives": "VI",
+       "note": "VI is six in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urged to be home by six o'clock.",
+     "walkthrough": "No word defines the Roman poet. 'get back' turns DO into OD, which goes 'about' VI."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 13,
@@ -244,7 +665,28 @@
     "text": "Happy puss",
     "enumeration": "5"
    },
-   "solution": "FELIX"
+   "solution": "FELIX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Happy",
+      "at": 0,
+      "meaning": "think of the Latin adjective for happy or lucky, also a man's name"
+     },
+     {
+      "text": "puss",
+      "at": 6,
+      "meaning": "a famous cat of silent film cartoons"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Happy' needs translating into Latin; 'puss' is the cartoon cat of the 1920s.",
+     "definitionFit": "Latin felix means happy or fortunate, and Felix the Cat was a silent-film cartoon star."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -258,7 +700,39 @@
     "text": "He'll be found among the ammunition",
     "enumeration": "4"
    },
-   "solution": "MUNI"
+   "solution": "MUNI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He'll",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "be found among",
+       "at": 6,
+       "note": "something to be found among other things lies inside a longer run of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the ammunition",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some man will turn up in the arms store.",
+     "walkthrough": "'He' is all the definition there is: Paul Muni, the American film actor famous for Scarface. 'be found among' shows he sits inside 'ammunition'.",
+     "definitionFit": "Paul Muni was a Hollywood actor, an Oscar winner of the 1930s, so 'he' points to him."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -272,7 +746,34 @@
     "text": "Keynote of fitness",
     "enumeration": "5"
    },
-   "solution": "TONIC"
+   "solution": "TONIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Keynote of fitness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Keynote of fitness",
+       "at": 0,
+       "note": "one word for both the first note of a musical scale and a medicine taken to build up health"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Keynote' is meant musically, while 'of fitness' points to the pick-me-up.",
+     "definitionFit": "In music the keynote is the tonic, and a tonic is also a drink that restores fitness."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Keynote"
+    }
+   }
   },
   {
    "number": 16,
@@ -286,7 +787,29 @@
     "text": "Divided flavouring",
     "enumeration": "5"
    },
-   "solution": "CLOVE"
+   "solution": "CLOVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Divided",
+      "at": 0,
+      "meaning": "split apart, an old past tense as used of wood under an axe"
+     },
+     {
+      "text": "flavouring",
+      "at": 8,
+      "meaning": "a spice: a dried flower bud put in apple pies"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Divided' looks like an adjective, but it is a past tense.",
+     "definitionFit": "Clove is a past tense of cleave, to split, and a clove is a spice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Divided"
+    }
+   }
   },
   {
    "number": 17,
@@ -300,7 +823,41 @@
     "text": "It turns to pink",
     "enumeration": "6"
    },
-   "solution": "INKPOT"
+   "solution": "INKPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "turns",
+       "at": 3,
+       "note": "something that turns changes its form, so letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to pink",
+       "at": 9,
+       "note": "the letters as printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is changing to a rosy colour.",
+     "walkthrough": "'to' looks like a joining word but is part of the fodder: 'turns' rearranges TO PINK. Only 'It' is left to stand for the object.",
+     "definitionFit": "'It' merely points at a thing, here the little vessel that holds writing fluid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
+   }
   },
   {
    "number": 18,
@@ -314,7 +871,29 @@
     "text": "Gather for prayer",
     "enumeration": "7"
    },
-   "solution": "COLLECT"
+   "solution": "COLLECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gather",
+      "at": 0,
+      "meaning": "bring things together in one place"
+     },
+     {
+      "text": "prayer",
+      "at": 11,
+      "meaning": "a short set piece said in church, stressed on its first syllable"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two senses are stressed differently: the verb on its second syllable, the church noun on its first.",
+     "definitionFit": "To collect is to gather, and a collect is a short prayer in the Anglican service."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Gather"
+    }
+   }
   },
   {
    "number": 19,
@@ -328,7 +907,34 @@
     "text": "Twenty old characters in this group",
     "enumeration": "5"
    },
-   "solution": "OGHAM"
+   "solution": "OGHAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Twenty old characters in this group",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Twenty old characters in this group",
+       "at": 0,
+       "note": "the characters are not elderly eccentrics but letters, in an ancient Irish alphabet cut in stone"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'characters' means letters and the 'group' is an alphabet.",
+     "definitionFit": "The early Irish alphabet, carved as strokes along a stone's edge, has twenty basic letters."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "characters"
+    }
+   }
   },
   {
    "number": 20,
@@ -342,7 +948,32 @@
     "text": "Henry Ryecroft",
     "enumeration": "7"
    },
-   "solution": "GISSING"
+   "solution": "GISSING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Henry Ryecroft",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Henry Ryecroft",
+       "at": 0,
+       "note": "a fictional writer whose Private Papers were published in 1903; name the novelist who really wrote them"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A literary reference: the character was close to a self-portrait, so he stands for his author.",
+     "definitionFit": "George Gissing wrote The Private Papers of Henry Ryecroft, a thinly veiled autobiography."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -356,7 +987,54 @@
     "text": "Part of the leg and a broken one",
     "enumeration": "7"
    },
-   "solution": "SHINGLE"
+   "solution": "SHINGLE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 16,
+       "note": "and joins one part to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Part of the leg",
+       "at": 0,
+       "gives": "SHIN",
+       "note": "the shin is the front of the leg below the knee"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "a broken",
+         "at": 20,
+         "note": "a broken thing is in pieces, so letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one",
+         "at": 29,
+         "gives": "LEG",
+         "note": "one repeats the noun just mentioned, a leg"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doctor lists limb injuries.",
+     "walkthrough": "No word defines the answer. 'one' stands for 'leg' again, and 'a broken' makes GLE from LEG."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "broken"
+    }
+   }
   },
   {
    "number": 22,
@@ -370,7 +1048,38 @@
     "text": "Disliking a bit of rhyme ?",
     "enumeration": "6"
    },
-   "solution": "AVERSE"
+   "solution": "AVERSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disliking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 10,
+       "note": "taken as written"
+      },
+      {
+       "words": "bit of rhyme",
+       "at": 12,
+       "gives": "VERSE",
+       "note": "a verse is a section of a poem"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone does not care for a little poetry.",
+     "definitionFit": "Someone who is averse to a thing has a dislike of it or is opposed to it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -384,7 +1093,34 @@
     "text": "Not quite that for which there was much thanks",
     "enumeration": "7"
    },
-   "solution": "RELIEVO"
+   "solution": "RELIEVO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not quite that for which there was much thanks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not quite that for which there was much thanks",
+       "at": 0,
+       "note": "a sentry in Hamlet says 'much thanks' for something; take its Italian cousin, used of sculpture"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "At the start of Hamlet, Francisco says 'For this relief much thanks'. 'Not quite' that gives the sculptor's Italian form of the word.",
+     "definitionFit": "The Italian-derived term for raised carving is nearly 'relief', for which Francisco gives much thanks in Hamlet."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "thanks"
+    }
+   }
   },
   {
    "number": 24,
@@ -398,7 +1134,32 @@
     "text": "Inexperienced",
     "enumeration": "6"
    },
-   "solution": "CALLOW"
+   "solution": "CALLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inexperienced",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Inexperienced",
+       "at": 0,
+       "note": "a plain synonym with no wordplay: young and green, as of a youth"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A bare definition, as old Times puzzles sometimes gave; the crossing letters do the rest.",
+     "definitionFit": "A callow youth is immature and has seen little of life; the word once meant unfledged."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -412,7 +1173,29 @@
     "text": "Smart introduction to triangular science",
     "enumeration": "4"
    },
-   "solution": "TRIG"
+   "solution": "TRIG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Smart",
+      "at": 0,
+      "meaning": "neat and tidy in dress, in an old-fashioned word"
+     },
+     {
+      "text": "introduction to triangular science",
+      "at": 6,
+      "meaning": "the short name, from its opening letters, of the mathematics of triangles"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Smart' is about dress, not brains; the second half is the school short form of trigonometry.",
+     "definitionFit": "An old word for neat or smart is trig, also the opening and nickname of trigonometry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Smart"
+    }
+   }
   },
   {
    "number": 26,
@@ -426,7 +1209,43 @@
     "text": "A very modern device fitted with reversing gear",
     "enumeration": "5"
    },
-   "solution": "RADAR"
+   "solution": "RADAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A very modern device",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "fitted with reversing gear",
+       "at": 21,
+       "note": "a thing with reversing gear can run in either direction, so it reads the same both ways"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A very modern device",
+       "at": 0,
+       "gives": "RADAR",
+       "note": "these definition words give the whole answer, and the answer is itself the palindrome: it reads the same from either end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some up-to-date machine is able to go backwards.",
+     "walkthrough": "The device was 'very modern' in 1949, when it was fresh from the war.",
+     "definitionFit": "Radio detection equipment was developed in the 1930s and 1940s, so in 1949 it was the latest thing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "gear"
+    }
+   }
   },
   {
    "number": 27,
@@ -439,6 +1258,42 @@
    "clue": {
     "text": "A' hundred and fifty in Shropshire but not English",
     "enumeration": "4"
+   },
+   "solution": "CLUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Shropshire but not English",
+      "at": 21,
+      "note": "the words point to a place there, with a name that comes from Welsh"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "hundred and fifty",
+       "at": 3,
+       "gives": "CL",
+       "note": "CL is 150 in Roman numerals"
+      },
+      {
+       "words": "A'",
+       "at": 0,
+       "gives": "UN",
+       "note": "a in French is un"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crowd of foreigners is living in an English county.",
+     "walkthrough": "Shropshire is an English county on the Welsh border. 'but not English' also warns that 'A' is to be put into French.",
+     "definitionFit": "Clun is a small Shropshire town named in Housman's verse; its name is Celtic, not English."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "English"
+    }
    }
   },
   {
@@ -453,11 +1308,46 @@
     "text": "Make it hot for P.C. Tailor",
     "enumeration": "8"
    },
-   "solution": "TRAP",
+   "solution": "TROP",
    "group": [
     "28-down",
     "29-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hot",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Make it",
+       "at": 0,
+       "note": "make it tells you to build something new out of the letters supplied"
+      }
+     ],
+     "parts": [
+      {
+       "words": "P.C. Tailor",
+       "at": 16,
+       "gives": "PCTAILOR",
+       "note": "the letters as printed, full stops ignored"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants to give a policeman named Tailor a rough time.",
+     "walkthrough": "'Make it' is the instruction to rearrange P.C. TAILOR; a P.C. is a British police constable. The answer runs on into 29 down.",
+     "definitionFit": "Tropical weather is the great heat found near the equator."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hot"
+    }
+   }
   },
   {
    "number": 29,
@@ -471,7 +1361,8 @@
     "text": "England, Tuesday, May 24. 1949.",
     "enumeration": "4",
     "countFrom": "grid"
-   }
+   },
+   "solution": "ICAL"
   },
   {
    "number": 30,
@@ -485,7 +1376,32 @@
     "text": "Enterprises of great pith and moment With this their currents turn awry\" (Hamlet)",
     "enumeration": "6"
    },
-   "solution": "REGARD"
+   "solution": "REGARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Enterprises of great pith and moment With this their currents turn awry\" (Hamlet)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Enterprises of great pith and moment With this their currents turn awry\" (Hamlet)",
+       "at": 0,
+       "note": "a quotation from Hamlet's 'To be, or not to be' with one word left out after 'this'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A missing-word quotation: supply the noun that follows 'this' in Hamlet's most famous speech.",
+     "definitionFit": "Hamlet's speech says 'With this regard their currents turn awry', the noun meaning consideration."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 31,
@@ -505,7 +1421,34 @@
      }
     ]
    },
-   "solution": "ALLCLEAR"
+   "solution": "ALLCLEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No thick soup ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No thick soup ?",
+       "at": 0,
+       "note": "if a menu has nothing thick, every soup on it is like consomme; the phrase is also a wartime siren's message"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Menus offered soup 'thick or clear'. The phrase is really the signal that an air raid is over.",
+     "definitionFit": "If no soup is thick, they are all clear; the phrase normally signals that danger has passed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "thick"
+    }
+   }
   },
   {
    "number": 32,
@@ -525,7 +1468,35 @@
      }
     ]
    },
-   "solution": "WEEPINGWILLOW"
+   "solution": "WEEPINGWILLOW",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Lachrymose",
+       "at": 0,
+       "gives": "WEEPING",
+       "note": "lachrymose means tearful, weeping"
+      },
+      {
+       "words": "bat",
+       "at": 11,
+       "gives": "WILLOW",
+       "note": "cricket bats are made of willow, so the wood's name stands for the bat"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "No word defines the tree. 'bat' looks like the flying animal but is the one used in cricket."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "bat"
+    }
+   }
   }
  ]
 }
