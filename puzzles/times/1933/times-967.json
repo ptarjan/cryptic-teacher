@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-17",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed; printed-crossing fills: 14-down",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "8-down": "STEPSISTER",
    "16-across": "KNIFEEDGES",
@@ -37,7 +37,7 @@
    "1-down": "WEAR",
    "2-down": "LEMONSOLE",
    "3-down": "HIDDEN",
-   "4-down": "BOLL",
+   "4-down": "ROLL",
    "5-across": "SERAPHS",
    "5-down": "SHOPLIFTER",
    "6-down": "RETINUES",
@@ -48,8 +48,23 @@
    "12-across": "FLANNELS",
    "25-down": "OVER",
    "26-down": "ASIA"
+  },
+  "looked": {
+   "13-down": {
+    "answer": "WHITEHORSE",
+    "sure": 95,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "HOOK",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,6 +78,11 @@
     "text": "This rascal's name is no guide to his nationality, speak.",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "WELSHER",
+   "annotationWithheld": {
+    "why": "Clue as held: \"This rascal's name is no guide to his nationality, speak.\" The stray word 'speak' looks run in from 5 across, and no print is held to show the true ending.",
+    "clue": "This rascal's name is no guide to his nationality, speak."
    }
   },
   {
@@ -76,7 +96,29 @@
    "clue": {
     "text": "River clothes."
    },
-   "solution": "WEAR"
+   "solution": "WEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "River",
+      "at": 0,
+      "meaning": "the one that flows through Durham and Sunderland in north-east England"
+     },
+     {
+      "text": "clothes",
+      "at": 6,
+      "meaning": "a noun for garments, as in a shop's menswear department"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The river flows through Durham and Sunderland in north-east England.",
+     "definitionFit": "The Wear is a river in north-east England, and as a noun the same word means garments."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clothes"
+    }
+   }
   },
   {
    "number": 2,
@@ -96,7 +138,11 @@
      }
     ]
    },
-   "solution": "LEMONSOLE"
+   "solution": "LEMONSOLE",
+   "annotationWithheld": {
+    "why": "Clue as held: \"Fruit fish (two verbally precedes words). autumn.\" The stray words 'verbally precedes' and 'autumn' have run in from 7 down.",
+    "clue": "Fruit fish (two verbally precedes words). autumn."
+   }
   },
   {
    "number": 3,
@@ -111,7 +157,31 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "HIDDEN"
+   "solution": "HIDDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Secret",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Secret",
+       "at": 0,
+       "note": "a plain definition: kept out of sight"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both adjectives describe something concealed from view, like a passage behind a bookcase."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -126,7 +196,34 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "BOLL"
+   "solution": "ROLL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unstable bread",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Unstable bread",
+       "at": 0,
+       "note": "a small loaf whose name is also what a ship does in a heavy sea"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The bread's name is also a verb for swaying or tumbling over, which is why it is 'unstable'.",
+     "definitionFit": "A small round loaf shares its name with the swaying of a ship, hence unsteady."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Unstable"
+    }
+   }
   },
   {
    "number": 5,
@@ -141,7 +238,34 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "SERAPHS"
+   "solution": "SERAPHS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "High spirits, so to speak",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "High spirits, so to speak",
+       "at": 0,
+       "note": "not cheerfulness: spirits in the sense of heavenly beings, and high because of where they live"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'High spirits' reads as a jolly mood; take 'spirits' as angels and 'high' as their rank and their home in heaven.",
+     "definitionFit": "In Christian tradition these are the topmost order of angels, so they are spirits on high."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spirits"
+    }
+   }
   },
   {
    "number": 5,
@@ -156,7 +280,35 @@
     "enumeration": "10",
     "countFrom": "grid"
    },
-   "solution": "SHOPLIFTER"
+   "solution": "SHOPLIFTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Despite his name, he might use the stairs when he bolts with his booty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Despite his name, he might use the stairs when he bolts with his booty",
+       "at": 0,
+       "note": "part of this thief's name suggests the British word for an elevator"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fleeing thief runs down the stairs with the loot.",
+     "walkthrough": "A 'lift' is the British word for an elevator, so someone with it in their name might be expected not to take the stairs.",
+     "definitionFit": "This thief steals goods from stores, and the name happens to contain a British elevator."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stairs"
+    }
+   }
   },
   {
    "number": 6,
@@ -171,7 +323,11 @@
     "enumeration": "8",
     "countFrom": "grid"
    },
-   "solution": "RETINUES"
+   "solution": "RETINUES",
+   "annotationWithheld": {
+    "why": "Clue as held: \"Only afford the wealthy\". Words are missing or out of order (perhaps 'Only the wealthy can afford them'), and as held it does not define RETINUES.",
+    "clue": "Only afford the wealthy"
+   }
   },
   {
    "number": 7,
@@ -186,7 +342,31 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "PRIDE"
+   "solution": "PRIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sin",
+      "at": 0,
+      "meaning": "one of the seven deadly ones"
+     },
+     {
+      "text": "which proverbially precedes autumn",
+      "at": 4,
+      "meaning": "autumn is fall in America, and a proverb says what goes before a fall"
+     }
+    ],
+    "explanation": {
+     "surface": "Some wrongdoing traditionally comes just before the leaves drop.",
+     "walkthrough": "'autumn' stands for its American name, 'fall', from the proverb 'pride goes before a fall'.",
+     "definitionFit": "It is one of the seven deadly sins, and the proverb says it goes before a fall, the American autumn."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "autumn"
+    }
+   }
   },
   {
    "number": 8,
@@ -201,7 +381,33 @@
     "enumeration": "10",
     "countFrom": "grid"
    },
-   "solution": "STEPSISTER"
+   "solution": "STEPSISTER",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 12,
+       "note": "a printed label, short for anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Resist pets",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The label 'anag' is the whole instruction: early Times puzzles sometimes printed a bare anagram with no definition."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -216,7 +422,11 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "ARMADILLO"
+   "solution": "ARMADILLO",
+   "annotationWithheld": {
+    "why": "Clue as held: \"I'm a dollar animal.\" ARMADILLO is an anagram of I'M A DOLLAR and 'animal' defines it, but the clue has no word to signal the anagram.",
+    "clue": "I'm a dollar animal."
+   }
   },
   {
    "number": 10,
@@ -231,7 +441,34 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "THINE"
+   "solution": "THINE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "roundabout",
+       "at": 7,
+       "note": "going roundabout is taking no straight path, so the letters are turned into another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "In the",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'roundabout' looks like a noun, a merry-go-round, but it signals the anagram. Nothing in the clue defines THINE, as was common in early Times puzzles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "roundabout"
+    }
+   }
   },
   {
    "number": 11,
@@ -246,7 +483,11 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "UNDER"
+   "solution": "UNDER",
+   "annotationWithheld": {
+    "why": "Clue as held: \"Comprehension, notwithstanding, dress.\" UNDERSTANDING not with STANDING gives UNDER, but 'dress' does not define UNDER (it seems to want UNDERDRESS), so the clue has a word with no job.",
+    "clue": "Comprehension, notwithstanding, dress."
+   }
   },
   {
    "number": 12,
@@ -261,7 +502,35 @@
     "enumeration": "8",
     "countFrom": "grid"
    },
-   "solution": "FLANNELS"
+   "solution": "FLANNELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One sort of court dress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One sort of court dress",
+       "at": 0,
+       "note": "the court is the kind with a net across it, so the dress is what a player there once wore"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is describing the formal clothes worn before a monarch.",
+     "walkthrough": "'court' suggests royalty or judges; it is a tennis court, where men of the 1930s played in white trousers.",
+     "definitionFit": "White woollen trousers were the usual outfit for men on a tennis court in the 1930s."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "court"
+    }
+   }
   },
   {
    "number": 13,
@@ -280,6 +549,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WHITEHORSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A stage coach might well stop at this inn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A stage coach might well stop at this inn",
+       "at": 0,
+       "note": "a common inn name that suits the animals pulling the coach, and one known on the theatre stage too"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A horse-drawn coach pulls up at a roadside tavern.",
+     "walkthrough": "The White Horse is a common British pub name. 'stage' also hints at the theatre: White Horse Inn was a hit London musical of 1931.",
+     "definitionFit": "It is a traditional sign for British coaching taverns, and a 1931 musical was set at one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stage"
+    }
    }
   },
   {
@@ -300,7 +598,11 @@
      }
     ]
    },
-   "solution": "INKSTAINED"
+   "solution": "INKSTAINED",
+   "annotationWithheld": {
+    "why": "Clue as held: \"Ida's in Kent\". INK-STAINED is an anagram of IDA'S IN KENT, but the clue has no indicator and no definition; a printed '(anag.)' seems to have been lost.",
+    "clue": "Ida's in Kent"
+   }
   },
   {
    "number": 15,
@@ -314,6 +616,35 @@
     "text": "It is designed to catch the eye.",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "HOOK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is designed to catch the eye",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is designed to catch the eye",
+       "at": 0,
+       "note": "the eye is a small metal loop sewn on clothing, and catching it is meant literally"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something showy has been made to attract attention.",
+     "walkthrough": "'catch the eye' suggests something striking to look at; the eye is the loop in a dress fastening.",
+     "definitionFit": "In a hook-and-eye fastening on a garment, the bent wire half grips the loop half."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "eye"
+    }
    }
   },
   {
@@ -334,7 +665,34 @@
      }
     ]
    },
-   "solution": "KNIFEEDGES"
+   "solution": "KNIFEEDGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They help to maintain the balance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They help to maintain the balance",
+       "at": 0,
+       "note": "the balance is a weighing instrument, and these are the parts its beam rests on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people are keeping things steady and fair.",
+     "walkthrough": "'balance' suggests equilibrium in general; it is a pair of scales, whose beam pivots on sharp steel wedges.",
+     "definitionFit": "The beam of a weighing scale swings on sharp steel wedges known by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "balance"
+    }
+   }
   },
   {
    "number": 17,
@@ -349,7 +707,32 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "GRADATION"
+   "solution": "GRADATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Steps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Steps",
+       "at": 0,
+       "note": "a plain definition: stages in a series, each a little beyond the last"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The definition is plural, but the answer names the whole series of steps.",
+     "definitionFit": "A series of successive stages or degrees, as of colour, moves by small steps."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -364,7 +747,41 @@
     "enumeration": "8",
     "countFrom": "grid"
    },
-   "solution": "OPERETTA"
+   "solution": "OPERETTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Play",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "the letters wanted are all to be found in what follows, though not in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a tree-top",
+       "at": 8,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Children are amusing themselves high up among the branches.",
+     "walkthrough": "'Play' looks like a verb but is a noun, a stage piece. The small word 'in' is the only signal that A TREE-TOP is rearranged.",
+     "definitionFit": "A light musical drama is a kind of stage work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Play"
+    }
+   }
   },
   {
    "number": 19,
@@ -379,7 +796,31 @@
     "enumeration": "10",
     "countFrom": "grid"
    },
-   "solution": "TRESPASSES"
+   "solution": "TRESPASSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Offences",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Offences",
+       "at": 0,
+       "note": "a plain definition: wrongs or sins, in the language of the Lord's Prayer"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both words mean sins or wrongs done; the Lord's Prayer asks forgiveness for them."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -394,7 +835,35 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "CAFE"
+   "solution": "CAFE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "A change of",
+       "at": 0,
+       "note": "a change of something is a new version of it, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "face",
+       "at": 12,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has put on a different expression.",
+     "walkthrough": "The clue is all wordplay: nothing in it defines CAFE, as was common in early Times puzzles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "face"
+    }
+   }
   },
   {
    "number": 21,
@@ -409,7 +878,43 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "HAMLET"
+   "solution": "HAMLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "by Shakespeare",
+      "at": 15,
+      "note": "a description of a work from that author's pen"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bacon",
+       "at": 0,
+       "gives": "HAM",
+       "note": "bacon and ham are both cured pork"
+      },
+      {
+       "words": "hindered",
+       "at": 6,
+       "gives": "LET",
+       "note": "let is an old verb meaning hinder, and 'without let or hindrance' keeps it alive"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Francis Bacon is thwarted by the rival playwright whose works some credit to Bacon.",
+     "walkthrough": "'Bacon' looks like Francis Bacon, whom some credit with Shakespeare's plays; it is only meat.",
+     "definitionFit": "The tragedy of the Danish prince is a famous example of the playwright's work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bacon"
+    }
+   }
   },
   {
    "number": 22,
@@ -420,11 +925,39 @@
    },
    "length": 8,
    "clue": {
-    "text": "Might describe an air route. 24",
+    "text": "Might describe an air route.",
     "enumeration": "8",
     "countFrom": "grid"
    },
-   "solution": "HIGHROAD"
+   "solution": "HIGHROAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Might describe an air route",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Might describe an air route",
+       "at": 0,
+       "note": "take the phrase for a main way on land literally, and it says where aircraft travel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller is explaining how a plane gets from one place to another.",
+     "walkthrough": "A HIGH ROAD is an ordinary main road on the ground; taken literally it is a way through the sky.",
+     "definitionFit": "Taken literally, a route far above the ground is the one aeroplanes follow."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "air"
+    }
+   }
   },
   {
    "number": 23,
@@ -439,7 +972,35 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "GRAPE"
+   "solution": "GRAPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This fruit is much larger than this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This fruit is much larger than this",
+       "at": 0,
+       "note": "put the same word for both: followed by 'fruit' it names a big citrus, alone it names a small berry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone compares two pieces of fruit of very different sizes.",
+     "walkthrough": "The first 'This' goes with 'fruit' to make one word: a grapefruit is much larger than a grape.",
+     "definitionFit": "Add 'fruit' to the small vine berry and you name a far bigger citrus."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "This"
+    }
+   }
   },
   {
    "number": 24,
@@ -454,7 +1015,43 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "MADAM"
+   "solution": "MADAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "her",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "Retrospection doesn't affect",
+       "at": 0,
+       "note": "retrospection is looking back, and being unaffected by it means reading the same in both directions"
+      }
+     ],
+     "parts": [
+      {
+       "words": "her",
+       "at": 29,
+       "gives": "MADAM",
+       "note": "these definition words give the whole answer, and the answer is itself the palindrome: it reads the same from either end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman is untroubled by memories of her past.",
+     "walkthrough": "'Retrospection doesn't affect' says the word is a palindrome; MADAM is one that fits a female.",
+     "definitionFit": "A woman may be politely addressed this way, so the pronoun points to a lady."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Retrospection"
+    }
+   }
   },
   {
    "number": 25,
@@ -469,7 +1066,35 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "OVER"
+   "solution": "OVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "And this is found in Hampshire",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "And this is found in Hampshire",
+       "at": 0,
+       "note": "join 'And' to the missing word, and the result is a town in that English county"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone adds another item to a list of things seen in an English county.",
+     "walkthrough": "'And' is part of a name: Andover is a town in Hampshire, a county in southern England.",
+     "definitionFit": "Put 'And' in front and you have Andover, a town in that southern English county."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "And"
+    }
+   }
   },
   {
    "number": 26,
@@ -484,7 +1109,11 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "ASIA"
+   "solution": "ASIA",
+   "annotationWithheld": {
+    "why": "Clue as held: \"Nothing if not 'con-larger than this, tinct.\" The stray words 'larger than this' have run in from 23 down and the rest ('con-tinent') is misread.",
+    "clue": "Nothing if not 'con-larger than this, tinct."
+   }
   },
   {
    "number": 27,
@@ -499,7 +1128,32 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "RIANT"
+   "solution": "RIANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gay",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gay",
+       "at": 0,
+       "note": "a plain definition in the old sense: merry, laughing"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "RIANT is a rare word borrowed from French, where it means laughing.",
+     "definitionFit": "The French-derived adjective means laughing or merry, the older sense of the clue word."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -514,7 +1168,34 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "NOVELTIES"
+   "solution": "NOVELTIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They suggest originality in the haberdasher",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They suggest originality in the haberdasher",
+       "at": 0,
+       "note": "small new fancy goods on a draper's counter, whose name also means things never seen before"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain signs show that a shopkeeper has an inventive mind.",
+     "walkthrough": "A haberdasher sells ribbons, buttons and small fancy goods; the shop's name for such goods also means new things.",
+     "definitionFit": "Small fancy wares in a draper's shop go by a word that also means new things."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "originality"
+    }
+   }
   },
   {
    "number": 29,
@@ -529,7 +1210,11 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "EMERALD"
+   "solution": "EMERALD",
+   "annotationWithheld": {
+    "why": "Clue as held: \"Mere lad\". EMERALD is an anagram of MERE LAD, but the clue has no indicator and no definition; a printed '(anag.)' seems to have been lost.",
+    "clue": "Mere lad"
+   }
   },
   {
    "number": 30,
@@ -543,7 +1228,35 @@
     "text": "It would be difficult to place a cornerstone to this building.",
     "enumeration": "7"
    },
-   "solution": "ROTUNDA"
+   "solution": "ROTUNDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It would be difficult to place a cornerstone to this building",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It would be difficult to place a cornerstone to this building",
+       "at": 0,
+       "note": "a cornerstone needs a corner, so think what shape of building has none"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Builders are struggling to lay the first stone of an awkward site.",
+     "walkthrough": "The difficulty is not the site but the shape: a circular building has no corners.",
+     "definitionFit": "A circular, domed structure has no corners in which such a stone could go."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cornerstone"
+    }
+   }
   }
  ]
 }
