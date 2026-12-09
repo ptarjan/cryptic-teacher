@@ -186,6 +186,7 @@ from clue_text import (CAPS_HEADING, COUNT_END, HEADING_ALONE, NUMBERED_HEADING,
                        uncounted_dropped)
 import clue_answer_fit
 import enumeration
+import furniture_words
 import heading_words
 import ios_columns
 import file_trove_puzzles as ftp
@@ -15931,8 +15932,12 @@ def read_puzzle(d, found, hit, solutions, ocr_first=True):
     if isinstance(puzzle, dict) and (hit or {}).get("number") is not None:
         # A list heading the page prints on a line of its own ("DOWN") and a reader joined onto a clue is cut
         # on the readers' cached words (heading_words), not the clue's: "Down Under's a gas!" stays.
-        puzzle = heading_words.mended(puzzle, heading_words.readings(
-            CROPS / "rapid", f"{d.name}_{hit['number']}", [ocr_clues.reader_key(w) for w in ocr_clues.READERS]))
+        windows = heading_words.readings(
+            CROPS / "rapid", f"{d.name}_{hit['number']}", [ocr_clues.reader_key(w) for w in ocr_clues.READERS])
+        puzzle = heading_words.mended(puzzle, windows)
+        # The page's own dateline, running head and solution-grid letters a reader ran onto a clue are cut on
+        # the same cached words (furniture_words).
+        puzzle = furniture_words.mended(puzzle, windows)
     if isinstance(verdict, dict):
         # read_page's private "_weak" (a set of lights) is read_puzzle's own: a later read_page its VLM fallbacks
         # make (VLM down, "vlm 0") hands back a verdict still holding it, which the ledger cannot write as JSON.

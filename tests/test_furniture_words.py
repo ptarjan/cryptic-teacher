@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+# furniture_words: the issue's dateline, a running head and a solution grid's letters a reader ran onto a clue are
+# cut on the readers' cached words; a clue that prints a date, "solution" or spaced letters itself keeps them.
+#
+#     python3 tests/test_furniture_words.py
+import _path  # puts tools/ on sys.path
+from pathlib import Path
+
+import furniture_words as F
+
+fails = 0
+
+
+def check(name, ok):
+    global fails
+    print(("  ok: " if ok else "  FAIL: ") + name)
+    fails += not ok
+
+
+def box(x0, y0, x1, y1, text):
+    return (x0, y0, x1, y1, text)
+
+
+# Nation 1966: the dateline stands alone under the column's last clue.
+NATION = [[box(68, 3337, 837, 3383, "2 The glory of an April day,according"), box(53, 3453, 605, 3493, "THE NATION/June 27,1966")]]
+GLORY = 'The glory of an April day, according to "Two Gentlemen from Verona. THE NATION/June 27,1966'
+check("the page's own dateline and its title are cut", F.cut(GLORY, NATION, "1966-06-27")
+      == 'The glory of an April day, according to "Two Gentlemen from Verona.')
+check("a date that is not the puzzle's is left", F.cut(GLORY, NATION, "1966-07-04") is None)
+MID = [[box(101, 3432, 882, 3481, "3 Coming to no real arrangement of"), box(95, 3523, 525, 3571, "November 17, 1956")]]
+check("a dateline between a clue's lines is cut", F.cut("Coming to no real arrangement of November 17,1956 an arrangement.", MID, "1956-11-17")
+      == "Coming to no real arrangement of an arrangement.")
+check("a month the reader slipped on is still the month", F.cut("it! Nouember 10,1956", [[box(137, 3663, 556, 3710, "Nouember 10,1956")]], "1956-11-10") == "it!")
+LINE = [[box(100, 100, 900, 140, "Stye ready to be operated on on October 1, 1975")]]
+check("a date the clue's own line holds stays", F.cut("Stye ready to be operated on on October 1, 1975", LINE, "1975-10-01") is None)
+check("no cached words, nothing cut", F.cut(GLORY, [], "1966-06-27") is None)
+check("a clue that is only the footer stands", F.cut("England, Tuesday, November 18, 1947.", [[box(0, 0, 900, 40, "E.C.4, England, Tuesday, November 18, 1947.")]], "1947-11-18") is None)
+
+# Running heads over the solution grid and the clue list.
+FT = [[box(1885, 4846, 2082, 4874, "Solution 11,292"), box(1411, 4911, 1768, 4942, "7 Wood piles round a corner")]]
+check("a solution head is cut", F.cut("A number being endlessly Solution 11,292 ambitious", FT, "2003-08-08") == "A number being endlessly ambitious")
+check("a short head is cut by a longer box", F.cut("Heady stuff preceding high Solution 11 ness", [[box(1885, 4846, 2082, 4874, "Solution 11,192")]], "2003-04-11")
+      == "Heady stuff preceding high ness")
+check("the word solution alone is no head", F.cut("The solution is near", [[box(0, 0, 90, 20, "Solution")]], "2003-04-11") is None)
+YES = [[box(913, 2160, 1154, 2178, "Yesterday'ssolution 24,902")]]
+check("a yesterday's-solution head is cut", F.cut("Aim towards something on a Yesterday's solution 24,902 church?", YES, "2011-07-16") == "Aim towards something on a church?")
+CW = [[box(2689, 4227, 2903, 4247, "CROSS-WORD No.")]]
+check("a clue-list title is cut", F.cut("This make of motor should certainly be English. CROSS-WORD No.", CW, "1935-02-17")
+      == "This make of motor should certainly be English.")
+HELD = CW + [[box(0, 0, 900, 40, "motor should certainly be English. CROSS-WORD No. 5")]]
+check("a head the clue's own line holds stays", F.cut("This make of motor should certainly be English. CROSS-WORD No.", HELD, "1935-02-17") is None)
+
+# A solution grid's letters stand a column from the clue's words, on the clue's row.
+GRID = [[box(1411, 4911, 1768, 4942, "Wood piles round a corner"), box(1875, 4921, 1894, 4940, "U"), box(1924, 4920, 1945, 4942, "L"),
+         box(2020, 4919, 2040, 4942, "C"), box(2066, 4919, 2088, 4942, "Y")]]
+check("grid letters on the clue's row are cut", F.cut("Wood piles round a corner U L C Y", GRID, "2002-01-23") == "Wood piles round a corner")
+SPACED = [[box(0, 0, 500, 30, "Hearty leader heads off the"), box(520, 0, 540, 30, "B"), box(560, 0, 580, 30, "A"),
+           box(600, 0, 620, 30, "O"), box(640, 0, 660, 30, "R")]]
+check("letters a word's space from the clue's words stay", F.cut("Hearty leader heads off the B A O R", SPACED, "1950-01-01") is None)
+ONE = [[box(0, 0, 900, 30, "A B C D F or G: play it again!")]]
+check("letters a line holds together stay", F.cut("Must be A B C D F or G: play it again!", ONE, "1950-01-01") is None)
+ELSEWHERE = [[box(375, 4824, 1045, 4856, "The snack that suited Barrie strangely enough to"), box(1526, 5315, 1545, 5332, "A"), box(1570, 5314, 1587, 5333, "T")]]
+check("letters on another row stay", F.cut("The snack that suited Barrie strangely enough to a T", ELSEWHERE, "1964-10-04") is None)
+
+# A puzzle: the cut moves the hint offsets, other clues stay, the same object comes back when nothing is cut.
+entry = {"number": 4, "direction": "down", "clue": {"text": "A number being endlessly Solution 11,292 ambitious", "enumeration": "7"},
+         "annotation": {"definitions": [{"text": "ambitious", "at": 41}]}}
+other = {"number": 5, "direction": "down", "clue": {"text": "Plain clue", "enumeration": "5"}}
+puzzle = {"date": "2003-08-08", "entries": [entry, other]}
+out = F.mended(puzzle, FT)
+check("mended cuts the clue", out["entries"][0]["clue"]["text"] == "A number being endlessly ambitious")
+check("mended moves the hint offset", out["entries"][0]["annotation"]["definitions"][0]["at"] == 25)
+check("mended leaves the other clue", out["entries"][1] is other)
+check("mended returns the puzzle when nothing is cut", F.mended({"date": "2003-08-08", "entries": [other]}, FT) is not None
+      and F.mended(puzzle, []) is puzzle)
+
+# The scan filer's read puts it to work on what it read.
+src = (Path(__file__).resolve().parent.parent / "tools" / "file_archive_org_puzzles.py").read_text(encoding="utf-8")
+start = src.index("def read_puzzle(d, found, hit, solutions, ocr_first=True):")
+check("read_puzzle cuts the furniture from the puzzle it read", "furniture_words.mended(puzzle" in src[start:start + 3000])
+raise SystemExit(1 if fails else 0)
