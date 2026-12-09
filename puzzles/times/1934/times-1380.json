@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-02",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "ACCELERATOR",
    "2-down": "CHOW",
@@ -50,8 +50,18 @@
    "28-across": "APPROPRIATE",
    "29-across": "EARS",
    "30-across": "COGNOSCENTI"
+  },
+  "looked": {
+   "16-down": {
+    "answer": "PROUD",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +75,35 @@
     "text": "It is frequently downtrodden in the interests of progress",
     "enumeration": "11"
    },
-   "solution": "ACCELERATOR"
+   "solution": "ACCELERATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is frequently downtrodden in the interests of progress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is frequently downtrodden in the interests of progress",
+       "at": 0,
+       "note": "downtrodden is literal, pressed by a foot, and progress is simply movement along the road"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some oppressed group is crushed so that society can advance.",
+     "walkthrough": "'Downtrodden' suggests oppressed people; here it is a pedal under a driver's foot, and 'progress' is the car moving forward.",
+     "definitionFit": "A driver's foot treads this pedal down to make the car go forward."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "downtrodden"
+    }
+   }
   },
   {
    "number": 2,
@@ -79,7 +117,35 @@
     "text": "This dog takes himself to be a sweet mixture",
     "enumeration": "4"
    },
-   "solution": "CHOW"
+   "solution": "CHOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This dog takes himself to be a sweet mixture",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This dog takes himself to be a sweet mixture",
+       "at": 0,
+       "note": "take the Chinese breed's name, then take it again: the doubled word is a preserve of mixed fruit and peel in syrup"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A conceited dog thinks he is a lovely blend.",
+     "walkthrough": "'Takes himself' means the dog's name is added to itself: doubled, it names a Chinese preserve of ginger and orange peel in syrup.",
+     "definitionFit": "This Chinese dog's name, said twice, is a sweet preserve of mixed fruits."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "takes"
+    }
+   }
   },
   {
    "number": 3,
@@ -93,7 +159,35 @@
     "text": "No one is taken in by it",
     "enumeration": "4"
    },
-   "solution": "EXIT"
+   "solution": "EXIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No one is taken in by it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No one is taken in by it",
+       "at": 0,
+       "note": "taken in is literal, led indoors, rather than fooled"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trick is too feeble to fool anybody.",
+     "walkthrough": "'Taken in' suggests fooled; here it means led inside, and this is the door people only leave by.",
+     "definitionFit": "People are let out through it, never admitted."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "taken"
+    }
+   }
   },
   {
    "number": 4,
@@ -107,7 +201,11 @@
     "text": "Speak, — with little weight",
     "enumeration": "7"
    },
-   "solution": "ENOUNCE"
+   "solution": "ENOUNCE",
+   "annotationWithheld": {
+    "why": "'Speak, — with little weight': ENOUNCE means speak and OUNCE is the little weight, but no clue word gives the remaining EN",
+    "clue": "Speak, — with little weight"
+   }
   },
   {
    "number": 5,
@@ -121,7 +219,39 @@
     "text": "A strange plant",
     "enumeration": "4"
    },
-   "solution": "ARUM"
+   "solution": "ARUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plant",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "strange",
+       "at": 2,
+       "gives": "RUM",
+       "note": "rum is a British informal word for odd"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has come across an unfamiliar flower.",
+     "walkthrough": "The surface joins 'strange' to 'plant'; the parse parts them. Rum is British slang for odd.",
+     "definitionFit": "Lords-and-ladies, or cuckoo pint, is a wild one of this family of plants."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "strange"
+    }
+   }
   },
   {
    "number": 6,
@@ -135,7 +265,33 @@
     "text": "Ezekiel was set down in the midst of one",
     "enumeration": "7"
    },
-   "solution": "OSSUARY"
+   "solution": "OSSUARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ezekiel was set down in the midst of one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ezekiel was set down in the midst of one",
+       "at": 0,
+       "note": "in the Bible the prophet is put down in a valley full of dry bones"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The prophet Ezekiel finds himself dropped into the middle of something.",
+     "walkthrough": "Ezekiel 37: the Lord 'set me down in the midst of the valley which was full of bones'. The answer is a place where bones are kept.",
+     "definitionFit": "Ezekiel's valley was full of dry bones, and this is a place for storing bones."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -154,6 +310,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FAINTINGFIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a mild malaise",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Exhausted",
+       "at": 0,
+       "gives": "FAINTING",
+       "note": "giving way from weakness or tiredness"
+      },
+      {
+       "words": "well",
+       "at": 14,
+       "gives": "FIT",
+       "note": "in good health"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone feels both worn out and healthy during a slight illness.",
+     "walkthrough": "'Well' contradicts 'Exhausted' on the surface; each simply supplies one of the two words.",
+     "definitionFit": "A brief swoon is a minor bout of illness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "well"
+    }
    }
   },
   {
@@ -168,7 +359,34 @@
     "text": "Declines without thanks",
     "enumeration": "11"
    },
-   "solution": "DEGENERATES"
+   "solution": "DEGENERATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Declines without thanks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Declines without thanks",
+       "at": 0,
+       "note": "declines here is gets worse, not refuses, which is why no polite 'thank you' goes with it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Without thanks' suggests a rude refusal; it warns that this is not the declining you do with a 'no, thank you' but a sinking into a worse state.",
+     "definitionFit": "To decline can be to deteriorate, to sink to a lower state."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Declines"
+    }
+   }
   },
   {
    "number": 9,
@@ -182,7 +400,35 @@
     "text": "Implicated in many a train hold-up",
     "enumeration": "4"
    },
-   "solution": "PAGE"
+   "solution": "PAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Implicated in many a train hold-up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Implicated in many a train hold-up",
+       "at": 0,
+       "note": "the train is the trailing part of a bride's dress, and holding it up is an honest job for a boy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bandit is suspected of a string of railway robberies.",
+     "walkthrough": "No railway robbery: the train is a bride's, and the one holding it up off the floor is a boy attendant.",
+     "definitionFit": "A boy attendant at a wedding carries the bride's train so that it does not drag."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "train"
+    }
+   }
   },
   {
    "number": 10,
@@ -196,7 +442,33 @@
     "text": "He addresses himself",
     "enumeration": "11"
    },
-   "solution": "SOLILOQUIST"
+   "solution": "SOLILOQUIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He addresses himself",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He addresses himself",
+       "at": 0,
+       "note": "to address is to make a speech to, so this speaker is his own audience"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Addresses' could be writing on an envelope; here it is speaking, as Hamlet does alone on stage.",
+     "definitionFit": "Someone delivering a soliloquy talks aloud with nobody else as audience."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "addresses"
+    }
+   }
   },
   {
    "number": 11,
@@ -210,7 +482,34 @@
     "text": "Daughter of a Shakespearian 9",
     "enumeration": "4"
    },
-   "solution": "ANNE"
+   "solution": "ANNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Daughter of a Shakespearian 9",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Daughter of a Shakespearian 9",
+       "at": 0,
+       "note": "the number sends you to the answer at 9 across, which is a family's surname in The Merry Wives of Windsor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl in Shakespeare is identified by her parent.",
+     "walkthrough": "Put the answer to 9 across in place of the number: it is the surname of a couple in The Merry Wives of Windsor, whose daughter several suitors want to marry.",
+     "definitionFit": "Anne Page is the young heroine courted in The Merry Wives of Windsor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "9"
+    }
+   }
   },
   {
    "number": 12,
@@ -224,7 +523,35 @@
     "text": "They bring the knuckle-bones into play",
     "enumeration": "11"
    },
-   "solution": "TAMBOURINES"
+   "solution": "TAMBOURINES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They bring the knuckle-bones into play",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They bring the knuckle-bones into play",
+       "at": 0,
+       "note": "play is making music, and the bones are the player's own, rapping on a skin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are starting the old game of knuckle-bones.",
+     "walkthrough": "Knucklebones is an old game like jacks; here the knuckles are the player's own, striking an instrument.",
+     "definitionFit": "These small jingling drums are played by striking them with the knuckles."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "play"
+    }
+   }
   },
   {
    "number": 13,
@@ -238,7 +565,33 @@
     "text": "Tip a red Pole (anag.)",
     "enumeration": "11"
    },
-   "solution": "LEPIDOPTERA"
+   "solution": "LEPIDOPTERA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 16,
+       "note": "short for anagram, the setter's plain instruction to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tip a red Pole",
+       "at": 0,
+       "note": "the eleven letters to rearrange"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "An old-style clue with no definition: 'anag.' simply labels the words. The answer is the insect order of butterflies and moths."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -252,7 +605,36 @@
     "text": "A land that declares itself heather",
     "enumeration": "7"
    },
-   "solution": "AMERICA"
+   "solution": "AMERICA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A land",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "AM ERICA",
+     "parts": [
+      {
+       "words": "that declares itself heather",
+       "at": 7,
+       "note": "a plant saying what it is would use the verb 'to be' in the first person, then heather's botanical name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A country announces that it is covered in heather.",
+     "walkthrough": "Erica is the botanical name for heath and heather; split the answer after two letters and it speaks for itself.",
+     "definitionFit": "The name is used for the United States, a country, and for the whole continent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "declares"
+    }
+   }
   },
   {
    "number": 15,
@@ -266,7 +648,29 @@
     "text": "God of Labour politics",
     "enumeration": "5"
    },
-   "solution": "AMMON"
+   "solution": "AMMON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "God",
+      "at": 0,
+      "meaning": "an Egyptian deity, also worshipped by the Greeks as a form of Zeus"
+     },
+     {
+      "text": "Labour politics",
+      "at": 7,
+      "meaning": "Charles, a Labour MP of the 1920s and 1930s and later a peer, so a name from that world"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The Egyptian god shares a name with Charles Ammon, a Labour MP when this puzzle appeared in the 1930s.",
+     "definitionFit": "Ammon is an Egyptian god, and Charles Ammon was a British Labour politician of the period."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Labour"
+    }
+   }
   },
   {
    "number": 16,
@@ -280,7 +684,34 @@
     "text": "You may draw your own conclusions from it",
     "enumeration": "7"
    },
-   "solution": "PREMISE"
+   "solution": "PREMISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You may draw your own conclusions from it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You may draw your own conclusions from it",
+       "at": 0,
+       "note": "drawing conclusions is meant in the logician's sense, reasoning from a starting statement"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The evidence is left for you to judge.",
+     "walkthrough": "The everyday phrase is taken strictly, as a logician would: the conclusion follows from a statement assumed at the start.",
+     "definitionFit": "In logic this is the starting proposition from which a deduction is made."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "conclusions"
+    }
+   }
   },
   {
    "number": 16,
@@ -295,7 +726,33 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "PROUD"
+   "solution": "PROUD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thank me no thankings, nor — me no ——",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Thank me no thankings, nor — me no ——",
+       "at": 0,
+       "note": "a line of Capulet's, scolding Juliet in Romeo and Juliet; one word fills the first gap and its plural the second"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone angrily rejects another person's polite words.",
+     "walkthrough": "A quotation to complete: Capulet rages at Juliet in Romeo and Juliet when she refuses to marry Paris. The second gap takes the same word with an S.",
+     "definitionFit": "Capulet's line runs 'Thank me no thankings, nor proud me no prouds', so the word fills the first gap."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -309,7 +766,34 @@
     "text": "There's the rub",
     "enumeration": "5"
    },
-   "solution": "EMERY"
+   "solution": "EMERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There's the rub",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There's the rub",
+       "at": 0,
+       "note": "Hamlet's phrase for a snag, taken literally as the act of rubbing a surface smooth"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Hamlet's 'ay, there's the rub' means a difficulty; here something really does rub, the grit on a nail board or polishing paper.",
+     "definitionFit": "This hard abrasive powder is used for rubbing and polishing metal."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rub"
+    }
+   }
   },
   {
    "number": 18,
@@ -323,7 +807,32 @@
     "text": "Equine refreshment",
     "enumeration": "4"
    },
-   "solution": "BAIT"
+   "solution": "BAIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Equine refreshment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Equine refreshment",
+       "at": 0,
+       "note": "food given to horses when a journey is broken, an old coaching term"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "An old sense of the word: coachmen stopped at inns to feed their horses, and both the halt and the feed went by this name.",
+     "definitionFit": "In coaching days this was a feed given to horses on the road."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -337,7 +846,33 @@
     "text": "City famed for its mausoleum",
     "enumeration": "4"
    },
-   "solution": "AGRA"
+   "solution": "AGRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "City famed for its mausoleum",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "City famed for its mausoleum",
+       "at": 0,
+       "note": "the mausoleum is the Taj Mahal, so the city is the Indian one where it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A city is known for a great tomb.",
+     "walkthrough": "A straight general-knowledge clue: the mausoleum is the Taj Mahal in northern India.",
+     "definitionFit": "The Taj Mahal, Shah Jahan's tomb for his wife, stands in this Indian city."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -351,7 +886,33 @@
     "text": "Milton's mask",
     "enumeration": "5"
    },
-   "solution": "COMUS"
+   "solution": "COMUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Milton's mask",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Milton's mask",
+       "at": 0,
+       "note": "mask is an old spelling of masque, a courtly play with music, and the poet wrote a famous one in 1634"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "No disguise for the face: 'mask' is how Milton himself spelt masque, a courtly stage entertainment.",
+     "definitionFit": "Milton's masque of 1634, performed at Ludlow Castle, is known by the name of its tempter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mask"
+    }
+   }
   },
   {
    "number": 20,
@@ -365,7 +926,35 @@
     "text": "A classical vagrant found her very entertaining",
     "enumeration": "7"
    },
-   "solution": "CALYPSO"
+   "solution": "CALYPSO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A classical vagrant found her very entertaining",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A classical vagrant found her very entertaining",
+       "at": 0,
+       "note": "the vagrant is the wandering hero Odysseus, and entertaining means playing host, which she did for seven years"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tramp in ancient times was amused by a woman.",
+     "walkthrough": "The 'vagrant' is Odysseus on his ten years of wandering, and 'entertaining' is being a hostess: the nymph kept him on her island for seven years.",
+     "definitionFit": "In the Odyssey this nymph keeps the wandering Odysseus as her guest on an island."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "entertaining"
+    }
+   }
   },
   {
    "number": 21,
@@ -379,7 +968,11 @@
     "text": "Praises god",
     "enumeration": "7"
    },
-   "solution": "SERAPIS"
+   "solution": "SERAPIS",
+   "annotationWithheld": {
+    "why": "'Praises god': SERAPIS is an anagram of PRAISES defined by 'god', but the clue prints no anagram indicator",
+    "clue": "Praises god"
+   }
   },
   {
    "number": 22,
@@ -393,7 +986,32 @@
     "text": "Visionary",
     "enumeration": "7"
    },
-   "solution": "UTOPIAN"
+   "solution": "UTOPIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Visionary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Visionary",
+       "at": 0,
+       "note": "dreaming of a perfect but impractical society, as in Thomas More's book"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition: the word comes from Thomas More's imaginary ideal island.",
+     "definitionFit": "Both describe an idealistic dreamer, or a scheme too perfect to be practical."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -407,7 +1025,11 @@
     "text": "It's deep, notwithstanding",
     "enumeration": "7"
    },
-   "solution": "DESPITE"
+   "solution": "DESPITE",
+   "annotationWithheld": {
+    "why": "'It's deep, notwithstanding': DESPITE is an anagram of IT'S DEEP defined by 'notwithstanding', but the clue prints no anagram indicator",
+    "clue": "It's deep, notwithstanding"
+   }
   },
   {
    "number": 24,
@@ -421,7 +1043,32 @@
     "text": "Jot",
     "enumeration": "4"
    },
-   "solution": "IOTA"
+   "solution": "IOTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Jot",
+       "at": 0,
+       "note": "a tiny amount, as in 'not one jot'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition: both words come from the name of the smallest Greek letter.",
+     "definitionFit": "Each is a tiny amount, and the English word derives from the Greek letter's name."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -435,7 +1082,11 @@
     "text": "Found in a bar",
     "enumeration": "4"
    },
-   "solution": "BRAN"
+   "solution": "BRAN",
+   "annotationWithheld": {
+    "why": "'Found in a bar': nothing in the clue as held gives BRAN; the print may have read 'barn', an anagram of the answer, but no scan shows it and there is no indicator",
+    "clue": "Found in a bar"
+   }
   },
   {
    "number": 26,
@@ -449,7 +1100,30 @@
     "text": "Suitable stake for nap",
     "enumeration": "4"
    },
-   "solution": "PILE"
+   "solution": "PILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suitable stake",
+      "at": 0,
+      "meaning": "a stout post driven into the ground to support a building"
+     },
+     {
+      "text": "nap",
+      "at": 19,
+      "meaning": "the soft raised surface of velvet or carpet"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone advises how much to bet on a game of cards.",
+     "walkthrough": "Nap is a card game, so 'stake' looks like a bet; the stake is a post driven into the ground and the nap is on velvet.",
+     "definitionFit": "It is a heavy stake sunk as a foundation, and also the raised surface of cloth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nap"
+    }
+   }
   },
   {
    "number": 27,
@@ -463,7 +1137,34 @@
     "text": "Standing order",
     "enumeration": "4"
    },
-   "solution": "STET"
+   "solution": "STET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Standing order",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Standing order",
+       "at": 0,
+       "note": "an order to a printer that something should stand after all"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Not a bank instruction or a parliamentary rule: it is a proof-reader's order, Latin for 'let it stand'.",
+     "definitionFit": "Proof-readers write this Latin command to order that deleted text be left standing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Standing"
+    }
+   }
   },
   {
    "number": 28,
@@ -477,7 +1178,29 @@
     "text": "Suitable pinch",
     "enumeration": "11"
    },
-   "solution": "APPROPRIATE"
+   "solution": "APPROPRIATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suitable",
+      "at": 0,
+      "meaning": "fitting or proper for the occasion, an adjective"
+     },
+     {
+      "text": "pinch",
+      "at": 9,
+      "meaning": "to steal or take for oneself, a verb"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Pinch' looks like a small nip or a dash of salt; it is British slang for steal. The adjective and the verb are spelt alike but pronounced differently.",
+     "definitionFit": "The adjective means fitting or proper; the verb means to take something that is not yours."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pinch"
+    }
+   }
   },
   {
    "number": 29,
@@ -491,7 +1214,35 @@
     "text": "Borrowed in Shakespearian oratory",
     "enumeration": "4"
    },
-   "solution": "EARS"
+   "solution": "EARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Borrowed in Shakespearian oratory",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Borrowed in Shakespearian oratory",
+       "at": 0,
+       "note": "the oratory is Mark Antony's speech over Caesar's body, in which he asks the crowd to lend him something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speech in Shakespeare is taken from somebody else's work.",
+     "walkthrough": "'Borrowed' suggests plagiarism; it answers Mark Antony's request in Julius Caesar, 'Friends, Romans, countrymen, lend me...'",
+     "definitionFit": "Mark Antony asks the Roman crowd to lend him these, meaning to listen."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Borrowed"
+    }
+   }
   },
   {
    "number": 30,
@@ -505,7 +1256,33 @@
     "text": "Surely they ought to know?",
     "enumeration": "11"
    },
-   "solution": "COGNOSCENTI"
+   "solution": "COGNOSCENTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Surely they ought to know?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Surely they ought to know?",
+       "at": 0,
+       "note": "the word for these people comes from the Italian and Latin for knowing, hence 'ought'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody hopes that certain people have the facts.",
+     "walkthrough": "The hint is in the origin: an Italian word, from Latin, for people in the know.",
+     "definitionFit": "These are the experts, literally the knowing ones, in a subject such as art."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
