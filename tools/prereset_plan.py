@@ -80,6 +80,7 @@ rest in round-robin order). The cover never reorders that tail.
     tools/prereset_plan.py --natural-only [UNTIL_EPOCH]  # plan no manual resets until then (default: the natural reset)
     tools/prereset_plan.py --self-test
 """
+import bisect
 import contextlib
 import datetime as dt
 import hashlib
@@ -218,6 +219,13 @@ WAKE_SH = os.environ.get("WAKE_SH") or __import__("local_config").path("househol
 # A token is weighted by its list price: per token type relative to uncached
 # input, times the model family's input price in $/MTok (an unknown family
 # costs as Opus). The burn's own turns are the records whose cwd is this tree.
+# That split is only the fallback. The meter also counts spend no transcript here
+# shows, and splitting the whole rise between the transcripts that are here
+# gave that spend to the burn (2026-12-09: others really 3-8 points an hour,
+# read as 0.8; a run read at 2.2 points an hour, really about 0.6), so the pace asked
+# for 4-6 runs where it needed about 15 and the window turned over at 77%. fit_spend
+# takes the two apart by how the meter moved as the burn's own tokens rose and fell
+# over the week: the points per token are the slope, everybody else's the intercept.
 # Six hours, not one: a one-hour window read a short spike (18-27 points an
 # hour) as the rate for the whole rest of the window, so the pacer found the
 # bridge alone would reach 99%, gave the burn 0, and the quota went unspent
@@ -254,6 +262,12 @@ PER_RUN_RATE = 0.3
 #   weekly 33% -> 34% in 0.083h at width 12.40 (pool of 14)
 # where the width is the runs in flight on average over the interval, measured.
 METER_LINE = re.compile(r"weekly (\d+)% -> (\d+)% in ([\d.]+)h at width (\d+(?:\.\d+)?)")
+# Newer lines say the pool asked for and when the interval ended, which slot_weight
+# needs to count the tokens spent in it: "... (pool of 14, ended 1796812345)".
+SLOT_LINE = re.compile(METER_LINE.pattern + r" \(pool of (\d+), ended (\d+)\)")
+# The meter is in whole points sampled every few minutes: fit_spend reads its rise
+# over stretches at least this long.
+FIT_SPAN_S = 3600
 # The width the burn last ran at: "--- pool of 14: ..." at every checkpoint.
 WIDTH_LINE = re.compile(r"^--- pool of (\d+):")
 RATE_LINES = 60
@@ -699,10 +713,8 @@ def reset_plan(pct, now, until, slots, cap_rate=None, sleep=None):
     return k, fill, rate
 
 
-def meter_rise(csv_text, start, end):
-    """(points, hours) the weekly meter rose over its rows in [start, end]:
-    the sum of its rises, a fall being a reset. None with under two rows, or
-    when the newest is more than METER_STALE_S before end."""
+def meter_rows(csv_text, start, end):
+    """The weekly meter's samples in [start, end], (epoch, percent), in order."""
     rows = []
     for line in (csv_text or "").splitlines():
         f = line.split(",")
@@ -711,7 +723,80 @@ def meter_rise(csv_text, start, end):
                 rows.append((float(f[0]), float(f[2])))
         except ValueError:
             continue
-    rows.sort()
+    return sorted(rows)
+
+
+def fit_spend(rows, burn, span=FIT_SPAN_S, least=RATE_MIN_LINES):
+    """(points an hour everything but the burn spends, points per burn token
+    weight): the least-squares line through the meter's rise over stretches of at
+    least `span` seconds between resets, against the burn's tokens in each. rows
+    are meter_rows', burn the burn's (epoch, weight)s. Everything else is whatever
+    the burn's tokens do not explain, so spend on other machines counts. None under
+    `least` stretches, or when the burn's tokens never varied enough to tell."""
+    burn = sorted(burn)
+    when = [t for t, _ in burn]
+    total = list(itertools.accumulate((w for _, w in burn), initial=0.0))
+    spans, begun, points = [], None, 0.0
+    for (t0, p0), (t1, p1) in itertools.pairwise(rows):
+        if begun is None:
+            begun = t0
+        if p1 < p0:  # a reset: the stretch across it says nothing
+            begun, points = t1, 0.0
+            continue
+        points += p1 - p0
+        if t1 - begun >= span:
+            tokens = total[bisect.bisect_left(when, t1)] - total[bisect.bisect_left(when, begun)]
+            spans.append((tokens, (t1 - begun) / 3600, points))
+            begun, points = t1, 0.0
+    if len(spans) < least:
+        return None
+    ww = sum(w * w / h for w, h, _ in spans)
+    w, h, p = (sum(x[i] for x in spans) for i in range(3))
+    wp = sum(x * y / z for x, z, y in spans)
+    det = ww * h - w * w
+    if w <= 0 or p <= 0 or det <= 1e-6 * ww * h:
+        return None
+    slope, rest = (wp * h - p * w) / det, (ww * p - w * wp) / det
+    if slope <= 0:
+        return None
+    return (rest, slope) if rest >= 0 else (0.0, p / w)
+
+
+def slot_weight(lines, burn, now, hours=None, least=RATE_MIN_LINES):
+    """The token weight one slot of the pool spends an hour, from the logged
+    intervals that say when they ended: the burn's (epoch, weight)s inside them
+    over the slots asked for. Tokens are exact where the meter is whole points, so
+    a short look back is enough: no longer than the `hours` the answer must hold
+    for, and at least `least` intervals. A slot is one of the POOL, the number the
+    planner sets: the width logged beside it also counts finished runs waiting
+    for their commit (12-09: 45 in flight, 14 running, a pool of 25). None with too
+    few intervals."""
+    burn = sorted(burn)
+    when = [t for t, _ in burn]
+    total = list(itertools.accumulate((w for _, w in burn), initial=0.0))
+    tokens = slots = covered = 0.0
+    used = 0
+    for m in reversed([m for m in map(SLOT_LINE.search, lines) if m]):
+        long, pool, end = float(m[3]), int(m[5]), float(m[6])
+        if hours is not None and used >= least and covered >= hours:
+            break
+        if not when or end - long * 3600 < when[0]:
+            break  # older than the tokens read
+        if pool < 1 or long <= 0 or end > now:
+            continue
+        tokens += (total[bisect.bisect_left(when, end)]
+                   - total[bisect.bisect_left(when, end - long * 3600)])
+        slots += pool * long
+        covered += long
+        used += 1
+    return tokens / slots if used >= least and tokens > 0 else None
+
+
+def meter_rise(csv_text, start, end):
+    """(points, hours) the weekly meter rose over its rows in [start, end]:
+    the sum of its rises, a fall being a reset. None with under two rows, or
+    when the newest is more than METER_STALE_S before end."""
+    rows = meter_rows(csv_text, start, end)
     if len(rows) < 2 or end - rows[-1][0] > METER_STALE_S:
         return None
     points = sum(max(0.0, b[1] - a[1]) for a, b in itertools.pairwise(rows))
@@ -800,10 +885,16 @@ def transcript_files(projects):
 
 
 def transcript_spend(projects, burn_cwd, start, end):
-    """(other, burn, burn run-hours) over [start, end] from every transcript
-    under projects: token weights, one per message id, the burn's being the
-    records whose cwd is burn_cwd; a run-hour is a burn session's first to last
-    record in the span, subagents' records counting as tokens only."""
+    """(other, burn, burn run-hours) over [start, end]: transcript_marks summed."""
+    marks, hours = transcript_marks(projects, burn_cwd, start, end)
+    return (sum(w for b, w, _ in marks if not b), sum(w for b, w, _ in marks if b), hours)
+
+
+def transcript_marks(projects, burn_cwd, start, end):
+    """([(the burn's?, token weight, epoch)], burn run-hours) over [start, end]
+    from every transcript under projects: one mark per message id, the burn's
+    being the records whose cwd is burn_cwd; a run-hour is a burn session's first
+    to last record in the span, subagents' records counting as tokens only."""
     spend, spans = {}, {}
     burn_cwd = str(burn_cwd)
     # Per-transcript records are kept between runs with the byte offset read so far, so a
@@ -873,7 +964,7 @@ def transcript_spend(projects, burn_cwd, start, end):
         for when, burn, mid, weight, sid, side in recs:
             if not start <= when <= end:
                 continue
-            spend[mid] = (burn, weight)
+            spend[mid] = (burn, weight, when)
             if burn and not side:
                 lo, hi = spans.get(sid, (when, when))
                 spans[sid] = (min(lo, when), max(hi, when))
@@ -888,9 +979,7 @@ def transcript_spend(projects, burn_cwd, start, end):
             tmp.replace(cache_file)
         except OSError:
             pass
-    other = sum(w for b, w in spend.values() if not b)
-    burn = sum(w for b, w in spend.values() if b)
-    return other, burn, sum(hi - lo for lo, hi in spans.values()) / 3600
+    return list(spend.values()), sum(hi - lo for lo, hi in spans.values()) / 3600
 
 
 def split_rates(rise, other, burn, burn_hours):
@@ -1216,24 +1305,65 @@ def cpu_load(state_path):
     return max(0, busy - burn) / ticks, burn / ticks
 
 
-def bridge_spend(now=None, window=SPEND_WINDOW_S):
-    """(bridge points an hour, burn points per run-hour or None) measured over
-    the last `window` seconds (SPEND_WINDOW_S); (None, None) when the meter is
-    unread."""
-    now = now or time.time()
+def spend_marks(now, window):
+    """(meter_rise, transcript_marks' marks, its run-hours) over the last `window`
+    seconds; None when the meter is unread."""
     rise = meter_rise(_read(weekly_usage.SAMPLE_CSV_PATH), now - window, now)
     if not rise:
-        return None, None
+        return None
     config = Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude")
-    return split_rates(rise, *transcript_spend(config / "projects", REPO,
-                                               now - rise[1] * 3600, now))
+    return (rise, *transcript_marks(config / "projects", REPO, now - rise[1] * 3600, now))
 
 
-def mean_fresh(text, now):
-    """(rate, age in seconds) from a BRIDGE_MEAN_FILE's text, None if unreadable."""
+def burn_marks(marks):
+    """The burn's (epoch, token weight)s of transcript_marks' marks."""
+    return [(t, w) for b, w, t in marks if b]
+
+
+def bridge_spend(home, lines, now=None, hours=None):
+    """(points an hour everything but the burn spends, over SPEND_WINDOW_S; points
+    an hour a slot of the pool spends, to hold for the next `hours`; whether both
+    come from the fit). With the week's fit_spend in home's BRIDGE_MEAN_FILE the
+    burn's share is its tokens at the fitted points each, and the rest of the rise
+    is everybody else's. Before the first fit, or with no slot_weight yet, the old
+    split: (None, the log's rate) when the meter is unread."""
+    now = now or time.time()
+    read = spend_marks(now, SPEND_WINDOW_S)
+    if not read:
+        return None, per_run_rate(lines), False
+    rise, marks, run_hours = read
+    burn = burn_marks(marks)
+    per_weight, week_slot = fitted(_read(Path(home) / BRIDGE_MEAN_FILE))
+    slot = slot_weight(lines, burn, now, hours) or week_slot
+    if per_weight and slot and rise[1] > 0:
+        spent = per_weight * sum(w for _, w in burn)
+        return max(0.0, rise[0] - spent) / rise[1], per_weight * slot, True
+    bridge, rate = local_split(rise, marks, run_hours)
+    return bridge, capped_rate(rate, per_run_rate(lines)), False
+
+
+def local_split(rise, marks, run_hours):
+    """split_rates of the rise between this machine's own transcripts."""
+    return split_rates(rise, sum(w for b, w, _ in marks if not b),
+                       sum(w for b, w, _ in marks if b), run_hours)
+
+
+def fitted(text):
+    """(points per burn token weight, token weight a slot spends an hour) from a
+    BRIDGE_MEAN_FILE's text, None for either it does not hold."""
     try:
         rec = json.loads(text)
-        rate, age = float(rec["rate"]), now - float(rec["at"])
+        return tuple(float(rec[k]) if rec.get(k) else None for k in ("per_weight", "slot_weight"))
+    except (TypeError, ValueError, AttributeError):
+        return None, None
+
+
+def mean_fresh(text, now, key="rate"):
+    """(rate, age in seconds) from a BRIDGE_MEAN_FILE's text, None if unreadable.
+    `key`: "rest", the fit's, or "rate", the local split's."""
+    try:
+        rec = json.loads(text)
+        rate, age = float(rec[key]), now - float(rec["at"])
     except (TypeError, ValueError, KeyError):
         return None
     return (rate, age) if rate >= 0 and age >= 0 else None
@@ -1262,14 +1392,15 @@ def refresh_running(lock):
     return False
 
 
-def bridge_mean(home, now, short, spawn=True):
-    """The bridge's points an hour to project to the reset: its rate over
+def bridge_mean(home, now, short, spawn=True, key="rate"):
+    """The points an hour to project to the reset for everything but the burn: its rate over
     BRIDGE_MEAN_WINDOW_S, from the file in home. A value older than the TTL
     still serves while a refresh runs; with none, the `short` rate stands.
     The refresh is detached and tried at most every BRIDGE_MEAN_RETRY_S."""
     path = Path(home) / BRIDGE_MEAN_FILE
-    got = mean_fresh(_read(path), now)
-    if spawn and (got is None or got[1] > BRIDGE_MEAN_TTL_S):
+    got = mean_fresh(_read(path), now, key)
+    # A file from before the fit (no per_weight, not even null) is measured again at once.
+    if spawn and (got is None or got[1] > BRIDGE_MEAN_TTL_S or '"per_weight"' not in _read(path)):
         lock = Path(str(path) + ".lock")
         tries = 0
         try:
@@ -1296,8 +1427,13 @@ def bridge_mean(home, now, short, spawn=True):
 
 
 def refresh_bridge_mean(home):
-    """--refresh-bridge-mean HOME: measure the bridge over BRIDGE_MEAN_WINDOW_S
-    and write it to HOME's BRIDGE_MEAN_FILE (whole, so no reader sees half)."""
+    """--refresh-bridge-mean HOME: measure everything but the burn over
+    BRIDGE_MEAN_WINDOW_S, the burn's points per token (fit_spend) and its tokens per
+    slot-hour, into HOME's BRIDGE_MEAN_FILE (whole, so no reader sees half). "rate" is
+    the local transcripts' split, which the fit's "rest" replaces wherever the burn's
+    rate is the fit's too (bridge_spend), so the two always come from one estimate;
+    with no fit "rest" and "per_weight" are null. The last known slot_weight is kept
+    while the log holds too few intervals for a new one."""
     import fcntl
     path = Path(home) / BRIDGE_MEAN_FILE
     hold = None
@@ -1310,17 +1446,26 @@ def refresh_bridge_mean(home):
     except OSError:
         pass
     now = time.time()
-    rate, _ = bridge_spend(now, BRIDGE_MEAN_WINDOW_S)
-    if rate is None:
+    read = spend_marks(now, BRIDGE_MEAN_WINDOW_S)
+    if not read:
         print("bridge mean: meter unread", file=sys.stderr)
         return 1
+    rise, marks, run_hours = read
+    burn = burn_marks(marks)
+    rows = meter_rows(_read(weekly_usage.SAMPLE_CSV_PATH), now - BRIDGE_MEAN_WINDOW_S, now)
+    rate, _ = local_split(rise, marks, run_hours)
+    rest, per_weight = fit_spend(rows, burn) or (None, None)
+    lines = (_read(Path(home) / ".prereset.debug.log") or "").splitlines()
+    slot = slot_weight(lines, burn, now) or fitted(_read(path))[1]
     path = Path(home) / BRIDGE_MEAN_FILE
     tmp = path.with_name(path.name + ".tmp")
-    tmp.write_text(json.dumps({"at": now, "rate": rate}) + "\n")
+    tmp.write_text(json.dumps({"at": now, "rate": rate, "rest": rest, "per_weight": per_weight,
+                               "slot_weight": slot}) + "\n")
     tmp.replace(path)
     with contextlib.suppress(OSError):
         os.unlink(str(path) + ".lock")  # a file stands: the next start waits for its TTL, not a back-off
-    print(f"bridge mean {rate:.3f} pts/h over {BRIDGE_MEAN_WINDOW_S / 86400:g} days")
+    print(f"bridge mean {rate:.3f} pts/h over {BRIDGE_MEAN_WINDOW_S / 86400:g} days, "
+          + ("no fit" if rest is None else f"fitted {rest:.3f} with the spend not seen here"))
     return 0
 
 
@@ -1345,8 +1490,8 @@ def show_resets():
     natural = no_manual_resets(home, now)
     anchor = known_left(_read(anchor_path()), used, now)
     slots = [] if natural else spendable(capped_slots(reset_slots(used, now, until), anchor))
-    bridge, rate = bridge_spend()
-    rate = capped_rate(rate, per_run_rate((_read(home / ".prereset.debug.log") or "").splitlines()))
+    bridge, rate, fit = bridge_spend(home, (_read(home / ".prereset.debug.log") or "").splitlines(),
+                                     now, hours_left)
     cap = capacity_rate(mem_cap(room_meminfo(_read("/proc/meminfo")), burn_rss_kb(),
                                 check_slot.reserve_kb()), rate, bridge)
     sleep = awake.load(home, now)
@@ -1368,7 +1513,7 @@ def show_resets():
     print(f"plan: {k} manual resets, meter to {EXHAUSTED:g}% by {at(fill)} at "
           f"{need_rate:.2f} pts/h (capacity {cap if cap is None else round(cap, 2)} pts/h, "
           f"bridge {bridge if bridge is None else round(bridge, 2)} pts/h)")
-    proj = bridge_mean(home, now, bridge, spawn=False)
+    proj = bridge_mean(home, now, bridge, spawn=False, key="rest" if fit else "rate")
     runs = paced_need(pct, max(AIM_MIN_H, (fill - now) / 3600), rate, proj or 0.0)
     if night is not None and runs is not None:
         runs = min(runs, night[0])
@@ -1479,19 +1624,18 @@ def width(arg=None, floor=1):
     home = Path(os.environ.get("CT_MAIN_CHECKOUT") or REPO)
     lines = (_read(home / ".prereset.debug.log") or "").splitlines()
     current = current_width(arg, lines)
-    runs_needed = bridge = proj = pct = hours_left = plan = night = None
+    runs_needed = bridge = rate = proj = pct = hours_left = plan = night = None
     slots = []
-    rushing = natural = False
+    rushing = natural = fit = False
     choice = None
     rss = burn_rss_kb()
     meminfo = room_meminfo(_read("/proc/meminfo"))
     mem = mem_cap(meminfo, rss, check_slot.reserve_kb())
     try:
         now = time.time()
-        bridge, rate = bridge_spend()
-        rate = capped_rate(rate, per_run_rate(lines))
         pct = weekly_usage.usage_pct("weekly")
         hours_left, _ = weekly_usage.resets_in_hours("weekly")
+        bridge, rate, fit = bridge_spend(home, lines, now, hours_left)
         if hours_left is not None and hours_left > 0 and pct is not None:
             used = manual_resets(_read(weekly_usage.SAMPLE_CSV_PATH), now - RESET_SPAN_S)
             left = max(0, MANUAL_RESETS - len(used))
@@ -1522,7 +1666,7 @@ def width(arg=None, floor=1):
                     f"The burn has spent the weekly meter ({pct:g}%) and a reset is free: "
                     f"reset it now ({plan[0] if plan else 0} planned before the natural reset). "
                     f"The burn resumes by itself once it falls.", sleep)
-        proj = bridge_mean(home, now, bridge)
+        proj = bridge_mean(home, now, bridge, key="rest" if fit else "rate")
         runs_needed = paced_need(pct, aim_h, rate, proj or 0.0)
         night = night_guard(pct, now, hours_left, plan, rate, bridge, sleep, natural,
                             capacity_rate(mem, rate, bridge) if rushing else None)
@@ -1556,6 +1700,8 @@ def width(arg=None, floor=1):
     shown = (f"{bridge:.1f} pts/h" if bridge is not None else "unread")
     if proj is not None and proj != bridge:
         shown += f" (projected at {proj:.1f} pts/h)"
+    if rate:
+        shown += f", a run {rate:.2f} pts/h{' (fitted)' if fit else ''}"
     cores = (f"others {load[0]:.2f} burn {load[1]:.2f} over {runs:g} runs of {os.cpu_count()} cores"
              if load else "cores unread")
     at = (f"{pct:g}% now, {hours_left:.1f}h to its reset"

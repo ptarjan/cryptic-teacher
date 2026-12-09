@@ -338,6 +338,21 @@ else
   echo "=== cryptic-teacher pre-reset backfill $(date '+%Y-%m-%d %H:%M') ==="
 fi
 
+# RESET_AT from $resets_in at epoch $1. For some minutes after the turnover the meter can still
+# read as the old window's (12-09 05:04: 77%, "resets in -0.1h"), which put the deadline in the past
+# and stopped the burn once its startup was done. A reset already past is a fresh week, as
+# prereset_plan.paced_need takes it: the next one is a week on, and OLD_WINDOW=1 says the percent
+# read with it is the old window's, so it neither ends the start as spent nor is the new landing.
+OLD_WINDOW=0
+roll_reset() {
+  OLD_WINDOW=0
+  RESET_AT=$(awk -v n="$1" -v h="$resets_in" 'BEGIN{printf "%d", n + h * 3600}')
+  [ "$RESET_AT" -le "$1" ] || return 0
+  OLD_WINDOW=1
+  RESET_AT=$(( RESET_AT + 7 * 86400 ))
+  resets_in=$(awk -v h="$resets_in" 'BEGIN{printf "%.1f", h + 168}')
+}
+
 # One at a time. This runs for days, so an hourly fire and a hand run overlap
 # easily — and two copies would double the width and race each other's commits
 # in the one git index. mkdir is the atomic part.
@@ -412,7 +427,7 @@ if [ -z "$resets_in" ]; then
   alert "pre-reset backfill can't read when the weekly window resets, so it can't bound the run. Skipped — see .prereset.debug.log. Nothing is being backfilled until this reads again."
   exit 1
 fi
-RESET_AT=$(awk -v n="$(date +%s)" -v h="$resets_in" 'BEGIN{printf "%d", n + h * 3600}')
+roll_reset "$(date +%s)"
 fi
 
 # What the week actually landed at, said once, after it is too late to change —
@@ -453,7 +468,8 @@ fi
 # A spent week has nothing to buy, and everything below — the archive fetch,
 # the republish, the smoke test — is not worth running hourly for nothing.
 if [ -z "$REEXEC_STATE" ]; then
-weekly_now=$(weekly_read)
+weekly_now=""
+[ "$OLD_WINDOW" = 1 ] || weekly_now=$(weekly_read)
 # Not a death: this fire ends, and the plugin's next one, five minutes on, asks
 # the meter again, so the burn starts by itself the minute the week (or a manual
 # reset) gives it room. A fire is the waiting here, and it survives what a
@@ -2034,12 +2050,12 @@ sync_wave() {
 #   $4 how many runs failed in it  $5 the pool's width at its end
 # Returns non-zero when the caller should stop.
 #
-# The meter line is what tools/prereset_plan.py per_run_rate reads.
+# The meter line is what tools/prereset_plan.py per_run_rate and slot_weight read.
 after_wave() {
   local before="$1" hours="$2" avg="$3" failed="$4" pool="$5" now
   publish_shared_data
   now=$(weekly_read || echo "$before")
-  echo "  weekly ${before}% -> ${now}% in ${hours}h at width ${avg} (pool of ${pool})"
+  echo "  weekly ${before}% -> ${now}% in ${hours}h at width ${avg} (pool of ${pool}, ended $(date +%s))"
   # Where the weekly meter stood, and when it turns over. The meter reads 0% the
   # instant it does, so a week that landed at 100% and one that landed at 54%
   # look identical the morning after; the landing report above reads this back

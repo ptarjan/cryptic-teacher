@@ -591,6 +591,19 @@ RESET_AT=900; METER_PCT=3 weekly_read >/dev/null
 check "a new deadline replaces the landing" "3 900" "$(cat "$LANDING_FILE")"
 RESET_AT=0
 
+# A start just after the turnover, the meter still reading as the old window's (12-09 05:04).
+block="$(sed -n '/^roll_reset() {/,/^}/p' "$SCRIPT")"
+[ -n "$block" ] || { echo "FAIL tools/prereset_backfill.sh no longer defines roll_reset()"; exit 1; }
+eval "$block"
+week=$(( 7 * 86400 ))
+resets_in=-0.1; roll_reset 1000000
+check "a reset already past is a fresh week" "$(( 1000000 - 360 + week )) 167.9 1" "$RESET_AT $resets_in $OLD_WINDOW"
+resets_in=8.4; roll_reset 1000000
+check "a reset ahead is the deadline as read" "$(( 1000000 + 30240 )) 8.4 0" "$RESET_AT $resets_in $OLD_WINDOW"
+check "the spent-week exit reads no meter of the old window's" 1 \
+  "$(grep -c '^\[ "$OLD_WINDOW" = 1 \] || weekly_now=$(weekly_read)$' "$SCRIPT")"
+RESET_AT=0
+
 if [ "$fails" -gt 0 ]; then
   echo "--- events"; cat "$EVENTS"; echo "--- output"; printf '%s\n' "$out"
   echo "$fails failed"; exit 1
