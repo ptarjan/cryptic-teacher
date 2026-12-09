@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-08",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed; printed-crossing fills: 13-down",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "HABERDASHERY",
    "1-down": "HARBINGER",
@@ -47,8 +47,28 @@
    "25-across": "CAMPANILE",
    "26-across": "LEASE",
    "27-across": "TRIGONOMETRY"
+  },
+  "looked": {
+   "13-down": {
+    "answer": "AQUATIC",
+    "sure": 96,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "TEPEE",
+    "sure": 96,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "PAMIR",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,7 +82,32 @@
     "text": "Ribbons, tapes, laces, &c.",
     "enumeration": "12"
    },
-   "solution": "HABERDASHERY"
+   "solution": "HABERDASHERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ribbons, tapes, laces, &c.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ribbons, tapes, laces, &c.",
+       "at": 0,
+       "note": "a list of small sewing goods: find the one trade word that covers them all"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain list to be summed up in one word; no wordplay lies behind it.",
+     "definitionFit": "It is the British shop trade name for small sewing wares and trimmings."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -76,7 +121,60 @@
     "text": "Gertie visits a far eastern city, after discarding an article of attire",
     "enumeration": "9"
    },
-   "solution": "HARBINGER"
+   "solution": "HARBINGER",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "visits",
+       "at": 7,
+       "note": "a visitor comes right up to a place, so the two parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a far eastern city",
+       "at": 14,
+       "gives": "HARBIN",
+       "note": "Harbin is a city in Manchuria, north-east China"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "after discarding",
+         "at": 34,
+         "note": "to discard is to throw away, so some letters are dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Gertie",
+         "at": 0,
+         "note": "the name is taken as written"
+        },
+        {
+         "words": "an article of attire",
+         "at": 51,
+         "gives": "TIE",
+         "note": "a tie is something one wears"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman called Gertie travels to the Orient once she has shed some clothing.",
+     "walkthrough": "Nothing defines the answer. What 'after discarding' throws off is part of the traveller's own name, not clothing, and 'visits' only sets the remainder beside the city."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "discarding"
+    }
+   }
   },
   {
    "number": 2,
@@ -90,7 +188,32 @@
     "text": "Harass",
     "enumeration": "5"
    },
-   "solution": "BESET"
+   "solution": "BESET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Harass",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Harass",
+       "at": 0,
+       "note": "a plain synonym is wanted: to trouble or attack from all sides"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A one-word straight definition with no wordplay.",
+     "definitionFit": "Both verbs mean to trouble someone persistently, as problems or enemies do."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -104,7 +227,32 @@
     "text": "It is bordered by the Danube",
     "enumeration": "7"
    },
-   "solution": "RUMANIA"
+   "solution": "RUMANIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is bordered by the Danube",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is bordered by the Danube",
+       "at": 0,
+       "note": "a plain piece of geography: a Balkan country whose southern frontier follows the river"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight geography question; the spelling is the one usual in Britain in 1947.",
+     "definitionFit": "The river forms most of this country's southern frontier with Bulgaria."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -118,7 +266,34 @@
     "text": "One might look for them in Bow Street",
     "enumeration": "7"
    },
-   "solution": "ARCHERS"
+   "solution": "ARCHERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One might look for them in Bow Street",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One might look for them in Bow Street",
+       "at": 0,
+       "note": "ignore the London police court and think what people would use the first half of the street's name for"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Bow Street in London is famous for its magistrates' court and early policemen, so criminals seem wanted; 'Bow' is the weapon.",
+     "definitionFit": "People who shoot with a bow would fancifully belong in a street named after it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bow"
+    }
+   }
   },
   {
    "number": 5,
@@ -132,7 +307,33 @@
     "text": "Where dogs may be landmarks",
     "enumeration": "9"
    },
-   "solution": "HEDGEROWS"
+   "solution": "HEDGEROWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where dogs may be landmarks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where dogs may be landmarks",
+       "at": 0,
+       "note": "the 'dogs' are wild plants such as dog-roses, growing where fields are marked off"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Dogs' are not animals but dog-roses or other dog-named wild flowers of the countryside.",
+     "definitionFit": "Dog-roses grow in these lines of bushes, which mark the bounds of fields."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "dogs"
+    }
+   }
   },
   {
    "number": 6,
@@ -146,7 +347,32 @@
     "text": "One form of music",
     "enumeration": "5"
    },
-   "solution": "RONDO"
+   "solution": "RONDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One form of music",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One form of music",
+       "at": 0,
+       "note": "'form' is the technical term for how a piece is built, here one with a recurring theme"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight definition with no wordplay.",
+     "definitionFit": "It is a musical structure whose main theme keeps returning, often used for a last movement."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -160,7 +386,42 @@
     "text": "Spice from 9",
     "enumeration": "4"
    },
-   "solution": "MACE"
+   "solution": "MACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 6,
+       "note": "this says that the letters wanted are to be taken out of a longer run"
+      }
+     ],
+     "parts": [
+      {
+       "words": "9",
+       "at": 11,
+       "gives": "MACEDONIA",
+       "note": "the number refers to the solution of 9 across"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seasoning is imported from somewhere named in another clue.",
+     "walkthrough": "'From' looks like a place of origin, but the spice is the opening letters of 9 across.",
+     "definitionFit": "It is the dried outer covering of the nutmeg, used as a flavouring."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "from"
+    }
+   }
   },
   {
    "number": 8,
@@ -174,7 +435,34 @@
     "text": "They are all square",
     "enumeration": "5"
    },
-   "solution": "ACRES"
+   "solution": "ACRES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are all square",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are all square",
+       "at": 0,
+       "note": "'square' is meant as in units of area, not as a level score or a shape"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'All square' suggests a tied match, but here it is a matter of measuring land.",
+     "definitionFit": "An acre measures area, so every one is a square measure: 4,840 square yards."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "square"
+    }
+   }
   },
   {
    "number": 9,
@@ -188,7 +476,34 @@
     "text": "A comedian abroad with new make-up",
     "enumeration": "9"
    },
-   "solution": "MACEDONIA"
+   "solution": "MACEDONIA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "abroad with new make-up",
+       "at": 11,
+       "note": "being out and about with a fresh composition means the letters are put together differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A comedian",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A touring comic tries out fresh greasepaint in a foreign theatre.",
+     "walkthrough": "No word strictly defines the answer, though 'abroad' nods towards a foreign land. 'Make-up' is composition, not greasepaint, so A COMEDIAN is rearranged."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "make-up"
+    }
+   }
   },
   {
    "number": 10,
@@ -202,7 +517,55 @@
     "text": "A piece of soap conceals insects",
     "enumeration": "7"
    },
-   "solution": "APHIDES"
+   "solution": "APHIDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "insects",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "piece of",
+         "at": 2,
+         "note": "a piece is only a part, so just a bit of what follows is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "soap",
+         "at": 11
+        }
+       ]
+      },
+      {
+       "words": "conceals",
+       "at": 16,
+       "gives": "HIDES",
+       "note": "to conceal something is to hide it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some bugs are lurking under a bar of soap.",
+     "walkthrough": "'Conceals' looks like a signal for wordplay, but it simply supplies HIDES. 'Piece of' takes only the P of 'soap'.",
+     "definitionFit": "These are greenfly and similar small plant-sucking bugs, in a learned plural."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "conceals"
+    }
+   }
   },
   {
    "number": 11,
@@ -213,10 +576,35 @@
    },
    "length": 9,
    "clue": {
-    "text": "Let us be moral. Let us contemplate said Mr. Pecksniff",
+    "text": "\"Let us be moral. Let us contemplate ——,\" said Mr. Pecksniff",
     "enumeration": "9"
    },
-   "solution": "EXISTENCE"
+   "solution": "EXISTENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Let us be moral. Let us contemplate ——,\" said Mr. Pecksniff",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Let us be moral. Let us contemplate ——,\" said Mr. Pecksniff",
+       "at": 0,
+       "note": "a quotation with one word missing, spoken by the pious hypocrite of a Dickens novel"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Pecksniff is the sanctimonious architect in Dickens's Martin Chuzzlewit; the dash is the word to supply.",
+     "definitionFit": "Pecksniff's line in Martin Chuzzlewit invites his hearers to ponder life itself."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -230,7 +618,33 @@
     "text": "It is recorded that he was not",
     "enumeration": "5"
    },
-   "solution": "ENOCH"
+   "solution": "ENOCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is recorded that he was not",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is recorded that he was not",
+       "at": 0,
+       "note": "'he was not' is a quotation from Genesis about a patriarch whom God took"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The sentence seems to break off, but 'he was not' is the whole of the Bible's remark.",
+     "definitionFit": "Genesis 5:24 says of this patriarch 'and he was not; for God took him'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "not"
+    }
+   }
   },
   {
    "number": 13,
@@ -244,7 +658,34 @@
     "text": "Not as easy as A B C, though consisting largely thereof",
     "enumeration": "7"
    },
-   "solution": "ALGEBRA"
+   "solution": "ALGEBRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not as easy as A B C, though consisting largely thereof",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not as easy as A B C, though consisting largely thereof",
+       "at": 0,
+       "note": "think of a school subject, far from simple, written mostly in letters of the alphabet"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'As easy as A B C' is a set phrase, but 'thereof' takes A, B and C literally, as letters on the page.",
+     "definitionFit": "This branch of mathematics is hard for many, and its formulas are full of letters such as a, b and c."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "easy"
+    }
+   }
   },
   {
    "number": 13,
@@ -258,7 +699,32 @@
     "text": "Ducks and drakes are",
     "enumeration": "7"
    },
-   "solution": "AQUATIC"
+   "solution": "AQUATIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ducks and drakes are",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ducks and drakes are",
+       "at": 0,
+       "note": "these are water birds, and also the game of skimming stones over a pond: one adjective suits both"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Ducks and drakes' is also the pastime of skipping flat stones across water, and the same adjective describes birds and game.",
+     "definitionFit": "The birds live on water, and the stone-skimming game is played there."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -272,7 +738,33 @@
     "text": "It goes and comes, as you might say",
     "enumeration": "9"
    },
-   "solution": "BOOMERANG"
+   "solution": "BOOMERANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It goes and comes, as you might say",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It goes and comes, as you might say",
+       "at": 0,
+       "note": "the usual order of 'comes and goes' is switched: think of something thrown that returns"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The familiar phrase is 'comes and goes'; the order here matters, since this leaves first and then returns.",
+     "definitionFit": "The Australian throwing stick flies away and then comes back to the thrower."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "comes"
+    }
+   }
   },
   {
    "number": 15,
@@ -286,7 +778,47 @@
     "text": "Not a building inside out; on the contrary",
     "enumeration": "7"
    },
-   "solution": "SHOUTED"
+   "solution": "SHOUTED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 15,
+       "note": "this says that one part is contained by the other"
+      },
+      {
+       "text": "on the contrary",
+       "at": 27,
+       "note": "this swaps the arrangement as stated: what seemed to be contained is really the container"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Not a building",
+       "at": 0,
+       "gives": "SHED",
+       "note": "a shed is a simple building; the 'Not' belongs with the later denial and adds no letters"
+      },
+      {
+       "words": "out",
+       "at": 22,
+       "gives": "OUT",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone firmly denies that a house has been turned inside out.",
+     "walkthrough": "'Inside out' is split: not a building inside 'out' but 'out' inside a building, as 'Not' and 'on the contrary' insist. Nothing defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "inside"
+    }
+   }
   },
   {
    "number": 16,
@@ -300,7 +832,32 @@
     "text": "It flows, but not into the sea",
     "enumeration": "9"
    },
-   "solution": "TRIBUTARY"
+   "solution": "TRIBUTARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It flows, but not into the sea",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It flows, but not into the sea",
+       "at": 0,
+       "note": "this is a stream that ends in something other than salt water"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a small riddle: where else can a river run but to the sea?",
+     "definitionFit": "Such a stream runs into a larger river instead of reaching the coast."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -314,7 +871,34 @@
     "text": "Put so or put otherwise",
     "enumeration": "7"
    },
-   "solution": "UPROOTS"
+   "solution": "UPROOTS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "put otherwise",
+       "at": 10,
+       "note": "something put otherwise is arranged in another way, so the letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Put so or",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A remark may be phrased this way or in some other words.",
+     "walkthrough": "The clue is all wordplay with no definition: only the second 'put' belongs to the signal 'put otherwise'; the first is part of the fodder."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "put"
+    }
+   }
   },
   {
    "number": 18,
@@ -328,7 +912,34 @@
     "text": "Notices cut out",
     "enumeration": "7"
    },
-   "solution": "SECTION"
+   "solution": "SECTION",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "cut out",
+       "at": 8,
+       "note": "what is cut out, like a pattern in cloth, is made into a new shape, so letters are refashioned"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Notices",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has been snipping announcements out of the newspaper.",
+     "walkthrough": "'Cut out' has to reshape the letters of 'Notices', and 'cut' hints at the sense too, but nothing is left over as a separate definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Notices"
+    }
+   }
   },
   {
    "number": 19,
@@ -342,7 +953,42 @@
     "text": "Is enveloped in cutaneous integuments",
     "enumeration": "7"
    },
-   "solution": "SISKINS"
+   "solution": "SISKINS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "enveloped in",
+       "at": 3,
+       "note": "to be enveloped is to be wrapped round, so one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cutaneous integuments",
+       "at": 16,
+       "gives": "SKINS",
+       "note": "a pompous way of saying skins, as cutaneous means of the skin and an integument is a covering"
+      },
+      {
+       "words": "Is",
+       "at": 0,
+       "gives": "IS",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lofty scientific way of saying that some creature is covered in skin.",
+     "walkthrough": "'Is' looks like a verb but is two letters to be wrapped. Nothing defines the answer, which is a kind of small finch."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Is"
+    }
+   }
   },
   {
    "number": 19,
@@ -356,7 +1002,33 @@
     "text": "The most primitive kind of illumination",
     "enumeration": "7"
    },
-   "solution": "SUNBEAM"
+   "solution": "SUNBEAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The most primitive kind of illumination",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The most primitive kind of illumination",
+       "at": 0,
+       "note": "go back before candles, torches and even fire, to light that nobody had to make"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Primitive' suggests cavemen and torches, but the light wanted is older still and natural.",
+     "definitionFit": "Daylight from our star was the earliest lighting there was."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "primitive"
+    }
+   }
   },
   {
    "number": 20,
@@ -369,6 +1041,34 @@
    "clue": {
     "text": "The home, at one time, of the brave",
     "enumeration": "5"
+   },
+   "solution": "TEPEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The home, at one time, of the brave",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The home, at one time, of the brave",
+       "at": 0,
+       "note": "the 'brave' is a Native American warrior, and the clue asks for his former dwelling"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'The home of the brave' is America in The Star-Spangled Banner; 'brave' here is a noun and the home is an actual dwelling.",
+     "definitionFit": "This conical tent once housed Plains warriors, formerly called braves."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "brave"
+    }
    }
   },
   {
@@ -382,6 +1082,33 @@
    "clue": {
     "text": "It has been called the roof of the world",
     "enumeration": "5"
+   },
+   "solution": "PAMIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It has been called the roof of the world",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It has been called the roof of the world",
+       "at": 0,
+       "note": "'the roof of the world' is an old nickname for a lofty plateau in Central Asia"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight geography question; Tibet, with the same nickname and length, is the tempting wrong answer, and the crossings rule it out.",
+     "definitionFit": "The high Central Asian plateau bears this nickname, a translation of a local one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "roof"
+    }
    }
   },
   {
@@ -396,7 +1123,33 @@
     "text": "It is unbreached",
     "enumeration": "9"
    },
-   "solution": "CONTINUUM"
+   "solution": "CONTINUUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is unbreached",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is unbreached",
+       "at": 0,
+       "note": "a breach is a gap, so this is something with no gap anywhere in it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Unbreached' suggests a fortress wall, but means only that there is no break.",
+     "definitionFit": "It is an unbroken whole, such as a sequence that runs on without any gap."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unbreached"
+    }
+   }
   },
   {
    "number": 23,
@@ -410,7 +1163,36 @@
     "text": "Not an unoccupied eyot",
     "enumeration": "5"
    },
-   "solution": "ISLET"
+   "solution": "ISLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "eyot",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IS LET",
+     "parts": [
+      {
+       "words": "Not an unoccupied",
+       "at": 0,
+       "note": "a property that is not unoccupied has a tenant, so it has been rented out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A little piece of land in the river has someone living on it.",
+     "walkthrough": "'Not unoccupied' is a landlord's way of looking at it: the place has been rented to a tenant, and those two words run together.",
+     "definitionFit": "An eyot, or ait, is a small island, especially in the Thames."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "unoccupied"
+    }
+   }
   },
   {
    "number": 24,
@@ -421,10 +1203,35 @@
    },
    "length": 4,
    "clue": {
-    "text": "Without the of some melodious tear\" (Milton)",
+    "text": "\"Without the —— of some melodious tear\" (Milton)",
     "enumeration": "4"
    },
-   "solution": "MEED"
+   "solution": "MEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Without the —— of some melodious tear\" (Milton)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Without the —— of some melodious tear\" (Milton)",
+       "at": 0,
+       "note": "a line from Lycidas with one word missing, an old word for a reward"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line is from Milton's elegy Lycidas; the dash is the word to supply.",
+     "definitionFit": "Milton says the drowned Lycidas must have the due reward of a lament."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -438,7 +1245,34 @@
     "text": "Lofty edifice in which accommodation for a bob is provided",
     "enumeration": "9"
    },
-   "solution": "CAMPANILE"
+   "solution": "CAMPANILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lofty edifice in which accommodation for a bob is provided",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lofty edifice in which accommodation for a bob is provided",
+       "at": 0,
+       "note": "a bob was a shilling, so this sounds like a cheap hotel, but it is also a term in bell-ringing"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'For a bob' suggests lodging at a shilling (old British money, a 'bob'); a bob is also a set of changes rung on bells.",
+     "definitionFit": "It is a bell tower, and a bob is a method of ringing the bells housed there."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bob"
+    }
+   }
   },
   {
    "number": 26,
@@ -449,10 +1283,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "Summer's hath all too short a date \" (Shakespeare)",
+    "text": "\"Summer's —— hath all too short a date\" (Shakespeare)",
     "enumeration": "5"
    },
-   "solution": "LEASE"
+   "solution": "LEASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Summer's —— hath all too short a date\" (Shakespeare)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Summer's —— hath all too short a date\" (Shakespeare)",
+       "at": 0,
+       "note": "a line from Sonnet 18 with one word missing, a legal term for a fixed tenancy"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line is from 'Shall I compare thee to a summer's day?'; the dash is the word to supply.",
+     "definitionFit": "Sonnet 18 treats the season as a tenant whose contract runs out too soon."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -466,7 +1325,11 @@
     "text": "Scientific study in merry Tooting",
     "enumeration": "12"
    },
-   "solution": "TRIGONOMETRY"
+   "solution": "TRIGONOMETRY",
+   "annotationWithheld": {
+    "why": "'Scientific study in merry Tooting': the answer is an anagram of MERRY TOOTING with 'Scientific study' as definition, but 'merry' is both fodder and the only possible anagram indicator.",
+    "clue": "Scientific study in merry Tooting"
+   }
   }
  ]
 }
