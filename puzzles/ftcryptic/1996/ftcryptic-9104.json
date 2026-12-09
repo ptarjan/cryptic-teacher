@@ -18,6 +18,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +34,28 @@
     "text": "Supplies flowers",
     "enumeration": "6"
    },
-   "solution": "STOCKS"
+   "solution": "STOCKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Supplies",
+      "at": 0,
+      "meaning": "goods kept in store, ready for use or sale"
+     },
+     {
+      "text": "flowers",
+      "at": 9,
+      "meaning": "fragrant garden blooms, often grown in cottage borders"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Both senses are plural nouns: the goods a shop holds, and the scented garden plants also called gillyflowers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Supplies"
+    }
+   }
   },
   {
    "number": 1,
@@ -45,7 +69,73 @@
     "text": "They are learning about Charles so leave Edward I out",
     "enumeration": "8"
    },
-   "solution": "SCHOLARS"
+   "solution": "SCHOLARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are learning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 18,
+       "note": "about can mean here and there, so the letters are scattered into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "leave",
+         "at": 35,
+         "note": "to leave something out is to omit it, so a letter goes"
+        },
+        {
+         "text": "out",
+         "at": 50,
+         "note": "the second half of the phrase for omitting something"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Charles so",
+         "at": 24
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "I",
+           "at": 48,
+           "note": "the Roman numeral one points at the letter in first position"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Edward",
+           "at": 41
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "History students cover King Charles and so skip a medieval king.",
+     "walkthrough": "'Edward I' is not the king but letter number one of Edward: 'leave ... out' drops that E from CHARLES SO, and 'about' rearranges the rest.",
+     "definitionFit": "People who are studying at a school or university are its pupils."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 2,
@@ -56,10 +146,62 @@
    },
    "length": 8,
    "clue": {
-    "text": "Burst 'out during month and. get in the way",
+    "text": "Burst out during month and get in the way",
     "enumeration": "8"
    },
-   "solution": "OBSTRUCT"
+   "solution": "OBSTRUCT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "get in the way",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "during",
+       "at": 10,
+       "note": "during means in the course of, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "month",
+       "at": 17,
+       "gives": "OCT",
+       "note": "Oct. is short for October"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 6,
+         "note": "out can mean dislocated or wrong, so letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Burst",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone breaks out partway through the month and blocks everyone's path.",
+     "walkthrough": "'Burst out' reads as one verb but splits: 'out' makes BSTRU from BURST, and 'during' sets it inside OCT.",
+     "definitionFit": "To block someone's path or progress is to hinder them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 3,
@@ -73,7 +215,34 @@
     "text": "Joint manoeuvres? On the contrary!",
     "enumeration": "6"
    },
-   "solution": "KNEELS"
+   "solution": "KNEELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Joint manoeuvres? On the contrary!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Joint manoeuvres? On the contrary!",
+       "at": 0,
+       "note": "swap the two words round: somebody manoeuvres a joint, one found in the leg"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Joint manoeuvres' sounds like allied armies training together. 'On the contrary' flips the words, so 'manoeuvres' becomes a verb and the joint is part of the body.",
+     "definitionFit": "Someone going down in prayer or to propose is bending a leg joint to do it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Joint"
+    }
+   }
   },
   {
    "number": 4,
@@ -87,7 +256,41 @@
     "text": "Doctor grounded the person nobody expects to win",
     "enumeration": "8"
    },
-   "solution": "UNDERDOG"
+   "solution": "UNDERDOG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the person nobody expects to win",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Doctor",
+       "at": 0,
+       "note": "to doctor something is to tamper with it, so the letters are altered in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "grounded",
+       "at": 7,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sensible doctor is the contestant with no chance.",
+     "walkthrough": "'Doctor' looks like a person but is a verb, telling you to tamper with GROUNDED.",
+     "definitionFit": "The competitor given little chance, the opposite of the favourite."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Doctor"
+    }
+   }
   },
   {
    "number": 5,
@@ -101,7 +304,40 @@
     "text": "Creature needing fresh shirt",
     "enumeration": "4"
    },
-   "solution": "NEWT"
+   "solution": "NEWT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Creature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fresh",
+       "at": 17,
+       "gives": "NEW",
+       "note": "fresh means new, as in a fresh start"
+      },
+      {
+       "words": "shirt",
+       "at": 23,
+       "gives": "T",
+       "note": "a T is a T-shirt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some animal has to change its clothes.",
+     "definitionFit": "A small pond-dwelling amphibian, so one example of an animal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fresh"
+    }
+   }
   },
   {
    "number": 6,
@@ -115,7 +351,62 @@
     "text": "Water and air for men in sort of steel cage",
     "enumeration": "8"
    },
-   "solution": "ELEMENTS"
+   "solution": "ELEMENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Water and air",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "one piece goes within another"
+      },
+      {
+       "text": "cage",
+       "at": 39,
+       "note": "a cage encloses what it holds, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "sort of",
+         "at": 25,
+         "note": "sort can mean arrange, so the letters are put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "steel",
+         "at": 33,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "men",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Prisoners held in a metal cage are given the bare necessities of life.",
+     "walkthrough": "'Sort of' rearranges STEEL into ELE and TS, and 'in ... cage' shuts MEN up between them.",
+     "definitionFit": "Two of the four basic substances of the ancient world, along with earth and fire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sort"
+    }
+   }
   },
   {
    "number": 7,
@@ -129,7 +420,48 @@
     "text": "Loses breath on the Spanish train",
     "enumeration": "6"
    },
-   "solution": "DIESEL"
+   "solution": "DIESEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "train",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 13,
+       "note": "one piece sits on top of the next in a down entry"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Loses breath",
+       "at": 0,
+       "gives": "DIES",
+       "note": "someone who stops breathing for good dies"
+      },
+      {
+       "words": "the Spanish",
+       "at": 16,
+       "gives": "EL",
+       "note": "el is the Spanish word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is left panting aboard a railway service in Spain.",
+     "walkthrough": "'The Spanish' seems to describe the train, but it is a word for 'the' in Spanish.",
+     "definitionFit": "A locomotive with that kind of oil-burning engine is called by the engine's name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spanish"
+    }
+   }
   },
   {
    "number": 8,
@@ -143,7 +475,48 @@
     "text": "Where the tabloids pronounce on Germany?",
     "enumeration": "6"
    },
-   "solution": "GUTTER"
+   "solution": "GUTTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where the tabloids",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 29,
+       "note": "on can mean added after, so one piece follows another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Germany",
+       "at": 32,
+       "gives": "G",
+       "note": "G is an abbreviation for German or Germany"
+      },
+      {
+       "words": "pronounce",
+       "at": 19,
+       "gives": "UTTER",
+       "note": "to pronounce a word is to utter it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Popular newspapers hold forth about a foreign country.",
+     "walkthrough": "'On' means following, so the word for 'pronounce' comes after Germany's G. Sensational British tabloid newspapers are nicknamed the gutter press.",
+     "definitionFit": "Sensational newspapers are proverbially found in this lowly roadside channel, giving the press its nickname."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "pronounce"
+    }
+   }
   },
   {
    "number": 9,
@@ -157,7 +530,51 @@
     "text": "Damages those left at the inn",
     "enumeration": "6"
    },
-   "solution": "HOSTEL"
+   "solution": "HOSTEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "inn",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Damages",
+         "at": 0,
+         "note": "damaging something breaks it up, so the letters lose their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "those",
+         "at": 8,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "left",
+       "at": 14,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vandal wrecks belongings that guests forgot at a pub.",
+     "walkthrough": "'Damages' rearranges THOSE into HOSTE; 'left' is a direction, not 'abandoned'.",
+     "definitionFit": "Both are places offering travellers a bed for the night."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 10,
@@ -171,7 +588,47 @@
     "text": "The second little trial was the most gratifying",
     "enumeration": "8"
    },
-   "solution": "SWEETEST"
+   "solution": "SWEETEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the most gratifying",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "second",
+       "at": 4,
+       "gives": "S",
+       "note": "S is short for second, the unit of time"
+      },
+      {
+       "words": "little",
+       "at": 11,
+       "gives": "WEE",
+       "note": "wee is a Scottish word for little"
+      },
+      {
+       "words": "trial",
+       "at": 18,
+       "gives": "TEST",
+       "note": "a trial is a test, as in a trial run"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Of several small ordeals, number two gave the greatest satisfaction.",
+     "walkthrough": "'Second' is the unit of time, not a place in a sequence.",
+     "definitionFit": "Success or revenge that is most pleasing is described with this superlative of taste."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "second"
+    }
+   }
   },
   {
    "number": 11,
@@ -185,7 +642,62 @@
     "text": "Someone who knows popular colour is coming back",
     "enumeration": "7"
    },
-   "solution": "INSIDER"
+   "solution": "INSIDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Someone who knows",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "popular",
+       "at": 18,
+       "gives": "IN",
+       "note": "something popular or fashionable is in"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "coming back",
+         "at": 36,
+         "note": "coming back is travelling the opposite way, so letters run from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "colour",
+           "at": 26,
+           "gives": "RED",
+           "note": "red is a colour"
+          },
+          {
+           "words": "is",
+           "at": 33
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fashion expert says a favourite shade is due for a revival.",
+     "walkthrough": "'Coming back' turns RED and IS together, making SIDER.",
+     "definitionFit": "A person within an organisation has access to its private information."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "popular"
+    }
+   }
   },
   {
    "number": 12,
@@ -199,7 +711,41 @@
     "text": "Perhaps count the fish for the young master",
     "enumeration": "8"
    },
-   "solution": "LORDLING"
+   "solution": "LORDLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the young master",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Perhaps count",
+       "at": 0,
+       "gives": "LORD",
+       "note": "a count is a nobleman, and perhaps says he is one example of a lord"
+      },
+      {
+       "words": "the fish",
+       "at": 14,
+       "gives": "LING",
+       "note": "ling is a food fish of the cod family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to tally the catch on behalf of the boss's son.",
+     "walkthrough": "'Count' looks like a verb, but he is a nobleman.",
+     "definitionFit": "The suffix makes a small or junior version, so it is a youthful nobleman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "count"
+    }
+   }
   },
   {
    "number": 13,
@@ -213,7 +759,59 @@
     "text": "Fail to follow lead of green movement on energy",
     "enumeration": "6"
    },
-   "solution": "RENEGE"
+   "solution": "RENEGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fail to follow lead",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 38,
+       "note": "one piece is attached to another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "movement",
+         "at": 29,
+         "note": "movement means shifting about, so the letters change places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "green",
+         "at": 23,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "energy",
+       "at": 41,
+       "gives": "E",
+       "note": "E is the physics symbol for energy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone will not take the environmentalists' advice about power.",
+     "walkthrough": "'Green movement' suggests environmentalists, but 'movement' rearranges GREEN into RENEG. The definition comes from card games, where players must follow the suit led.",
+     "definitionFit": "In card games such as whist, it means to play a different suit when able to follow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lead"
+    }
+   }
   },
   {
    "number": 14,
@@ -227,7 +825,30 @@
     "text": "Going down in a straighter line, his job is often a drain",
     "enumeration": "7"
    },
-   "solution": "PLUMBER"
+   "solution": "PLUMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Going down in a straighter line",
+      "at": 0,
+      "meaning": "more exactly vertical, like a weighted string that hangs true"
+     },
+     {
+      "text": "his job is often a drain",
+      "at": 33,
+      "meaning": "the tradesman who unblocks pipes"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first half needs the adjective 'plumb', meaning vertical, in its comparative form. In the second, the drain is a real pipe rather than something exhausting.",
+     "definitionFit": "Plumb means exactly vertical, so more vertical takes -er; the tradesman's work is on blocked pipes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drain"
+    }
+   }
   },
   {
    "number": 15,
@@ -238,10 +859,43 @@
    },
    "length": 4,
    "clue": {
-    "text": "Rum one event",
+    "text": "Run one event",
     "enumeration": "4"
    },
-   "solution": "RACE"
+   "solution": "RACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "event",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Run",
+       "at": 0,
+       "gives": "R",
+       "note": "R is the cricket abbreviation for run"
+      },
+      {
+       "words": "one",
+       "at": 4,
+       "gives": "ACE",
+       "note": "an ace is the one in a pack of cards"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody should organise a single occasion.",
+     "definitionFit": "A contest of speed is one item on an athletics programme."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Run"
+    }
+   }
   },
   {
    "number": 16,
@@ -255,7 +909,27 @@
     "text": "Takes the bones out of the steaks",
     "enumeration": "7"
    },
-   "solution": "FILLETS"
+   "solution": "FILLETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Takes the bones out of",
+      "at": 0,
+      "meaning": "prepares fish or meat by removing the hard parts"
+     },
+     {
+      "text": "the steaks",
+      "at": 23,
+      "meaning": "boneless cuts of meat, often the tenderest"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a verb it is what a fishmonger does when boning; as a plural noun it is boneless cuts."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -269,7 +943,41 @@
     "text": "Girl's bloomer is a catastrophe",
     "enumeration": "8"
    },
-   "solution": "DISASTER"
+   "solution": "DISASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "catastrophe",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Girl's",
+       "at": 0,
+       "gives": "DIS",
+       "note": "Di, short for Diana, is a girl's name, here with its possessive S"
+      },
+      {
+       "words": "bloomer",
+       "at": 7,
+       "gives": "ASTER",
+       "note": "a bloomer is something that blooms, and an aster is a daisy-like flower"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman's blunder turns out to be calamitous.",
+     "walkthrough": "'Bloomer' suggests a blunder, or old-fashioned underwear, but it is a flower.",
+     "definitionFit": "Both are words for a sudden calamity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bloomer"
+    }
+   }
   },
   {
    "number": 18,
@@ -283,7 +991,52 @@
     "text": "Is it fair moving the church, or a piece of trickery?",
     "enumeration": "8"
    },
-   "solution": "ARTIFICE"
+   "solution": "ARTIFICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a piece of trickery",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "moving",
+         "at": 11,
+         "note": "moving means changing position, so the letters shift around"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it fair",
+         "at": 3,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "the church",
+       "at": 18,
+       "gives": "CE",
+       "note": "CE is short for Church of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether relocating a place of worship is just or a con.",
+     "walkthrough": "'Moving' rearranges IT FAIR into ARTIFI; CE is the Church of England.",
+     "definitionFit": "A cunning device or stratagem meant to deceive."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "moving"
+    }
+   }
   },
   {
    "number": 19,
@@ -297,7 +1050,53 @@
     "text": "Ruby put scarf in river",
     "enumeration": "8"
    },
-   "solution": "FORTIETH"
+   "solution": "FORTIETH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ruby",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put",
+       "at": 5,
+       "note": "to put something somewhere is to place it, here within another piece"
+      },
+      {
+       "text": "in",
+       "at": 15,
+       "note": "one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "river",
+       "at": 18,
+       "gives": "FORTH",
+       "note": "the Forth is a river in Scotland"
+      },
+      {
+       "words": "scarf",
+       "at": 9,
+       "gives": "TIE",
+       "note": "a scarf knotted at the neck is a tie"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman called Ruby dropped her scarf into the water.",
+     "walkthrough": "'Ruby' looks like a woman's name, but it is the name for one particular wedding anniversary. 'Put ... in' places TIE inside FORTH, a Scottish river.",
+     "definitionFit": "A ruby wedding marks that number of years of marriage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ruby"
+    }
+   }
   },
   {
    "number": 20,
@@ -311,7 +1110,65 @@
     "text": "Put cover back on novel quandary",
     "enumeration": "7"
    },
-   "solution": "DILEMMA"
+   "solution": "DILEMMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quandary",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Put",
+       "at": 0,
+       "note": "to put one thing on another is to attach it"
+      },
+      {
+       "text": "on",
+       "at": 15,
+       "note": "one piece is attached to another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 10,
+         "note": "going back means running in the opposite direction, so letters are read right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cover",
+         "at": 4,
+         "gives": "LID",
+         "note": "a lid is a cover for a pot or box"
+        }
+       ]
+      },
+      {
+       "words": "novel",
+       "at": 18,
+       "gives": "EMMA",
+       "note": "Emma is a novel by Jane Austen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reader wonders whether to replace the jacket of a book.",
+     "walkthrough": "'Back' turns LID into DIL, and 'Put ... on' joins it to Jane Austen's EMMA.",
+     "definitionFit": "Both mean a difficult choice with no easy way out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 21,
@@ -325,7 +1182,51 @@
     "text": "Starts to rent it out to the group",
     "enumeration": "4"
    },
-   "solution": "TRIO"
+   "solution": "TRIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "group",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "Starts",
+       "at": 0,
+       "note": "the start of a word is its opening letter, so take that from each"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to",
+       "at": 7
+      },
+      {
+       "words": "rent",
+       "at": 10
+      },
+      {
+       "words": "it",
+       "at": 15
+      },
+      {
+       "words": "out",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A landlord begins letting a property to a band.",
+     "definitionFit": "A set of three, such as three musicians."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Starts"
+    }
+   }
   },
   {
    "number": 22,
@@ -339,7 +1240,39 @@
     "text": "Hope to reach a high point in the church",
     "enumeration": "6"
    },
-   "solution": "ASPIRE"
+   "solution": "ASPIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hope to reach",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 14
+      },
+      {
+       "words": "high point in the church",
+       "at": 16,
+       "gives": "SPIRE",
+       "note": "a spire is the tall pointed top of a church"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ambitious cleric wants a senior religious post.",
+     "walkthrough": "The 'high point' is part of the building, not of a clerical career.",
+     "definitionFit": "To have an ambition is to set one's sights on something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "high"
+    }
+   }
   },
   {
    "number": 23,
@@ -353,7 +1286,70 @@
     "text": "Woodland gods lie around in terrible sin",
     "enumeration": "6"
    },
-   "solution": "SILENI"
+   "solution": "SILENI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Woodland gods",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "terrible",
+         "at": 28,
+         "note": "terrible means in a bad state, so the letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sin",
+         "at": 37,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "around",
+         "at": 18,
+         "note": "around can mean here and there, so the letters are moved about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lie",
+         "at": 14,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Forest deities lounge about in wicked debauchery.",
+     "walkthrough": "'Around' makes ILE from LIE, 'terrible' makes SNI from SIN, and 'in' puts the first inside the second.",
+     "definitionFit": "In Greek myth they are drunken forest spirits like satyrs, named for the tutor of Dionysus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lie"
+    }
+   }
   },
   {
    "number": 24,
@@ -367,7 +1363,72 @@
     "text": "Firm, you said, brought in outside salesman to get the money back",
     "enumeration": "6"
    },
-   "solution": "RECOUP"
+   "solution": "RECOUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "get the money back",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "brought in outside",
+       "at": 16,
+       "note": "what is brought in goes inside, with something else left on the outside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "salesman",
+       "at": 35,
+       "gives": "REP",
+       "note": "a rep is a sales representative"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Firm",
+         "at": 0,
+         "gives": "CO",
+         "note": "Co. is short for company"
+        },
+        {
+         "op": "homophone",
+         "spelt": "U",
+         "indicators": [
+          {
+           "text": "said",
+           "at": 10,
+           "note": "said means spoken, so a word is taken by its sound"
+          }
+         ],
+         "parts": [
+          {
+           "words": "you",
+           "at": 6,
+           "gives": "YOU",
+           "note": "the pronoun has the same sound as a single letter's name"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A company hired an external sales rep to recover its losses.",
+     "walkthrough": "'Outside salesman' reads as a hired rep, but 'brought in outside' puts REP around CO and U.",
+     "definitionFit": "To regain what was spent or lost."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outside"
+    }
+   }
   },
   {
    "number": 25,
@@ -381,7 +1442,71 @@
     "text": "Going round over circuits including island run",
     "enumeration": "6"
    },
-   "solution": "SPIRAL"
+   "solution": "SPIRAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Going round",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "including",
+       "at": 26,
+       "note": "including means containing, so one piece holds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "over",
+         "at": 12,
+         "note": "turned over means flipped, so letters run from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "circuits",
+         "at": 17,
+         "gives": "LAPS",
+         "note": "laps are circuits of a track"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "island",
+         "at": 36,
+         "gives": "I",
+         "note": "I is the map abbreviation for island"
+        },
+        {
+         "words": "run",
+         "at": 43,
+         "gives": "R",
+         "note": "R is the cricket abbreviation for run"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A motorsport or running course goes over laps that take in an island.",
+     "walkthrough": "'Over' turns LAPS into SPAL, and 'including' has it hold I and R.",
+     "definitionFit": "It describes something winding in a continuous curve, like a staircase."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 26,
@@ -395,7 +1520,65 @@
     "text": "A broken reed, soundly thrashed and abandoned",
     "enumeration": "8"
    },
-   "solution": "DERELICT"
+   "solution": "DERELICT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "abandoned",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 2,
+         "note": "something broken is in pieces, so the letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "reed",
+         "at": 9,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "homophone",
+       "spelt": "LICT",
+       "indicators": [
+        {
+         "text": "soundly",
+         "at": 15,
+         "note": "soundly is read as 'by its sound', so a word is taken by ear"
+        }
+       ],
+       "parts": [
+        {
+         "words": "thrashed",
+         "at": 23,
+         "gives": "LICKED",
+         "note": "thrashed means licked, as in beaten easily"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A feeble person is beaten up badly and left behind.",
+     "walkthrough": "'Soundly' seems to mean thoroughly, but it signals that LICKED is heard as LICT. 'Broken' turns REED into DERE.",
+     "definitionFit": "A building deserted by its owner and left to fall into ruin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "soundly"
+    }
+   }
   },
   {
    "number": 27,
@@ -409,7 +1592,48 @@
     "text": "In America diplomats find alien bodies",
     "enumeration": "4"
    },
-   "solution": "UFOS"
+   "solution": "UFOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "alien bodies",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "America",
+       "at": 3,
+       "gives": "US",
+       "note": "US is short for United States"
+      },
+      {
+       "words": "diplomats",
+       "at": 11,
+       "gives": "FO",
+       "note": "FO is the Foreign Office, the British department that employs diplomats"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Embassy staff in the States discover dead extraterrestrials.",
+     "walkthrough": "'Bodies' are objects in the sky, not corpses. FO is the Foreign Office, Britain's ministry for diplomacy.",
+     "definitionFit": "Flying objects nobody can explain are popularly taken for spacecraft from other worlds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bodies"
+    }
+   }
   },
   {
    "number": 28,
@@ -423,7 +1647,41 @@
     "text": "Recognise how to deny it if tortured",
     "enumeration": "8"
    },
-   "solution": "IDENTIFY"
+   "solution": "IDENTIFY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Recognise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "tortured",
+       "at": 28,
+       "note": "torture twists its victim, so the letters are twisted out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "deny it if",
+       "at": 17,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A captive learns how to hold out under interrogation.",
+     "walkthrough": "'Tortured' rearranges DENY IT IF.",
+     "definitionFit": "To know who or what something is, as a witness does at a police parade."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tortured"
+    }
+   }
   },
   {
    "number": 29,
@@ -437,7 +1695,48 @@
     "text": "Shin, for example, contains top class of beef",
     "enumeration": "6"
    },
-   "solution": "BOVINE"
+   "solution": "BOVINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of beef",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "contains",
+       "at": 19,
+       "note": "contains means holds inside, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Shin, for example",
+       "at": 0,
+       "gives": "BONE",
+       "note": "the shin is one example of a bone"
+      },
+      {
+       "words": "top class",
+       "at": 28,
+       "gives": "VI",
+       "note": "VI is the sixth form in Roman numerals, the senior class of a British school"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cut such as shin has meat of the finest quality.",
+     "walkthrough": "'Top class' is not about quality: it is the sixth form, the oldest pupils in a British school, written VI. 'Contains' puts it inside BONE.",
+     "definitionFit": "It is the adjective for cattle, the animals that supply the meat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "class"
+    }
+   }
   },
   {
    "number": 30,
@@ -451,7 +1750,41 @@
     "text": "Senior journalist resisted the changes",
     "enumeration": "8"
    },
-   "solution": "EDITRESS"
+   "solution": "EDITRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Senior journalist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "the changes",
+       "at": 27,
+       "note": "changes are alterations, so the letters are altered in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "resisted",
+       "at": 18,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A veteran reporter fought against reform at the paper.",
+     "walkthrough": "'The changes' rearranges RESISTED.",
+     "definitionFit": "A dated word for a woman in charge of a newspaper or magazine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "changes"
+    }
+   }
   },
   {
    "number": 31,
@@ -465,7 +1798,53 @@
     "text": "Talk of society stunner, say",
     "enumeration": "6"
    },
-   "solution": "SPEECH"
+   "solution": "SPEECH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Talk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "society",
+       "at": 8,
+       "gives": "S"
+      },
+      {
+       "op": "homophone",
+       "spelt": "PEECH",
+       "indicators": [
+        {
+         "text": "say",
+         "at": 25,
+         "note": "to say something is to speak it, so a word is taken by its sound"
+        }
+       ],
+       "parts": [
+        {
+         "words": "stunner",
+         "at": 16,
+         "gives": "PEACH",
+         "note": "a peach is a very attractive person or thing"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is gossip about some high-class beauty.",
+     "walkthrough": "'Say' looks like 'for example', but it signals that PEACH is heard, giving PEECH.",
+     "definitionFit": "Both are an address given to an audience."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
+   }
   }
  ]
 }
