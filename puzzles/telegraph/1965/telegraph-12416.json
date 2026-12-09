@@ -15,8 +15,57 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
+  "printed": {
+   "1-across": "HOLDINGOUT",
+   "1-down": "HARM",
+   "2-down": "LIGHTWORK",
+   "3-down": "INERT",
+   "4-down": "GALLOWS",
+   "5-down": "UTENSIL",
+   "6-across": "ITEM",
+   "7-down": "TWAIN",
+   "10-across": "ROGUE",
+   "11-across": "LIEINWAIT",
+   "12-across": "STATIONS",
+   "13-across": "BONAR",
+   "14-down": "APOTHECARY",
+   "15-across": "PROFESS",
+   "16-down": "ESOTERIC",
+   "17-across": "LIONESS",
+   "18-down": "EXPONENTS",
+   "19-across": "TAKEOFF",
+   "20-down": "FEATURE",
+   "21-down": "SUPPERS",
+   "22-across": "ELATE",
+   "23-down": "ACTOR",
+   "24-across": "APPARENT",
+   "25-down": "REALM",
+   "26-down": "AXIS",
+   "27-across": "ATTRIBUTE",
+   "28-across": "ANNEX",
+   "29-across": "YORK",
+   "30-across": "PESSIMISTS"
+  },
+  "looked": {
+   "9-down": {
+    "answer": "ONEBYONE",
+    "sure": 98,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "STEEPLE",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,7 +85,28 @@
      }
     ]
    },
-   "solution": "HOLDINGOUT"
+   "solution": "HOLDINGOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Persisting",
+      "at": 0,
+      "meaning": "refusing to give in, as a garrison does under siege"
+     },
+     {
+      "text": "making an offer",
+      "at": 14,
+      "meaning": "extending something towards a person for them to take"
+     }
+    ],
+    "explanation": {
+     "surface": "A bidder keeps putting in the same proposal.",
+     "definitionFit": "A garrison that resists to the end persists; a person extending a hand with a gift in it is offering it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -50,7 +120,41 @@
     "text": "Damage the initial bomb weapon",
     "enumeration": "4"
    },
-   "solution": "HARM"
+   "solution": "HARM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Damage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "initial bomb",
+       "at": 11,
+       "gives": "H",
+       "note": "the bomb known by an initial is the hydrogen bomb, the H-bomb"
+      },
+      {
+       "words": "weapon",
+       "at": 24,
+       "gives": "ARM",
+       "note": "an arm is a weapon, as in small arms"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sabotages the first bomb of an arsenal.",
+     "walkthrough": "'Initial' does not ask for the first letter of 'bomb': it means the bomb named by an initial.",
+     "definitionFit": "As verb or noun, both words mean injury or hurt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "initial"
+    }
+   }
   },
   {
    "number": 2,
@@ -70,7 +174,35 @@
      }
     ]
    },
-   "solution": "LIGHTWORK"
+   "solution": "LIGHTWORK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The product of many hands in a lamp factory?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The product of many hands in a lamp factory",
+       "at": 0,
+       "note": "a proverb says what many hands make, and a lamp factory's staff are busy with the same thing in another sense"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A large workforce turns out lamps on a production line.",
+     "walkthrough": "The proverb is 'many hands make light work'; in a lamp factory the work is literally on lights.",
+     "definitionFit": "The proverb promises an easy task when many hands share it, and lamp-making is a job concerned with illumination."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hands"
+    }
+   }
   },
   {
    "number": 3,
@@ -84,7 +216,40 @@
     "text": "Nitre compound, chemically inactive",
     "enumeration": "5"
    },
-   "solution": "INERT"
+   "solution": "INERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "chemically inactive",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "compound",
+       "at": 6,
+       "note": "to compound is to mix ingredients together, so letters are mixed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nitre",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chemist notes that a saltpetre compound does not react.",
+     "walkthrough": "'compound' looks like a chemist's noun, but it is the anagram signal.",
+     "definitionFit": "Gases such as argon that do not react are described by this word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "compound"
+    }
+   }
   },
   {
    "number": 4,
@@ -95,10 +260,45 @@
    },
    "length": 7,
    "clue": {
-    "text": "A/measure of gravity enables them to do their deadly work",
+    "text": "A measure of gravity enables them to do their deadly work",
     "enumeration": "7"
    },
-   "solution": "GALLOWS"
+   "solution": "GALLOWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "them to do their deadly work",
+      "at": 29,
+      "note": "a loose description of things that kill; 'them' suits a noun with a plural form"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A measure of gravity",
+       "at": 0,
+       "gives": "G",
+       "note": "g is the symbol for the acceleration due to gravity"
+      },
+      {
+       "words": "enables",
+       "at": 21,
+       "gives": "ALLOWS",
+       "note": "enables means permits, or allows"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some mysterious killers rely on gravity for their trade.",
+     "walkthrough": "The whole clue is also literally true, since a hanging depends on the drop.",
+     "definitionFit": "The frame used for hanging people does deadly work, and its name is plural in form."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gravity"
+    }
+   }
   },
   {
    "number": 5,
@@ -109,10 +309,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "Sunlit 'e made something use",
+    "text": "Sunlit 'e made something of use",
     "enumeration": "7"
    },
-   "solution": "UTENSIL"
+   "solution": "UTENSIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "something of use",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "made",
+       "at": 10,
+       "note": "made into a new thing, so letters are built into another word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sunlit 'e",
+       "at": 0,
+       "gives": "SUNLITE",
+       "note": "the letters as written, S-U-N-L-I-T and E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Cockney standing in the sunshine produced a handy object.",
+     "definitionFit": "A kitchen tool or implement is an object made to be used."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "made"
+    }
+   }
   },
   {
    "number": 6,
@@ -126,7 +360,48 @@
     "text": "It takes little space in print",
     "enumeration": "4"
    },
-   "solution": "ITEM"
+   "solution": "ITEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It takes little space in print",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 3,
+       "note": "taking something means having it added on alongside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It",
+       "at": 0,
+       "gives": "IT"
+      },
+      {
+       "words": "little space in print",
+       "at": 9,
+       "gives": "EM",
+       "note": "an em is a printer's unit of width, used for spacing"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A short piece occupies only a small corner of the newspaper.",
+     "walkthrough": "The whole clue is also the definition.",
+     "definitionFit": "A brief piece of news in a paper fills only a few lines of a column."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "space"
+    }
+   }
   },
   {
    "number": 7,
@@ -140,7 +415,31 @@
     "text": "Mark Two?",
     "enumeration": "5"
    },
-   "solution": "TWAIN"
+   "solution": "TWAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mark",
+      "at": 0,
+      "meaning": "the American novelist of that first name, who wrote Huckleberry Finn"
+     },
+     {
+      "text": "Two",
+      "at": 5,
+      "meaning": "an old word for a pair, as in 'never the ... shall meet'"
+     }
+    ],
+    "explanation": {
+     "surface": "The second version of a machine or model.",
+     "walkthrough": "The novelist Samuel Clemens took his pen name from a riverboat call meaning two fathoms deep.",
+     "definitionFit": "It is the surname of the author Mark who wrote Tom Sawyer, and an archaic word for a couple."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Mark"
+    }
+   }
   },
   {
    "number": 8,
@@ -153,6 +452,37 @@
    "clue": {
     "text": "What gummy hairdressing will do, though requiring some ticks!",
     "enumeration": "10"
+   },
+   "solution": "MATTRESSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "requiring some ticks",
+      "at": 40,
+      "note": "ticks are strong cloth cases; the words describe objects that need them"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "MAT TRESSES",
+     "parts": [
+      {
+       "words": "What gummy hairdressing will do",
+       "at": 0,
+       "note": "a sticky lotion clumps locks of hair together"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sticky hair lotion does its job but attracts insects.",
+     "walkthrough": "A tick is not a bug or a check mark here but the cloth case holding bedding stuffing.",
+     "definitionFit": "Bedding pads need ticks, the stout fabric covers that hold their stuffing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ticks"
+    }
    }
   },
   {
@@ -176,6 +506,29 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ONEBYONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unit square",
+      "at": 0,
+      "meaning": "a shape each of whose sides measures a single unit"
+     },
+     {
+      "text": "in single file",
+      "at": 12,
+      "meaning": "individually, each person following the last"
+     }
+    ],
+    "explanation": {
+     "surface": "A military unit in square formation lines up in a column.",
+     "definitionFit": "A unit square has length and breadth of 1, and people in single file pass singly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Unit"
+    }
    }
   },
   {
@@ -190,7 +543,62 @@
     "text": "Go back into French Street; he will take you in!",
     "enumeration": "5"
    },
-   "solution": "ROGUE"
+   "solution": "ROGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he will take you in",
+      "at": 28,
+      "note": "a sentence describing a person who deceives"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 8,
+       "note": "one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "French Street",
+       "at": 13,
+       "gives": "RUE",
+       "note": "rue is the French for street"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 3,
+         "note": "back means in the opposite direction, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Go",
+         "at": 0,
+         "gives": "GO",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Return to a Paris street, where a kind man will offer you shelter.",
+     "walkthrough": "'Take you in' sounds like hospitality, but it means deceive. 'Back' turns GO to OG, which goes 'into' RUE.",
+     "definitionFit": "To take someone in is to cheat them, which a scoundrel does."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "take"
+    }
+   }
   },
   {
    "number": 11,
@@ -214,7 +622,43 @@
      }
     ]
    },
-   "solution": "LIEINWAIT"
+   "solution": "LIEINWAIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "before the spring",
+      "at": 39,
+      "note": "a loose definition: the spring is a pounce, and this is what an ambusher does first"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Stay late in bed",
+       "at": 0,
+       "gives": "LIEIN",
+       "note": "to lie in is to stay in bed past the usual hour"
+      },
+      {
+       "words": "exercise patience",
+       "at": 21,
+       "gives": "WAIT",
+       "note": "to be patient is to wait"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sleeps through the winter until the weather improves.",
+     "walkthrough": "'Spring' is not the season but the leap of an attacker.",
+     "definitionFit": "A hunter or ambusher does this, hiding until the moment to pounce."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spring"
+    }
+   }
   },
   {
    "number": 12,
@@ -228,7 +672,31 @@
     "text": "Stops presumably, though they were once fast times",
     "enumeration": "8"
    },
-   "solution": "STATIONS"
+   "solution": "STATIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stops presumably",
+      "at": 0,
+      "meaning": "places where a train halts"
+     },
+     {
+      "text": "they were once fast times",
+      "at": 25,
+      "meaning": "days of fasting, on Wednesdays and Fridays, in the early Church"
+     }
+    ],
+    "explanation": {
+     "surface": "Something slow today used to move at great speed.",
+     "walkthrough": "'Fast' means going without food: the early Church's Wednesday and Friday fasts had this name.",
+     "definitionFit": "Trains stop at them, and the early Church's weekly fasts were known by the same word."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fast"
+    }
+   }
   },
   {
    "number": 13,
@@ -242,7 +710,54 @@
     "text": "Law that got on in the bar",
     "enumeration": "5"
    },
-   "solution": "SONAR"
+   "solution": "BONAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Law",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "got",
+       "at": 9,
+       "note": "to have got something is to be holding it"
+      },
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in places one part inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bar",
+       "at": 23,
+       "gives": "BAR",
+       "note": "taken as written"
+      },
+      {
+       "words": "on",
+       "at": 13,
+       "gives": "ON",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lawyer made a successful career in court.",
+     "walkthrough": "'Law' is a surname, not a legal code: Andrew Bonar Law was British Prime Minister in 1922-23.",
+     "definitionFit": "The first name by which the Prime Minister surnamed Law was known."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Law"
+    }
+   }
   },
   {
    "number": 14,
@@ -256,7 +771,35 @@
     "text": "A simple supplier who some times dispensed with retorts",
     "enumeration": "10"
    },
-   "solution": "APOTHECARY"
+   "solution": "APOTHECARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A simple supplier who some times dispensed with retorts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A simple supplier who some times dispensed with retorts",
+       "at": 0,
+       "note": "a simple is a herbal remedy, to dispense is to make up medicine, and a retort is a glass vessel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dim-witted tradesman does not bother to answer back.",
+     "walkthrough": "'Dispensed with' looks like 'did without', and 'retorts' like replies; they are medicines made up with laboratory glassware.",
+     "definitionFit": "An old-time druggist sold simples, or herbal medicines, and prepared them in distilling vessels."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "simple"
+    }
+   }
   },
   {
    "number": 15,
@@ -270,7 +813,48 @@
     "text": "Make a declaration of entering journalism?",
     "enumeration": "7"
    },
-   "solution": "PROFESS"
+   "solution": "PROFESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make a declaration",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "entering",
+       "at": 22,
+       "note": "entering means going inside something"
+      }
+     ],
+     "parts": [
+      {
+       "words": "journalism",
+       "at": 31,
+       "gives": "PRESS",
+       "note": "the press is journalism as a whole"
+      },
+      {
+       "words": "of",
+       "at": 19,
+       "gives": "OF",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone announces a new career with a newspaper.",
+     "walkthrough": "'Of' looks like a mere joining word but supplies letters.",
+     "definitionFit": "To declare openly, as a believer does with a faith."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "of"
+    }
+   }
   },
   {
    "number": 16,
@@ -281,10 +865,42 @@
    },
    "length": 8,
    "clue": {
-    "text": "Ice store so contrived as to bo secret",
+    "text": "Ice store so contrived as to be secret",
     "enumeration": "8"
    },
-   "solution": "ESOTERIC"
+   "solution": "ESOTERIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "secret",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "so contrived as to be",
+       "at": 10,
+       "note": "contrived means artfully arranged, so letters are put in a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ice store",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cold store is built where nobody will find it.",
+     "definitionFit": "Knowledge kept to a small initiated circle is secret from everyone else."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "contrived"
+    }
+   }
   },
   {
    "number": 17,
@@ -298,7 +914,43 @@
     "text": "She could be the source of Leo's sin!",
     "enumeration": "7"
    },
-   "solution": "LIONESS"
+   "solution": "LIONESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could be the source of",
+       "at": 4,
+       "note": "one set of letters may yield another when rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Leo's sin",
+       "at": 27,
+       "gives": "LEOSSIN",
+       "note": "the letters as written, L-E-O-S-S-I-N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A temptress may have led Leo astray.",
+     "walkthrough": "The definition is only 'She', but the whole clue helps: Leo is the Lion, and she is his mate.",
+     "definitionFit": "A female big cat is a 'she', and the natural temptation for Leo the Lion."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Leo's"
+    }
+   }
   },
   {
    "number": 18,
@@ -312,7 +964,29 @@
     "text": "Those who explain certain powers of mathematics",
     "enumeration": "9"
    },
-   "solution": "EXPONENTS"
+   "solution": "EXPONENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Those who explain",
+      "at": 0,
+      "meaning": "people who expound a theory or idea"
+     },
+     {
+      "text": "certain powers of mathematics",
+      "at": 18,
+      "meaning": "the small raised figures showing how often a number is multiplied by itself"
+     }
+    ],
+    "explanation": {
+     "surface": "Teachers set out what mathematics is capable of.",
+     "definitionFit": "Advocates who expound an idea explain it, and the 2 in a squared number is a power."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "powers"
+    }
+   }
   },
   {
    "number": 19,
@@ -332,7 +1006,28 @@
      }
     ]
    },
-   "solution": "TAKEOFF"
+   "solution": "TAKEOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Imitate",
+      "at": 0,
+      "meaning": "to mimic someone for laughs"
+     },
+     {
+      "text": "all that can be done with an unsuccessful play",
+      "at": 8,
+      "meaning": "end its run by removing it from the stage"
+     }
+    ],
+    "explanation": {
+     "surface": "Copying it is the only use for a flop.",
+     "definitionFit": "An impressionist does this to a celebrity, and a theatre does it to a show that flops by ending its run."
+    },
+    "features": {
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 20,
@@ -346,7 +1041,28 @@
     "text": "A film particularly suitable for the close-up?",
     "enumeration": "7"
    },
-   "solution": "FEATURE"
+   "solution": "FEATURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A film",
+      "at": 0,
+      "meaning": "the main full-length picture in a cinema programme"
+     },
+     {
+      "text": "particularly suitable for the close-up",
+      "at": 7,
+      "meaning": "loosely, a part of the face such as the nose, which a near shot shows well"
+     }
+    ],
+    "explanation": {
+     "surface": "A movie contains plenty of intimate camera shots.",
+     "definitionFit": "A full-length movie, and also a part of the face, the thing a close-up displays."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -359,6 +1075,35 @@
    "clue": {
     "text": "This Jack climbs high in his calling",
     "enumeration": "7"
+   },
+   "solution": "STEEPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This Jack climbs high in his calling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This Jack climbs high in his calling",
+       "at": 0,
+       "note": "'Jack' is the end of a workman's job title; the word before it names the tall thing he climbs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ambitious man called Jack rises to the top of his profession.",
+     "walkthrough": "'Climbs high' is literal: a steeplejack repairs spires and tall chimneys. The grid wants the part before 'jack'.",
+     "definitionFit": "It is the kind of Jack whose trade is scaling church spires and chimneys."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "climbs"
+    }
    }
   },
   {
@@ -373,7 +1118,48 @@
     "text": "Meals for one of the classes accommodated amidships",
     "enumeration": "7"
    },
-   "solution": "SUPPERS"
+   "solution": "SUPPERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Meals",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "accommodated",
+       "at": 29,
+       "note": "to be accommodated is to be given room inside something"
+      }
+     ],
+     "parts": [
+      {
+       "words": "amidships",
+       "at": 42,
+       "gives": "SS",
+       "note": "SS, for steamship, is the usual ship; 'amid' says it is wrapped around something"
+      },
+      {
+       "words": "one of the classes",
+       "at": 10,
+       "gives": "UPPER",
+       "note": "the upper class is one of the social classes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Passengers of one class dine in the middle of the liner.",
+     "walkthrough": "'Amidships' is read as 'amid ship', the ship being SS, so UPPER is 'accommodated' in the middle of it.",
+     "definitionFit": "They are evening repasts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "classes"
+    }
+   }
   },
   {
    "number": 22,
@@ -387,7 +1173,41 @@
     "text": "Cheer up even if the note hasn't arrived on time",
     "enumeration": "5"
    },
-   "solution": "ELATE"
+   "solution": "ELATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cheer up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "note",
+       "at": 21,
+       "gives": "E",
+       "note": "E is one of the seven musical notes"
+      },
+      {
+       "words": "hasn't arrived on time",
+       "at": 26,
+       "gives": "LATE",
+       "note": "whatever has not come on time is late"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Keep smiling, although the letter is delayed.",
+     "walkthrough": "The note is musical, not a letter in the post.",
+     "definitionFit": "To raise someone's spirits is to make them joyful."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 23,
@@ -401,7 +1221,34 @@
     "text": "He has a part to play",
     "enumeration": "5"
    },
-   "solution": "ACTOR"
+   "solution": "ACTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He has a part to play",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He has a part to play",
+       "at": 0,
+       "note": "taken literally, the part is a theatrical role"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man has some contribution to make to events.",
+     "walkthrough": "The idiom for having some involvement is taken literally, as a role on the stage.",
+     "definitionFit": "A stage performer is given a role in a drama."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
+   }
   },
   {
    "number": 24,
@@ -415,7 +1262,53 @@
     "text": "Clear that father reverts to his official status",
     "enumeration": "8"
    },
-   "solution": "APPARENT"
+   "solution": "APPARENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "reverts",
+         "at": 18,
+         "note": "to revert is to turn back, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "father",
+         "at": 11,
+         "gives": "PA",
+         "note": "pa is a familiar word for father"
+        }
+       ]
+      },
+      {
+       "words": "his official status",
+       "at": 29,
+       "gives": "PARENT",
+       "note": "on a form, a father is officially a parent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dad is evidently going back to his formal job title.",
+     "walkthrough": "'Reverts' turns PA to AP.",
+     "definitionFit": "Something plain to see is obvious or evident."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reverts"
+    }
+   }
   },
   {
    "number": 25,
@@ -429,7 +1322,35 @@
     "text": "Not the kingdom of Shamm!",
     "enumeration": "5"
    },
-   "solution": "REALM"
+   "solution": "REALM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the kingdom of Shamm!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the kingdom of Shamm",
+       "at": 0,
+       "note": "replace 'sham' in the invented name by its opposite, keep the last letter, and the result is a kingdom"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller denies having been to some exotic eastern land.",
+     "walkthrough": "Shamm is SHAM + M; what is 'not' sham is REAL, and REAL + M is a kingdom.",
+     "definitionFit": "It is a word for a kingdom, and its first four letters mean genuine, the opposite of sham."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Shamm"
+    }
+   }
   },
   {
    "number": 26,
@@ -443,7 +1364,42 @@
     "text": "A cricket team's turning point",
     "enumeration": "4"
    },
-   "solution": "AXIS"
+   "solution": "AXIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "turning point",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A",
+       "note": "taken as written"
+      },
+      {
+       "words": "cricket team's",
+       "at": 2,
+       "gives": "XIS",
+       "note": "a cricket side has eleven players, XI in Roman numerals, and the 's adds S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A struggling cricket side's fortunes change.",
+     "walkthrough": "'Turning point' is literal: what something rotates about.",
+     "definitionFit": "A wheel or planet rotates about this central line."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "turning"
+    }
+   }
   },
   {
    "number": 27,
@@ -457,7 +1413,58 @@
     "text": "Characteristic trait redeveloped by a Scottish island",
     "enumeration": "9"
    },
-   "solution": "ATTRIBUTE"
+   "solution": "ATTRIBUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Characteristic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 33,
+       "note": "by means next to, so the parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "redeveloped",
+         "at": 21,
+         "note": "redeveloped means built again in another form, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "trait",
+         "at": 15
+        }
+       ]
+      },
+      {
+       "words": "a Scottish island",
+       "at": 36,
+       "gives": "BUTE",
+       "note": "Bute is an island in the Firth of Clyde"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scottish island community has revived a typical local habit.",
+     "walkthrough": "'Characteristic' looks like an adjective for 'trait', but it is a noun. 'Redeveloped' turns TRAIT to ATTRI.",
+     "definitionFit": "Both are nouns for a quality belonging to a person or thing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Characteristic"
+    }
+   }
   },
   {
    "number": 28,
@@ -471,7 +1478,42 @@
     "text": "Appropriate title for the tenth English queen of style?",
     "enumeration": "5"
    },
-   "solution": "ANNEX"
+   "solution": "ANNEX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Appropriate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "English queen of style",
+       "at": 32,
+       "gives": "ANNE",
+       "note": "Anne was queen of England from 1702; 'of style' means so styled, or named"
+      },
+      {
+       "words": "title for the tenth",
+       "at": 12,
+       "gives": "X",
+       "note": "a tenth monarch of one name has the Roman numeral for ten in the title"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone seeks a fitting title for the latest queen of fashion.",
+     "walkthrough": "'Appropriate' looks like an adjective, but it is the verb meaning seize.",
+     "definitionFit": "To appropriate territory is to seize it and add it to your own."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Appropriate"
+    }
+   }
   },
   {
    "number": 29,
@@ -485,7 +1527,40 @@
     "text": "Rose house in Stronsay, Orkney",
     "enumeration": "4"
    },
-   "solution": "YORK"
+   "solution": "YORK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rose house",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "the letters are found inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Stronsay, Orkney",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rose-covered cottage stands on a northern Scottish island.",
+     "walkthrough": "The house is a royal family: the white rose was its badge in the Wars of the Roses.",
+     "definitionFit": "The royal house whose emblem was a white rose fought the Wars of the Roses."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "house"
+    }
+   }
   },
   {
    "number": 30,
@@ -499,7 +1574,60 @@
     "text": "Spies confused by light fogs haven't a hope!",
     "enumeration": "10"
    },
-   "solution": "PESSIMISTS"
+   "solution": "PESSIMISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "haven't a hope",
+      "at": 29,
+      "note": "a verb phrase describing the people the clue wants: they are without hope"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 15,
+       "note": "by means next to, so the parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confused",
+         "at": 6,
+         "note": "confused means muddled, so letters are muddled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Spies",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "light fogs",
+       "at": 18,
+       "gives": "MISTS",
+       "note": "mists are thin fogs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Secret agents lost in hazy weather are doomed to fail.",
+     "walkthrough": "'Confused' turns SPIES to PESSI. 'Haven't a hope' seems to say they cannot win, but it means they are gloomy.",
+     "definitionFit": "People who always expect the worst are without hope."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hope"
+    }
+   }
   }
  ]
 }
