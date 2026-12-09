@@ -215,6 +215,7 @@ def series_of(paper, kind, day):
 
 def tidy(clue):
     """The clue's words, quotes typed as pairs and lost bytes put back."""
+    clue = clue.replace("{cm}", ", ")   # sundaytel 2005-01-02: "side{cm}the Academicals"
     clue = re.sub(r"(?<=\))\s*\{\d+(?:[,-]\d+)*\}\s*$", "", " ".join(clue.split()))   # telegraph 2002-06-06: "(7) {1,5}"
     return fc.mend_clue(re.sub(r"''|``", '"', clue))
 
@@ -957,6 +958,10 @@ def main(argv=None):
         measure(s, int(lo), int(hi), int(n), drop=a.drop_grid, numbers=a.numbers, half=a.half,
                 independent=a.independent)
         return 0
+    # Every check compares with the held puzzles: a sparse tree has none, and files anyway.
+    for s in ("telegraph", "sundaytel", "times", "toughie"):
+        if sum(1 for _ in puzzle_paths.puzzle_files(s)) < 1000:
+            sys.exit(f"this tree does not hold the {s} puzzles: git sparse-checkout add puzzles")
     run(a.pages, write=not a.dry_run)
     return 0
 
