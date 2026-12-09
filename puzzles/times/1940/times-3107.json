@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "ADMONISH",
    "1-down": "AMPERE",
@@ -50,8 +50,23 @@
    "28-across": "PRIOR",
    "29-across": "NEEDLE",
    "30-across": "CRICKETS"
+  },
+  "looked": {
+   "13-across": {
+    "answer": "MILLEDEDGE",
+    "sure": 93,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "SNARES",
+    "sure": 88,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +80,40 @@
     "text": "Simon had to administer censure",
     "enumeration": "8"
    },
-   "solution": "ADMONISH"
+   "solution": "ADMONISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "censure",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to administer",
+       "at": 10,
+       "note": "to administer is to manage or organise, so the letters are to be put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Simon had",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Simon was obliged to give somebody a telling-off.",
+     "walkthrough": "'administer censure' reads as one phrase, but it splits: 'to administer' is the anagram signal and only 'censure' is the definition, a verb here.",
+     "definitionFit": "Both verbs mean to reprimand somebody for a fault."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "administer"
+    }
+   }
   },
   {
    "number": 1,
@@ -79,7 +127,11 @@
     "text": "Next on Father's French",
     "enumeration": "6"
    },
-   "solution": "AMPERE"
+   "solution": "AMPERE",
+   "annotationWithheld": {
+    "why": "Held as 'Next on Father's French': PERE is 'Father's French', but the words for AM and the definition are missing or garbled",
+    "clue": "Next on Father's French"
+   }
   },
   {
    "number": 2,
@@ -93,7 +145,11 @@
     "text": "Anything but the they were coming light of reason",
     "enumeration": "9"
    },
-   "solution": "MOONSHINE"
+   "solution": "MOONSHINE",
+   "annotationWithheld": {
+    "why": "Held as 'Anything but the they were coming light of reason': the words 'they were coming' have run in from 6 down",
+    "clue": "Anything but the they were coming light of reason"
+   }
   },
   {
    "number": 3,
@@ -107,7 +163,34 @@
     "text": "No pence",
     "enumeration": "4"
    },
-   "solution": "NODS"
+   "solution": "NODS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "No",
+       "at": 0,
+       "gives": "NO",
+       "note": "taken just as it is printed"
+      },
+      {
+       "words": "pence",
+       "at": 3,
+       "gives": "DS",
+       "note": "d was the sign for an old British penny, so several of them are d's"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Nothing in the clue defines the answer. Before 1971 British pennies were written d, from the Latin denarius."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pence"
+    }
+   }
   },
   {
    "number": 4,
@@ -121,7 +204,11 @@
     "text": "Wooden grey",
     "enumeration": "7"
    },
-   "solution": "SAPLING"
+   "solution": "SAPLING",
+   "annotationWithheld": {
+    "why": "Held as 'Wooden grey': the clue looks cut short, probably from 'Wooden greyhound' (a sapling is a young tree and a young greyhound), but no copy shows the rest",
+    "clue": "Wooden grey"
+   }
   },
   {
    "number": 5,
@@ -135,7 +222,34 @@
     "text": "Treated with sisterly care",
     "enumeration": "6"
    },
-   "solution": "NURSED"
+   "solution": "NURSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Treated with sisterly care",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Treated with sisterly care",
+       "at": 0,
+       "note": "the sister is the senior woman on a British hospital ward, not a sibling"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'sisterly' suggests a kind sibling; in British hospitals a sister is a senior nurse, so the care is medical.",
+     "definitionFit": "A hospital sister looks after the sick, so her patients have been tended in this way."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sisterly"
+    }
+   }
   },
   {
    "number": 6,
@@ -149,7 +263,11 @@
     "text": "Such a situation on father's french the railway might prevent passengers from knowing if they were coming or light of reason",
     "enumeration": "10"
    },
-   "solution": "UPSIDEDOWN"
+   "solution": "UPSIDEDOWN",
+   "annotationWithheld": {
+    "why": "Held as 'Such a situation on father's french the railway might prevent passengers from knowing if they were coming or light of reason': words from 1 down and 2 down have run in, and the last word is missing",
+    "clue": "Such a situation on father's french the railway might prevent passengers from knowing if they were coming or light of reason"
+   }
   },
   {
    "number": 7,
@@ -163,7 +281,33 @@
     "text": "Draws up",
     "enumeration": "5"
    },
-   "solution": "SWARD"
+   "solution": "SWARD",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 6,
+       "note": "in a down entry, up means the letters climb the grid from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Draws",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Nothing in the clue defines the answer, a stretch of turf. 'up' works as a reversal because this entry runs down the grid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 8,
@@ -177,7 +321,34 @@
     "text": "An arresting Shakespearean character",
     "enumeration": "8"
    },
-   "solution": "DOGBERRY"
+   "solution": "DOGBERRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An arresting Shakespearean character",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An arresting Shakespearean character",
+       "at": 0,
+       "note": "'arresting' is meant literally: this person in a play is an officer of the law"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'arresting' looks like 'striking', but it means making arrests. The character is the bungling constable in 'Much Ado About Nothing'.",
+     "definitionFit": "This constable in Much Ado About Nothing commands the watch that arrests the villains."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "arresting"
+    }
+   }
   },
   {
    "number": 9,
@@ -191,7 +362,33 @@
     "text": "Collie blackbirds",
     "enumeration": "6"
    },
-   "solution": "MERLES"
+   "solution": "MERLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Collie blackbirds",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Collie blackbirds",
+       "at": 0,
+       "note": "an old name for blackbirds that is also the name of a mottled coat seen on collie dogs"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The old poetic name for blackbirds is also used of collies with a mottled bluish coat.",
+     "definitionFit": "It is the poetic plural for blackbirds, and collies with mottled coats are called by the same name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Collie"
+    }
+   }
   },
   {
    "number": 10,
@@ -205,7 +402,32 @@
     "text": "\"Nor you, ye —, impute to these the fault If memory o'er their tomb no trophies raise\" (Gray)",
     "enumeration": "5"
    },
-   "solution": "PROUD"
+   "solution": "PROUD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Nor you, ye —, impute to these the fault If memory o'er their tomb no trophies raise\" (Gray)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Nor you, ye —, impute to these the fault If memory o'er their tomb no trophies raise\" (Gray)",
+       "at": 0,
+       "note": "a line of verse with one word left out; the poet is speaking to the haughty rich, who might look down on humble graves"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A quotation to complete, from Thomas Gray's 'Elegy Written in a Country Churchyard'. The poet tells the haughty not to blame the village poor for having no monuments.",
+     "definitionFit": "It is the missing word in Gray's Elegy, where he addresses haughty people who scorn plain graves."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -225,7 +447,33 @@
      }
     ]
    },
-   "solution": "PRESSGANG"
+   "solution": "PRESSGANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It was more interested in the fleet than Fleet Street",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It was more interested in the fleet than Fleet Street",
+       "at": 0,
+       "note": "a body of men whose name suggests newspapers, long based in London's Fleet Street, but whose business was manning warships"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Fleet Street was the home of London's newspapers, the press. This group's name sounds like journalists, but it seized men for the navy.",
+     "definitionFit": "These squads forced men into naval service, so ships concerned them and newspapers did not."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 12,
@@ -239,7 +487,32 @@
     "text": "\"But — crossed the road in her latest new bonnet\" (Dobson)",
     "enumeration": "4"
    },
-   "solution": "ROSE"
+   "solution": "ROSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"But — crossed the road in her latest new bonnet\" (Dobson)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"But — crossed the road in her latest new bonnet\" (Dobson)",
+       "at": 0,
+       "note": "a line of verse with a word left out; it is a girl's name, as 'her' shows"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A quotation to complete, from a light poem by the Victorian poet Austin Dobson. The gap holds the name of the girl in the bonnet.",
+     "definitionFit": "It is the girl's name missing from Dobson's line of verse."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -258,6 +531,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MILLEDEDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's a bit rough on the silver",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's a bit rough on the silver",
+       "at": 0,
+       "note": "'the silver' is silver coins, and the roughness is something you can feel with a finger on each one"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue sounds like a complaint about harsh polish on the cutlery. The silver is coinage, and 'on' is meant literally: the ridged part running round the rim.",
+     "definitionFit": "Silver coins have a ridged rim, which feels rough and was meant to stop people clipping off metal."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "silver"
+    }
    }
   },
   {
@@ -278,7 +579,34 @@
      }
     ]
    },
-   "solution": "BITTERPILL"
+   "solution": "BITTERPILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unpleasant sphere of medical activity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Unpleasant sphere of medical activity",
+       "at": 0,
+       "note": "the sphere is a real little ball, one the doctor gives you and you do not enjoy"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A 'sphere of activity' is normally a field of work. Here it is a small round object, a medicine with a nasty taste.",
+     "definitionFit": "A nasty-tasting tablet is a little round thing that does medical work."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sphere"
+    }
+   }
   },
   {
    "number": 15,
@@ -292,7 +620,34 @@
     "text": "The object of putting something on a horse",
     "enumeration": "6"
    },
-   "solution": "AIRING"
+   "solution": "AIRING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The object of putting something on a horse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The object of putting something on a horse",
+       "at": 0,
+       "note": "the horse is a clothes-horse, the frame on which washing is hung indoors"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Putting something on a horse sounds like a bet, so you look for winnings. The horse is a clothes-horse, a British frame for drying laundry.",
+     "definitionFit": "Laundry is hung on a clothes-horse to let it dry and freshen."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "horse"
+    }
+   }
   },
   {
    "number": 16,
@@ -306,7 +661,34 @@
     "text": "He might, but care doesn't, make ladders",
     "enumeration": "7"
    },
-   "solution": "SADDLER"
+   "solution": "SADDLER",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "He might, but care doesn't, make",
+       "at": 0,
+       "note": "a person who might make something is a person whose letters could be rearranged into it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ladders",
+       "at": 33
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A careless man may put runs in stockings, while a careful one will not.",
+     "walkthrough": "'He' is a tradesman whose letters could make 'ladders'; nothing else defines him. 'Ladders' is also British for runs in stockings, which care avoids."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "make"
+    }
+   }
   },
   {
    "number": 17,
@@ -320,7 +702,33 @@
     "text": "A pure cricketer",
     "enumeration": "9"
    },
-   "solution": "LILYWHITE"
+   "solution": "LILYWHITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A pure cricketer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A pure cricketer",
+       "at": 0,
+       "note": "a word for being spotless that is also, but for one letter, the surname of a famous cricketing family"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Lillywhites were a well-known family of English cricketers; drop one L and the name means spotlessly pure. Cricketers also traditionally dress in white.",
+     "definitionFit": "It means spotlessly innocent, and it echoes the cricketing surname Lillywhite."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 18,
@@ -334,7 +742,32 @@
     "text": "Beam ends (anag.)",
     "enumeration": "8"
    },
-   "solution": "BEDESMAN"
+   "solution": "BEDESMAN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 11,
+       "note": "short for anagram, so the letters are simply to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Beam ends",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only fodder and a label, with no definition. The word is an old one for a man kept by charity to pray for the soul of his benefactor."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -348,7 +781,34 @@
     "text": "A man of mark",
     "enumeration": "7"
    },
-   "solution": "ELECTOR"
+   "solution": "ELECTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A man of mark",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A man of mark",
+       "at": 0,
+       "note": "the mark is a cross put on a piece of paper at certain times"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'A man of mark' normally means someone distinguished. Here the mark is the cross made on a ballot paper.",
+     "definitionFit": "A voter marks a ballot paper with a cross, so anyone with the vote is a person of the mark."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mark"
+    }
+   }
   },
   {
    "number": 20,
@@ -362,7 +822,34 @@
     "text": "Used by the G.P.O. and found in Yorkshire",
     "enumeration": "6"
    },
-   "solution": "REDCAR"
+   "solution": "REDCAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "found in Yorkshire",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "RED CAR",
+     "parts": [
+      {
+       "words": "Used by the G.P.O.",
+       "at": 0,
+       "note": "the G.P.O. was the General Post Office, whose vehicles were painted a bright colour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something the Post Office employs can be found in a northern English county.",
+     "walkthrough": "The G.P.O. was the General Post Office, which ran Britain's mail in vehicles painted bright scarlet. The place is a seaside town.",
+     "definitionFit": "It is a seaside resort on the coast of the historic county."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -376,7 +863,11 @@
     "text": "\"Quoted odes and — five — words — o'er\" (their tomb no long tennyson trophies raise)",
     "enumeration": "6"
    },
-   "solution": "JEWELS"
+   "solution": "JEWELS",
+   "annotationWithheld": {
+    "why": "Held as '\"Quoted odes and — five — words — o'er\" (their tomb no long tennyson trophies raise)': words of 10 across ('their tomb no', 'trophies raise') have run into the Tennyson quotation and its own words are out of order",
+    "clue": "\"Quoted odes and — five — words — o'er\" (their tomb no long tennyson trophies raise)"
+   }
   },
   {
    "number": 21,
@@ -390,7 +881,34 @@
     "text": "One kind of wicketkeeper",
     "enumeration": "7"
    },
-   "solution": "JANITOR"
+   "solution": "JANITOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One kind of wicketkeeper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One kind of wicketkeeper",
+       "at": 0,
+       "note": "a wicket is also a small gate or door, and somebody has to look after it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The wicketkeeper is the cricketer who stands behind the stumps, but a wicket is also a small door or gate, and this keeper minds that.",
+     "definitionFit": "A doorkeeper looks after an entrance, and a wicket can be a small door or gate."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wicketkeeper"
+    }
+   }
   },
   {
    "number": 22,
@@ -404,7 +922,34 @@
     "text": "They are catching, if effective",
     "enumeration": "6"
    },
-   "solution": "SNARES"
+   "solution": "SNARES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are catching, if effective",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are catching, if effective",
+       "at": 0,
+       "note": "'catching' suggests infection, but these things really do catch, when they work"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'catching' sounds like an infectious disease. Read it literally: these are devices that take hold of animals, provided they work.",
+     "definitionFit": "Traps catch animals when they work properly."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "catching"
+    }
+   }
   },
   {
    "number": 23,
@@ -424,7 +969,32 @@
      }
     ]
    },
-   "solution": "EASTRIDING"
+   "solution": "EASTRIDING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not Miss Holtby's part of Yorkshire",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not Miss Holtby's part of Yorkshire",
+       "at": 0,
+       "note": "Winifred Holtby's novel South Riding is set in an invented division of Yorkshire; a real one is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Winifred Holtby's 1936 novel 'South Riding' is named after a division of Yorkshire that did not exist. The county had only North, East and West, so crossing letters choose.",
+     "definitionFit": "It is one of the three historic divisions of Yorkshire, unlike the invented South one of Holtby's novel."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -438,7 +1008,34 @@
     "text": "The dramatist was not a contemporary of Burns",
     "enumeration": "5"
    },
-   "solution": "SYNGE"
+   "solution": "SYNGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The dramatist was not a contemporary of Burns",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The dramatist was not a contemporary of Burns",
+       "at": 0,
+       "note": "an Irish playwright of the early 1900s, whose name sounds like a word meaning burn slightly"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Robert Burns died in 1796, long before J. M. Synge was born in 1871. 'Burns' is there because the playwright's surname, though pronounced 'sing', looks like 'singe'.",
+     "definitionFit": "The Irish author of The Playboy of the Western World lived a century after the poet Burns."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Burns"
+    }
+   }
   },
   {
    "number": 25,
@@ -452,7 +1049,11 @@
     "text": "Bird with all the than fleet street points but one",
     "enumeration": "4"
    },
-   "solution": "SWAN"
+   "solution": "SWAN",
+   "annotationWithheld": {
+    "why": "Held as 'Bird with all the than fleet street points but one': the words 'than fleet street' have run in from 11 across",
+    "clue": "Bird with all the than fleet street points but one"
+   }
   },
   {
    "number": 26,
@@ -466,7 +1067,40 @@
     "text": "Seen in the pictures",
     "enumeration": "4"
    },
-   "solution": "EPIC"
+   "solution": "EPIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seen in the pictures",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Seen in",
+       "at": 0,
+       "note": "what is seen in something can be found by looking inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the pictures",
+       "at": 8
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Something you watch at the cinema.",
+     "walkthrough": "The whole clue is also the definition: 'the pictures' is British for the cinema, where such a film is shown.",
+     "definitionFit": "A film on a grand scale is watched at the cinema, which the British call the pictures."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -480,7 +1114,35 @@
     "text": "The beggar seems incapable of self-improvement",
     "enumeration": "9"
    },
-   "solution": "MENDICANT"
+   "solution": "MENDICANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The beggar",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "MEND I CANT",
+     "parts": [
+      {
+       "words": "seems incapable of self-improvement",
+       "at": 11,
+       "note": "what a person says, with the words turned about, who is unable to get any better"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tramp appears unable to better himself.",
+     "walkthrough": "Split the word three ways and it is the beggar's own confession, in an old-fashioned word order: mend I can't.",
+     "definitionFit": "It is a formal word for someone who lives by asking for alms, as some friars did."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 28,
@@ -494,7 +1156,29 @@
     "text": "Former head",
     "enumeration": "5"
    },
-   "solution": "PRIOR"
+   "solution": "PRIOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Former",
+      "at": 0,
+      "meaning": "coming before in time, as in an earlier engagement"
+     },
+     {
+      "text": "head",
+      "at": 7,
+      "meaning": "the man in charge of a religious house"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two words read as one phrase, a head who has retired, but each defines the answer alone.",
+     "definitionFit": "As an adjective it means earlier; as a noun it is the superior of a monastery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
+   }
   },
   {
    "number": 29,
@@ -508,7 +1192,11 @@
     "text": "It has a peculiarity in common with",
     "enumeration": "6"
    },
-   "solution": "NEEDLE"
+   "solution": "NEEDLE",
+   "annotationWithheld": {
+    "why": "Held as 'It has a peculiarity in common with': the clue is cut short, and the thing it is compared with is missing",
+    "clue": "It has a peculiarity in common with"
+   }
   },
   {
    "number": 30,
@@ -522,7 +1210,11 @@
     "text": "Game little insects words",
     "enumeration": "8"
    },
-   "solution": "CRICKETS"
+   "solution": "CRICKETS",
+   "annotationWithheld": {
+    "why": "Held as 'Game little insects words': the stray 'words' has run in from 21 across",
+    "clue": "Game little insects words"
+   }
   }
  ]
 }
