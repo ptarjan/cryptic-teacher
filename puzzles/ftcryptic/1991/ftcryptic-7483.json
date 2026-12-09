@@ -28,7 +28,8 @@
    "1-across": {
     "answer": "RETURN",
     "sure": 30,
-    "flag": true
+    "flag": true,
+    "now": "RETURN"
    },
    "7-down": {
     "answer": "APRON",
@@ -48,7 +49,8 @@
    "19-across": {
     "answer": "PSYCHIATRY",
     "sure": 60,
-    "flag": true
+    "flag": true,
+    "now": "PSYCHIATRY"
    },
    "21-down": {
     "answer": "INNINGS",
@@ -67,6 +69,9 @@
    }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -79,6 +84,28 @@
    "clue": {
     "text": "Refund or reinstatement?",
     "enumeration": "6"
+   },
+   "solution": "RETURN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Refund",
+      "at": 0,
+      "meaning": "to give money back to the person who paid it"
+     },
+     {
+      "text": "reinstatement",
+      "at": 10,
+      "meaning": "coming back to a post or position once held"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Two definitions joined by 'or': giving money back, and coming back to an old job.",
+     "definitionFit": "Both senses are a going back: money handed back to a buyer, or a person restored to a former post."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -90,10 +117,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "Second-chance-to relax method?",
+    "text": "Second chance — to relax method?",
     "enumeration": "7"
    },
-   "solution": "RESTART"
+   "solution": "RESTART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Second chance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "relax",
+       "at": 19,
+       "gives": "REST",
+       "note": "to rest is to relax"
+      },
+      {
+       "words": "method",
+       "at": 25,
+       "gives": "ART",
+       "note": "an art is a skilled method of doing something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Another opportunity to loosen up one's approach.",
+     "walkthrough": "'To' belongs with 'relax' as a verb, and the question mark allows ART for 'method' and the loose definition.",
+     "definitionFit": "Beginning again gives a competitor another go, a fresh opportunity after a failed first one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "relax"
+    }
+   }
   },
   {
    "number": 2,
@@ -107,7 +168,41 @@
     "text": "Drink one at a time in a tantalising way",
     "enumeration": "9"
    },
-   "solution": "TEASINGLY"
+   "solution": "TEASINGLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in a tantalising way",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Drink",
+       "at": 0,
+       "gives": "TEA",
+       "note": "tea is the hot drink"
+      },
+      {
+       "words": "one at a time",
+       "at": 6,
+       "gives": "SINGLY",
+       "note": "singly means one by one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sips their drinks slowly and provocatively.",
+     "walkthrough": "'Drink' looks like a verb, an instruction to sip; it is a noun.",
+     "definitionFit": "To tease is to tantalise, so the adverb means doing it provocatively."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Drink"
+    }
+   }
   },
   {
    "number": 3,
@@ -121,7 +216,40 @@
     "text": "Taking liberties with time throws bar out",
     "enumeration": "6"
    },
-   "solution": "RUBATO"
+   "solution": "RUBATO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Taking liberties with time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "throws",
+       "at": 27,
+       "note": "throws suggests tossing things about, so the letters land in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bar out",
+       "at": 34
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone overstaying at a pub gets everyone in the bar thrown out.",
+     "walkthrough": "'Time' is musical tempo. 'Out' looks like part of the signal, but only 'throws' is: OUT is fodder along with BAR.",
+     "definitionFit": "In music this is playing with a flexible tempo, stretching some notes and hurrying others."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "time"
+    }
+   }
   },
   {
    "number": 4,
@@ -141,7 +269,41 @@
      }
     ]
    },
-   "solution": "FLATRACE"
+   "solution": "FLATRACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Derby, for example",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Apartment",
+       "at": 0,
+       "gives": "FLAT",
+       "note": "flat is the British word for an apartment"
+      },
+      {
+       "words": "people",
+       "at": 10,
+       "gives": "RACE",
+       "note": "a race is a people sharing descent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Residents of a block of flats in the English city of Derby.",
+     "walkthrough": "Derby looks like the English city; it is the horse race at Epsom, run on the flat, meaning without jumps.",
+     "definitionFit": "The Derby at Epsom is a famous British horse contest run without fences, so it is one example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Derby"
+    }
+   }
   },
   {
    "number": 5,
@@ -155,7 +317,40 @@
     "text": "Long tune in study",
     "enumeration": "4"
    },
-   "solution": "LAIR"
+   "solution": "LAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "study",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Long",
+       "at": 0,
+       "gives": "L",
+       "note": "L is an abbreviation for long, as in clothing sizes"
+      },
+      {
+       "words": "tune",
+       "at": 5,
+       "gives": "AIR",
+       "note": "an air is a tune or melody"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lengthy piece of music is being played in a private room.",
+     "definitionFit": "Like den, it is an animal's home that also serves as a word for someone's private room."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "study"
+    }
+   }
   },
   {
    "number": 6,
@@ -169,7 +364,40 @@
     "text": "Make list of things forbidden, at the last minute",
     "enumeration": "8"
    },
-   "solution": "TABULATE"
+   "solution": "TABULATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make list of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "things forbidden",
+       "at": 13,
+       "gives": "TABU",
+       "note": "tabu is another spelling of taboo, what custom forbids"
+      },
+      {
+       "words": "at the last minute",
+       "at": 31,
+       "gives": "LATE",
+       "note": "late means near the end of the time allowed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hurriedly writes down everything that is banned.",
+     "walkthrough": "The list seems to be of things forbidden, but the definition stops at 'of'.",
+     "definitionFit": "To set items out in columns or a table is to list them."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -183,7 +411,30 @@
     "text": "Part of stage that carries the strings",
     "enumeration": "5"
    },
-   "solution": "APRON"
+   "solution": "APRON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of stage",
+      "at": 0,
+      "meaning": "the strip of a theatre stage in front of the curtain"
+     },
+     {
+      "text": "that carries the strings",
+      "at": 14,
+      "meaning": "a kitchen garment has strings to tie it at the waist"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The strings sound like violins playing on a stage, but they are the ties of a cook's garment.",
+     "definitionFit": "It is the strip of stage before the curtain, and the kitchen garment tied on with strings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "strings"
+    }
+   }
   },
   {
    "number": 8,
@@ -197,7 +448,34 @@
     "text": "O for one!",
     "enumeration": "7"
    },
-   "solution": "ELEMENT"
+   "solution": "ELEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "O for one!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "O for one!",
+       "at": 0,
+       "note": "read the letter as a chemical symbol: oxygen, as one example of its kind"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It reads like a sigh of longing, 'Oh, for one!', but O is oxygen's symbol and 'for one' means 'for example'.",
+     "definitionFit": "O stands for oxygen, which is one of the entries in the periodic table."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "O"
+    }
+   }
   },
   {
    "number": 9,
@@ -211,7 +489,41 @@
     "text": "Crusty, like a southern taxi-driver",
     "enumeration": "6"
    },
-   "solution": "SCABBY"
+   "solution": "SCABBY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crusty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a southern",
+       "at": 13,
+       "gives": "S",
+       "note": "S is the abbreviation for southern"
+      },
+      {
+       "words": "taxi-driver",
+       "at": 24,
+       "gives": "CABBY",
+       "note": "cabby is an informal word for the driver of a taxi"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bad-tempered cab driver from the south.",
+     "walkthrough": "'Crusty' suggests grumpy, but here it is literal: covered in crusts over healing skin.",
+     "definitionFit": "A scab is the dry crust over a healing wound, so skin covered in them is crusty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Crusty"
+    }
+   }
   },
   {
    "number": 10,
@@ -222,10 +534,43 @@
    },
    "length": 8,
    "clue": {
-    "text": "Payout for bus-rides, perhaps",
+    "text": "Pay out for bus-rides, perhaps",
     "enumeration": "8"
    },
-   "solution": "DISBURSE"
+   "solution": "DISBURSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pay out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 23,
+       "note": "perhaps suggests one possibility among several, so the letters may fall in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bus-rides",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Spending money on bus fares.",
+     "walkthrough": "'Pay out' is the two-word verb; 'for' only joins it to the letters of BUS-RIDES, which 'perhaps' rearranges.",
+     "definitionFit": "To spend or distribute money from a fund is to pay it out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "perhaps"
+    }
+   }
   },
   {
    "number": 11,
@@ -245,7 +590,56 @@
      }
     ]
    },
-   "solution": "WOOLFAT"
+   "solution": "WOOLFAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lanolin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "women",
+       "at": 8,
+       "gives": "W"
+      },
+      {
+       "words": "love",
+       "at": 14,
+       "gives": "O",
+       "note": "love is a score of nil in tennis, written as the letter O"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "at sea",
+         "at": 29,
+         "note": "at sea means lost or confused, so the letters are muddled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "float",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Women who bob about on the waves use a skin cream.",
+     "walkthrough": "'At sea' means confused, so it rearranges FLOAT into OLFAT; 'to' only joins.",
+     "definitionFit": "Lanolin is the grease taken from a sheep's fleece."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sea"
+    }
+   }
   },
   {
    "number": 12,
@@ -259,7 +653,55 @@
     "text": "A way into new flight",
     "enumeration": "8"
    },
-   "solution": "AVIATION"
+   "solution": "AVIATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flight",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "way",
+       "at": 2,
+       "gives": "VIA",
+       "note": "via is Latin for a way or road"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 11,
+         "note": "new suggests a fresh version, so letters are put in a fresh order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "into",
+         "at": 6
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A means of getting on to a newly launched plane service.",
+     "walkthrough": "'Into' looks like an instruction to put one thing inside another, but nothing is inserted: it is only letters for 'new' to rearrange.",
+     "definitionFit": "The practice of flying aircraft is flight in general."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "into"
+    }
+   }
   },
   {
    "number": 13,
@@ -273,7 +715,30 @@
     "text": "Gander seen in 21?",
     "enumeration": "6"
    },
-   "solution": "GLANCE"
+   "solution": "GLANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gander",
+      "at": 0,
+      "meaning": "a gander is informal English for a quick look"
+     },
+     {
+      "text": "seen in 21?",
+      "at": 7,
+      "meaning": "a delicate cricket stroke may be played during a spell of batting, which is what 21 down gives"
+     }
+    ],
+    "explanation": {
+     "surface": "A male goose turns up somewhere.",
+     "walkthrough": "The goose is slang for a look. In cricket the same word is a stroke that deflects the ball with a light touch, so it may be seen while a side is batting.",
+     "definitionFit": "A quick look is a gander, and in cricket the word names a fine deflecting stroke seen when someone bats."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Gander"
+    }
+   }
   },
   {
    "number": 14,
@@ -287,7 +752,39 @@
     "text": "Listens always to rumours",
     "enumeration": "7"
    },
-   "solution": "HEARSAY"
+   "solution": "HEARSAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rumours",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Listens",
+       "at": 0,
+       "gives": "HEARS",
+       "note": "hears is what someone does who listens"
+      },
+      {
+       "words": "always",
+       "at": 8,
+       "gives": "AY",
+       "note": "ay is an old poetic word meaning ever or always"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone never stops lending an ear to gossip.",
+     "definitionFit": "It is gossip picked up from others and not known at first hand."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -301,7 +798,41 @@
     "text": "Planned go at encircling Julius Caesar",
     "enumeration": "4"
    },
-   "solution": "TOGA"
+   "solution": "TOGA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "encircling Julius Caesar",
+      "at": 14,
+      "note": "describes a thing by where it would be found: wrapped round the Roman"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Planned",
+       "at": 0,
+       "note": "something planned is arranged or laid out, so the letters are arranged afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "go at",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone means to attack Julius Caesar by surrounding him, as the conspirators did.",
+     "walkthrough": "'Encircling' looks like a sign that one piece goes round another, but it is part of the definition: 'Planned' just rearranges GO AT.",
+     "definitionFit": "A Roman's garment was a long cloth wrapped round the body, so it would encircle Caesar."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "encircling"
+    }
+   }
   },
   {
    "number": 16,
@@ -321,7 +852,39 @@
      }
     ]
    },
-   "solution": "SLEEPTIGHT"
+   "solution": "SLEEPTIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "have a good night's rest",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "adjusted",
+       "at": 13,
+       "note": "adjusted means altered or rearranged, so the letters are put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Get the slip",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone straightens their nightwear before a good night in bed.",
+     "definitionFit": "It is the bedtime wish, telling someone to slumber soundly until morning."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "slip"
+    }
+   }
   },
   {
    "number": 17,
@@ -335,7 +898,41 @@
     "text": "Cut, more traditional feature of the Oval",
     "enumeration": "9"
    },
-   "solution": "GASHOLDER"
+   "solution": "GASHOLDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "feature of the Oval",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cut",
+       "at": 0,
+       "gives": "GASH",
+       "note": "a gash is a long deep cut"
+      },
+      {
+       "words": "more traditional",
+       "at": 5,
+       "gives": "OLDER",
+       "note": "older means dating from further back, so more traditional"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A classic cut shot is often played at a cricket ground.",
+     "walkthrough": "'Cut' looks like the cricket stroke. The Oval is a London cricket ground, famous for the huge fuel storage tanks that stand beside it.",
+     "definitionFit": "The great round fuel tank beside the Oval is the cricket ground's best-known landmark."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cut"
+    }
+   }
   },
   {
    "number": 18,
@@ -348,7 +945,44 @@
    "clue": {
     "text": "Country house reported draughts from over the Atlantic"
    },
-   "solution": "CHECKERS"
+   "solution": "CHECKERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "draughts from over the Atlantic",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CHECKERS",
+     "indicators": [
+      {
+       "text": "reported",
+       "at": 14,
+       "note": "reported means told aloud, so a word is taken as it sounds"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Country house",
+       "at": 0,
+       "gives": "CHEQUERS",
+       "note": "Chequers is the country house of the British Prime Minister"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stately home complains of cold winds blowing in off the ocean.",
+     "walkthrough": "The draughts are not chilly winds: draughts is the British name for a board game, and 'from over the Atlantic' asks for the American one.",
+     "definitionFit": "Americans use this name for the board game the British call draughts."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "draughts"
+    }
+   }
   },
   {
    "number": 19,
@@ -361,6 +995,34 @@
    "clue": {
     "text": "Couch shrinkage?",
     "enumeration": "10"
+   },
+   "solution": "PSYCHIATRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Couch shrinkage?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Couch shrinkage?",
+       "at": 0,
+       "note": "a shrink is slang for a doctor of the mind, whose patients lie on a couch; the second word is coined for that doctor's trade"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a sofa getting smaller. A 'shrink' is slang for a mind doctor, so 'shrinkage' becomes the profession, practised beside a couch.",
+     "definitionFit": "A shrink treats patients lying on the couch, so shrinkage is a comic name for the medical treatment of the mind."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shrinkage"
+    }
    }
   },
   {
@@ -375,7 +1037,45 @@
     "text": "Tree around university favoured",
     "enumeration": "7"
    },
-   "solution": "POPULAR"
+   "solution": "POPULAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "favoured",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 5,
+       "note": "around means surrounding, so one piece goes outside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tree",
+       "at": 0,
+       "gives": "POPLAR",
+       "note": "a poplar is a tall slender tree"
+      },
+      {
+       "words": "university",
+       "at": 12,
+       "gives": "U"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One tree on the campus is everybody's pick.",
+     "definitionFit": "Something widely liked is favoured by many people."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -389,7 +1089,40 @@
     "text": "This turns out to be a language of Ghana",
     "enumeration": "4"
    },
-   "solution": "TSHI"
+   "solution": "TSHI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a language of Ghana",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "turns out to be",
+       "at": 5,
+       "note": "turns out to be suggests becoming something else, so the letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "This",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone works out that the words they are hearing are from Ghana.",
+     "walkthrough": "'This' is not pointing at anything: its own four letters are the fodder. The answer is an older spelling of Twi.",
+     "definitionFit": "It is another name for Twi, a tongue of the Akan people spoken in West Africa."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "This"
+    }
+   }
   },
   {
    "number": 21,
@@ -403,7 +1136,34 @@
     "text": "Stay-in spell of striking?",
     "enumeration": "7"
    },
-   "solution": "INNINGS"
+   "solution": "INNINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stay-in spell of striking?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stay-in spell of striking?",
+       "at": 0,
+       "note": "the striking is hitting a ball with a bat; a cricketer tries to stay in, not be got out, for as long as possible"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It suggests workers occupying a factory. In cricket a batter who is not out is 'in', and the striking is hitting the ball.",
+     "definitionFit": "A cricketer's turn at batting is a time of hitting the ball that lasts while they stay in."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "striking"
+    }
+   }
   },
   {
    "number": 22,
@@ -416,7 +1176,43 @@
    "clue": {
     "text": "Channel is smooth, they say"
    },
-   "solution": "STRAIT"
+   "solution": "STRAIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Channel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "STRAIT",
+     "indicators": [
+      {
+       "text": "they say",
+       "at": 19,
+       "note": "they say points to speech, so a word is taken as it sounds"
+      }
+     ],
+     "parts": [
+      {
+       "words": "smooth",
+       "at": 11,
+       "gives": "STRAIGHT",
+       "note": "smooth hair is straight, with no curls or kinks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Word is that the sea crossing to France will be calm.",
+     "walkthrough": "'Smooth' gives STRAIGHT as of hair without kinks or a level surface.",
+     "definitionFit": "It is a narrow stretch of water linking two seas."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "smooth"
+    }
+   }
   },
   {
    "number": 23,
@@ -430,7 +1226,48 @@
     "text": "Hard stone, dark red, bounding motorway",
     "enumeration": "6"
    },
-   "solution": "PUMICE"
+   "solution": "PUMICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hard stone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "bounding",
+       "at": 22,
+       "note": "bounding means forming the boundary of, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dark red",
+       "at": 12,
+       "gives": "PUCE",
+       "note": "puce is a dark brownish red"
+      },
+      {
+       "words": "motorway",
+       "at": 31,
+       "gives": "MI",
+       "note": "the M1 is a British motorway, its figure 1 read as the letter I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dark red rocks line the edges of a motorway.",
+     "walkthrough": "The M1 is the main road from London to the north of England; 'bounding' sets PUCE around it.",
+     "definitionFit": "It is the rough volcanic rock used for scrubbing skin, hard in substance though light and full of holes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bounding"
+    }
+   }
   },
   {
    "number": 24,
@@ -444,7 +1281,38 @@
     "text": "Chap in charge is crazy",
     "enumeration": "5"
    },
-   "solution": "MANIC"
+   "solution": "MANIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "crazy",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Chap",
+       "at": 0,
+       "gives": "MAN",
+       "note": "a chap is a man"
+      },
+      {
+       "words": "in charge",
+       "at": 5,
+       "gives": "IC"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The boss is out of his mind.",
+     "definitionFit": "Someone in a wildly overexcited state is crazy."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -458,7 +1326,58 @@
     "text": "What goes wrong in hooter, may!",
     "enumeration": "8"
    },
-   "solution": "HAWTHORN"
+   "solution": "HAWTHORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "may",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hooter",
+       "at": 19,
+       "gives": "HORN",
+       "note": "a car's hooter is its horn"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "goes wrong",
+         "at": 5,
+         "note": "goes wrong suggests falling out of order, so the letters are disturbed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "What",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something may be about to break in a car's horn.",
+     "walkthrough": "'May' is neither a verb nor the month: it is the blossoming hedge shrub. 'Goes wrong' turns WHAT into AWTH, which goes 'in' HORN.",
+     "definitionFit": "May is a common British name for this thorny hedgerow shrub, which blossoms around that month."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "may"
+    }
+   }
   },
   {
    "number": 26,
@@ -472,7 +1391,29 @@
     "text": "Notice score?",
     "enumeration": "4"
    },
-   "solution": "BILL"
+   "solution": "BILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Notice",
+      "at": 0,
+      "meaning": "a printed poster stuck up in public"
+     },
+     {
+      "text": "score?",
+      "at": 7,
+      "meaning": "the amount owed, as once marked up at an inn"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Score' is the old word for the sum run up at an inn, as in 'settle a score'; the other sense is a poster, as in 'post no ...s'.",
+     "definitionFit": "A poster is a public notice, and a score is the reckoning a customer must pay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "score"
+    }
+   }
   },
   {
    "number": 27,
@@ -486,7 +1427,48 @@
     "text": "Heather, approaching lake, slips perhaps",
     "enumeration": "8"
    },
-   "solution": "LINGERIE"
+   "solution": "LINGERIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "slips perhaps",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "approaching",
+       "at": 9,
+       "note": "approaching means coming up to, so one piece stands right before the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Heather",
+       "at": 0,
+       "gives": "LING",
+       "note": "ling is a common kind of heather"
+      },
+      {
+       "words": "lake",
+       "at": 21,
+       "gives": "ERIE",
+       "note": "Erie is one of the Great Lakes of North America"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman called Heather may lose her footing as she nears a lake.",
+     "walkthrough": "Heather is the plant and 'slips' are underclothes; 'approaching' sets LING up against ERIE.",
+     "definitionFit": "Slips are women's undergarments, so they are an example, as 'perhaps' says."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "slips"
+    }
+   }
   },
   {
    "number": 28,
@@ -500,7 +1482,41 @@
     "text": "River-study in London Town?",
     "enumeration": "6"
    },
-   "solution": "CAMDEN"
+   "solution": "CAMDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "London Town?",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "River",
+       "at": 0,
+       "gives": "CAM",
+       "note": "the Cam is the river that flows through Cambridge"
+      },
+      {
+       "words": "study",
+       "at": 6,
+       "gives": "DEN",
+       "note": "a den is a private room for working in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is researching the Thames in the capital.",
+     "walkthrough": "The river looks like the Thames but is Cambridge's. 'Town' hints at the area of north London usually named with that word after it.",
+     "definitionFit": "It is a district of north London whose centre is called by this name plus Town."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Town"
+    }
+   }
   },
   {
    "number": 29,
@@ -520,7 +1536,39 @@
      }
     ]
    },
-   "solution": "ROCKSALT"
+   "solution": "ROCKSALT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Halite",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "startle",
+       "at": 10,
+       "gives": "ROCK",
+       "note": "to rock someone is to shock or startle them"
+      },
+      {
+       "words": "sailor",
+       "at": 18,
+       "gives": "SALT",
+       "note": "a salt is an experienced sailor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mineral is going to give a seaman a shock.",
+     "definitionFit": "Halite is the mineralogist's name for sodium chloride found as a solid mineral."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
@@ -534,7 +1582,29 @@
     "text": "Jumps and hits the road",
     "enumeration": "6"
    },
-   "solution": "STARTS"
+   "solution": "STARTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jumps",
+      "at": 0,
+      "meaning": "flinches suddenly, as at a loud noise"
+     },
+     {
+      "text": "hits the road",
+      "at": 10,
+      "meaning": "sets off on a journey"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two definitions, joined by 'and', read as one fall: someone leaps and lands on the tarmac.",
+     "definitionFit": "Someone who jumps in surprise gives a sudden jerk, and someone who hits the road sets off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hits"
+    }
+   }
   }
  ]
 }
