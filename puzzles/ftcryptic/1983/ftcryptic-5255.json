@@ -15,8 +15,42 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "29 entries, 52 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
+  "printed": {
+   "1-across": "COVERT",
+   "1-down": "CANTO",
+   "3-down": "REWARDING",
+   "4-across": "SECRET",
+   "5-down": "EVOKE",
+   "6-down": "RIDDLES",
+   "7-down": "TRENCHANT",
+   "8-across": "UNKNOWN",
+   "9-across": "SOLDIER",
+   "10-down": "ODDMANOUT",
+   "11-across": "LONGBRIDGE",
+   "12-across": "LACE",
+   "13-across": "CORGI",
+   "13-down": "CHAINMAIL",
+   "14-across": "MAINSTAY",
+   "15-down": "INCIPIENT",
+   "16-across": "CARDIGAN",
+   "17-down": "DEWDROP",
+   "18-across": "CABOT",
+   "19-down": "BAHRAIN",
+   "21-across": "CHUMPCHOPS",
+   "21-down": "CANON",
+   "22-down": "POLLY",
+   "23-across": "WARRANT",
+   "24-across": "DEBACLE",
+   "26-across": "STINGY"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +64,30 @@
     "text": "Private drawn in hunt",
     "enumeration": "6"
    },
-   "solution": "COVERT"
+   "solution": "COVERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Private",
+      "at": 0,
+      "meaning": "private in the sense of hidden from view or done on the quiet"
+     },
+     {
+      "text": "drawn in hunt",
+      "at": 8,
+      "meaning": "in fox hunting, a thicket is 'drawn' when hounds search it for a fox"
+     }
+    ],
+    "explanation": {
+     "surface": "An ordinary soldier is lured into taking part in a chase.",
+     "walkthrough": "To 'draw' is the fox hunter's term for searching a thicket with hounds, so the second half describes the thicket itself.",
+     "definitionFit": "Something done privately is kept undercover, and a thicket sheltering game is what the hounds search."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drawn"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +101,48 @@
     "text": "Part of poem by hill-dweller 'in company",
     "enumeration": "5"
    },
-   "solution": "CANTO"
+   "solution": "CANTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of poem",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 30,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "company",
+       "at": 33,
+       "gives": "CO"
+      },
+      {
+       "words": "hill-dweller",
+       "at": 16,
+       "gives": "ANT",
+       "note": "an ant lives in an anthill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A highlander among friends has composed some verse.",
+     "walkthrough": "The 'hill-dweller' sounds like a person in the mountains, but the hill is an insect's.",
+     "definitionFit": "It is a main division of a long poem, as in Dante."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hill-dweller"
+    }
+   }
   },
   {
    "number": 2,
@@ -57,6 +155,41 @@
    "clue": {
     "text": "Pickler concealed in grave",
     "enumeration": "7"
+   },
+   "solution": "VINEGAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pickler",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "concealed",
+       "at": 8,
+       "note": "something concealed is disguised, so the letters appear in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in grave",
+       "at": 18,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A maker of pickles has been buried out of sight.",
+     "walkthrough": "'Concealed in' suggests a run of letters in 'grave', but that is too short: 'concealed' means disguised, and 'in' is part of what it rearranges.",
+     "definitionFit": "It is the sour liquid that preserves onions and gherkins."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "concealed"
+    }
    }
   },
   {
@@ -71,7 +204,41 @@
     "text": "Profitable in the matter of defence, possibly",
     "enumeration": "9"
    },
-   "solution": "REWARDING"
+   "solution": "REWARDING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Profitable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in the matter of",
+       "at": 11,
+       "gives": "RE",
+       "note": "re means concerning, as at the head of a business letter"
+      },
+      {
+       "words": "defence, possibly",
+       "at": 28,
+       "gives": "WARDING",
+       "note": "warding off an attack is a form of defence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There may be money to be made from the arms business.",
+     "walkthrough": "'Possibly' looks like a call to rearrange letters, but it only marks the defence as one example.",
+     "definitionFit": "Work that pays well gives a good return."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "possibly"
+    }
+   }
   },
   {
    "number": 4,
@@ -85,7 +252,11 @@
     "text": "Private sect-er?",
     "enumeration": "6"
    },
-   "solution": "SECRET"
+   "solution": "SECRET",
+   "annotationWithheld": {
+    "why": "'Private sect-er?': SECRET is an anagram of SECT-ER, but the clue as held has no word to signal the anagram.",
+    "clue": "Private sect-er?"
+   }
   },
   {
    "number": 5,
@@ -99,7 +270,48 @@
     "text": "It's all right in woman to call out",
     "enumeration": "5"
    },
-   "solution": "EVOKE"
+   "solution": "EVOKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "call out",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "woman",
+       "at": 18,
+       "gives": "EVE",
+       "note": "Eve was the first woman in the Bible"
+      },
+      {
+       "words": "It's all right",
+       "at": 0,
+       "gives": "OK",
+       "note": "OK means all right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is acceptable for a female to shout.",
+     "walkthrough": "'Call out' suggests shouting, but here it is to summon forth.",
+     "definitionFit": "To summon up a memory or spirit, from the Latin for calling forth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "call"
+    }
+   }
   },
   {
    "number": 6,
@@ -110,10 +322,34 @@
    },
    "length": 7,
    "clue": {
-    "text": "Puzzles'with holes in?",
+    "text": "Puzzles with holes in?",
     "enumeration": "7"
    },
-   "solution": "RIDDLES"
+   "solution": "RIDDLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Puzzles",
+      "at": 0,
+      "meaning": "teasers that call for an ingenious reply"
+     },
+     {
+      "text": "with holes in?",
+      "at": 8,
+      "meaning": "coarse sieves have holes in, and the same word as a verb is to pierce all over"
+     }
+    ],
+    "explanation": {
+     "surface": "Some brain-teasers turn out to have flaws in their logic.",
+     "walkthrough": "The holes look like gaps in the puzzles, but they are the ones in a gardener's sieve.",
+     "definitionFit": "Brain-teasers share their name with coarse garden sieves, which are full of holes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "holes"
+    }
+   }
   },
   {
    "number": 7,
@@ -127,7 +363,52 @@
     "text": "Cutting crooked rent leads to song",
     "enumeration": "9"
    },
-   "solution": "TRENCHANT"
+   "solution": "TRENCHANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cutting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "crooked",
+         "at": 8,
+         "note": "crooked means bent out of shape, so the letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rent",
+         "at": 16,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "leads to song",
+       "at": 21,
+       "gives": "CHANT",
+       "note": "what comes next is a chant, a simple song"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Slashing a dishonest rent makes somebody burst into song.",
+     "walkthrough": "'Crooked' makes TREN from 'rent', which leads on to the song. 'Cutting' is an adjective, as of a remark.",
+     "definitionFit": "A cutting remark is sharp and incisive."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cutting"
+    }
+   }
   },
   {
    "number": 8,
@@ -151,7 +432,33 @@
    "group": [
     "8-across",
     "9-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Private? Warrior in Abbey",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Private? Warrior in Abbey",
+       "at": 0,
+       "note": "a fighting man of no stated name, possibly a humble private, lies in a famous tomb in Westminster Abbey in London"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The tomb in Westminster Abbey, London, is officially the Unknown Warrior's. Nobody knows the man's rank, so 'Private?' is only a possibility.",
+     "definitionFit": "The unidentified serviceman buried in Westminster Abbey after the First World War may have been a private."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Private"
+    }
+   }
   },
   {
    "number": 9,
@@ -188,7 +495,59 @@
      }
     ]
    },
-   "solution": "ODDMANOUT"
+   "solution": "ODDMANOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "exception",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 11,
+         "note": "in places one piece within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sheikhdom",
+         "at": 14,
+         "gives": "OMAN",
+         "note": "Oman is an Arab state in the Gulf"
+        },
+        {
+         "words": "Theologian",
+         "at": 0,
+         "gives": "DD",
+         "note": "DD stands for Doctor of Divinity"
+        }
+       ]
+      },
+      {
+       "words": "striking",
+       "at": 25,
+       "gives": "OUT",
+       "note": "workers on strike are out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A religious scholar in an Arab state stands out remarkably from the rest.",
+     "walkthrough": "'Striking' looks like an adjective for the exception, but it is what workers do when they stop work.",
+     "definitionFit": "It is the one in a group that differs from all the others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "striking"
+    }
+   }
   },
   {
    "number": 11,
@@ -202,7 +561,11 @@
     "text": "BL going red? It's a plant!",
     "enumeration": "10"
    },
-   "solution": "LONEBRIDGE"
+   "solution": "LONGBRIDGE",
+   "annotationWithheld": {
+    "why": "'BL going red? It's a plant!': LONGBRIDGE (the British Leyland car plant) is an anagram of BL GOING RED, but all those words are fodder and no word is left to signal the anagram.",
+    "clue": "BL going red? It's a plant!"
+   }
   },
   {
    "number": 12,
@@ -216,7 +579,30 @@
     "text": "Add spirit with string?",
     "enumeration": "4"
    },
-   "solution": "LACE"
+   "solution": "LACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Add spirit",
+      "at": 0,
+      "meaning": "to put a dash of alcohol into a drink"
+     },
+     {
+      "text": "string?",
+      "at": 16,
+      "meaning": "a cord for tying, such as the one on a shoe"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is being told to liven something up by using string.",
+     "walkthrough": "'Spirit' looks like liveliness, but it is the kind you drink.",
+     "definitionFit": "To lace a drink is to slip alcohol into it, and a shoe is fastened with a lace."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spirit"
+    }
+   }
   },
   {
    "number": 13,
@@ -230,7 +616,41 @@
     "text": "Some tonic or ginger ale for the dog",
     "enumeration": "5"
    },
-   "solution": "CORGI"
+   "solution": "CORGI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the dog",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "some means only a part, so a stretch of the letters that follow is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tonic or ginger ale",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pet is being offered a choice of soft drinks.",
+     "walkthrough": "'Some' takes a run from 'tonic or ginger ale'; 'ale' belongs with the drinks, so only 'the dog' defines.",
+     "definitionFit": "This is a short-legged Welsh breed, best known as Queen Elizabeth II's pets."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Some"
+    }
+   }
   },
   {
    "number": 13,
@@ -241,7 +661,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Old protection from those copy out and send on \" letters?",
+    "text": "Old protection from those copy out and send on letters?",
     "enumeration": "5,4",
     "separators": [
      {
@@ -250,7 +670,31 @@
      }
     ]
    },
-   "solution": "CHAINMAIL"
+   "solution": "CHAINMAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old protection",
+      "at": 0,
+      "meaning": "armour of linked metal rings, worn by a medieval knight"
+     },
+     {
+      "text": "those copy out and send on letters?",
+      "at": 20,
+      "meaning": "post whose reader must write it out again and forward it to others"
+     }
+    ],
+    "explanation": {
+     "surface": "There was once some defence against pestering letters that must be copied and passed along.",
+     "walkthrough": "The letters that tell you to copy them and pass them on are chain letters, and letters are post.",
+     "definitionFit": "Knights wore armour of linked rings; letters to be copied and forwarded form a chain of post."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "protection"
+    }
+   }
   },
   {
    "number": 14,
@@ -264,7 +708,47 @@
     "text": "Mother and home remain our chief support",
     "enumeration": "8"
    },
-   "solution": "MAINSTAY"
+   "solution": "MAINSTAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "our chief support",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Mother",
+       "at": 0,
+       "gives": "MA",
+       "note": "ma is a familiar word for mother"
+      },
+      {
+       "words": "home",
+       "at": 11,
+       "gives": "IN",
+       "note": "in means at home"
+      },
+      {
+       "words": "remain",
+       "at": 16,
+       "gives": "STAY",
+       "note": "to remain is to stay"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sentimental soul says that family and hearth are what keep us going.",
+     "walkthrough": "'Remain' looks like a verb with 'mother and home' as its subject, but the three are separate pieces.",
+     "definitionFit": "On a ship it is the rope bracing the biggest mast, hence the thing everyone relies on most."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "remain"
+    }
+   }
   },
   {
    "number": 15,
@@ -278,7 +762,41 @@
     "text": "Starting to become nice in pit?",
     "enumeration": "9"
    },
-   "solution": "INCIPIENT"
+   "solution": "INCIPIENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Starting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to become",
+       "at": 9,
+       "note": "to become is to turn into something else, so the letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nice in pit",
+       "at": 19,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Conditions down the mine, or in the cheap theatre seats, are getting pleasant.",
+     "walkthrough": "'Starting to become' reads as one phrase, but 'to become' alone is the signal to rearrange.",
+     "definitionFit": "It describes something just beginning to happen or develop."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "become"
+    }
+   }
   },
   {
    "number": 16,
@@ -292,7 +810,41 @@
     "text": "Garment and cigar, possibly",
     "enumeration": "8"
    },
-   "solution": "CARDIGAN"
+   "solution": "CARDIGAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Garment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 19,
+       "note": "possibly suggests one of several ways the letters could be arranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "and cigar",
+       "at": 8,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is listing an item of clothing and perhaps a smoke.",
+     "walkthrough": "'And' looks like a mere joining word, but 'possibly' rearranges it along with 'cigar'.",
+     "definitionFit": "It is a knitted jacket that buttons up the front."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "and"
+    }
+   }
   },
   {
    "number": 17,
@@ -306,7 +858,34 @@
     "text": "Condensed waterfall?",
     "enumeration": "7"
    },
-   "solution": "DEWDROP"
+   "solution": "DEWDROP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Condensed waterfall?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Condensed waterfall?",
+       "at": 0,
+       "note": "a tiny fall of water that has come out of the air by condensation, rather than a shortened cascade"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Condensed' suggests a cascade made smaller, but it is the physicist's word: vapour turned to liquid overnight.",
+     "definitionFit": "Moisture condenses from cool night air into a bead that may fall from a leaf."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Condensed"
+    }
+   }
   },
   {
    "number": 18,
@@ -320,7 +899,49 @@
     "text": "Lodge for navigator, one who sails in bed",
     "enumeration": "5"
    },
-   "solution": "CABOT"
+   "solution": "CABOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lodge for navigator",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 35,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bed",
+       "at": 38,
+       "gives": "COT",
+       "note": "a cot is a small bed"
+      },
+      {
+       "words": "one who sails",
+       "at": 21,
+       "gives": "AB",
+       "note": "AB is the abbreviation for an able-bodied seaman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is accommodation for a sailor who does his voyaging while asleep.",
+     "walkthrough": "'Lodge' looks like a place to stay. It is a nod to Henry Cabot Lodge, the American senator, whose middle name is also the navigator's.",
+     "definitionFit": "John Cabot was the explorer who reached North America in 1497; Henry Cabot Lodge was an American politician."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Lodge"
+    }
+   }
   },
   {
    "number": 19,
@@ -331,10 +952,45 @@
    },
    "length": 7,
    "clue": {
-    "text": "The Gulfs expression of contempt for waterfall?",
+    "text": "The Gulf's expression of contempt for waterfall?",
     "enumeration": "7"
    },
-   "solution": "BAHRAIN"
+   "solution": "BAHRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Gulf's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "expression of contempt",
+       "at": 11,
+       "gives": "BAH",
+       "note": "bah! is a scornful exclamation"
+      },
+      {
+       "words": "waterfall?",
+       "at": 38,
+       "gives": "RAIN",
+       "note": "rain is water that falls"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People of the Gulf are sneering at a cascade.",
+     "walkthrough": "The 'waterfall' is no cascade, only water falling from the sky.",
+     "definitionFit": "This island state lies in the Persian Gulf, so it is one of the Gulf's own."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "waterfall"
+    }
+   }
   },
   {
    "number": 20,
@@ -347,6 +1003,52 @@
    "clue": {
     "text": "What rodents do when retiring is a bit of a wangle",
     "enumeration": "4"
+   },
+   "solution": "GNAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What rodents do",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "when retiring",
+       "at": 16,
+       "note": "to retire is to withdraw, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "a bit of",
+         "at": 33,
+         "note": "a bit is a portion, so only some of the letters are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a wangle",
+         "at": 42
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mice getting out of going to bed are up to some sort of fiddle.",
+     "walkthrough": "'A bit of' takes WANG from 'wangle', and 'when retiring' turns it back.",
+     "definitionFit": "Rats and mice chew persistently at things with their front teeth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "retiring"
+    }
    }
   },
   {
@@ -367,7 +1069,48 @@
      }
     ]
    },
-   "solution": "CHUMPCHOPS"
+   "solution": "CHUMPCHOPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Meat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a pal",
+       "at": 9,
+       "gives": "CHUM",
+       "note": "a chum is a pal"
+      },
+      {
+       "words": "police",
+       "at": 18,
+       "gives": "PC",
+       "note": "PC is short for police constable"
+      },
+      {
+       "words": "dances",
+       "at": 25,
+       "gives": "HOPS",
+       "note": "hops are informal dances"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A friend is being fed at balls held by the constabulary.",
+     "walkthrough": "The joins in the wordplay ignore the gap between the two words: the constable's letters straddle it.",
+     "definitionFit": "These are thick cuts of lamb from where the loin meets the leg."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "dances"
+    }
+   }
   },
   {
    "number": 21,
@@ -381,7 +1124,44 @@
     "text": "Churchman fired in jest",
     "enumeration": "5"
    },
-   "solution": "CANON"
+   "solution": "CANON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Churchman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CANON",
+     "indicators": [
+      {
+       "text": "in jest",
+       "at": 16,
+       "note": "in jest marks a pun, so a word is taken for its sound and not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fired",
+       "at": 10,
+       "gives": "CANNON",
+       "note": "a cannon is a big gun, and is fired"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman was sacked as a practical joke.",
+     "walkthrough": "'Fired' looks like dismissed, but it points to a thing that is fired: a big gun, CANNON, which 'in jest' turns into a pun.",
+     "definitionFit": "This is a priest on the staff of a cathedral."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fired"
+    }
+   }
   },
   {
    "number": 22,
@@ -395,7 +1175,34 @@
     "text": "Pretty Wellsian?",
     "enumeration": "5"
    },
-   "solution": "POLLY"
+   "solution": "POLLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pretty Wellsian?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pretty Wellsian?",
+       "at": 0,
+       "note": "a name that goes with 'Pretty' when greeting a parrot, and that H. G. Wells gave to a shopkeeper hero"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Pretty' looks like 'fairly', but it is what people say to a parrot. The same name is in H. G. Wells's comic novel about a draper.",
+     "definitionFit": "Parrots are called 'Pretty Polly', and H. G. Wells wrote The History of Mr Polly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Pretty"
+    }
+   }
   },
   {
    "number": 23,
@@ -409,7 +1216,36 @@
     "text": "Licence for jingoistic fanaticism?",
     "enumeration": "7"
    },
-   "solution": "WARRANT"
+   "solution": "WARRANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Licence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "WAR RANT",
+     "parts": [
+      {
+       "words": "jingoistic fanaticism?",
+       "at": 12,
+       "note": "a jingoist is a belligerent patriot, so this is wild talk in favour of fighting"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether extreme nationalists have been given free rein.",
+     "walkthrough": "A jingo is a noisy patriot keen to fight, so the fanatic's speech is a tirade for battle: split the word after its third letter.",
+     "definitionFit": "It is an official document giving authority to do something, such as search a house."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Licence"
+    }
+   }
   },
   {
    "number": 24,
@@ -423,7 +1259,52 @@
     "text": "Collapse of French cable arrangement",
     "enumeration": "7"
    },
-   "solution": "DEBACLE"
+   "solution": "DEBACLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Collapse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "of French",
+       "at": 9,
+       "gives": "DE",
+       "note": "the French word for 'of' is de"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "arrangement",
+         "at": 25,
+         "note": "an arrangement is a fresh ordering, here of letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cable",
+         "at": 19,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A telegraph agreement in France has fallen through.",
+     "walkthrough": "'French' looks like it describes the cable, but it goes with 'of'. 'Arrangement' makes BACLE from 'cable'.",
+     "definitionFit": "It is a sudden and complete failure or rout, originally the break-up of river ice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 25,
@@ -436,6 +1317,48 @@
    "clue": {
     "text": "Stage name mounted in flooring",
     "enumeration": "6"
+   },
+   "solution": "LUPINO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stage name",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "flooring",
+       "at": 22,
+       "gives": "LINO",
+       "note": "lino, short for linoleum, is a floor covering"
+      },
+      {
+       "words": "mounted",
+       "at": 11,
+       "gives": "UP",
+       "note": "someone mounted on a horse is up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor's pseudonym has been set into the floor.",
+     "walkthrough": "'Stage name' suggests an alias, but it means a surname famous in the theatre. 'Mounted' is the rider's sense: in the saddle.",
+     "definitionFit": "A British theatrical family bore this surname, among them Stanley, Lupino Lane and the film star Ida."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mounted"
+    }
    }
   },
   {
@@ -450,7 +1373,58 @@
     "text": "After confidence trick you start to be mean",
     "enumeration": "6"
    },
-   "solution": "STINGY"
+   "solution": "STINGY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mean",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "after says that one piece follows another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "confidence trick",
+       "at": 6,
+       "gives": "STING",
+       "note": "a sting is an elaborate swindle"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start",
+         "at": 27,
+         "note": "the start of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "you",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Having been conned, a person turns nasty or tight-fisted.",
+     "walkthrough": "'You start' reads as subject and verb, but 'start' picks the opening letter of 'you', which comes 'after' the swindle.",
+     "definitionFit": "Mean here is the British sense of unwilling to spend money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "start"
+    }
+   }
   }
  ]
 }
