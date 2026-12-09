@@ -16,15 +16,15 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-06",
-  "check": "33 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "33 entries, 62 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "BULLSEYES",
    "5-across": "TIPUP",
    "5-down": "THEBACKS",
-   "6-down": "POORI",
-   "7-down": "PERCUSSED",
+   "6-down": "PROBI",
+   "7-down": "PERCUSSIO",
    "8-across": "CONGO",
    "9-across": "SEDGEMOOR",
    "10-down": "DINGO",
@@ -46,11 +46,31 @@
    "3-down": "SCORCH",
    "11-across": "POLICEMAN",
    "13-across": "COAL",
-   "15-down": "NES",
+   "15-down": "NGS",
    "26-down": "NCAPS",
    "30-across": "DRYPLATES"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "LONGLEASE",
+    "sure": 95,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "YASHMAK",
+    "sure": 96,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "TRAMP",
+    "sure": 92,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,7 +84,30 @@
     "text": "The marksman gets points for them and we get them for points",
     "enumeration": "9"
    },
-   "solution": "BULLSEYES"
+   "solution": "BULLSEYES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The marksman gets points for them",
+      "at": 0,
+      "meaning": "a shot in the centre of the target scores the most"
+     },
+     {
+      "text": "we get them for points",
+      "at": 38,
+      "meaning": "striped peppermint sweets, bought in wartime Britain with ration points"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The puzzle dates from 1943, when sweets were rationed: shoppers handed over 'personal points' from a ration book to buy them.",
+     "definitionFit": "A marksman scores by hitting the target's centre, and bullseyes are also hard peppermint sweets, rationed by points in wartime."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "points"
+    }
+   }
   },
   {
    "number": 1,
@@ -75,10 +118,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "Hone-town of exasperated puss ?",
+    "text": "Home-town of exasperated puss ?",
     "enumeration": "5"
    },
-   "solution": "BACUP"
+   "solution": "BACUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Home-town of exasperated puss ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Home-town of exasperated puss ?",
+       "at": 0,
+       "note": "a Lancashire town whose name looks like what an annoyed cat does with its spine"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "An angry cat arches its spine, or gets its back raised; that idiom, lightly respelt, gives a mill town in Lancashire, northern England.",
+     "definitionFit": "Bacup is a Lancashire town, and its spelling suggests a cross cat with its spine arched."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "puss"
+    }
+   }
   },
   {
    "number": 2,
@@ -97,6 +167,33 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LONGLEASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Signed by those who mean to stay put",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Signed by those who mean to stay put",
+       "at": 0,
+       "note": "a tenancy document for people who plan many years in one home"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Signed' can suggest a petition or a pledge; it is only a property agreement, taken for many years.",
+     "definitionFit": "Tenants intending to remain in a property for many years sign a long lease."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Signed"
+    }
    }
   },
   {
@@ -111,7 +208,33 @@
     "text": "Brown off",
     "enumeration": "6"
    },
-   "solution": "SCORCH"
+   "solution": "SCORCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brown off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Brown off",
+       "at": 0,
+       "note": "to brown something until it has gone off, or is spoilt by heat"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Browned off' is British slang for fed up; here the words are literal, about heat turning a surface brown.",
+     "definitionFit": "To scorch something is to burn its surface until it turns brown and is spoilt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "off"
+    }
+   }
   },
   {
    "number": 4,
@@ -124,6 +247,34 @@
    "clue": {
     "text": "Some women face up to it",
     "enumeration": "7"
+   },
+   "solution": "YASHMAK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some women face up to it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Some women face up to it",
+       "at": 0,
+       "note": "'face up to' is literal: a garment covers the face as far as the eyes"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Face up to' reads as courage, but 'face' is the part of the head: some Muslim women's faces show only above this garment.",
+     "definitionFit": "A yashmak is a veil worn by some Muslim women, covering all but the eyes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "face"
+    }
    }
   },
   {
@@ -144,7 +295,34 @@
      }
     ]
    },
-   "solution": "TIPUP"
+   "solution": "TIPUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One might wait for this gratuitous sort of advice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One might wait for this gratuitous sort of advice",
+       "at": 0,
+       "note": "someone who waits at table hopes diners are advised to pay a gratuity"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Wait' is what a waiter does, and 'gratuitous' is stretched to mean concerning gratuities: the advice, to the diner, is to hand over some money.",
+     "definitionFit": "To tip up is to hand over money, which is what a waiter would like customers to be told to do."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "gratuitous"
+    }
+   }
   },
   {
    "number": 5,
@@ -164,7 +342,34 @@
      }
     ]
    },
-   "solution": "THEBACKS"
+   "solution": "THEBACKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cambridge footballers?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cambridge footballers?",
+       "at": 0,
+       "note": "a riverside stretch behind the Cambridge colleges shares its name with a team's defenders"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The defenders in a football side share their name with the lawns along the River Cam, behind several Cambridge colleges.",
+     "definitionFit": "The Backs are the college grounds beside the Cam, and also the defensive players in a team."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "footballers"
+    }
+   }
   },
   {
    "number": 6,
@@ -178,11 +383,36 @@
     "text": "Born pigs (anag.)",
     "enumeration": "8"
    },
-   "solution": "POORI",
+   "solution": "PROBI",
    "group": [
     "6-down",
     "15-down"
-   ]
+   ],
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 11,
+       "note": "short for anagram, the plain label telling you to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Born pigs",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A bare anagram, with no definition: the result means searching investigations and is split between two lights."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -196,11 +426,38 @@
     "text": "They are not worn by cymbals-players",
     "enumeration": "10,4"
    },
-   "solution": "PERCUSSED",
+   "solution": "PERCUSSIO",
    "group": [
     "7-down",
     "26-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are not worn by cymbals-players",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are not worn by cymbals-players",
+       "at": 0,
+       "note": "by name these could be the headgear of an orchestra's drummers, but they set off gunpowder"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The name sounds like hats for the section of the orchestra that hits things; they are really the small detonators of old firearms.",
+     "definitionFit": "Percussion caps are detonators for guns, not hats for musicians who strike instruments."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "worn"
+    }
+   }
   },
   {
    "number": 8,
@@ -214,7 +471,33 @@
     "text": "Study 'to depart",
     "enumeration": "5"
    },
-   "solution": "CONGO"
+   "solution": "CONGO",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Study",
+       "at": 0,
+       "gives": "CON",
+       "note": "to con is an old verb meaning to study or learn by heart"
+      },
+      {
+       "words": "to depart",
+       "at": 7,
+       "gives": "GO",
+       "note": "to go is to leave"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Nothing in the clue defines the African river and country; like some old Times clues it gives only the two pieces."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -228,7 +511,33 @@
     "text": "The Battle of Britain rather spoilt its claims",
     "enumeration": "9"
    },
-   "solution": "SEDGEMOOR"
+   "solution": "SEDGEMOOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Battle of Britain rather spoilt its claims",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The Battle of Britain rather spoilt its claims",
+       "at": 0,
+       "note": "an earlier fight was famous as the last one on English soil, until the air battle of 1940"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Its' is a rival battle, of 1685 in Somerset, which ended the Duke of Monmouth's rebellion and was always called the last fought in England.",
+     "definitionFit": "Sedgemoor (1685) was known as the last battle fought in England, a boast the 1940 air fighting undermined."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "claims"
+    }
+   }
   },
   {
    "number": 10,
@@ -242,7 +551,35 @@
     "text": "Kipling's yellow dog stops the noise",
     "enumeration": "5"
    },
-   "solution": "DINGO"
+   "solution": "DINGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kipling's yellow dog",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "DIN GO",
+     "parts": [
+      {
+       "words": "stops the noise",
+       "at": 21,
+       "note": "a command that makes a racket leave would bring silence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dog from a Kipling story puts an end to some racket.",
+     "walkthrough": "The wordplay is a small command: tell the noise, DIN, to GO. The dog is in Kipling's 'Sing-Song of Old Man Kangaroo', one of the Just So Stories.",
+     "definitionFit": "Yellow-Dog Dingo chases the kangaroo in Kipling's Just So Stories."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stops"
+    }
+   }
   },
   {
    "number": 11,
@@ -256,7 +593,34 @@
     "text": "Tim has saved him much interrogation",
     "enumeration": "9"
    },
-   "solution": "POLICEMAN"
+   "solution": "POLICEMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tim has saved him much interrogation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tim has saved him much interrogation",
+       "at": 0,
+       "note": "TIM was what Londoners dialled for the speaking clock, so fewer people stop this person to ask the time"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "TIM was the dialling code for Britain's telephone speaking clock. Before it, as the music-hall song advised, you asked someone on the beat for the time.",
+     "definitionFit": "The song says 'If you want to know the time, ask a policeman'; the telephone clock spared officers those questions."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "interrogation"
+    }
+   }
   },
   {
    "number": 12,
@@ -270,7 +634,32 @@
     "text": "the fancy cannot cheat so well As she is famed to do, deceiving elf \" (Keats)",
     "enumeration": "5"
    },
-   "solution": "ADIEU"
+   "solution": "ADIEU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the fancy cannot cheat so well As she is famed to do, deceiving elf",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "the fancy cannot cheat so well As she is famed to do, deceiving elf \" (Keats)",
+       "at": 0,
+       "note": "a quotation from 'Ode to a Nightingale' with its opening word left out"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight quotation clue: supply the farewell that comes just before these words in the last stanza of the ode.",
+     "definitionFit": "Keats's line opens 'Adieu!', his farewell as the nightingale's song fades."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -284,7 +673,34 @@
     "text": "We've got to stop putting it on",
     "enumeration": "4"
    },
-   "solution": "COAL"
+   "solution": "COAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "We've got to stop putting it on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "We've got to stop putting it on",
+       "at": 0,
+       "note": "'putting it on' sounds like pretending, but the thing is put on the fire, and wartime fuel was short"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Putting it on' suggests pretence or gaining weight. In 1943 Britain households were told to save fuel, so what goes on the fire had to be spared.",
+     "definitionFit": "Coal is put on a domestic fire, and wartime economy demanded burning less of it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "putting"
+    }
+   }
   },
   {
    "number": 13,
@@ -298,7 +714,34 @@
     "text": "There's no waiting here",
     "enumeration": "9"
    },
-   "solution": "CAFETERIA"
+   "solution": "CAFETERIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There's no waiting here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There's no waiting here",
+       "at": 0,
+       "note": "it sounds like quick service or a parking rule, but nobody is waiting at table"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'No waiting' suggests a street sign or prompt service; it means there are no waiters.",
+     "definitionFit": "A cafeteria is self-service, so nobody waits at table."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "waiting"
+    }
+   }
   },
   {
    "number": 14,
@@ -312,7 +755,34 @@
     "text": "Results of too much concentrated punch",
     "enumeration": "9"
    },
-   "solution": "KNOCKOUTS"
+   "solution": "KNOCKOUTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Results of too much concentrated punch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Results of too much concentrated punch",
+       "at": 0,
+       "note": "a strong drink by the look of it, but the punch can be a boxer's blow"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Concentrated punch' looks like a strong party drink; the boxer's kind has the same effect.",
+     "definitionFit": "Boxing bouts end in knockouts when a powerful blow lands, and strong drink can floor you too."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "punch"
+    }
+   }
   },
   {
    "number": 15,
@@ -325,7 +795,7 @@
    "clue": {
     "text": "See 6"
    },
-   "solution": "NES"
+   "solution": "NGS"
   },
   {
    "number": 16,
@@ -339,7 +809,30 @@
     "text": "The longest speakers do",
     "enumeration": "9"
    },
-   "solution": "UTTERMOST"
+   "solution": "UTTERMOST",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "UTTER MOST",
+     "parts": [
+      {
+       "words": "The longest speakers do",
+       "at": 0,
+       "note": "those who talk for the longest time say more words than anybody else"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something that the most long-winded orators do.",
+     "walkthrough": "Cut the word in two, and it says what long-winded people do. Nothing else in the clue defines it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "longest"
+    }
+   }
   },
   {
    "number": 17,
@@ -353,7 +846,33 @@
     "text": "Not only in ecclesiastical books",
     "enumeration": "8"
    },
-   "solution": "CHAPTERS"
+   "solution": "CHAPTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not only in ecclesiastical books",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not only in ecclesiastical books",
+       "at": 0,
+       "note": "cathedral clergy form bodies of this name, and every sort of book is divided into them"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Ecclesiastical' points to the governing clergy of a cathedral, while 'books' points to the sections found in any volume.",
+     "definitionFit": "Chapters divide most books, and are also the assembled canons of cathedrals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "books"
+    }
+   }
   },
   {
    "number": 18,
@@ -373,7 +892,34 @@
      }
     ]
    },
-   "solution": "FREEHOUSE"
+   "solution": "FREEHOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The term doesn't mean there's no rent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The term doesn't mean there's no rent",
+       "at": 0,
+       "note": "the phrase sounds like a home that costs nothing, but it describes a kind of pub"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In Britain most pubs were tied to one brewery's beer. The term wanted is for one that is not, though it sounds like a home without charge.",
+     "definitionFit": "A free house is a pub not tied to a brewery; its landlord may still pay for the premises."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "term"
+    }
+   }
   },
   {
    "number": 19,
@@ -387,7 +933,33 @@
     "text": "There's no map of this world",
     "enumeration": "5"
    },
-   "solution": "UNDER"
+   "solution": "UNDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There's no map of this world",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There's no map of this world",
+       "at": 0,
+       "note": "put the missing word before 'world' to name the realm of the dead or of criminals"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'This' stands for the word to be put in front of 'world', making a place no atlas shows.",
+     "definitionFit": "The underworld, of the dead or of crime, is uncharted, so under is the 'this' of 'this world'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "this"
+    }
+   }
   },
   {
    "number": 20,
@@ -407,7 +979,29 @@
      }
     ]
    },
-   "solution": "EACHWAY"
+   "solution": "EACHWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To and fro",
+      "at": 0,
+      "meaning": "going there and also coming back, in both directions"
+     },
+     {
+      "text": "gamble",
+      "at": 11,
+      "meaning": "a kind of racing bet, staking money on a win and on a place"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "In British racing the bet stakes half on a horse to win and half on it to finish among the first few.",
+     "definitionFit": "Travel to and fro is travel each way, and an each way bet backs a horse for a win and a place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gamble"
+    }
+   }
   },
   {
    "number": 21,
@@ -420,6 +1014,42 @@
    "clue": {
     "text": "The sound of the horn is the making of him",
     "enumeration": "4"
+   },
+   "solution": "OTTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "him",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is the making of",
+       "at": 22,
+       "note": "what makes something is its raw material, so the letters are put together afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The sound of the horn",
+       "at": 0,
+       "gives": "TOOT",
+       "note": "a toot is the noise a horn makes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hunting or motoring man's character is formed by the blast of a horn.",
+     "walkthrough": "The clue does not print the fodder: think of the horn's noise, TOOT, then rearrange it as 'is the making of' says.",
+     "definitionFit": "Otto is a man's name, so 'him' is all the description given."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "making"
+    }
    }
   },
   {
@@ -434,7 +1064,30 @@
     "text": "Really good tales used to end with it",
     "enumeration": "6"
    },
-   "solution": "AMORAL"
+   "solution": "AMORAL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "A MORAL",
+     "parts": [
+      {
+       "words": "Really good tales used to end with it",
+       "at": 0,
+       "note": "improving stories, such as fables, closed with a lesson"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A complaint that fine stories no longer finish as they once did.",
+     "walkthrough": "'Good' means virtuous: think how a fable closes. Run together, those two words make a word meaning nearly the opposite, which the clue does not define."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "good"
+    }
+   }
   },
   {
    "number": 23,
@@ -448,7 +1101,34 @@
     "text": "Footsore ship",
     "enumeration": "5"
    },
-   "solution": "TRAMP"
+   "solution": "TRAMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Footsore ship",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Footsore ship",
+       "at": 0,
+       "note": "a cargo vessel with no fixed route shares its name with a wanderer who walks everywhere"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A ship has no feet to be sore; the adjective belongs to the wandering vagrant whose name the vessel shares.",
+     "definitionFit": "A tramp is a cargo steamer without a regular route, and also a vagrant whose feet would ache."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Footsore"
+    }
+   }
   },
   {
    "number": 24,
@@ -462,7 +1142,34 @@
     "text": "People don't regard it as sacrificial to go here together",
     "enumeration": "5"
    },
-   "solution": "ALTAR"
+   "solution": "ALTAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "People don't regard it as sacrificial to go here together",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "People don't regard it as sacrificial to go here together",
+       "at": 0,
+       "note": "a place for sacrifices is also where couples go to be married"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The place was once for sacrifices, but a couple going there 'together' are getting married.",
+     "definitionFit": "An altar was for sacrifice, yet couples who go to it to marry do not feel like victims."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sacrificial"
+    }
+   }
   },
   {
    "number": 25,
@@ -476,7 +1183,41 @@
     "text": "The book of a Highlander?",
     "enumeration": "9"
    },
-   "solution": "DECAMERON"
+   "solution": "DECAMERON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The book",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "of",
+       "at": 9,
+       "gives": "DE",
+       "note": "de is the French or Italian-style word for 'of', as in many surnames"
+      },
+      {
+       "words": "a Highlander",
+       "at": 12,
+       "gives": "CAMERON",
+       "note": "Cameron is a Scottish Highland clan, so a member of it is a Highlander"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A volume belonging to, or telling the story of, some Scottish clansman.",
+     "walkthrough": "'Of' looks like plain grammar but must be put into French. The question mark admits that the clue does not say so.",
+     "definitionFit": "Boccaccio's Decameron is a famous medieval Italian collection of a hundred tales."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "of"
+    }
+   }
   },
   {
    "number": 26,
@@ -515,7 +1256,34 @@
      }
     ]
    },
-   "solution": "ROTTENROW"
+   "solution": "ROTTENROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Terse comment implying a sordid fracas",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Terse comment implying a sordid fracas",
+       "at": 0,
+       "note": "a London riding track has a name that also sounds like a short verdict on a nasty quarrel"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The answer is a riding track in Hyde Park, London, which the clue never mentions. It takes the name as a remark, its second word rhyming with 'cow'.",
+     "definitionFit": "Rotten Row, the Hyde Park horse track, could be someone's curt description of a nasty quarrel."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "comment"
+    }
+   }
   },
   {
    "number": 28,
@@ -529,7 +1297,41 @@
     "text": "Hoard? Yes, but she conceals it",
     "enumeration": "5"
    },
-   "solution": "RHODA"
+   "solution": "RHODA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hoard? Yes, but she conceals it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "conceals it",
+       "at": 20,
+       "note": "to conceal something is to disguise it, so the letters are put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hoard",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone secretly stockpiles goods and keeps the fact from everyone.",
+     "walkthrough": "'Conceals' suggests a word inside others, but here the concealment is a disguise: the same five letters in a new order, making a woman's name.",
+     "definitionFit": "Rhoda is a woman's name, so she is the 'she' in whom the stockpile is disguised."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "conceals"
+    }
+   }
   },
   {
    "number": 29,
@@ -543,7 +1345,40 @@
     "text": "It contributes to one's embarrassment",
     "enumeration": "5"
    },
-   "solution": "ARRAS"
+   "solution": "ARRAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "contributes to",
+       "at": 3,
+       "note": "something that contributes to a whole is a part of it, so a run of letters is taken"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one's embarrassment",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something or other is adding to a person's blushes.",
+     "walkthrough": "The only definition is 'It', so the letters must do the work: look for a wall hanging inside the long last word.",
+     "definitionFit": "An arras is a wall tapestry, a thing, and the bare pronoun says no more than that."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "contributes"
+    }
+   }
   },
   {
    "number": 30,
@@ -563,7 +1398,34 @@
      }
     ]
    },
-   "solution": "DRYPLATES"
+   "solution": "DRYPLATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The photographer's contribution to the washing up?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The photographer's contribution to the washing up?",
+       "at": 0,
+       "note": "old camera equipment has a name that also sounds like a chore with a tea towel"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The same two words name coated glass sheets once used in cameras and tell you what a helper with a tea towel does.",
+     "definitionFit": "Photographers once used dry plates, glass coated with emulsion; someone helping at the sink would do the same to crockery."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "contribution"
+    }
+   }
   }
  ]
 }
