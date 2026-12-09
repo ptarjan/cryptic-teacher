@@ -7,6 +7,7 @@ import _path  # puts tools/ on sys.path
 from pathlib import Path
 
 import furniture_words as F
+import validate_committed as V
 
 fails = 0
 
@@ -61,6 +62,19 @@ ONE = [[box(0, 0, 900, 30, "A B C D F or G: play it again!")]]
 check("letters a line holds together stay", F.cut("Must be A B C D F or G: play it again!", ONE, "1950-01-01") is None)
 ELSEWHERE = [[box(375, 4824, 1045, 4856, "The snack that suited Barrie strangely enough to"), box(1526, 5315, 1545, 5332, "A"), box(1570, 5314, 1587, 5333, "T")]]
 check("letters on another row stay", F.cut("The snack that suited Barrie strangely enough to a T", ELSEWHERE, "1964-10-04") is None)
+
+# A cut inside a word the print broke over a line end makes it whole again.
+check("a word the head broke is joined across its hyphen", F.cut("French community that set- Solution 11,539 tles in the outskirts of Leeds",
+      [[box(1885, 4846, 2082, 4874, "Solution 11,539")]], "2004-03-12") == "French community that settles in the outskirts of Leeds")
+check("a lower-case a is the article, not a cell's letter", F.cut("Mechanical device obtained at a s ance",
+      [[box(375, 4824, 1045, 4856, "Mechanical device obtained at"), box(1526, 5315, 1545, 5332, "a"), box(1570, 5314, 1587, 5333, "s")]], "1964-10-04") is None)
+
+# What validate_committed measures a correction against: the run shapes this module knows, nothing else.
+check("stripped drops a head, a date and capital letters", F.stripped("Hero who fell sick, Solution 11,534 pains all U L C Y around June 7, 1944")
+      == "Hero who fell sick, pains all around")
+check("stripped keeps spaced words and lower-case letters", F.stripped("Mechanical device at a s ance") == "Mechanical device at a s ance")
+check("a furniture correction is no reworded clue", V.ocr_misread_edits("Wood piles round a corner U L C Y", "Wood piles round a corner") == 0)
+check("another rewording still counts", V.ocr_misread_edits("Wood piles round a corner U L C Y", "Wood piles round a cornet") == 1)
 
 # A puzzle: the cut moves the hint offsets, other clues stay, the same object comes back when nothing is cut.
 entry = {"number": 4, "direction": "down", "clue": {"text": "A number being endlessly Solution 11,292 ambitious", "enumeration": "7"},

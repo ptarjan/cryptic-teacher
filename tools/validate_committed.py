@@ -9,6 +9,7 @@ import re
 import subprocess
 import definitions
 import enumeration
+import furniture_words
 import groups
 import heading_words
 import label_words
@@ -369,6 +370,8 @@ def ocr_misread_edits(served, printed):
     label = heading_words.LABEL.match(served or "")
     if label:
         edits = min(edits, edit_distance(clue_words(served[label.end():]), clue_words(printed)))
+    # A dateline, running head or run of grid letters read onto the clue is stray text too (furniture_words).
+    edits = min(edits, edit_distance(clue_words(furniture_words.stripped(served)), clue_words(printed)))
     return edits
 
 

@@ -36,7 +36,8 @@ DATE = re.compile(r"(?P<mon>[A-Za-z]{3,10})\.?\s*(?P<day>\d{1,2})\s*[,.]?\s*(?P<
 _NUM = r"\d+(?:,\s?\d{3})*"
 HEAD = re.compile(r"(?:yesterday['’]?s\s*solution|solution(?:\s*to)?(?:\s*puzzle)?(?:\s*no\.?)?)\s*" + _NUM
                   + r"|cross-?\s?word\s*no\.?(?:\s*" + _NUM + ")?", re.I)
-_SINGLE = re.compile(r"[A-Za-z]")
+#: A solution grid prints capitals: a lower-case "a" in a clue is its article, never a cell's letter.
+_SINGLE = re.compile(r"[A-Z]")
 _WORDS = re.compile(r"[A-Za-z]{3,}")
 
 
@@ -238,23 +239,62 @@ def letter_cuts(text, windows):
     return cuts
 
 
+def _joined(before, after):
+    """`before` and `after` (the clue's text either side of a cut) as one text, a word the cut broke made whole:
+    "set-" and "tles" are "settles" (ocr_clues.line_end_hyphen, the scan's own rule for a hyphen at a line's
+    end); with no hyphen, two pieces that are no words and make one ("ani", "mal")."""
+    before, after = before.rstrip(), after.lstrip()
+    if not before or not after:
+        return before + after
+    import ocr_clues
+    tail, head = re.search(r"([A-Za-z]+)(-?)$", before), re.match(r"[a-z]+", after)
+    if tail and head:
+        if tail.group(2):
+            m = re.search(r"([A-Za-z]+)- ([a-z]+)$", before + " " + head.group(0))
+            if m:
+                return before[:m.start()] + ocr_clues.line_end_hyphen(m) + after[head.end():]
+        elif not ocr_clues.is_word(tail.group(1)) and not ocr_clues.is_word(head.group(0)) \
+                and ocr_clues.is_word(tail.group(1) + head.group(0)):
+            return before + after
+    return before + " " + after
+
+
 def cut(text, windows, date):
-    """`text` without the page furniture the cached `windows` prove it holds (`date` the puzzle's), else None.
-    None too when nothing would be left of it."""
+    """`text` without the page furniture the cached `windows` prove it holds (a word the cut broke made whole),
+    else None. None too when nothing would be left of it."""
     if not text or not windows:
         return None
     cuts = date_cuts(text, date, windows) + head_cuts(text, windows) + letter_cuts(text, windows)
     if not cuts:
         return None
-    out, at = [], 0
+    pieces, at = [], 0
     for s, e in sorted(cuts):
         if s < at:
             continue
-        out.append(text[at:s])
+        pieces.append(text[at:s])
         at = e
+    pieces.append(text[at:])
+    left = ""
+    for piece in pieces:
+        left = _joined(left, piece)
+    left = re.sub(r"\s+", " ", left).strip()
+    return left if re.search(r"[A-Za-z]{2}", left) else None
+
+
+def stripped(text):
+    """`text` without each run this module recognises by its shape alone (a date, a running head with its number,
+    two or more capital letters in a row): what validate_committed measures a furniture cut's correction
+    against, so the cut is no reworded clue. The page is what proves a cut; this only sizes an edit."""
+    text = text or ""
+    spans = [m.span() for m in HEAD.finditer(text)] + [m.span() for m in DATE.finditer(text)]
+    spans += [(sp[0][0], sp[-1][1]) for _, sp, _ in letter_runs(text)]
+    out, at = [], 0
+    for s, e in sorted(spans):
+        if s >= at:
+            out.append(text[at:s])
+            at = e
     out.append(text[at:])
-    left = re.sub(r"\s+", " ", " ".join(p.strip() for p in out if p.strip()))
-    return left if _WORDS.search(left) or re.search(r"[A-Za-z]{2}", left) else None
+    return re.sub(r"\s+", " ", " ".join(out)).strip()
 
 
 def mended(puzzle, windows):
