@@ -294,6 +294,10 @@ def busy():
     return f"{other} is loaded, in use by a chat room" if other else None
 
 
+#: The cause (cause()) of a server that answers but does not list MODEL.
+NOT_LISTED = "the server does not list the model"
+
+
 def reachable():
     """Whether the server answers and lists MODEL, asked once a process, and
     the desktop it is on is not busy."""
@@ -303,8 +307,16 @@ def reachable():
     if not URL:
         return False
     resolve()
-    if time.monotonic() - _YIELDED[0] < desktop_busy.PROBE_EVERY or busy():
+    if time.monotonic() - _YIELDED[0] < desktop_busy.PROBE_EVERY:
+        return False  # an ask yielded a moment ago: its cause (_CAUSE) stands
+    why = busy()
+    if why:
+        # The reason is kept for wanted() and the queue's "VLM down" line (it said "unreachable" for
+        # a server that answers but is held by another room's chat model, or by a game).
+        _CAUSE[0] = f"yield: desktop busy ({why})"
         return False
+    if _CAUSE[0].startswith("yield: desktop busy"):
+        _CAUSE[0] = ""  # not busy now
     if MODEL not in _UP:
         ids = _models()
         if ids is None and _RESOLVED[0] and URL in URLS:
@@ -316,6 +328,10 @@ def reachable():
                 ids = _models()
         _UNREACHED[0] = ids is None
         _UP[MODEL] = MODEL in (ids or ())
+        if _CAUSE[0] == NOT_LISTED:
+            _CAUSE[0] = ""
+        if ids is not None and not _UP[MODEL]:
+            _CAUSE[0] = NOT_LISTED
     return _UP[MODEL]
 
 
@@ -938,6 +954,13 @@ def full_mark(pid):
     return spool_dir() / f"full.{pid}"
 
 
+def spooled_mark(pid):
+    """The file a read of process `pid` leaves when it spooled an ask and ended deferred for it. The
+    drainer may answer that ask before the process has exited, so spooled_by(pid) is then empty: the
+    mark tells the queue the read ended "spooled" (answers cached), not "the VLM is down"."""
+    return spool_dir() / f"spooled.{pid}"
+
+
 def _unit_label():
     """The queue unit ("paper/rel") whose read is asking, from CT_EDITION_UNIT; "" outside one."""
     try:
@@ -1265,6 +1288,11 @@ def ask_png(data, prompt, max_tokens=1500, spool=None, held=False):
             return path.read_text()
         _MISSED[0] = True
         _CAUSE[0] = "spooled"
+        try:
+            spool_dir().mkdir(parents=True, exist_ok=True)
+            spooled_mark(os.getpid()).touch()
+        except OSError:
+            pass
         _UNANSWERED[0] += 1
         raise Spooled(f"VLM ask {key[:8]} spooled for the drainer", [key])
     body = {"model": MODEL, "temperature": 0, "max_tokens": max_tokens,

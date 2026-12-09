@@ -831,6 +831,9 @@ try:
 except vlm.Spooled:
     pass
 check("below the cap the ask is spooled again", True, vlm.pending(vlm.ask_key(_full_data, "p")))
+check("... and the read leaves its spooled mark, which outlives the ask's answer (the queue reads it, not spooled_by)",
+      (True, True), (vlm.spooled_mark(os.getpid()).exists(), vlm.full_mark(os.getpid()) != vlm.spooled_mark(os.getpid())))
+vlm.spooled_mark(os.getpid()).unlink(missing_ok=True)
 for _k in vlm.spooled():
     vlm.drain_one()
 vlm.full_mark(os.getpid()).unlink(missing_ok=True)

@@ -4628,6 +4628,9 @@ VLM_RECHECK = 15
 #: OCR passes a restart, 20+ restarts a read (the 10-21 log).
 DEFER_BACKOFF = 120
 DEFER_BACKOFF_MAX = 1800
+#: A read whose asks were answered before it exited starts again at once; after this many such ends in a row
+#: without finishing it waits out DEFER_BACKOFF like any read deferred again and again.
+ANSWERED_RESTARTS = 3
 #: At most this many seconds a pass that would walk the queue as the last
 #: idle one did skips it (dispatch's idle_key): the walk is the loop's CPU.
 IDLE_WALK = 5
@@ -5511,6 +5514,11 @@ class _Children:
             unit, t0 = self.running.pop(pid) if pid in self.running else self.adopted.pop(pid)
             self.ended(unit, t0)
             rc = os.waitstatus_to_exitcode(status)
+            # A read that spooled an ask leaves a mark (vlm_reader.spooled_mark); gone with its process, whatever
+            # its exit, so a reused pid never finds a stale one.
+            spooled_marked = vlm_reader.spooled_mark(pid).exists()
+            if spooled_marked:
+                vlm_reader.spooled_mark(pid).unlink(missing_ok=True)
             if rc == -signal.SIGXCPU:  # the unit's own deadline (self_deadline): an overrun kill all the same
                 log(f"{unit['kind']} {unit['rel']}{batch_note(unit)} ended itself past its deadline (SIGXCPU)")
                 self.note_overrun(pid, unit)
@@ -5534,15 +5542,18 @@ class _Children:
                 self.media.down()
             if rc == EXITS["vlm"]:
                 spooled_by = vlm_reader.spooled_by(pid)
-                spooled_end = bool(spooled_by)
+                # 12-09: asks the drainer answered before the unit exited are no longer spooled_by it; the unit's mark
+                # says it did spool (it was read as "the VLM is down": vlm_held, and every VLM start held 15 s).
+                answered_end = spooled_marked and not spooled_by
+                spooled_end = bool(spooled_by) or spooled_marked
                 if unit["kind"] == "read":  # its new asks, kept across its deferred runs until it finishes (ask_yield_note)
-                    self.new_asks[key_of(unit)] = self.new_asks.get(key_of(unit), 0) + len(spooled_by)
+                    self.new_asks[key_of(unit)] = self.new_asks.get(key_of(unit), 0) + (len(spooled_by) or int(answered_end))
                 full_end = vlm_reader.full_mark(pid).exists()
                 if full_end:
                     vlm_reader.full_mark(pid).unlink(missing_ok=True)
                     self.full_wait.pop(key_of(unit), None)
                     self.full_wait[key_of(unit)] = None  # started again once the spool has room for it
-                if spooled_by or full_end:
+                if spooled_end or full_end:
                     n = self.defer_runs[key_of(unit)] = self.defer_runs.get(key_of(unit), 0) + 1
                     if n >= 2:
                         self.defer_until[key_of(unit)] = time.monotonic() + min(DEFER_BACKOFF_MAX, DEFER_BACKOFF * 2 ** (n - 2))
@@ -5553,8 +5564,20 @@ class _Children:
                     for k in batch_mate_keys(unit):  # a batch's editions share its pid's asks: none reread before they are answered
                         self.spool_wait[k] = set(spooled_by)
                     self.full_wait.pop(key_of(unit), None)  # its asks are spooled: the answers, not the cap, release it
+                    self.answered_runs.pop(key_of(unit), None)
+                elif answered_end and not full_end:
+                    # Its asks are answered (cached): nothing to wait for, it starts at once (spool_wait with no
+                    # pending ask). Not the VLM's loss: no vlm_held, no vlm_lost_at. A read that went on ending so
+                    # without finishing falls back to the backoff above (defer_until).
+                    n = self.answered_runs[key_of(unit)] = self.answered_runs.get(key_of(unit), 0) + 1
+                    if n <= ANSWERED_RESTARTS:
+                        self.spool_wait[key_of(unit)] = set()
+                        for k in batch_mate_keys(unit):
+                            self.spool_wait[k] = set()
                 elif not full_end:
                     self.vlm_held.add(key_of(unit))
+                    if unit["kind"] == "read" and needs_vlm(unit):
+                        self.vlm_wet.add(ask_yield_key(unit))  # asked the VLM while it was down: its kind of read waits too (vlm_waits)
                     if not self.vlm_off:  # known down already: one more deferral must not put off the look for its return
                         self.vlm_lost_at[0] = time.monotonic()
             # 11-26: a read deferred for the VLM by an earlier run of the queue (defer_runs is kept across reloads,
@@ -5576,6 +5599,7 @@ class _Children:
                     self.defer_until.pop(key_of(unit), None)
                     keep_defers(self.defer_file, self.defer_runs, self.defer_until)
                 self.defer_until.pop(key_of(unit), None)
+                self.answered_runs.pop(key_of(unit), None)
             if unit["kind"] == "read" and rc not in (EXITS["deferred"], EXITS["lost"], EXITS["vlm"]) and not media_retry:
                 asks = self.new_asks.pop(key_of(unit), 0)
                 if rc == 0 and unit.get("reason") and needs_vlm(unit) and not asks_unseen:  # finished: the new asks of its whole read (the reason's window)
@@ -6092,12 +6116,17 @@ class _RankPicker:
         if not self.vlm_now:
             self.vlm_now.append(time.monotonic() - self.vlm_lost_at[0] >= VLM_RECHECK and vlm_up())
             self.vlm_off = not self.vlm_now[0]
-            if self.vlm_now[0] and self.vlm_held:
-                log(f"VLM back: {len(self.vlm_held)} read(s) deferred for it start again")
+            if self.vlm_now[0] and (self.vlm_held or self.vlm_wet):
+                log(f"VLM back: {len(self.vlm_held)} read(s) deferred for it start again"
+                    + (f", {len(self.vlm_wet)} kind(s) of read held for its asks" if self.vlm_wet else ""))
                 self.vlm_held.clear()
+                self.vlm_wet.clear()
             if self.vlm_now[0]:
                 self.vlm_logged[0] = None
-        return not self.vlm_now[0] and (key_of(u) in self.vlm_held or not asks_nothing(u))
+        # A paper and reason whose read ended deferred for the VLM while it was down are held with it, even though their
+        # last reads asked nothing new (asks_nothing): 12-09, 40 such reads did 30-700 s of OCR each, met the VLM held
+        # by a chat model and were thrown away. Cleared with vlm_held when the VLM is back.
+        return not self.vlm_now[0] and (key_of(u) in self.vlm_held or ask_yield_key(u) in self.vlm_wet or not asks_nothing(u))
 
     def load_queue(self):
         self.vlm_deferred = 0
@@ -6571,6 +6600,8 @@ class _Dispatch(_Poller, _FetchPool, _Children, _SlotBalancer, _RankPicker):
         # the next scan and do it when it is back". The reads that ended deferred
         # for the VLM (EXITS["vlm"]), held with needs_vlm's while it is down.
         self.vlm_held = set()
+        self.vlm_wet = set()  # ask_yield_key of the reads that ended deferred with the VLM down: all of that paper and reason wait with it (vlm_waits)
+        self.answered_runs = {}  # {key_of(read): times in a row it ended deferred with its asks already answered}
         self.vlm_lost_at = [float("-inf")]  # when a read last ended deferred for it
         self.vlm_logged = [None, 0]  # (when the "VLM down" line was last logged, its count)
         self.vlm_pending = [0]  # the reads waiting for it at the last pass that could start units
