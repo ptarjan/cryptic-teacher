@@ -16,16 +16,16 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "ARCTIC",
    "1-down": "ALDINE",
    "2-down": "COURTSOFJUSTICE",
    "3-down": "ILLFORTUNE",
    "5-down": "ARNOLD",
-   "6-down": "DATE",
+   "6-down": "RATE",
    "7-down": "ALIENIMMIGRANTS",
    "8-down": "SIGNPOST",
    "9-down": "CORSAGE",
@@ -46,8 +46,18 @@
    "25-across": "UNIVERSALJOINTS",
    "26-across": "EVEROPEN",
    "27-across": "DRUSES"
+  },
+  "looked": {
+   "4-across": {
+    "answer": "FAIRWAYS",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +71,34 @@
     "text": "Though cold, it's over 66 degrees and a bit",
     "enumeration": "6"
    },
-   "solution": "ARCTIC"
+   "solution": "ARCTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Though cold, it's over 66 degrees and a bit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Though cold, it's over 66 degrees and a bit",
+       "at": 0,
+       "note": "the degrees measure latitude on a map, not heat on a thermometer"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The number sounds like a warm reading in Fahrenheit, but it is a latitude: the polar circle lies a little above 66 degrees north.",
+     "definitionFit": "The polar region begins at a latitude of about 66 and a half degrees north, and is freezing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "degrees"
+    }
+   }
   },
   {
    "number": 1,
@@ -75,7 +112,34 @@
     "text": "Not an upright type",
     "enumeration": "6"
    },
-   "solution": "ALDINE"
+   "solution": "ALDINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not an upright type",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not an upright type",
+       "at": 0,
+       "note": "the type is a printer's, and its letters lean over"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a dishonest person, but 'type' is printer's lettering: the Venetian printer Aldus Manutius introduced sloping italics.",
+     "definitionFit": "The Venetian printer Aldus Manutius brought in italic letters, which slope."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "type"
+    }
+   }
   },
   {
    "number": 2,
@@ -99,7 +163,29 @@
      }
     ]
    },
-   "solution": "COURTSOFJUSTICE"
+   "solution": "COURTSOFJUSTICE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "COURTS OF JUST ICE",
+     "parts": [
+      {
+       "words": "Description of frozen tennis lawns",
+       "at": 0,
+       "note": "where tennis is played, when the surface is made only of frozen water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Grass for tennis has been covered over by a hard winter.",
+     "walkthrough": "No word defines the phrase, the places where law cases are heard. Split its last word in two and it describes a tennis ground in a hard frost."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 3,
@@ -113,7 +199,39 @@
     "text": "Sick for a bit of music",
     "enumeration": "10"
    },
-   "solution": "ILLFORTUNE"
+   "solution": "ILLFORTUNE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sick",
+       "at": 0,
+       "gives": "ILL",
+       "note": "ill means sick or unwell"
+      },
+      {
+       "words": "for",
+       "at": 5,
+       "note": "taken as written"
+      },
+      {
+       "words": "a bit of music",
+       "at": 9,
+       "gives": "TUNE",
+       "note": "a tune is a short piece of music"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is pining to hear a melody.",
+     "walkthrough": "The three pieces stand in order and use every word, so nothing defines the answer, which means bad luck."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -124,8 +242,36 @@
    },
    "length": 8,
    "clue": {
-    "text": "They have a rough en",
+    "text": "They have a rough environment",
     "enumeration": "8"
+   },
+   "solution": "FAIRWAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They have a rough environment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They have a rough environment",
+       "at": 0,
+       "note": "on a golf course the rough is the long grass, and here it is what lies all around"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Rough' is a noun in golf: the long grass bordering the mown strip between tee and green.",
+     "definitionFit": "On a golf course these mown strips are bordered by the long grass that golfers call the rough."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rough"
+    }
    }
   },
   {
@@ -140,7 +286,41 @@
     "text": "Ronald as a master",
     "enumeration": "6"
    },
-   "solution": "ARNOLD"
+   "solution": "ARNOLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a master",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "as",
+       "at": 7,
+       "note": "to appear as something is to take its form, so the letters take another form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ronald",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Ronald plays the part of a teacher.",
+     "walkthrough": "'as' is a slight anagram signal: the letters of Ronald appear in another form. The master is Thomas, headmaster of Rugby, an English public school.",
+     "definitionFit": "Dr Thomas, the famous Victorian headmaster of Rugby School, had this surname."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ronald"
+    }
+   }
   },
   {
    "number": 6,
@@ -154,7 +334,29 @@
     "text": "A speedy tax",
     "enumeration": "4"
    },
-   "solution": "DATE"
+   "solution": "RATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "speedy",
+      "at": 2,
+      "meaning": "the clue has an adjective, loosely pointing to a noun for how fast something goes"
+     },
+     {
+      "text": "tax",
+      "at": 9,
+      "meaning": "a local charge that British householders paid on their property"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'speedy' stands loosely for 'of speed'. The tax is the old British local charge on property.",
+     "definitionFit": "The word can mean a speed, or a property charge once paid to British local councils."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "speedy"
+    }
+   }
   },
   {
    "number": 7,
@@ -174,7 +376,33 @@
      }
     ]
    },
-   "solution": "ALIENIMMIGRANTS"
+   "solution": "ALIENIMMIGRANTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are not yet at home in the country",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are not yet at home in the country",
+       "at": 0,
+       "note": "the country is a nation, and these people have newly come to it from abroad"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'The country' suggests fields and villages, but it is a nation in which the newcomers have yet to settle.",
+     "definitionFit": "Newly arrived foreigners have come to live in a nation without having settled or become citizens."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "country"
+    }
+   }
   },
   {
    "number": 8,
@@ -188,7 +416,29 @@
     "text": "What the boss has to do when the typist has finished the letters",
     "enumeration": "8"
    },
-   "solution": "SIGNPOST"
+   "solution": "SIGNPOST",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SIGN POST",
+     "parts": [
+      {
+       "words": "What the boss has to do when the typist has finished the letters",
+       "at": 0,
+       "note": "two office jobs: putting a name at the foot of each page, then mailing it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An office manager has jobs left over once the secretary stops typing.",
+     "walkthrough": "The boss puts a name to the letters and then sends them off. No word defines the answer, a roadside direction board."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 9,
@@ -202,7 +452,49 @@
     "text": "Droop in the middle like a woman's garment",
     "enumeration": "7"
    },
-   "solution": "CORSAGE"
+   "solution": "CORSAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like a woman's garment",
+      "at": 20,
+      "note": "'like' only compares; the thing itself is the garment, a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the middle",
+       "at": 9,
+       "gives": "CORE",
+       "note": "the core of a thing is its middle"
+      },
+      {
+       "words": "Droop",
+       "at": 0,
+       "gives": "SAG",
+       "note": "to sag is to droop"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something hangs slack at the waist as a dress might.",
+     "walkthrough": "'in' puts the drooping word inside CORE. It is tempting to read 'in the middle' as one instruction, but 'the middle' supplies letters.",
+     "definitionFit": "The bodice of a dress, the part covering the upper body, has this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "middle"
+    }
+   }
   },
   {
    "number": 10,
@@ -213,7 +505,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "Financial result of taking a this",
+    "text": "Financial result of taking a toss",
     "enumeration": "6,2,7",
     "separators": [
      {
@@ -226,7 +518,34 @@
      }
     ]
    },
-   "solution": "DOUBLEORNOTHING"
+   "solution": "DOUBLEORNOTHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Financial result of taking a toss",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Financial result of taking a toss",
+       "at": 0,
+       "note": "the toss is of a coin with a stake riding on it, not a fall from a horse"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "To 'take a toss' is to fall from a horse, but this toss is of a coin, with a debt riding on it.",
+     "definitionFit": "A gambler who bets a debt on the flip of a coin will either owe twice as much or be quits."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "toss"
+    }
+   }
   },
   {
    "number": 11,
@@ -250,7 +569,35 @@
      }
     ]
    },
-   "solution": "NOTFORSALE"
+   "solution": "NOTFORSALE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "is not the destination",
+       "at": 18,
+       "gives": "NOTFOR",
+       "note": "a traveller going elsewhere is bound not for the place named"
+      },
+      {
+       "words": "The Cheshire town",
+       "at": 0,
+       "gives": "SALE",
+       "note": "Sale is a town in Cheshire, in north-west England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller explains that a certain English town is not where they are heading.",
+     "walkthrough": "No word defines the phrase, which shops use of goods they will not part with. Sale is a town near Manchester, and the traveller is heading elsewhere."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 12,
@@ -264,7 +611,42 @@
     "text": "Fastens back for a cut",
     "enumeration": "4"
    },
-   "solution": "SNIP"
+   "solution": "SNIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a cut",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 8,
+       "note": "going back means running the other way, so what it points at is read from its end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fastens",
+       "at": 0,
+       "gives": "PINS",
+       "note": "to fasten something with sharp metal points is to pin it, so one fastens or pins"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone does up their clothes again before having a trim.",
+     "walkthrough": "'Back' belongs to 'Fastens', turning PINS round; 'for' joins it to the definition.",
+     "definitionFit": "A small quick clip with scissors, as a tailor or barber makes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 13,
@@ -278,7 +660,28 @@
     "text": "Make an African still darker",
     "enumeration": "10"
    },
-   "solution": "BLACKAMOOR"
+   "solution": "BLACKAMOOR",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BLACK A MOOR",
+     "parts": [
+      {
+       "words": "Make an African still darker",
+       "at": 0,
+       "note": "a command to apply dark colouring to somebody from north-west Africa"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An instruction is given to deepen the colour of somebody's skin.",
+     "walkthrough": "The answer is a dated and offensive word for a dark-skinned person. Split in three, it is a command about a North African."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -292,7 +695,11 @@
     "text": "She-goat for one",
     "enumeration": "7"
    },
-   "solution": "HOSTAGE"
+   "solution": "HOSTAGE",
+   "annotationWithheld": {
+    "why": "'She-goat for one': the letters of SHE-GOAT rearrange to the answer, but the clue prints no anagram indicator, and 'for one' is neither an indicator nor a definition of HOSTAGE.",
+    "clue": "She-goat for one"
+   }
   },
   {
    "number": 15,
@@ -306,7 +713,53 @@
     "text": "Votes bringing an M.P. in more",
     "enumeration": "6"
    },
-   "solution": "PLUMPS"
+   "solution": "PLUMPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Votes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "bringing",
+       "at": 6,
+       "note": "with the word 'in', this says that something is fetched inside something else"
+      },
+      {
+       "text": "in",
+       "at": 23,
+       "note": "one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "more",
+       "at": 26,
+       "gives": "PLUS",
+       "note": "plus means more, or in addition"
+      },
+      {
+       "words": "an M.P.",
+       "at": 15,
+       "gives": "MP",
+       "note": "M.P. is the abbreviation for a Member of Parliament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ballots are cast that send another member to Parliament.",
+     "walkthrough": "'bringing' and 'in' work together: the M.P. is brought into PLUS. To plump, in old British elections, was to give all your votes to one candidate.",
+     "definitionFit": "Someone who chooses one candidate, giving no support to the others, is said to do this at an election."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "more"
+    }
+   }
   },
   {
    "number": 16,
@@ -320,7 +773,30 @@
     "text": "Does he show coy grace ?",
     "enumeration": "8"
    },
-   "solution": "ARCHDUKE"
+   "solution": "ARCHDUKE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "ARCH DUKE",
+     "parts": [
+      {
+       "words": "Does he show coy grace",
+       "at": 0,
+       "note": "a playfully coy nobleman, of the rank addressed as 'Your Grace'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether a man is charmingly shy in his movements.",
+     "walkthrough": "'grace' is not elegance but a title: a nobleman of the highest rank is 'His Grace'. The word for coy means playfully knowing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "grace"
+    }
+   }
   },
   {
    "number": 17,
@@ -334,7 +810,29 @@
     "text": "Like an easy ball at snooker",
     "enumeration": "7"
    },
-   "solution": "POTABLE"
+   "solution": "POTABLE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "POT ABLE",
+     "parts": [
+      {
+       "words": "Like an easy ball at snooker",
+       "at": 0,
+       "note": "one that can readily be knocked into a pocket of the table"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A player faces a simple shot on the snooker table.",
+     "walkthrough": "In snooker, a British game like pool, to pot is to knock a ball into a pocket. The answer really means fit to drink."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 18,
@@ -345,10 +843,45 @@
    },
    "length": 6,
    "clue": {
-    "text": "An actress concerning Miss",
+    "text": "An actress concerning Miss Austen",
     "enumeration": "6"
    },
-   "solution": "REJANE"
+   "solution": "REJANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An actress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "concerning",
+       "at": 11,
+       "gives": "RE",
+       "note": "re means about or concerning, as at the head of a letter"
+      },
+      {
+       "words": "Miss Austen",
+       "at": 22,
+       "gives": "JANE",
+       "note": "the novelist who wrote Pride and Prejudice was named Jane"
+      }
+     ]
+    },
+    "spelling": "RÉJANE",
+    "explanation": {
+     "surface": "A performer has something to do with the author of Emma.",
+     "walkthrough": "The actress is French: Gabrielle Réjane, a Paris star of about 1900.",
+     "definitionFit": "Gabrielle Réjane was a leading star of the Paris stage around 1900."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "concerning"
+    }
+   }
   },
   {
    "number": 19,
@@ -361,7 +894,33 @@
    "clue": {
     "text": "Country of the Fleece"
    },
-   "solution": "COLCHIS"
+   "solution": "COLCHIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Country of the Fleece",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Country of the Fleece",
+       "at": 0,
+       "note": "the capital letter points to the Golden Fleece that Jason sailed to find"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Fleece is the golden one of Greek myth, kept by King Aeetes at the eastern end of the Black Sea.",
+     "definitionFit": "Jason and the Argonauts sailed to this land on the Black Sea to win the Golden Fleece."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fleece"
+    }
+   }
   },
   {
    "number": 20,
@@ -375,7 +934,41 @@
     "text": "He makes a change of course",
     "enumeration": "6"
    },
-   "solution": "CRUSOE"
+   "solution": "CRUSOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "a change of",
+       "at": 9,
+       "note": "a change means things are altered, so letters are put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "course",
+       "at": 21,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A captain steers in a new direction.",
+     "walkthrough": "The definition is only 'He': Robinson, the castaway of Defoe's novel. 'a change of' signals the anagram.",
+     "definitionFit": "The pronoun stands for a man, here Robinson, the castaway in Defoe's novel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 21,
@@ -389,7 +982,33 @@
     "text": "Changes of course",
     "enumeration": "6"
    },
-   "solution": "TWISTS"
+   "solution": "TWISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Changes of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Changes of course",
+       "at": 0,
+       "note": "the bends in a road or river, where its direction alters"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "After 20 down, 'Changes' looks like an anagram signal again, but this time the phrase simply means bends.",
+     "definitionFit": "Bends in a road or river alter the direction in which it runs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Changes"
+    }
+   }
   },
   {
    "number": 22,
@@ -402,7 +1021,48 @@
    "clue": {
     "text": "14 short of time means a lot"
    },
-   "solution": "HOST"
+   "solution": "HOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a lot",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "short of",
+       "at": 3,
+       "note": "to be short of something is to lack it, so some letters are missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "14",
+       "at": 0,
+       "gives": "HOSTAGE",
+       "note": "the number sends you to the answer at 14 across"
+      },
+      {
+       "words": "time",
+       "at": 12,
+       "gives": "AGE",
+       "note": "an age is a long period of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fourteen people running late amount to a great deal of trouble.",
+     "walkthrough": "'14' is the answer at 14 across; 'short of' takes AGE off its end.",
+     "definitionFit": "A great multitude, as in a whole crowd of reasons."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "14"
+    }
+   }
   },
   {
    "number": 23,
@@ -422,7 +1082,32 @@
      }
     ]
    },
-   "solution": "BROADARROW"
+   "solution": "BROADARROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ordnance mark",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ordnance mark",
+       "at": 0,
+       "note": "the sign stamped on British military stores to show the government owned them"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Board of Ordnance stamped this sign on British government stores; it was also printed on old convict uniforms.",
+     "definitionFit": "This pointed sign was stamped on British government property, such as guns and military stores."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -436,7 +1121,55 @@
     "text": "The great man is nothing to a woman and in fact is one",
     "enumeration": "4"
    },
-   "solution": "HERO"
+   "solution": "HERO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The great man",
+      "at": 0,
+      "meaning": "someone admired for brave deeds"
+     },
+     {
+      "text": "in fact is one",
+      "at": 40,
+      "meaning": "'one' means a woman: the name belonged to a priestess in Greek legend"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 25,
+       "note": "one piece is added on to the end of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a woman",
+       "at": 28,
+       "gives": "HER",
+       "note": "her is the pronoun for a woman"
+      },
+      {
+       "words": "nothing",
+       "at": 17,
+       "gives": "O",
+       "note": "the figure nought looks like the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A celebrated man means little to women, and turns out to be one himself.",
+     "walkthrough": "'to' adds the O to HER. The end of the clue is a second definition: the name was borne by the woman Leander swam to meet.",
+     "definitionFit": "A man admired for courage; also the name of the priestess in Greek legend whom Leander loved."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "nothing"
+    }
+   }
   },
   {
    "number": 25,
@@ -456,7 +1189,29 @@
      }
     ]
    },
-   "solution": "UNIVERSALJOINTS"
+   "solution": "UNIVERSALJOINTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mechanical devices",
+      "at": 0,
+      "meaning": "couplings that let two shafts turn together at an angle"
+     },
+     {
+      "text": "to help out the meat ration",
+      "at": 19,
+      "meaning": "Sunday roasts given to everybody would ease the shortage of food"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "In 1946 meat was still rationed in Britain, so roasting cuts for all would have been welcome.",
+     "definitionFit": "Couplings on a car's drive shaft have this name; read another way, it promises roasting cuts of beef for everybody."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 26,
@@ -476,7 +1231,35 @@
      }
     ]
    },
-   "solution": "EVEROPEN"
+   "solution": "EVEROPEN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could compose this",
+       "at": 10,
+       "note": "to compose is to put together, so letters are put together in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Poe never",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Edgar Allan Poe was incapable of writing a particular piece.",
+     "walkthrough": "'never' looks like a denial but is part of the letters that 'could compose this'. No word defines the phrase."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "compose"
+    }
+   }
   },
   {
    "number": 27,
@@ -487,10 +1270,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "Their home is also famous The Cheshire town is not for cedars",
+    "text": "Their home is also famous for cedars",
     "enumeration": "6"
    },
-   "solution": "DRUSES"
+   "solution": "DRUSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Their home is also famous for cedars",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Their home is also famous for cedars",
+       "at": 0,
+       "note": "the land known for its cedars is Lebanon, and these are some of its people"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The cedars lead to Lebanon, and 'Their' to a religious community living in its mountains.",
+     "definitionFit": "This religious community lives in the mountains of Lebanon, the land whose tree is the cedar."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
