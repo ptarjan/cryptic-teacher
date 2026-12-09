@@ -20067,6 +20067,26 @@ def glue_suspect(v):
                                                           or "vlm" in (v.get("readings") or ())))
 
 
+#: FURNITURE_TIE (_read_best_windows, any paper; measured on ftcryptic-10816, 2002-01-23): a window that holds two clue columns and the
+#: day's solution grid beside them reads "7 Wood piles round a corner U L C Y" while the three-column window of the same cached words
+#: reads "7 Wood piles round a corner". Both fill every light, so the score tied and the earlier window stood. A clue that holds a
+#: run furniture_words recognises by its shape (a date, a running head, spaced single capitals) counts against its window: it
+#: breaks a tie, and a read with such a clue is not settled while another window can be read.
+FURNITURE_TIE = True
+
+
+def furniture_runs(puzzle):
+    """How many clues of read `puzzle` hold a run furniture_words.stripped() would cut; 0 when FURNITURE_TIE is off."""
+    if not FURNITURE_TIE or not isinstance(puzzle, dict):
+        return 0
+    n = 0
+    for e in puzzle.get("entries") or ():
+        text = str((e.get("clue") or {}).get("text") or "")
+        if text and furniture_words.stripped(text) != re.sub(r"\s+", " ", text).strip():
+            n += 1
+    return n
+
+
 def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead=()):
     """read_page's windows read and the best chosen: `vlm_for` False asks the VLM nothing; None
     asks it every column; a list of lights, the columns holding them.
@@ -20114,9 +20134,10 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
     seen.append((verdict, puzzle))
     base_read_done()
     # LATE_HEADING: a page that reads whole (not weak) never uses its alts, so the hunts they hold are made only for a weak one.
-    if not weak(verdict) or vlm.unanswered() != waiting:
+    furniture = furniture_runs(puzzle)
+    if not (weak(verdict) or furniture) or vlm.unanswered() != waiting:
         alts.clear()
-    if not (alts_any(alts) or hang_blank(verdict, d, hit)) or not weak(verdict) or vlm.unanswered() != waiting:
+    if not (alts_any(alts) or hang_blank(verdict, d, hit)) or not (weak(verdict) or furniture) or vlm.unanswered() != waiting:
         verdict.pop("_laid", None)
         verdict.pop("_deferred", None)
         carry_preamble(verdict, puzzle, seen)
@@ -20181,9 +20202,10 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
         if vlm_for is False and not (v.get("agreed") or 0) and d is not None and paper_of(d).key == "ft":
             gone.append(alt)
         # COLUMN_GLUE: a tie in score goes to the window a scan reader's own list parsed in and fitted (glue_suspect).
-        if (crop_window.score(v, p), not glue_suspect(v)) > (best[0], not glue_suspect(best[1])):
+        if (crop_window.score(v, p), not glue_suspect(v), -furniture_runs(p)) > \
+                (best[0], not glue_suspect(best[1]), -furniture_runs(best[2])):
             best, bestalt = (crop_window.score(v, p), v, p), alt
-        if not weak(v, False):
+        if not weak(v, False) and not furniture_runs(p):
             settled = alt
             break
     # PICKS_OWED (1963-10-01, 12-01 12:45Z: 1 blank light became 3): a window whose picks were put off is scored before them,
