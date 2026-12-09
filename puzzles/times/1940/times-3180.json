@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-08",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "30 entries, 58 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "2-down": "ALMANDINE",
    "3-down": "BOSUN",
@@ -47,8 +47,23 @@
    "26-across": "STORM",
    "27-across": "UNDERLING",
    "28-across": "DONKEYENGINE"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "BANBURYCAKES",
+    "sure": 96,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "RENAN",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -67,6 +82,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BANBURYCAKES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not cross buns",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not cross buns",
+       "at": 0,
+       "note": "the nursery-rhyme town famous for its Cross gives its name to another baked treat, one that carries no cross"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants Easter buns without the cross on top, or perhaps good-tempered ones.",
+     "walkthrough": "The rhyme 'Ride a cock-horse to Banbury Cross' supplies the link. The town is in Oxfordshire, England, and its currant-filled pastries are not hot cross buns.",
+     "definitionFit": "These spiced currant pastries come from the Oxfordshire town known for its Cross, yet bear no cross themselves."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cross"
+    }
    }
   },
   {
@@ -81,7 +125,32 @@
     "text": "A land mine (anag.)",
     "enumeration": "9"
    },
-   "solution": "ALMANDINE"
+   "solution": "ALMANDINE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "the setter's short form for anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A land mine",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue offers no definition, only letters to rearrange. Almandine is a deep red garnet."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -95,7 +164,11 @@
     "text": "No bus for him — of course not",
     "enumeration": "5"
    },
-   "solution": "BOSUN"
+   "solution": "BOSUN",
+   "annotationWithheld": {
+    "why": "'No bus for him — of course not': NO BUS is an anagram of BOSUN and 'him' is the sailor, but no word in the clue signals the anagram",
+    "clue": "No bus for him — of course not"
+   }
   },
   {
    "number": 4,
@@ -109,7 +182,33 @@
     "text": "She had a pagoda",
     "enumeration": "5"
    },
-   "solution": "RHODA"
+   "solution": "RHODA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She had a pagoda",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She had a pagoda",
+       "at": 0,
+       "note": "recall the old music-hall song about a woman who ran a tea-house of this kind; her name rhymes with the building"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman once owned an oriental temple tower.",
+     "walkthrough": "A reference to the song 'Rhoda and her Pagoda' from the 1899 musical San Toy, about a tea-shop keeper.",
+     "definitionFit": "The heroine of a song in the musical San Toy, who ran a tea-shop in this style."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -123,7 +222,36 @@
     "text": "Black-coated vessel",
     "enumeration": "9"
    },
-   "solution": "CLERKSHIP"
+   "solution": "CLERKSHIP",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Black-coated",
+       "at": 0,
+       "gives": "CLERK",
+       "note": "black-coated workers was the old British term for office staff, so this is a clerk"
+      },
+      {
+       "words": "vessel",
+       "at": 13,
+       "gives": "SHIP",
+       "note": "a vessel at sea is a ship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boat has been given a coat of black paint.",
+     "walkthrough": "The clue has no separate definition: the two pieces name an office job. 'Black-coated' was the British equivalent of 'white-collar'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Black-coated"
+    }
+   }
   },
   {
    "number": 6,
@@ -137,7 +265,46 @@
     "text": "Tinker, get out of here !",
     "enumeration": "9"
    },
-   "solution": "KETTERING"
+   "solution": "KETTERING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "here",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 12,
+       "note": "out can mean wrong or disordered, so letters are put into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tinker",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "get",
+       "at": 8,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A travelling mender of pots is being ordered off the premises.",
+     "walkthrough": "'get out' reads as one command, but 'out' alone signals the anagram of TINKER GET. 'here' is simply a place: Kettering is a town in Northamptonshire, England.",
+     "definitionFit": "Any place can be called 'here'; this one is an English town in Northamptonshire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 7,
@@ -151,7 +318,35 @@
     "text": "A young mackerel swallows a big fish",
     "enumeration": "5"
    },
-   "solution": "SPIKE"
+   "solution": "SPIKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A young mackerel swallows a big fish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A young mackerel swallows a big fish",
+       "at": 0,
+       "note": "the old name for a small mackerel has the name of a large freshwater predator inside it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tiny fish manages to gulp down one far larger than itself.",
+     "walkthrough": "The swallowing happens in the spelling: SPIKE, an old word for a young mackerel, contains PIKE, the big fish.",
+     "definitionFit": "An old fishermen's name for a mackerel not yet full grown; its spelling contains the larger pike."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "swallows"
+    }
+   }
   },
   {
    "number": 8,
@@ -165,7 +360,34 @@
     "text": "The little Italian city girl",
     "enumeration": "7"
    },
-   "solution": "FLORRIE"
+   "solution": "FLORRIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The little Italian city girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The little Italian city girl",
+       "at": 0,
+       "note": "a city in Tuscany is also a girl's name; 'little' asks for the pet form of that name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small girl lives in a town in Italy.",
+     "walkthrough": "The Italian city is Florence, which is also a girl's name, and 'little' calls for its pet form.",
+     "definitionFit": "A pet form of Florence, the girl's name shared with the Tuscan city."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "little"
+    }
+   }
   },
   {
    "number": 9,
@@ -179,7 +401,34 @@
     "text": "Consult the postscript",
     "enumeration": "5"
    },
-   "solution": "SEEPS"
+   "solution": "SEEPS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Consult",
+       "at": 0,
+       "gives": "SEE",
+       "note": "to consult a doctor is to see one"
+      },
+      {
+       "words": "the postscript",
+       "at": 8,
+       "gives": "PS",
+       "note": "PS is the abbreviation put before a postscript"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reader is told to look at the note at the foot of a letter.",
+     "walkthrough": "The clue has no separate definition: the two pieces run together to make a word meaning oozes."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -193,7 +442,35 @@
     "text": "Found in the quarry, not in the fruit",
     "enumeration": "9"
    },
-   "solution": "LIMESTONE"
+   "solution": "LIMESTONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Found in the quarry, not in the fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Found in the quarry, not in the fruit",
+       "at": 0,
+       "note": "a rock dug from the ground whose name sounds like the pit of a citrus fruit, which has only pips"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something turns up when digging for rock but never when eating fruit.",
+     "walkthrough": "A lime has pips rather than a stone, so the only lime stone is the rock.",
+     "definitionFit": "The rock is quarried, while the citrus fruit called a lime contains no stone."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fruit"
+    }
+   }
   },
   {
    "number": 11,
@@ -207,7 +484,34 @@
     "text": "Yours as of old",
     "enumeration": "5"
    },
-   "solution": "THINE"
+   "solution": "THINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yours as of old",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Yours as of old",
+       "at": 0,
+       "note": "the word people once used where we would now say 'yours'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old friend signs off a letter with unchanged affection.",
+     "walkthrough": "The phrase looks like the end of a letter; it really asks for the archaic form of 'yours'.",
+     "definitionFit": "The archaic possessive, long since replaced in everyday English."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Yours"
+    }
+   }
   },
   {
    "number": 12,
@@ -220,6 +524,32 @@
    "clue": {
     "text": "French historian",
     "enumeration": "5"
+   },
+   "solution": "RENAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French historian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "French historian",
+       "at": 0,
+       "note": "a plain description: the nineteenth-century scholar who wrote a famous Life of Jesus"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight general-knowledge clue: Ernest Renan (1823-92) wrote Vie de Jésus.",
+     "definitionFit": "Ernest, the nineteenth-century scholar from Brittany, wrote a celebrated Life of Jesus."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -234,7 +564,35 @@
     "text": "Too shallow to drown a calf apparently",
     "enumeration": "9"
    },
-   "solution": "ANKLEDEEP"
+   "solution": "ANKLEDEEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Too shallow to drown a calf apparently",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Too shallow to drown a calf apparently",
+       "at": 0,
+       "note": "the calf is the part of the leg, and the water stops just below it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young cow stands safely in a very shallow pool.",
+     "walkthrough": "The calf belongs to a leg, not a cow: water reaching only to the ankle leaves it dry.",
+     "definitionFit": "Water this shallow covers the foot but does not reach the calf of the leg."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "calf"
+    }
+   }
   },
   {
    "number": 14,
@@ -248,7 +606,45 @@
     "text": "Almost Homeric on the flank",
     "enumeration": "5"
    },
-   "solution": "ILIAC"
+   "solution": "ILIAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the flank",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Almost",
+       "at": 0,
+       "note": "almost means not quite the whole thing, so some letters are missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Homeric",
+       "at": 7,
+       "gives": "ILIADIC",
+       "note": "Iliadic means of the Iliad, Homer's epic poem about Troy"
+      },
+      {
+       "gives": "DI"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone fights at the side of the army with near-epic heroism.",
+     "walkthrough": "'Almost' takes DI out of ILIADIC, from the middle rather than the end. The 'flank' is bodily, not military.",
+     "definitionFit": "The medical adjective for the region of the hip bone and lower side of the body."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flank"
+    }
+   }
   },
   {
    "number": 15,
@@ -272,7 +668,35 @@
      }
     ]
    },
-   "solution": "CALFOFMAN"
+   "solution": "CALFOFMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Insular veal to a cannibal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Insular veal to a cannibal",
+       "at": 0,
+       "note": "veal is meat from a young cow, a cannibal's meat is human, and 'insular' says the result is an island"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cannibal on some island dines on its version of veal.",
+     "walkthrough": "Veal is calf and a cannibal's is 'of man'. 'Insular' is literal: the Calf of Man is an islet off the Isle of Man, in the Irish Sea.",
+     "definitionFit": "An islet in the Irish Sea whose name sounds like a cannibal's cut of veal."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Insular"
+    }
+   }
   },
   {
    "number": 16,
@@ -286,7 +710,41 @@
     "text": "Political school of volcanic eminence ?",
     "enumeration": "8"
    },
-   "solution": "ASHRIDGE"
+   "solution": "ASHRIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Political school",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "volcanic",
+       "at": 20,
+       "gives": "ASH",
+       "note": "volcanic matter thrown out in an eruption is ash"
+      },
+      {
+       "words": "eminence",
+       "at": 29,
+       "gives": "RIDGE",
+       "note": "an eminence is a piece of high ground, such as a ridge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A distinguished school of political thought has an explosive reputation.",
+     "walkthrough": "'eminence' is high ground, not distinction. Ashridge, a country house in Hertfordshire, England, housed the Conservative Party's training college from 1929.",
+     "definitionFit": "The Hertfordshire mansion served as a Conservative Party training college between the wars."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "eminence"
+    }
+   }
   },
   {
    "number": 16,
@@ -300,7 +758,32 @@
     "text": "A tile dump (anag.)",
     "enumeration": "9"
    },
-   "solution": "AMPLITUDE"
+   "solution": "AMPLITUDE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "the setter's short form for anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A tile dump",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue offers no definition, only letters to rearrange."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -314,7 +797,46 @@
     "text": "A matter of degrees, though less than the getting of one",
     "enumeration": "9"
    },
-   "solution": "GRADATION"
+   "solution": "GRADATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A matter of degrees",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "though less than",
+       "at": 21,
+       "note": "less than means falling short of the whole, so something is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the getting of one",
+       "at": 38,
+       "gives": "GRADUATION",
+       "note": "'one' is a university degree, and getting it is graduation"
+      },
+      {
+       "gives": "U"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something to do with degrees takes less effort than actually earning one.",
+     "walkthrough": "'though less than' drops the U of GRADUATION. The first 'degrees' are steps on a scale; 'one' is the university sort.",
+     "definitionFit": "A scale or series that changes step by step, each step being a degree."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "degrees"
+    }
+   }
   },
   {
    "number": 18,
@@ -328,7 +850,35 @@
     "text": "It goes in and out at Wimbledon",
     "enumeration": "7"
    },
-   "solution": "VANTAGE"
+   "solution": "VANTAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It goes in and out at Wimbledon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It goes in and out at Wimbledon",
+       "at": 0,
+       "note": "at the tennis championships, the word called with 'in' or 'out' after deuce, for server or receiver"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something keeps entering and leaving the tennis ground.",
+     "walkthrough": "Wimbledon, in London, hosts the tennis championships. After deuce the umpire's old call was 'vantage in' for the server or 'vantage out' for the receiver.",
+     "definitionFit": "The older tennis scoring term for advantage, followed by 'in' or 'out' depending on who leads."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "goes"
+    }
+   }
   },
   {
    "number": 19,
@@ -352,7 +902,35 @@
      }
     ]
    },
-   "solution": "SELLAPUP"
+   "solution": "SELLAPUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A suggestion of dishonesty in the disposal of part of the litter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A suggestion of dishonesty in the disposal of part of the litter",
+       "at": 0,
+       "note": "the litter is a dog's newborn family; disposing of one for money is also an idiom for swindling"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is getting rid of rubbish in a suspicious way.",
+     "walkthrough": "'litter' is a family of puppies, not rubbish. To sell someone a pup is British slang for swindling them with something worthless.",
+     "definitionFit": "Literally, dispose of one puppy from a litter; idiomatically, swindle a buyer."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "litter"
+    }
+   }
   },
   {
    "number": 20,
@@ -366,7 +944,32 @@
     "text": "Jelly shrub",
     "enumeration": "5"
    },
-   "solution": "GUAVA"
+   "solution": "GUAVA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jelly shrub",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Jelly shrub",
+       "at": 0,
+       "note": "a tropical shrub or small tree whose fruit is made into a well-known jelly"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Nearly a plain description: the fruit of this tropical shrub is known for making jelly.",
+     "definitionFit": "A tropical American bush whose fruit is commonly boiled into a jelly."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -380,7 +983,33 @@
     "text": "The resort's M …",
     "enumeration": "5"
    },
-   "solution": "SPASM"
+   "solution": "SPASM",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The resort's",
+       "at": 0,
+       "gives": "SPAS",
+       "note": "a spa is a health resort, and the possessive adds its S"
+      },
+      {
+       "words": "M",
+       "at": 13,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody begins to speak about a holiday resort and breaks off.",
+     "walkthrough": "The clue has no separate definition: the resort's possessive and the M run together to make a word for a sudden cramp."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -394,7 +1023,40 @@
     "text": "Politic R.A.'(anag.) describes his art",
     "enumeration": "9"
    },
-   "solution": "PICTORIAL"
+   "solution": "PICTORIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "describes his art",
+      "at": 21,
+      "note": "the clue words are a statement; they say the adjective wanted is one that fits a painter's work"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 14,
+       "note": "the setter's short form for anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Politic R.A.",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shrewd member of the Royal Academy talks about his own painting.",
+     "walkthrough": "An R.A. is a member of the Royal Academy, the British artists' institution. 'his' points back to that painter.",
+     "definitionFit": "An adjective for a painter's art, meaning expressed in pictures."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -408,7 +1070,33 @@
     "text": "One of those things which, said Mr. Guppy, are in the human mind",
     "enumeration": "5"
    },
-   "solution": "CHORD"
+   "solution": "CHORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of those things which, said Mr. Guppy, are in the human mind",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of those things which, said Mr. Guppy, are in the human mind",
+       "at": 0,
+       "note": "a quotation from Dickens's Bleak House, in which the lovelorn law clerk uses a musical word for a touchy feeling"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Mr. Guppy holds forth on what people have in their heads.",
+     "walkthrough": "In Dickens's Bleak House the law clerk Guppy, disappointed in love, says 'there are chords in the human mind' and breaks off.",
+     "definitionFit": "Guppy's word in Dickens's Bleak House for a sensitive string of feeling, always in the plural."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -422,7 +1110,34 @@
     "text": "House of science",
     "enumeration": "5"
    },
-   "solution": "LODGE"
+   "solution": "LODGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "House of science",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "House of science",
+       "at": 0,
+       "note": "a word for a small house is also the surname of Sir Oliver, the British physicist and radio pioneer"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The house is also a person: Sir Oliver Lodge, the British physicist who pioneered radio.",
+     "definitionFit": "A small dwelling, and also the surname of Sir Oliver, the physicist."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "House"
+    }
+   }
   },
   {
    "number": 25,
@@ -436,7 +1151,35 @@
     "text": "When a race-goer is likely to get jumpy",
     "enumeration": "5"
    },
-   "solution": "START"
+   "solution": "START",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When a race-goer is likely to get jumpy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When a race-goer is likely to get jumpy",
+       "at": 0,
+       "note": "the moment a race gets under way is named by a word that also means a sudden nervous jump"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone at the racecourse becomes nervous about the bets.",
+     "walkthrough": "A start is a nervous jump as well as the beginning of the race, when excitement peaks.",
+     "definitionFit": "The beginning of a race, and also a sudden nervous jerk."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "jumpy"
+    }
+   }
   },
   {
    "number": 25,
@@ -450,7 +1193,34 @@
     "text": "Silence carpet",
     "enumeration": "5"
    },
-   "solution": "SHRUG"
+   "solution": "SHRUG",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Silence",
+       "at": 0,
+       "gives": "SH",
+       "note": "sh is the sound made to call for silence"
+      },
+      {
+       "words": "carpet",
+       "at": 8,
+       "gives": "RUG",
+       "note": "a small carpet is a rug"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue has no separate definition: the two pieces run together to make a word for raising the shoulders."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Silence"
+    }
+   }
   },
   {
    "number": 26,
@@ -464,7 +1234,33 @@
     "text": "Rides in the whirlwind, and directs the (Addison)",
     "enumeration": "5"
    },
-   "solution": "STORM"
+   "solution": "STORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rides in the whirlwind, and directs the (Addison)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Rides in the whirlwind, and directs the (Addison)",
+       "at": 0,
+       "note": "complete the quotation from Addison's poem The Campaign, where an angel commands wild weather"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rider is swept along by the wind while giving orders.",
+     "walkthrough": "A missing-word quotation: Joseph Addison's poem The Campaign (1705) has an angel who 'rides in the whirlwind, and directs the storm'.",
+     "definitionFit": "The word completing Addison's line, in which an angel commands a tempest."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -478,7 +1274,35 @@
     "text": "Is he buried on the heath?",
     "enumeration": "9"
    },
-   "solution": "UNDERLING"
+   "solution": "UNDERLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is he buried on the heath?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is he buried on the heath?",
+       "at": 0,
+       "note": "someone buried on a heath lies beneath the heather; those two words joined name a subordinate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether a man's grave lies out on the moor.",
+     "walkthrough": "Ling is a name for heather, so a man buried on the heath lies under ling. The joined word is a person of low rank.",
+     "definitionFit": "A subordinate whose title, split in two, places that person beneath the heather."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "buried"
+    }
+   }
   },
   {
    "number": 28,
@@ -498,7 +1322,35 @@
      }
     ]
    },
-   "solution": "DONKEYENGINE"
+   "solution": "DONKEYENGINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It might be difficult to assess the horse-power of this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It might be difficult to assess the horse-power of this",
+       "at": 0,
+       "note": "a small steam machine is named after an animal related to the horse, so horse-power seems the wrong measure"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A machine's strength is hard for the mechanic to calculate.",
+     "walkthrough": "A donkey engine is a small auxiliary steam engine, as used on ships. Being a donkey, it should hardly be measured in horses.",
+     "definitionFit": "A small auxiliary steam machine, named after an animal that is not quite a horse."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "horse-power"
+    }
+   }
   }
  ]
 }
