@@ -106,11 +106,19 @@ def disk_missing():
     if os.environ.get("CT_DOWNLOADS") and not _share_mount():
         return False
     try:
-        return not lists_marker(ROOT)
+        if not lists_marker(ROOT):
+            return True
     except OSError as e:
         if e.errno in MEDIA_DOWN_ERRNOS or e.errno in dir_cache.TRANSIENT:
             return False
         raise
+    # A disk gone from under the share can leave the root's listing behind, marker and all, over
+    # folders that are "not there" (12-09); asking the file system its size still fails.
+    try:
+        os.statvfs(ROOT)
+    except OSError as e:
+        return e.errno in MEDIA_DOWN_ERRNOS or e.errno == errno.ENOENT
+    return False
 
 
 _SHARE_PROBE = []
