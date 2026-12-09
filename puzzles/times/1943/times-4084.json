@@ -15,8 +15,52 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "30 entries, 54 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
+  "printed": {
+   "1-across": "PUREGOLD",
+   "1-down": "PUTSCH",
+   "2-down": "RUEFUL",
+   "4-down": "LAKE",
+   "5-across": "FILLED",
+   "6-down": "ICINGUP",
+   "7-down": "LOGCABIN",
+   "8-down": "DISUSAGE",
+   "9-across": "THEWORKS",
+   "10-across": "HINGES",
+   "11-down": "BUSHMAN",
+   "12-across": "COUPLE",
+   "13-across": "BURGLARS",
+   "14-down": "EGGCUPS",
+   "15-across": "HEDGEHOPPING",
+   "16-down": "HERACLES",
+   "17-down": "BARRACKS",
+   "18-across": "ELASTICBANDS",
+   "19-down": "TORTURE",
+   "20-down": "DIEHARD",
+   "21-down": "SALUKI",
+   "22-down": "BEHEAD",
+   "23-across": "AIRGRAPH",
+   "24-across": "MENACE",
+   "25-down": "TYRE",
+   "26-across": "LACEUP",
+   "27-across": "SYRACUSE",
+   "28-across": "SISTER",
+   "29-across": "HEADWIND"
+  },
+  "looked": {
+   "3-down": {
+    "answer": "GOODLIE",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,7 +80,32 @@
      }
     ]
    },
-   "solution": "PUREGOLD"
+   "solution": "PUREGOLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nay but you, who do not love her, my mistress?\" (Browning)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Nay but you, who do not love her, my mistress?\" (Browning)",
+       "at": 0,
+       "note": "a quotation with words left out: a lover praises a lady as a precious metal without any alloy"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A fill-the-gap quotation. Robert Browning's 'Song' runs 'Nay but you, who do not love her, / Is she not pure gold, my mistress?'",
+     "definitionFit": "The missing words of Browning's line compare the beloved to unalloyed precious metal."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -50,7 +119,42 @@
     "text": "Revolting part of the equipment of all Lilliput schools",
     "enumeration": "6"
    },
-   "solution": "PUTSCH"
+   "solution": "PUTSCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Revolting",
+      "at": 0,
+      "note": "read it as a noun, the act of rising against a government"
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "part of the equipment of",
+       "at": 10,
+       "note": "something belonging to a thing is contained in it, so look within the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "all Lilliput schools",
+       "at": 35
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something disgusting is standard issue in every school in Gulliver's land of tiny people.",
+     "walkthrough": "'Revolting' looks like 'disgusting', but it is rising in revolt. 'Part of the equipment of' points to the run across 'Lilliput schools'.",
+     "definitionFit": "A violent attempt to overthrow a government is an act of revolt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Revolting"
+    }
+   }
   },
   {
    "number": 2,
@@ -64,7 +168,72 @@
     "text": "It isn't quite true and it'isn't quite full",
     "enumeration": "6"
    },
-   "solution": "RUEFUL"
+   "solution": "RUEFUL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 20,
+       "note": "and joins one piece to the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "It isn't quite",
+         "at": 0,
+         "note": "not quite means falling short, so a letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "true",
+         "at": 15,
+         "note": "taken as written, then shortened"
+        },
+        {
+         "gives": "T",
+         "note": "the letter that is missing at the start"
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "it'isn't quite",
+         "at": 24,
+         "note": "not quite again means falling short by a letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "full",
+         "at": 39,
+         "note": "taken as written, then shortened"
+        },
+        {
+         "gives": "L",
+         "note": "the letter that is missing at the end"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A statement is slightly inaccurate, and leaves something out too.",
+     "walkthrough": "'Isn't quite' is used twice: TRUE loses its first letter to leave RUE, and FULL loses its last to leave FUL. There is no separate definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "full"
+    }
+   }
   },
   {
    "number": 3,
@@ -83,6 +252,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GOODLIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Even the most truthful golfer is glad of it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Even the most truthful golfer is glad of it",
+       "at": 0,
+       "note": "the term for a ball resting in a favourable spot could also mean a successful untruth"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Golfers are known for tall stories, but an honest one also welcomes a ball that has come to rest where it is easy to hit.",
+     "definitionFit": "A golf ball's lie is how it rests, so an honest player may welcome a favourable one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "truthful"
+    }
    }
   },
   {
@@ -97,7 +294,34 @@
     "text": "Not' the Red Sea if crimson",
     "enumeration": "4"
    },
-   "solution": "LAKE"
+   "solution": "LAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not' the Red Sea if crimson",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not' the Red Sea if crimson",
+       "at": 0,
+       "note": "put 'crimson' before another body of water and you get the name of a pigment"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Crimson lake is a deep red paint pigment. So a red stretch of water, if crimson, is not the Red Sea.",
+     "definitionFit": "The word follows 'crimson' in a pigment's name, and otherwise means inland water."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Sea"
+    }
+   }
   },
   {
    "number": 5,
@@ -111,7 +335,45 @@
     "text": "Fed, but sick at heart",
     "enumeration": "6"
    },
-   "solution": "FILLED"
+   "solution": "FILLED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "but",
+       "at": 5,
+       "note": "but sets up a contrast, joining the outside to a different inside"
+      },
+      {
+       "text": "at heart",
+       "at": 14,
+       "note": "at heart means in the middle, so one piece sits within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fed",
+       "at": 0
+      },
+      {
+       "words": "sick",
+       "at": 9,
+       "gives": "ILL",
+       "note": "sick means unwell, or ill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has had plenty to eat but is miserable deep down.",
+     "walkthrough": "'Fed' supplies the outer letters and 'at heart' puts ILL in the middle. No words are left over as a separate definition, as in many clues of this age."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heart"
+    }
+   }
   },
   {
    "number": 6,
@@ -131,7 +393,33 @@
      }
     ]
    },
-   "solution": "ICINGUP"
+   "solution": "ICINGUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reverse of melting down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Reverse of melting down",
+       "at": 0,
+       "note": "take the opposite of each word: turning solid with cold, and the other direction"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Each half is turned into its opposite: freezing for melting, and the contrary of 'down'. Aircraft wings suffer from it.",
+     "definitionFit": "Freezing over is the opposite process to melting, and up is the opposite of down."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Reverse"
+    }
+   }
   },
   {
    "number": 7,
@@ -151,7 +439,33 @@
      }
     ]
    },
-   "solution": "LOGCABIN"
+   "solution": "LOGCABIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sort of accommodation one might have expected in the ark ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The sort of accommodation one might have expected in the ark ?",
+       "at": 0,
+       "note": "Noah's passengers would have slept in a ship's room, and the ship was built of timber"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A passenger's room on a ship, in a vessel made of wood, shares its name with a backwoods house.",
+     "definitionFit": "Noah's vessel was wooden, so its sleeping quarters might be cabins made from logs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 8,
@@ -165,7 +479,33 @@
     "text": "Unemployment",
     "enumeration": "8"
    },
-   "solution": "DISUSAGE"
+   "solution": "DISUSAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unemployment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Unemployment",
+       "at": 0,
+       "note": "to employ a thing is to make use of it, so this is the state of a thing left idle"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The word suggests people out of work, but here it is things that are no longer employed.",
+     "definitionFit": "If something is no longer employed, it has fallen out of use."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Unemployment"
+    }
+   }
   },
   {
    "number": 9,
@@ -185,7 +525,30 @@
      }
     ]
    },
-   "solution": "THEWORKS"
+   "solution": "THEWORKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opera ?",
+      "at": 0,
+      "meaning": "opera is the Latin plural of opus, so it can mean an artist's output"
+     },
+     {
+      "text": "No, watch inside",
+      "at": 8,
+      "meaning": "the inside of a watch is its moving parts, the mechanism"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Opera suggests a night at the theatre, but it is also the plural of 'opus'. The 'No' turns from that sense to the machinery in a watch.",
+     "definitionFit": "Opuses are an artist's works, and the mechanism that drives a timepiece is also called the works."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "watch"
+    }
+   }
   },
   {
    "number": 10,
@@ -199,7 +562,32 @@
     "text": "Crook the pregnant of the knee, Where thrift may follow fawning\" (Hamlet)",
     "enumeration": "6"
    },
-   "solution": "HINGES"
+   "solution": "HINGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crook the pregnant of the knee, Where thrift may follow fawning\" (Hamlet)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Crook the pregnant of the knee, Where thrift may follow fawning\" (Hamlet)",
+       "at": 0,
+       "note": "a quotation with one word left out after 'pregnant': the parts of the knee that bend, named like parts of a door"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A fill-the-gap quotation. Hamlet tells Horatio that flatterers 'crook the pregnant hinges of the knee'; 'pregnant' there means ready to bend.",
+     "definitionFit": "Shakespeare's missing word pictures the bending joint as the fitting on which a door swings."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -213,7 +601,34 @@
     "text": "A sort of tree-feller ?",
     "enumeration": "7"
    },
-   "solution": "BUSHMAN"
+   "solution": "BUSHMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sort of tree-feller ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A sort of tree-feller ?",
+       "at": 0,
+       "note": "'feller' is also slang for a chap, so this is a chap linked with woody plants"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A tree-feller is a lumberjack, but 'feller' is also 'fellow'. A shrub is a sort of tree, and the two together name a dweller in the wilds.",
+     "definitionFit": "A feller is a man, and a bush is something like a tree."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tree-feller"
+    }
+   }
   },
   {
    "number": 12,
@@ -227,7 +642,29 @@
     "text": "Join two",
     "enumeration": "6"
    },
-   "solution": "COUPLE"
+   "solution": "COUPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Join",
+      "at": 0,
+      "meaning": "to join is to link together, as railway carriages are"
+     },
+     {
+      "text": "two",
+      "at": 5,
+      "meaning": "two of something are a pair"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two words read as one instruction, but each defines the answer separately: a verb, then a noun.",
+     "definitionFit": "To link things is to couple them, and a pair is a couple."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "two"
+    }
+   }
   },
   {
    "number": 13,
@@ -241,7 +678,34 @@
     "text": "They are in for what they can get",
     "enumeration": "8"
    },
-   "solution": "BURGLARS"
+   "solution": "BURGLARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are in for what they can get",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are in for what they can get",
+       "at": 0,
+       "note": "take 'in' literally: these people have entered a house, and what they get is the loot"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'In it for what they can get' describes any selfish person; here 'in' means inside somebody else's house.",
+     "definitionFit": "Housebreakers go indoors in order to steal whatever they find."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 14,
@@ -261,7 +725,34 @@
      }
     ]
    },
-   "solution": "EGGCUPS"
+   "solution": "EGGCUPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Awarded for the best lays?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Awarded for the best lays?",
+       "at": 0,
+       "note": "lays look like songs, but hens lay too; think of trophies, and of the breakfast table"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Lays are poems or songs, which might win prizes. Here they come from hens, and the trophies are found at breakfast.",
+     "definitionFit": "Cups are trophies, and what a hen lays is eaten from one of these."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lays"
+    }
+   }
   },
   {
    "number": 15,
@@ -281,7 +772,34 @@
      }
     ]
    },
-   "solution": "HEDGEHOPPING"
+   "solution": "HEDGEHOPPING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Airmen don't go doing this to help the brewer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Airmen don't go doing this to help the brewer",
+       "at": 0,
+       "note": "pilots' slang for flying very low; its second half could also mean picking a crop used in beer"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Hops flavour beer and are picked in the fields, so the second word might be work for a brewer. For a pilot it means skimming just above the ground.",
+     "definitionFit": "Pilots fly low over fields this way, though the second word sounds like gathering a beer ingredient."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "brewer"
+    }
+   }
   },
   {
    "number": 16,
@@ -295,7 +813,44 @@
     "text": "Her twisted laces",
     "enumeration": "8"
    },
-   "solution": "HERACLES"
+   "solution": "HERACLES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Her",
+       "at": 0
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "twisted",
+         "at": 4,
+         "note": "something twisted is bent out of shape, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "laces",
+         "at": 12,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman's shoelaces have got into a tangle.",
+     "walkthrough": "'Her' stays as it is and 'twisted' rearranges LACES into ACLES. There is no definition: the name is the Greek form of Hercules."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "twisted"
+    }
+   }
   },
   {
    "number": 17,
@@ -309,7 +864,29 @@
     "text": "Quarters for jeering",
     "enumeration": "8"
    },
-   "solution": "BARRACKS"
+   "solution": "BARRACKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quarters",
+      "at": 0,
+      "meaning": "quarters are living accommodation, here for soldiers"
+     },
+     {
+      "text": "jeering",
+      "at": 13,
+      "meaning": "shouting abuse at players or speakers; the clue's -ing form stands for 'jeers'"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Soldiers live in them; and to barrack, in British and Australian use, is to heckle a speaker or a sports team.",
+     "definitionFit": "Soldiers' lodgings are barracks, and someone who barracks shouts mockery at players."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Quarters"
+    }
+   }
   },
   {
    "number": 18,
@@ -329,7 +906,34 @@
      }
     ]
    },
-   "solution": "ELASTICRANDS"
+   "solution": "ELASTICBANDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stretcher companies ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stretcher companies ?",
+       "at": 0,
+       "note": "these are not ambulance crews: think of things that stretch, and of another word for companies of people"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In wartime, stretcher companies suggest medical units. Here the stretching is done by rubber loops, and a company of people is also a band.",
+     "definitionFit": "A company is a band, and these bands stretch because they are made of rubber."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Stretcher"
+    }
+   }
   },
   {
    "number": 19,
@@ -343,7 +947,32 @@
     "text": "\"To me high mountains are a feeling, but the hum of human cities, \"(Byron)",
     "enumeration": "7"
    },
-   "solution": "TORTURE"
+   "solution": "TORTURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To me high mountains are a feeling, but the hum of human cities, \"(Byron)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "To me high mountains are a feeling, but the hum of human cities, \"(Byron)",
+       "at": 1,
+       "note": "a quotation with its last word left out: the poet finds the noise of towns agonising"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A fill-the-gap quotation, from Byron's 'Childe Harold's Pilgrimage': 'to me, high mountains are a feeling, but the hum of human cities torture'.",
+     "definitionFit": "Byron's missing word says that urban noise is agony to a lover of wild places."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -363,7 +992,34 @@
      }
     ]
    },
-   "solution": "DIEHARD"
+   "solution": "DIEHARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The opposite of soft living, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The opposite of soft living, perhaps",
+       "at": 0,
+       "note": "take the opposite of each of 'soft' and 'living', and put the second before the first"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Soft living' is a life of ease. The opposites of 'living' and 'soft', in that order, make the phrase for resisting to the end.",
+     "definitionFit": "Hard is the contrary of soft, and to die is the contrary of to live."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "soft"
+    }
+   }
   },
   {
    "number": 21,
@@ -377,7 +1033,60 @@
     "text": "The dog might sail round the United Kingdom",
     "enumeration": "6"
    },
-   "solution": "SALUKI"
+   "solution": "SALUKI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The dog",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 19,
+       "note": "round means surrounding, so one piece goes on the outside of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "might",
+         "at": 8,
+         "note": "might suggests a possibility, so the letters could take another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sail",
+         "at": 14,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "the United Kingdom",
+       "at": 25,
+       "gives": "UK",
+       "note": "UK is the abbreviation for the country"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seafaring pet could circumnavigate Britain by boat.",
+     "walkthrough": "'Might' is a loose anagram signal, making SALI, and 'round' is a container although the surface reads it as a voyage about the coast.",
+     "definitionFit": "A tall, silky-eared hunting hound, originally from the Middle East."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "sail"
+    }
+   }
   },
   {
    "number": 22,
@@ -391,7 +1100,34 @@
     "text": "Top, as it were",
     "enumeration": "6"
    },
-   "solution": "BEHEAD"
+   "solution": "BEHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Top, as it were",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Top, as it were",
+       "at": 0,
+       "note": "read 'top' as a verb, meaning to take the top off, as an executioner does"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Top' looks like a noun. As a verb it can mean to cut the top off, as with a carrot, and a person's top is where the brain is.",
+     "definitionFit": "To top a person is to cut off the uppermost part, by axe or guillotine."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Top"
+    }
+   }
   },
   {
    "number": 23,
@@ -405,7 +1141,33 @@
     "text": "This letter has been filmed",
     "enumeration": "8"
    },
-   "solution": "AIRGRAPH"
+   "solution": "AIRGRAPH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This letter has been filmed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This letter has been filmed",
+       "at": 0,
+       "note": "a wartime message photographed in miniature so that it could be flown cheaply"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The letter is not a story made into a movie. In the Second World War, letters to and from British forces were photographed on microfilm, flown out and printed at the other end.",
+     "definitionFit": "Wartime mail of this kind was microfilmed for carriage by plane."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "filmed"
+    }
+   }
   },
   {
    "number": 24,
@@ -419,7 +1181,42 @@
     "text": "One follows the fellows",
     "enumeration": "6"
    },
-   "solution": "MENACE"
+   "solution": "MENACE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follows",
+       "at": 4,
+       "note": "to follow is to come after, so one piece goes behind the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the fellows",
+       "at": 12,
+       "gives": "MEN",
+       "note": "fellows are men"
+      },
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "ACE",
+       "note": "the one in a pack of cards is the ace"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lone person trails along behind a group of chaps.",
+     "walkthrough": "'One' comes first in the clue, but 'follows' sends it to the end. Nothing is left over as a definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "One"
+    }
+   }
   },
   {
    "number": 25,
@@ -433,7 +1230,29 @@
     "text": "Rubber place'",
     "enumeration": "4"
    },
-   "solution": "TYRE"
+   "solution": "TYRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rubber",
+      "at": 0,
+      "meaning": "the rubber that goes round a wheel"
+     },
+     {
+      "text": "place'",
+      "at": 7,
+      "meaning": "an ancient Phoenician port, now in Lebanon"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Rubber place' suggests a plantation, but the first word is part of a car and the second a city.",
+     "definitionFit": "A wheel's rubber covering is a tyre in British spelling, and Tyre is a port in Lebanon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rubber"
+    }
+   }
   },
   {
    "number": 26,
@@ -453,7 +1272,34 @@
      }
     ]
    },
-   "solution": "LACEUP"
+   "solution": "LACEUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Even buttons may when wearing boots",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Even buttons may when wearing boots",
+       "at": 0,
+       "note": "Buttons is a page boy, so called from his uniform; think of how he would fasten his footwear"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Buttons is the nickname of a page boy, best known from the Cinderella pantomime. Despite the name, he may fasten boots with strings.",
+     "definitionFit": "Fastening boots by their strings is what even a page called Buttons may do."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "buttons"
+    }
+   }
   },
   {
    "number": 27,
@@ -467,7 +1313,32 @@
     "text": "St. Paul tarried there three days",
     "enumeration": "8"
    },
-   "solution": "SYRACUSE"
+   "solution": "SYRACUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "St. Paul tarried there three days",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "St. Paul tarried there three days",
+       "at": 0,
+       "note": "a Bible reference: a Sicilian port where the apostle stopped on the voyage to Rome"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A piece of Bible knowledge, from Acts 28:12: 'And landing at Syracuse, we tarried there three days.'",
+     "definitionFit": "Acts 28 records the apostle's stop at this Sicilian port."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -481,7 +1352,29 @@
     "text": "A close relation in ward",
     "enumeration": "6"
    },
-   "solution": "SISTER"
+   "solution": "SISTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A close relation",
+      "at": 0,
+      "meaning": "a sibling, one of the nearest family members"
+     },
+     {
+      "text": "in ward",
+      "at": 17,
+      "meaning": "someone found in a hospital ward: the senior nurse in charge of it"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'In ward' hints at a relative lying ill in hospital. In Britain the senior nurse running a ward has the same title as a female sibling.",
+     "definitionFit": "A female sibling is a sister, and so is the senior nurse in a British hospital."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "relation"
+    }
+   }
   },
   {
    "number": 29,
@@ -501,7 +1394,33 @@
      }
     ]
    },
-   "solution": "HEADWIND"
+   "solution": "HEADWIND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The one that blows off the hats?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The one that blows off the hats?",
+       "at": 0,
+       "note": "a current of air, named as if for the part of the body where hats are worn"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The term really means air blowing straight against your direction of travel; the clue pretends it is named for where hats sit.",
+     "definitionFit": "Air blowing in your face lifts a hat, which is worn on the head."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   }
  ]
 }
