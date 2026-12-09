@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-08",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "FITZGERALD",
    "1-down": "FOLD",
@@ -49,8 +49,23 @@
    "27-across": "UNNATURAL",
    "28-across": "ANGEL",
    "29-across": "HORN"
+  },
+  "looked": {
+   "26-down": {
+    "answer": "PLUS",
+    "sure": 88,
+    "flag": false
+   },
+   "30-across": {
+    "answer": "CLASSMATES",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,7 +79,32 @@
     "text": "A name inseparably linked with that of 6",
     "enumeration": "10"
    },
-   "solution": "FITZGERALD"
+   "solution": "FITZGERALD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A name inseparably linked with that of 6",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A name inseparably linked with that of 6",
+       "at": 0,
+       "note": "6 across is a Persian poet; the person wanted is the Victorian who put that poet's verses into famous English"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Solve 6 across first: the Persian poet of the Rubaiyat is known in English through one Victorian translator.",
+     "definitionFit": "Edward of that surname made the celebrated English version of the Rubaiyat of Omar Khayyam."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -78,7 +118,28 @@
     "text": "Double enclosure",
     "enumeration": "4"
    },
-   "solution": "FOLD"
+   "solution": "FOLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Double",
+      "at": 0,
+      "meaning": "to double a sheet of paper is to bend it over on itself"
+     },
+     {
+      "text": "enclosure",
+      "at": 7,
+      "meaning": "a pen where sheep are kept"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "You double a cloth by bending one half over the other, and a sheep pen is an enclosure."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Double"
+    }
+   }
   },
   {
    "number": 2,
@@ -89,10 +150,45 @@
    },
    "length": 9,
    "clue": {
-    "text": "There's a water-fowl on the 100f",
+    "text": "There's a water-fowl on the roof",
     "enumeration": "9"
    },
-   "solution": "TEALEAVES"
+   "solution": "TEALEAVES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 21,
+       "note": "one thing sits on top of another, so in a down light it comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "There's a water-fowl",
+       "at": 0,
+       "gives": "TEAL",
+       "note": "a teal is a small freshwater duck"
+      },
+      {
+       "words": "the roof",
+       "at": 24,
+       "gives": "EAVES",
+       "note": "the eaves are the overhanging edges of a roof"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody points out a duck perched on top of a house.",
+     "walkthrough": "'on' sets TEAL above EAVES in this down light. The clue has no definition; the result is what is left in a teapot."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 3,
@@ -106,7 +202,33 @@
     "text": "but not this one",
     "enumeration": "5"
    },
-   "solution": "GREBE"
+   "solution": "GREBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "but not this one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "but not this one",
+       "at": 0,
+       "note": "the clue carries on from 2 down, so it wants a different water-fowl"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An exception is made of one particular thing.",
+     "walkthrough": "The clue finishes the sentence begun at 2 down, about a water-fowl on the roof: name another water-fowl, not the one there.",
+     "definitionFit": "A diving bird, so another water-fowl, but not the one used in 2 down."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -120,7 +242,34 @@
     "text": "Tomato soup, for example ?",
     "enumeration": "7"
    },
-   "solution": "REDDISH"
+   "solution": "REDDISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tomato soup, for example",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tomato soup, for example",
+       "at": 0,
+       "note": "say the colour of this soup, then a general word for something served at table"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An item from a menu.",
+     "walkthrough": "Split the answer after its third letter: a colour and then a word for food served. Tomato soup is an example of both.",
+     "definitionFit": "Tomato soup is roughly that colour, and it is a red dish served at table."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 5,
@@ -134,7 +283,52 @@
     "text": "Islands look often somewhat blurred",
     "enumeration": "7"
    },
-   "solution": "LOFOTEN"
+   "solution": "LOFOTEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Islands",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "look",
+       "at": 8,
+       "gives": "LO",
+       "note": "lo is an old word for look, as in 'lo and behold'"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "somewhat blurred",
+         "at": 19,
+         "note": "something blurred has lost its clear shape, so letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "often",
+         "at": 13,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Offshore islands can appear hazy from a distance.",
+     "walkthrough": "'somewhat blurred' makes FOTEN from OFTEN. 'look' reads as a verb in the sentence but is the exclamation LO.",
+     "definitionFit": "A Norwegian archipelago inside the Arctic Circle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "look"
+    }
+   }
   },
   {
    "number": 6,
@@ -148,7 +342,54 @@
     "text": "He invokes an animal backwards",
     "enumeration": "4"
    },
-   "solution": "OMAR"
+   "solution": "OMAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0,
+      "note": "only says that a man's name is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "invokes",
+       "at": 3,
+       "gives": "O",
+       "note": "O is the word used in calling on someone, as in a prayer or an ode"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backwards",
+         "at": 21,
+         "note": "going the wrong way round, so letters are read from the far end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "an animal",
+         "at": 11,
+         "gives": "RAM",
+         "note": "a ram is a male sheep"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody calls upon a beast in reverse.",
+     "walkthrough": "'backwards' turns RAM into MAR after the O of an invocation. The definition is only 'He', a man's name; 1 across depends on it.",
+     "definitionFit": "A male first name, best known from the Persian poet Khayyam."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "invokes"
+    }
+   }
   },
   {
    "number": 7,
@@ -162,7 +403,30 @@
     "text": "State of a battleship",
     "enumeration": "5"
    },
-   "solution": "MAINE"
+   "solution": "MAINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "State",
+      "at": 0,
+      "meaning": "one of the fifty, in New England"
+     },
+     {
+      "text": "a battleship",
+      "at": 9,
+      "meaning": "the American warship blown up in Havana harbour in 1898"
+     }
+    ],
+    "explanation": {
+     "surface": "The condition a warship is in.",
+     "walkthrough": "'State' looks like condition, but is one of the United States, after which the ship was named.",
+     "definitionFit": "The New England state gave its name to the USS Maine, whose sinking led to the Spanish-American War."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "State"
+    }
+   }
   },
   {
    "number": 8,
@@ -176,7 +440,33 @@
     "text": "A sugar poem (anag.)",
     "enumeration": "10"
    },
-   "solution": "RAMPAGEOUS"
+   "solution": "RAMPAGEOUS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 14,
+       "note": "the usual abbreviation telling you outright to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A sugar poem",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue has no definition: 'anag.' is an open instruction to rearrange A SUGAR POEM."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -190,7 +480,34 @@
     "text": "Browning wrote three such tunes",
     "enumeration": "8"
    },
-   "solution": "CAVALIER"
+   "solution": "CAVALIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Browning wrote three such tunes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Browning wrote three such tunes",
+       "at": 0,
+       "note": "Robert Browning's set of three lyrics is named after royalists of the English Civil War"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet turns out to have composed some music.",
+     "walkthrough": "The 'tunes' are poems by Robert Browning, sung by supporters of Charles I against Parliament.",
+     "definitionFit": "Robert Browning's Cavalier Tunes is a set of three poems in the voice of Charles I's royalists."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tunes"
+    }
+   }
   },
   {
    "number": 10,
@@ -204,7 +521,42 @@
     "text": "Depart, so to speak, from 2",
     "enumeration": "5"
    },
-   "solution": "LEAVE"
+   "solution": "LEAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Depart, so to speak",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 21,
+       "note": "taken out of something longer, so a run of letters is lifted from inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "2",
+       "at": 26,
+       "gives": "TEALEAVES",
+       "note": "the number sends you to the solution of 2 down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Set off, in a manner of speaking, from number two.",
+     "walkthrough": "'from' lifts the word out of the middle of 2 down, so that light must be solved first.",
+     "definitionFit": "To go away from a place is to depart."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "2"
+    }
+   }
   },
   {
    "number": 11,
@@ -218,7 +570,33 @@
     "text": "Time fades (anag.)",
     "enumeration": "9"
    },
-   "solution": "DEFEATISM"
+   "solution": "DEFEATISM",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "the usual abbreviation telling you outright to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Time fades",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue has no definition: 'anag.' is an open instruction to rearrange TIME FADES."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -232,7 +610,35 @@
     "text": "At last he has met his match",
     "enumeration": "8"
    },
-   "solution": "BENEDICT"
+   "solution": "BENEDICT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "At last he has met his match",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "At last he has met his match",
+       "at": 0,
+       "note": "his match is not a rival who beats him but a marriage partner, found after long bachelorhood"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finally comes up against an opponent as good as they are.",
+     "walkthrough": "The 'match' is a marriage. The word comes from Shakespeare's Benedick, the sworn bachelor of Much Ado About Nothing who weds in the end.",
+     "definitionFit": "The word means a newly married man, especially a long-confirmed bachelor who finally weds."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "match"
+    }
+   }
   },
   {
    "number": 13,
@@ -246,7 +652,35 @@
     "text": "Where decisions were made by rule of thumb",
     "enumeration": "5"
    },
-   "solution": "ARENA"
+   "solution": "ARENA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where decisions were made by rule of thumb",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where decisions were made by rule of thumb",
+       "at": 0,
+       "note": "an actual thumb ruled here: a Roman crowd's gesture settled whether a beaten fighter lived"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A place where people relied on rough guesswork.",
+     "walkthrough": "Take 'rule of thumb' literally: thumbs turned up or down decided a fallen gladiator's fate.",
+     "definitionFit": "Roman gladiators fought here, and spectators' thumbs decided the loser's fate."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "thumb"
+    }
+   }
   },
   {
    "number": 14,
@@ -260,7 +694,34 @@
     "text": "An alternative to Scotch",
     "enumeration": "10"
    },
-   "solution": "USQUEBAUGH"
+   "solution": "USQUEBAUGH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An alternative to Scotch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An alternative to Scotch",
+       "at": 0,
+       "note": "not a different drink but another word for whisky, from the Gaelic for 'water of life'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something else to order at the bar.",
+     "walkthrough": "The alternative is another name for the spirit: the Gaelic 'water of life', from which the word whisky comes.",
+     "definitionFit": "The old Gaelic name for whisky, so a different word for the same drink."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "alternative"
+    }
+   }
   },
   {
    "number": 15,
@@ -274,7 +735,42 @@
     "text": "Not a word about what took place !",
     "enumeration": "7"
    },
-   "solution": "SEVENTH"
+   "solution": "SEVENTH",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 11,
+       "note": "in its sense of around, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Not a word",
+       "at": 0,
+       "gives": "SH",
+       "note": "SH is a call for silence"
+      },
+      {
+       "words": "what took place",
+       "at": 17,
+       "gives": "EVENT",
+       "note": "something that took place is an event"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plea to keep quiet about what happened.",
+     "walkthrough": "'about' puts SH around EVENT. There is no definition: the wordplay uses every word of the clue."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 16,
@@ -288,7 +784,45 @@
     "text": "Produced by Henty and Poe in collaboration",
     "enumeration": "8"
    },
-   "solution": "NEOPHYTE"
+   "solution": "NEOPHYTE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Produced by",
+       "at": 0,
+       "note": "what follows is the raw material from which something is made"
+      },
+      {
+       "text": "in collaboration",
+       "at": 26,
+       "note": "working together, so the letters are mixed into one result"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Henty",
+       "at": 12,
+       "note": "taken as written"
+      },
+      {
+       "words": "Poe",
+       "at": 22,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two authors, G. A. Henty and Edgar Allan Poe, write a book together.",
+     "walkthrough": "'Produced by ... in collaboration' asks for an anagram of the two writers' names. There is no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Produced"
+    }
+   }
   },
   {
    "number": 17,
@@ -302,7 +836,11 @@
     "text": "Mine's a pair of spectacles; how very unpleasant",
     "enumeration": "7"
    },
-   "solution": "NOISOME"
+   "solution": "NOISOME",
+   "annotationWithheld": {
+    "why": "Mine's a pair of spectacles; how very unpleasant: MINES + OO (spectacles, a cricketing pair of ducks) rearranged gives NOISOME, but no word signals an anagram",
+    "clue": "Mine's a pair of spectacles; how very unpleasant"
+   }
   },
   {
    "number": 18,
@@ -316,7 +854,48 @@
     "text": "Suspire in public, by, inadvertence",
     "enumeration": "9"
    },
-   "solution": "OVERSIGHT"
+   "solution": "OVERSIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "inadvertence",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "one part goes inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "public",
+       "at": 11,
+       "gives": "OVERT",
+       "note": "something overt is done openly, in public view"
+      },
+      {
+       "words": "Suspire",
+       "at": 0,
+       "gives": "SIGH",
+       "note": "to suspire is a poetic word for to sigh"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone lets out a breath in front of others without meaning to.",
+     "walkthrough": "'in' puts SIGH inside OVERT.",
+     "definitionFit": "Both name a failure to notice something, an unintended slip."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "public"
+    }
+   }
   },
   {
    "number": 19,
@@ -330,7 +909,32 @@
     "text": "Better for Samson had he remained so",
     "enumeration": "7"
    },
-   "solution": "UNSHORN"
+   "solution": "UNSHORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Better for Samson had he remained so",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Better for Samson had he remained so",
+       "at": 0,
+       "note": "Samson's strength lay in his hair, so think of his state before Delilah had it cut"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In the Bible, Samson lost his strength when Delilah had his hair cut off while he slept.",
+     "definitionFit": "With his hair uncut, the biblical hero would have kept his strength."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -344,7 +948,32 @@
     "text": "He does it with a better grace, but I do it more -- (T. Night)",
     "enumeration": "7"
    },
-   "solution": "NATURAL"
+   "solution": "NATURAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He does it with a better grace, but I do it more",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He does it with a better grace, but I do it more",
+       "at": 0,
+       "note": "a line of Shakespeare with its last word missing: without artifice"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Sir Andrew Aguecheek says it in Twelfth Night, about playing the fool; he does not see that he is calling himself a born idiot.",
+     "definitionFit": "It ends Sir Andrew's line in Twelfth Night; the word also meant a born fool."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -358,7 +987,32 @@
     "text": "Typified by Sir Gorgius Midas",
     "enumeration": "7"
    },
-   "solution": "PARVENU"
+   "solution": "PARVENU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Typified by Sir Gorgius Midas",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Typified by Sir Gorgius Midas",
+       "at": 0,
+       "note": "a character in George du Maurier's Punch cartoons: a vulgar man showing off new money"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Sir Gorgius Midas was a vulgar self-made millionaire in George du Maurier's cartoons for Punch, the Victorian British humour magazine.",
+     "definitionFit": "The cartoon knight was an upstart, newly rich and without the manners to match."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -372,7 +1026,32 @@
     "text": "Scotland's spin bowler",
     "enumeration": "7"
    },
-   "solution": "PEEBLES"
+   "solution": "PEEBLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scotland's spin bowler",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Scotland's spin bowler",
+       "at": 0,
+       "note": "a Scottish-born cricketer of the 1930s who bowled leg-spin for England, and shares a name with a Scottish town"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Ian of this surname was a Scottish-born cricketer who bowled leg-spin for England around 1930; it is also a town in the Scottish Borders.",
+     "definitionFit": "Ian Peebles, born in Aberdeen, was a leg-spinner in Test cricket; the surname is also a Scottish town."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -386,7 +1065,35 @@
     "text": "One might expect to find it in Baker Street",
     "enumeration": "5"
    },
-   "solution": "BATCH"
+   "solution": "BATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One might expect to find it in Baker Street",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One might expect to find it in Baker Street",
+       "at": 0,
+       "note": "forget Sherlock Holmes: think of a street of bakers, and the loaves that come out of the oven together"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something you would look for at Sherlock Holmes's London address.",
+     "walkthrough": "'Baker Street' suggests Sherlock Holmes's London home; take 'Baker' as the tradesman and ask what comes out of the oven.",
+     "definitionFit": "The loaves produced at one baking, so a likely find where bakers work."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Baker"
+    }
+   }
   },
   {
    "number": 23,
@@ -400,7 +1107,35 @@
     "text": "His job needs a pitchfork",
     "enumeration": "5"
    },
-   "solution": "TUNER"
+   "solution": "TUNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His job needs a pitchfork",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His job needs a pitchfork",
+       "at": 0,
+       "note": "the fork gives a musical pitch; it does not toss hay"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farmhand who tosses hay for a living.",
+     "walkthrough": "The 'pitch' is musical: the fork is the two-pronged kind struck to sound a note, not the farm tool.",
+     "definitionFit": "Someone adjusting pianos uses a fork that sounds a true pitch."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pitchfork"
+    }
+   }
   },
   {
    "number": 24,
@@ -414,7 +1149,54 @@
     "text": "To fit a lock with a spring is against the law",
     "enumeration": "8"
    },
-   "solution": "TRESPASS"
+   "solution": "TRESPASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "is against the law",
+      "at": 28,
+      "note": "reads as a verb phrase where a noun is wanted: it describes an act that breaks the law"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "To fit",
+       "at": 0,
+       "note": "to fit something is to equip it, so one part is installed in another"
+      },
+      {
+       "text": "with",
+       "at": 14,
+       "note": "completes the instruction, marking the part that gets installed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a lock",
+       "at": 7,
+       "gives": "TRESS",
+       "note": "a tress is a lock of hair"
+      },
+      {
+       "words": "a spring",
+       "at": 19,
+       "gives": "SPA",
+       "note": "a spa is a mineral spring"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Installing a spring mechanism in a door lock is illegal.",
+     "walkthrough": "'To fit ... with' puts SPA inside TRESS. The lock is of hair and the spring is of water, so nothing here is mechanical.",
+     "definitionFit": "Entering someone's land without permission is a legal wrong."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lock"
+    }
+   }
   },
   {
    "number": 25,
@@ -428,7 +1210,35 @@
     "text": "What Longfellow made of life",
     "enumeration": "5"
    },
-   "solution": "PSALM"
+   "solution": "PSALM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What Longfellow made of life",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What Longfellow made of life",
+       "at": 0,
+       "note": "the poet's title calls it a sacred song 'of Life'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "How a poet understood existence.",
+     "walkthrough": "The American poet's well-known verses beginning 'Tell me not, in mournful numbers' have a title ending 'of Life'.",
+     "definitionFit": "Longfellow's poem is called A Psalm of Life."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "made"
+    }
+   }
   },
   {
    "number": 26,
@@ -441,6 +1251,32 @@
    "clue": {
     "text": "And then some",
     "enumeration": "4"
+   },
+   "solution": "PLUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "And then some",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "And then some",
+       "at": 0,
+       "note": "the phrase means 'and a bit more', so think of the arithmetic word for something added"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The everyday phrase means 'and more besides'; the word wanted says that something extra is added.",
+     "definitionFit": "Both say that there is something more on top, as in an income of a thousand plus."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -455,7 +1291,33 @@
     "text": "Just the opposite of 20",
     "enumeration": "9"
    },
-   "solution": "UNNATURAL"
+   "solution": "UNNATURAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just the opposite of 20",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Just the opposite of 20",
+       "at": 0,
+       "note": "the number sends you to 20 down; the contrary of that word is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Solve 20 down first, then give it a negative prefix.",
+     "definitionFit": "The negative prefix turns the word at 20 down into its contrary: artificial or abnormal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "20"
+    }
+   }
   },
   {
    "number": 28,
@@ -469,7 +1331,32 @@
     "text": "\"So sweet a face, such — grace In all that land had never been \"(Tennyson)",
     "enumeration": "5"
    },
-   "solution": "ANGEL"
+   "solution": "ANGEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "So sweet a face, such — grace In all that land had never been",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "So sweet a face, such — grace In all that land had never been",
+       "at": 1,
+       "note": "a line of verse with a gap: the missing word likens the maid's grace to something heavenly"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line is from Tennyson's The Beggar Maid; the word for the gap is all that is wanted.",
+     "definitionFit": "It completes Tennyson's line about the beggar maid, whose grace seems heavenly."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -483,7 +1370,33 @@
     "text": "Pipe for dancing",
     "enumeration": "4"
    },
-   "solution": "HORN"
+   "solution": "HORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pipe for dancing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pipe for dancing",
+       "at": 0,
+       "note": "the word wanted goes in front of 'pipe' to name a sailors' dance"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Put the answer before 'pipe' and you have the lively dance associated with sailors.",
+     "definitionFit": "Joined to 'pipe' it names the hornpipe, a sailors' jig."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pipe"
+    }
+   }
   },
   {
    "number": 30,
@@ -496,6 +1409,35 @@
    "clue": {
     "text": "Their association is purely a matter of form",
     "enumeration": "10"
+   },
+   "solution": "CLASSMATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Their association is purely a matter of form",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Their association is purely a matter of form",
+       "at": 0,
+       "note": "a form is a year group in a British school, and that is all that brings these people together"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people are linked only for the sake of formality.",
+     "walkthrough": "'A matter of form' suggests mere etiquette; a 'form' is also a British school's word for a year group.",
+     "definitionFit": "Pupils put in the same school form are brought together by that alone."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "form"
+    }
    }
   }
  ]
