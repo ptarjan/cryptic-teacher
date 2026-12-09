@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-08",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "28 entries, 52 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-across": "MESSMATE",
    "1-down": "MALICE",
@@ -47,6 +47,9 @@
    "27-across": "INSTANTS"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,7 +63,35 @@
     "text": "Spoil the climax of the chess-match",
     "enumeration": "8"
    },
-   "solution": "MESSMATE"
+   "solution": "MESSMATE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Spoil",
+       "at": 0,
+       "gives": "MESS",
+       "note": "to spoil something is to mess it up"
+      },
+      {
+       "words": "the climax of the chess-match",
+       "at": 6,
+       "gives": "MATE",
+       "note": "a game of chess ends when the king is trapped: mate, short for checkmate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone ruins the thrilling finish of a game of chess.",
+     "walkthrough": "The clue has no definition: 'Spoil' and the end of the game simply stand side by side. The answer is a fellow diner in the forces."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spoil"
+    }
+   }
   },
   {
    "number": 1,
@@ -74,7 +105,32 @@
     "text": "Much -mingled with a little wit \" (Dryden)",
     "enumeration": "6"
    },
-   "solution": "MALICE"
+   "solution": "MALICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Much -mingled with a little wit \" (Dryden)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Much -mingled with a little wit \" (Dryden)",
+       "at": 0,
+       "note": "a line of John Dryden's verse with the word after 'Much' left out: it is spite or ill will"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a quotation to complete, with no wordplay: the dash after 'Much' marks the missing word.",
+     "definitionFit": "It fills the gap in the line from Dryden's The Hind and the Panther, where spite is mixed with humour."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -88,7 +144,32 @@
     "text": "Most sensible",
     "enumeration": "6"
    },
-   "solution": "SANEST"
+   "solution": "SANEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Most sensible",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Most sensible",
+       "at": 0,
+       "note": "a plain definition: a superlative for someone of sound mind"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a plain definition with no wordplay, as early Times puzzles allowed.",
+     "definitionFit": "Both are superlatives for having the soundest judgement."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -102,7 +183,32 @@
     "text": "\"Some mute, inglorious here may rest\" (Gray)",
     "enumeration": "6"
    },
-   "solution": "MILTON"
+   "solution": "MILTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Some mute, inglorious here may rest\" (Gray)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Some mute, inglorious here may rest\" (Gray)",
+       "at": 0,
+       "note": "a line from Gray's Elegy with a great poet's name left out after 'inglorious'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a quotation to complete, with no wordplay: Gray's Elegy imagines a villager who might have been a great poet.",
+     "definitionFit": "Gray's Elegy in a Country Churchyard names the author of Paradise Lost in this line."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -122,7 +228,34 @@
      }
     ]
    },
-   "solution": "TRUNKCALLS"
+   "solution": "TRUNKCALLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Visits at the left-luggage office?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Visits at the left-luggage office?",
+       "at": 0,
+       "note": "a British left-luggage office is where travellers pay to store their cases; stopping by for one suggests an old name for a telephone service"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A left-luggage office stores travellers' cases, so visits there are made for baggage. The same words once meant long-distance telephoning in Britain.",
+     "definitionFit": "Long-distance phone conversations had this British name, which also suggests dropping in to fetch a large case."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Visits"
+    }
+   }
   },
   {
    "number": 5,
@@ -136,7 +269,32 @@
     "text": "Foolish",
     "enumeration": "6"
    },
-   "solution": "STUPID"
+   "solution": "STUPID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foolish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Foolish",
+       "at": 0,
+       "note": "a plain definition: lacking sense or intelligence"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a plain definition with no wordplay, as early Times puzzles allowed.",
+     "definitionFit": "Both describe somebody or something lacking sense or intelligence."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -150,7 +308,34 @@
     "text": "The races produce them",
     "enumeration": "8"
    },
-   "solution": "TEACHERS"
+   "solution": "TEACHERS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "produce them",
+       "at": 10,
+       "note": "new words are to be produced out of what is given, so the letters are worked into another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The races",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Horse-racing meetings give rise to a certain sort of person.",
+     "walkthrough": "'produce them' asks you to rearrange THE RACES. The clue has no definition; the answer is people who work in schools."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "races"
+    }
+   }
   },
   {
    "number": 7,
@@ -164,7 +349,41 @@
     "text": "Goat-god makes efforts for food-storage",
     "enumeration": "8"
    },
-   "solution": "PANTRIES"
+   "solution": "PANTRIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "food-storage",
+      "at": 27,
+      "note": "a general term for what several rooms provide, so the answer is plural"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Goat-god",
+       "at": 0,
+       "gives": "PAN",
+       "note": "Pan is the Greek god with a goat's legs and horns"
+      },
+      {
+       "words": "makes efforts",
+       "at": 9,
+       "gives": "TRIES",
+       "note": "to make efforts is to try, so someone who makes efforts tries"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A goat-legged god works hard to lay in provisions.",
+     "definitionFit": "These small rooms or cupboards are where a household keeps its provisions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 8,
@@ -178,7 +397,34 @@
     "text": "Though labelled \" Press \" it is available for others besides newspapermen",
     "enumeration": "8"
    },
-   "solution": "DOORBELL"
+   "solution": "DOORBELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Though labelled \" Press \" it is available for others besides newspapermen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Though labelled \" Press \" it is available for others besides newspapermen",
+       "at": 0,
+       "note": "'Press' is not a sign for journalists but an instruction to callers to push with a finger"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Press' looks like a sign reserving something for reporters. It is an instruction to push, found at the entrance to a house.",
+     "definitionFit": "Any caller may push its button, which is often marked with that very instruction."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Press"
+    }
+   }
   },
   {
    "number": 9,
@@ -192,7 +438,46 @@
     "text": "Mule and lion get floored together",
     "enumeration": "8"
    },
-   "solution": "LINOLEUM"
+   "solution": "LINOLEUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "get floored",
+      "at": 14,
+      "note": "a loose hint at something laid underfoot, though the clue words are a verb and the answer is a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "together",
+       "at": 26,
+       "note": "the named things are thrown in together, so their letters mingle into one new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mule",
+       "at": 0
+      },
+      {
+       "words": "lion",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two very different animals are knocked to the ground in the same moment.",
+     "walkthrough": "'together' mixes MULE and LION. 'floored' suggests knocked down, but here it means given a floor covering.",
+     "definitionFit": "Rooms that have been floored may well be covered in this smooth washable sheeting."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "floored"
+    }
+   }
   },
   {
    "number": 10,
@@ -206,7 +491,36 @@
     "text": "Fictional peer welcome among cricketers",
     "enumeration": "6"
    },
-   "solution": "RAINGO"
+   "solution": "RAINGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fictional peer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "RAIN GO",
+     "parts": [
+      {
+       "words": "welcome among cricketers",
+       "at": 15,
+       "note": "cricket stops for wet weather, so players are glad to see the shower clear off"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lord out of a novel is gladly received by a cricket team.",
+     "walkthrough": "Cricket cannot be played in the wet, so seeing the weather clear is what is welcome. The peer comes from a 1926 Arnold Bennett novel.",
+     "definitionFit": "Lord Raingo is the title character of Arnold Bennett's 1926 political novel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "welcome"
+    }
+   }
   },
   {
    "number": 11,
@@ -220,7 +534,41 @@
     "text": "Donkey among the poultry",
     "enumeration": "8"
    },
-   "solution": "CASSOCKS"
+   "solution": "CASSOCKS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 7,
+       "note": "to be among others is to have them on both sides, so one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the poultry",
+       "at": 13,
+       "gives": "COCKS",
+       "note": "male farmyard fowls are cocks"
+      },
+      {
+       "words": "Donkey",
+       "at": 0,
+       "gives": "ASS",
+       "note": "a donkey is an ass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A donkey has wandered in with the hens in the farmyard.",
+     "walkthrough": "The clue has no definition: 'among' puts the animal inside the birds. The answer is the long robes worn by clergy."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -234,7 +582,40 @@
     "text": "The little beast gets round her",
     "enumeration": "6"
    },
-   "solution": "CHERUB"
+   "solution": "CHERUB",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "gets round",
+       "at": 17,
+       "note": "to get round something is to surround it, so one piece goes outside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The little beast",
+       "at": 0,
+       "gives": "CUB",
+       "note": "a young bear, fox or lion is a cub"
+      },
+      {
+       "words": "her",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A naughty little charmer wheedles a woman into giving way.",
+     "walkthrough": "'gets round' suggests winning her over, but it means surrounding the letters HER. The clue has no definition; the answer is a chubby winged child."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 13,
@@ -254,7 +635,34 @@
      }
     ]
    },
-   "solution": "ABLESEAMAN"
+   "solution": "ABLESEAMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's lettered, if not a scholar, but only two-lettered",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He's lettered, if not a scholar, but only two-lettered",
+       "at": 0,
+       "note": "'lettered' means educated, but here it is having two letters, A and B, as the short form of a naval rating"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'lettered' normally means well read. Here the two letters are AB, which look like a degree but are the abbreviation for a naval rating.",
+     "definitionFit": "This sailor's rank is shortened to AB, two letters that could pass for a degree."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lettered"
+    }
+   }
   },
   {
    "number": 14,
@@ -268,7 +676,34 @@
     "text": "This butterfly's 'a beauty",
     "enumeration": "10"
    },
-   "solution": "CAMBERWELL"
+   "solution": "CAMBERWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This butterfly's 'a beauty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This butterfly's 'a beauty",
+       "at": 0,
+       "note": "'beauty' is the second half of a butterfly's name, whose first half is a district of south London"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'a beauty' sounds like praise, but it is part of the insect's name. The other part is the south London district where it was first recorded in Britain.",
+     "definitionFit": "The Camberwell Beauty is a large dark butterfly, a rare visitor to Britain."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "beauty"
+    }
+   }
   },
   {
    "number": 15,
@@ -282,7 +717,32 @@
     "text": "Coy tales (anag.)",
     "enumeration": "8"
    },
-   "solution": "ACOLYTES"
+   "solution": "ACOLYTES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 11,
+       "note": "the usual short form of anagram, telling you outright to rearrange"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Coy tales",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is only letters to rearrange, marked 'anag.', with no definition. The answer is priests' attendants."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -296,7 +756,34 @@
     "text": "Model egoist ?",
     "enumeration": "8"
    },
-   "solution": "PATTERNE"
+   "solution": "PATTERNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Model egoist ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Model egoist ?",
+       "at": 0,
+       "note": "The Egoist is a novel by George Meredith, and its hero's surname is nearly a word for a model"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'egoist' points to Meredith's novel The Egoist. Its hero, Sir Willoughby, has a surname one letter longer than a word for 'model'.",
+     "definitionFit": "Sir Willoughby is the vain hero of Meredith's The Egoist, and his surname resembles 'pattern', a model."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Model"
+    }
+   }
   },
   {
    "number": 17,
@@ -310,7 +797,35 @@
     "text": "A catalogue of notions, not very practical",
     "enumeration": "8"
    },
-   "solution": "IDEALIST"
+   "solution": "IDEALIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not very practical",
+      "at": 24,
+      "note": "an adjective phrase describing the sort of person meant, where the answer is usually a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IDEA LIST",
+     "parts": [
+      {
+       "words": "A catalogue of notions",
+       "at": 0,
+       "note": "a catalogue sets items down one after another, and here the items are thoughts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has written out a whole set of schemes, none of them much use.",
+     "walkthrough": "The definition describes a dreamer; the rest of the clue is the answer split into two words.",
+     "definitionFit": "Someone guided by high principles is often a dreamer with little grasp of what will work."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -323,6 +838,60 @@
    "clue": {
     "text": "It's illuminating to spill rice round the famous composer",
     "enumeration": "10"
+   },
+   "solution": "CHANDELIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's illuminating",
+      "at": 0,
+      "note": "a thing that illuminates, so the whole phrase stands for a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 32,
+       "note": "what goes round something encloses it, so one piece is put outside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to spill",
+         "at": 18,
+         "note": "things that spill scatter out of order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rice",
+         "at": 27
+        }
+       ]
+      },
+      {
+       "words": "the famous composer",
+       "at": 38,
+       "gives": "HANDEL",
+       "note": "George Frideric Handel wrote the Messiah"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Scattering rice about a great musician turns out to teach you something.",
+     "walkthrough": "'to spill' turns RICE into CIER, and 'round' puts that outside HANDEL. 'illuminating' is literal: it gives light.",
+     "definitionFit": "This branched hanging fitting lights up a room."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "illuminating"
+    }
    }
   },
   {
@@ -334,11 +903,34 @@
    },
    "length": 6,
    "clue": {
-    "text": "9A simple statement from the decanter",
+    "text": "A simple statement from the decanter",
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "IMPORT"
+   "solution": "IMPORT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IM PORT",
+     "parts": [
+      {
+       "words": "A simple statement from the decanter",
+       "at": 0,
+       "note": "a decanter that could speak would say which fortified wine it holds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something plainly said comes out of a wine vessel.",
+     "walkthrough": "A decanter usually holds port, so it introduces itself. The clue has no definition; the answer is something brought in from abroad."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "statement"
+    }
+   }
   },
   {
    "number": 20,
@@ -351,6 +943,11 @@
    "clue": {
     "text": "It keeps changing direction decanter",
     "enumeration": "6"
+   },
+   "solution": "PISTON",
+   "annotationWithheld": {
+    "why": "Held as 'It keeps changing direction decanter': the stray word 'decanter' has run in from the 19-down clue, and no scan is available to confirm the printed wording.",
+    "clue": "It keeps changing direction decanter"
    }
   },
   {
@@ -365,7 +962,41 @@
     "text": "Charity after the postscript",
     "enumeration": "6"
    },
-   "solution": "PSALMS"
+   "solution": "PSALMS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 8,
+       "note": "one thing follows another, so this fixes which piece comes second"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the postscript",
+       "at": 14,
+       "gives": "PS",
+       "note": "a postscript at the foot of a letter is marked PS"
+      },
+      {
+       "words": "Charity",
+       "at": 0,
+       "gives": "ALMS",
+       "note": "alms are gifts of charity to the poor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A letter-writer adds a donation once the last line is done.",
+     "walkthrough": "'after' puts the charity second. The clue has no definition; the answer is sacred songs from the Bible."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -379,7 +1010,39 @@
     "text": "It makes all the difference",
     "enumeration": "6"
    },
-   "solution": "LETHAL"
+   "solution": "LETHAL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It makes",
+       "at": 0,
+       "note": "the new word is made out of the letters supplied"
+      },
+      {
+       "text": "difference",
+       "at": 17,
+       "note": "a difference is a change, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "all the",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One small thing proves to be exactly what matters.",
+     "walkthrough": "'It makes' and 'difference' together ask for a different order of ALL THE. The clue has no definition; the answer means deadly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "difference"
+    }
+   }
   },
   {
    "number": 23,
@@ -393,7 +1056,34 @@
     "text": "The right girls to look after one's sea-shanty, not vocally",
     "enumeration": "8"
    },
-   "solution": "MERMAIDS"
+   "solution": "MERMAIDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The right girls to look after one's sea-shanty, not vocally",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The right girls to look after one's sea-shanty, not vocally",
+       "at": 0,
+       "note": "'not vocally' says the shanty is not a song but a hut, so a hut in the sea needs domestic servants who live there"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A sea-shanty is a sailors' song, but 'not vocally' makes it a shack in the sea. Housekeeping there calls for underwater servant girls.",
+     "definitionFit": "These sea-dwelling women have a word for female servants in their name, so they suit a house under the waves."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sea-shanty"
+    }
+   }
   },
   {
    "number": 24,
@@ -407,7 +1097,34 @@
     "text": "Little Tommy thought he invented the Ridings of Yorkshire",
     "enumeration": "6"
    },
-   "solution": "TURPIN"
+   "solution": "TURPIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Little Tommy thought he invented the Ridings of Yorkshire",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Little Tommy thought he invented the Ridings of Yorkshire",
+       "at": 0,
+       "note": "a schoolboy confuses the county's old divisions, called Ridings, with a highwayman's famous gallop to York"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Ridings were the three old divisions of Yorkshire. The boy thinks of riding a horse, and of the highwayman Dick who legend says galloped from London to York.",
+     "definitionFit": "Highwayman Dick Turpin is famed for a legendary horseback dash to York on Black Bess."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Ridings"
+    }
+   }
   },
   {
    "number": 25,
@@ -421,7 +1138,32 @@
     "text": "\"Ah, let me make this lute With rapture of my hate and love \" (Watson)",
     "enumeration": "8"
    },
-   "solution": "IMMORTAL"
+   "solution": "IMMORTAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Ah, let me make this lute With rapture of my hate and love \" (Watson)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Ah, let me make this lute With rapture of my hate and love \" (Watson)",
+       "at": 0,
+       "note": "a quotation with a word left out: the poet wants his instrument to live for ever"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a quotation to complete, with no wordplay; the missing word describes the lute. Such clues were common in early Times puzzles.",
+     "definitionFit": "The missing word completes the poet Watson's wish that his lute should never die."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -435,7 +1177,32 @@
     "text": "\"The fly that sips treacle is lost in the\" (Gay)",
     "enumeration": "6"
    },
-   "solution": "SWEETS"
+   "solution": "SWEETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"The fly that sips treacle is lost in the\" (Gay)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"The fly that sips treacle is lost in the\" (Gay)",
+       "at": 0,
+       "note": "a line from John Gay's The Beggar's Opera with its last word left out: the sugary stuff that traps the insect"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a quotation to complete, with no wordplay: the last word of a line in The Beggar's Opera is missing.",
+     "definitionFit": "It is the final word of the line in John Gay's The Beggar's Opera, for the sugary things that trap the insect."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -449,7 +1216,32 @@
     "text": "Moments",
     "enumeration": "8"
    },
-   "solution": "INSTANTS"
+   "solution": "INSTANTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Moments",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Moments",
+       "at": 0,
+       "note": "a plain definition: very short spaces of time"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a plain definition with no wordplay, as early Times puzzles allowed.",
+     "definitionFit": "Both are very short spaces of time."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
