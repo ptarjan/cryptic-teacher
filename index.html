@@ -144,6 +144,15 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
       <p><button id="sync-scan-stop" class="ghost small">Stop the camera</button></p>
     </div>
   </div>
+  <!-- Outside both blocks too: a file is for the device with no code and the one
+       with one alike. Nothing is uploaded; see "progress file" in app-view.js. -->
+  <div id="sync-file-row">
+    <p class="muted small-note">A saved file lets you get your progress back if you lose the code.</p>
+    <p><button id="sync-download" class="tool">Download my progress</button>
+       <button id="sync-restore" class="tool">Restore from a file</button>
+       <input type="file" id="sync-file" accept=".json,application/json" hidden
+              aria-label="Progress file to restore"></p>
+  </div>
   <p class="muted small-note" id="sync-status" role="status" aria-live="polite"></p>
 </div>
 

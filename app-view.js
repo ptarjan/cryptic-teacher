@@ -165,7 +165,7 @@
   // a precaution here, it is the only correct
   // reading of the reply, and merge.js is commutative and idempotent precisely
   // so that this side can do it without knowing what order anything happened in.
-  function applyEnvelope(env) {
+  function applyEnvelope(env, changedIds) {
     if (!env || !env.puzzles) return false;
     // Same rule one step earlier: an unwritten save is not in the store, so the
     // merge would not see it either.
@@ -182,6 +182,7 @@
       const after = JSON.stringify(merged);
       if (before === after) return;
       store.set("ct:" + id, merged);
+      if (changedIds) changedIds.push(id);
       if (id === openId) openChanged = true;
     });
     if (env.last && env.last.id && !store.get("ct:last", null))
@@ -524,6 +525,109 @@
     });
   }
 
+  // ---- progress file ----
+  /* Download my progress / Restore from a file: the same handover as the code,
+     for someone who has lost the code or whose browser has cleared its data. It
+     is the sync envelope (localEnvelope) wrapped with the code and a date, and
+     restoring runs it through applyEnvelope, which is the merge a sync pull
+     uses, so a file is only ever ADDED to what is here and an old backup cannot
+     wipe newer work. Nothing leaves the page: no fetch, no upload.
+
+     The file is untrusted. It is checked completely before anything is stored,
+     and one bad entry rejects the whole file and changes nothing. Its text only
+     ever reaches the page through textContent (syncNote). */
+  const PROGRESS_APP = "cryptic-teacher-progress";
+  const PROGRESS_MAX_BYTES = 25 * 1024 * 1024;
+  const PROGRESS_ID = /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,79}$/;
+  const PROGRESS_BAD = "That doesn’t look like a progress file from this site, so nothing was changed.";
+
+  function progressFileName() {
+    const d = new Date();
+    const two = (n) => (n < 10 ? "0" : "") + n;
+    return "cryptic-teacher-progress-" + d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate()) + ".json";
+  }
+
+  function downloadProgress() {
+    const env = localEnvelope();
+    const count = Object.keys(env.puzzles).length;
+    if (!count) { syncNote("There is no progress in this browser to save yet."); return; }
+    const file = { app: PROGRESS_APP, v: 1, saved: new Date().toISOString(), sync: store.get("ct:sync", null) || null, progress: env };
+    const url = URL.createObjectURL(new Blob([JSON.stringify(file)], { type: "application/json" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = progressFileName();
+    a.hidden = true;
+    document.body.appendChild(a);
+    a.click();
+    // Revoked late: iOS Safari reads the blob after the click returns.
+    setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 4000);
+    syncNote("Saved " + count + " puzzle" + (count === 1 ? "" : "s") + " to " + a.download + ". Keep it somewhere safe.");
+  }
+
+  // Text in, { env, code } out, or null for anything that is not a whole,
+  // well-formed progress file.
+  function parseProgressFile(text) {
+    let f;
+    try { f = JSON.parse(text); } catch (e) { return null; }
+    const isObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
+    const isNum = (v) => typeof v === "number" && isFinite(v);
+    if (!isObj(f) || f.app !== PROGRESS_APP || f.v !== 1 || !isObj(f.progress) || !isObj(f.progress.puzzles)) return null;
+    let code = null;
+    if (f.sync !== null && f.sync !== undefined) {
+      code = typeof f.sync === "string" ? f.sync : "";
+      if (code.length !== 8 || !code.split("").every((ch) => CODE_ALPHABET.indexOf(ch) >= 0)) return null;
+    }
+    const puzzles = {};
+    const ids = Object.keys(f.progress.puzzles);
+    for (const raw of ids) {
+      const v = f.progress.puzzles[raw];
+      if (!PROGRESS_ID.test(raw) || SYNC_RESERVED[raw] || !isObj(v)) return null;
+      if (v.letters !== undefined && !isObj(v.letters)) return null;
+      if (v.letterAt !== undefined && !isObj(v.letterAt)) return null;
+      if (v.updated !== undefined && !isNum(v.updated)) return null;
+      puzzles[raw] = v;
+    }
+    if (!ids.length) return null;
+    const env = { v: 1, puzzles };
+    const last = f.progress.last;
+    if (isObj(last) && typeof last.id === "string" && PROGRESS_ID.test(last.id) && !SYNC_RESERVED[last.id])
+      env.last = { id: last.id, updated: isNum(last.updated) ? last.updated : 0 };
+    return { env, code };
+  }
+
+  function restoreProgress(text) {
+    const got = parseProgressFile(text);
+    if (!got) { syncNote(PROGRESS_BAD); return; }
+    const changed = [];
+    if (applyEnvelope(got.env, changed)) { restoreState(); refreshAll(); }
+    const total = Object.keys(got.env.puzzles).length;
+    const plural = (n) => n + " puzzle" + (n === 1 ? "" : "s");
+    let msg = changed.length
+      ? "Restored " + plural(changed.length) + " from the file."
+      : "Nothing new in that file: this browser already has all " + plural(total) + " in it.";
+    // A browser with no code of its own takes the file's, so the progress is
+    // backed up online again; one that has a code keeps it.
+    if (got.code && !store.get("ct:sync", null)) {
+      store.set("ct:sync", got.code);
+      renderSyncPanel();
+      syncNote(msg + " Syncing is back on with the code " + got.code + ".");
+      syncPull().then(() => syncNote(msg + " Syncing is back on with the code " + got.code +
+        (syncFails ? ", and will catch up when you are online." : ".")));
+      return;
+    }
+    syncNote(msg);
+  }
+
+  function readProgressFile(file) {
+    if (!file) return;
+    if (file.size > PROGRESS_MAX_BYTES) { syncNote(PROGRESS_BAD); return; }
+    const rd = new FileReader();
+    rd.onload = () => restoreProgress(String(rd.result || ""));
+    rd.onerror = () => syncNote("That file couldn’t be read, so nothing was changed.");
+    rd.readAsText(file);
+  }
+  // ---- end progress file ----
+
   function renderSyncPanel() {
     const code = store.get("ct:sync", null);
     $("sync-code").textContent = code || "—";
@@ -535,7 +639,7 @@
        on sync, and mints a second code instead. So the code box leads while sync
        is off, and goes back under the QR once this device has a code of its own,
        where it is the afterthought again. */
-    $("sync-panel").insertBefore($("sync-join-row"), code ? $("sync-status") : $("sync-off"));
+    $("sync-panel").insertBefore($("sync-join-row"), code ? $("sync-file-row") : $("sync-off"));
     // Taking a code is offered in both states, so the wording has to say what
     // pressing it does to a device that already has one.
     $("sync-join-label").textContent = code

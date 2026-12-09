@@ -182,6 +182,12 @@
       syncPush();
     };
     $("sync-copy").onclick = copySyncCode;
+    $("sync-download").onclick = downloadProgress;
+    $("sync-restore").onclick = () => $("sync-file").click();
+    $("sync-file").onchange = (ev) => {
+      readProgressFile(ev.target.files && ev.target.files[0]);
+      ev.target.value = ""; // so choosing the same file again still fires
+    };
     $("sync-join").onclick = () => joinCode($("sync-join-code").value);
     // A browser with no camera to offer is not shown a button that asks for one.
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia)
