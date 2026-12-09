@@ -15,8 +15,58 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
+  "printed": {
+   "1-across": "COMPANIONLADDER",
+   "1-down": "CHESSTOURNAMENT",
+   "2-down": "MALLARD",
+   "3-down": "ALPS",
+   "4-down": "ICECAPS",
+   "5-down": "NONSTOP",
+   "6-down": "ALVA",
+   "7-down": "DECRIES",
+   "8-down": "RESOURCEFULNESS",
+   "9-across": "ELLIPSE",
+   "10-across": "NOVICES",
+   "11-across": "SLAG",
+   "12-across": "BASTE",
+   "13-across": "LIEU",
+   "14-down": "NATAL",
+   "15-down": "PURSE",
+   "16-across": "ORDEALS",
+   "17-across": "PRUSSIC",
+   "18-across": "RECLAIM",
+   "19-down": "CORNCOB",
+   "21-across": "PASSOFF",
+   "21-down": "PALETOT",
+   "22-down": "OPALINE",
+   "23-across": "AIRS",
+   "24-across": "PSALM",
+   "25-across": "CAUL",
+   "26-down": "TALC",
+   "27-down": "SNIP",
+   "28-across": "ENCHANT",
+   "29-across": "TONTINE"
+  },
+  "looked": {
+   "20-down": {
+    "answer": "MASETTO",
+    "sure": 98,
+    "flag": false
+   },
+   "30-across": {
+    "answer": "TOBACCOSTOPPERS",
+    "sure": 93,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,7 +79,31 @@
    "clue": {
     "text": "Ship's fitting that may be in the other stocking (two words)."
    },
-   "solution": "COMPANIONLADDER"
+   "solution": "COMPANIONLADDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ship's fitting",
+      "at": 0,
+      "meaning": "the steps that lead from a ship's deck down to the cabins"
+     },
+     {
+      "text": "that may be in the other stocking",
+      "at": 15,
+      "meaning": "a run in one stocking may have a matching run, its partner, in the other of the pair"
+     }
+    ],
+    "explanation": {
+     "surface": "A piece of ship's equipment has been tucked inside somebody's other stocking.",
+     "walkthrough": "In Britain a run in a stocking is a ladder, so a second one in the other stocking would keep the first company.",
+     "definitionFit": "Sailors use these steps between deck and cabins; in hosiery, a matching run in the second leg is the partner of the first."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stocking"
+    }
+   }
   },
   {
    "number": 1,
@@ -42,7 +116,37 @@
    "clue": {
     "text": "Chest ornament? Only by mis-pronunciation (two words)."
    },
-   "solution": "CHESSTOURNAMENT"
+   "solution": "CHESSTOURNAMENT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CHESSTOURNAMENT",
+     "indicators": [
+      {
+       "text": "Only by mis-pronunciation",
+       "at": 16,
+       "note": "saying something wrongly points to how the words sound rather than how they are spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Chest ornament",
+       "at": 0,
+       "note": "the two words are run together as a slack speaker would say them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody doubts that a thing is really a brooch or medal.",
+     "walkthrough": "There is no definition: 'Only by mis-pronunciation' says that a sloppy speaker's CHEST ORNAMENT comes out as the board-game contest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Chest"
+    }
+   }
   },
   {
    "number": 2,
@@ -55,7 +159,40 @@
    "clue": {
     "text": "Bird that starts badly and finishes fat."
    },
-   "solution": "MALLARD"
+   "solution": "MALLARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "starts badly",
+       "at": 10,
+       "gives": "MAL",
+       "note": "MAL is a prefix meaning badly, and it comes at the start"
+      },
+      {
+       "words": "finishes fat",
+       "at": 27,
+       "gives": "LARD",
+       "note": "lard is pig fat, and it comes at the end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird begins life in poor shape but ends up plump.",
+     "definitionFit": "It is the common wild duck, so an example of the creature named."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "badly"
+    }
+   }
   },
   {
    "number": 3,
@@ -68,7 +205,41 @@
    "clue": {
     "text": "Scalps without science."
    },
-   "solution": "ALPS"
+   "solution": "ALPS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 7,
+       "note": "to be without something is to lack it, so some letters are dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Scalps",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "science",
+       "at": 15,
+       "gives": "SC",
+       "note": "Sc is the abbreviation for science, as in the degree BSc"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody takes scalps in a crude, unscientific way.",
+     "walkthrough": "There is no definition: 'without' takes SC out of SCALPS and leaves the mountains."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "science"
+    }
+   }
   },
   {
    "number": 4,
@@ -81,7 +252,34 @@
    "clue": {
     "text": "Suitable wear for the hotheaded?"
    },
-   "solution": "ICECAPS"
+   "solution": "ICECAPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suitable wear for the hotheaded?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Suitable wear for the hotheaded",
+       "at": 0,
+       "note": "take hotheaded literally: someone whose head is hot would want very cold headgear"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Frozen polar coverings are read as headgear for cooling a hot head.",
+     "definitionFit": "Polar coverings are frozen, so worn as hats they would cool a person with a burning brow."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hotheaded"
+    }
+   }
   },
   {
    "number": 5,
@@ -94,7 +292,33 @@
    "clue": {
     "text": "The modern variety."
    },
-   "solution": "NONSTOP"
+   "solution": "NONSTOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The modern variety.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The modern variety",
+       "at": 0,
+       "note": "variety is stage entertainment, songs and comic turns, which in 1930s London theatres ran without a break"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Variety is the British word for vaudeville; in the early 1930s London theatres began running it continuously all day.",
+     "definitionFit": "Continuous variety shows, with no break between performances, were the new fashion in London theatres of the 1930s."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "variety"
+    }
+   }
   },
   {
    "number": 6,
@@ -107,7 +331,29 @@
    "clue": {
     "text": "Spanish general in Clackmannanshire."
    },
-   "solution": "ALVA"
+   "solution": "ALVA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spanish general",
+      "at": 0,
+      "meaning": "the duke who commanded Spain's army in the Netherlands in the 1560s"
+     },
+     {
+      "text": "in Clackmannanshire",
+      "at": 16,
+      "meaning": "a small town in this tiny county of central Scotland"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The Duke of Alva (or Alba) governed the Netherlands for Philip II; a town of the same name stands in Clackmannanshire, a small Scottish county.",
+     "definitionFit": "The harsh duke served Philip II as commander, and a small Scottish mill town shares the name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "general"
+    }
+   }
   },
   {
    "number": 7,
@@ -120,7 +366,31 @@
    "clue": {
     "text": "Traduces."
    },
-   "solution": "DECRIES"
+   "solution": "DECRIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Traduces.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Traduces",
+       "at": 0,
+       "note": "a plain definition: speaks ill of somebody, runs them down"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both verbs mean speaks ill of or disparages."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -133,7 +403,33 @@
    "clue": {
     "text": "Cruel sons refuse (anag.)."
    },
-   "solution": "RESOURCEFULNESS"
+   "solution": "RESOURCEFULNESS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 19,
+       "note": "short for anagram, so the letters given are to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cruel sons refuse",
+       "at": 0,
+       "note": "taken as written, fifteen letters in all"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition, only the letters and the label 'anag.'; they make a word for skill at coping."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -146,7 +442,34 @@
    "clue": {
     "text": "A familiar figure in cricket, though known by another name."
    },
-   "solution": "ELLIPSE"
+   "solution": "ELLIPSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A familiar figure in cricket, though known by another name.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A familiar figure in cricket, though known by another name",
+       "at": 0,
+       "note": "the figure is a geometrical one, and cricketers use its commoner name for a famous London ground"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The figure is a shape, not a player: cricket lovers know it as the Oval, a London cricket ground.",
+     "definitionFit": "This geometrical shape is roughly an oval, and the Oval is a famous London ground."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "figure"
+    }
+   }
   },
   {
    "number": 10,
@@ -159,7 +482,29 @@
    "clue": {
     "text": "Blameless' beginners."
    },
-   "solution": "NOVICES"
+   "solution": "NOVICES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blameless'",
+      "at": 0,
+      "meaning": "split in two, the word says that somebody is free of bad habits"
+     },
+     {
+      "text": "beginners",
+      "at": 11,
+      "meaning": "people new to a job or a skill"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Cut after the second letter, the word describes blameless people, who have none of the usual faults.",
+     "definitionFit": "Learners are newcomers to a craft; and the blameless lack any moral failings, as the word says when split."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 11,
@@ -172,7 +517,55 @@
    "clue": {
     "text": "Back this worthy author."
    },
-   "solution": "SLAG"
+   "solution": "SLAG",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Back",
+       "at": 0,
+       "note": "going back means the letters are read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "this",
+         "at": 5,
+         "note": "stands for the part still missing from a longer name, so the part given is removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "author",
+         "at": 17,
+         "gives": "GALSWORTHY",
+         "note": "John Galsworthy wrote The Forsyte Saga"
+        },
+        {
+         "words": "worthy",
+         "at": 10,
+         "gives": "WORTHY",
+         "note": "taken as written, the end of the name"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An appeal to support a deserving writer.",
+     "walkthrough": "There is no definition: 'this' marks what precedes WORTHY in the name of John Galsworthy, and 'Back' turns that GALS round."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "worthy"
+    }
+   }
   },
   {
    "number": 12,
@@ -185,7 +578,47 @@
    "clue": {
     "text": "Prison, if one gets ill in it."
    },
-   "solution": "BASTE"
+   "solution": "BASTE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "if one gets",
+       "at": 8,
+       "note": "sets a condition: the full word appears only if something is added, so that something is absent here"
+      },
+      {
+       "text": "in it",
+       "at": 24,
+       "note": "shows that the missing letters belong inside, not at an end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Prison",
+       "at": 0,
+       "gives": "BASTILLE",
+       "note": "the Bastille was the Paris prison stormed in 1789"
+      },
+      {
+       "words": "ill",
+       "at": 20,
+       "gives": "ILL",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A warning that falling sick in a certain place makes it feel like a jail.",
+     "walkthrough": "There is no definition: 'if one gets' and 'in it' say that adding ILL inside would make BASTILLE, so ILL comes out, leaving the cook's word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ill"
+    }
+   }
   },
   {
    "number": 13,
@@ -198,7 +631,34 @@
    "clue": {
     "text": "This place often has a tenant."
    },
-   "solution": "LIEU"
+   "solution": "LIEU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This place often has a tenant.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This place often has a tenant",
+       "at": 0,
+       "note": "a French word for place, which in English is often followed by the letters of tenant to make an army rank"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The French for place is often seen with TENANT attached, making the officer who holds another's place.",
+     "definitionFit": "The French word means a spot or position, and with six more letters it becomes an officer's rank."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tenant"
+    }
+   }
   },
   {
    "number": 14,
@@ -211,7 +671,29 @@
    "clue": {
     "text": "Land of one's birth."
    },
-   "solution": "NATAL"
+   "solution": "NATAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Land",
+      "at": 0,
+      "meaning": "a former British colony and province on the east coast of South Africa"
+     },
+     {
+      "text": "of one's birth",
+      "at": 5,
+      "meaning": "an adjective for anything to do with being born"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The phrase wants to be read whole, as a homeland; it splits after 'Land', a province of South Africa.",
+     "definitionFit": "It is a South African province, and also the adjective relating to being born."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Land"
+    }
+   }
   },
   {
    "number": 15,
@@ -224,7 +706,34 @@
    "clue": {
     "text": "Even a rogue may be a cut above this."
    },
-   "solution": "PURSE"
+   "solution": "PURSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Even a rogue may be a cut above this.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Even a rogue may be a cut above this",
+       "at": 0,
+       "note": "write the letters CUT above this in the column and you have an old word for a pickpocket"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In a down column, CUT placed above makes the old name for a thief who cut money bags from belts.",
+     "definitionFit": "Add three letters on top of this money holder and it becomes an old word for a pickpocket."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cut"
+    }
+   }
   },
   {
    "number": 16,
@@ -237,7 +746,32 @@
    "clue": {
     "text": "One of them was Richard Feverel's."
    },
-   "solution": "ORDEALS"
+   "solution": "ORDEALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of them was Richard Feverel's.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of them was Richard Feverel's",
+       "at": 0,
+       "note": "Richard Feverel is the hero of an 1859 novel by George Meredith, whose title names what they suffered"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "George Meredith's 1859 novel names Richard Feverel's severe trial in its title; the clue wants the plural.",
+     "definitionFit": "Meredith's novel title gives its hero one such severe trial, so his is one of the kind."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -250,7 +784,11 @@
    "clue": {
     "text": "A cup, sirs, that is deadly."
    },
-   "solution": "PRUSSIC"
+   "solution": "PRUSSIC",
+   "annotationWithheld": {
+    "why": "'A cup, sirs, that is deadly': the answer is an anagram of CUP SIRS, but the clue prints no anagram indicator.",
+    "clue": "A cup, sirs, that is deadly."
+   }
   },
   {
    "number": 18,
@@ -263,7 +801,40 @@
    "clue": {
     "text": "It's clear I'm confused."
    },
-   "solution": "RECLAIM"
+   "solution": "RECLAIM",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It's",
+       "at": 0,
+       "note": "says that what follows, once treated, is the thing wanted"
+      },
+      {
+       "text": "confused",
+       "at": 15,
+       "note": "muddled, so the letters lose their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "clear I'm",
+       "at": 5,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody admits to being plainly bewildered.",
+     "walkthrough": "There is no definition: 'It's' announces the answer and 'confused' rearranges CLEAR IM into a verb meaning to win back."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clear"
+    }
+   }
   },
   {
    "number": 19,
@@ -276,7 +847,36 @@
    "clue": {
     "text": "Underfeed a horse."
    },
-   "solution": "CORNCOB"
+   "solution": "CORNCOB",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Underfeed",
+       "at": 0,
+       "gives": "CORN",
+       "note": "read it as two words, under feed: grain for animals stands on top, with something beneath it"
+      },
+      {
+       "words": "a horse",
+       "at": 10,
+       "gives": "COB",
+       "note": "a cob is a sturdy, short-legged riding horse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An order to keep a horse on short rations.",
+     "walkthrough": "There is no definition: in this down column, under the feed (CORN) comes a horse (COB)."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Underfeed"
+    }
+   }
   },
   {
    "number": 20,
@@ -288,6 +888,31 @@
    "length": 7,
    "clue": {
     "text": "Character from \"Don Giovanni."
+   },
+   "solution": "MASETTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Character from \"Don Giovanni.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Character from \"Don Giovanni",
+       "at": 0,
+       "note": "a plain definition: the peasant bridegroom of Zerlina in Mozart's opera"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This peasant is engaged to Zerlina in Mozart's opera."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -301,7 +926,31 @@
    "clue": {
     "text": "Impose fraudulently (two words)."
    },
-   "solution": "PASSOFF"
+   "solution": "PASSOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Impose fraudulently",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Impose fraudulently",
+       "at": 0,
+       "note": "a plain definition: to palm a fake on somebody as the real thing"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To get a fake accepted as genuine is to foist it on people by deceit."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -314,7 +963,42 @@
    "clue": {
     "text": "Wan infant — worn out, in fact."
    },
-   "solution": "PALETOT"
+   "solution": "PALETOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "worn out, in fact",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Wan",
+       "at": 0,
+       "gives": "PALE",
+       "note": "wan means pale, lacking colour"
+      },
+      {
+       "words": "infant",
+       "at": 4,
+       "gives": "TOT",
+       "note": "a tot is a small child"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pasty-faced baby is utterly exhausted.",
+     "walkthrough": "'worn out' is not exhausted: it is clothing worn outside, or when you go out.",
+     "definitionFit": "It is a loose overcoat, a garment people put on outdoors over their other clothes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "worn"
+    }
+   }
   },
   {
    "number": 22,
@@ -327,7 +1011,59 @@
    "clue": {
     "text": "I meet a friend in one."
    },
-   "solution": "OPALINE"
+   "solution": "OPALINE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "being in something means going inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 19,
+       "gives": "ONE",
+       "note": "taken as written"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "meet",
+         "at": 2,
+         "note": "two things that meet come side by side"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a friend",
+         "at": 7,
+         "gives": "PAL",
+         "note": "a pal is a friend"
+        },
+        {
+         "words": "I",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has a rendezvous with a pal in an unnamed place.",
+     "walkthrough": "There is no definition: 'meet' joins PAL to I, and 'in' puts both inside ONE, making a word for milky and iridescent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 23,
@@ -340,7 +1076,30 @@
    "clue": {
     "text": "Tunes — for wind instruments?"
    },
-   "solution": "AIRS"
+   "solution": "AIRS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tunes",
+      "at": 0,
+      "meaning": "melodies or songs"
+     },
+     {
+      "text": "for wind instruments?",
+      "at": 8,
+      "meaning": "wind instruments need to be supplied with breath, so the question mark asks what they might use"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Any instrument can play melodies; these suit the wind section because their name also suggests breezes.",
+     "definitionFit": "Melodies go by this name, and breath or breezes are what a blown instrument runs on."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wind"
+    }
+   }
   },
   {
    "number": 24,
@@ -353,7 +1112,40 @@
    "clue": {
     "text": "Lamps arranged for song."
    },
-   "solution": "PSALM"
+   "solution": "PSALM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "song",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arranged",
+       "at": 6,
+       "note": "arranging things puts them into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lamps",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lights are set out ready for a musical performance.",
+     "definitionFit": "It is a sacred one, from the biblical book ascribed to David."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "arranged"
+    }
+   }
   },
   {
    "number": 25,
@@ -366,7 +1158,34 @@
    "clue": {
     "text": "Edible if lower."
    },
-   "solution": "CAUL"
+   "solution": "CAUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Edible if lower.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Edible if lower",
+       "at": 0,
+       "note": "take the last two words as letters: written after this, they complete the name of a vegetable"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Put the letters IFLOWER after it and it becomes a vegetable; by itself it is a membrane found on some newborn babies' heads.",
+     "definitionFit": "This birth membrane becomes a vegetable you can eat once the letters of 'if lower' are joined to it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lower"
+    }
+   }
   },
   {
    "number": 26,
@@ -379,7 +1198,31 @@
    "clue": {
     "text": "Mineral substance."
    },
-   "solution": "TALC"
+   "solution": "TALC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mineral substance.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mineral substance",
+       "at": 0,
+       "note": "a plain definition: a very soft one, ground up for powdering babies"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is soft magnesium silicate, ground into bathroom powder."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -392,7 +1235,35 @@
    "clue": {
     "text": "Fastens up."
    },
-   "solution": "SNIP"
+   "solution": "SNIP",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 8,
+       "note": "in a down column, going up means reading from the bottom"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fastens",
+       "at": 0,
+       "gives": "PINS",
+       "note": "pins means fastens, as a dressmaker does"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition: 'up' turns PINS over to give a small cut."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 28,
@@ -405,7 +1276,31 @@
    "clue": {
     "text": "Delight."
    },
-   "solution": "ENCHANT"
+   "solution": "ENCHANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Delight.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Delight",
+       "at": 0,
+       "note": "a plain definition, read as a verb: to charm somebody"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both verbs mean to charm or please greatly."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -418,7 +1313,53 @@
    "clue": {
     "text": "The scheme has money in it, and is externally sound."
    },
-   "solution": "TONTINE"
+   "solution": "TONTINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The scheme",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in it",
+       "at": 21,
+       "note": "something is held inside, so one piece goes within another"
+      },
+      {
+       "text": "externally",
+       "at": 35,
+       "note": "on the outside, so one piece wraps round the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sound",
+       "at": 46,
+       "gives": "TONE",
+       "note": "a tone is a sound"
+      },
+      {
+       "words": "money",
+       "at": 15,
+       "gives": "TIN",
+       "note": "tin is old British slang for money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A well-funded plan looks respectable from the outside.",
+     "walkthrough": "'in it' and 'externally' both describe the same wrapping; 'sound' looks like reliable but is a noise.",
+     "definitionFit": "It is an investment plan in which the survivors share the dead members' income."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 30,
@@ -430,6 +1371,34 @@
    "length": 15,
    "clue": {
     "text": "Members of the Smoke Abatement Society?"
+   },
+   "solution": "TOBACCOSTOPPERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Members of the Smoke Abatement Society?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Members of the Smoke Abatement Society",
+       "at": 0,
+       "note": "the society campaigned against chimney smoke; imagine instead people who would put an end to pipes and cigarettes"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The real objects are small plugs for pressing down the leaf in a pipe; here they are people campaigning to end smoking.",
+     "definitionFit": "Pipe smokers' tamping tools are read as campaigners who would halt smoking altogether."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Smoke"
+    }
    }
   }
  ]
