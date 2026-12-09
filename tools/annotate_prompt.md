@@ -43,6 +43,9 @@ a clue not done yet, `{"withheld": "<why>"}` for one you cannot annotate honestl
   (refused beyond 3 letters changed; the evidence is a sentence, 25+ characters, not the bare word:
   `"OCR misread: the feed reads 'car' where the wordplay needs 'tar'"`). Quote only words the clue holds, side by side (never skip a word inside a quote): a word you repaired
   ('few' read as 'five') is not in it, so give `printedClue` before the first check. A clue missing is `null`; one shown on two lights is withheld.
+  Words a column or page ran into the clue (a stray 'forces', 'Burnside', a dateline 'June 27,1966', 'Solution 11,292',
+  grid letters 'R D N B') are not a misread: dropping them changes over 3 letters and is refused, so do not give
+  `printedClue` for it; unless `tools/scan_crop.py <id>` gives a crop to read them off, withhold that clue at once, naming the stray words.
 - A `scan` is the printed page. For a clue that looks cut short, garbled, blank or wrong
   for its answer, give `printedClue` as the page prints it, evidence
   `"Scan reads: <what the page shows>"`; any number of letters may differ.
