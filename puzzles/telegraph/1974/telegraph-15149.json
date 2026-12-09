@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
+  "model": "opus",
   "date": "2026-12-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 23 answers the paper printed",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 23 answers the paper printed",
   "printed": {
    "1-across": "ALIGNED",
    "2-down": "INSIPID",
@@ -46,8 +46,28 @@
   },
   "hand": {
    "28-across": "2026-12-09"
+  },
+  "looked": {
+   "20-down": {
+    "answer": "GUMBOOT",
+    "sure": 96,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "TUTTI",
+    "sure": 98,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "OUTDOOR",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +81,41 @@
     "text": "Brought into line by crooked dealing",
     "enumeration": "7"
    },
-   "solution": "ALIGNED"
+   "solution": "ALIGNED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brought into line",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "crooked",
+       "at": 21,
+       "note": "crooked means bent out of shape, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dealing",
+       "at": 29,
+       "note": "the seven letters to be rearranged, as printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has been made to toe the line by dishonest business.",
+     "walkthrough": "'crooked' suggests dishonesty, but it tells you to rearrange the letters of 'dealing'.",
+     "definitionFit": "Things set straight in a row with each other have been brought into line."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crooked"
+    }
+   }
   },
   {
    "number": 1,
@@ -75,7 +129,41 @@
     "text": "Surrounding batmen I reorganised",
     "enumeration": "7"
    },
-   "solution": "AMBIENT"
+   "solution": "AMBIENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Surrounding",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "reorganised",
+       "at": 21,
+       "note": "reorganised means put in a new order, as the letters are"
+      }
+     ],
+     "parts": [
+      {
+       "words": "batmen I",
+       "at": 12,
+       "note": "the seven letters to be put in a new order, as printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An officer encircled by military servants has rearranged them.",
+     "walkthrough": "'reorganised' shuffles 'batmen I'. A batman is a British army officer's servant.",
+     "definitionFit": "Conditions of this kind are all around you, as with the temperature of a room."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Surrounding"
+    }
+   }
   },
   {
    "number": 2,
@@ -89,7 +177,48 @@
     "text": "In short drink I'd find tasteless result",
     "enumeration": "7"
    },
-   "solution": "INSIPID"
+   "solution": "INSIPID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tasteless result",
+      "at": 24,
+      "note": "'result' is a noun, but 'tasteless' is the word that defines: having no flavour"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "In",
+       "at": 0,
+       "gives": "IN",
+       "note": "taken as written"
+      },
+      {
+       "words": "short drink",
+       "at": 3,
+       "gives": "SIP",
+       "note": "a sip is a small drink"
+      },
+      {
+       "words": "I'd",
+       "at": 15,
+       "gives": "ID",
+       "note": "taken as written, without its apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finds that a measure of spirits has no flavour.",
+     "walkthrough": "A 'short drink' looks like a measure of spirits, but it is a brief one.",
+     "definitionFit": "Food or drink with no flavour is tasteless; 'result' only says what the pieces come to."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
+   }
   },
   {
    "number": 3,
@@ -103,7 +232,49 @@
     "text": "Music between poles in Scotland",
     "enumeration": "5"
    },
-   "solution": "NAIRN"
+   "solution": "NAIRN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Scotland",
+      "at": 20,
+      "note": "points to a place to be found in that country"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "between",
+       "at": 6,
+       "note": "what is between two things has one on each side of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "poles",
+       "at": 14,
+       "gives": "NN",
+       "note": "N is the abbreviation for the North Pole, and here there are two of them"
+      },
+      {
+       "words": "Music",
+       "at": 0,
+       "gives": "AIR",
+       "note": "an air is a tune"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scottish tune is played between two posts.",
+     "walkthrough": "The poles are a pair of Norths, one each side of AIR. The definition is only a location.",
+     "definitionFit": "A seaside town on the Moray Firth, described only by the country it lies in."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "poles"
+    }
+   }
   },
   {
    "number": 4,
@@ -117,7 +288,49 @@
     "text": "Five hundred lead the union, though not for serious action",
     "enumeration": "9"
    },
-   "solution": "DALLIANCE"
+   "solution": "DALLIANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not for serious action",
+      "at": 36,
+      "note": "describes behaviour that is not in earnest, so it stands for a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "lead",
+       "at": 13,
+       "note": "to lead is to go in front of what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Five hundred",
+       "at": 0,
+       "gives": "D",
+       "note": "D is the Roman numeral for five hundred"
+      },
+      {
+       "words": "the union",
+       "at": 18,
+       "gives": "ALLIANCE",
+       "note": "a union is an alliance, a joining of parties"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Five hundred members head a trade union but have no plans to strike.",
+     "walkthrough": "'lead' puts D in front. 'action' suggests a strike, but it is flirting or trifling.",
+     "definitionFit": "Trifling or casual flirting is behaviour with no serious purpose."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "action"
+    }
+   }
   },
   {
    "number": 5,
@@ -131,7 +344,42 @@
     "text": "Fortune at present in India",
     "enumeration": "7"
    },
-   "solution": "LUCKNOW"
+   "solution": "LUCKNOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in India",
+      "at": 19,
+      "note": "points to a place to be found in that country"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fortune",
+       "at": 0,
+       "gives": "LUCK",
+       "note": "fortune means luck, as in good fortune"
+      },
+      {
+       "words": "at present",
+       "at": 8,
+       "gives": "NOW",
+       "note": "at present means now"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is wealth to be had in India these days.",
+     "walkthrough": "The definition is only a location: the city is the capital of Uttar Pradesh.",
+     "definitionFit": "A city, the capital of the state of Uttar Pradesh, described only by the country it lies in."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fortune"
+    }
+   }
   },
   {
    "number": 5,
@@ -151,10 +399,38 @@
      }
     ]
    },
+   "solution": "LEAVE",
    "group": [
     "5-down",
     "16-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Don't interfere-with the water supply",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Don't interfere-with the water supply",
+       "at": 0,
+       "note": "a common piece of advice against meddling, in which one word is also a source of water in the ground"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The dash cuts the clue in two: 'Don't interfere' is the advice, and the water supply is its middle word read as a shaft in the ground.",
+     "definitionFit": "The idiom tells you not to meddle, and taken literally it says to keep away from a source of water."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "water"
+    }
+   }
   },
   {
    "number": 6,
@@ -168,7 +444,30 @@
     "text": "Singular Grampian quartz",
     "enumeration": "9"
    },
-   "solution": "CAIRNGORM"
+   "solution": "CAIRNGORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Singular Grampian",
+      "at": 0,
+      "meaning": "one mountain of a Scottish range whose name is usually plural"
+     },
+     {
+      "text": "quartz",
+      "at": 18,
+      "meaning": "a smoky yellow or brown gemstone found in Scotland"
+     }
+    ],
+    "explanation": {
+     "surface": "A remarkable piece of crystal from the Scottish mountains.",
+     "walkthrough": "'Singular' looks like 'remarkable', but it asks for just one of the plural range in the Scottish Grampians.",
+     "definitionFit": "The Grampian is a mountain whose plural names a Scottish range; the quartz is the smoky gemstone found there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Singular"
+    }
+   }
   },
   {
    "number": 7,
@@ -182,7 +481,35 @@
     "text": "Eating off the floor? That's famous!",
     "enumeration": "7"
    },
-   "solution": "NOTABLE"
+   "solution": "NOTABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "famous",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "NO TABLE",
+     "parts": [
+      {
+       "words": "Eating off the floor",
+       "at": 0,
+       "note": "what you would be reduced to without a certain piece of dining furniture"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is amazed at a celebrated habit of dining on the ground.",
+     "walkthrough": "Split the answer after two letters: those with NO TABLE must eat off the floor.",
+     "definitionFit": "Someone famous is worthy of note."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 8,
@@ -195,6 +522,41 @@
    "clue": {
     "text": "Writes a revised version, being most cautious",
     "enumeration": "7"
+   },
+   "solution": "WARIEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "most cautious",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "revised version",
+       "at": 9,
+       "note": "a revised version is an altered form, so the letters are altered in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Writes a",
+       "at": 0,
+       "note": "the seven letters to be put in a new order, as printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A careful author produces a second draft.",
+     "walkthrough": "'revised version' seems to be what the author writes, but it tells you to rearrange 'Writes a'.",
+     "definitionFit": "A superlative for the one most on guard against danger."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "revised"
+    }
    }
   },
   {
@@ -214,6 +576,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BESTILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "don't move!",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "To get the better of",
+       "at": 0,
+       "gives": "BEST",
+       "note": "to get the better of someone is to best them"
+      },
+      {
+       "words": "evil",
+       "at": 21,
+       "gives": "ILL",
+       "note": "evil is ill, as in an ill wind or speaking ill of someone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice to freeze if you want to defeat wickedness.",
+     "walkthrough": "The pieces join as BEST and ILL, but the answer divides two letters in.",
+     "definitionFit": "Both are commands to stay motionless."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -228,7 +624,58 @@
     "text": "He takes flight, and a half dozen join at herald's gold",
     "enumeration": "7"
    },
-   "solution": "AVIATOR"
+   "solution": "AVIATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He takes flight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "join",
+       "at": 34,
+       "note": "to join is to link up, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 21,
+       "gives": "A"
+      },
+      {
+       "words": "half dozen",
+       "at": 23,
+       "gives": "VI",
+       "note": "half a dozen is six, VI in Roman numerals"
+      },
+      {
+       "words": "at",
+       "at": 39,
+       "gives": "AT"
+      },
+      {
+       "words": "herald's gold",
+       "at": 42,
+       "gives": "OR",
+       "note": "in heraldry the colour gold is called or"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man runs away while six people gather round a herald's treasure.",
+     "walkthrough": "'takes flight' looks like running away, but it is meant literally, in the air.",
+     "definitionFit": "A pilot is someone who flies, so he literally takes to the air."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "flight"
+    }
+   }
   },
   {
    "number": 11,
@@ -242,7 +689,41 @@
     "text": "One-time thoughtful, dear",
     "enumeration": "9"
    },
-   "solution": "EXPENSIVE"
+   "solution": "EXPENSIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dear",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One-time",
+       "at": 0,
+       "gives": "EX",
+       "note": "one-time means former, as in an ex-husband"
+      },
+      {
+       "words": "thoughtful",
+       "at": 9,
+       "gives": "PENSIVE",
+       "note": "thoughtful means pensive, deep in thought"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fond word about someone who used to be considerate.",
+     "walkthrough": "'dear' reads as a term of affection, but it is about price.",
+     "definitionFit": "Something dear costs a lot of money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dear"
+    }
+   }
   },
   {
    "number": 12,
@@ -256,7 +737,29 @@
     "text": "Illustrious old money",
     "enumeration": "5"
    },
-   "solution": "NOBLE"
+   "solution": "NOBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Illustrious",
+      "at": 0,
+      "meaning": "distinguished, or of high birth"
+     },
+     {
+      "text": "old money",
+      "at": 12,
+      "meaning": "a gold coin of medieval England, worth a third of a pound"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'old money' suggests inherited wealth, but it is literally an obsolete coin.",
+     "definitionFit": "The illustrious are of distinguished rank or character; the old money is an English gold coin first struck under Edward III."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "money"
+    }
+   }
   },
   {
    "number": 13,
@@ -270,7 +773,53 @@
     "text": "Return it, lad-subject to comings and goings",
     "enumeration": "5"
    },
-   "solution": "TIDAL"
+   "solution": "TIDAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "subject to comings and goings",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Return",
+       "at": 0,
+       "note": "to return is to go back, so what follows is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "it",
+         "at": 7,
+         "gives": "IT",
+         "note": "taken as written"
+        },
+        {
+         "words": "lad",
+         "at": 11,
+         "gives": "LAD",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boy is told to give something back, though people keep coming and going.",
+     "walkthrough": "'Return' turns each of the two words round in its own place, rather than the pair as a whole. The comings and goings are the sea's.",
+     "definitionFit": "Waters of this kind ebb and flow, the sea coming in and going out."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Return"
+    }
+   }
   },
   {
    "number": 14,
@@ -290,7 +839,34 @@
      }
     ]
    },
-   "solution": "LOAFSUGAR"
+   "solution": "LOAFSUGAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It could make life sweet for the idler",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It could make life sweet for the idler",
+       "at": 0,
+       "note": "a literal sweetener, whose first word as a verb means to laze about"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "To loaf is to laze about, so this sweetener suits an idler. It was once sold in solid cones called loaves.",
+     "definitionFit": "A sweetener formerly sold in solid cones; its first word also means to idle."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sweet"
+    }
+   }
   },
   {
    "number": 15,
@@ -310,7 +886,42 @@
      }
     ]
    },
-   "solution": "NEWFOREST"
+   "solution": "NEWFOREST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hants, beauty spot, not necessarily saplings",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Assorted",
+       "at": 0,
+       "note": "assorted means mixed, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "trees of N. W.",
+       "at": 9,
+       "note": "the nine letters to be mixed up, as printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A guide describes the mixed woodland of a scenic corner of Hampshire, some of it mature.",
+     "walkthrough": "'N. W. Hants' looks like one place, but the N and W belong with the letters that 'Assorted' rearranges. Hants is Hampshire, an English county.",
+     "definitionFit": "This ancient woodland in Hampshire is a famous beauty spot, and despite its name its trees need not be young."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Assorted"
+    }
+   }
   },
   {
    "number": 16,
@@ -328,7 +939,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "WELLALONE"
   },
   {
    "number": 17,
@@ -342,7 +954,29 @@
     "text": "Unrivalled type of fruit",
     "enumeration": "9"
    },
-   "solution": "NONPAREIL"
+   "solution": "NONPAREIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unrivalled",
+      "at": 0,
+      "meaning": "having no equal"
+     },
+     {
+      "text": "type of fruit",
+      "at": 11,
+      "meaning": "an old variety of apple"
+     }
+    ],
+    "explanation": {
+     "surface": "A fruit so good that no other can match it.",
+     "walkthrough": "The word is French for 'not equal', and it was also given to an apple.",
+     "definitionFit": "Unrivalled means without equal, the French sense of the word; the fruit is an old variety of apple."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -356,7 +990,31 @@
     "text": "Little ones taken in hand for pinching",
     "enumeration": "7"
    },
-   "solution": "NIPPERS"
+   "solution": "NIPPERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Little ones",
+      "at": 0,
+      "meaning": "an informal British word for small children"
+     },
+     {
+      "text": "taken in hand for pinching",
+      "at": 12,
+      "meaning": "a hand tool that grips, such as pliers or pincers"
+     }
+    ],
+    "explanation": {
+     "surface": "Small children are disciplined for stealing.",
+     "walkthrough": "'taken in hand for pinching' sounds like discipline for theft, but it is a tool that you hold and squeeze.",
+     "definitionFit": "Little ones are children, in British slang; the thing taken in hand is a gripping tool like pincers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pinching"
+    }
+   }
   },
   {
    "number": 18,
@@ -370,7 +1028,41 @@
     "text": "Neither here nor there, but immediately present",
     "enumeration": "7"
    },
-   "solution": "NOWHERE"
+   "solution": "NOWHERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Neither here nor there",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "immediately",
+       "at": 28,
+       "gives": "NOW",
+       "note": "immediately means now, at once"
+      },
+      {
+       "words": "present",
+       "at": 40,
+       "gives": "HERE",
+       "note": "someone present is here"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is of no importance, yet it is right in front of us.",
+     "walkthrough": "'Neither here nor there' usually means 'irrelevant', but take it literally, as a location.",
+     "definitionFit": "Something in neither this place nor that is in no place at all."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Neither"
+    }
+   }
   },
   {
    "number": 19,
@@ -383,6 +1075,48 @@
    "clue": {
     "text": "Wizardry giving American fighter protection from the rain",
     "enumeration": "5"
+   },
+   "solution": "MAGIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wizardry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "giving",
+       "at": 9,
+       "note": "giving someone a covering to wear puts it around them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "protection from the rain",
+       "at": 33,
+       "gives": "MAC",
+       "note": "a mac, short for mackintosh, is a British word for a raincoat"
+      },
+      {
+       "words": "American fighter",
+       "at": 16,
+       "gives": "GI",
+       "note": "a GI is an American soldier"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spell keeps a US soldier dry in a downpour.",
+     "walkthrough": "'giving' hands the soldier his raincoat to wear, so the coat wraps round him.",
+     "definitionFit": "What a wizard practises: spells and sorcery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "giving"
+    }
    }
   },
   {
@@ -402,6 +1136,34 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "GUMBOOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Could one stick to such protection going on foot?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Could one stick to such protection going on foot?",
+       "at": 0,
+       "note": "waterproof footwear, the first part of whose name is also something sticky"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'going on foot' looks like walking, but the protection itself goes on your foot. Gum is sticky, hence 'stick to'.",
+     "definitionFit": "A rubber wellington protects the foot it goes on, and its first part suggests glue."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "going"
+    }
    }
   },
   {
@@ -416,7 +1178,41 @@
     "text": "Placed in the middle, of American money and the colour that goes with it",
     "enumeration": "7"
    },
-   "solution": "CENTRED"
+   "solution": "CENTRED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Placed in the middle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "American money",
+       "at": 25,
+       "gives": "CENT",
+       "note": "a cent is an American coin"
+      },
+      {
+       "words": "the colour that goes with it",
+       "at": 44,
+       "gives": "RED",
+       "note": "Americans say they haven't a red cent, so that colour goes with the coin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is set among dollar bills and their familiar green.",
+     "walkthrough": "The colour of American money seems to be green, but the phrase is 'not a red cent', meaning no money at all.",
+     "definitionFit": "Something put at the midpoint has been placed in the middle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "colour"
+    }
+   }
   },
   {
    "number": 22,
@@ -430,7 +1226,30 @@
     "text": "Dupes minor characters on board",
     "enumeration": "5"
    },
-   "solution": "PAWNS"
+   "solution": "PAWNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dupes",
+      "at": 0,
+      "meaning": "people who are used by others for their own ends"
+     },
+     {
+      "text": "minor characters on board",
+      "at": 6,
+      "meaning": "the least valuable pieces in a game of chess"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone cons the lesser figures on a ship.",
+     "walkthrough": "'Dupes' looks like a verb but is a plural noun, and the board is a chessboard.",
+     "definitionFit": "Dupes are people manipulated by others; the minor characters are the lowest-ranking pieces on a chessboard."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "board"
+    }
+   }
   },
   {
    "number": 23,
@@ -444,7 +1263,36 @@
     "text": "Skilled workers, in the main?",
     "enumeration": "9"
    },
-   "solution": "CRAFTSMEN"
+   "solution": "CRAFTSMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Skilled workers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "CRAFTS MEN",
+     "parts": [
+      {
+       "words": "in the main",
+       "at": 17,
+       "note": "the main is the sea, so this suggests the crews of vessels"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The workforce is mostly skilled.",
+     "walkthrough": "'in the main' seems to mean 'mostly', but the main is the sea, where the men of the crafts are sailors.",
+     "definitionFit": "People trained in a manual trade are skilled workers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "main"
+    }
+   }
   },
   {
    "number": 23,
@@ -458,7 +1306,41 @@
     "text": "Enclosed part of Africa's education",
     "enumeration": "5"
    },
-   "solution": "CASED"
+   "solution": "CASED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Enclosed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "part of",
+       "at": 9,
+       "note": "part of says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Africa's education",
+       "at": 17,
+       "gives": "CASED",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some of the schooling in Africa comes with the letter.",
+     "definitionFit": "Something shut up in a box or cover is enclosed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
+   }
   },
   {
    "number": 24,
@@ -471,6 +1353,34 @@
    "clue": {
     "text": "For the musician it's all Italian",
     "enumeration": "5"
+   },
+   "solution": "TUTTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For the musician it's all Italian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "For the musician it's all Italian",
+       "at": 0,
+       "note": "an Italian word meaning 'all', printed in scores to tell every player to join in"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds as if musicians deal only in Italian, but 'all' is the very word to put into Italian, as a score would print it.",
+     "definitionFit": "The Italian word for 'all', used in scores to tell the whole orchestra to play."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "all"
+    }
    }
   },
   {
@@ -485,7 +1395,40 @@
     "text": "Comes into view from eastern combines",
     "enumeration": "7"
    },
-   "solution": "EMERGES"
+   "solution": "EMERGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Comes into view",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "eastern",
+       "at": 21,
+       "gives": "E"
+      },
+      {
+       "words": "combines",
+       "at": 29,
+       "gives": "MERGES",
+       "note": "combines means merges, joins into one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something appears from behind harvesting machines in the east.",
+     "walkthrough": "'combines' looks like a plural noun for harvesters or business groups, but it is a verb.",
+     "definitionFit": "Something that appears from hiding comes into view."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "combines"
+    }
+   }
   },
   {
    "number": 26,
@@ -498,6 +1441,29 @@
    "clue": {
     "text": "Alfresco exit",
     "enumeration": "7"
+   },
+   "solution": "OUTDOOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Alfresco",
+      "at": 0,
+      "meaning": "in the open air, as a picnic is"
+     },
+     {
+      "text": "exit",
+      "at": 9,
+      "meaning": "the way you leave a room or building"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second reading splits the word after three letters, to name the way you leave.",
+     "definitionFit": "Alfresco means in the open air; an exit is the door you go out by, which the word names when split in two."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -512,7 +1478,46 @@
     "text": "Cut off, is she a Communist?",
     "enumeration": "7"
    },
-   "solution": "SHEARED"
+   "solution": "SHEARED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cut off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "she",
+       "at": 12,
+       "gives": "SHE",
+       "note": "taken as written"
+      },
+      {
+       "words": "a",
+       "at": 16,
+       "gives": "A"
+      },
+      {
+       "words": "Communist",
+       "at": 18,
+       "gives": "RED",
+       "note": "a red is a communist, from the colour of the flag"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman has been isolated, perhaps for her politics.",
+     "walkthrough": "'Cut off' suggests being isolated, but it is what was done to a sheep's wool.",
+     "definitionFit": "Wool that has been clipped from a sheep has been cut off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cut"
+    }
+   }
   },
   {
    "number": 28,
@@ -526,7 +1531,60 @@
     "text": "Time turns back before Heath is put out",
     "enumeration": "7"
    },
-   "solution": "EMITTED"
+   "solution": "EMITTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "put out",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 16,
+       "note": "what comes before stands in front of the next piece"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns back",
+         "at": 5,
+         "note": "to turn back is to go the other way, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Time",
+         "at": 0,
+         "gives": "TIME",
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "Heath",
+       "at": 23,
+       "gives": "TED",
+       "note": "Ted Heath was the British prime minister from 1970 to 1974"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "History goes into reverse before Prime Minister Heath is thrown out of office.",
+     "walkthrough": "'turns back' acts on the word 'Time' itself. Edward Heath lost office in 1974, so 'put out' looks political.",
+     "definitionFit": "Light or sound that a source gives off has been put out by it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "put"
+    }
+   }
   }
  ]
 }
