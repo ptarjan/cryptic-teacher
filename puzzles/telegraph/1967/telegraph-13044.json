@@ -15,8 +15,50 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 22 answers the paper printed",
+  "printed": {
+   "1-down": "STOPPAGE",
+   "3-down": "FLATTER",
+   "4-down": "MALICE",
+   "5-down": "THREAT",
+   "6-across": "PATENTLEATHER",
+   "6-down": "PARTYPOLITICS",
+   "8-across": "PROPEL",
+   "9-across": "TAILENDS",
+   "10-across": "EAT",
+   "12-across": "ELECTRON",
+   "13-down": "COO",
+   "14-across": "POLECAT",
+   "15-down": "COL",
+   "16-across": "PROSPER",
+   "17-down": "ROADMILE",
+   "19-down": "PERSIST",
+   "20-across": "SIMULATE",
+   "21-down": "UNDONE",
+   "23-across": "APOGEE",
+   "24-across": "RED",
+   "25-across": "WINDLASS",
+   "26-across": "MOTIVE"
+  },
+  "looked": {
+   "7-down": {
+    "answer": "RADIORECEIVER",
+    "sure": 96,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "BYPASS",
+    "sure": 93,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +72,49 @@
     "text": "In industry it brings work to a halt, but in the theatre the opposite in brief",
     "enumeration": "8"
    },
-   "solution": "STOPPAGE"
+   "solution": "STOPPAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In industry it brings work to a halt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 42,
+       "pick": 2,
+       "note": "one piece sits inside another, which is split to hold it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the theatre",
+       "at": 45,
+       "gives": "STAGE",
+       "note": "the stage is the theatre as a profession"
+      },
+      {
+       "words": "the opposite in brief",
+       "at": 57,
+       "gives": "OPP",
+       "note": "opp. is the brief, abbreviated form of opposite"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something that halts work in factories briefly does the reverse in the theatre.",
+     "walkthrough": "'The opposite' seems to mean starting work, but 'in brief' just abbreviates the word to OPP, and 'in' puts it inside STAGE.",
+     "definitionFit": "A strike or similar interruption brings a factory's production to a standstill."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "opposite"
+    }
+   }
   },
   {
    "number": 2,
@@ -43,6 +127,35 @@
    "clue": {
     "text": "Maritime fishing area off North Wales? The less usual form",
     "enumeration": "8"
+   },
+   "solution": "ANGLESEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "off North Wales? The less usual form",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "ANGLE SEA",
+     "parts": [
+      {
+       "words": "Maritime fishing area",
+       "at": 0,
+       "note": "a verb for fishing with rod and line, then the salt water where it might be done"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Trawlers work a stretch of water near the Welsh coast, in a rarer style.",
+     "walkthrough": "'The less usual form' is part of the definition: it says which of two accepted spellings of the Welsh island's name is wanted.",
+     "definitionFit": "The large Welsh island in the Irish Sea has two English spellings of its name, and this is the rarer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "form"
+    }
    }
   },
   {
@@ -57,7 +170,29 @@
     "text": "More even than to praise",
     "enumeration": "7"
    },
-   "solution": "PLATTER"
+   "solution": "FLATTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More even",
+      "at": 0,
+      "meaning": "smoother and more level, with fewer bumps"
+     },
+     {
+      "text": "to praise",
+      "at": 15,
+      "meaning": "to pay compliments, often beyond what is deserved"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'More even than' sounds like the start of a comparison, but 'even' is an adjective meaning level.",
+     "definitionFit": "A more level surface has fewer bumps; to compliment someone lavishly is to praise them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "even"
+    }
+   }
   },
   {
    "number": 4,
@@ -71,7 +206,53 @@
     "text": "Beat up in a cold situation for spite",
     "enumeration": "6"
    },
-   "solution": "MALICE"
+   "solution": "MALICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "spite",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 5,
+         "note": "in a down entry, letters heading up the grid run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Beat",
+         "at": 0,
+         "gives": "LAM",
+         "note": "to lam is to thrash someone"
+        }
+       ]
+      },
+      {
+       "words": "in a cold situation",
+       "at": 8,
+       "gives": "ICE",
+       "note": "ice is what surrounds you in freezing conditions"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is thrashed out in the cold from sheer nastiness.",
+     "walkthrough": "'Beat up' reads as one violent phrase, but 'up' is a separate instruction that only works because this is a down entry.",
+     "definitionFit": "Both words name the wish to do someone harm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 5,
@@ -85,7 +266,47 @@
     "text": "An unwelcome promise that outflanks the engineer",
     "enumeration": "6"
    },
-   "solution": "THREAT"
+   "solution": "THREAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An unwelcome promise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outflanks",
+       "at": 26,
+       "note": "to outflank is to get round both sides, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "that",
+       "at": 21,
+       "gives": "THAT"
+      },
+      {
+       "words": "the engineer",
+       "at": 36,
+       "gives": "RE",
+       "note": "RE stands for Royal Engineers, the British Army's engineering corps"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nasty commitment gets the better of an engineer.",
+     "walkthrough": "'That' looks like a joining word, but it supplies its own letters; 'outflanks' puts it round RE, the British Army's Royal Engineers.",
+     "definitionFit": "It promises harm to come, which nobody wants to hear."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "that"
+    }
+   }
   },
   {
    "number": 6,
@@ -105,7 +326,58 @@
      }
     ]
    },
-   "solution": "PATENTLEATHER"
+   "solution": "PATENTLEATHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "no genuine hide",
+      "at": 50,
+      "note": "the clue says it is not the plain animal skin, since the surface is a glossy varnish"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Father",
+       "at": 0,
+       "gives": "PA",
+       "note": "pa is a familiar word for a father"
+      },
+      {
+       "words": "temporary shelter",
+       "at": 13,
+       "gives": "TENT",
+       "note": "a tent is put up for a short stay and taken down again"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "trouble",
+         "at": 41,
+         "note": "to trouble something is to disturb it, so letters are upset into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the real",
+         "at": 32
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A father is sheltered for a while, but the true difficulty is that he has no proper hiding place.",
+     "walkthrough": "'Trouble' looks like a noun but signals the anagram of THE REAL, making LEATHER. 'Hide' is skin, not a place of concealment.",
+     "definitionFit": "The shiny shoe material has a varnished finish, so what shows is not the natural skin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hide"
+    }
+   }
   },
   {
    "number": 6,
@@ -125,7 +397,34 @@
      }
     ]
    },
-   "solution": "PARTYPOLITICS"
+   "solution": "PARTYPOLITICS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They really come to the fore when the election balloon goes up!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They really come to the fore when the election balloon goes up",
+       "at": 0,
+       "note": "'the balloon goes up' means the action starts; balloons also belong to festive gatherings, so what dominates a campaign?"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'The balloon goes up' is British idiom for trouble starting; a balloon also suggests the festive sense of the first word.",
+     "definitionFit": "Rivalry between Labour, Conservatives and the rest dominates once an election campaign begins."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "balloon"
+    }
+   }
   },
   {
    "number": 7,
@@ -144,6 +443,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "RADIORECEIVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "All set for taking messages?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "All set for taking messages",
+       "at": 0,
+       "note": "'set' is not 'ready' but a piece of equipment that picks up broadcasts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is ready with pen and pad to note phone calls.",
+     "walkthrough": "'All set' looks like 'ready', but the set is a wireless set, which picks up transmitted messages.",
+     "definitionFit": "A wireless set picks up the messages sent over the airwaves."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "set"
+    }
    }
   },
   {
@@ -158,7 +486,46 @@
     "text": "Push rope into a small place",
     "enumeration": "6"
    },
-   "solution": "PROPEL"
+   "solution": "PROPEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Push",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 10,
+       "note": "one thing goes into another, so it ends up with letters on both sides"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a small place",
+       "at": 15,
+       "gives": "PL",
+       "note": "Pl. is the short form of place in street addresses"
+      },
+      {
+       "words": "rope",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone shoves a rope into a tight space.",
+     "walkthrough": "'Small' shortens 'place' to its abbreviation PL; 'into' then splits it round ROPE.",
+     "definitionFit": "To drive something forward is to push it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "small"
+    }
+   }
   },
   {
    "number": 9,
@@ -178,7 +545,30 @@
      }
     ]
    },
-   "solution": "TAILENDS"
+   "solution": "TAILENDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's poor corn",
+      "at": 0,
+      "meaning": "the inferior grain left over after the good grain is winnowed out"
+     },
+     {
+      "text": "Statement of the obvious",
+      "at": 16,
+      "meaning": "noun and verb: the rear part of an animal comes to a stop, which nobody would dispute"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half reads the answer as a tiny sentence, a noun followed by a verb, that is bound to be true.",
+     "definitionFit": "Farmers use the name for inferior leftover grain; as a sentence it remarks that a rear appendage finishes, which is self-evident."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "corn"
+    }
+   }
   },
   {
    "number": 10,
@@ -192,7 +582,45 @@
     "text": "Get your teeth into the conclusion to be drawn from 5 down",
     "enumeration": "3"
    },
-   "solution": "EAT"
+   "solution": "EAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get your teeth into",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "the conclusion to be drawn from",
+       "at": 20,
+       "note": "a conclusion is an ending, so the closing letters are drawn out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "5 down",
+       "at": 52,
+       "gives": "THREAT",
+       "note": "the solution of the clue numbered 5 down, THREAT"
+      },
+      {
+       "gives": "THR"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tackle with relish the inference that another clue leads to.",
+     "walkthrough": "'The conclusion' is no inference: it is the ending, the last three letters of 5 down's answer, THREAT.",
+     "definitionFit": "Biting and chewing food is how one consumes it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "conclusion"
+    }
+   }
   },
   {
    "number": 11,
@@ -211,6 +639,30 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "BYPASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How to obtain a degree in Oxford",
+      "at": 0,
+      "meaning": "a preposition for 'by means of', then a successful exam result, or the lowest grade of degree"
+     },
+     {
+      "text": "avoid it",
+      "at": 36,
+      "meaning": "to go round a place instead of through it"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first half splits the answer at its hyphen: the means, then the exam result. The second is the road that skirts a town.",
+     "definitionFit": "Degrees are gained by exam success, a 'pass' being an ordinary degree; a road of this kind goes round a town."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "degree"
+    }
    }
   },
   {
@@ -225,7 +677,49 @@
     "text": "It is little matter, but vote Ronald into office",
     "enumeration": "8"
    },
-   "solution": "ELECTRON"
+   "solution": "ELECTRON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is little matter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "into office",
+       "at": 37,
+       "note": "these words finish the order to vote a man in, so the verb runs straight on to him"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vote",
+       "at": 25,
+       "gives": "ELECT",
+       "note": "to choose by ballot is to elect"
+      },
+      {
+       "words": "Ronald",
+       "at": 30,
+       "gives": "RON",
+       "note": "Ron is the usual short form of Ronald"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It hardly matters, but do vote for Ronald.",
+     "walkthrough": "'Vote ... into office' is ELECT, with Ronald its object, so 'into office' belongs with the verb. 'Little matter' is literally a tiny piece of physical matter.",
+     "definitionFit": "This subatomic particle is one of the tiniest bits of matter."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "matter"
+    }
+   }
   },
   {
    "number": 13,
@@ -239,7 +733,35 @@
     "text": "10000. Well I never!",
     "enumeration": "3"
    },
-   "solution": "COO"
+   "solution": "COO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Well I never",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "rebus",
+     "reading": "100 and 00",
+     "parts": [
+      {
+       "words": "10000",
+       "at": 0,
+       "note": "split the figure as 100 and 00: the hundred is the Roman numeral C, and the two noughts look like the letter O twice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is amazed to hear a figure of ten thousand.",
+     "walkthrough": "Split the number as 100 followed by 00: Roman C for the hundred, then two noughts.",
+     "definitionFit": "A dated British exclamation of surprise, like 'gosh'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "10000"
+    }
+   }
   },
   {
    "number": 14,
@@ -253,7 +775,36 @@
     "text": "Scat, you obnoxious creature!",
     "enumeration": "7"
    },
-   "solution": "POLECAT"
+   "solution": "POLECAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "obnoxious creature",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "rebus",
+     "reading": "S CAT",
+     "parts": [
+      {
+       "words": "Scat",
+       "at": 0,
+       "note": "split the word after its first letter: S, for south, is one of the Earth's two ends, and the rest is a pet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone shoos a nasty animal away.",
+     "walkthrough": "S stands for South, a POLE, and it stands in front of CAT, so the order to go away spells out the beast.",
+     "definitionFit": "The ferret-like animal is notorious for its foul smell."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Scat"
+    }
+   }
   },
   {
    "number": 15,
@@ -267,7 +818,29 @@
     "text": "Pass the head of the regiment in short",
     "enumeration": "3"
    },
-   "solution": "COL"
+   "solution": "COL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pass",
+      "at": 0,
+      "meaning": "a gap between mountain peaks that travellers cross by"
+     },
+     {
+      "text": "the head of the regiment in short",
+      "at": 5,
+      "meaning": "the written abbreviation of the rank that commands a regiment"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Pass' looks like a verb, as if marching past an officer; it is a gap in the mountains.",
+     "definitionFit": "A gap between mountains is a pass; a colonel commands a regiment, and the rank is shortened to its first three letters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pass"
+    }
+   }
   },
   {
    "number": 16,
@@ -281,7 +854,48 @@
     "text": "Make money? Right, about a shilling",
     "enumeration": "7"
    },
-   "solution": "PROSPER"
+   "solution": "PROSPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make money",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 19,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Right",
+       "at": 12,
+       "gives": "PROPER",
+       "note": "right, as in the right way to behave, is proper"
+      },
+      {
+       "words": "a shilling",
+       "at": 25,
+       "gives": "S",
+       "note": "s was the abbreviation for a shilling, the old British coin worth twelve pence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Asked about earning, someone agrees, putting the sum at roughly a shilling.",
+     "walkthrough": "'About' suggests 'roughly', but it puts PROPER around S, the old British shilling.",
+     "definitionFit": "To do well financially is to thrive."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 17,
@@ -301,7 +915,35 @@
      }
     ]
    },
-   "solution": "ROADMILE"
+   "solution": "ROADMILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A unit of distance by the way",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A unit of distance by the way",
+       "at": 0,
+       "note": "'by the way' is not an aside: the way is a route for traffic, along which the length is measured"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone mentions a measure of length as an aside.",
+     "walkthrough": "'By the way' seems to mean 'incidentally', but here the way is a highway, with distances marked beside it.",
+     "definitionFit": "A mile measured along the highway, as opposed to as the crow flies."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 18,
@@ -320,6 +962,42 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SHORTRIB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "only for those with backbone",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Brief",
+       "at": 0,
+       "gives": "SHORT",
+       "note": "brief means short in duration"
+      },
+      {
+       "words": "ridicule",
+       "at": 6,
+       "gives": "RIB",
+       "note": "to rib someone is to tease them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A little mockery should be aimed only at people of strong character.",
+     "walkthrough": "'Backbone' sounds like courage, but it is the literal spine: only vertebrates have this bone.",
+     "definitionFit": "It is a bone joined to the spine, so only a creature with a backbone has one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "backbone"
+    }
    }
   },
   {
@@ -334,7 +1012,41 @@
     "text": "Press it in a way that may lead to results",
     "enumeration": "7"
    },
-   "solution": "PERSIST"
+   "solution": "PERSIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Press it in a way that may lead to results",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in a way that may lead to results",
+       "at": 9,
+       "note": "done in some particular way, the letters are worked into a new result"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Press it",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Push a button properly and something may happen.",
+     "walkthrough": "The whole clue does both jobs: 'in a way that may lead to results' shuffles PRESS IT, and the full sentence describes the answer.",
+     "definitionFit": "To keep pressing on with something is how determined people get results."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Press"
+    }
+   }
   },
   {
    "number": 20,
@@ -348,7 +1060,58 @@
     "text": "Copy the look of alum upset in the plot",
     "enumeration": "8"
    },
-   "solution": "SIMULATE"
+   "solution": "SIMULATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Copy the look of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 28,
+       "note": "one piece sits within another, which splits to hold it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the plot",
+       "at": 31,
+       "gives": "SITE",
+       "note": "a plot of land is a site"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 22,
+         "note": "upset means overturned, so what it points at runs the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "alum",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Imitate how some alum looks when spilt on the garden plot.",
+     "walkthrough": "'Upset' suggests spilt powder and 'plot' a scheme or garden; here 'upset' turns a word round and 'in' sets it within a building plot.",
+     "definitionFit": "To imitate an appearance is to feign or mimic it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 21,
@@ -362,7 +1125,39 @@
     "text": "And in Germany one is quite ruined",
     "enumeration": "6"
    },
-   "solution": "UNDONE"
+   "solution": "UNDONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quite ruined",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "And in Germany",
+       "at": 0,
+       "gives": "UND",
+       "note": "und is the German word for and"
+      },
+      {
+       "words": "one",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Over in Germany, a person faces complete disaster.",
+     "walkthrough": "'And' is not a joining word here: 'in Germany' asks for it in German.",
+     "definitionFit": "Someone whose hopes or reputation have been destroyed is ruined."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "And"
+    }
+   }
   },
   {
    "number": 22,
@@ -376,6 +1171,11 @@
     "text": "Helps when Virginia has a turn",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "AVAILS",
+   "annotationWithheld": {
+    "why": "'Helps when Virginia has a turn' for AVAILS: VA turned gives AV, but AILS then has to come from 'has a turn' too, so 'turn' does two jobs (reversal indicator and the word for AILS).",
+    "clue": "Helps when Virginia has a turn"
    }
   },
   {
@@ -390,7 +1190,44 @@
     "text": "The greatest distance from earth a Pilot Officer needs a radar system",
     "enumeration": "6"
    },
-   "solution": "APOGEE"
+   "solution": "APOGEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The greatest distance from earth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 33
+      },
+      {
+       "words": "Pilot Officer",
+       "at": 35,
+       "gives": "PO",
+       "note": "PO is the abbreviation of Pilot Officer, a junior rank in Britain's Royal Air Force"
+      },
+      {
+       "words": "a radar system",
+       "at": 55,
+       "gives": "GEE",
+       "note": "Gee was the radio navigation aid used by RAF bombers in the Second World War"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "To fly at the highest altitude, a junior RAF officer relies on radar.",
+     "walkthrough": "GEE is the obscure part: a wartime navigation system that guided British bombers.",
+     "definitionFit": "In astronomy this is the point of an orbit where the moon or a satellite is farthest from us."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -404,7 +1241,34 @@
     "text": "Those who turn it are presumably embarrassed by capitalism",
     "enumeration": "3"
    },
-   "solution": "RED"
+   "solution": "RED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Those who turn it are presumably embarrassed by capitalism",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Those who turn it are presumably embarrassed by capitalism",
+       "at": 0,
+       "note": "what colour do people go when embarrassed, and which colour do they go politically when they reject capitalism?"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Turn it' works twice: going this colour is blushing, and it is also becoming a communist.",
+     "definitionFit": "It is the colour of a blush and also of communism, capitalism's foe."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "embarrassed"
+    }
+   }
   },
   {
    "number": 25,
@@ -418,7 +1282,36 @@
     "text": "A valkyrie probably well situated",
     "enumeration": "8"
    },
-   "solution": "WINDLASS"
+   "solution": "WINDLASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "well situated",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "WIND LASS",
+     "parts": [
+      {
+       "words": "A valkyrie probably",
+       "at": 0,
+       "note": "the valkyries of Norse myth are maidens who ride through the stormy air, so call one a girl of the breeze"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A warrior maiden of Norse myth seems to be comfortably placed.",
+     "walkthrough": "'Well situated' is not 'in a good position': it means placed at a well, where water is drawn.",
+     "definitionFit": "The winding machine that hauls up the bucket is situated over a well."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "well"
+    }
+   }
   },
   {
    "number": 26,
@@ -432,7 +1325,58 @@
     "text": "Reason it is upset in a change of location",
     "enumeration": "6"
    },
-   "solution": "MOTIVE"
+   "solution": "MOTIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reason",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "one piece is placed within another, which splits to hold it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a change of location",
+       "at": 22,
+       "gives": "MOVE",
+       "note": "a move takes you from one place to another"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "is upset",
+         "at": 10,
+         "note": "something upset is overturned, so what it points at runs the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Reasoning suggests that moving house has distressed it.",
+     "walkthrough": "'Reason' looks like a verb but is a noun; 'is upset' means turned over rather than distressed, and 'in' is a real instruction to insert.",
+     "definitionFit": "A person's reason for acting is what drives them, as detectives look for in a crime."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Reason"
+    }
+   }
   },
   {
    "number": 27,
@@ -446,6 +1390,11 @@
     "text": "Serviceman who prefers martial",
     "enumeration": "13",
     "countFrom": "grid"
+   },
+   "solution": "SINGLESOLDIER",
+   "annotationWithheld": {
+    "why": "'Serviceman who prefers martial' is cut short: the pun on SINGLE SOLDIER needs a contrast with 'marital' (martial to marital ...), and those words and the enumeration are missing.",
+    "clue": "Serviceman who prefers martial"
    }
   }
  ]
