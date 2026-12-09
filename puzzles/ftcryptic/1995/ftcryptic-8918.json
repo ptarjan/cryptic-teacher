@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
+  "model": "opus",
   "date": "2026-12-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "PHANTASM",
    "1-down": "POETRY",
@@ -51,8 +51,18 @@
    "28-across": "LEADFREE",
    "29-across": "LASHED",
    "30-across": "ASSASSIN"
+  },
+  "looked": {
+   "26-down": {
+    "answer": "INDIA",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -66,7 +76,41 @@
     "text": "A little pink elephant, a small apparition",
     "enumeration": "8"
    },
-   "solution": "PHANTASM"
+   "solution": "PHANTASM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "apparition",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "A little",
+       "at": 0,
+       "note": "a little of something is only a portion, so just part of the text that follows is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pink elephant, a small",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone the worse for drink sees a tiny rose-coloured elephant floating about.",
+     "walkthrough": "Pink elephants are what drunkards proverbially see, so the whole picture is of a hallucination; 'A little' sounds like a size but marks out a portion of the words after it.",
+     "definitionFit": "Both words name a ghost or an illusion, something seen that is not really there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "little"
+    }
+   }
   },
   {
    "number": 1,
@@ -80,7 +124,40 @@
     "text": "An American author has to attempt verse",
     "enumeration": "6"
    },
-   "solution": "POETRY"
+   "solution": "POETRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "verse",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An American author",
+       "at": 0,
+       "gives": "POE",
+       "note": "Edgar Allan Poe, American writer of The Raven and of horror tales"
+      },
+      {
+       "words": "attempt",
+       "at": 26,
+       "gives": "TRY",
+       "note": "to attempt is to try"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A novelist from the States must have a go at writing in rhyme.",
+     "walkthrough": "The author is Edgar Allan Poe, who did write in verse.",
+     "definitionFit": "Writing in metre, as opposed to prose, goes by either name."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -94,7 +171,48 @@
     "text": "Wood provided by god of house as building material",
     "enumeration": "6"
    },
-   "solution": "ASHLAR"
+   "solution": "ASHLAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "building material",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "provided by",
+       "at": 5,
+       "note": "one piece is supplied with the other, so the two stand together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wood",
+       "at": 0,
+       "gives": "ASH",
+       "note": "ash is a timber tree"
+      },
+      {
+       "words": "god of house",
+       "at": 17,
+       "gives": "LAR",
+       "note": "a lar was a Roman household god, usually met in the plural, lares"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A domestic deity hands over some timber for construction.",
+     "walkthrough": "'Wood' tempts you to look for a timber as the answer; it is just a piece, joined by 'provided by' to a lar, a Roman guardian of the home.",
+     "definitionFit": "It is squared, cut stone used for walls and facings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wood"
+    }
+   }
   },
   {
    "number": 3,
@@ -108,7 +226,48 @@
     "text": "Bones sailors found on island",
     "enumeration": "5"
    },
-   "solution": "TARSI"
+   "solution": "TARSI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bones",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "found on",
+       "at": 14,
+       "note": "in a down clue, what is on something sits above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sailors",
+       "at": 6,
+       "gives": "TARS",
+       "note": "tars is an old informal word for sailors"
+      },
+      {
+       "words": "island",
+       "at": 23,
+       "gives": "I",
+       "note": "I is the map abbreviation for island"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mariners come across skeletons on a desert isle.",
+     "walkthrough": "'Bones' seems to be what the sailors discovered; instead 'found on' stacks TARS above I in this down entry.",
+     "definitionFit": "Plural of tarsus, the cluster in the ankle and back of the foot."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "found"
+    }
+   }
   },
   {
    "number": 4,
@@ -122,7 +281,41 @@
     "text": "Greek box, light brown",
     "enumeration": "7"
    },
-   "solution": "SPARTAN"
+   "solution": "SPARTAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Greek",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "box",
+       "at": 6,
+       "gives": "SPAR",
+       "note": "to spar is to box, in training or for practice"
+      },
+      {
+       "words": "light brown",
+       "at": 11,
+       "gives": "TAN",
+       "note": "tan is a pale brown colour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pale wooden casket from Athens.",
+     "walkthrough": "'Box' is no container but the verb, to fight with fists.",
+     "definitionFit": "A native of Sparta, one of the city-states of ancient Greece."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "box"
+    }
+   }
   },
   {
    "number": 5,
@@ -136,7 +329,41 @@
     "text": "Burning sailor's loaf",
     "enumeration": "6"
    },
-   "solution": "ABLAZE"
+   "solution": "ABLAZE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Burning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "sailor's",
+       "at": 8,
+       "gives": "AB",
+       "note": "AB stands for able-bodied seaman, a naval rating"
+      },
+      {
+       "words": "loaf",
+       "at": 17,
+       "gives": "LAZE",
+       "note": "to loaf about is to laze, a verb here and nothing to do with bread"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman's bread has been left in the oven too long.",
+     "walkthrough": "The surface wants 'loaf' to be bread; it is the verb, to idle.",
+     "definitionFit": "Something on fire, with flames coming off it, fits either word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "loaf"
+    }
+   }
   },
   {
    "number": 6,
@@ -150,7 +377,41 @@
     "text": "Accommodation for directors or characters from Broadmoor",
     "enumeration": "9"
    },
-   "solution": "BOARDROOM"
+   "solution": "BOARDROOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Accommodation for directors",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "characters from",
+       "at": 31,
+       "note": "characters are letters, and getting something new from them means arranging them differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Broadmoor",
+       "at": 47
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somewhere to house company chiefs, or else the odd inmates of a secure hospital.",
+     "walkthrough": "Broadmoor is a high-security psychiatric hospital in England, so 'characters' suggests its inmates; they are its letters, and 'characters from' is the anagram signal.",
+     "definitionFit": "Company directors hold their meetings in it, sitting round a table."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "characters"
+    }
+   }
   },
   {
    "number": 7,
@@ -164,7 +425,40 @@
     "text": "Attacked from the wrong side, alas!",
     "enumeration": "8"
    },
-   "solution": "ASSAILED"
+   "solution": "ASSAILED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Attacked",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wrong",
+       "at": 18,
+       "note": "something wrong is not in its proper order, so the letters need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "side, alas",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unlucky victim is set upon from an unexpected direction.",
+     "walkthrough": "'Wrong side' looks like one phrase, but 'wrong' is the anagram signal and 'side' is part of the fodder.",
+     "definitionFit": "Both are past tenses meaning set upon violently, with blows or words."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wrong"
+    }
+   }
   },
   {
    "number": 8,
@@ -178,7 +472,41 @@
     "text": "A writer says ties get knotted",
     "enumeration": "8"
    },
-   "solution": "ESSAYIST"
+   "solution": "ESSAYIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A writer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "get knotted",
+       "at": 19,
+       "note": "things that get knotted become tangled, so the letters are twisted into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "says ties",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author remarks that neckwear ends up in a tangle.",
+     "walkthrough": "'Get knotted' is the anagram signal; it is also a rude British way of telling somebody to go away.",
+     "definitionFit": "Someone who composes short prose pieces on a subject, as Montaigne or Bacon did."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "knotted"
+    }
+   }
   },
   {
    "number": 9,
@@ -192,7 +520,48 @@
     "text": "Heavenly note put before what Is actual?",
     "enumeration": "8"
    },
-   "solution": "ETHEREAL"
+   "solution": "ETHEREAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heavenly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "put before",
+       "at": 14,
+       "note": "one piece stands in front of the other, so this fixes their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "note",
+       "at": 9,
+       "gives": "E",
+       "note": "E is one of the notes of the musical scale"
+      },
+      {
+       "words": "what Is actual",
+       "at": 25,
+       "gives": "THEREAL",
+       "note": "what is actual, as opposed to imaginary, is 'the real'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A celestial message is placed ahead of earthly facts.",
+     "walkthrough": "'Put before' sets the musical note E ahead of THE REAL, two words run together.",
+     "definitionFit": "Both describe something airy and celestial, belonging to the skies rather than the earth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 10,
@@ -206,7 +575,70 @@
     "text": "Poles like following King Arthur's lead in state",
     "enumeration": "6"
    },
-   "solution": "KANSAS"
+   "solution": "KANSAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "state",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 11,
+       "note": "coming after, so what is named before this word is placed behind what is named after it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "King",
+       "at": 21,
+       "gives": "K",
+       "note": "K is the abbreviation for king in chess and cards"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "lead",
+         "at": 35,
+         "note": "the lead is whatever goes at the front, so only an opening letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Arthur's",
+         "at": 26
+        }
+       ]
+      },
+      {
+       "words": "Poles",
+       "at": 0,
+       "gives": "NS",
+       "note": "the two poles of the earth, north and south, abbreviate to N and S"
+      },
+      {
+       "words": "like",
+       "at": 6,
+       "gives": "AS",
+       "note": "like and as both make comparisons"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People from Poland are happy to copy the king of Camelot in matters of government.",
+     "walkthrough": "'King Arthur' must be split: K for king, then Arthur's 'lead', A. 'Following' puts the other pieces after those, and the Poles are compass points, not people.",
+     "definitionFit": "It is one of the fifty in the USA, in the Midwest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Poles"
+    }
+   }
   },
   {
    "number": 11,
@@ -220,7 +652,29 @@
     "text": "Experts at cards",
     "enumeration": "4"
    },
-   "solution": "ACES"
+   "solution": "ACES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Experts",
+      "at": 0,
+      "meaning": "people who are outstandingly good at something"
+     },
+     {
+      "text": "cards",
+      "at": 11,
+      "meaning": "four of the fifty-two in a pack, one in each suit"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'At' links the two senses while pretending that the experts are good players.",
+     "definitionFit": "Top performers, such as star pilots, share a name with the highest or lowest in each suit of a pack."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cards"
+    }
+   }
   },
   {
    "number": 12,
@@ -234,7 +688,40 @@
     "text": "When set out, it is clear and practical",
     "enumeration": "9"
    },
-   "solution": "REALISTIC"
+   "solution": "REALISTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "practical",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "When set out",
+       "at": 0,
+       "note": "to set things out is to arrange them, so the letters are laid down in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it is clear",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Once explained in full, a plan proves lucid and workable.",
+     "walkthrough": "'When set out' is the anagram signal, and IT IS CLEAR is the raw material.",
+     "definitionFit": "A plan of either kind is sensible and down to earth, taking account of facts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    }
+   }
   },
   {
    "number": 13,
@@ -247,6 +734,59 @@
    "clue": {
     "text": "Youth leader on platform makes a bloomer",
     "enumeration": "5"
+   },
+   "solution": "DAISY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bloomer",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 13,
+       "note": "in an across clue, one piece being on another can mean it is added after it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "platform",
+       "at": 16,
+       "gives": "DAIS",
+       "note": "a dais is a raised platform for speakers"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 6,
+         "note": "a leader goes at the front, so only an opening letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Youth",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young people's organiser commits a gaffe while making a speech.",
+     "walkthrough": "'Leader' takes the Y of Youth and 'on' adds it to the end of DAIS. 'Bloomer' is not a blunder but, literally, something that blooms.",
+     "definitionFit": "It is a flower, a thing that blooms, common in lawns."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bloomer"
+    }
    }
   },
   {
@@ -267,7 +807,41 @@
      }
     ]
    },
-   "solution": "DOIN"
+   "solution": "DOIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "murder",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "motive",
+       "at": 7,
+       "note": "as an adjective, motive means causing movement, so the letters are set moving"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I'd no",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A suspect protests that they had no reason to kill.",
+     "walkthrough": "'Motive' is not a reason here but an adjective, as in motive power: it sets the letters of I'D NO moving.",
+     "definitionFit": "In slang, either verb phrase means to kill somebody."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "motive"
+    }
+   }
   },
   {
    "number": 15,
@@ -281,7 +855,29 @@
     "text": "Disgusting attack",
     "enumeration": "9"
    },
-   "solution": "OFFENSIVE"
+   "solution": "OFFENSIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disgusting",
+      "at": 0,
+      "meaning": "repulsive or insulting, an adjective"
+     },
+     {
+      "text": "attack",
+      "at": 11,
+      "meaning": "a military campaign against an enemy, a noun"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The same word serves as an adjective and as a noun.",
+     "definitionFit": "As an adjective it means repellent; as a noun it is a military push against the enemy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "attack"
+    }
+   }
   },
   {
    "number": 16,
@@ -295,7 +891,29 @@
     "text": "Rainfall indicators",
     "enumeration": "7"
    },
-   "solution": "SHOWERS"
+   "solution": "SHOWERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rainfall",
+      "at": 0,
+      "meaning": "short spells of wet weather"
+     },
+     {
+      "text": "indicators",
+      "at": 9,
+      "meaning": "people or things that point something out or display it"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second sense is made from a verb: those that show.",
+     "definitionFit": "Brief falls of rain go by this name, and anything that shows or displays could be called a shower too."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "indicators"
+    }
+   }
   },
   {
    "number": 17,
@@ -309,7 +927,40 @@
     "text": "Hill poem about the nightingale",
     "enumeration": "8"
    },
-   "solution": "PHILOMEL"
+   "solution": "PHILOMEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the nightingale",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 10,
+       "note": "about can mean here and there, or turned around, so the letters are scattered into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hill poem",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Verses composed on high ground concern a songbird.",
+     "walkthrough": "'About' seems to give the poem's subject, but it is the anagram signal. The name comes from Philomela, turned into a bird in Greek myth.",
+     "definitionFit": "It is a poetic name for the songbird, from Philomela, who became one in Greek legend."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 18,
@@ -323,7 +974,65 @@
     "text": "In France a creature without a tail is notorious",
     "enumeration": "8"
    },
-   "solution": "INFAMOUS"
+   "solution": "INFAMOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "notorious",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "In",
+       "at": 0
+      },
+      {
+       "words": "France",
+       "at": 3,
+       "gives": "F",
+       "note": "F is the international vehicle code for France"
+      },
+      {
+       "words": "a",
+       "at": 10
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "without a tail",
+         "at": 21,
+         "note": "a word's tail is its end, so a last letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "creature",
+         "at": 12,
+         "gives": "MOUSE",
+         "note": "a mouse is a small creature, and one with a noticeable tail"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tailless beast has gained a bad name across the Channel.",
+     "walkthrough": "'Without a tail' docks MOUSE to MOUS; 'In' and 'a' are used just as they are.",
+     "definitionFit": "Both mean well known for something bad."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "tail"
+    }
+   }
   },
   {
    "number": 19,
@@ -337,7 +1046,29 @@
     "text": "Not much within one's grasp",
     "enumeration": "7"
    },
-   "solution": "HANDFUL"
+   "solution": "HANDFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not much",
+      "at": 0,
+      "meaning": "only a small number or quantity"
+     },
+     {
+      "text": "within one's grasp",
+      "at": 9,
+      "meaning": "as much as the fingers can close round and hold"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Within one's grasp' is meant physically: the amount you can hold.",
+     "definitionFit": "A handful of people is only a few, and a handful of sand is what can be held in a closed fist."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "grasp"
+    }
+   }
   },
   {
    "number": 20,
@@ -351,7 +1082,29 @@
     "text": "A young creature of 8",
     "enumeration": "4"
    },
-   "solution": "LAMB"
+   "solution": "LAMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A young creature",
+      "at": 0,
+      "meaning": "the offspring of a sheep"
+     },
+     {
+      "text": "8",
+      "at": 20,
+      "meaning": "refers to the solution at 8, a sort of writer; Charles, who signed himself Elia, was one"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The 8 points to the solution at 8 down, ESSAYIST: Charles Lamb published as Elia.",
+     "definitionFit": "It is a baby sheep, and also Charles, who wrote the Essays of Elia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "8"
+    }
+   }
   },
   {
    "number": 21,
@@ -365,7 +1118,39 @@
     "text": "A railway once given to the poor",
     "enumeration": "4"
    },
-   "solution": "ALMS"
+   "solution": "ALMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "given to the poor",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "railway once",
+       "at": 2,
+       "gives": "LMS",
+       "note": "LMS was the London, Midland and Scottish Railway, a British company that ended in 1948"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody once made the needy a present of a train line.",
+     "walkthrough": "'Once' belongs with the railway: the LMS (London, Midland and Scottish) was swallowed up when Britain's railways were nationalised in 1948.",
+     "definitionFit": "This is an old word for charity: money, food or clothes handed to those in need."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "once"
+    }
+   }
   },
   {
    "number": 21,
@@ -379,7 +1164,29 @@
     "text": "Direct speech",
     "enumeration": "7"
    },
-   "solution": "ADDRESS"
+   "solution": "ADDRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Direct",
+      "at": 0,
+      "meaning": "a verb here: to aim remarks at someone, or write on a letter where it should go"
+     },
+     {
+      "text": "speech",
+      "at": 7,
+      "meaning": "a formal talk given to an audience"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Direct speech' is the grammarian's term for quoted words, so it needs splitting in two, with 'Direct' as a verb.",
+     "definitionFit": "You can direct or address a letter or a remark to someone, and a formal talk is an address."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Direct"
+    }
+   }
   },
   {
    "number": 22,
@@ -393,7 +1200,41 @@
     "text": "Dogs nodding in cars?",
     "enumeration": "6"
    },
-   "solution": "CAIRNS"
+   "solution": "CAIRNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dogs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "nodding",
+       "at": 5,
+       "note": "something nodding bobs up and down, so the letters are jogged out of place"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in cars",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The toy dogs with wobbling heads that people put in the rear windows of their vehicles.",
+     "walkthrough": "Nodding dogs, toys with bobbing heads, were once a common sight in British car rear windows; here 'nodding' is the anagram signal.",
+     "definitionFit": "They are small shaggy terriers that come from Scotland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "nodding"
+    }
+   }
   },
   {
    "number": 23,
@@ -407,7 +1248,40 @@
     "text": "Behind a coaster, not inside",
     "enumeration": "6"
    },
-   "solution": "ASTERN"
+   "solution": "ASTERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Behind",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 22,
+       "note": "what is wanted lies within the text, not at its edges"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a coaster, not",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is at the back of a small trading ship rather than in it.",
+     "walkthrough": "A coaster is a ship that trades along the coast. 'Not inside' reads as one phrase, but 'not' supplies a letter and 'inside' tells you where to look.",
+     "definitionFit": "In nautical language it means at or towards the rear of a ship."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "inside"
+    }
+   }
   },
   {
    "number": 24,
@@ -421,7 +1295,40 @@
     "text": "Get to know king's name",
     "enumeration": "5"
    },
-   "solution": "LEARN"
+   "solution": "LEARN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get to know",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "king's",
+       "at": 12,
+       "gives": "LEAR",
+       "note": "Lear is the king in Shakespeare's tragedy"
+      },
+      {
+       "words": "name",
+       "at": 19,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Find out what the monarch is called.",
+     "walkthrough": "The king and the name are separate pieces: Shakespeare's Lear, then N.",
+     "definitionFit": "To find out a fact is to acquire the knowledge of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "name"
+    }
+   }
   },
   {
    "number": 25,
@@ -435,7 +1342,60 @@
     "text": "Crazy outfit, also unfinished songs",
     "enumeration": "9"
    },
-   "solution": "MADRIGALS"
+   "solution": "MADRIGALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "songs",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Crazy",
+       "at": 0,
+       "gives": "MAD",
+       "note": "crazy means mad"
+      },
+      {
+       "words": "outfit",
+       "at": 6,
+       "gives": "RIG",
+       "note": "a rig is an outfit of clothes, as in rig-out"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "unfinished",
+         "at": 19,
+         "note": "something not finished lacks its ending, so a last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "also",
+         "at": 14
+        },
+        {
+         "gives": "O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wild band has some tunes it has not got round to completing.",
+     "walkthrough": "'Outfit' looks like a band, but it is clothing, and 'unfinished' trims 'also' to ALS rather than describing the songs.",
+     "definitionFit": "They are part-songs for several unaccompanied voices, popular in Elizabethan times."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outfit"
+    }
+   }
   },
   {
    "number": 26,
@@ -449,7 +1409,35 @@
     "text": "The end of Forster's passage?",
     "enumeration": "5"
    },
-   "solution": "INDIA"
+   "solution": "INDIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The end of Forster's passage?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The end of Forster's passage",
+       "at": 0,
+       "note": "the passage is in the title of a novel by E. M. Forster, and the end is where it leads, as well as the title's last word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The closing lines of an extract from a novelist's work.",
+     "walkthrough": "'Passage' looks like an extract from a book; it is the journey in E. M. Forster's 1924 title A Passage to India, whose end is both destination and last word.",
+     "definitionFit": "The country is where the voyage goes in E. M. Forster's novel, and it also closes the title."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "passage"
+    }
+   }
   },
   {
    "number": 27,
@@ -463,7 +1451,55 @@
     "text": "Left out of Olympic line up, suffering from eye defect",
     "enumeration": "6"
    },
-   "solution": "MYOPIC"
+   "solution": "MYOPIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "suffering from eye defect",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "line up",
+       "at": 20,
+       "note": "to line things up is to arrange them, so the letters are put in a fresh order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "out of",
+         "at": 5,
+         "note": "what is out of something has been taken away from it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Olympic",
+         "at": 12
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An athlete with poor sight is dropped from the Games team.",
+     "walkthrough": "'Out of' takes L (left) from OLYMPIC, leaving OYMPIC; 'line up' then says to rearrange those letters.",
+     "definitionFit": "It means short-sighted, unable to see distant things clearly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Left"
+    }
+   }
   },
   {
    "number": 28,
@@ -483,7 +1519,41 @@
      }
     ]
    },
-   "solution": "LEADFREE"
+   "solution": "LEADFREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Petrol may be",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "van",
+       "at": 17,
+       "gives": "LEAD",
+       "note": "the van, short for vanguard, is the foremost place, the lead"
+      },
+      {
+       "words": "without payment",
+       "at": 21,
+       "gives": "FREE",
+       "note": "what comes without payment is free"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There could be fuel in the delivery vehicle that nobody has paid for.",
+     "walkthrough": "The van is no vehicle but the vanguard, the front position. 'Petrol' is British for gasoline.",
+     "definitionFit": "Unleaded fuel, or gasoline without the toxic additive, is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "van"
+    }
+   }
   },
   {
    "number": 29,
@@ -497,7 +1567,29 @@
     "text": "Bound to be scourged",
     "enumeration": "6"
    },
-   "solution": "LASHED"
+   "solution": "LASHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bound",
+      "at": 0,
+      "meaning": "tied fast with rope, as cargo is to a deck"
+     },
+     {
+      "text": "scourged",
+      "at": 12,
+      "meaning": "beaten with a whip"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Bound to be' reads as 'certain to be', but 'Bound' stands alone and means tied up.",
+     "definitionFit": "A verb with two senses: to tie down with rope, and to whip."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bound"
+    }
+   }
   },
   {
    "number": 30,
@@ -511,7 +1603,46 @@
     "text": "Killer seen when special forces do wrong",
     "enumeration": "8"
    },
-   "solution": "ASSASSIN"
+   "solution": "ASSASSIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Killer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "when",
+       "at": 12,
+       "gives": "AS",
+       "note": "as can mean when, at the time that"
+      },
+      {
+       "words": "special forces",
+       "at": 17,
+       "gives": "SAS",
+       "note": "the SAS, or Special Air Service, is a British special forces regiment"
+      },
+      {
+       "words": "do wrong",
+       "at": 32,
+       "gives": "SIN",
+       "note": "to do wrong is to sin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A murderer is spotted while elite troops misbehave.",
+     "walkthrough": "The SAS is the Special Air Service, the British army's elite regiment.",
+     "definitionFit": "It is a murderer, especially of a public figure or for hire."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
