@@ -220,6 +220,14 @@ check("one whose result the pieces do not compute stays unchecked", 1, len(v.unv
     {**swap, "gives": "WELLNESX"})))
 check("a reversal indicator on a charade is misplaced", 1, v.misplaced_indicators(
     {"op": "charade", "indicators": [{"text": "returned"}], "parts": [{"words": "a", "gives": "A"}, {"words": "b", "gives": "B"}]}))
+import validate_shape_folds as folds
+check("a misplaced link word between two leaves is offered both ways", [
+    "for 'returned' write [a returned]A + [b]B or [a]A + [returned b]B"], folds.link_rewrites(
+    {"op": "charade", "indicators": [{"text": "returned"}], "parts": [{"words": "a", "gives": "A"}, {"words": "b", "gives": "B"}]},
+    "Say a returned b"))
+check("and none when the word is not between them in the clue", [], folds.link_rewrites(
+    {"op": "charade", "indicators": [{"text": "returned"}], "parts": [{"words": "a", "gives": "A"}, {"words": "b", "gives": "B"}]},
+    "a b returned"))
 check("a charade indicator on a charade is not", 0, v.misplaced_indicators(
     {"op": "charade", "indicators": [{"text": "after"}], "parts": [{"words": "a", "gives": "A"}, {"words": "b", "gives": "B"}]}))
 for w in ("at first", "opening", "off", "taking", "backing"):

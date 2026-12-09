@@ -25,7 +25,7 @@ from validate_shape_ops import (
 from validate_shape_folds import (
     IND_FOLDED, FAKE_PARTS, PADDING_LEAF, folded_indicators, fake_parts, padding_leaves, NESTED_CONTAINER,
     MISPLACED_INDICATOR, nested_containers, ANAGRAM_SYNONYM, anagram_synonyms, MIDWORD_LEAF, midword_leaves,
-    wrong_role_indicators, misplaced_indicators,
+    wrong_role_indicators, misplaced_indicators, link_rewrites,
 )
 from validate_shape_folds import DELETION_LEAF_WORD
 from validate_shape_inside import (
@@ -331,7 +331,8 @@ def _route_warnings(tag, ann, clue=None, answer=None):
                    f"(a reversal's on rev<...>, a selection's on first/last<...>), not on the charade. "
                    f"If no op in the clue does what the word says, it is only a link: write it inside "
                    f"the [words] of the leaf it touches ([Company introducing]CO), and if it really "
-                   f"inserts, build ins<word>(held, holder) around the pieces it joins")
+                   f"inserts, build ins<word>(held, holder) around the pieces it joins"
+                   + "".join(f". As a link, {r}" for r in link_rewrites(tree, clue)))
     if k := bare_initials(tree):
         out.append(f"{tag}: {k} {BARE_INITIAL}: a first letter is picked by an op (first<...>(word)), "
                    f"not given by a leaf")

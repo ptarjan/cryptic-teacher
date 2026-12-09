@@ -772,3 +772,31 @@ def misplaced_indicators(tree):
             n += any(c >= MISPLACED_MIN_USES for t, d in lex.items() if t != own
                      for c in [d.get(key, 0)])
     return n
+
+
+def link_rewrites(tree, clue):
+    """The two ways to write a misplaced charade word as a link, for the warning to print: the word
+    sits in the clue between two leaves that give letters, and joins either ("[A word]X + [B]Y" or
+    "[A]X + [word B]Y"). Both read the clue the same and the check cannot tell them apart, which is
+    why the choice stays the annotator's; [] when no flagged word touches two such leaves."""
+    def squash(s):
+        return " ".join(str(s or "").casefold().split())
+
+    def piece(p):
+        return (isinstance(p, dict) and "op" not in p and p.get("words") and p.get("gives")
+                and not p.get("unchecked"))
+    out = []
+    for node in _walk(tree):
+        if node.get("op") != "charade" or node.get("unchecked"):
+            continue
+        parts = node.get("parts") or []
+        for ind in node.get("indicators") or []:
+            probe = {k: v for k, v in node.items() if k != "indicators"}
+            if not misplaced_indicators({**probe, "indicators": [ind]}):
+                continue
+            word = str(ind.get("text") or "")
+            for a, b in zip(parts, parts[1:]):
+                if piece(a) and piece(b) and squash(f"{a['words']} {word} {b['words']}") in squash(clue):
+                    out.append(f"for '{word}' write [{a['words']} {word}]{a['gives']} + [{b['words']}]{b['gives']}"
+                               f" or [{a['words']}]{a['gives']} + [{word} {b['words']}]{b['gives']}")
+    return out[:2]
