@@ -16,8 +16,59 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 16 answers the paper printed",
+  "printed": {
+   "1-across": "TYPECAST",
+   "1-down": "TUSSLE",
+   "2-down": "PERSONNEL",
+   "5-across": "SHORTS",
+   "7-down": "RHONE",
+   "8-down": "SWALLOWS",
+   "9-down": "IRONIC",
+   "10-across": "SCRAP",
+   "11-across": "TARRAGONA",
+   "12-across": "LOOKERSON",
+   "13-across": "IDEAL",
+   "17-down": "OUTLIVED",
+   "18-across": "UNLATCH",
+   "22-across": "LARGO",
+   "23-down": "ROAST",
+   "27-across": "DOTAGE"
+  },
+  "looked": {
+   "3-down": {
+    "answer": "COPPERBOTTOMING",
+    "sure": 96,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "HEADINTHECLOUDS",
+    "sure": 98,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "CATSPAW",
+    "sure": 98,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "BETTER",
+    "sure": 99,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "UPSET",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +82,61 @@
     "text": "Recollected petty cash mainly kept In familiar parts",
     "enumeration": "8"
    },
-   "solution": "TYPECAST"
+   "solution": "TYPECAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "kept In familiar parts",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Recollected",
+       "at": 0,
+       "note": "read as 're-collected', gathered together again, so letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "petty",
+       "at": 12,
+       "note": "taken as written"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mainly",
+         "at": 23,
+         "note": "mainly means for the most part, so the last letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cash",
+         "at": 18,
+         "note": "taken as written before it is shortened"
+        },
+        {
+         "gives": "H"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone remembers that the office's small change was mostly stored in well-known places.",
+     "walkthrough": "'Recollected' suggests remembering, but it signals an anagram of PETTY and CAS ('mainly' cuts the H). The 'parts' are acting roles, not places.",
+     "definitionFit": "An actor always given the same sort of role is kept in parts the audience already knows."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "parts"
+    }
+   }
   },
   {
    "number": 1,
@@ -45,7 +150,33 @@
     "text": "Extended 10?",
     "enumeration": "6"
    },
-   "solution": "TUSSLE"
+   "solution": "TUSSLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Extended 10?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Extended 10?",
+       "at": 0,
+       "note": "the number sends you to 10 across, whose answer can also mean a fight; this is one that goes on a while"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "10 is the answer at 10 across, SCRAP, here in its sense of a fight rather than a piece.",
+     "definitionFit": "A prolonged struggle between two people, a scrap that is drawn out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Extended"
+    }
+   }
   },
   {
    "number": 2,
@@ -59,7 +190,41 @@
     "text": "Some helpers on NE London firms's staff",
     "enumeration": "9"
    },
-   "solution": "PERSONNEL"
+   "solution": "PERSONNEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "firms's staff",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "Some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "helpers on NE London",
+       "at": 5,
+       "gives": "PERSONNEL",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain assistants work for businesses in one corner of the capital.",
+     "definitionFit": "The people employed by a company."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Some"
+    }
+   }
   },
   {
    "number": 3,
@@ -78,6 +243,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "COPPERBOTTOMING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Providing a sound base for the police force?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Providing a sound base for the police force?",
+       "at": 0,
+       "note": "a ship's hull was sheathed in metal to keep it sound; that metal's name is also slang for a police officer, and a base is an underside"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Wooden ships had their hulls sheathed in copper, so the phrase came to mean making something reliable. A copper is also British slang for a police officer.",
+     "definitionFit": "Sheathing a hull in metal makes it secure below, and a copper is a police officer."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "base"
+    }
    }
   },
   {
@@ -101,6 +294,61 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SOTOSAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in a manner of speaking",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "complicated",
+       "at": 22,
+       "note": "complicated means tangled up, so letters are mixed"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Non-English",
+         "at": 0,
+         "note": "English is abbreviated to E, and 'non' says there is none, so that letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "essay",
+         "at": 12,
+         "note": "taken as written before it loses a letter"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "too",
+       "at": 18,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A foreign composition is spoken of as being overly complex.",
+     "walkthrough": "'Non-English' removes E from ESSAY, and 'complicated' makes an anagram of SSAY and TOO.",
+     "definitionFit": "Both phrases warn that words are not to be taken literally, like 'as it were'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Non-English"
+    }
    }
   },
   {
@@ -115,7 +363,29 @@
     "text": "Sportsman could be in them (found in the bar?)",
     "enumeration": "6"
    },
-   "solution": "SHORTS"
+   "solution": "SHORTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sportsman could be in them",
+      "at": 0,
+      "meaning": "clothing with legs ending above the knee, worn by footballers and runners"
+     },
+     {
+      "text": "found in the bar?",
+      "at": 28,
+      "meaning": "small measures of spirits, served in a British pub"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "In a British pub a 'short' is a small drink of spirits, such as whisky or gin.",
+     "definitionFit": "Athletes wear this legwear to play, and a bar serves spirits under the same name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bar"
+    }
+   }
   },
   {
    "number": 6,
@@ -142,6 +412,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HEADINTHECLOUDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leader not in contact with reality?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Leader not in contact with reality?",
+       "at": 0,
+       "note": "a leader is the top person, also the word for a part of the body, and a dreamer is said to have that part up in the sky"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A leader is a HEAD, and a dreamer is said to be in the clouds.",
+     "definitionFit": "A dreamy person has this, and a boss who is a dreamer would be one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Leader"
+    }
    }
   },
   {
@@ -156,7 +454,43 @@
     "text": "River horse, say",
     "enumeration": "5"
    },
-   "solution": "RHONE"
+   "solution": "RHONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "River",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "RHONE",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 13,
+       "note": "to say something is to speak it, so a word is taken by ear"
+      }
+     ],
+     "parts": [
+      {
+       "words": "horse",
+       "at": 6,
+       "gives": "ROAN",
+       "note": "a roan is a horse whose coat is mixed with white hairs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Perhaps a hippopotamus, whose name means a horse that lives in a river.",
+     "walkthrough": "'say' looks like 'for example', but it means speak.",
+     "definitionFit": "It flows from Switzerland through France to the Mediterranean."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
+   }
   },
   {
    "number": 8,
@@ -170,7 +504,48 @@
     "text": "Farmyard animals getting round barrier for the birds",
     "enumeration": "8"
    },
-   "solution": "SWALLOWS"
+   "solution": "SWALLOWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the birds",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "getting round",
+       "at": 17,
+       "note": "one part goes on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Farmyard animals",
+       "at": 0,
+       "gives": "SOWS",
+       "note": "sows are female pigs"
+      },
+      {
+       "words": "barrier",
+       "at": 31,
+       "gives": "WALL",
+       "note": "a wall is a barrier"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pigs or cows sneak past a fence to reach the poultry.",
+     "walkthrough": "'getting round' reads as dodging a fence, but it puts one part about the other.",
+     "definitionFit": "Small migrants with forked tails, seen in summer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 9,
@@ -184,7 +559,40 @@
     "text": "Press in charge? That's incongruous",
     "enumeration": "6"
    },
-   "solution": "IRONIC"
+   "solution": "IRONIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "incongruous",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Press",
+       "at": 0,
+       "gives": "IRON",
+       "note": "to press clothes is to iron them"
+      },
+      {
+       "words": "in charge",
+       "at": 6,
+       "gives": "IC"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Newspapers are running things, which seems out of place.",
+     "walkthrough": "'Press' suggests newspapers, but it is smoothing clothes.",
+     "definitionFit": "Describes an outcome that jars with what was expected."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Press"
+    }
+   }
   },
   {
    "number": 10,
@@ -198,7 +606,47 @@
     "text": "Credit in the fool's piece?",
     "enumeration": "5"
    },
-   "solution": "SCRAP"
+   "solution": "SCRAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "piece",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fool's",
+       "at": 14,
+       "gives": "SAP",
+       "note": "a sap is a gullible person"
+      },
+      {
+       "words": "Credit",
+       "at": 0,
+       "gives": "CR",
+       "note": "CR is the bookkeeping abbreviation for credit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An essay or article by a fool may deserve some praise.",
+     "definitionFit": "A small bit of something, such as paper or cloth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Credit"
+    }
+   }
   },
   {
    "number": 11,
@@ -212,7 +660,53 @@
     "text": "Sailor's joke about a port",
     "enumeration": "9"
    },
-   "solution": "TARRAGONA"
+   "solution": "TARRAGONA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "port",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sailor's",
+       "at": 0,
+       "gives": "TAR",
+       "note": "tar is an old word for a seaman"
+      },
+      {
+       "words": "joke",
+       "at": 9,
+       "gives": "RAG",
+       "note": "a rag is a prank, as played by British students"
+      },
+      {
+       "words": "about",
+       "at": 14,
+       "gives": "ON",
+       "note": "a book about birds is a book on birds"
+      },
+      {
+       "words": "a",
+       "at": 20,
+       "gives": "A",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman tells a funny story about a harbour town.",
+     "walkthrough": "'about' looks like a sign to put one part round another, but here it simply means ON.",
+     "definitionFit": "This Catalan city is a harbour on Spain's Mediterranean coast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 12,
@@ -232,7 +726,55 @@
      }
     ]
    },
-   "solution": "LOOKERSON"
+   "solution": "LOOKERSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Observers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "view",
+       "at": 10,
+       "gives": "LOOK",
+       "note": "to view something is to look at it"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "heading off",
+         "at": 22,
+         "note": "the heading is the first letter, and it comes off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "person",
+         "at": 15,
+         "note": "taken as written before it loses a letter"
+        },
+        {
+         "gives": "P"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bystanders watch somebody setting out on a journey.",
+     "walkthrough": "'heading off' suggests departing; it takes the first letter from PERSON, leaving ERSON.",
+     "definitionFit": "Spectators who watch an event without joining in."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heading"
+    }
+   }
   },
   {
    "number": 13,
@@ -246,7 +788,52 @@
     "text": "A line following fish making a pattern",
     "enumeration": "5"
    },
-   "solution": "IDEAL"
+   "solution": "IDEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a pattern",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 7,
+       "note": "following means coming after, so what is named first is placed second"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fish",
+       "at": 17,
+       "gives": "IDE",
+       "note": "an ide is a freshwater fish of the carp family"
+      },
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A",
+       "note": "taken as written"
+      },
+      {
+       "words": "line",
+       "at": 2,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trail left behind a swimming fish forms a design.",
+     "definitionFit": "A perfect model that others should copy, which is the sense of pattern needed here."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pattern"
+    }
+   }
   },
   {
    "number": 14,
@@ -259,6 +846,42 @@
    "clue": {
     "text": "It sounds superior having lumps",
     "enumeration": "6"
+   },
+   "solution": "KNOBBY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "having lumps",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "KNOBBY",
+     "indicators": [
+      {
+       "text": "It sounds",
+       "at": 0,
+       "note": "a word is taken as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "superior",
+       "at": 10,
+       "gives": "NOBBY",
+       "note": "nobby is British slang for upper-class or smart, from nob, a person of rank"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being lumpy is said to be a mark of quality.",
+     "definitionFit": "Covered with knobs, rounded bumps that stick out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "superior"
+    }
    }
   },
   {
@@ -278,6 +901,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CATSPAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Water ripples",
+      "at": 0,
+      "meaning": "a patch of ruffled sea made by a light breeze; one patch is made of many ripples"
+     },
+     {
+      "text": "a hitch for the navy?",
+      "at": 24,
+      "meaning": "a hitch is a knot, and this one is twisted in a rope by sailors to hold a hook"
+     }
+    ],
+    "spelling": "CAT'S PAW",
+    "explanation": {
+     "walkthrough": "The 'hitch' is a sailor's knot, not a setback.",
+     "definitionFit": "Sailors use the same name for a light breeze's ruffling of the sea and for a knot that takes a hook."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hitch"
+    }
    }
   },
   {
@@ -291,6 +938,52 @@
    "clue": {
     "text": "Send the SA rum as quickly as possible!",
     "enumeration": "9"
+   },
+   "solution": "POSTHASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "as quickly as possible",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Send",
+       "at": 0,
+       "gives": "POST",
+       "note": "to post a letter is to send it, in British usage"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rum",
+         "at": 12,
+         "note": "rum is an old British word for odd, so letters go into an odd order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the SA",
+         "at": 5,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody urgently orders spirits to be shipped to South Africa.",
+     "walkthrough": "'rum' looks like the drink, but it means odd and makes HASTE, the anagram of THE SA.",
+     "definitionFit": "With all speed, like a mail rider of old."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rum"
+    }
    }
   },
   {
@@ -305,7 +998,34 @@
     "text": "Had a longer innings than someone else",
     "enumeration": "8"
    },
-   "solution": "OUTLIVED"
+   "solution": "OUTLIVED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Had a longer innings than someone else",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Had a longer innings than someone else",
+       "at": 0,
+       "note": "an innings is a batter's turn in cricket, and in British speech a person's whole span of years"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "An innings is a batter's turn in cricket; the British say someone who died old 'had a good innings'.",
+     "definitionFit": "Someone who survived another person had the longer life."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "innings"
+    }
+   }
   },
   {
    "number": 18,
@@ -319,7 +1039,40 @@
     "text": "Effect an opening at lunch perhaps",
     "enumeration": "7"
    },
-   "solution": "UNLATCH"
+   "solution": "UNLATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Effect an opening",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 27,
+       "note": "perhaps says the letters could be otherwise, in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "at lunch",
+       "at": 18,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone may launch a new venture or exhibition over a midday meal.",
+     "definitionFit": "To free a door's catch, so that it can swing open."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "opening"
+    }
+   }
   },
   {
    "number": 19,
@@ -332,6 +1085,63 @@
    "clue": {
     "text": "Middle of the chin drops — coming up bristly",
     "enumeration": "6"
+   },
+   "solution": "HISPID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bristly",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "Middle of the",
+         "at": 0,
+         "note": "the letters at the centre are the ones to take"
+        }
+       ],
+       "parts": [
+        {
+         "words": "chin",
+         "at": 14
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "coming up",
+         "at": 27,
+         "note": "in a down clue, what rises is written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "drops",
+         "at": 19,
+         "gives": "DIPS",
+         "note": "when a level drops it dips"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stubble is growing where somebody's jaw sags.",
+     "walkthrough": "'coming up' turns DIPS into SPID.",
+     "definitionFit": "A botanist's word for being covered with stiff hairs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drops"
+    }
    }
   },
   {
@@ -345,6 +1155,59 @@
    "clue": {
     "text": "One missed doctor's attempt to be stylish",
     "enumeration": "6"
+   },
+   "solution": "DRESSY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stylish",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "doctor's",
+       "at": 11,
+       "gives": "DR",
+       "note": "DR is the abbreviation for doctor"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "missed",
+         "at": 4,
+         "note": "something missed is absent, so it is taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "attempt",
+         "at": 20,
+         "gives": "ESSAY",
+         "note": "an essay is a try, as in the verb to essay"
+        },
+        {
+         "words": "One",
+         "at": 0,
+         "gives": "A",
+         "note": "one and A are the same when counting, as in 'a dozen'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody failed to see a medic's effort at being fashionable.",
+     "walkthrough": "'missed' takes A out of ESSAY, leaving ESSY.",
+     "definitionFit": "Elegant or smart, said of clothes or the person wearing them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "missed"
+    }
    }
   },
   {
@@ -358,6 +1221,59 @@
    "clue": {
     "text": "Writing-tablet tidy chap ordered (having lost one)",
     "enumeration": "7"
+   },
+   "solution": "DIPTYCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Writing-tablet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "ordered",
+       "at": 25,
+       "note": "ordered means arranged, so letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "having lost",
+         "at": 34,
+         "note": "what has been lost is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tidy chap",
+         "at": 15,
+         "note": "taken as written before a letter goes"
+        },
+        {
+         "words": "one",
+         "at": 46,
+         "gives": "A",
+         "note": "one and A are the same when counting, as in 'a dozen'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A neat man requests a new notepad because he has mislaid his old one.",
+     "walkthrough": "'having lost one' takes the A out of TIDY CHAP, and 'ordered' makes an anagram of TIDYCHP.",
+     "definitionFit": "The Romans wrote on a pair of hinged waxed boards, which bore this name before paintings did."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ordered"
+    }
    }
   },
   {
@@ -371,6 +1287,27 @@
    "clue": {
     "text": "Superior gambler",
     "enumeration": "6"
+   },
+   "solution": "BETTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Superior",
+      "at": 0,
+      "meaning": "of higher quality"
+     },
+     {
+      "text": "gambler",
+      "at": 9,
+      "meaning": "a person who stakes money on a result"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "The comparative of good, and one who places a bet."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -385,7 +1322,29 @@
     "text": "Slow in movement",
     "enumeration": "5"
    },
-   "solution": "LARGO"
+   "solution": "LARGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slow",
+      "at": 0,
+      "meaning": "the Italian instruction on a score to play broadly and without hurry"
+     },
+     {
+      "text": "movement",
+      "at": 8,
+      "meaning": "a section of a symphony or concerto, one played broadly"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The 'movement' is a section of a piece of music, not motion.",
+     "definitionFit": "A musical direction to play at a broad pace, and the name of a piece played so."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "movement"
+    }
+   }
   },
   {
    "number": 23,
@@ -399,7 +1358,28 @@
     "text": "Criticise cook",
     "enumeration": "5"
    },
-   "solution": "ROAST"
+   "solution": "ROAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Criticise",
+      "at": 0,
+      "meaning": "to attack severely in words"
+     },
+     {
+      "text": "cook",
+      "at": 10,
+      "meaning": "to prepare meat in an oven"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To mock someone harshly, and to bake a joint of meat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cook"
+    }
+   }
   },
   {
    "number": 24,
@@ -412,6 +1392,59 @@
    "clue": {
     "text": "He's cruel, violent, and holds power. It's grave",
     "enumeration": "9"
+   },
+   "solution": "SEPULCHRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "grave",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holds",
+       "at": 25,
+       "note": "one part keeps another within it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "violent",
+         "at": 12,
+         "note": "violent means wild and agitated, so letters are thrown about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "He's cruel",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "power",
+       "at": 31,
+       "gives": "P",
+       "note": "P is the physics abbreviation for power"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brutal tyrant is in charge, and the situation is serious.",
+     "walkthrough": "'grave' reads as 'serious' but is a noun, a place of burial. 'violent' makes an anagram of HE'S CRUEL, and the result 'holds' the P.",
+     "definitionFit": "A tomb, especially one cut in rock or built of stone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "grave"
+    }
    }
   },
   {
@@ -425,6 +1458,47 @@
    "clue": {
     "text": "Six needs the necessary skill. It's a practical possibility",
     "enumeration": "9"
+   },
+   "solution": "VIABILITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a practical possibility",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "needs",
+       "at": 4,
+       "note": "what needs something has to have it added alongside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Six",
+       "at": 0,
+       "gives": "VI",
+       "note": "VI is six in Roman numerals"
+      },
+      {
+       "words": "the necessary skill",
+       "at": 10,
+       "gives": "ABILITY",
+       "note": "the skill to do a job is the ability to do it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A half-dozen people lack a talent, though they could realistically gain it.",
+     "definitionFit": "If a plan is feasible it can work in practice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Six"
+    }
    }
   },
   {
@@ -438,6 +1512,27 @@
    "clue": {
     "text": "Unhappy in defeat",
     "enumeration": "5"
+   },
+   "solution": "UPSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unhappy",
+      "at": 0,
+      "meaning": "distressed or tearful"
+     },
+     {
+      "text": "defeat",
+      "at": 11,
+      "meaning": "a surprise beating of a favourite, in sport"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Someone distressed, and a sporting result where the favourite loses."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -452,7 +1547,41 @@
     "text": "Point to a period of senility",
     "enumeration": "6"
    },
-   "solution": "DOTAGE"
+   "solution": "DOTAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "senility",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Point",
+       "at": 0,
+       "gives": "DOT",
+       "note": "a point can be a small round mark, a dot"
+      },
+      {
+       "words": "a period",
+       "at": 9,
+       "gives": "AGE",
+       "note": "an age is a stretch of history"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone identifies years of mental decline in a person's life.",
+     "walkthrough": "'period of senility' looks like the definition, but 'a period' is needed for AGE.",
+     "definitionFit": "The state of old people whose minds have weakened."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Point"
+    }
+   }
   },
   {
    "number": 28,
@@ -465,6 +1594,41 @@
    "clue": {
     "text": "US search out a member of a trained unit",
     "enumeration": "8"
+   },
+   "solution": "CHASSEUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a member of a trained unit",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 10,
+       "note": "out can mean dislocated or wrong, so letters are out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "US search",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Americans hunt for a soldier from a special squad.",
+     "walkthrough": "'search out' reads as one verb, but 'out' is the anagram signal.",
+     "definitionFit": "A French soldier of the light infantry or cavalry, trained for swift action."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   }
  ]
