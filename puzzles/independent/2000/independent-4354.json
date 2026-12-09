@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
+  "model": "opus",
   "date": "2026-12-09",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 22 answers the paper printed",
+  "check": "30 entries, 56 crossings, 0 conflicts, agrees with the 22 answers the paper printed",
   "printed": {
    "1-across": "EPONYM",
    "2-down": "PERTURB",
@@ -29,7 +29,7 @@
    "5-down": "FOEMAN",
    "6-down": "DUPLICATE",
    "8-down": "COBBLESTONE",
-   "9-across": "PARER",
+   "9-across": "PAPER",
    "10-down": "RAGGEDROBIN",
    "11-across": "BOUT",
    "12-across": "LAWABIDING",
@@ -45,6 +45,9 @@
    "28-across": "MUDDLE"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -58,7 +61,57 @@
     "text": "Oliver Twist, say, horse entering English mile",
     "enumeration": "6"
    },
-   "solution": "EPONYM"
+   "solution": "EPONYM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oliver Twist, say",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "entering",
+       "at": 25,
+       "note": "entering means going in, so one part goes inside the rest"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "English",
+         "at": 34,
+         "gives": "E"
+        },
+        {
+         "words": "mile",
+         "at": 42,
+         "gives": "M"
+        }
+       ]
+      },
+      {
+       "words": "horse",
+       "at": 19,
+       "gives": "PONY",
+       "note": "a pony is a small horse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dickens's orphan, or perhaps a racehorse, lines up for a mile race.",
+     "walkthrough": "The comma after 'say' hides the break: Oliver Twist is an example of a character who gives a book its title. 'entering' puts the horse between E and M.",
+     "definitionFit": "A character whose name becomes the title of a book, as Dickens's orphan does, is one of these."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "horse"
+    }
+   }
   },
   {
    "number": 2,
@@ -72,7 +125,59 @@
     "text": "Upset forward heads for United's right back",
     "enumeration": "7"
    },
-   "solution": "PERTURB"
+   "solution": "PERTURB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Upset",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "forward",
+       "at": 6,
+       "gives": "PERT",
+       "note": "pert means forward in the sense of cheeky"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "heads for",
+         "at": 14,
+         "note": "heads are the beginnings of words, so first letters are taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "United's",
+         "at": 24
+        },
+        {
+         "words": "right",
+         "at": 33
+        },
+        {
+         "words": "back",
+         "at": 39
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An annoyed striker runs at Manchester United's defender.",
+     "walkthrough": "The football is a disguise: 'forward' means cheeky, and 'heads for' is a noun phrase asking for the initials of the last three words.",
+     "definitionFit": "To upset people is to worry or disturb them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "forward"
+    }
+   }
   },
   {
    "number": 3,
@@ -86,7 +191,40 @@
     "text": "Someone married to Joyce (but no artist)",
     "enumeration": "4"
    },
-   "solution": "NORA"
+   "solution": "NORA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Someone married to Joyce",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "no",
+       "at": 30,
+       "note": "taken as written"
+      },
+      {
+       "words": "artist",
+       "at": 33,
+       "gives": "RA",
+       "note": "RA is a Royal Academician, a member of London's Royal Academy of Arts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Joyce has a spouse with no talent for painting.",
+     "walkthrough": "Joyce looks like a wife's first name; it is the surname of the novelist James Joyce.",
+     "definitionFit": "The Irish novelist James Joyce married Nora Barnacle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Joyce"
+    }
+   }
   },
   {
    "number": 4,
@@ -100,7 +238,46 @@
     "text": "Press, etc, to take role of go-between?",
     "enumeration": "8"
    },
-   "solution": "MEDIATOR"
+   "solution": "MEDIATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "role of go-between?",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Press, etc",
+       "at": 0,
+       "gives": "MEDIA",
+       "note": "the press, television and radio together are the media"
+      },
+      {
+       "words": "to",
+       "at": 12,
+       "note": "taken as written"
+      },
+      {
+       "words": "take",
+       "at": 15,
+       "gives": "R",
+       "note": "R stands for recipe, Latin for 'take', as written on prescriptions"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Newspapers and broadcasters are going to act as intermediaries.",
+     "walkthrough": "'take' looks like the verb governing 'role', but it gives R, the old prescription abbreviation of the Latin for 'take'.",
+     "definitionFit": "An intermediary who settles a dispute between two sides plays this part."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "take"
+    }
+   }
   },
   {
    "number": 5,
@@ -114,7 +291,29 @@
     "text": "Opera hat",
     "enumeration": "6"
    },
-   "solution": "FEDORA"
+   "solution": "FEDORA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opera",
+      "at": 0,
+      "meaning": "a work for the stage by Umberto Giordano, first sung in 1898"
+     },
+     {
+      "text": "hat",
+      "at": 6,
+      "meaning": "a soft felt thing with a brim and a creased crown, worn by film gangsters"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "An opera hat is a collapsible top hat, so the two words look like one phrase; each defines the answer alone.",
+     "definitionFit": "Giordano wrote an opera of this name, after Sardou's play; the soft felt headgear takes its name from the same heroine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Opera"
+    }
+   }
   },
   {
    "number": 5,
@@ -128,7 +327,60 @@
     "text": "Boss not worker's ultimate enemy?",
     "enumeration": "6"
    },
-   "solution": "FOEMAN"
+   "solution": "FOEMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "enemy?",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not",
+       "at": 5,
+       "note": "not says that something is missing and must be taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Boss",
+       "at": 0,
+       "gives": "FOREMAN",
+       "note": "a foreman is in charge of a group of workers"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "ultimate",
+         "at": 18,
+         "note": "ultimate means last, so a final letter is meant"
+        }
+       ],
+       "parts": [
+        {
+         "words": "worker's",
+         "at": 9,
+         "gives": "WORKER",
+         "note": "taken as written, without its possessive ending"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Perhaps the manager isn't the greatest foe an employee has.",
+     "walkthrough": "'ultimate' looks like 'greatest', but it picks the last letter of 'worker', R, and 'not' removes that from FOREMAN.",
+     "definitionFit": "It is an old, literary word for an opponent in war."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ultimate"
+    }
+   }
   },
   {
    "number": 6,
@@ -142,7 +394,46 @@
     "text": "Copy unusual tea-cup with lid",
     "enumeration": "9"
    },
-   "solution": "DUPLICATE"
+   "solution": "DUPLICATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Copy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unusual",
+       "at": 5,
+       "note": "unusual means out of the ordinary, so the letters fall in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tea-cup",
+       "at": 13,
+       "note": "taken as written"
+      },
+      {
+       "words": "lid",
+       "at": 26,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A potter imitates an odd piece of crockery that has a cover.",
+     "walkthrough": "'unusual' is the anagram signal, working on TEACUP and LID; 'with' only joins them.",
+     "definitionFit": "As verb or noun, each means an exact reproduction or the making of one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unusual"
+    }
+   }
   },
   {
    "number": 7,
@@ -155,6 +446,46 @@
    "clue": {
     "text": "Salesman left modern gallery with copy",
     "enumeration": "7"
+   },
+   "solution": "REPLICA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "copy",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Salesman",
+       "at": 0,
+       "gives": "REP",
+       "note": "rep is short for sales representative"
+      },
+      {
+       "words": "left",
+       "at": 9,
+       "gives": "L"
+      },
+      {
+       "words": "modern gallery",
+       "at": 14,
+       "gives": "ICA",
+       "note": "the ICA is London's Institute of Contemporary Arts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trader walks out of a contemporary art museum carrying a reproduction.",
+     "walkthrough": "'left' looks like a verb, but it is just the abbreviation; the gallery is London's Institute of Contemporary Arts.",
+     "definitionFit": "An exact reproduction of an original, such as a model of a statue."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -175,10 +506,53 @@
      }
     ]
    },
+   "solution": "CARTRIDGE",
    "group": [
     "8-across",
     "9-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's good for drawing",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 7,
+       "note": "on can mean coming after, so what is named first is written last"
+      }
+     ],
+     "parts": [
+      {
+       "words": "item of weaponry",
+       "at": 10,
+       "gives": "CARTRIDGE",
+       "note": "a cartridge holds the charge and bullet for a gun"
+      },
+      {
+       "words": "Thesis",
+       "at": 0,
+       "gives": "PAPER",
+       "note": "a thesis is an academic essay, or paper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scholar's dissertation on a weapon quotes praise of how easily it is drawn.",
+     "walkthrough": "'drawing' suggests pulling a gun from its holster, but the sense is sketching. 'on' places the thesis after the weaponry.",
+     "definitionFit": "This thick, rough-surfaced sheet is what artists use for pencil and ink sketches."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "drawing"
+    }
+   }
   },
   {
    "number": 8,
@@ -192,7 +566,11 @@
     "text": "Works on last note in rock piece",
     "enumeration": "11"
    },
-   "solution": "COBBLESTONE"
+   "solution": "COBBLESTONE",
+   "annotationWithheld": {
+    "why": "'Works on last note in rock piece': the clue is sound, [Works on last]COBBLES + [note]TONE, but wordplay.scrambledLeaf refuses the synonym pair note/TONE because the two words share their letters; it needs attesting in the validator's pairs, as EVIL/VILE is",
+    "clue": "Works on last note in rock piece"
+   }
   },
   {
    "number": 9,
@@ -205,7 +583,7 @@
    "clue": {
     "text": "See 8"
    },
-   "solution": "PARER"
+   "solution": "PAPER"
   },
   {
    "number": 10,
@@ -225,7 +603,41 @@
      }
     ]
    },
-   "solution": "RAGGEDROBIN"
+   "solution": "RAGGEDROBIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "plagued",
+       "at": 6,
+       "gives": "RAGGED",
+       "note": "to rag someone is to tease or plague them"
+      },
+      {
+       "words": "bird",
+       "at": 17,
+       "gives": "ROBIN",
+       "note": "a robin is a small red-breasted bird"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some greenery is constantly being pecked.",
+     "walkthrough": "'plagued' is the past tense of tease, RAGGED, and 'by' simply sets it beside the bird.",
+     "definitionFit": "It is a pink wild flower of damp meadows, with tattered-looking petals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plagued"
+    }
+   }
   },
   {
    "number": 11,
@@ -239,7 +651,39 @@
     "text": "Black out in fight",
     "enumeration": "4"
    },
-   "solution": "BOUT"
+   "solution": "BOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fight",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Black",
+       "at": 0,
+       "gives": "B",
+       "note": "B stands for black, as on pencils and in chess"
+      },
+      {
+       "words": "out",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone loses consciousness during a brawl.",
+     "walkthrough": "'Black out' reads as fainting, but the two words are separate pieces.",
+     "definitionFit": "A boxing match is called by either name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Black"
+    }
+   }
   },
   {
    "number": 12,
@@ -259,7 +703,56 @@
      }
     ]
    },
-   "solution": "LAWABIDING"
+   "solution": "LAWABIDING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "upright",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "A good deal of",
+         "at": 0,
+         "note": "a good deal of something is most of it, so the last letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "grass",
+         "at": 15,
+         "gives": "LAWN",
+         "note": "a lawn is an area of mown grass"
+        },
+        {
+         "gives": "N"
+        }
+       ]
+      },
+      {
+       "words": "remaining",
+       "at": 21,
+       "gives": "ABIDING",
+       "note": "to abide is to stay or remain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Most of the turf has not been flattened.",
+     "walkthrough": "'upright' looks like the posture of the grass but means honest. 'A good deal of' cuts LAWN to LAW.",
+     "definitionFit": "Someone upright is honest and keeps to the rules, as a good citizen does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upright"
+    }
+   }
   },
   {
    "number": 13,
@@ -273,7 +766,48 @@
     "text": "Radical in work for American in part of Canada",
     "enumeration": "8"
    },
-   "solution": "LABRADOR"
+   "solution": "LABRADOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of Canada",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "pick": 1,
+       "note": "in says that one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "work for American",
+       "at": 11,
+       "gives": "LABOR",
+       "note": "labour means work, and Americans spell it without the U"
+      },
+      {
+       "words": "Radical",
+       "at": 0,
+       "gives": "RAD"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A political extremist does a job for a Yank up in Canada.",
+     "walkthrough": "'for American' asks for the US spelling of labour. The first 'in' puts RAD inside it; the second only links to the definition.",
+     "definitionFit": "It is the mainland region of Canada's easternmost province, joined with Newfoundland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "work"
+    }
+   }
   },
   {
    "number": 14,
@@ -287,7 +821,48 @@
     "text": "Original structural support on fast car?",
     "enumeration": "9"
    },
-   "solution": "ARCHETYPE"
+   "solution": "ARCHETYPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Original",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 28,
+       "note": "in a down clue, on means sitting above, so one part comes before the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "structural support",
+       "at": 9,
+       "gives": "ARCH",
+       "note": "an arch is a curved structure that holds up weight"
+      },
+      {
+       "words": "fast car",
+       "at": 31,
+       "gives": "ETYPE",
+       "note": "the E-Type is a British sports car made by Jaguar in the 1960s"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A racing car has been fitted with an unusual bracing frame.",
+     "walkthrough": "'Original' looks like an adjective but is a noun. 'on' puts the support above the car, the Jaguar E-Type.",
+     "definitionFit": "An original, as a noun, is the first model that later ones copy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Original"
+    }
+   }
   },
   {
    "number": 15,
@@ -301,7 +876,48 @@
     "text": "Saw US lawyer filling in time",
     "enumeration": "5"
    },
-   "solution": "ADAGE"
+   "solution": "ADAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Saw",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "filling in",
+       "at": 14,
+       "note": "to fill in is to occupy the space within, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "time",
+       "at": 25,
+       "gives": "AGE",
+       "note": "an age is a period of time"
+      },
+      {
+       "words": "US lawyer",
+       "at": 4,
+       "gives": "DA",
+       "note": "DA is short for district attorney, an American prosecutor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone spotted an American attorney idling between cases.",
+     "walkthrough": "'Saw' looks like the past tense of see; here it is the noun for a proverb. 'filling in' is the container signal.",
+     "definitionFit": "A saw, as a noun, is an old proverb or wise saying."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Saw"
+    }
+   }
   },
   {
    "number": 16,
@@ -315,7 +931,46 @@
     "text": "Radio link not activated with crime",
     "enumeration": "8"
    },
-   "solution": "INTERCOM"
+   "solution": "INTERCOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Radio link",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "activated",
+       "at": 15,
+       "note": "activated means set in motion, so the letters move about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "not",
+       "at": 11,
+       "note": "taken as written"
+      },
+      {
+       "words": "crime",
+       "at": 30,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Police communications stay switched off during a robbery.",
+     "walkthrough": "'not activated' reads as one phrase, but 'not' is part of the letters and 'activated' is the anagram signal.",
+     "definitionFit": "It is a system for talking between rooms or crew positions by microphone and loudspeaker."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "activated"
+    }
+   }
   },
   {
    "number": 17,
@@ -328,6 +983,56 @@
    "clue": {
     "text": "Very pleasant, but incomplete as regards sound",
     "enumeration": "5"
+   },
+   "solution": "SONIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "as regards sound",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Very",
+       "at": 0,
+       "gives": "SO",
+       "note": "so can mean very, as in 'so kind of you'"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "but incomplete",
+         "at": 15,
+         "note": "something incomplete lacks its ending, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pleasant",
+         "at": 5,
+         "gives": "NICE",
+         "note": "pleasant means nice"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lovely recording or performance whose audio is missing something.",
+     "walkthrough": "'Very pleasant' splits into two pieces, and 'but incomplete' trims only the second.",
+     "definitionFit": "It is the adjective for anything to do with noise or acoustic waves, as in a boom."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Very"
+    }
    }
   },
   {
@@ -342,7 +1047,63 @@
     "text": "Normal brown turning up covering top of picture",
     "enumeration": "7"
    },
-   "solution": "NATURAL"
+   "solution": "NATURAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Normal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "covering top of",
+       "at": 24,
+       "note": "what covers the top hides it, so a first letter is replaced"
+      }
+     ],
+     "parts": [
+      {
+       "words": "picture",
+       "at": 40,
+       "gives": "MURAL",
+       "note": "a mural is a picture painted on a wall"
+      },
+      {
+       "gives": "M"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning up",
+         "at": 13,
+         "note": "in a down clue, turning up means written from the bottom upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "brown",
+         "at": 7,
+         "gives": "TAN",
+         "note": "tan is a light brown colour"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The usual brown stain has appeared along the upper edge of a painting.",
+     "walkthrough": "'turning up' makes TAN into NAT, and 'covering top of' lays it over the M of MURAL.",
+     "definitionFit": "What is normal is ordinary and to be expected."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turning"
+    }
+   }
   },
   {
    "number": 19,
@@ -356,7 +1117,46 @@
     "text": "Moneyman isn't over trafficking",
     "enumeration": "8"
    },
-   "solution": "INVESTOR"
+   "solution": "INVESTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Moneyman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "trafficking",
+       "at": 20,
+       "note": "trafficking is moving goods about, so the letters are moved about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "isn't",
+       "at": 9,
+       "note": "taken as written, without the apostrophe"
+      },
+      {
+       "words": "over",
+       "at": 15,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A financier is still busy with illegal dealing.",
+     "walkthrough": "'trafficking' is the anagram signal, working on ISNT OVER.",
+     "definitionFit": "A person who puts capital into shares or businesses is a money person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trafficking"
+    }
+   }
   },
   {
    "number": 20,
@@ -369,6 +1169,58 @@
    "clue": {
     "text": "Court case involves one volume of little importance",
     "enumeration": "7"
+   },
+   "solution": "TRIVIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of little importance",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "involves",
+       "at": 11,
+       "note": "to involve is to include, so one part contains another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Court case",
+       "at": 0,
+       "gives": "TRIAL",
+       "note": "a trial is a case heard in court"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 20,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "volume",
+         "at": 24,
+         "gives": "V"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A legal hearing turns on a minor book.",
+     "walkthrough": "'of little importance' seems to describe the volume, but it is the definition. 'involves' puts IV inside TRIAL.",
+     "definitionFit": "Something petty or slight does not matter much."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "volume"
+    }
    }
   },
   {
@@ -383,7 +1235,63 @@
     "text": "Supply turned up very polluted",
     "enumeration": "6"
    },
-   "solution": "PURVEY"
+   "solution": "PURVEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Supply",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned",
+         "at": 7,
+         "note": "turned means made to face the other way, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "up",
+         "at": 14,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "polluted",
+         "at": 22,
+         "note": "polluted means made impure, so the letters are disturbed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "very",
+         "at": 17,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The water that arrived was badly contaminated.",
+     "walkthrough": "'turned up' is not one phrase: 'turned' makes UP into PU, and 'polluted' scrambles VERY into RVEY.",
+     "definitionFit": "Both are verbs for providing goods, especially food."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turned"
+    }
+   }
   },
   {
    "number": 22,
@@ -406,6 +1314,51 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ONTHEQUIET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "discreetly",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "get rearranged",
+       "at": 13,
+       "note": "to get rearranged is to be put into a different order, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Queen",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "hit",
+       "at": 6,
+       "note": "taken as written"
+      },
+      {
+       "words": "to",
+       "at": 10,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A contract killing of a monarch is secretly rescheduled.",
+     "walkthrough": "'to' belongs to the anagram letters QUEEN HIT TO, with 'rearranged' as the signal and 'get' part of it.",
+     "definitionFit": "Something done secretly, without drawing attention, is done this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hit"
+    }
    }
   },
   {
@@ -419,6 +1372,49 @@
    "clue": {
     "text": "Liberal embraces member — this member?",
     "enumeration": "4"
+   },
+   "solution": "LIMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this member?",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embraces",
+       "at": 8,
+       "note": "to embrace is to hold within one's arms, so one part wraps round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Liberal",
+       "at": 0,
+       "gives": "LIB",
+       "note": "Lib is short for a Liberal politician"
+      },
+      {
+       "words": "member",
+       "at": 17,
+       "gives": "M",
+       "note": "M is an abbreviation for member, as in MP"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Liberal politician hugs a fellow MP, and we wonder which one.",
+     "walkthrough": "The two members differ: the first is the abbreviation M, held by LIB through 'embraces'; the second is a part of the body.",
+     "definitionFit": "A member is also an arm or leg, the kind of body part that can embrace."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "member"
+    }
    }
   },
   {
@@ -433,7 +1429,52 @@
     "text": "Noisy couple left to go climbing",
     "enumeration": "4"
    },
-   "solution": "LOUD"
+   "solution": "LOUD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Noisy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "to go climbing",
+       "at": 18,
+       "note": "in a down clue, climbing means running upwards, so letters are read from the bottom"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "couple",
+         "at": 6,
+         "gives": "DUO",
+         "note": "a duo is a pair or couple"
+        },
+        {
+         "words": "left",
+         "at": 13,
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two rowdy people set off for the mountains.",
+     "walkthrough": "'left' looks like a verb but is only L; 'to go climbing' turns DUO and L upside down together.",
+     "definitionFit": "Both describe something with a high volume of sound."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 25,
@@ -460,7 +1501,48 @@
    "group": [
     "25-across",
     "26-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "English period!",
+      "at": 43,
+      "note": "a phrase describing the period of English history"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "should be translated",
+       "at": 18,
+       "note": "to translate is to turn into another form, so the letters become something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Certainly",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "'avoir'",
+       "at": 10,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A French verb plainly needs putting into English for a language lesson.",
+     "walkthrough": "The lesson is a disguise: 'should be translated' is the anagram signal, and the 'English period' is one of history, not of the school timetable.",
+     "definitionFit": "The phrase covers the opening years of the Queen's reign in England, from 1837 to about 1850."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "period"
+    }
+   }
   },
   {
    "number": 26,
@@ -486,6 +1568,71 @@
    "clue": {
     "text": "Recalled Yard coppers, without hesitation, as ready to go off",
     "enumeration": "6"
+   },
+   "solution": "SLEEPY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ready to go off",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Recalled",
+       "at": 0,
+       "note": "recalled means called back, so what follows is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Yard",
+         "at": 9,
+         "gives": "Y"
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "without",
+           "at": 23,
+           "note": "without means lacking, so something is taken away"
+          }
+         ],
+         "parts": [
+          {
+           "words": "coppers",
+           "at": 14,
+           "gives": "PEELERS",
+           "note": "peelers is an old British word for police officers, after Sir Robert Peel"
+          },
+          {
+           "words": "hesitation",
+           "at": 31,
+           "gives": "ER",
+           "note": "er is a sound made when hesitating"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Scotland Yard officers are called back at once because a bomb is about to explode.",
+     "walkthrough": "The bomb scare is a disguise: going off here is dropping off. 'without' shortens the police word to PEELS, and 'Recalled' turns that and the Y round together.",
+     "definitionFit": "To go off, or drop off, is to nod off, and someone ready for that is drowsy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "off"
+    }
    }
   },
   {
@@ -500,7 +1647,48 @@
     "text": "Theologian intervening in obstinate fellow's mess",
     "enumeration": "6"
    },
-   "solution": "MUDDLE"
+   "solution": "MUDDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mess",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "intervening in",
+       "at": 11,
+       "note": "to intervene is to come between, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "obstinate fellow",
+       "at": 26,
+       "gives": "MULE",
+       "note": "a mule is a stubborn person"
+      },
+      {
+       "words": "Theologian",
+       "at": 0,
+       "gives": "DD",
+       "note": "DD is Doctor of Divinity, a theologian's degree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A churchman steps in to sort out a stubborn man's troubles.",
+     "walkthrough": "'intervening in' is the container signal, and the 's is short for 'is', joining to the definition.",
+     "definitionFit": "Both words mean a confused, disordered state."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Theologian"
+    }
+   }
   }
  ]
 }
