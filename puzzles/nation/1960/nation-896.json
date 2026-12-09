@@ -36,7 +36,8 @@
    "5-down": {
     "answer": "TUMBRIL",
     "sure": 68,
-    "flag": true
+    "flag": true,
+    "now": "TUMBREL"
    },
    "7-down": {
     "answer": "UNFAIR",
@@ -80,6 +81,9 @@
    }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -93,7 +97,41 @@
     "text": "Some lines, it seems, of ceremony.",
     "enumeration": "11"
    },
-   "solution": "SOLEMNITIES"
+   "solution": "SOLEMNITIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ceremony",
+      "at": 25,
+      "note": "a singular word for the pomp, where the grid wants the plural rites that make it up"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "seems",
+       "at": 15,
+       "note": "what only seems so is not as it looks, so the letters need a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Some lines, it",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A few lines of text appear to belong to a formal occasion.",
+     "walkthrough": "'it seems' reads as an aside, but IT joins the letters of 'Some lines' and 'seems' alone signals the anagram.",
+     "definitionFit": "Formal rites and observances, taken together, are what makes up a ceremonial occasion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "it"
+    }
+   }
   },
   {
    "number": 2,
@@ -107,7 +145,34 @@
     "text": "Descriptive of four simultaneous baseball games?",
     "enumeration": "9"
    },
-   "solution": "OCTAGONAL"
+   "solution": "OCTAGONAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Descriptive of four simultaneous baseball games",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Descriptive of four simultaneous baseball games",
+       "at": 0,
+       "note": "count the teams playing at once, and use the other word for a team, which is also a geometrical one"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Four games at once need eight teams, or eight sides, so the geometrical word for eight-sided describes them.",
+     "definitionFit": "Two sides play in each game, so four games make something eight-sided."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "games"
+    }
+   }
   },
   {
    "number": 3,
@@ -121,7 +186,11 @@
     "text": "Look at the cat-o-nine-tails!",
     "enumeration": "7"
    },
-   "solution": "EYELASH"
+   "solution": "EYELASH",
+   "annotationWithheld": {
+    "why": "'Look at the cat-o-nine-tails!': 'Look at' gives EYE and 'cat-o-nine-tails' gives LASH, which uses every word, so no word of the clue defines EYELASH.",
+    "clue": "Look at the cat-o-nine-tails!"
+   }
   },
   {
    "number": 4,
@@ -135,7 +204,30 @@
     "text": "Cattle without water or anything?",
     "enumeration": "4"
    },
-   "solution": "NEAT"
+   "solution": "NEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cattle",
+      "at": 0,
+      "meaning": "an old word for oxen and cows, the same in singular and plural"
+     },
+     {
+      "text": "without water or anything",
+      "at": 7,
+      "meaning": "how a drinker takes whisky when nothing is added to it"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The surface pictures a parched herd; the second half is really about a drink served undiluted.",
+     "definitionFit": "It is an old word for oxen, and a spirit served with no water or mixer is described the same way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "water"
+    }
+   }
   },
   {
    "number": 5,
@@ -148,6 +240,34 @@
    "clue": {
     "text": "Vehicle noted for the paucity of round-trip passengers.",
     "enumeration": "7"
+   },
+   "solution": "TUMBREL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vehicle noted for the paucity of round-trip passengers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Vehicle noted for the paucity of round-trip passengers",
+       "at": 0,
+       "note": "think of a cart in revolutionary Paris whose riders never came back"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "These carts took condemned prisoners to the guillotine in the French Revolution, so hardly anyone needed a return ticket.",
+     "definitionFit": "The cart carried the condemned to the guillotine, a journey made one way only."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "round-trip"
+    }
    }
   },
   {
@@ -162,7 +282,49 @@
     "text": "One sees them ending without finding a thing correct.",
     "enumeration": "5"
    },
-   "solution": "EMEND"
+   "solution": "EMEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "correct",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "One sees",
+       "at": 0,
+       "note": "tells the solver to look at what is printed in the clue itself"
+      },
+      {
+       "text": "without finding a",
+       "at": 21,
+       "note": "to be without something is to lack it, so some letters must go"
+      }
+     ],
+     "parts": [
+      {
+       "words": "them ending",
+       "at": 9
+      },
+      {
+       "words": "thing",
+       "at": 39
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person watches others finish having found nothing right.",
+     "walkthrough": "'One sees' points at 'them ending', and 'without finding a' takes out THING: TH from the front and ING from the back.",
+     "definitionFit": "To correct a text is to make alterations that remove its errors."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "correct"
+    }
+   }
   },
   {
    "number": 7,
@@ -176,7 +338,30 @@
     "text": "Not an honest brunette?",
     "enumeration": "6"
    },
-   "solution": "UNFAIR"
+   "solution": "UNFAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not an honest",
+      "at": 0,
+      "meaning": "describes dealing that is unjust or crooked"
+     },
+     {
+      "text": "brunette",
+      "at": 14,
+      "meaning": "someone dark-haired, so the opposite of a blonde"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The surface is one person of doubtful character. A blonde is fair, so a brunette is the reverse of that.",
+     "definitionFit": "Dealing that is not honest is unjust, and a dark-haired woman is not blonde, or fair."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "brunette"
+    }
+   }
   },
   {
    "number": 8,
@@ -190,7 +375,41 @@
     "text": "Stone fish trap?",
     "enumeration": "6"
    },
-   "solution": "GARNET"
+   "solution": "GARNET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fish",
+       "at": 6,
+       "gives": "GAR",
+       "note": "a gar is a long, thin fish with a narrow snout"
+      },
+      {
+       "words": "trap",
+       "at": 11,
+       "gives": "NET",
+       "note": "a net is a trap for catching things"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is this a device of rocks for catching fish?",
+     "walkthrough": "The three words read as one object, but each does its own job: 'Stone' is a jewel.",
+     "definitionFit": "It is a deep red gem, so an example of a precious stone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stone"
+    }
+   }
   },
   {
    "number": 9,
@@ -204,7 +423,48 @@
     "text": "It's a denunciation of all the articles mother comes by.",
     "enumeration": "8"
    },
-   "solution": "ANATHEMA"
+   "solution": "ANATHEMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "denunciation",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "comes by",
+       "at": 47,
+       "note": "to come by is to arrive alongside, so one piece is set next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "all the articles",
+       "at": 23,
+       "gives": "ANATHE",
+       "note": "English grammar has three articles: an, a and the"
+      },
+      {
+       "words": "mother",
+       "at": 40,
+       "gives": "MA",
+       "note": "ma is a familiar word for mother"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone condemns every object that mother acquires.",
+     "walkthrough": "'articles' suggests belongings; they are grammatical articles, and all three are used. 'comes by' then sets MA beside them.",
+     "definitionFit": "A formal curse by the church, or any fierce condemnation, is a denunciation of its target."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "articles"
+    }
+   }
   },
   {
    "number": 10,
@@ -218,7 +478,45 @@
     "text": "Crazy dame an attendant of Bacchus gave an order to.",
     "enumeration": "6"
    },
-   "solution": "MAENAD"
+   "solution": "MAENAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "attendant of Bacchus",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Crazy",
+       "at": 0,
+       "note": "crazy means out of one's right mind, so letters are out of their right order"
+      },
+      {
+       "text": "gave an order to",
+       "at": 35,
+       "note": "giving an order to letters arranges them in a fresh sequence"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dame an",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A servant of the wine god barks a command at a madwoman.",
+     "walkthrough": "'Crazy' says the letters of 'dame an' are jumbled, and 'gave an order to' says they have been put into a new order.",
+     "definitionFit": "In Greek myth the frenzied women who followed the wine god were his attendants."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 11,
@@ -232,7 +530,48 @@
     "text": "The manner of hoodlums in passage?",
     "enumeration": "7"
    },
-   "solution": "GANGWAY"
+   "solution": "GANGWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "passage",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 11,
+       "note": "'X of Y' can be turned round as 'Y X', so the pieces stand in the other order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hoodlums",
+       "at": 14,
+       "gives": "GANG",
+       "note": "a group of hoodlums is a gang"
+      },
+      {
+       "words": "manner",
+       "at": 4,
+       "gives": "WAY",
+       "note": "a manner of doing something is a way of doing it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "How do thugs behave in an alley?",
+     "walkthrough": "'The manner of hoodlums' is turned round by 'of': the thugs come first, then their manner.",
+     "definitionFit": "It is a walkway between rows of seats or onto a ship, so a passage for people to move along."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "passage"
+    }
+   }
   },
   {
    "number": 12,
@@ -256,7 +595,28 @@
    "group": [
     "12-across",
     "26-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What amateur philatelists might be doing",
+      "at": 0,
+      "meaning": "hobbyists who collect postage swap their spares with each other"
+     },
+     {
+      "text": "merchandising gimmick",
+      "at": 48,
+      "meaning": "shops once gave out gummed tokens with purchases, to be saved up for gifts"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The shop tokens, such as Green Shield or S&H Green, were stuck in books and exchanged for goods.",
+     "definitionFit": "Collectors swap their duplicates with one another, and shops gave customers tokens of this name to win their loyalty."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -283,7 +643,32 @@
     "text": "Ratisbon stormers were.",
     "enumeration": "6"
    },
-   "solution": "FRENCH"
+   "solution": "FRENCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ratisbon stormers were",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ratisbon stormers were",
+       "at": 0,
+       "note": "asks the nationality of Napoleon's army, which took this Bavarian city in 1809"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Robert Browning's poem 'Incident of the French Camp' opens: 'You know, we French stormed Ratisbon'. The city is now called Regensburg.",
+     "definitionFit": "Napoleon's troops, who took the city in 1809, had that nationality, as Browning's poem says."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -297,7 +682,60 @@
     "text": "Everything comes to naught, by the way, for one who treats us rather differently.",
     "enumeration": "8"
    },
-   "solution": "ALLOPATH"
+   "solution": "ALLOPATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one who treats us rather differently",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "comes to",
+       "at": 11,
+       "note": "coming to something means arriving next to it, so the pieces join"
+      },
+      {
+       "text": "by",
+       "at": 28,
+       "note": "by means beside, so the next piece is placed alongside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Everything",
+       "at": 0,
+       "gives": "ALL",
+       "note": "everything is all there is"
+      },
+      {
+       "words": "naught",
+       "at": 20,
+       "gives": "O",
+       "note": "naught is zero, which looks like the letter O"
+      },
+      {
+       "words": "the way",
+       "at": 31,
+       "gives": "PATH",
+       "note": "a way to walk along is a path"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "All comes to nothing for a person who is inconsistent towards us.",
+     "walkthrough": "'by the way' is not an aside: 'by' sets PATH alongside, as 'comes to' joins ALL to O. 'Treats' is medical.",
+     "definitionFit": "Such a doctor gives remedies whose effects differ from the disease's, where a homeopath treats like with like."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "treats"
+    }
+   }
   },
   {
    "number": 16,
@@ -311,7 +749,41 @@
     "text": "Ended talk of the minister's position?",
     "enumeration": "9"
    },
-   "solution": "PASTORATE"
+   "solution": "PASTORATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the minister's position",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ended",
+       "at": 0,
+       "gives": "PAST",
+       "note": "something that has ended is past"
+      },
+      {
+       "words": "talk",
+       "at": 6,
+       "gives": "ORATE",
+       "note": "to orate is to talk at length or pompously"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Has the gossip about the minister's job stopped?",
+     "walkthrough": "'minister' suggests politics; this one is in a church.",
+     "definitionFit": "It is the office held by a pastor, who is a minister of the church."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "minister's"
+    }
+   }
   },
   {
    "number": 17,
@@ -325,7 +797,32 @@
     "text": "Superseded.",
     "enumeration": "8"
    },
-   "solution": "REPLACED"
+   "solution": "REPLACED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Superseded",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Superseded",
+       "at": 0,
+       "note": "a plain one-word meaning: something newer has been put in its position"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a single synonym with no wordplay.",
+     "definitionFit": "A thing that has been superseded has had something newer put where it was."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -339,7 +836,33 @@
     "text": "Press goofs?",
     "enumeration": "6"
    },
-   "solution": "ERRATA"
+   "solution": "ERRATA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Press goofs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Press goofs",
+       "at": 0,
+       "note": "the press is a printing press, and these are the slips it makes"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Press' is the printing press rather than journalists, and 'goofs' is a noun, American slang for mistakes.",
+     "definitionFit": "The Latin plural names mistakes in a printed work, often listed on a slip in the book."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Press"
+    }
+   }
   },
   {
    "number": 19,
@@ -353,7 +876,33 @@
     "text": "Edward Bulwer Lytton said this literature is always modern.",
     "enumeration": "7"
    },
-   "solution": "CLASSIC"
+   "solution": "CLASSIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Edward Bulwer Lytton said this literature is always modern",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Edward Bulwer Lytton said this literature is always modern",
+       "at": 0,
+       "note": "a quotation from the Victorian novelist with one word left out, the kind of old writing that never dates"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Bulwer-Lytton advised reading the newest works in science and the oldest in literature: 'The classic literature is always modern.'",
+     "definitionFit": "It is the missing word of the quotation, naming great old writing that stays fresh."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "modern"
+    }
+   }
   },
   {
    "number": 20,
@@ -367,7 +916,30 @@
     "text": "One who doesn't eat less slowly?",
     "enumeration": "6"
    },
-   "solution": "FASTER"
+   "solution": "FASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who doesn't eat",
+      "at": 0,
+      "meaning": "someone going without food, perhaps for religious reasons"
+     },
+     {
+      "text": "less slowly",
+      "at": 20,
+      "meaning": "at a greater speed"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The surface runs the two together, as though it were about a person's eating speed; split it after 'eat'.",
+     "definitionFit": "A person abstaining from food takes this name, and to go less slowly is to go at higher speed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "less"
+    }
+   }
   },
   {
    "number": 20,
@@ -381,7 +953,61 @@
     "text": "Promotes men in soft but uneasy surroundings.",
     "enumeration": "7"
    },
-   "solution": "FOMENTS"
+   "solution": "FOMENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Promotes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in places one piece inside another"
+      },
+      {
+       "text": "surroundings",
+       "at": 32,
+       "note": "surroundings are what lies on every side, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "but uneasy",
+         "at": 21,
+         "note": "uneasy means restless, so the letters will not stay in order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "soft",
+         "at": 16
+        }
+       ]
+      },
+      {
+       "words": "men",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boss gives men higher rank in a comfortable yet tense workplace.",
+     "walkthrough": "'uneasy' rearranges SOFT as FOTS, and 'in' with 'surroundings' places MEN inside it.",
+     "definitionFit": "To stir up or encourage trouble is to promote it, as with unrest or rebellion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Promotes"
+    }
+   }
   },
   {
    "number": 21,
@@ -395,7 +1021,41 @@
     "text": "Sprung out of jail, he still proved a leader.",
     "enumeration": "6"
    },
-   "solution": "ELIJAH"
+   "solution": "ELIJAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "still proved a leader",
+      "at": 23,
+      "note": "a description of a man's career, where the grid wants his name"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Sprung out of",
+       "at": 0,
+       "note": "sprung out of means let loose from, so letters break free of their places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "jail, he",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man who escaped from prison went on to lead others.",
+     "walkthrough": "'he' looks like the subject of the sentence but is needed with 'jail' for the anagram, which 'Sprung out of' signals.",
+     "definitionFit": "The Hebrew prophet led Israel's resistance to the worship of Baal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sprung"
+    }
+   }
   },
   {
    "number": 22,
@@ -409,7 +1069,33 @@
     "text": "Critical.",
     "enumeration": "7"
    },
-   "solution": "CRUCIAL"
+   "solution": "CRUCIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Critical",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Critical",
+       "at": 0,
+       "note": "a plain one-word meaning: of decisive importance"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a single synonym with no wordplay; 'critical' here is not about finding fault.",
+     "definitionFit": "Both words describe something of decisive importance, such as a vital vote."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Critical"
+    }
+   }
   },
   {
    "number": 23,
@@ -423,7 +1109,32 @@
     "text": "The shape of Hamlet's cloud.",
     "enumeration": "5"
    },
-   "solution": "CAMEL"
+   "solution": "CAMEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The shape of Hamlet's cloud",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The shape of Hamlet's cloud",
+       "at": 0,
+       "note": "the first of three animals the prince sees in the sky while teasing Polonius"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In Act 3 Hamlet asks Polonius: 'Do you see yonder cloud that's almost in shape of a camel?' A weasel and a whale follow.",
+     "definitionFit": "The prince tells Polonius that the cloud almost has the outline of this humped animal."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -437,7 +1148,68 @@
     "text": "Markets a very bad poem, set to an equally bad air.",
     "enumeration": "7"
    },
-   "solution": "EMPORIA"
+   "solution": "EMPORIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Markets",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "set to",
+       "at": 25,
+       "note": "one thing set to another is placed against it, so two pieces are joined"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "very bad",
+         "at": 10,
+         "note": "something very bad is in poor shape, so letters are spoiled into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "poem",
+         "at": 19
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "equally bad",
+         "at": 35,
+         "note": "equally bad means in the same poor shape, so a second mix-up is called for"
+        }
+       ],
+       "parts": [
+        {
+         "words": "air",
+         "at": 47
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sells a dreadful verse put to a dreadful tune.",
+     "walkthrough": "'Markets' looks like a verb but is a plural noun. 'very bad' turns POEM into EMPO, 'equally bad' turns AIR into RIA, and 'set to' joins them.",
+     "definitionFit": "The Latin plural of a word for a large store or trading centre, so places to buy and sell."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Markets"
+    }
+   }
   },
   {
    "number": 25,
@@ -455,7 +1227,36 @@
    "group": [
     "25-down",
     "13-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "they carried weapons",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SCAB BARDS",
+     "parts": [
+      {
+       "words": "Not the Laureates of the Union",
+       "at": 0,
+       "note": "the union is a trade union and laureates are poets, so these are poets who break strikes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some armed men were not the honoured poets of the nation.",
+     "walkthrough": "'Union' is a trade union, not the United States: a worker who defies it is a scab, and Laureates are bards.",
+     "definitionFit": "They are sheaths, which hold swords and daggers, so they carried weapons."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Union"
+    }
+   }
   },
   {
    "number": 26,
@@ -482,7 +1283,47 @@
     "text": "The Roman statesman who gained an ingot of mineral?",
     "enumeration": "8"
    },
-   "solution": "CINNABAR"
+   "solution": "CINNABAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mineral",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "who gained",
+       "at": 20,
+       "note": "gaining something means adding it on, so another piece follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Roman statesman",
+       "at": 4,
+       "gives": "CINNA",
+       "note": "Cinna was a Roman consul of the first century BC, an ally of Marius"
+      },
+      {
+       "words": "ingot",
+       "at": 34,
+       "gives": "BAR",
+       "note": "an ingot is a bar of metal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician of ancient Rome acquires a lump of ore.",
+     "walkthrough": "'who gained' adds BAR to the consul's name. 'of' only joins the wordplay to the definition.",
+     "definitionFit": "It is the bright red ore from which mercury is extracted, so an example of a mineral."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -496,7 +1337,36 @@
     "text": "Bomb, as the opponents of Mr. Keaton said they would?",
     "enumeration": "11"
    },
-   "solution": "BLOCKBUSTER"
+   "solution": "BLOCKBUSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bomb",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BLOCK BUSTER",
+     "parts": [
+      {
+       "words": "as the opponents of Mr. Keaton said they would",
+       "at": 6,
+       "note": "Mr. Keaton is the silent-film comedian; his rivals vow to obstruct him, calling him by his first name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Keaton's enemies threaten to blow something up.",
+     "walkthrough": "Buster Keaton was the silent-film star. His opponents' vow to stop him, verb and first name together, is run into one word.",
+     "definitionFit": "In the Second World War it was the name of a huge explosive able to flatten a whole row of buildings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bomb"
+    }
+   }
   }
  ]
 }
