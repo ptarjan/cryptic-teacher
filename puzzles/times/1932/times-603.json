@@ -15,8 +15,83 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "38 entries, 88 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
+  "printed": {
+   "1-down": "TUMBLEDOWN",
+   "3-down": "HILLOCK",
+   "4-down": "NIRVANA",
+   "5-down": "GRISTLE",
+   "6-down": "BIZARRE",
+   "7-down": "TOMBOLA",
+   "8-across": "TIMON",
+   "9-across": "MEDDLER",
+   "10-across": "INEZ",
+   "13-across": "ANTLER",
+   "14-down": "LARGO",
+   "15-across": "LAURELS",
+   "16-down": "ESCARPMENT",
+   "17-down": "SUBSIDENCE",
+   "24-across": "ETHIOPIANS",
+   "25-down": "TRIDENT",
+   "26-down": "ICEBERG",
+   "27-down": "PELISSE",
+   "28-across": "NODULAR",
+   "29-down": "LEEDS",
+   "30-across": "RELINE",
+   "31-across": "LOPED",
+   "32-across": "STOKE",
+   "33-across": "IDLE",
+   "34-across": "EASTERN"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "TOUCHANDGO",
+    "sure": 97,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "TEREU",
+    "sure": 98,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "DRINKWATER",
+    "sure": 98,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "WHEAL",
+    "sure": 98,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "HOSTELS",
+    "sure": 96,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "TURKISH",
+    "sure": 97,
+    "flag": false
+   },
+   "35-across": {
+    "answer": "FLOSS",
+    "sure": 96,
+    "flag": false
+   },
+   "36-across": {
+    "answer": "STAGBEETLE",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -28,6 +103,31 @@
    "length": 10,
    "clue": {
     "text": "The borrower's habit is critical (three words)."
+   },
+   "solution": "TOUCHANDGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The borrower's habit",
+      "at": 0,
+      "meaning": "tapping someone for a loan and then clearing off"
+     },
+     {
+      "text": "critical",
+      "at": 24,
+      "meaning": "finely balanced and risky, as a patient's condition may be"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone who keeps asking for loans has got into a serious way of life.",
+     "walkthrough": "To 'touch' someone is old slang for getting a loan out of them, and the borrower then leaves. '(three words)' only describes the shape of the answer.",
+     "definitionFit": "Slang for getting a loan out of somebody and leaving describes the borrower; the set phrase describes a precarious situation."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "habit"
+    }
    }
   },
   {
@@ -41,7 +141,36 @@
    "clue": {
     "text": "Fall in the direction indicated."
    },
-   "solution": "TUMBLEDOWN"
+   "solution": "TUMBLEDOWN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fall",
+       "at": 0,
+       "gives": "TUMBLE",
+       "note": "to tumble is to fall"
+      },
+      {
+       "words": "in the direction indicated",
+       "at": 5,
+       "gives": "DOWN",
+       "note": "this is a down clue, so the direction shown is down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told which way to drop.",
+     "walkthrough": "There is no definition: the indicated direction is that of the clue itself, listed among the downs. The result is a word for dilapidated."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "direction"
+    }
+   }
   },
   {
    "number": 2,
@@ -53,6 +182,33 @@
    "length": 10,
    "clue": {
     "text": "Ned, I've cued (anag.)."
+   },
+   "solution": "UNDECEIVED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 16,
+       "note": "short for anagram, so the letters are to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ned, I've cued",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition: 'anag.' just asks for the letters of NED I'VE CUED in another order, giving a word for freed from a false belief."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -66,7 +222,48 @@
    "clue": {
     "text": "Swelling caused by being unwell in the hock."
    },
-   "solution": "HILLOCK"
+   "solution": "HILLOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swelling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 32,
+       "note": "one piece is placed within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the hock",
+       "at": 35,
+       "gives": "HOCK",
+       "note": "taken as written, without its 'the'"
+      },
+      {
+       "words": "being unwell",
+       "at": 19,
+       "gives": "ILL",
+       "note": "someone who is unwell is ill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An animal's leg joint is puffed up because of disease.",
+     "walkthrough": "The surface is veterinary, about the joint in a horse's leg; the real swelling is in the landscape, and 'in' is a container instruction.",
+     "definitionFit": "A small mound is a place where the ground rises and swells."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Swelling"
+    }
+   }
   },
   {
    "number": 4,
@@ -79,7 +276,32 @@
    "clue": {
     "text": "State of bliss."
    },
-   "solution": "NIRVANA"
+   "solution": "NIRVANA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "State of bliss",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "State of bliss",
+       "at": 0,
+       "note": "the Buddhist goal, release from all desire and suffering"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition: the word comes from Buddhism.",
+     "definitionFit": "In Buddhism it is the final release from suffering, and so loosely any perfect happiness."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -92,7 +314,49 @@
    "clue": {
     "text": "One's grinders may have difficulty with something for grinding put before the French."
    },
-   "solution": "GRISTLE"
+   "solution": "GRISTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One's grinders may have difficulty with",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "put before",
+       "at": 63,
+       "note": "this fixes the order, one piece ahead of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "something for grinding",
+       "at": 40,
+       "gives": "GRIST",
+       "note": "grist is corn to be ground in a mill"
+      },
+      {
+       "words": "the French",
+       "at": 74,
+       "gives": "LE",
+       "note": "le is a French word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Milling machines struggle with a substance served up to people from France.",
+     "walkthrough": "'grinders' are teeth, the molars, not machines. The definition leaves out the thing it is difficult with, and 'put before' fixes the order.",
+     "definitionFit": "Tough cartilage in meat is hard for the molars to chew."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "grinders"
+    }
+   }
   },
   {
    "number": 6,
@@ -106,7 +370,32 @@
     "text": "Grotesque!",
     "enumeration": "7"
    },
-   "solution": "BIZARRE"
+   "solution": "BIZARRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grotesque!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Grotesque!",
+       "at": 0,
+       "note": "strange and outlandish in appearance or manner"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition with no wordplay.",
+     "definitionFit": "Both words describe something weirdly odd or fantastic."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -119,7 +408,53 @@
    "clue": {
     "text": "A lob goes up to Thomas."
    },
-   "solution": "TOMBOLA"
+   "solution": "TOMBOLA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 14,
+       "note": "one piece is joined on to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Thomas",
+       "at": 17,
+       "gives": "TOM",
+       "note": "Tom is short for Thomas"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "goes up",
+         "at": 6,
+         "note": "in a down clue, going up means the letters are read from the bottom"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A lob",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A high tennis shot sails over to a player called Thomas.",
+     "walkthrough": "There is no definition: 'goes up' turns A LOB into BOLA, and 'to' attaches it to the short form of Thomas. The result is a kind of lottery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 8,
@@ -132,7 +467,58 @@
    "clue": {
     "text": "An Athenian returns it to a Scotsman."
    },
-   "solution": "TIMON"
+   "solution": "TIMON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An Athenian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 23,
+       "note": "one piece is joined to the next, in the order given"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returns",
+         "at": 12,
+         "note": "something that returns comes back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it",
+         "at": 20
+        }
+       ]
+      },
+      {
+       "words": "a Scotsman",
+       "at": 26,
+       "gives": "MON",
+       "note": "'mon' is the Scots pronunciation of 'man'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Greek gives something back to its Scottish owner.",
+     "walkthrough": "'returns' turns IT into TI. The Athenian is the misanthrope of Shakespeare's play.",
+     "definitionFit": "Shakespeare's misanthrope, who gave away his fortune, is the famous citizen of Athens."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "returns"
+    }
+   }
   },
   {
    "number": 8,
@@ -144,6 +530,32 @@
    "length": 5,
    "clue": {
     "text": "Philomel's cry."
+   },
+   "solution": "TEREU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Philomel's cry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Philomel's cry",
+       "at": 0,
+       "note": "Philomel became a nightingale, and poets write her song as the name of the king who wronged her"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In Greek myth Philomela was raped by King Tereus and became a nightingale. Elizabethan poets, and T. S. Eliot in The Waste Land, wrote the bird's song as a form of that name.",
+     "definitionFit": "Poets write the nightingale's song this way, as if she were naming King Tereus."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -157,7 +569,44 @@
    "clue": {
     "text": "Busybody who sounds fruity."
    },
-   "solution": "MEDDLER"
+   "solution": "MEDDLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Busybody",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "MEDDLER",
+     "indicators": [
+      {
+       "text": "who sounds",
+       "at": 9,
+       "note": "what follows is taken by its noise, not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fruity",
+       "at": 20,
+       "gives": "MEDLAR",
+       "note": "a medlar is a small brown fruit eaten when overripe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nosy neighbour with a rich, plummy voice.",
+     "walkthrough": "'sounds fruity' suggests a rich voice, but 'sounds' asks for the name of a fruit that is heard the same.",
+     "definitionFit": "Both words name a person who interferes in other people's affairs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fruity"
+    }
+   }
   },
   {
    "number": 10,
@@ -170,7 +619,41 @@
    "clue": {
     "text": "I don't follow my nose in France."
    },
-   "solution": "INEZ"
+   "solution": "INEZ",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "don't follow",
+       "at": 2,
+       "note": "not following means going in front, so this fixes which piece leads"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I",
+       "at": 0
+      },
+      {
+       "words": "my nose in France",
+       "at": 15,
+       "gives": "NEZ",
+       "note": "nez is the French word for nose"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller in France refuses to trust instinct for directions.",
+     "walkthrough": "There is no definition: the clue only says that I does not come after the French nose, so it goes first, making a Spanish woman's name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "follow"
+    }
+   }
   },
   {
    "number": 11,
@@ -182,6 +665,40 @@
    "length": 5,
    "clue": {
     "text": "Manx cony."
+   },
+   "solution": "RABBI",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Manx",
+       "at": 0,
+       "note": "Manx cats, from the Isle of Man, have no tail, so a final letter is cut off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cony",
+       "at": 5,
+       "gives": "RABBIT",
+       "note": "cony is an old word for a rabbit"
+      },
+      {
+       "gives": "T",
+       "note": "the tail that is missing"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition. 'Manx' takes the tail, T, off the animal and leaves a Jewish religious teacher."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Manx"
+    }
    }
   },
   {
@@ -194,6 +711,42 @@
    "length": 5,
    "clue": {
     "text": "Shakespearian character who sounds like an exclamation at a Wordsworthian one."
+   },
+   "solution": "LUCIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shakespearian character",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "LUCIO",
+     "indicators": [
+      {
+       "text": "who sounds like",
+       "at": 24,
+       "note": "what follows is taken by ear, not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an exclamation at a Wordsworthian one",
+       "at": 40,
+       "gives": "LUCYO",
+       "note": "Wordsworth wrote a group of poems about Lucy; calling out to her gives 'Lucy! O!'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A figure in a play resembles a cry directed at a figure in a poem.",
+     "walkthrough": "'one' stands for 'character': the girl in Wordsworth's Lucy poems, called to with an 'O'.",
+     "definitionFit": "He is the witty, slandering gentleman in the play Measure for Measure."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -207,7 +760,33 @@
    "clue": {
     "text": "Rental (anag.)."
    },
-   "solution": "ANTLER"
+   "solution": "ANTLER",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 8,
+       "note": "short for anagram, so the letters are to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rental",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition: 'anag.' just asks for the letters of RENTAL in another order, giving part of a deer."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -221,7 +800,41 @@
     "text": "Dismiss a god with music.",
     "enumeration": "5"
    },
-   "solution": "LARGO"
+   "solution": "LARGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "music",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a god",
+       "at": 8,
+       "gives": "LAR",
+       "note": "a lar was a household god of ancient Rome"
+      },
+      {
+       "words": "Dismiss",
+       "at": 0,
+       "gives": "GO",
+       "note": "telling someone 'Go!' dismisses them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sends a deity away to the sound of a tune.",
+     "walkthrough": "The god comes first and the dismissal second, the opposite of the clue's order. Handel's Largo is the best-known example of this music.",
+     "definitionFit": "It is a slow, broad movement, as in the famous piece by Handel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dismiss"
+    }
+   }
   },
   {
    "number": 15,
@@ -234,7 +847,33 @@
    "clue": {
     "text": "Not to be rested on."
    },
-   "solution": "LAURELS"
+   "solution": "LAURELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not to be rested on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not to be rested on",
+       "at": 0,
+       "note": "think of the proverbial advice to people who have already won something, not of furniture"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue sounds like a warning about a fragile seat, but it is the advice against living off past success.",
+     "definitionFit": "The idiom warns winners against relying on past success, symbolised by the victor's wreath."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "rested"
+    }
+   }
   },
   {
    "number": 16,
@@ -247,7 +886,42 @@
    "clue": {
     "text": "Carmen's pet gets change in the bank."
    },
-   "solution": "ESCARPMENT"
+   "solution": "ESCARPMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bank",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "gets change",
+       "at": 13,
+       "note": "something that is changed becomes different, so the letters move around"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Carmen's pet",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An opera heroine's animal breaks a banknote at the cashier's counter.",
+     "walkthrough": "'gets change' looks like coins from a cashier, but it rearranges CARMEN'S PET. The bank is a slope of land.",
+     "definitionFit": "A steep slope of ground, as below a plateau or a fortress wall."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "bank"
+    }
+   }
   },
   {
    "number": 17,
@@ -260,7 +934,34 @@
    "clue": {
     "text": "The fall-in."
    },
-   "solution": "SUBSIDENCE"
+   "solution": "SUBSIDENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The fall-in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The fall-in",
+       "at": 0,
+       "note": "not soldiers lining up on parade, but ground giving way"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'fall-in' suggests soldiers forming ranks; here it is the earth that collapses.",
+     "definitionFit": "When land sinks, perhaps above old mines, the ground caves in."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fall-in"
+    }
+   }
   },
   {
    "number": 18,
@@ -272,6 +973,34 @@
    "length": 10,
    "clue": {
     "text": "Temperance writer?"
+   },
+   "solution": "DRINKWATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Temperance writer?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Temperance writer?",
+       "at": 0,
+       "note": "an author whose surname reads as an instruction to avoid alcohol"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "John Drinkwater was an English poet and playwright, author of Abraham Lincoln; his surname is just what the temperance movement, which opposed alcohol, would urge.",
+     "definitionFit": "The English poet and playwright John had a surname that sounds like advice from teetotallers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Temperance"
+    }
    }
   },
   {
@@ -284,6 +1013,32 @@
    "length": 5,
    "clue": {
     "text": "Tin mine."
+   },
+   "solution": "WHEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tin mine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tin mine",
+       "at": 0,
+       "note": "a Cornish word, found in the names of many old workings"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition using a Cornish dialect word; Cornwall, in the far south-west of England, was famous for tin.",
+     "definitionFit": "In Cornwall this dialect word is used for a pit from which metal is dug."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -296,6 +1051,44 @@
    "length": 4,
    "clue": {
     "text": "Biblical character — not blind, suggests the Cockney."
+   },
+   "solution": "ESAU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Biblical character",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ESAU",
+     "indicators": [
+      {
+       "text": "suggests the Cockney",
+       "at": 32,
+       "note": "a Cockney speaker, from London, drops aitches, so this is heard in that accent"
+      }
+     ],
+     "parts": [
+      {
+       "words": "not blind",
+       "at": 21,
+       "gives": "ESAW",
+       "note": "'he saw' says that the man was not blind; a Londoner would say ''e saw'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Londoner claims that someone in the Bible could see perfectly well.",
+     "walkthrough": "The sense of 'not blind' is 'he saw', which loses its H in the speech of a Cockney.",
+     "definitionFit": "He is the hairy elder twin in Genesis who sold his birthright to Jacob."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "blind"
+    }
    }
   },
   {
@@ -308,6 +1101,42 @@
    "length": 4,
    "clue": {
     "text": "Sharpen with a twisted muscle."
+   },
+   "solution": "WHET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sharpen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "twisted",
+       "at": 15,
+       "note": "something twisted is bent out of shape, so the letters change order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "muscle",
+       "at": 23,
+       "gives": "THEW",
+       "note": "thew is an old word for muscle, usually met in 'thews and sinews'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with an injured limb is trying to put an edge on a blade.",
+     "walkthrough": "'twisted' rearranges THEW, a word for muscle that the clue does not print, so you must think of it first.",
+     "definitionFit": "To put a keen edge on a blade, as on a stone, or to stimulate an appetite."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "twisted"
+    }
    }
   },
   {
@@ -320,6 +1149,34 @@
    "length": 7,
    "clue": {
     "text": "Temporary residences: usually dearer if shorter."
+   },
+   "solution": "HOSTELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Temporary residences: usually dearer if shorter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Temporary residences: usually dearer if shorter",
+       "at": 0,
+       "note": "it is the word that gets shorter: without one letter it names a more expensive kind of lodging"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'shorter' seems to be about the length of a stay, but it is the word that is cut: without its first S it becomes HOTELS, which cost more.",
+     "definitionFit": "Cheap lodgings for students and travellers; losing one letter turns the word into a costlier kind of accommodation."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shorter"
+    }
    }
   },
   {
@@ -332,6 +1189,34 @@
    "length": 7,
    "clue": {
     "text": "A delight not indigenous to England."
+   },
+   "solution": "TURKISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A delight not indigenous to England",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A delight not indigenous to England",
+       "at": 0,
+       "note": "'delight' is a sticky sweet dusted with sugar, and the nationality before it is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'delight' is not general pleasure but the jelly-like sweet, and the answer is the word in front of it.",
+     "definitionFit": "The foreign nationality that comes before 'delight' in the name of a sugary, jelly-like sweet."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "delight"
+    }
    }
   },
   {
@@ -345,7 +1230,34 @@
    "clue": {
     "text": "People unlikely to jump out of their skins."
    },
-   "solution": "ETHIOPIANS"
+   "solution": "ETHIOPIANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "People unlikely to jump out of their skins",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "People unlikely to jump out of their skins",
+       "at": 0,
+       "note": "a biblical question in Jeremiah asks whether these people can change their skin"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase for being startled is taken literally: Jeremiah 13:23 asks 'Can the Ethiopian change his skin, or the leopard his spots?'",
+     "definitionFit": "Jeremiah's proverb in the Bible uses them as the example of a nation that cannot change its colour."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "jump"
+    }
+   }
   },
   {
    "number": 25,
@@ -358,7 +1270,33 @@
    "clue": {
     "text": "Three points representative of sea power."
    },
-   "solution": "TRIDENT"
+   "solution": "TRIDENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Three points representative of sea power",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Three points representative of sea power",
+       "at": 0,
+       "note": "the points are the prongs of a weapon carried by Neptune and Britannia"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'points' might be compass points or a list of arguments, but they are sharp prongs.",
+     "definitionFit": "The three-pronged spear held by Neptune and Britannia is an emblem of ruling the waves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "points"
+    }
+   }
   },
   {
    "number": 26,
@@ -371,7 +1309,34 @@
    "clue": {
     "text": "This may pass the voyager coldly by."
    },
-   "solution": "ICEBERG"
+   "solution": "ICEBERG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This may pass the voyager coldly by",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This may pass the voyager coldly by",
+       "at": 0,
+       "note": "'coldly' suggests a snub, but the thing is literally cold and met at sea"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue sounds like a fellow passenger being unfriendly, but 'coldly' is a matter of temperature.",
+     "definitionFit": "A huge frozen mass floating in the ocean drifts past ships and chills the air."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "coldly"
+    }
+   }
   },
   {
    "number": 27,
@@ -384,7 +1349,41 @@
    "clue": {
     "text": "See slip? No, another garment."
    },
-   "solution": "PELISSE"
+   "solution": "PELISSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "garment",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "No, another",
+       "at": 10,
+       "note": "these letters as they stand are wrong, and a different version of them is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "See slip",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone glimpsing underwear is corrected: it is a different item of clothing.",
+     "walkthrough": "'slip' looks like the petticoat, but 'No, another' says to make a different article out of the letters of SEE SLIP.",
+     "definitionFit": "It is a lady's long cloak, often lined or trimmed with fur."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "slip"
+    }
+   }
   },
   {
    "number": 28,
@@ -397,7 +1396,33 @@
    "clue": {
     "text": "Knotty."
    },
-   "solution": "NUCULAR"
+   "solution": "NODULAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Knotty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Knotty",
+       "at": 0,
+       "note": "having small lumps or knobs, as a plant's root may"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition: think of physical lumps, not of a difficult problem.",
+     "definitionFit": "Both words describe something covered in small lumps or swellings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Knotty"
+    }
+   }
   },
   {
    "number": 29,
@@ -410,7 +1435,54 @@
    "clue": {
     "text": "Pence and shillings under shelter in Yorkshire."
    },
-   "solution": "LEEDS"
+   "solution": "LEEDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Yorkshire",
+      "at": 34,
+      "note": "the clue gives only the location; the answer is a place there"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "under",
+       "at": 20,
+       "note": "in a down entry, what is under comes lower, so later"
+      }
+     ],
+     "parts": [
+      {
+       "words": "shelter",
+       "at": 26,
+       "gives": "LEE",
+       "note": "the lee is the side sheltered from the wind"
+      },
+      {
+       "words": "Pence",
+       "at": 0,
+       "gives": "D",
+       "note": "D, from Latin denarius, stood for pence in old British money"
+      },
+      {
+       "words": "shillings",
+       "at": 10,
+       "gives": "S",
+       "note": "S stood for shillings in old British money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Small change is hidden beneath a hut somewhere in the north of England.",
+     "walkthrough": "The definition leaves out 'a city'. Before 1971 British prices were written with s for shillings and d for pence, and 'under' puts those letters below LEE.",
+     "definitionFit": "It is a large city in this county of northern England."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
@@ -423,7 +1495,33 @@
    "clue": {
     "text": "Furnish with new interior."
    },
-   "solution": "RELINE"
+   "solution": "RELINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Furnish with new interior",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Furnish with new interior",
+       "at": 0,
+       "note": "think of what a tailor does to the inside of an old coat"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Furnish' and 'interior' suggest decorating a house, but the job is a tailor's, done on a coat or curtains.",
+     "definitionFit": "A tailor who does this replaces the fabric inside a garment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Furnish"
+    }
+   }
   },
   {
    "number": 31,
@@ -436,7 +1534,34 @@
    "clue": {
     "text": "Little more than half developed."
    },
-   "solution": "LOPED"
+   "solution": "LOPED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Little more than half",
+       "at": 0,
+       "note": "only that share of the letters is wanted, as one unbroken run"
+      }
+     ],
+     "parts": [
+      {
+       "words": "developed",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has grown to just past the midpoint of its full size.",
+     "walkthrough": "There is no definition: 'Little more than half' takes five of the nine letters of 'developed', the last five, which spell a verb for running with long strides."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "developed"
+    }
+   }
   },
   {
    "number": 32,
@@ -449,7 +1574,34 @@
    "clue": {
     "text": "Re-fuel here."
    },
-   "solution": "STOKE"
+   "solution": "STOKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Re-fuel here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Re-fuel here",
+       "at": 0,
+       "note": "'here' hints at a place, an English town whose name is also a verb for feeding a fire"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'here' points to a town, Stoke in the English Midlands, whose name is also the verb for adding coal to a furnace.",
+     "definitionFit": "To put more coal on a furnace is also the name of an English pottery town."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "here"
+    }
+   }
   },
   {
    "number": 33,
@@ -462,7 +1614,33 @@
    "clue": {
     "text": "You may read these thoughts of this fellow."
    },
-   "solution": "IDLE"
+   "solution": "IDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You may read these thoughts of this fellow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You may read these thoughts of this fellow",
+       "at": 0,
+       "note": "a comic book title by Jerome K. Jerome uses one adjective for both the thoughts and the fellow"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue sounds like mind-reading, but the thoughts are a book: Jerome K. Jerome's Idle Thoughts of an Idle Fellow.",
+     "definitionFit": "Jerome K. Jerome's comic essays apply this adjective, meaning lazy, to both thoughts and fellow in their title."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "read"
+    }
+   }
   },
   {
    "number": 34,
@@ -475,7 +1653,33 @@
    "clue": {
     "text": "Ten ears (anag.)."
    },
-   "solution": "EASTERN"
+   "solution": "EASTERN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 10,
+       "note": "short for anagram, so the letters are to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ten ears",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition: 'anag.' just asks for the letters of TEN EARS in another order, giving a word for oriental."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 35,
@@ -487,6 +1691,34 @@
    "length": 5,
    "clue": {
     "text": "Site of a silk mill?"
+   },
+   "solution": "FLOSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Site of a silk mill?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Site of a silk mill?",
+       "at": 0,
+       "note": "a river with a mill on it in a George Eliot novel, whose name is also a kind of silk"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The mill is fictional: George Eliot's novel The Mill on the Floss. 'silk' comes in because floss is also rough or untwisted silk.",
+     "definitionFit": "George Eliot's novel puts a mill on this river, and the same word names untwisted silk thread."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mill"
+    }
    }
   },
   {
@@ -499,6 +1731,34 @@
    "length": 10,
    "clue": {
     "text": "One might expect to find 13 on this insect."
+   },
+   "solution": "STAGBEETLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One might expect to find 13 on this insect",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One might expect to find 13 on this insect",
+       "at": 0,
+       "note": "13 is the entry at 13 across; the creature's name includes an animal that grows one"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "13 is not a number but the answer to 13 across. The insect's large jaws look like the horns of a deer.",
+     "definitionFit": "This creature is named after a male deer, the animal on which branching horns grow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "13"
+    }
    }
   }
  ]
