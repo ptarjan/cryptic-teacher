@@ -15,8 +15,56 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "34 entries, 61 crossings, 0 conflicts",
+  "looked": {
+   "2-down": {
+    "answer": "SAVETIME",
+    "sure": 97,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "UNUSED",
+    "sure": 85,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "ATTILA",
+    "sure": 97,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "ADHERENT",
+    "sure": 97,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "CUE",
+    "sure": 96,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "THE",
+    "sure": 98,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "ONPOINTS",
+    "sure": 96,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "MINCER",
+    "sure": 88,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +77,47 @@
    "clue": {
     "text": "Gets beaten, the result of smoking in bed",
     "enumeration": "6"
+   },
+   "solution": "BASHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gets beaten",
+      "at": 0,
+      "note": "a passive phrase, 'gets struck', matched here by a past participle"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 35,
+       "note": "one piece is placed inside the other, as a thing sits in a container"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bed",
+       "at": 38
+      },
+      {
+       "words": "the result of smoking",
+       "at": 13,
+       "gives": "ASH",
+       "note": "ash is what a smoked cigarette leaves behind"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is thrashed for dropping cigarettes on the sheets.",
+     "walkthrough": "The phrase 'smoking in bed' wants to be read whole, but 'in' splits it: it says where the cigarette's leavings go.",
+     "definitionFit": "Someone who gets hit hard is struck with heavy blows, though the clue's present tense stretches to a participle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -42,6 +131,46 @@
    "clue": {
     "text": "Unseemly uproar: made by clan at gathering",
     "enumeration": "8"
+   },
+   "solution": "BLATANCY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unseemly uproar",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "made",
+       "at": 17,
+       "note": "what is wanted is made out of the letters that follow"
+      },
+      {
+       "text": "gathering",
+       "at": 33,
+       "note": "a gathering brings things together, so the letters are assembled into a new whole"
+      }
+     ],
+     "parts": [
+      {
+       "words": "by clan at",
+       "at": 22,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Highland family makes a disgraceful racket at its get-together.",
+     "walkthrough": "A 'gathering' of the clan is a Scottish family meeting, but 'made' and 'gathering' signal the anagram of BY CLAN AT. The definition uses an older sense: loud, vulgar noise.",
+     "definitionFit": "Blatant first meant noisy and clamorous, so the noun is offensive loudness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gathering"
+    }
    }
   },
   {
@@ -61,6 +190,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SAVETIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make minute economies?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Make minute economies?",
+       "at": 0,
+       "note": "read 'minute' as sixty seconds and not as tiny: what is being economised on?"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'minute' looks like the adjective meaning tiny, but it is the sixty-second kind: the thing not being wasted is minutes.",
+     "definitionFit": "Economising on minutes means finishing a job faster."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "minute"
+    }
    }
   },
   {
@@ -75,6 +232,42 @@
     "text": "Clue ten's wrong — means eatable",
     "enumeration": "8",
     "countFrom": "grid"
+   },
+   "solution": "ESCULENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "eatable",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wrong",
+       "at": 11,
+       "note": "something wrong is out of order, so the letters need putting in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Clue ten's",
+       "at": 0,
+       "gives": "CLUETENS",
+       "note": "taken as written, with the S kept"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A solver complains of a misprinted clue that should say something edible.",
+     "walkthrough": "'Clue ten' looks like a pointer to another clue, but it is just letters: 'wrong' signals the anagram of CLUE TENS.",
+     "definitionFit": "A formal word, from Latin, for fit to be consumed as food."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Clue"
+    }
    }
   },
   {
@@ -88,6 +281,48 @@
    "clue": {
     "text": "One of the French not in time to take part in a Hippy movement",
     "enumeration": "8"
+   },
+   "solution": "UNDULATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "take part in a Hippy movement",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "UN",
+       "note": "un is the French word for one; the clue's 'French' covers it as well"
+      },
+      {
+       "words": "of the French",
+       "at": 4,
+       "gives": "DU",
+       "note": "du is the French for 'of the'"
+      },
+      {
+       "words": "not in time",
+       "at": 18,
+       "gives": "LATE",
+       "note": "someone who is not in time is late"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A French person turns up too tardy to join the flower-power crowd.",
+     "walkthrough": "'Hippy' suggests 1960s flower children, but it means 'to do with the hips'.",
+     "definitionFit": "To move in a wave-like way, as swaying hips do when dancing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Hippy"
+    }
    }
   },
   {
@@ -107,6 +342,11 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NOSIDE",
+   "annotationWithheld": {
+    "why": "Held as \"Inventor comes up, showing eatable fly the Rugby 'match has ended\": the words 'eatable fly' are stray text run in from another column, and no scan crop is available to read the printed clue.",
+    "clue": "Inventor comes up, showing eatable fly the Rugby 'match has ended"
    }
   },
   {
@@ -120,6 +360,31 @@
    "clue": {
     "text": "Mint that's still wrapped?",
     "enumeration": "6"
+   },
+   "solution": "UNUSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mint",
+      "at": 0,
+      "meaning": "in perfect condition, like a newly issued stamp or coin"
+     },
+     {
+      "text": "that's still wrapped?",
+      "at": 5,
+      "meaning": "a thing not yet taken out of its packaging"
+     }
+    ],
+    "explanation": {
+     "surface": "A sweet has not yet come out of its paper.",
+     "walkthrough": "'Mint' looks like a peppermint sweet, but it means in pristine condition.",
+     "definitionFit": "Something in mint condition is brand new, and something still in its wrapper has not been put to work yet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Mint"
+    }
    }
   },
   {
@@ -133,6 +398,59 @@
    "clue": {
     "text": "Lowered like a sailor given the wrong date?",
     "enumeration": "6"
+   },
+   "solution": "ABATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lowered",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "given",
+       "at": 22,
+       "note": "one piece is handed the other, so they sit side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "like a sailor",
+       "at": 8,
+       "gives": "AB",
+       "note": "AB, able-bodied seaman, is how a sailor is rated"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wrong",
+         "at": 32,
+         "note": "something wrong is out of order, so the letters need putting in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "date",
+         "at": 38,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman is left humbled after being told the wrong day.",
+     "walkthrough": "'wrong date' looks like a mistaken appointment, but 'wrong' is the anagram signal. An AB is an able-bodied seaman, a rank in the British navy.",
+     "definitionFit": "Reduced in amount or force, as when a price or a storm comes down."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wrong"
+    }
    }
   },
   {
@@ -146,6 +464,59 @@
    "clue": {
     "text": "About a hundred new steel picks",
     "enumeration": "6"
+   },
+   "solution": "ELECTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "picks",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "About",
+       "at": 0,
+       "note": "about can mean around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 16,
+         "note": "a new version is wanted, so the letters go into a fresh order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "steel",
+         "at": 20,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "a hundred",
+       "at": 6,
+       "gives": "C",
+       "note": "C is the Roman numeral for 100"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A batch of roughly a hundred fresh metal digging tools.",
+     "walkthrough": "'picks' looks like tools, but it is a verb. 'About' puts ELETS (the anagram of STEEL, from 'new') around C.",
+     "definitionFit": "Chooses, as voters do with a candidate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "picks"
+    }
    }
   },
   {
@@ -159,6 +530,41 @@
    "clue": {
     "text": "Publicity wrong for counsel",
     "enumeration": "6"
+   },
+   "solution": "ADVICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "counsel",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Publicity",
+       "at": 0,
+       "gives": "AD",
+       "note": "an ad, short for advertisement, is publicity"
+      },
+      {
+       "words": "wrong",
+       "at": 10,
+       "gives": "VICE",
+       "note": "a vice is a moral wrong"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A barrister suffers from bad press.",
+     "walkthrough": "'counsel' looks like a barrister, but it is the guidance a barrister might give.",
+     "definitionFit": "Both are guidance or recommendations offered to someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "counsel"
+    }
    }
   },
   {
@@ -172,6 +578,48 @@
    "clue": {
     "text": "Company, salute! This is one way to do it",
     "enumeration": "8"
+   },
+   "solution": "OSCULATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Company, salute! This is one way to do it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "This is one way to do it",
+       "at": 17,
+       "note": "one way of doing something suggests one possible arrangement of the material"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Company",
+       "at": 0,
+       "gives": "CO"
+      },
+      {
+       "words": "salute",
+       "at": 9,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A sergeant orders the soldiers to salute and shows them how.",
+     "walkthrough": "'This is one way to do it' offers one arrangement of CO and SALUTE. The whole clue also defines the answer, since a salute can be a kiss as well as a hand to the cap.",
+     "definitionFit": "Kissing is one way to greet people, and 'salute' has an old sense of greeting with a kiss."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "salute"
+    }
    }
   },
   {
@@ -185,6 +633,34 @@
    "clue": {
     "text": "He savagely attacked Roman civilisation",
     "enumeration": "6"
+   },
+   "solution": "ATTILA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He savagely attacked Roman civilisation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He savagely attacked Roman civilisation",
+       "at": 0,
+       "note": "a near-literal description of a fifth-century invader, leader of a people from the east"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Perhaps a fierce critic of ancient Rome is at work.",
+     "walkthrough": "'attacked' could be what a harsh historian does, or the clue could want VANDAL; here it is one named king of the Huns.",
+     "definitionFit": "The king of the Huns ravaged the Roman Empire in the fifth century."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "attacked"
+    }
    }
   },
   {
@@ -198,6 +674,31 @@
    "clue": {
     "text": "Supporter likely to maintain contact",
     "enumeration": "8"
+   },
+   "solution": "ADHERENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Supporter",
+      "at": 0,
+      "meaning": "a follower of a party or a cause"
+     },
+     {
+      "text": "likely to maintain contact",
+      "at": 10,
+      "meaning": "sticking fast to a surface, as glue does"
+     }
+    ],
+    "explanation": {
+     "surface": "A fan will probably stay in touch.",
+     "walkthrough": "'contact' suggests letters and phone calls, but the second definition means physically sticking.",
+     "definitionFit": "As a noun it is a follower of a cause; as an adjective it means sticking, so staying in touch with a surface."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "contact"
+    }
    }
   },
   {
@@ -211,6 +712,52 @@
    "clue": {
     "text": "Transport moving about America",
     "enumeration": "7"
+   },
+   "solution": "AUTOBUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Transport",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "moving",
+         "at": 10,
+         "note": "things that are moving change places, so the letters shift around"
+        }
+       ],
+       "parts": [
+        {
+         "words": "about",
+         "at": 17,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "America",
+       "at": 23,
+       "gives": "US",
+       "note": "US is the abbreviation for the United States"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Vehicles travel around the United States.",
+     "walkthrough": "'about' usually means 'around' or signals a container, but here 'moving' treats it as plain letters to rearrange.",
+     "definitionFit": "An old-fashioned word for a motor coach carrying passengers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -224,6 +771,35 @@
    "clue": {
     "text": "One may take a rest with this shooting stick",
     "enumeration": "3"
+   },
+   "solution": "CUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One may take a rest with this shooting stick",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One may take a rest with this shooting stick",
+       "at": 0,
+       "note": "the shooting is done on a snooker or billiards table, where a rest is a support for a long shot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A countryman at a shoot sits down on his folding stick-seat.",
+     "walkthrough": "A shooting stick is a walking stick that opens into a seat. Here the stick plays shots at snooker, where a 'rest' is the support used for a distant ball.",
+     "definitionFit": "A snooker player shoots with this stick, sometimes propping it on the support called a rest."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rest"
+    }
    }
   },
   {
@@ -237,6 +813,47 @@
    "clue": {
     "text": "Join me in the money",
     "enumeration": "6"
+   },
+   "solution": "CEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Join",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "one piece is placed inside the other, as a thing sits in a container"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the money",
+       "at": 11,
+       "gives": "CENT",
+       "note": "a cent is a small coin"
+      },
+      {
+       "words": "me",
+       "at": 5,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An invitation to come and get rich together.",
+     "walkthrough": "'in the money' is an idiom for being rich, which hides 'in' as the container signal; 'Join' is gluing, not signing up.",
+     "definitionFit": "As a verb, to stick or bond things firmly together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -250,6 +867,31 @@
    "clue": {
     "text": "Article used for tea by the French",
     "enumeration": "3"
+   },
+   "solution": "THE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Article",
+      "at": 0,
+      "meaning": "a grammatical article, such as 'a' or 'an'"
+     },
+     {
+      "text": "used for tea by the French",
+      "at": 8,
+      "meaning": "a French person's word for tea, apart from its accent"
+     }
+    ],
+    "explanation": {
+     "surface": "Some utensil found on a Parisian tea table.",
+     "walkthrough": "'Article' looks like an object, but it is a grammatical one; 'used for tea' means used as a word meaning tea.",
+     "definitionFit": "It is English grammar's definite article, and with an accent it is French for tea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Article"
+    }
    }
   },
   {
@@ -263,6 +905,40 @@
    "clue": {
     "text": "In trouble do be guided by someone else",
     "enumeration": "3"
+   },
+   "solution": "LED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "guided by someone else",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "what we want lies within the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "trouble do be",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice for hard times: let another person show you the way.",
+     "walkthrough": "'In trouble' looks like a difficult situation, but 'In' says to look inside the letters of 'trouble do be'.",
+     "definitionFit": "Someone following a leader is shown the way by that person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "In"
+    }
    }
   },
   {
@@ -276,6 +952,42 @@
    "clue": {
     "text": "Proposition from me to her",
     "enumeration": "7"
+   },
+   "solution": "THEOREM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Proposition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 12,
+       "note": "what we want is made from these letters, so they are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "me to her",
+       "at": 17,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes a romantic advance to a woman.",
+     "walkthrough": "'Proposition' suggests a chat-up, but it is a mathematical one; 'from' is the anagram signal for ME TO HER.",
+     "definitionFit": "In mathematics, a statement to be proved by reasoning."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Proposition"
+    }
    }
   },
   {
@@ -289,6 +1001,41 @@
    "clue": {
     "text": "Stone Lea might replace",
     "enumeration": "8"
+   },
+   "solution": "MEGALITH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "replace",
+       "at": 16,
+       "note": "to re-place things is to put them in different positions, so the letters move"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lea might",
+       "at": 6,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A meadow could take the place of a rock.",
+     "walkthrough": "'replace' looks like 'substitute for', but read as 're-place' it signals the anagram of LEA MIGHT.",
+     "definitionFit": "A huge prehistoric monument block, like those at Stonehenge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "replace"
+    }
    }
   },
   {
@@ -302,6 +1049,43 @@
    "clue": {
     "text": "Only light refreshments in court",
     "enumeration": "8"
+   },
+   "solution": "JUSTICES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in court",
+      "at": 24,
+      "note": "a place phrase standing for people found there"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Only",
+       "at": 0,
+       "gives": "JUST",
+       "note": "just can mean only, as in 'just a minute'"
+      },
+      {
+       "words": "light refreshments",
+       "at": 5,
+       "gives": "ICES",
+       "note": "ices, as ice creams are called in Britain, are a light refreshment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The courthouse café serves nothing but snacks.",
+     "walkthrough": "The clue reads as one sentence about catering, but 'in court' alone is the definition, saying where these people sit.",
+     "definitionFit": "Judges and magistrates are the people who sit there to hear cases."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Only"
+    }
    }
   },
   {
@@ -315,6 +1099,48 @@
    "clue": {
     "text": "Listens to a note again for practice?",
     "enumeration": "8"
+   },
+   "solution": "REHEARSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "practice",
+      "at": 28,
+      "note": "spelt as a noun here, though a verb is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "again",
+       "at": 18,
+       "gives": "RE",
+       "note": "re- is the prefix meaning again"
+      },
+      {
+       "words": "Listens to",
+       "at": 0,
+       "gives": "HEARS",
+       "note": "someone who listens to a thing hears it"
+      },
+      {
+       "words": "a note",
+       "at": 11,
+       "gives": "E",
+       "note": "E is one of the notes of the musical scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A music student plays the same sound over and over to improve.",
+     "walkthrough": "'again' seems to belong with the listening, but it gives RE at the front of the answer.",
+     "definitionFit": "To run through a performance beforehand, as actors and musicians do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
    }
   },
   {
@@ -328,6 +1154,41 @@
    "clue": {
     "text": "Strip of Dundee origin",
     "enumeration": "6"
+   },
+   "solution": "DENUDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strip",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "origin",
+       "at": 16,
+       "note": "an origin is what something is made out of, so these letters are the raw material to rework"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dundee",
+       "at": 9,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A football kit, or a comic's cartoon, that comes from a Scottish city.",
+     "walkthrough": "'Strip' looks like a noun, a football kit or a comic strip from the Scottish city of Dundee, but it is a verb. 'origin' signals the anagram of DUNDEE.",
+     "definitionFit": "To lay bare, taking off clothes or covering."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Strip"
+    }
    }
   },
   {
@@ -341,6 +1202,58 @@
    "clue": {
     "text": "Start talking of payment for suckers",
     "enumeration": "6"
+   },
+   "solution": "TOFFEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "suckers",
+      "at": 29,
+      "note": "things to suck; the plural is matched by a word that can cover many pieces"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Start",
+         "at": 0,
+         "note": "the start of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "talking",
+         "at": 6
+        }
+       ]
+      },
+      {
+       "words": "of",
+       "at": 14,
+       "note": "taken as written"
+      },
+      {
+       "words": "payment",
+       "at": 17,
+       "gives": "FEE",
+       "note": "a fee is a payment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone raises the subject of money owed to gullible people.",
+     "walkthrough": "'suckers' looks like gullible people, but they are sweets. 'Start talking' is an instruction to take the T of 'talking'.",
+     "definitionFit": "Sticky sweets are sucked; the word serves as a mass noun for many of them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "suckers"
+    }
    }
   },
   {
@@ -354,6 +1267,36 @@
    "clue": {
     "text": "Directed higher — to where you'll find the walking patients?",
     "enumeration": "6"
+   },
+   "solution": "UPWARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Directed higher",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "UP WARD",
+     "parts": [
+      {
+       "words": "where you'll find the walking patients?",
+       "at": 21,
+       "note": "patients who can walk are out of bed, and a hospital room full of them might be named for that"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hospital visitor is sent to another floor to see the patients who can walk.",
+     "walkthrough": "'Directed higher' sounds like being sent upstairs. Patients on their feet are 'up', so their hospital room earns an invented name.",
+     "definitionFit": "Pointing or moving towards a greater height, as an upturned glance is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Directed"
+    }
    }
   },
   {
@@ -367,6 +1310,54 @@
    "clue": {
     "text": "Old court official — namely one standing before the queen",
     "enumeration": "6"
+   },
+   "solution": "VIZIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old court official",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "standing before",
+       "at": 32,
+       "note": "standing before means coming earlier, so this piece comes last"
+      }
+     ],
+     "parts": [
+      {
+       "words": "namely",
+       "at": 21,
+       "gives": "VIZ",
+       "note": "viz., short for Latin videlicet, means namely"
+      },
+      {
+       "words": "one",
+       "at": 28,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "the queen",
+       "at": 48,
+       "gives": "ER",
+       "note": "ER is Elizabeth Regina, the queen when this clue was printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A courtier from history waits in the presence of his monarch.",
+     "walkthrough": "'one standing before the queen' looks like a courtier in attendance, but 'standing before' only sets the order: I ahead of ER (Elizabeth Regina).",
+     "definitionFit": "A chief minister at the court of a Muslim ruler, such as an Ottoman sultan."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "standing"
+    }
    }
   },
   {
@@ -380,6 +1371,41 @@
    "clue": {
     "text": "Prosecute for wrong use",
     "enumeration": "3"
+   },
+   "solution": "SUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prosecute",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wrong",
+       "at": 14,
+       "note": "something wrong is out of order, so the letters need putting in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "use",
+       "at": 20,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is taken to court for misusing something.",
+     "walkthrough": "'wrong' looks like it describes the misuse; it signals the anagram of USE.",
+     "definitionFit": "To take someone to court, though strictly this one is a civil action."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wrong"
+    }
    }
   },
   {
@@ -393,6 +1419,53 @@
    "clue": {
     "text": "Good man with dour disposition in Gloucestershire",
     "enumeration": "6"
+   },
+   "solution": "STROUD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Gloucestershire",
+      "at": 31,
+      "note": "a place phrase standing for a town found there"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Good man",
+       "at": 0,
+       "gives": "ST",
+       "note": "a saint, abbreviated St, is a good man"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disposition",
+         "at": 19,
+         "note": "disposition can mean arrangement, so the letters are set out in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dour",
+         "at": 14,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A virtuous but gloomy fellow lives in the west of England.",
+     "walkthrough": "'disposition' looks like temperament, but it means arrangement, making ROUD from DOUR. Gloucestershire is a county in the west of England.",
+     "definitionFit": "It is a market town in that English county, once famous for cloth mills."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disposition"
+    }
    }
   },
   {
@@ -412,6 +1485,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ONPOINTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How to win a ballet competition?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How to win a ballet competition?",
+       "at": 0,
+       "note": "think of how a close boxing match is decided, and how a ballerina stands on her toes"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A boxer with no knockout wins by the judges' score; a ballerina dances on the tips of her toes, which is called nearly the same thing.",
+     "definitionFit": "A contest can be won by the judges' score, and ballerinas dance on the tips of their toes, or 'points'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "How"
+    }
    }
   },
   {
@@ -425,6 +1526,48 @@
    "clue": {
     "text": "Keep a pupil in class",
     "enumeration": "6"
+   },
+   "solution": "CASTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Keep",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "one piece is placed inside the other, as a thing sits in a container"
+      }
+     ],
+     "parts": [
+      {
+       "words": "class",
+       "at": 16,
+       "gives": "CASTE",
+       "note": "a caste is a hereditary social class"
+      },
+      {
+       "words": "a pupil",
+       "at": 5,
+       "gives": "L",
+       "note": "L is for learner, as on a learner driver's L-plate in Britain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A teacher puts a child in detention.",
+     "walkthrough": "'Keep' looks like a verb, but it is a noun: a fortress. 'in' puts L, the British sign for a learner driver, inside CASTE.",
+     "definitionFit": "A keep is the strongest tower of a fortress, and the word can stand for the whole."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Keep"
+    }
    }
   },
   {
@@ -444,6 +1587,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FLATIRON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pressing need",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "home",
+       "at": 18,
+       "gives": "FLAT",
+       "note": "a flat, the British word for an apartment, is a home"
+      },
+      {
+       "words": "club",
+       "at": 23,
+       "gives": "IRON",
+       "note": "an iron is a type of golf club"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The local team urgently requires something.",
+     "walkthrough": "'Pressing need' sounds like urgency, but the pressing is done to clothes. A flat is a British apartment.",
+     "definitionFit": "Anyone pressing clothes needs one of these heavy heated laundry tools."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Pressing"
+    }
    }
   },
   {
@@ -457,6 +1636,35 @@
    "clue": {
     "text": "It cuts things rather fine",
     "enumeration": "6"
+   },
+   "solution": "MINCER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It cuts things rather fine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It cuts things rather fine",
+       "at": 0,
+       "note": "to cut it fine is to leave little time, but here the cutting is real and the pieces come out small"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something leaves hardly any time to spare.",
+     "walkthrough": "'Cutting it fine' normally means nearly being late; taken literally, it is a kitchen machine's work on meat.",
+     "definitionFit": "A kitchen machine that chops meat into very small pieces."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fine"
+    }
    }
   },
   {
@@ -476,6 +1684,52 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ELDORADO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the city of gold",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "New",
+         "at": 0,
+         "note": "a new version is wanted, so the letters go into a fresh order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "road led",
+         "at": 11,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "circle",
+       "at": 4,
+       "gives": "O",
+       "note": "the letter O is a circle in shape"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A freshly built ring road took travellers to a city of riches.",
+     "walkthrough": "'New circle road' sounds like a ring road, but 'New' signals the anagram of ROAD LED and the circle is only a round letter.",
+     "definitionFit": "The legendary South American place of riches sought by Spanish explorers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "New"
+    }
    }
   },
   {
@@ -489,6 +1743,44 @@
    "clue": {
     "text": "Pursued, we hear, remained Virtuous",
     "enumeration": "6"
+   },
+   "solution": "CHASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "remained Virtuous",
+      "at": 18,
+      "note": "'remained' only says the state lasted; the adjective 'Virtuous' carries the meaning"
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CHASTE",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 9,
+       "note": "what we hear is a matter of sound, so a word is taken by ear and not as spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pursued",
+       "at": 0,
+       "gives": "CHASED",
+       "note": "someone pursued is chased"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person who had admirers running after them kept their honour, according to gossip.",
+     "walkthrough": "'we hear' looks like gossip, but it says CHASED sounds like the answer. 'remained' is there for the story.",
+     "definitionFit": "Sexually pure, as the virtuous are; 'remained' merely adds that the purity lasted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hear"
+    }
    }
   }
  ]
