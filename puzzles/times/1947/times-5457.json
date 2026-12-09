@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 23 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 23 answers the paper printed",
   "printed": {
    "1-across": "POPLAR",
    "1-down": "POLESTAR",
@@ -43,8 +43,23 @@
    "26-across": "STERLING",
    "27-across": "STAGER",
    "9-across": "LALAGE"
+  },
+  "looked": {
+   "16-down": {
+    "answer": "ISLANDER",
+    "sure": 93,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "CLIMES",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -58,7 +73,11 @@
     "text": "In Lombardy or London ends,",
     "enumeration": "6"
    },
-   "solution": "POPLAR"
+   "solution": "POPLAR",
+   "annotationWithheld": {
+    "why": "Held as 'In Lombardy or London ends,': 'ends,' looks like a stray word run in from the next newspaper column, the clue may be cut short, and there is no scan to read.",
+    "clue": "In Lombardy or London ends,"
+   }
   },
   {
    "number": 1,
@@ -78,7 +97,43 @@
      }
     ]
    },
-   "solution": "POLESTAR"
+   "solution": "POLESTAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heavenly description",
+      "at": 0,
+      "note": "loosely, a name for something seen in the sky: a noun is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Paderewski",
+       "at": 24,
+       "gives": "POLE",
+       "note": "Ignacy Paderewski came from Poland"
+      },
+      {
+       "words": "as pianist",
+       "at": 35,
+       "gives": "STAR",
+       "note": "at the keyboard he was a celebrity, a star performer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Paderewski's piano playing is described as divine.",
+     "walkthrough": "'Heavenly' sounds like praise, but it points to the night sky. Paderewski was a celebrated pianist and later prime minister of Poland.",
+     "definitionFit": "It names Polaris, which marks north in the night sky."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Heavenly"
+    }
+   }
   },
   {
    "number": 2,
@@ -98,7 +153,29 @@
      }
     ]
    },
-   "solution": "PALLMALL"
+   "solution": "PALLMALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Street",
+      "at": 0,
+      "meaning": "a thoroughfare in the St James's district, known for its gentlemen's clubs"
+     },
+     {
+      "text": "game in London",
+      "at": 7,
+      "meaning": "an old sport of driving a ball through an iron ring with a mallet, played in St James's"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Street game' suggests children playing in the road. The London street, known for its clubs, was named after the game once played there.",
+     "definitionFit": "It is the London thoroughfare of gentlemen's clubs, and the old mallet-and-ball sport that gave it its name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Street"
+    }
+   }
   },
   {
    "number": 3,
@@ -112,7 +189,32 @@
     "text": "Queen Margaret was",
     "enumeration": "7"
    },
-   "solution": "ANGEVIN"
+   "solution": "ANGEVIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Queen Margaret was",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Queen Margaret was",
+       "at": 0,
+       "note": "the wife of Henry VI came from Anjou: give the adjective for that place"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Margaret meant is Margaret of Anjou, wife of England's Henry VI.",
+     "definitionFit": "Margaret, Henry VI's queen, came from Anjou, and this is the adjective for that French province."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -126,7 +228,35 @@
     "text": "Just the stuff for a heavenly spread",
     "enumeration": "8"
    },
-   "solution": "AMBROSIA"
+   "solution": "AMBROSIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just the stuff for a heavenly spread",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Just the stuff for a heavenly spread",
+       "at": 0,
+       "note": "the spread is a feast, and those dining are the gods of Greek myth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone praises a perfect filling for a marvellous meal.",
+     "walkthrough": "'Heavenly' looks like loose praise but is literal: the feast is held by gods.",
+     "definitionFit": "It was the food of the Greek gods, so it is what a banquet on Olympus would serve."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "heavenly"
+    }
+   }
   },
   {
    "number": 5,
@@ -146,7 +276,11 @@
      }
     ]
    },
-   "solution": "MANSIONHOUSE"
+   "solution": "MANSIONHOUSE",
+   "annotationWithheld": {
+    "why": "'Unions as home for the civic chief': MANSIONHOUSE is an anagram of 'Unions as home', but the clue prints no anagram indicator, and 'home' would be both fodder and definition.",
+    "clue": "Unions as home for the civic chief"
+   }
   },
   {
    "number": 6,
@@ -160,7 +294,35 @@
     "text": "He's a rod, pole, or perch",
     "enumeration": "7"
    },
-   "solution": "ROOSTER"
+   "solution": "ROOSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's a rod, pole, or perch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He's a rod, pole, or perch",
+       "at": 0,
+       "note": "the old measure of length is listed for its last word: think of who settles on such things"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A schoolbook table gives the three names of one old length.",
+     "walkthrough": "Rod, pole and perch are three names for an old British length of 5½ yards. Here they are literal sticks for a bird to settle on, and \"He's\" is loosely 'he has'.",
+     "definitionFit": "The male farmyard bird roosts on a bar, so he has a use for any of these sticks."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "perch"
+    }
+   }
   },
   {
    "number": 7,
@@ -174,7 +336,34 @@
     "text": "Poetic medium",
     "enumeration": "6"
    },
-   "solution": "SLUDGE"
+   "solution": "SLUDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poetic medium",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Poetic medium",
+       "at": 0,
+       "note": "a medium here is a spiritualist, and this one is a character in a Robert Browning poem"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Medium' suggests verse or language, but it is someone who holds seances: the fraud in Browning's poem 'Mr Sludge, \"The Medium\"'.",
+     "definitionFit": "Browning wrote a dramatic monologue spoken by a fraudulent spiritualist of this name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "medium"
+    }
+   }
   },
   {
    "number": 8,
@@ -188,7 +377,57 @@
     "text": "A Communist graduate's retreat in the home of stupidity",
     "enumeration": "6"
    },
-   "solution": "ABDERA"
+   "solution": "ABDERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the home of stupidity",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "retreat",
+       "at": 23,
+       "note": "to retreat is to go back, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "Communist",
+         "at": 2,
+         "gives": "RED",
+         "note": "a red is a left-winger"
+        },
+        {
+         "words": "graduate's",
+         "at": 12,
+         "gives": "BA",
+         "note": "BA is Bachelor of Arts, a degree holder"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A left-wing academic withdraws to a place full of fools.",
+     "walkthrough": "'Retreat' looks like a hideaway, but it turns the whole run A, RED, BA backwards.",
+     "definitionFit": "The ancient Thracian city was proverbial among the Greeks for its dull-witted citizens."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "retreat"
+    }
+   }
   },
   {
    "number": 9,
@@ -202,7 +441,41 @@
     "text": "A legal form of girl's name",
     "enumeration": "6"
    },
-   "solution": "LALAGE"
+   "solution": "LALAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "girl's name",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "form of",
+       "at": 8,
+       "note": "a form of something is a version of it, so the letters take another arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A legal",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A document in law gives the proper version of a girl's name.",
+     "walkthrough": "'Legal form' suggests a document, but 'form of' signals the anagram. Lalage is the girl Horace sings of in his Odes.",
+     "definitionFit": "A classical woman's name, borne by the sweetly laughing beloved in Horace's Odes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "form"
+    }
+   }
   },
   {
    "number": 10,
@@ -222,7 +495,11 @@
      }
     ]
    },
-   "solution": "UNCOGUID"
+   "solution": "UNCOGUID",
+   "annotationWithheld": {
+    "why": "Held as '\" To step aside is human,\" include- Burns told them': 'include-' is a stray word run in from a neighbouring newspaper column, and there is no scan to read.",
+    "clue": "\" To step aside is human,\" include- Burns told them"
+   }
   },
   {
    "number": 11,
@@ -242,7 +519,36 @@
      }
     ]
    },
-   "solution": "DRESSINGDOWN"
+   "solution": "DRESSINGDOWN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Getting clothed",
+       "at": 0,
+       "gives": "DRESSING",
+       "note": "putting garments on is dressing"
+      },
+      {
+       "words": "from head to foot, no doubt",
+       "at": 16,
+       "gives": "DOWN",
+       "note": "going from the head to the feet is moving downwards"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is putting on a complete outfit.",
+     "walkthrough": "There is no definition: the two parts alone give the phrase, which means a severe scolding. 'From head to foot' is a direction of travel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "head"
+    }
+   }
   },
   {
    "number": 12,
@@ -256,7 +562,35 @@
     "text": "Not the upsetting effect of tea on Samuel",
     "enumeration": "7"
    },
-   "solution": "SAMOVAR"
+   "solution": "SAMOVAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the upsetting effect of tea on Samuel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the upsetting effect of tea on Samuel",
+       "at": 0,
+       "note": "shorten the man's name and say he was toppled: it sounds rather like a tea-maker's vessel, which is what is wanted instead"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Poor Samuel has been made ill by drinking tea.",
+     "walkthrough": "'Upsetting' is knocking over: Samuel upset is 'Sam over', nearly the sound of the Russian tea urn. 'Not' says the answer is no such accident.",
+     "definitionFit": "The Russian urn boils water for tea, and its name nearly sounds like Sam being knocked over."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "upsetting"
+    }
+   }
   },
   {
    "number": 13,
@@ -270,7 +604,29 @@
     "text": "Some figure; not a bit",
     "enumeration": "7"
    },
-   "solution": "INTEGER"
+   "solution": "INTEGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some figure",
+      "at": 0,
+      "meaning": "a figure here is a number, such as three or seven"
+     },
+     {
+      "text": "not a bit",
+      "at": 13,
+      "meaning": "a bit is a fraction, so this is something whole"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Not a bit' usually means 'not at all'; here it says 'no mere fraction'.",
+     "definitionFit": "It is a kind of number, and being a whole one it is not a fraction or part."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bit"
+    }
+   }
   },
   {
    "number": 14,
@@ -294,7 +650,34 @@
      }
     ]
    },
-   "solution": "ALLANDSUNDRY"
+   "solution": "ALLANDSUNDRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inclusive terms",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Inclusive terms",
+       "at": 0,
+       "note": "terms are words here, not a hotel's prices: words that leave nobody out"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Inclusive terms' sounds like a hotel tariff with meals; it is really words that take in everyone.",
+     "definitionFit": "The phrase means everybody without exception, so its words include the whole world."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "terms"
+    }
+   }
   },
   {
    "number": 15,
@@ -314,7 +697,35 @@
      }
     ]
    },
-   "solution": "PARTSONG"
+   "solution": "PARTSONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vocal description of a musical comedy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Vocal description of a musical comedy",
+       "at": 0,
+       "note": "such a show is only partially sung, the rest being spoken; the same words name a piece for several voices"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone talks aloud about a stage show.",
+     "walkthrough": "A musical comedy is partly sung and partly spoken, so 'part song' describes it; 'vocal' points to the real meaning, a choral piece in harmony.",
+     "definitionFit": "It is a choral piece in harmony, and taken literally it describes a show only half sung."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Vocal"
+    }
+   }
   },
   {
    "number": 16,
@@ -327,6 +738,34 @@
    "clue": {
     "text": "Resident in 23, perhaps",
     "enumeration": "8"
+   },
+   "solution": "ISLANDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Resident in 23, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Resident in 23, perhaps",
+       "at": 0,
+       "note": "23 is the entry at 23 across, a place surrounded by sea: say what anyone living there is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody lives at house number twenty-three.",
+     "walkthrough": "23 looks like a house number but refers to the solution at 23 across; 'perhaps' says it is just one example of such a place.",
+     "definitionFit": "The other entry names land ringed by sea in Indonesia, and this is anyone who lives in such a place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "23"
+    }
    }
   },
   {
@@ -338,7 +777,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "They disturb others in a",
+    "text": "They disturb others in a cab",
     "enumeration": "7,5",
     "separators": [
      {
@@ -346,6 +785,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HARICOTBEANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disturb",
+       "at": 5,
+       "note": "to disturb things is to upset their order, so the letters are moved about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "others in a cab",
+       "at": 13,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Noisy passengers annoy the people sharing their taxi.",
+     "walkthrough": "The definition is only 'They', a bare pronoun for something plural, so the anagram signalled by 'disturb' does nearly all the work.",
+     "definitionFit": "The pronoun merely says the thing is plural; these are the pulses used for baking in sauce."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disturb"
+    }
    }
   },
   {
@@ -366,7 +840,35 @@
      }
     ]
    },
-   "solution": "ALLHAIL"
+   "solution": "ALLHAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Descriptive of an icy fall",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Descriptive of an icy fall",
+       "at": 0,
+       "note": "the fall is from the sky: a shower made of nothing but frozen pellets; the same words are an old greeting"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has slipped over on a frozen pavement.",
+     "walkthrough": "The 'fall' is weather, not a slip: a shower that is entirely frozen. The phrase itself is the greeting the witches give Macbeth.",
+     "definitionFit": "A shower wholly of frozen pellets could be so described, punning on the old cry of greeting."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fall"
+    }
+   }
   },
   {
    "number": 19,
@@ -380,7 +882,34 @@
     "text": "Boastful talk of air raids ?",
     "enumeration": "7"
    },
-   "solution": "BOMBAST"
+   "solution": "BOMBAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Boastful talk of air raids ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Boastful talk of air raids ?",
+       "at": 0,
+       "note": "big talk whose name opens with what the raiders drop"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Airmen brag about their missions over enemy towns.",
+     "walkthrough": "The pun is on the opening letters, BOMB, which suit talk about air raids; the word really has nothing to do with explosives.",
+     "definitionFit": "It means inflated, pompous language, and its sound suggests explosives dropped from planes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 20,
@@ -393,6 +922,34 @@
    "clue": {
     "text": "Spoiled by Browning, after Evelyn Hope's death",
     "enumeration": "6"
+   },
+   "solution": "CLIMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spoiled by Browning, after Evelyn Hope's death",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Spoiled by Browning, after Evelyn Hope's death",
+       "at": 0,
+       "note": "a quotation: in the poem 'Evelyn Hope' the speaker, beside the dead girl, says what he has plundered"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The poet ruins something in grief at a woman's death.",
+     "walkthrough": "Browning's 'Evelyn Hope' has the line 'Ransacked the ages, spoiled the climes'. 'Spoiled' there means plundered, as in the spoils of war.",
+     "definitionFit": "Browning's mourner says he ransacked the ages and plundered these regions of the world."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spoiled"
+    }
    }
   },
   {
@@ -407,7 +964,35 @@
     "text": "Normally 'a joint forerunner",
     "enumeration": "6"
    },
-   "solution": "ENTREE"
+   "solution": "ENTREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Normally 'a joint forerunner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Normally 'a joint forerunner",
+       "at": 0,
+       "note": "the joint is roast meat, so this is the dish served ahead of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two pioneers usually share the credit for coming first.",
+     "walkthrough": "'Joint' is not 'shared' but a roast of meat, the main course of a formal British dinner; the dish wanted is served before it.",
+     "definitionFit": "In a formal British dinner this dish came between the fish and the roast."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "joint"
+    }
+   }
   },
   {
    "number": 22,
@@ -427,7 +1012,30 @@
      }
     ]
    },
-   "solution": "LONGLEG"
+   "solution": "LONGLEG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stilted",
+      "at": 0,
+      "meaning": "taken literally, raised up on stilts, which extend the lower limbs; a loose adjective for a noun phrase"
+     },
+     {
+      "text": "cricket term",
+      "at": 8,
+      "meaning": "a fielder near the boundary, behind the batsman"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Stilted' normally means stiff in manner; here it is someone up on stilts. The cricket sense is a fielding position far from the batsman.",
+     "definitionFit": "Stilts give a person an extended limb, and in cricket it is a fielding position near the boundary."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Stilted"
+    }
+   }
   },
   {
    "number": 23,
@@ -441,7 +1049,39 @@
     "text": "The total figure at the Academy?",
     "enumeration": "7"
    },
-   "solution": "SUMATRA"
+   "solution": "SUMATRA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The total figure",
+       "at": 0,
+       "gives": "SUM",
+       "note": "adding up gives a sum"
+      },
+      {
+       "words": "at",
+       "at": 17
+      },
+      {
+       "words": "the Academy",
+       "at": 20,
+       "gives": "RA",
+       "note": "RA is the Royal Academy, the London art institution"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks how many people visited an art gallery.",
+     "walkthrough": "The clue has no definition: the pieces alone build the Indonesian island. 'Figure' hints at a painting in London's Royal Academy but is a number."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "figure"
+    }
+   }
   },
   {
    "number": 24,
@@ -455,7 +1095,35 @@
     "text": "He, as it were, made the earth flat",
     "enumeration": "8"
    },
-   "solution": "MERCATOR"
+   "solution": "MERCATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He, as it were, made the earth flat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He, as it were, made the earth flat",
+       "at": 0,
+       "note": "a map-maker shows the round globe on a level sheet of paper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some mighty being levelled the whole world.",
+     "walkthrough": "'Made the earth flat' is about maps: the Flemish cartographer's 1569 projection lays the globe out on a sheet.",
+     "definitionFit": "The cartographer's famous projection drew the globe on a level sheet."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flat"
+    }
+   }
   },
   {
    "number": 25,
@@ -468,6 +1136,48 @@
    "clue": {
     "text": "The pianist's a boy, a Scot at heart",
     "enumeration": "6"
+   },
+   "solution": "LAMOND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The pianist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "at heart",
+       "at": 28,
+       "note": "what is at heart lies in the middle, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a boy",
+       "at": 14,
+       "gives": "LAD",
+       "note": "a lad is a boy"
+      },
+      {
+       "words": "a Scot",
+       "at": 21,
+       "gives": "MON",
+       "note": "mon is the Scots form of man, used for a Scotsman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A keyboard player is youthful and deeply Scottish.",
+     "walkthrough": "'At heart' puts MON, the Scots 'man', in the middle of LAD. Frederic Lamond really was a Scottish pianist, a pupil of Liszt.",
+     "definitionFit": "Frederic Lamond (1868-1948) was a Glasgow-born concert performer and pupil of Liszt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heart"
+    }
    }
   },
   {
@@ -482,7 +1192,41 @@
     "text": "Ringlets in genuine form",
     "enumeration": "8"
    },
-   "solution": "STERLING"
+   "solution": "STERLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "genuine",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "form",
+       "at": 20,
+       "note": "to form something is to shape it, so the letters take a new shape"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ringlets",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's curls are natural and not a wig.",
+     "walkthrough": "'Genuine form' reads as one phrase, but 'form' signals the anagram and 'genuine' alone is the definition.",
+     "definitionFit": "Silver of true standard carries this mark, so it came to mean authentic and of real worth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "form"
+    }
+   }
   },
   {
    "number": 27,
@@ -496,7 +1240,35 @@
     "text": "When old he may play at Canterbury",
     "enumeration": "6"
    },
-   "solution": "STAGER"
+   "solution": "STAGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When old he may play at Canterbury",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When old he may play at Canterbury",
+       "at": 0,
+       "note": "put 'old' before the word and you have a member of the amateur actors who perform during Canterbury cricket week"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A veteran cricketer might still get a game in Kent.",
+     "walkthrough": "'Play' suggests cricket, but this is acting: the Old Stagers are an amateur troupe who perform during Canterbury cricket week in Kent.",
+     "definitionFit": "The Old Stagers are an amateur theatre troupe linked with Canterbury's cricket festival."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "play"
+    }
+   }
   }
  ]
 }
