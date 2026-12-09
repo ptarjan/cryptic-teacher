@@ -26,6 +26,15 @@ def cut(text):
     return rest
 
 
+def recut(entry, words):
+    """A copy of `entry` whose clue text is `words`, its hint offsets moved with the cut."""
+    text = entry["clue"].get("text") or ""
+    out = json.loads(json.dumps(entry))
+    enumeration.rewrite_entry(out, lambda t: (words, count_leak.offsets(t, words)) if t == text
+                              else (t, list(range(len(t) + 1))))
+    return out
+
+
 def mended(puzzle):
     """`puzzle` with the label words cut from each linked leader's clue (hint offsets moved with them), an OCR channel's only."""
     if (puzzle.get("source") or {}).get("retrievedFrom") not in provenance.OCR_CHANNELS:
@@ -41,10 +50,7 @@ def mended(puzzle):
         words = cut(text)
         if words is None or words == text:
             continue
-        entry = json.loads(json.dumps(e))
-        enumeration.rewrite_entry(entry, lambda t: (words, count_leak.offsets(t, words)) if t == text
-                                  else (t, list(range(len(t) + 1))))
         if out is None:
             out = list(entries)
-        out[i] = entry
+        out[i] = recut(e, words)
     return puzzle if out is None else {**puzzle, "entries": out}

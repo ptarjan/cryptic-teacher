@@ -10,6 +10,7 @@ import subprocess
 import definitions
 import enumeration
 import groups
+import heading_words
 import label_words
 import provenance
 from fetch_puzzle import clue_words, corrected_clue, has_words, leaders_named, source_clue, SOURCE_CLUE_WRONG
@@ -364,6 +365,10 @@ def ocr_misread_edits(served, printed):
     head = re.match(r"\s*([A-Z]{6,})\s+(?=\S)", served or "")
     if head and not clue_words(printed).startswith(head.group(1).lower()):
         edits = min(edits, edit_distance(clue_words(served[head.end():]), clue_words(printed)))
+    # A list's heading ("Down", "Across") read onto the clue's head is stray text as well (heading_words).
+    label = heading_words.LABEL.match(served or "")
+    if label:
+        edits = min(edits, edit_distance(clue_words(served[label.end():]), clue_words(printed)))
     return edits
 
 
