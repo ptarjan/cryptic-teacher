@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "28 entries, 52 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "CABBAGES",
    "1-down": "CANUTE",
@@ -48,6 +48,9 @@
    "27-across": "IDLENESS"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +64,34 @@
     "text": "Bracketed with kings in verse",
     "enumeration": "8"
    },
-   "solution": "CABBAGES"
+   "solution": "CABBAGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bracketed with kings in verse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bracketed with kings in verse",
+       "at": 0,
+       "note": "the Walrus in Lewis Carroll's poem lists topics to talk of, pairing a vegetable with kings"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is ranked alongside royalty in a poem.",
+     "walkthrough": "'The Walrus and the Carpenter' has the Walrus talk of shoes, ships, sealing-wax, 'of cabbages and kings'; 'bracketed' suggests grandeur, but means only named together.",
+     "definitionFit": "Lewis Carroll's Walrus says the time has come to talk 'of cabbages and kings', naming the two side by side."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bracketed"
+    }
+   }
   },
   {
    "number": 1,
@@ -75,7 +105,33 @@
     "text": "One of our conquerors",
     "enumeration": "6"
    },
-   "solution": "CANUTE"
+   "solution": "CANUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of our conquerors",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of our conquerors",
+       "at": 0,
+       "note": "our means England's, and the conqueror is a Dane rather than William of Normandy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone names a victor over their nation.",
+     "walkthrough": "William the Conqueror comes to mind first, but he is not the only one: the Danish king Canute took England in 1016.",
+     "definitionFit": "Canute was the Danish king who conquered England in 1016; the 'our' is the British setter's."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -89,7 +145,34 @@
     "text": "A swell writer",
     "enumeration": "6"
    },
-   "solution": "BUNYAN"
+   "solution": "BUNYAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A swell writer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A swell writer",
+       "at": 0,
+       "note": "the author's name sounds like the word for a swelling on the foot"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'swell' looks like praise, but hints at a bunion, a swelling on the big toe, which sounds like the surname of the author of 'The Pilgrim's Progress'.",
+     "definitionFit": "John Bunyan wrote 'The Pilgrim's Progress', and the surname sounds like bunion, a swelling on the foot."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "swell"
+    }
+   }
   },
   {
    "number": 3,
@@ -103,7 +186,11 @@
     "text": "A file of waiting customers, all males; but showing discernment",
     "enumeration": "6"
    },
-   "solution": "ACUMEN"
+   "solution": "ACUMEN",
+   "annotationWithheld": {
+    "why": "'A file of waiting customers, all males; but showing discernment': A + CU + MEN needs CU from the sound of 'queue', and the clue has no homophone indicator",
+    "clue": "A file of waiting customers, all males; but showing discernment"
+   }
   },
   {
    "number": 4,
@@ -117,7 +204,33 @@
     "text": "Eat red oxen (anag.)",
     "enumeration": "10"
    },
-   "solution": "EXONERATED"
+   "solution": "EXONERATED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 14,
+       "note": "short for anagram, so the letters are to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Eat red oxen",
+       "at": 0,
+       "note": "taken as written, the ten letters to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue has no definition: the letters of 'Eat red oxen', marked 'anag.', make a word meaning cleared of blame."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -131,7 +244,35 @@
     "text": "So they should be called",
     "enumeration": "6"
    },
-   "solution": "SPADES"
+   "solution": "SPADES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "So they should be called",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "So they should be called",
+       "at": 0,
+       "note": "plain speakers have a proverb about calling a garden tool by its own name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone insists on the proper name for certain people.",
+     "walkthrough": "The proverb for blunt speech is to call a spade a spade, so these should be called just what they are.",
+     "definitionFit": "Plain speakers 'call a spade a spade', so that is the proper name for several of them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "So"
+    }
+   }
   },
   {
    "number": 6,
@@ -145,7 +286,35 @@
     "text": "Where the records showing support are kept ?",
     "enumeration": "8"
    },
-   "solution": "PROFILES"
+   "solution": "PROFILES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where the records showing support are kept",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where the records showing support are kept",
+       "at": 0,
+       "note": "imagine an office's folders holding only the papers in favour of something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An archivist is asked for the documents backing a cause.",
+     "walkthrough": "Support is being pro, and records are kept in files; put together they make the word for outlines or short biographies.",
+     "definitionFit": "Split in two, the word suggests files for those who are pro, or in favour."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "support"
+    }
+   }
   },
   {
    "number": 7,
@@ -159,7 +328,33 @@
     "text": "\"I - ,I consecrate with tears, these Idylls\" (Tennyson)",
     "enumeration": "8"
    },
-   "solution": "DEDICATE"
+   "solution": "DEDICATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"I - ,I consecrate with tears, these Idylls\" (Tennyson)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"I - ,I consecrate with tears, these Idylls\" (Tennyson)",
+       "at": 0,
+       "note": "the dash marks a missing word in the poet's lines offering the Idylls of the King to Prince Albert's memory"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tennyson tearfully offers up the poems.",
+     "walkthrough": "Fill the gap from the opening of 'Idylls of the King', where Tennyson offers the poems to the memory of Prince Albert: 'I dedicate, I dedicate, I consecrate with tears'.",
+     "definitionFit": "It is the missing word of Tennyson's line, an author's formal offering of a book to someone."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -173,7 +368,41 @@
     "text": "Is any art in this ?",
     "enumeration": "8"
    },
-   "solution": "SANITARY"
+   "solution": "SANITARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "the letters are all to be found in the result, but in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Is any art",
+       "at": 0,
+       "note": "taken as written, the eight letters to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A puzzled gallery visitor doubts that a work has any merit.",
+     "walkthrough": "The letters of 'Is any art' are all 'in' the answer, rearranged. The definition is only 'this', so the wordplay does the work.",
+     "definitionFit": "The bare pronoun points at the answer, a word meaning hygienic."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "art"
+    }
+   }
   },
   {
    "number": 9,
@@ -193,7 +422,35 @@
      }
     ]
    },
-   "solution": "NONJUROR"
+   "solution": "NONJUROR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This ecclesiastic's objection to swearing was largely political",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This ecclesiastic's objection to swearing was largely political",
+       "at": 0,
+       "note": "the swearing is the taking of an oath of allegiance, not the use of bad language"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman dislikes bad language for reasons of politics.",
+     "walkthrough": "'Swearing' is taking an oath: these clergy refused allegiance to William and Mary after 1688, having already sworn loyalty to James II.",
+     "definitionFit": "Non-jurors were Church of England clergy who refused the oath of allegiance to William and Mary in 1689."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "swearing"
+    }
+   }
   },
   {
    "number": 10,
@@ -207,7 +464,33 @@
     "text": "Free trader",
     "enumeration": "6"
    },
-   "solution": "COBDEN"
+   "solution": "COBDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Free trader",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Free trader",
+       "at": 0,
+       "note": "a champion of commerce without tariffs: the Victorian politician who led the fight against the Corn Laws"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It reads like a merchant at liberty, or a smuggler, but wants one person: Richard Cobden, who campaigned against Britain's Corn Laws, the taxes on imported grain.",
+     "definitionFit": "Richard Cobden was the Victorian statesman who campaigned for tariff-free commerce and the repeal of the Corn Laws."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Free"
+    }
+   }
   },
   {
    "number": 11,
@@ -221,7 +504,41 @@
     "text": "Ezra step into these",
     "enumeration": "8"
    },
-   "solution": "TRAPEZES"
+   "solution": "TRAPEZES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "these",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 10,
+       "note": "into as in turned into: one set of letters changes to become another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ezra step",
+       "at": 0,
+       "note": "taken as written, the eight letters to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ezra is being told to put their feet into a pair of something.",
+     "walkthrough": "'into' looks like a direction for Ezra's feet, but it says the letters turn into something else. The definition is only 'these', so the wordplay does the work.",
+     "definitionFit": "The bare pronoun points at the answer, the circus swings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "into"
+    }
+   }
   },
   {
    "number": 12,
@@ -235,7 +552,34 @@
     "text": "No doubt they have their own atomic theories here",
     "enumeration": "6"
    },
-   "solution": "DIDCOT"
+   "solution": "DIDCOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No doubt they have their own atomic theories here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No doubt they have their own atomic theories here",
+       "at": 0,
+       "note": "the place is the English railway town beside Harwell, where Britain set up its atomic research station in 1946"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Local people somewhere are sure to have views on nuclear physics.",
+     "walkthrough": "The puzzle dates from 1946, when Britain's atomic research station was founded at Harwell, next to this Berkshire (now Oxfordshire) railway town.",
+     "definitionFit": "Didcot is the town nearest Harwell, so its residents would naturally gossip about the new nuclear research station."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "theories"
+    }
+   }
   },
   {
    "number": 13,
@@ -249,7 +593,33 @@
     "text": "A ducal diet (anag.)",
     "enumeration": "10"
    },
-   "solution": "ACIDULATED"
+   "solution": "ACIDULATED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 14,
+       "note": "short for anagram, so the letters are to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A ducal diet",
+       "at": 0,
+       "note": "taken as written, the ten letters to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue has no definition: the letters of 'A ducal diet', marked 'anag.', make a word meaning turned slightly sour."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -263,7 +633,33 @@
     "text": "Mere snatch (anag.)",
     "enumeration": "10"
    },
-   "solution": "MANCHESTER"
+   "solution": "MANCHESTER",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "short for anagram, so the letters are to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mere snatch",
+       "at": 0,
+       "note": "taken as written, the ten letters to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue has no definition: the letters of 'Mere snatch', marked 'anag.', make the name of an English city."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -277,7 +673,35 @@
     "text": "Place that might be mistaken for golf balls",
     "enumeration": "8"
    },
-   "solution": "STOCKTON"
+   "solution": "STOCKTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Place that might be mistaken for golf balls",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Place that might be mistaken for golf balls",
+       "at": 0,
+       "note": "the town's full name ends with a river that sounds like where golfers set the ball"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somewhere looks oddly like golfing equipment.",
+     "walkthrough": "The town in north-east England is Stockton-on-Tees, named for its river; golf balls also sit on tees.",
+     "definitionFit": "Stockton is in full Stockton-on-Tees, and golf balls are likewise 'on tees'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "balls"
+    }
+   }
   },
   {
    "number": 16,
@@ -291,7 +715,34 @@
     "text": "Its favourite, product was the substance of a mot of Hamlet's",
     "enumeration": "8"
    },
-   "solution": "STURGEON"
+   "solution": "STURGEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its favourite, product was the substance of a mot of Hamlet's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its favourite, product was the substance of a mot of Hamlet's",
+       "at": 0,
+       "note": "Hamlet's witty saying is that a play was 'caviare to the general', so find where that delicacy comes from"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A firm's best-selling goods inspired one of Hamlet's quips.",
+     "walkthrough": "A mot is a witty saying: Hamlet says of a play ''twas caviare to the general'. Caviare is the roe of this fish.",
+     "definitionFit": "The sturgeon's roe is caviare, which Hamlet mentions in the line 'caviare to the general'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "product"
+    }
+   }
   },
   {
    "number": 17,
@@ -305,7 +756,65 @@
     "text": "What's in the opening, eh ? Me capsized' !",
     "enumeration": "8"
    },
-   "solution": "VEHEMENT"
+   "solution": "VEHEMENT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "What's in",
+       "at": 0,
+       "note": "asks what is contained, so some letters go inside others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the opening",
+       "at": 10,
+       "gives": "VENT",
+       "note": "a vent is an opening that lets air or smoke out"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "eh",
+         "at": 23,
+         "gives": "EH",
+         "note": "taken as written"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "capsized",
+           "at": 31,
+           "note": "a capsized boat is upside down, so in a down entry the letters are turned over"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Me",
+           "at": 28,
+           "gives": "ME",
+           "note": "taken as written"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone peers into a gap and is startled to see themselves overturned.",
+     "walkthrough": "There is no definition here, as in some old Times clues; the wordplay alone leads to a word for forceful. 'What's in' asks for contents, and 'capsized' works because the entry runs downwards."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "opening"
+    }
+   }
   },
   {
    "number": 18,
@@ -325,7 +834,35 @@
      }
     ]
    },
-   "solution": "TITLEDEEDS"
+   "solution": "TITLEDEEDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feats which merit noble rewards",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Feats which merit noble rewards",
+       "at": 0,
+       "note": "the feats are acts, and the noble reward is a peerage or knighthood; together they name some legal papers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Heroic acts deserve splendid prizes.",
+     "walkthrough": "A noble reward is a title and feats are deeds. The real phrase means the documents proving who owns a property.",
+     "definitionFit": "Deeds that earn someone a title could be called this, though properly they are papers proving property ownership."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "noble"
+    }
+   }
   },
   {
    "number": 19,
@@ -339,7 +876,59 @@
     "text": "Painter who bisects me with a vehicle",
     "enumeration": "6"
    },
-   "solution": "MABUSE"
+   "solution": "MABUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Painter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "who bisects",
+       "at": 8,
+       "note": "to bisect is to cut in two, so one piece is split down the middle by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "me",
+       "at": 20,
+       "gives": "ME",
+       "note": "taken as written"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 28,
+         "gives": "A"
+        },
+        {
+         "words": "vehicle",
+         "at": 30,
+         "gives": "BUS",
+         "note": "a bus is a vehicle for passengers"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist runs the speaker over and cuts them in half.",
+     "walkthrough": "'who bisects' sounds like a road accident, but it is the instruction to split. The artist was really called Jan Gossaert, and is little known now under either name.",
+     "definitionFit": "Mabuse was the Flemish artist Jan Gossaert, known by the name of the birthplace Maubeuge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "bisects"
+    }
+   }
   },
   {
    "number": 20,
@@ -353,7 +942,33 @@
     "text": "Tennysonian systems of ours",
     "enumeration": "6"
    },
-   "solution": "LITTLE"
+   "solution": "LITTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tennysonian systems of ours",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tennysonian systems of ours",
+       "at": 0,
+       "note": "a line of In Memoriam begins 'Our', then an adjective, then 'systems have their day'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Our methods are in the manner of Tennyson.",
+     "walkthrough": "Tennyson's 'In Memoriam' has the line 'Our little systems have their day'; the wanted word is how it describes the systems.",
+     "definitionFit": "Tennyson wrote 'Our little systems have their day' in 'In Memoriam', so that adjective describes them."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -367,7 +982,33 @@
     "text": "They go between",
     "enumeration": "6"
    },
-   "solution": "AGENTS"
+   "solution": "AGENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They go between",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They go between",
+       "at": 0,
+       "note": "go-betweens are people who act for one party in dealing with another"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'go between' looks like movement, but read it as the noun: a go-between is someone who acts for others.",
+     "definitionFit": "Go-betweens deal with one party on behalf of another, as representatives do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "go"
+    }
+   }
   },
   {
    "number": 22,
@@ -381,7 +1022,30 @@
     "text": "An icy old officer",
     "enumeration": "6"
    },
-   "solution": "CORNET"
+   "solution": "CORNET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An icy",
+      "at": 0,
+      "meaning": "a holder for ice cream, a wafer cone, is an icy thing"
+     },
+     {
+      "text": "old officer",
+      "at": 7,
+      "meaning": "the junior rank in a British cavalry troop who once carried the colours"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'icy' seems to describe the officer's manner, but it points to ice cream. The definition 'An icy' is loose: an adjective standing for an icy thing.",
+     "definitionFit": "A cornet is a British name for an ice-cream cone, and was formerly the lowest commissioned cavalry rank."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "icy"
+    }
+   }
   },
   {
    "number": 23,
@@ -395,7 +1059,35 @@
     "text": "This population is not necessarily all at sea",
     "enumeration": "8"
    },
-   "solution": "FLOATING"
+   "solution": "FLOATING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This population is not necessarily all at sea",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This population is not necessarily all at sea",
+       "at": 0,
+       "note": "a population that comes and goes is described by a word that also suits boats"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Not everyone in a group of people is confused, or aboard ship.",
+     "walkthrough": "A 'floating population' is one that keeps moving in and out of a place; the clue plays on the word's watery sense.",
+     "definitionFit": "A floating population is a shifting one, whose members need not be on the water."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sea"
+    }
+   }
   },
   {
    "number": 24,
@@ -408,6 +1100,46 @@
    "clue": {
     "text": "One can't get quite all the bees into it",
     "enumeration": "6"
+   },
+   "solution": "THEBES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "One can't get quite all",
+       "at": 0,
+       "note": "if not quite all can be fitted, one letter must be left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the bees",
+       "at": 24,
+       "note": "taken as written, the seven letters that will not all fit"
+      },
+      {
+       "gives": "E",
+       "note": "the one letter that has to be left out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beekeeper struggles to fit a whole swarm into a hive.",
+     "walkthrough": "It sounds like a hive, but the bees are letters: 'One can't get quite all' drops an E from THE BEES. The definition is only 'it', the ancient city.",
+     "definitionFit": "The bare pronoun stands for the answer, the ancient city of Greece or Egypt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bees"
+    }
    }
   },
   {
@@ -422,7 +1154,48 @@
     "text": "Chess-master little more than a Somerset town",
     "enumeration": "8"
    },
-   "solution": "STAUNTON"
+   "solution": "STAUNTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chess-master",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "more than",
+       "at": 20,
+       "note": "more than means there is something extra, so one piece is added to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "little",
+       "at": 13,
+       "gives": "S",
+       "note": "S is the abbreviation for small, or little"
+      },
+      {
+       "words": "a Somerset town",
+       "at": 30,
+       "gives": "TAUNTON",
+       "note": "Taunton is the county town of Somerset, in south-west England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chess expert is dismissed as scarcely bigger than a country town.",
+     "walkthrough": "'little more than' reads as a belittling phrase but splits: 'little' is S, and 'more than' adds it to the Somerset county town.",
+     "definitionFit": "Howard Staunton was the leading Victorian chess player, whose name is on the standard pieces."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "little"
+    }
+   }
   },
   {
    "number": 26,
@@ -436,7 +1209,34 @@
     "text": "One of the naughty years",
     "enumeration": "6"
    },
-   "solution": "NINETY"
+   "solution": "NINETY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the naughty years",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of the naughty years",
+       "at": 0,
+       "note": "the last decade of Victoria's century is nicknamed naughty; one of its years is wanted by its number"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone recalls a year of bad behaviour.",
+     "walkthrough": "The 'Naughty Nineties' is the nickname for the 1890s, remembered for decadence, and its first year was '90.",
+     "definitionFit": "The 1890s were known as the Naughty Nineties, and '90 was one of those years."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "naughty"
+    }
+   }
   },
   {
    "number": 27,
@@ -450,7 +1250,34 @@
     "text": "Some hours with Byron",
     "enumeration": "8"
    },
-   "solution": "IDLENESS"
+   "solution": "IDLENESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some hours with Byron",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Some hours with Byron",
+       "at": 0,
+       "note": "the poet's first published book of verse has a title beginning 'Hours of'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone spends an afternoon in the company of a poet.",
+     "walkthrough": "Byron's first published collection, of 1807, was called 'Hours of Idleness'; the hours are in its title.",
+     "definitionFit": "Byron's 1807 collection 'Hours of Idleness' says what those hours were made of."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hours"
+    }
+   }
   }
  ]
 }
