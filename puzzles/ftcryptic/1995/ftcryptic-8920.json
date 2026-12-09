@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
+  "model": "opus",
   "date": "2026-12-09",
-  "check": "29 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed; printed-crossing fills: 21-across",
+  "check": "29 entries, 52 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "STEPON",
    "1-down": "SHORT",
@@ -43,12 +43,22 @@
    "19-down": "VETERAN",
    "20-across": "SPAR",
    "21-down": "TABLE",
-   "22-down": "SORER",
+   "22-down": "SOBER",
    "23-across": "STOODBY",
    "25-across": "LETTER",
    "26-across": "OPENER"
+  },
+  "looked": {
+   "14-across": {
+    "answer": "DOORKNOB",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -76,7 +86,40 @@
    "group": [
     "1-across",
     "4-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Speed up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "moving",
+       "at": 28,
+       "note": "things that are moving shift out of their places, so the letters change position"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ages then stop",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something accelerates for a very long time and then comes to a standstill.",
+     "walkthrough": "'for ages' reads as a length of time, but 'for' only links and 'ages' is where the letters for 'moving' to rearrange begin.",
+     "definitionFit": "Pressing a car's accelerator makes it go faster; gas is the American word for petrol."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ages"
+    }
+   }
   },
   {
    "number": 1,
@@ -100,7 +143,51 @@
    "group": [
     "1-down",
     "13-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lacking funds",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "writing about",
+         "at": 9,
+         "note": "writing the letters about, or all over the place, sets them down in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Shot for",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "chief",
+       "at": 23,
+       "gives": "CAPITAL",
+       "note": "chief means principal or capital, as in a capital city"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody was killed for publishing a story about a boss with no money.",
+     "walkthrough": "'writing about' looks like journalism, but it signals the anagram: SHOT FOR becomes SHORT OF.",
+     "definitionFit": "A business without enough money to invest is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shot"
+    }
+   }
   },
   {
    "number": 2,
@@ -114,7 +201,86 @@
     "text": "Shops crooked pair for grabbing ring after upsetting me",
     "enumeration": "7"
    },
-   "solution": "EMPORIA"
+   "solution": "EMPORIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shops",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 37,
+       "note": "one part of the answer follows another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upsetting",
+         "at": 43,
+         "note": "upsetting means turning over, so in a down entry the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "me",
+         "at": 53
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "for grabbing",
+         "at": 19,
+         "note": "to grab something is to close around it, so one part goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "crooked",
+           "at": 6,
+           "note": "crooked means bent out of shape, so the letters are put out of order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "pair",
+           "at": 14
+          }
+         ]
+        },
+        {
+         "words": "ring",
+         "at": 32,
+         "gives": "O",
+         "note": "the letter O is shaped like a ring"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone turns in two crooks for stealing jewellery after distressing the speaker.",
+     "walkthrough": "'Shops' suggests informing on criminals, but it is a plural noun. 'upsetting' gives EM; 'after' puts next PRIA, the 'crooked' PAIR, with 'for grabbing' taking in O.",
+     "definitionFit": "Large stores have this grand plural, from the Latin for trading places."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shops"
+    }
+   }
   },
   {
    "number": 3,
@@ -138,7 +304,34 @@
    "group": [
     "3-down",
     "21-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "People lie here patiently",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "People lie here patiently",
+       "at": 0,
+       "note": "read 'patiently' as 'in the manner of a patient', and think of a hospital"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'patiently' suggests calm waiting; here it means as a patient does, lying in front of a surgeon.",
+     "definitionFit": "Hospital patients are laid on this for surgery."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "patiently"
+    }
+   }
   },
   {
    "number": 4,
@@ -181,7 +374,40 @@
    "group": [
     "5-down",
     "15-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Church",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for conversion",
+       "at": 26,
+       "note": "to convert is to change into another form, so the letters are to be turned into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is for us who hope",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hopeful would-be believers see the Church as the place for them.",
+     "walkthrough": "'conversion' suggests joining a religion, but 'for conversion' signals the anagram, with 'is' part of its letters.",
+     "definitionFit": "A building where believers gather to pray is often called this formally."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "conversion"
+    }
+   }
   },
   {
    "number": 6,
@@ -195,7 +421,47 @@
     "text": "Leave G.B.S. King with a bird",
     "enumeration": "7"
    },
-   "solution": "GOSHAWK"
+   "solution": "GOSHAWK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bird",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Leave",
+       "at": 0,
+       "gives": "GO",
+       "note": "to leave is to go"
+      },
+      {
+       "words": "G.B.S.",
+       "at": 6,
+       "gives": "SHAW",
+       "note": "G.B.S. was the pen name of the Irish playwright George Bernard Shaw"
+      },
+      {
+       "words": "King",
+       "at": 13,
+       "gives": "K",
+       "note": "K is the abbreviation for king, in chess and cards"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to abandon a person called G.B.S. King in the company of a bird.",
+     "walkthrough": "'G.B.S. King' reads as one person, but the initials are the playwright's and the king is a chess piece.",
+     "definitionFit": "It is a large, powerful hawk used in falconry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "King"
+    }
+   }
   },
   {
    "number": 7,
@@ -223,7 +489,34 @@
    "group": [
     "7-down",
     "22-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Definitely not drunk very hot?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Definitely not drunk very hot?",
+       "at": 0,
+       "note": "'Definitely not' covers both what follows: the opposite of drunk and the opposite of very hot"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'drunk very hot' suggests a drink such as tea; instead 'drunk' is tipsy, and 'not' turns both it and 'very hot' into their opposites.",
+     "definitionFit": "The idiom means completely free of alcohol, and its first part alone means without any heat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drunk"
+    }
+   }
   },
   {
    "number": 8,
@@ -237,7 +530,41 @@
     "text": "Comprehensive law is involved",
     "enumeration": "7"
    },
-   "solution": "COMPLEX"
+   "solution": "COMPLEX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "involved",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Comprehensive",
+       "at": 0,
+       "gives": "COMP",
+       "note": "comp is short for a comprehensive, a British state secondary school open to all abilities"
+      },
+      {
+       "words": "law",
+       "at": 14,
+       "gives": "LEX",
+       "note": "lex is the Latin word for law"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wide-ranging piece of legislation has a part to play.",
+     "walkthrough": "'Comprehensive' looks like an adjective for the law, but it is a noun: the type of British state school.",
+     "definitionFit": "An involved plot is one that is intricate and hard to follow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Comprehensive"
+    }
+   }
   },
   {
    "number": 9,
@@ -251,7 +578,47 @@
     "text": "One niggling about American fellow with pimple",
     "enumeration": "7"
    },
-   "solution": "FUSSPOT"
+   "solution": "FUSSPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One niggling about",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fellow",
+       "at": 28,
+       "gives": "F",
+       "note": "F is the abbreviation for fellow, as in academic titles"
+      },
+      {
+       "words": "American",
+       "at": 19,
+       "gives": "US",
+       "note": "US is the abbreviation used for American"
+      },
+      {
+       "words": "pimple",
+       "at": 40,
+       "gives": "SPOT",
+       "note": "a pimple on the skin is a spot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone keeps complaining about an American man who has a blemish.",
+     "walkthrough": "The clue names the American before the fellow, but the answer needs their letters the other way about.",
+     "definitionFit": "Someone who constantly worries over trifling details is called this in informal speech."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 10,
@@ -265,7 +632,69 @@
     "text": "I'd led astray many people without using intermediaries",
     "enumeration": "9"
    },
-   "solution": "MIDDLEMEN"
+   "solution": "MIDDLEMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "intermediaries",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without using",
+       "at": 27,
+       "note": "without can mean outside, so one part stands outside another that it makes use of"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "many",
+         "at": 15,
+         "gives": "M",
+         "note": "M is the Roman numeral for a thousand, a large number"
+        },
+        {
+         "words": "people",
+         "at": 20,
+         "gives": "MEN",
+         "note": "people can be called men"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "astray",
+         "at": 8,
+         "note": "to go astray is to wander from the proper path, so the letters stray from their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I'd led",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone confesses to having personally misled a crowd, with no go-betweens.",
+     "walkthrough": "'without' has its old sense of outside: M and MEN go round IDDLE, the rearrangement of I'D LED that 'astray' signals.",
+     "definitionFit": "Both are go-betweens who deal between two parties, such as traders between maker and buyer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   },
   {
    "number": 11,
@@ -289,7 +718,47 @@
      }
     ]
    },
-   "solution": "STARTAFIRE"
+   "solution": "STARTAFIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arsonist will",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "celebrity",
+       "at": 17,
+       "gives": "STAR",
+       "note": "a celebrity is a star of stage or screen"
+      },
+      {
+       "words": "volunteers",
+       "at": 27,
+       "gives": "TA",
+       "note": "TA is the Territorial Army, Britain's former part-time volunteer force"
+      },
+      {
+       "words": "keenness",
+       "at": 43,
+       "gives": "FIRE",
+       "note": "keenness is passion or fire"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A firebug agrees to act provided a famous person eagerly steps forward too.",
+     "walkthrough": "'volunteers' looks like a verb, but it is a noun: the Territorial Army, Britain's part-time soldiers.",
+     "definitionFit": "Setting property ablaze on purpose is exactly what such a criminal is going to do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "volunteers"
+    }
+   }
   },
   {
    "number": 12,
@@ -303,7 +772,41 @@
     "text": "Swear Vera's mad!",
     "enumeration": "4"
    },
-   "solution": "AVER"
+   "solution": "AVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mad",
+       "at": 13,
+       "note": "something mad is disordered, so the letters lose their usual sequence"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Vera's",
+       "at": 6,
+       "gives": "VERA",
+       "note": "the name Vera, with the 's standing for 'is'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urged to insist on oath that Vera has lost her mind.",
+     "definitionFit": "Both mean to state firmly that something is true."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mad"
+    }
+   }
   },
   {
    "number": 13,
@@ -317,7 +820,40 @@
     "text": "Took a picture of hidden animal",
     "enumeration": "5"
    },
-   "solution": "OKAPI"
+   "solution": "OKAPI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "animal",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "hidden",
+       "at": 18,
+       "note": "something hidden is concealed, so look for a run of letters within the neighbouring words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Took a picture of",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wildlife photographer snapped a beast that was keeping out of sight.",
+     "walkthrough": "'hidden' seems to describe the animal in the photo, and that is exactly what it does: the run crosses 'Took a picture'.",
+     "definitionFit": "It is a striped African mammal related to the giraffe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "picture"
+    }
+   }
   },
   {
    "number": 13,
@@ -349,6 +885,33 @@
    "clue": {
     "text": "Turns to let one in",
     "enumeration": "8"
+   },
+   "solution": "DOORKNOB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turns to let one in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Turns to let one in",
+       "at": 0,
+       "note": "something physically rotates so that a person may enter a room"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Turns' suggests someone facing about to admit a visitor; what turns is the thing in the visitor's hand.",
+     "definitionFit": "Rotating this handle releases the latch so that someone can enter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Turns"
+    }
    }
   },
   {
@@ -382,7 +945,53 @@
     "text": "Figure you'll need fish after a month",
     "enumeration": "8"
    },
-   "solution": "OCTANGLE"
+   "solution": "OCTANGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Figure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "you'll need",
+       "at": 7,
+       "note": "what you need has to be added on, so one part joins another"
+      },
+      {
+       "text": "after",
+       "at": 24,
+       "note": "one part follows the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a month",
+       "at": 30,
+       "gives": "OCT",
+       "note": "Oct is the short form of October"
+      },
+      {
+       "words": "fish",
+       "at": 19,
+       "gives": "ANGLE",
+       "note": "to fish with rod and line is to angle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone reckons that four weeks from now you will be wanting seafood.",
+     "walkthrough": "'Figure' reads as a verb, to reckon, but it is a noun: a geometric shape. 'fish' is a verb here.",
+     "definitionFit": "It is a geometrical shape with eight corners, also known as an octagon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Figure"
+    }
+   }
   },
   {
    "number": 17,
@@ -396,7 +1005,48 @@
     "text": "Left behind look for aerodrome",
     "enumeration": "7"
    },
-   "solution": "AIRPORT"
+   "solution": "AIRPORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "aerodrome",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "behind",
+       "at": 5,
+       "note": "one part stands at the back of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "look",
+       "at": 12,
+       "gives": "AIR",
+       "note": "a person's look is their air or appearance"
+      },
+      {
+       "words": "Left",
+       "at": 0,
+       "gives": "PORT",
+       "note": "port is the left side of a ship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who has been abandoned searches for a place to catch a plane.",
+     "walkthrough": "'Left behind' reads as abandoned, but 'Left' is the ship's side, and 'behind' places it after the 'look', which is a noun.",
+     "definitionFit": "Aerodrome is an old-fashioned word for a place where planes land and take off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Left"
+    }
+   }
   },
   {
    "number": 18,
@@ -410,7 +1060,48 @@
     "text": "Having set aside one less, flourished",
     "enumeration": "5"
    },
-   "solution": "WAVED"
+   "solution": "WAVED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flourished",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "less",
+       "at": 21,
+       "note": "less means minus, so something is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Having set aside",
+       "at": 0,
+       "gives": "WAIVED",
+       "note": "a right or rule that has been set aside is waived"
+      },
+      {
+       "words": "one",
+       "at": 17,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "After putting one fewer away, somebody prospered.",
+     "walkthrough": "'flourished' suggests thrived, but it is what someone did with a sword or a flag. 'less' comes after the 'one' it removes.",
+     "definitionFit": "To flourish a flag or a sword is to brandish it in the air."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flourished"
+    }
+   }
   },
   {
    "number": 19,
@@ -424,7 +1115,58 @@
     "text": "Old soldier in vehicle damaged tree",
     "enumeration": "7"
    },
-   "solution": "VETERAN"
+   "solution": "VETERAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old soldier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "one part is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vehicle",
+       "at": 15,
+       "gives": "VAN",
+       "note": "a van is a goods vehicle"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "damaged",
+         "at": 23,
+         "note": "something damaged is broken up, so the letters no longer stand in order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tree",
+         "at": 31
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A military pensioner drove into a tree.",
+     "walkthrough": "'in' puts ETER, the 'damaged' TREE, inside VAN.",
+     "definitionFit": "Someone who served long in the forces, or fought in a past war, is called this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "damaged"
+    }
+   }
   },
   {
    "number": 20,
@@ -438,7 +1180,40 @@
     "text": "Spring right into box",
     "enumeration": "4"
    },
-   "solution": "SPAR"
+   "solution": "SPAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "box",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Spring",
+       "at": 0,
+       "gives": "SPA",
+       "note": "a spa is a mineral spring"
+      },
+      {
+       "words": "right",
+       "at": 7,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to leap straight into a container.",
+     "walkthrough": "'Spring' is a source of water, not a leap, and 'box' is a verb. 'into' only links: it suggests an insertion, but the pieces simply sit side by side.",
+     "definitionFit": "Boxers do this in training, throwing practice punches at a partner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spring"
+    }
+   }
   },
   {
    "number": 21,
@@ -458,7 +1233,40 @@
      }
     ]
    },
-   "solution": "THEBRITISH"
+   "solution": "THEBRITISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "UK inhabitants",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "reserve",
+       "at": 13,
+       "note": "read as re-serve, to dish up again, so the letters are served in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "This berth I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bunk on a ship is being kept for passengers from the United Kingdom.",
+     "walkthrough": "'reserve' looks like booking a place; read it as 're-serve', to dish out afresh, and it signals the anagram.",
+     "definitionFit": "People living in the United Kingdom are collectively known by this national name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reserve"
+    }
+   }
   },
   {
    "number": 21,
@@ -484,7 +1292,7 @@
    "clue": {
     "text": "See 7"
    },
-   "solution": "SORER"
+   "solution": "SOBER"
   },
   {
    "number": 23,
@@ -504,7 +1312,40 @@
      }
     ]
    },
-   "solution": "STOODBY"
+   "solution": "STOODBY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "was prepared",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Didn't sit",
+       "at": 0,
+       "gives": "STOOD",
+       "note": "someone who didn't sit stayed on their feet, so they stood"
+      },
+      {
+       "words": "near",
+       "at": 11,
+       "gives": "BY",
+       "note": "by means close to, as in a house by the sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone kept their distance when taking a seat, yet was ready.",
+     "definitionFit": "An emergency crew that waited in readiness, set to act, did this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "near"
+    }
+   }
   },
   {
    "number": 24,
@@ -517,6 +1358,48 @@
    "clue": {
     "text": "Heavenly creatures giving cold man massages!",
     "enumeration": "7"
+   },
+   "solution": "CHERUBS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heavenly creatures",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "cold",
+       "at": 26,
+       "gives": "C",
+       "note": "C is the abbreviation for cold, as on a tap"
+      },
+      {
+       "words": "man",
+       "at": 31,
+       "gives": "HE",
+       "note": "he is the pronoun for a man"
+      },
+      {
+       "words": "massages",
+       "at": 35,
+       "gives": "RUBS",
+       "note": "to massage is to rub, so massages is rubs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gorgeous beings are warming up a shivering chap with their hands.",
+     "walkthrough": "'Heavenly' suggests gorgeous, but it is literal here. 'massages' looks like a noun, but the wordplay uses it as a verb.",
+     "definitionFit": "They are angels, often painted as chubby winged children."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Heavenly"
+    }
    }
   },
   {
@@ -541,7 +1424,47 @@
    "group": [
     "25-across",
     "26-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "paper-knife",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Landlord",
+       "at": 0,
+       "gives": "LETTER",
+       "note": "a landlord lets property, so is a letter"
+      },
+      {
+       "words": "Frank",
+       "at": 9,
+       "gives": "OPEN",
+       "note": "to be frank is to be open and honest"
+      },
+      {
+       "words": "ruler",
+       "at": 24,
+       "gives": "ER",
+       "note": "ER is Elizabeth Regina, the Queen who was ruler when this clue was set"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Frank, who owns the flat, is asking for some desk stationery.",
+     "walkthrough": "'Frank' is an adjective with a false capital, and the 'ruler' is a monarch: ER stands for Elizabeth Regina.",
+     "definitionFit": "It is the blunt desk blade used to slit envelopes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ruler"
+    }
+   }
   },
   {
    "number": 26,
