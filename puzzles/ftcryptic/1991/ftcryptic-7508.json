@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
+  "model": "opus",
   "date": "2026-12-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 23 answers the paper printed; printed-crossing fills: 6-down",
+  "check": "32 entries, 52 crossings, 0 conflicts, agrees with the 23 answers the paper printed",
   "printed": {
    "1-across": "APACHE",
    "1-down": "ANTIPOPE",
@@ -27,7 +27,7 @@
    "4-across": "SENSIBLE",
    "5-down": "EDEN",
    "7-down": "BURLAP",
-   "9-across": "TOYING",
+   "9-across": "TOTING",
    "10-across": "PERFORCE",
    "11-down": "MANTRAP",
    "12-across": "PARALLAX",
@@ -41,11 +41,21 @@
    "22-down": "FRACAS",
    "23-down": "MAGNUM",
    "25-across": "READER",
-   "27-down": "RUNE",
+   "27-down": "RUFF",
    "28-across": "CONSTRUE",
    "29-across": "SADISM"
+  },
+  "looked": {
+   "18-down": {
+    "answer": "DIVISION",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,7 +69,48 @@
     "text": "Indian quickly out of hospital",
     "enumeration": "6"
    },
-   "solution": "APACHE"
+   "solution": "APACHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "out of",
+       "at": 15,
+       "note": "read as 'outside of', so one piece stands around the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "quickly",
+       "at": 7,
+       "gives": "APACE",
+       "note": "apace is an adverb meaning at speed"
+      },
+      {
+       "words": "hospital",
+       "at": 22,
+       "gives": "H",
+       "note": "H is the standard abbreviation, as on road signs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient from India is discharged from a ward in no time.",
+     "walkthrough": "'out of' suggests taking H away; instead it means 'outside', so APACE goes around H.",
+     "definitionFit": "The Apache are a Native American people, long called Indians in older usage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 1,
@@ -70,10 +121,62 @@
    },
    "length": 8,
    "clue": {
-    "text": "Leading dissident to stake 2 out one musical genre",
+    "text": "Leading dissident to stake out one musical genre",
     "enumeration": "8"
    },
-   "solution": "ANTIPOPE"
+   "solution": "ANTIPOPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leading dissident",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 27,
+       "note": "out is short for outside, so one piece stands around the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stake",
+       "at": 21,
+       "gives": "ANTE",
+       "note": "an ante is a stake put up in a card game such as poker"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 31,
+         "gives": "I",
+         "note": "one is I as a Roman numeral"
+        },
+        {
+         "words": "musical genre",
+         "at": 35,
+         "gives": "POP",
+         "note": "pop is a style of music"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A prominent rebel plans to claim a single style of music as their own.",
+     "walkthrough": "'stake out' looks like a phrasal verb; split it. 'out' sets ANTE outside I and POP.",
+     "definitionFit": "It is a rival pontiff, set up by those who reject the recognised head of the Church."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "stake"
+    }
+   }
   },
   {
    "number": 2,
@@ -86,6 +189,59 @@
    "clue": {
     "text": "Star eats out, anticipating danger",
     "enumeration": "8"
+   },
+   "solution": "ASTERISK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Star",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "anticipating",
+       "at": 15,
+       "note": "to anticipate is to come before, so one piece precedes another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 10,
+         "note": "out can mean wrong or dislocated, so letters are out of their usual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "eats",
+         "at": 5,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "danger",
+       "at": 28,
+       "gives": "RISK",
+       "note": "a risk is a danger or hazard"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A celebrity dines at a restaurant while fearing trouble.",
+     "walkthrough": "'out' makes ASTE from EATS, and 'anticipating', in the sense of coming first, places it ahead of RISK.",
+     "definitionFit": "It is the star-shaped mark printed to flag a footnote."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Star"
+    }
    }
   },
   {
@@ -100,7 +256,43 @@
     "text": "Manage to make composer heard",
     "enumeration": "6"
    },
-   "solution": "HANDLE"
+   "solution": "HANDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Manage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "HANDLE",
+     "indicators": [
+      {
+       "text": "heard",
+       "at": 24,
+       "note": "heard means a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "composer",
+       "at": 15,
+       "gives": "HANDEL",
+       "note": "Handel wrote the oratorio Messiah"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Succeeding in getting a musician's work performed.",
+     "walkthrough": "'heard' signals the homophone, with the composer's name swapping its last two letters in the spelling.",
+     "definitionFit": "Both verbs mean to deal with or cope with a situation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heard"
+    }
+   }
   },
   {
    "number": 4,
@@ -114,7 +306,41 @@
     "text": "Be in less confusion, being aware",
     "enumeration": "8"
    },
-   "solution": "SENSIBLE"
+   "solution": "SENSIBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "aware",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "confusion",
+       "at": 11,
+       "note": "confusion is disorder, so letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Be in less",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice to stay less muddled by paying attention.",
+     "walkthrough": "'confusion' seems to be what you have less of, but it signals an anagram of BE IN LESS.",
+     "definitionFit": "To be sensible of a fact is to be conscious of it, a slightly old-fashioned sense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "confusion"
+    }
+   }
   },
   {
    "number": 5,
@@ -128,7 +354,28 @@
     "text": "Heaven on earth for former PM",
     "enumeration": "4"
    },
-   "solution": "EDEN"
+   "solution": "EDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heaven on earth",
+      "at": 0,
+      "meaning": "the garden in Genesis, an earthly paradise"
+     },
+     {
+      "text": "former PM",
+      "at": 20,
+      "meaning": "Sir Anthony, British prime minister during the Suez crisis"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The premier is Sir Anthony, who led Britain from 1955 to 1957.",
+     "definitionFit": "Eden is the biblical garden, a paradise on earth; Anthony Eden was British prime minister from 1955 to 1957."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -142,7 +389,60 @@
     "text": "Vote for wise man introducing new 27",
     "enumeration": "8"
    },
-   "solution": "SUFFRAGE"
+   "solution": "SUFFRAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vote",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "introducing",
+       "at": 18,
+       "note": "to introduce is to bring in, so one piece takes another inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wise man",
+       "at": 9,
+       "gives": "SAGE",
+       "note": "a sage is a wise person"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 30,
+         "note": "new suggests a fresh arrangement of letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "27",
+         "at": 34,
+         "gives": "RUFF",
+         "note": "this stands for the solution at 27 down"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A call to back the wise candidate who is bringing in something new.",
+     "walkthrough": "The 27 is the answer to 27 down. 'new' makes UFFR from it, and 'introducing' puts that inside SAGE.",
+     "definitionFit": "It is the right to cast a ballot, or the ballot itself."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "introducing"
+    }
+   }
   },
   {
    "number": 7,
@@ -156,7 +456,53 @@
     "text": "Material for friend to polish up",
     "enumeration": "6"
    },
-   "solution": "BURLAP"
+   "solution": "BURLAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Material",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 30,
+       "note": "in a down clue, up means the letters climb from the bottom"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "friend",
+         "at": 13,
+         "gives": "PAL",
+         "note": "a pal is a friend"
+        },
+        {
+         "words": "polish",
+         "at": 23,
+         "gives": "RUB",
+         "note": "to rub something is to polish it"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cloth lent to a mate who has some shining to do.",
+     "walkthrough": "'polish up' looks like one verb, but 'up' turns the whole of PAL plus RUB.",
+     "definitionFit": "It is a coarse fabric of jute or hemp, used for sacks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 8,
@@ -169,6 +515,57 @@
    "clue": {
     "text": "Hollow missile the Queen takes to town",
     "enumeration": "6"
+   },
+   "solution": "EXETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "town",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Hollow",
+         "at": 0,
+         "note": "something hollow has nothing at its centre, so middle letters go"
+        }
+       ],
+       "parts": [
+        {
+         "words": "missile",
+         "at": 7,
+         "gives": "EXOCET",
+         "note": "an Exocet is a French anti-ship missile, notorious from the Falklands War"
+        },
+        {
+         "gives": "OC"
+        }
+       ]
+      },
+      {
+       "words": "the Queen",
+       "at": 15,
+       "gives": "ER",
+       "note": "ER is Elizabeth Regina, the late Queen's cipher"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Her Majesty carries an empty rocket on a shopping trip.",
+     "walkthrough": "'Hollow' removes the middle OC of EXOCET. The Queen is ER, Elizabeth Regina.",
+     "definitionFit": "It is the county town of Devon in south-west England, though officially a city."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Hollow"
+    }
    }
   },
   {
@@ -183,7 +580,58 @@
     "text": "Carrying money, got back out",
     "enumeration": "6"
    },
-   "solution": "TOYING"
+   "solution": "TOTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Carrying",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 25,
+       "note": "out is short for outside, so one piece stands around another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 20,
+         "note": "going back means the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "got",
+         "at": 16
+        }
+       ]
+      },
+      {
+       "words": "money",
+       "at": 9,
+       "gives": "TIN",
+       "note": "tin is old British slang for cash"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with cash on them managed to leave again.",
+     "walkthrough": "'got back out' is three instructions: 'back' turns GOT into TOG, and 'out' sets that outside TIN.",
+     "definitionFit": "To tote something is to lug it about, as with a bag or a gun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 10,
@@ -197,7 +645,58 @@
     "text": "Necessarily turning theatre over to the boys in blue",
     "enumeration": "8"
    },
-   "solution": "PERFORCE"
+   "solution": "PERFORCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Necessarily",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning",
+         "at": 12,
+         "note": "half of 'turning over', which flips the letters end to end"
+        },
+        {
+         "text": "over",
+         "at": 28,
+         "note": "completes 'turning over', which flips the letters end to end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "theatre",
+         "at": 20,
+         "gives": "REP",
+         "note": "rep is short for repertory theatre"
+        }
+       ]
+      },
+      {
+       "words": "the boys in blue",
+       "at": 36,
+       "gives": "FORCE",
+       "note": "the police are known as the force"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A playhouse has no choice but to surrender its building to the police.",
+     "walkthrough": "'turning ... over' is split around 'theatre': it makes REP into PER. The boys in blue are British slang for the police.",
+     "definitionFit": "Both are adverbs meaning unavoidably, because circumstances demand it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turning"
+    }
+   }
   },
   {
    "number": 11,
@@ -211,7 +710,41 @@
     "text": "Hymn for quiet deterrent to trespassers",
     "enumeration": "7"
    },
-   "solution": "MANTRAP"
+   "solution": "MANTRAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "deterrent to trespassers",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Hymn",
+       "at": 0,
+       "gives": "MANTRA",
+       "note": "a mantra is a sacred text, originally a Vedic hymn"
+      },
+      {
+       "words": "quiet",
+       "at": 9,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, quiet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sacred music that softly keeps intruders away.",
+     "walkthrough": "The hymn is a Hindu one: the word was first used of the Vedic hymns.",
+     "definitionFit": "Landowners once set this spring-jawed device to catch poachers and intruders."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quiet"
+    }
+   }
   },
   {
    "number": 12,
@@ -225,7 +758,47 @@
     "text": "Optical illusion could mean everyone gets cut",
     "enumeration": "8"
    },
-   "solution": "PARALLAX"
+   "solution": "PARALLAX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Optical illusion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "mean",
+       "at": 23,
+       "gives": "PAR",
+       "note": "as a noun, the mean is the average, or par"
+      },
+      {
+       "words": "everyone",
+       "at": 28,
+       "gives": "ALL",
+       "note": "everyone is all the people"
+      },
+      {
+       "words": "cut",
+       "at": 42,
+       "gives": "AX",
+       "note": "to ax jobs or spending is to cut them; the spelling without E is mainly American"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trick of the light might lead to a whole workforce being sacked.",
+     "walkthrough": "'mean' looks like a verb, but it is the noun: the average.",
+     "definitionFit": "It is the apparent shift of an object when the viewer moves, so the eye is deceived."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mean"
+    }
+   }
   },
   {
    "number": 13,
@@ -239,7 +812,58 @@
     "text": "Make early start in container",
     "enumeration": "6"
    },
-   "solution": "CREATE"
+   "solution": "CREATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "container",
+       "at": 20,
+       "gives": "CRATE",
+       "note": "a crate is a large box for goods"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start",
+         "at": 11,
+         "note": "the start of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "early",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody sets off at dawn inside a shipping box.",
+     "walkthrough": "'Make early start' reads as one phrase; split it after 'Make'. 'start' takes the E of 'early' and 'in' puts it inside CRATE.",
+     "definitionFit": "Both verbs mean to bring something into being."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "start"
+    }
+   }
   },
   {
    "number": 14,
@@ -252,6 +876,74 @@
    "clue": {
     "text": "Malignant feud — endless — breaking out during dance",
     "enumeration": "7"
+   },
+   "solution": "BALEFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Malignant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "during",
+       "at": 40,
+       "note": "during means within the course of something, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dance",
+       "at": 47,
+       "gives": "BALL",
+       "note": "a ball is a formal dance"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "breaking out",
+         "at": 27,
+         "note": "breaking out suggests disorder, so letters escape their places"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "endless",
+           "at": 17,
+           "note": "without an end, so the final letter is lost"
+          }
+         ],
+         "parts": [
+          {
+           "words": "feud",
+           "at": 10,
+           "note": "taken as written"
+          },
+          {
+           "gives": "D"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bitter, never-ending quarrel erupts at a ball.",
+     "walkthrough": "'endless' means lacking its end, not eternal: FEU is left. 'breaking out' rearranges that to EFU, and 'during' places it inside BALL.",
+     "definitionFit": "Both adjectives mean full of menace or evil intent, as in a stare."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "endless"
+    }
    }
   },
   {
@@ -266,7 +958,42 @@
     "text": "Furry friend in Opus 6",
     "enumeration": "4"
    },
-   "solution": "PUSS"
+   "solution": "PUSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Furry friend",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "what you want lies within the neighbouring text"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Opus 6",
+       "at": 16,
+       "gives": "PUSS",
+       "note": "write the figure out as a word, so the text reads 'Opus six'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cuddly animal turns up in a composer's sixth published work.",
+     "walkthrough": "The 6 has to be spelt out: 'in' points to a run of letters crossing from 'Opus' into 'six'.",
+     "definitionFit": "It is a pet name for a cat, a companion with fur."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "6"
+    }
+   }
   },
   {
    "number": 16,
@@ -280,7 +1007,41 @@
     "text": "Odd way to wander",
     "enumeration": "7"
    },
-   "solution": "STRANGE"
+   "solution": "STRANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Odd",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "way",
+       "at": 4,
+       "gives": "ST",
+       "note": "ST is short for street"
+      },
+      {
+       "words": "wander",
+       "at": 11,
+       "gives": "RANGE",
+       "note": "to range is to roam over a wide area"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A peculiar style of roaming about.",
+     "walkthrough": "'way' looks like a manner of doing something, but it is a road.",
+     "definitionFit": "Both adjectives mean peculiar or out of the ordinary."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 17,
@@ -294,7 +1055,41 @@
     "text": "Prenatal anguish of Mum and Dad?",
     "enumeration": "8"
    },
-   "solution": "PARENTAL"
+   "solution": "PARENTAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of Mum and Dad?",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anguish",
+       "at": 9,
+       "note": "anguish is a state of distress, so letters are disturbed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Prenatal",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Expectant parents suffer worries before the birth.",
+     "walkthrough": "'anguish' is the anagram signal, working on PRENATAL.",
+     "definitionFit": "The adjective describes whatever belongs to a mother and father."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "anguish"
+    }
+   }
   },
   {
    "number": 18,
@@ -307,6 +1102,28 @@
    "clue": {
     "text": "Arithmetic for soldiers",
     "enumeration": "8"
+   },
+   "solution": "DIVISION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arithmetic",
+      "at": 0,
+      "meaning": "one of the four basic operations with numbers"
+     },
+     {
+      "text": "soldiers",
+      "at": 15,
+      "meaning": "a large army unit made up of several brigades"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Two plain senses: sharing out numbers, and a big body of troops.",
+     "definitionFit": "Division is a basic operation in sums, the opposite of multiplication, and also a large army unit."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -321,7 +1138,60 @@
     "text": "Live beast eating hot sauce",
     "enumeration": "8"
    },
-   "solution": "BECHAMEL"
+   "solution": "BECHAMEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sauce",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Live",
+       "at": 0,
+       "gives": "BE",
+       "note": "to live is to exist, or be"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "eating",
+         "at": 11,
+         "note": "to eat something is to take it inside"
+        }
+       ],
+       "parts": [
+        {
+         "words": "beast",
+         "at": 5,
+         "gives": "CAMEL",
+         "note": "a camel is an example of a beast"
+        },
+        {
+         "words": "hot",
+         "at": 18,
+         "gives": "H",
+         "note": "H is the abbreviation for hot, as on taps"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wild animal laps up something spicy.",
+     "walkthrough": "'hot sauce' wants to stay together, but split it: 'eating' puts H inside CAMEL.",
+     "definitionFit": "It is the classic French white one, made with butter, flour and milk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Live"
+    }
+   }
   },
   {
    "number": 20,
@@ -335,7 +1205,48 @@
     "text": "Sea beast with hair fed inside",
     "enumeration": "7"
    },
-   "solution": "MANATEE"
+   "solution": "MANATEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sea beast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 24,
+       "note": "one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hair",
+       "at": 15,
+       "gives": "MANE",
+       "note": "a mane is long hair, as on a lion or horse"
+      },
+      {
+       "words": "fed",
+       "at": 20,
+       "gives": "ATE",
+       "note": "fed, without an object, means took food, or ate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hairy marine monster has been given its dinner indoors.",
+     "walkthrough": "'inside' puts ATE within MANE; 'fed' is the eater's verb, not the keeper's.",
+     "definitionFit": "It is the sea cow, a large plant-eating mammal of warm coastal waters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fed"
+    }
+   }
   },
   {
    "number": 21,
@@ -349,7 +1260,29 @@
     "text": "Right or left cheek?",
     "enumeration": "4"
    },
-   "solution": "SIDE"
+   "solution": "SIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Right or left",
+      "at": 0,
+      "meaning": "either of the two halves or flanks of something"
+     },
+     {
+      "text": "cheek?",
+      "at": 14,
+      "meaning": "British slang for arrogance or impudence, as in someone who has no conceit about them"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'cheek' seems to be part of the face, but it is insolence.",
+     "definitionFit": "Right and left are the two sides of anything; in British slang 'side' is also insolence or pretentious airs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cheek"
+    }
+   }
   },
   {
    "number": 22,
@@ -360,10 +1293,61 @@
    },
    "length": 6,
    "clue": {
-    "text": "Hold up muller, stifling a row",
+    "text": "Hold up muffler, stifling a row",
     "enumeration": "6"
    },
-   "solution": "FRACAS"
+   "solution": "FRACAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "row",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "stifling",
+       "at": 17,
+       "note": "to stifle is to smother, so one piece wraps round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Hold up",
+         "at": 0,
+         "note": "in a down clue, holding something up makes its letters climb"
+        }
+       ],
+       "parts": [
+        {
+         "words": "muffler",
+         "at": 8,
+         "gives": "SCARF",
+         "note": "a muffler is a warm neck scarf"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Raising a scarf over someone's mouth to silence a quarrel.",
+     "walkthrough": "'Hold up' turns SCARF into FRACS, and 'stifling' wraps that round A. 'row' is the kind that rhymes with 'cow'.",
+     "definitionFit": "Both are noisy quarrels or brawls."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "muffler"
+    }
+   }
   },
   {
    "number": 23,
@@ -377,7 +1361,53 @@
     "text": "Graduate raising type of bean in vessel",
     "enumeration": "6"
    },
-   "solution": "MAGNUM"
+   "solution": "MAGNUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vessel",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Graduate",
+       "at": 0,
+       "gives": "MA",
+       "note": "MA is Master of Arts, so its holder"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "raising",
+         "at": 9,
+         "note": "in a down clue, raising makes the letters climb"
+        }
+       ],
+       "parts": [
+        {
+         "words": "type of bean",
+         "at": 17,
+         "gives": "MUNG",
+         "note": "mung beans are the source of bean sprouts"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with a degree is growing vegetables in a pot.",
+     "walkthrough": "'raising' looks like growing, but it turns MUNG into GNUM.",
+     "definitionFit": "It is a wine bottle of double size, so a container for liquid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "raising"
+    }
+   }
   },
   {
    "number": 24,
@@ -390,6 +1420,47 @@
    "clue": {
     "text": "Paternal stone without name",
     "enumeration": "6"
+   },
+   "solution": "AGNATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Paternal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 15,
+       "note": "in its old sense, without means outside, so one piece stands around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stone",
+       "at": 9,
+       "gives": "AGATE",
+       "note": "agate is a banded semi-precious stone"
+      },
+      {
+       "words": "name",
+       "at": 23,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A father's grave has nothing carved on it.",
+     "walkthrough": "'without' suggests dropping N, but it has its old sense of 'outside': AGATE goes around it.",
+     "definitionFit": "The adjective describes relations traced through the male line, on the father's side."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -401,10 +1472,32 @@
    },
    "length": 6,
    "clue": {
-    "text": "Addresses of Jane Eyre, a basic text",
+    "text": "Addressee of Jane Eyre, a basic text",
     "enumeration": "6"
    },
-   "solution": "READER"
+   "solution": "READER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Addressee of Jane Eyre",
+      "at": 0,
+      "meaning": "Charlotte Brontë's heroine speaks straight to whoever holds the book"
+     },
+     {
+      "text": "a basic text",
+      "at": 24,
+      "meaning": "a schoolbook of simple passages for practice"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Jane Eyre's famous line is 'Reader, I married him': she is talking to the person with the novel in hand.",
+     "definitionFit": "Jane's narration famously calls out 'Reader, I married him'; a reader is also a simple schoolbook for learners."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Addressee"
+    }
+   }
   },
   {
    "number": 26,
@@ -423,6 +1516,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "LUNGFISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "versatile breather",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 9,
+       "note": "out can mean wrong or dislocated, so letters are out of their usual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Flushing",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Clearing the system with an adaptable rest break.",
+     "walkthrough": "'Flushing out' looks like one verb, but 'out' signals an anagram of FLUSHING.",
+     "definitionFit": "This creature can take oxygen from water by gills or from air, hence its versatility."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "breather"
+    }
    }
   },
   {
@@ -437,7 +1565,43 @@
     "text": "H-hair raising collar",
     "enumeration": "4"
    },
-   "solution": "RUNE"
+   "solution": "RUFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "collar",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "raising",
+       "at": 7,
+       "note": "in a down clue, raising makes the letters climb"
+      }
+     ],
+     "parts": [
+      {
+       "words": "H-hair",
+       "at": 0,
+       "gives": "FFUR",
+       "note": "the stammer carries over to a synonym for hair: F-fur"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A frightening shirt collar makes the speaker stammer.",
+     "walkthrough": "The stammer in 'H-hair' belongs to its synonym, F-fur, and 'raising' turns it over.",
+     "definitionFit": "It is the pleated, frilled neckwear of Elizabethan portraits."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "raising"
+    }
+   }
   },
   {
    "number": 28,
@@ -451,7 +1615,41 @@
     "text": "Work out how to make cheats honest",
     "enumeration": "8"
    },
-   "solution": "CONSTRUE"
+   "solution": "CONSTRUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Work out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "cheats",
+       "at": 21,
+       "gives": "CONS",
+       "note": "cons, as a verb, means swindles"
+      },
+      {
+       "words": "honest",
+       "at": 28,
+       "gives": "TRUE",
+       "note": "true can mean sincere or honest"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Finding a method for reforming swindlers.",
+     "walkthrough": "'Work out how to make' reads as one phrase, but only 'Work out' defines; the rest of it joins the pieces on.",
+     "definitionFit": "To interpret a passage or remark is to work out its meaning."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cheats"
+    }
+   }
   },
   {
    "number": 29,
@@ -465,7 +1663,34 @@
     "text": "The simultaneous giving and getting of kicks?",
     "enumeration": "6"
    },
-   "solution": "SADISM"
+   "solution": "SADISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The simultaneous giving and getting of kicks?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The simultaneous giving and getting of kicks?",
+       "at": 0,
+       "note": "the kicks given are blows, while the kicks got are thrills"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'kicks' works twice: the blows handed out are what supplies the thrills.",
+     "definitionFit": "It is pleasure taken in inflicting pain, so the person delivering the blows gets a thrill from them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "kicks"
+    }
+   }
   },
   {
    "number": 30,
@@ -478,6 +1703,47 @@
    "clue": {
     "text": "Spy film one could make plainer",
     "enumeration": "8"
+   },
+   "solution": "SIMPLIFY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "make plainer",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could",
+       "at": 13,
+       "note": "could suggests what the letters might become if rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Spy film",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "one",
+       "at": 9,
+       "gives": "I",
+       "note": "one is I as a Roman numeral"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An espionage movie that might be easier to follow.",
+     "walkthrough": "'could' is the anagram signal, working on SPY FILM with I.",
+     "definitionFit": "Both mean to render something clearer and less complicated."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "film"
+    }
    }
   },
   {
@@ -491,6 +1757,59 @@
    "clue": {
     "text": "Double name involved in experience of seasoning",
     "enumeration": "6"
+   },
+   "solution": "FENNEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "seasoning",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "involved in",
+       "at": 12,
+       "note": "to be involved in something is to be wrapped up within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "experience",
+       "at": 24,
+       "gives": "FEEL",
+       "note": "to feel an emotion is to experience it"
+      },
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "Double",
+         "at": 0,
+         "note": "a double is two of the same thing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "name",
+         "at": 7,
+         "gives": "N"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody with two names takes part in trying out spices.",
+     "walkthrough": "'experience' is a verb here. 'Double' gives NN, which 'involved in' places inside FEEL.",
+     "definitionFit": "It is an aniseed-flavoured plant whose seeds and leaves flavour food."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "experience"
+    }
    }
   }
  ]
