@@ -15,8 +15,67 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 19 answers the paper printed",
+  "printed": {
+   "4-across": "PARAMOUNT",
+   "5-down": "RISSOLE",
+   "6-down": "MAGIC",
+   "7-down": "UNIFORMLY",
+   "8-down": "TAGUS",
+   "10-across": "GOING",
+   "12-across": "IRONCROSS",
+   "16-down": "HALFBAKED",
+   "19-down": "SHERBET",
+   "20-across": "HALCYON",
+   "20-down": "HUSBAND",
+   "21-across": "THREATENS",
+   "21-down": "TOPIC",
+   "22-down": "AISLE",
+   "23-across": "BABEL",
+   "24-down": "BRONX",
+   "25-across": "PLIES",
+   "27-across": "CONTENTED",
+   "28-across": "DIXON"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "GHOST",
+    "sure": 93,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "TASTELESS",
+    "sure": 96,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "DOORSTEPS",
+    "sure": 98,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "ADDRESS",
+    "sure": 88,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "DIVERSION",
+    "sure": 98,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "EXHUMES",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +88,63 @@
    "clue": {
     "text": "Insert key in this and turn — makes sense",
     "enumeration": "5"
+   },
+   "solution": "SIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sense",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turn",
+       "at": 23,
+       "note": "to turn is to go round the other way, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "Insert",
+         "at": 0,
+         "note": "an instruction to put one thing inside another"
+        },
+        {
+         "text": "in",
+         "at": 11,
+         "note": "says that one piece goes within the other"
+        }
+       ],
+       "parts": [
+        {
+         "words": "this",
+         "at": 14
+        },
+        {
+         "words": "key",
+         "at": 7,
+         "gives": "G",
+         "note": "G is one of the musical keys"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told how to work a lock, and the instruction is clear.",
+     "walkthrough": "The key is musical, not for a lock: 'Insert ... in' puts G into THIS to make THGIS, and 'turn' reads that backwards.",
+     "definitionFit": "Seeing is one of the five faculties of perception."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "key"
+    }
    }
   },
   {
@@ -42,6 +158,63 @@
    "clue": {
     "text": "Bed is put up' and Dora arranged other furniture",
     "enumeration": "9"
+   },
+   "solution": "SIDEBOARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "other furniture",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "put up",
+         "at": 7,
+         "note": "in a down entry, sent upwards, so the letters are read from the bottom"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Bed is",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "arranged",
+         "at": 24,
+         "note": "set out in a new order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dora",
+         "at": 19,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "While a bed is assembled, Dora positions the rest of the room.",
+     "walkthrough": "'Put up' reads BED IS backwards as SIDEB, since this is a down clue; 'arranged' turns DORA into OARD.",
+     "definitionFit": "It is a dining-room piece for storing crockery, so furniture other than a bed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dora"
+    }
    }
   },
   {
@@ -55,6 +228,34 @@
    "clue": {
     "text": "Shady sort of writer?",
     "enumeration": "5"
+   },
+   "solution": "GHOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shady sort of writer?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shady sort of writer?",
+       "at": 0,
+       "note": "a shade is a spirit of the dead, and this writer stays unseen behind another's name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Shady' suggests dishonest, but a shade is a spirit. The same word names someone who writes books for others to sign.",
+     "definitionFit": "A spirit is a shade, and the word also names an author who writes unseen for someone else."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Shady"
+    }
    }
   },
   {
@@ -68,6 +269,29 @@
    "clue": {
     "text": "It's in bad form to be so insipid",
     "enumeration": "9"
+   },
+   "solution": "TASTELESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's in bad form to be so",
+      "at": 0,
+      "meaning": "describes behaviour that is vulgar or offensive"
+     },
+     {
+      "text": "insipid",
+      "at": 26,
+      "meaning": "bland, having no flavour"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first part describes vulgar behaviour and the second describes bland food.",
+     "definitionFit": "Vulgar conduct shows poor judgment of what is proper, while bland food has no flavour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "form"
+    }
    }
   },
   {
@@ -82,7 +306,42 @@
     "text": "Supreme horse from Brazil?",
     "enumeration": "9"
    },
-   "solution": "PARAMOUNT"
+   "solution": "PARAMOUNT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Supreme",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "from Brazil",
+       "at": 14,
+       "gives": "PARA",
+       "note": "Para is a state and port in northern Brazil"
+      },
+      {
+       "words": "horse",
+       "at": 8,
+       "gives": "MOUNT",
+       "note": "a mount is a horse for riding"
+      }
+     ]
+    },
+    "spelling": "PARÁ MOUNT",
+    "explanation": {
+     "surface": "A champion South American racehorse is being praised.",
+     "walkthrough": "Pará is a Brazilian state, also a name for the port of Belém. Its horse would be a Pará mount, so the place comes first.",
+     "definitionFit": "Both describe whatever ranks above everything else."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "horse"
+    }
+   }
   },
   {
    "number": 4,
@@ -95,6 +354,41 @@
    "clue": {
     "text": "Proposition put before girl",
     "enumeration": "7"
+   },
+   "solution": "PREMISS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Proposition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "put before",
+       "at": 12,
+       "gives": "PRE",
+       "note": "pre- is the prefix meaning before"
+      },
+      {
+       "words": "girl",
+       "at": 23,
+       "gives": "MISS",
+       "note": "a miss is a girl"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman receives an offer, possibly an improper one.",
+     "walkthrough": "The proposition is one in logic rather than an offer. This is a variant spelling of the more usual one ending in E.",
+     "definitionFit": "In logic it is a statement from which a conclusion is drawn."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Proposition"
+    }
    }
   },
   {
@@ -109,7 +403,53 @@
     "text": "King is given fish dish",
     "enumeration": "7"
    },
-   "solution": "RISSOLE"
+   "solution": "RISSOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dish",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "given",
+       "at": 8,
+       "note": "one thing is handed to another, so the pieces are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "King",
+       "at": 0,
+       "gives": "R",
+       "note": "R stands for rex, Latin for king"
+      },
+      {
+       "words": "is",
+       "at": 5,
+       "note": "taken as written"
+      },
+      {
+       "words": "fish",
+       "at": 14,
+       "gives": "SOLE",
+       "note": "sole is a flatfish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch is served a seafood course.",
+     "walkthrough": "R is short for rex, and 'fish' and 'dish' are separate: only the last word is the definition, and it is usually meat.",
+     "definitionFit": "It is a fried cake of minced meat, served as a meal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fish"
+    }
+   }
   },
   {
    "number": 6,
@@ -123,7 +463,34 @@
     "text": "Was employed for a spell?",
     "enumeration": "5"
    },
-   "solution": "MAGIC"
+   "solution": "MAGIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Was employed for a spell?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Was employed for a spell?",
+       "at": 0,
+       "note": "the spell is a wizard's incantation, not a period of time"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like someone's short-term job, but the spell is the kind a witch casts, and the question is what was used for it.",
+     "definitionFit": "A wizard's incantation makes use of supernatural power."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spell"
+    }
+   }
   },
   {
    "number": 7,
@@ -137,7 +504,46 @@
     "text": "Invariably give rum? Only if in cocktail",
     "enumeration": "9"
    },
-   "solution": "UNIFORMLY"
+   "solution": "UNIFORMLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Invariably",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in cocktail",
+       "at": 29,
+       "note": "a cocktail is a mixed drink, so the letters are mixed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rum",
+       "at": 16,
+       "note": "taken as written"
+      },
+      {
+       "words": "Only if",
+       "at": 21,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A host asks about serving rum, and is told to do so only as a mixed drink.",
+     "walkthrough": "The question mark hides that the fodder runs straight on: 'in cocktail' mixes RUM ONLY IF.",
+     "definitionFit": "Both adverbs mean without any change from one case to the next."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cocktail"
+    }
+   }
   },
   {
    "number": 8,
@@ -151,7 +557,39 @@
     "text": "Follow us to the river",
     "enumeration": "5"
    },
-   "solution": "TAGUS"
+   "solution": "TAGUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the river",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Follow",
+       "at": 0,
+       "gives": "TAG",
+       "note": "to tag, or tag along, is to follow"
+      },
+      {
+       "words": "us",
+       "at": 7,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group invites others to come along to the water's edge.",
+     "walkthrough": "'Us' is used as it stands, after a short word for follow.",
+     "definitionFit": "It flows through Spain and Portugal, reaching the sea at Lisbon."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -164,6 +602,30 @@
    "clue": {
     "text": "Thick slices of bread passed over by guests",
     "enumeration": "9"
+   },
+   "solution": "DOORSTEPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thick slices of bread",
+      "at": 0,
+      "meaning": "British slang for chunky cuts off a loaf"
+     },
+     {
+      "text": "passed over by guests",
+      "at": 22,
+      "meaning": "visitors cross them on their way into a house"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Passed over' suggests guests declining the bread; they are really walking across something on the way in. The bread sense is British slang.",
+     "definitionFit": "British slang calls chunky cuts of loaf after the stone slabs at a house entrance, which visitors walk over."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "passed"
+    }
    }
   },
   {
@@ -178,7 +640,41 @@
     "text": "Order to enter note of proceeding",
     "enumeration": "5"
    },
-   "solution": "GOING"
+   "solution": "GOING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "proceeding",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Order to enter",
+       "at": 0,
+       "gives": "GOIN",
+       "note": "'Go in!' commands someone to enter"
+      },
+      {
+       "words": "note",
+       "at": 15,
+       "gives": "G",
+       "note": "G is a note of the musical scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clerk is told to record a memo about some legal business.",
+     "walkthrough": "'Order to enter' is a whole command, two words run together, and the note is musical.",
+     "definitionFit": "Both are participles for moving along."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 11,
@@ -191,6 +687,45 @@
    "clue": {
     "text": "Endless dairy produce in Montana?",
     "enumeration": "5"
+   },
+   "solution": "BUTTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Montana?",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Endless",
+       "at": 0,
+       "note": "without an end, so the final letter is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dairy produce",
+       "at": 8,
+       "gives": "BUTTER",
+       "note": "butter is made in a dairy"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An American state seems to turn out limitless milk and cheese.",
+     "walkthrough": "'Endless' sounds like plenty but takes the last letter, R, off BUTTER. The definition only tells you where to look on the map.",
+     "definitionFit": "The place is a mining city located in that American state."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Endless"
+    }
    }
   },
   {
@@ -211,7 +746,41 @@
      }
     ]
    },
-   "solution": "IRONCROSS"
+   "solution": "IRONCROSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Decoration",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "club",
+       "at": 17,
+       "gives": "IRON",
+       "note": "an iron is a type of golf club"
+      },
+      {
+       "words": "peevish",
+       "at": 22,
+       "gives": "CROSS",
+       "note": "cross means bad-tempered"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Redecorating the premises has put the members in a bad mood.",
+     "walkthrough": "The club is for golf, and the decoration is a medal rather than paint and wallpaper.",
+     "definitionFit": "It is a German military medal, and medals are called decorations."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "club"
+    }
+   }
   },
   {
    "number": 13,
@@ -224,6 +793,29 @@
    "clue": {
     "text": "Perhaps name successor in speech",
     "enumeration": "7"
+   },
+   "solution": "ADDRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perhaps name successor",
+      "at": 0,
+      "meaning": "the item that comes after your name on a form"
+     },
+     {
+      "text": "speech",
+      "at": 26,
+      "meaning": "a formal talk given to an audience"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Name' looks like a verb, appointing an heir. It is a noun: on a form, the successor to 'name' is where you live.",
+     "definitionFit": "Forms ask for one's name and then where one lives; the same word is a formal talk."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "name"
+    }
    }
   },
   {
@@ -238,7 +830,29 @@
     "text": "Recreation followed by a motorist?",
     "enumeration": "9"
    },
-   "solution": "DIVERSION"
+   "solution": "DIVERSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Recreation",
+      "at": 0,
+      "meaning": "a pastime or amusement"
+     },
+     {
+      "text": "followed by a motorist?",
+      "at": 11,
+      "meaning": "a driver takes this route when the road ahead is closed"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Followed by' is not about order: in Britain a driver follows this detour, signposted round a closed road.",
+     "definitionFit": "It means an amusement, and in Britain a detour that drivers take round roadworks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "followed"
+    }
+   }
   },
   {
    "number": 15,
@@ -252,7 +866,34 @@
     "text": "Gets up late for examination, perhaps",
     "enumeration": "7"
    },
-   "solution": "EXHUMES"
+   "solution": "EXHUMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gets up late for examination, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gets up late for examination, perhaps",
+       "at": 0,
+       "note": "'late' means dead, and the dead person is raised from the ground for a post-mortem"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "No student has overslept: 'late' means dead, so someone buried is being brought up for an examination by pathologists.",
+     "definitionFit": "Digging up a body, often so that pathologists can inspect it, raises the 'late' person."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "late"
+    }
+   }
   },
   {
    "number": 16,
@@ -272,7 +913,29 @@
      }
     ]
    },
-   "solution": "HALFBAKED"
+   "solution": "HALFBAKED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not properly done",
+      "at": 0,
+      "meaning": "undercooked, taken from the oven too soon"
+     },
+     {
+      "text": "crude",
+      "at": 20,
+      "meaning": "ill thought out, as of a plan"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Done' is meant in the kitchen sense, cooked through.",
+     "definitionFit": "Food taken from the oven too early is undercooked, and a poorly thought-out scheme is similarly raw."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "done"
+    }
+   }
   },
   {
    "number": 17,
@@ -286,7 +949,52 @@
     "text": "Card shows score has not risen",
     "enumeration": "9"
    },
-   "solution": "SINGLETON"
+   "solution": "SINGLETON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Card",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "score",
+       "at": 11,
+       "gives": "SINGLE",
+       "note": "a single is a score of one run in cricket"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "risen",
+         "at": 25,
+         "note": "gone up, so in a down entry the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "not",
+         "at": 21,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A golfer's or batsman's record shows no improvement.",
+     "walkthrough": "'Not risen' splits: NOT itself has risen, giving TON in this down clue. A single is one run in cricket.",
+     "definitionFit": "In bridge it is the only one held of a suit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Card"
+    }
+   }
   },
   {
    "number": 18,
@@ -300,7 +1008,43 @@
     "text": "Plans a town in Wiltshire, it's said",
     "enumeration": "7"
    },
-   "solution": "DEVISES"
+   "solution": "DEVISES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plans",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "DEVISES",
+     "indicators": [
+      {
+       "text": "it's said",
+       "at": 27,
+       "note": "spoken, so a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a town in Wiltshire",
+       "at": 6,
+       "gives": "DEVIZES",
+       "note": "Devizes is a market town in Wiltshire, a county in south-west England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that someone is designing a new English settlement.",
+     "walkthrough": "'Plans' is a verb. Devizes is a market town in Wiltshire, in south-west England, and 'it's said' gives it by ear.",
+     "definitionFit": "Both verbs mean works out a scheme."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Plans"
+    }
+   }
   },
   {
    "number": 19,
@@ -314,7 +1058,48 @@
     "text": "Simple to enter firm — supply a drink",
     "enumeration": "7"
    },
-   "solution": "SHERBET"
+   "solution": "SHERBET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a drink",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to enter",
+       "at": 7,
+       "note": "to go into something, so one piece goes inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "firm",
+       "at": 16,
+       "gives": "SET",
+       "note": "something set has become firm"
+      },
+      {
+       "words": "Simple",
+       "at": 0,
+       "gives": "HERB",
+       "note": "a simple is an old word for a medicinal herb"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Getting into a company is easy: just buy someone a drink.",
+     "walkthrough": "'Simple' is a noun, an old word for a medicinal plant, and 'firm' is an adjective. 'To enter' puts HERB inside SET.",
+     "definitionFit": "It is a cooling fruit beverage of the Middle East, and a fizzy one in Britain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Simple"
+    }
+   }
   },
   {
    "number": 20,
@@ -328,7 +1113,29 @@
     "text": "Calm and peaceful flier",
     "enumeration": "7"
    },
-   "solution": "HALCYON"
+   "solution": "HALCYON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Calm and peaceful",
+      "at": 0,
+      "meaning": "an adjective used of serene, untroubled days"
+     },
+     {
+      "text": "flier",
+      "at": 18,
+      "meaning": "a bird, the kingfisher of legend"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The flier is a bird: in Greek myth the kingfisher calmed the sea while it nested, which is how the word came to mean peaceful.",
+     "definitionFit": "The mythical kingfisher stilled the waves, so its name also describes serene days."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flier"
+    }
+   }
   },
   {
    "number": 20,
@@ -342,7 +1149,30 @@
     "text": "Housewife's favourite conserve?",
     "enumeration": "7"
    },
-   "solution": "HUSBAND"
+   "solution": "HUSBAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Housewife's favourite",
+      "at": 0,
+      "meaning": "the man a married woman is expected to prefer"
+     },
+     {
+      "text": "conserve",
+      "at": 22,
+      "meaning": "a verb, to use sparingly and save"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Conserve' looks like jam, the housewife's favourite spread; it is a verb meaning to use thriftily.",
+     "definitionFit": "A wife ought to like her spouse best, and as a verb the word means to manage resources thriftily."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "conserve"
+    }
+   }
   },
   {
    "number": 21,
@@ -356,7 +1186,52 @@
     "text": "Menaces the RA for altering figures",
     "enumeration": "9"
    },
-   "solution": "THREATENS"
+   "solution": "THREATENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Menaces",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "for altering",
+         "at": 15,
+         "note": "something due for altering will be changed, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the RA",
+         "at": 8,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "figures",
+       "at": 28,
+       "gives": "TENS",
+       "note": "tens are numbers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone bullies the Royal Academy over statues or paintings it has changed.",
+     "walkthrough": "RA suggests the Royal Academy of Arts, but it is only letters: 'for altering' rearranges THE RA into THREA. The figures are numbers.",
+     "definitionFit": "Both verbs mean intimidates with the prospect of harm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "figures"
+    }
+   }
   },
   {
    "number": 21,
@@ -370,7 +1245,58 @@
     "text": "Subject to Bobby coming about one",
     "enumeration": "5"
    },
-   "solution": "TOPIC"
+   "solution": "TOPIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Subject",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to",
+       "at": 8,
+       "note": "taken as written"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "coming about",
+         "at": 17,
+         "note": "about can mean around, so one piece surrounds the other"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Bobby",
+         "at": 11,
+         "gives": "PC",
+         "note": "a bobby is a British policeman, or PC (police constable)"
+        },
+        {
+         "words": "one",
+         "at": 30,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something depends on a man called Bobby dropping by about a matter.",
+     "walkthrough": "'Subject to' splits: TO is wordplay. A bobby is a British police constable, and 'coming about' wraps PC round I.",
+     "definitionFit": "Both mean the matter under discussion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bobby"
+    }
+   }
   },
   {
    "number": 22,
@@ -384,7 +1310,45 @@
     "text": "Passage in which Rabelais' levity appears?",
     "enumeration": "5"
    },
-   "solution": "AISLE"
+   "solution": "AISLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Passage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in which",
+       "at": 8,
+       "note": "says to look inside the words themselves"
+      },
+      {
+       "text": "appears",
+       "at": 34,
+       "note": "can be seen, as the letters can in the words printed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rabelais' levity",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reader looks for the extract that shows a French satirist's humour.",
+     "walkthrough": "The passage is one to walk along, not a piece of text by Rabelais, the bawdy French satirist.",
+     "definitionFit": "It is a walkway between rows of seats."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Passage"
+    }
+   }
   },
   {
    "number": 23,
@@ -398,7 +1362,40 @@
     "text": "Confused noise from child learner",
     "enumeration": "5"
    },
-   "solution": "BABEL"
+   "solution": "BABEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Confused noise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "child",
+       "at": 20,
+       "gives": "BABE",
+       "note": "a babe is a very young child"
+      },
+      {
+       "words": "learner",
+       "at": 26,
+       "gives": "L",
+       "note": "L is the learner driver's plate in Britain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young pupil is making an unintelligible racket.",
+     "walkthrough": "L comes from the red L that learner drivers in Britain must display.",
+     "definitionFit": "The biblical tower where languages were muddled gave its name to any jumble of voices."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -412,7 +1409,47 @@
     "text": "Lines written on unknown part of New York",
     "enumeration": "5"
    },
-   "solution": "BRONX"
+   "solution": "BRONX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of New York",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Lines",
+       "at": 0,
+       "gives": "BR",
+       "note": "BR is British Rail, the former national railway"
+      },
+      {
+       "words": "written on",
+       "at": 6,
+       "gives": "ON",
+       "note": "on is used as it stands"
+      },
+      {
+       "words": "unknown",
+       "at": 17,
+       "gives": "X",
+       "note": "X is the unknown quantity in algebra"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Verses have been composed about an obscure district of an American city.",
+     "walkthrough": "The lines are railway lines: BR was British Rail, Britain's former national network.",
+     "definitionFit": "It is one of that city's five boroughs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lines"
+    }
+   }
   },
   {
    "number": 25,
@@ -426,7 +1463,53 @@
     "text": "Put money in confectionery works",
     "enumeration": "5"
    },
-   "solution": "PLIES"
+   "solution": "PLIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "works",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Put",
+       "at": 0,
+       "note": "an instruction to place one piece somewhere"
+      },
+      {
+       "text": "in",
+       "at": 10,
+       "note": "says that one piece goes within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "confectionery",
+       "at": 13,
+       "gives": "PIES",
+       "note": "pies are among the goods a pastry-cook makes"
+      },
+      {
+       "words": "money",
+       "at": 4,
+       "gives": "L",
+       "note": "L is the pound sign, from Latin libra"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An investor is advised to back a sweet factory.",
+     "walkthrough": "'Works' looks like part of a factory but is a verb. 'Put ... in' places L, for pounds, inside PIES.",
+     "definitionFit": "Someone who carries on a trade diligently works at it, as in 'he plies his trade'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "works"
+    }
+   }
   },
   {
    "number": 26,
@@ -439,6 +1522,54 @@
    "clue": {
     "text": "Not entirely a scab, it seems, this Indian?",
     "enumeration": "9"
+   },
+   "solution": "BLACKFOOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this Indian?",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "Not entirely",
+       "at": 0,
+       "note": "only a part stands in for the whole, so one stretch is swapped for a smaller part of it"
+      },
+      {
+       "text": "it seems",
+       "at": 21,
+       "note": "marks the swap as fanciful, a matter of appearance"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a scab",
+       "at": 13,
+       "gives": "BLACKLEG",
+       "note": "a blackleg is a strike-breaker, as is a scab"
+      },
+      {
+       "gives": "LEG"
+      },
+      {
+       "gives": "FOOT"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Doubt is cast on whether a Native American really broke a strike.",
+     "walkthrough": "A scab is a blackleg, British slang for a strike-breaker. 'Not entirely' and 'it seems' say to take only part of the leg, so LEG becomes FOOT.",
+     "definitionFit": "The name belongs to a Native American people of the northern plains."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "scab"
+    }
    }
   },
   {
@@ -453,7 +1584,52 @@
     "text": "Satisfied with short story Dent reprinted",
     "enumeration": "9"
    },
-   "solution": "CONTENTED"
+   "solution": "CONTENTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Satisfied",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "short story",
+       "at": 15,
+       "gives": "CONTE",
+       "note": "a conte is a short tale, from French"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "reprinted",
+         "at": 32,
+         "note": "printed again, so the letters are set in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dent",
+         "at": 27,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reader is pleased with a brief tale that a publisher has reissued.",
+     "walkthrough": "Dent was a London publisher, known for Everyman's Library. Here it is only letters: 'reprinted' rearranges DENT into NTED.",
+     "definitionFit": "Both describe someone happy with what they have."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dent"
+    }
+   }
   },
   {
    "number": 28,
@@ -467,7 +1643,34 @@
     "text": "Bobby Warner's character?",
     "enumeration": "5"
    },
-   "solution": "DIXON"
+   "solution": "DIXON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bobby Warner's character?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bobby Warner's character?",
+       "at": 0,
+       "note": "a bobby is a British policeman, and Jack Warner was the actor who played one on television"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Bobby is not Warner's first name. It is British slang for a policeman, the part Jack Warner played in the long-running BBC series about Dock Green.",
+     "definitionFit": "Jack Warner starred as the kindly police constable George of Dock Green on BBC television."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bobby"
+    }
+   }
   }
  ]
 }
