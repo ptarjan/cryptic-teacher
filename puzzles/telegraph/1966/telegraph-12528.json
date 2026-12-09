@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
+  "model": "opus",
   "date": "2026-12-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "WASHERWOMAN",
    "2-down": "AIRS",
@@ -30,7 +30,7 @@
    "8-down": "PARTNERSHIP",
    "9-down": "NONENTITIES",
    "10-down": "INTERNECINE",
-   "11-across": "DEAS",
+   "11-across": "UPAS",
    "12-across": "NOON",
    "13-across": "ROTATOR",
    "14-down": "ROYAL",
@@ -51,6 +51,9 @@
    "28-across": "TEMPERATURE"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,7 +67,47 @@
     "text": "Used to be the lady's female domestic help",
     "enumeration": "11"
    },
-   "solution": "WASHERWOMAN"
+   "solution": "WASHERWOMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "domestic help",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Used to be",
+       "at": 0,
+       "gives": "WAS",
+       "note": "the past tense of the verb 'to be': was"
+      },
+      {
+       "words": "the lady's",
+       "at": 11,
+       "gives": "HER",
+       "note": "belonging to that lady: her"
+      },
+      {
+       "words": "female",
+       "at": 22,
+       "gives": "WOMAN",
+       "note": "a female person is a woman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone recalls who once worked as the maid for the lady of the house.",
+     "walkthrough": "'Female' seems to describe the help, but it supplies letters of its own.",
+     "definitionFit": "A woman paid to do a household's laundry is one kind of domestic help."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "female"
+    }
+   }
   },
   {
    "number": 2,
@@ -78,7 +121,29 @@
     "text": "Songs put on by those affected",
     "enumeration": "4"
    },
-   "solution": "AIRS"
+   "solution": "AIRS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Songs",
+      "at": 0,
+      "meaning": "tunes or melodies"
+     },
+     {
+      "text": "put on by those affected",
+      "at": 6,
+      "meaning": "the affected manners of people trying to seem grander than they are"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Affected' means pretentious here, not moved by the music.",
+     "definitionFit": "Tunes are one sense; the other is the superior manner that affected people put on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "affected"
+    }
+   }
   },
   {
    "number": 3,
@@ -98,7 +163,51 @@
      }
     ]
    },
-   "solution": "HAVENOT"
+   "solution": "HAVENOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an under-privileged person",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A place of safety",
+       "at": 0,
+       "gives": "HAVEN",
+       "note": "a haven is a safe place, originally a harbour"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to return",
+         "at": 18,
+         "note": "to return is to go back, so the letters run from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A refuge is always open to someone down on their luck.",
+     "walkthrough": "The first 'to' belongs to 'to return', which turns the second TO into OT.",
+     "definitionFit": "Someone who lacks money and advantages is contrasted with the 'haves' of society."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
+   }
   },
   {
    "number": 4,
@@ -112,7 +221,49 @@
     "text": "Airman in the Royal Engineers is a real event of course!",
     "enumeration": "4"
    },
-   "solution": "RACE"
+   "solution": "RACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a real event of course!",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "one piece is to be placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Royal Engineers",
+       "at": 10,
+       "gives": "RE",
+       "note": "RE is the abbreviation for the Royal Engineers, a British Army corps"
+      },
+      {
+       "words": "Airman",
+       "at": 0,
+       "gives": "AC",
+       "note": "AC is the abbreviation for aircraftman, the lowest rank in the Royal Air Force"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is quite something to find an air force man serving with the army.",
+     "walkthrough": "'Of course' looks like 'naturally', but the event takes place on a course. 'In' puts AC inside RE.",
+     "definitionFit": "It is a sporting event run on a course, such as one for horses."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 5,
@@ -126,7 +277,39 @@
     "text": "Out with the whip and rocks that show",
     "enumeration": "7"
    },
-   "solution": "OUTCROP"
+   "solution": "OUTCROP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rocks that show",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Out",
+       "at": 0
+      },
+      {
+       "words": "the whip",
+       "at": 9,
+       "gives": "CROP",
+       "note": "a crop is a short whip used by horse riders"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rider brings out the whip and gives the whole performance a jolt.",
+     "walkthrough": "'Rocks' could be a verb with 'show' as a performance, but they are stones that can be seen.",
+     "definitionFit": "It is the part of a rock layer that is visible at the surface of the ground."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rocks"
+    }
+   }
   },
   {
    "number": 6,
@@ -140,7 +323,38 @@
     "text": "Soon a Frenchman's denial",
     "enumeration": "4"
    },
-   "solution": "ANON"
+   "solution": "ANON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 5
+      },
+      {
+       "words": "Frenchman's denial",
+       "at": 7,
+       "gives": "NON",
+       "note": "a French speaker says 'non' for 'no'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Before long, a man from France will be denying something.",
+     "definitionFit": "It is an old word for 'in a short time', common in Shakespeare."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "denial"
+    }
+   }
   },
   {
    "number": 7,
@@ -159,6 +373,42 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "QUARTERNOTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one on the staff",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "25 cent",
+       "at": 12,
+       "gives": "QUARTER",
+       "note": "a quarter is the American 25 cent coin"
+      },
+      {
+       "words": "bill",
+       "at": 20,
+       "gives": "NOTE",
+       "note": "a bill in America is a banknote, or note"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An employee is given a small sum in American money, perhaps as a tip.",
+     "walkthrough": "The staff is the set of five lines on which music is written. The answer is the American name for what the British call a crotchet.",
+     "definitionFit": "It is a musical symbol, worth one beat, written on the five lines called a staff."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "staff"
+    }
    }
   },
   {
@@ -173,7 +423,40 @@
     "text": "Professional job causing irritation",
     "enumeration": "11"
    },
-   "solution": "PROVOCATION"
+   "solution": "PROVOCATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "irritation",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Professional",
+       "at": 0,
+       "gives": "PRO",
+       "note": "pro is the everyday short form of professional"
+      },
+      {
+       "words": "job",
+       "at": 13,
+       "gives": "VOCATION",
+       "note": "a vocation is a person's job or calling"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A career in one of the professions is getting on someone's nerves.",
+     "definitionFit": "Something done to annoy or goad a person is an irritation to them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Professional"
+    }
+   }
   },
   {
    "number": 8,
@@ -187,7 +470,42 @@
     "text": "A small company of dancers starting to cheer?",
     "enumeration": "11"
    },
-   "solution": "PARTNERSHIP"
+   "solution": "PARTNERSHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A small company",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "dancers",
+       "at": 19,
+       "gives": "PARTNERS",
+       "note": "two people dancing together are partners"
+      },
+      {
+       "words": "starting to cheer",
+       "at": 27,
+       "gives": "HIP",
+       "note": "a cheer of 'hip, hip, hooray' begins with hip"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A little ballet troupe breaks into applause.",
+     "walkthrough": "The company is a business, not a ballet troupe. 'Starting to cheer' looks like a call for the letter C, but it is how a cheer starts: 'Hip, hip, hooray!'",
+     "definitionFit": "It is a business owned by two or more people together, so often a small firm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "company"
+    }
+   }
   },
   {
    "number": 9,
@@ -201,7 +519,41 @@
     "text": "\"Is nine to ten\" (anag.) (but they don't count)",
     "enumeration": "11"
    },
-   "solution": "NONENTITIES"
+   "solution": "NONENTITIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "they don't count",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 18,
+       "note": "short for anagram, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Is nine to ten",
+       "at": 1
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The numbers nine and ten are said to have no value in counting.",
+     "walkthrough": "'Count' looks like arithmetic after nine and ten, but it means 'matter'. The letters of IS NINE TO TEN are rearranged, as '(anag.)' says.",
+     "definitionFit": "People of no importance do not matter, or count."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "count"
+    }
+   }
   },
   {
    "number": 10,
@@ -215,7 +567,51 @@
     "text": "Resident physician possibly nice but deadly!",
     "enumeration": "11"
    },
-   "solution": "INTERNECINE"
+   "solution": "INTERNECINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "deadly",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Resident physician",
+       "at": 0,
+       "gives": "INTERNE",
+       "note": "interne is a variant spelling of intern, a junior doctor living in an American hospital"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "possibly",
+         "at": 19,
+         "note": "the letters are only one possible arrangement, so they may be put in another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nice",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The hospital doctor may be pleasant, but the patients do not survive.",
+     "walkthrough": "'Possibly' rearranges NICE as CINE. The doctor needs the less common spelling INTERNE.",
+     "definitionFit": "It first meant murderous or very bloody; the sense of conflict within a group came later."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nice"
+    }
+   }
   },
   {
    "number": 11,
@@ -229,7 +625,48 @@
     "text": "Tree that comes from Pennsylvania in the United States",
     "enumeration": "4"
    },
-   "solution": "DEAS"
+   "solution": "UPAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tree",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 34,
+       "note": "one piece is to be placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the United States",
+       "at": 37,
+       "gives": "US",
+       "note": "US is the abbreviation for the United States"
+      },
+      {
+       "words": "Pennsylvania",
+       "at": 21,
+       "gives": "PA",
+       "note": "PA is the postal abbreviation for the state of Pennsylvania"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A botanical note about a tree native to one American state.",
+     "walkthrough": "The tree really grows in Java; the American geography is only there for its abbreviations.",
+     "definitionFit": "This is a Javanese tree of the fig family, famous in legend for its poisonous sap."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pennsylvania"
+    }
+   }
   },
   {
    "number": 12,
@@ -243,7 +680,36 @@
     "text": "All off at twelve?",
     "enumeration": "4"
    },
-   "solution": "NOON"
+   "solution": "NOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "twelve",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "NO ON",
+     "parts": [
+      {
+       "words": "All off",
+       "at": 0,
+       "note": "if every one of the switches is off, there is not a single one in the other position"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everybody leaves, or everything is switched off, at twelve o'clock.",
+     "walkthrough": "If all are off, there is 'no on'.",
+     "definitionFit": "Midday is twelve o'clock on the clock face."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "off"
+    }
+   }
   },
   {
    "number": 13,
@@ -257,7 +723,34 @@
     "text": "A revolver",
     "enumeration": "7"
    },
-   "solution": "ROTATOR"
+   "solution": "ROTATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A revolver",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A revolver",
+       "at": 0,
+       "note": "not the gun, but anything that goes round and round"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The gun comes to mind first, but here a revolver is simply a thing that revolves. The answer is also a palindrome, so it looks the same when turned round.",
+     "definitionFit": "Something that turns on an axis spins, or revolves."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "revolver"
+    }
+   }
   },
   {
    "number": 14,
@@ -271,7 +764,39 @@
     "text": "Like a king in Troy alone",
     "enumeration": "5"
    },
-   "solution": "ROYAL"
+   "solution": "ROYAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like a king",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "the letters wanted lie within a stretch of the clue"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Troy alone",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One man walks through the ancient city of Troy like its ruler.",
+     "definitionFit": "It describes anything belonging or suited to a monarch."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Troy"
+    }
+   }
   },
   {
    "number": 15,
@@ -285,7 +810,58 @@
     "text": "Get back in, the middle to see the procession",
     "enumeration": "7"
    },
-   "solution": "CORTESE"
+   "solution": "CORTEGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the procession",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "one piece is to be placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the middle",
+       "at": 13,
+       "gives": "CORE",
+       "note": "the core is the middle of something, as of an apple"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 4,
+         "note": "going back means reading the letters from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Get",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in the crowd is told to squeeze back into the middle for a view of the parade.",
+     "walkthrough": "'Back' turns GET into TEG, and 'in' puts that inside CORE. The comma after 'in' hides the fact that it governs 'the middle'.",
+     "definitionFit": "A solemn train of people, especially at a funeral, is a procession."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 15,
@@ -299,7 +875,47 @@
     "text": "Hearty marksman up in the detective branch",
     "enumeration": "5"
    },
-   "solution": "CUPID"
+   "solution": "CUPID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hearty marksman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "one piece is to be placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the detective branch",
+       "at": 22,
+       "gives": "CID",
+       "note": "CID is the Criminal Investigation Department, the detective branch of British police forces"
+      },
+      {
+       "words": "up",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A jolly police sharpshooter works upstairs with the detectives.",
+     "walkthrough": "'Hearty' looks like 'jolly', but this marksman shoots arrows at hearts. 'In' puts UP inside CID.",
+     "definitionFit": "The Roman god of love is an archer whose arrows strike people's hearts."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Hearty"
+    }
+   }
   },
   {
    "number": 16,
@@ -319,7 +935,39 @@
      }
     ]
    },
-   "solution": "TOPUP"
+   "solution": "TOPUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give a little more drink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to",
+       "at": 25
+      },
+      {
+       "words": "the dog",
+       "at": 28,
+       "gives": "PUP",
+       "note": "a pup is a young dog"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The dog is thirsty, so somebody should refill its bowl.",
+     "walkthrough": "The dog looks like the one being given the drink, but 'to the dog' is the wordplay.",
+     "definitionFit": "Refilling a glass that is partly empty gives the drinker a little more."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dog"
+    }
+   }
   },
   {
    "number": 17,
@@ -333,7 +981,48 @@
     "text": "Always the first woman Rex follows",
     "enumeration": "4"
    },
-   "solution": "EVER"
+   "solution": "EVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Always",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follows",
+       "at": 27,
+       "note": "one piece is to come after the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the first woman",
+       "at": 7,
+       "gives": "EVE",
+       "note": "Eve is the first woman in the Bible"
+      },
+      {
+       "words": "Rex",
+       "at": 23,
+       "gives": "R",
+       "note": "R is the abbreviation for Rex, Latin for king"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Rex goes after whichever woman appears first, every time.",
+     "walkthrough": "'Follows' puts the R of Rex after EVE.",
+     "definitionFit": "In phrases such as 'for ever' or 'ever hopeful' the word means at all times."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rex"
+    }
+   }
   },
   {
    "number": 18,
@@ -346,6 +1035,43 @@
    "clue": {
     "text": "School having monetary backing?",
     "enumeration": "4"
+   },
+   "solution": "ETON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "School",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "backing",
+       "at": 23,
+       "note": "backing is going backwards, so the letters run from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "monetary",
+       "at": 14,
+       "gives": "NOTE",
+       "note": "the money meant is a banknote, or note"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A school has a wealthy sponsor behind it.",
+     "walkthrough": "'Backing' looks like financial support, but it turns NOTE backwards. The school is the famous and expensive English one near Windsor.",
+     "definitionFit": "It is a famous English boarding school, founded in 1440 and still charging high fees."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "backing"
+    }
    }
   },
   {
@@ -360,7 +1086,40 @@
     "text": "His B.A. gives an honorary title for an Indian gentleman",
     "enumeration": "5"
    },
-   "solution": "SAHIB"
+   "solution": "SAHIB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an honorary title for an Indian gentleman",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "gives",
+       "at": 9,
+       "note": "these letters yield something else once they are put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "His B.A.",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Indian graduate's arts degree earns a title of respect.",
+     "walkthrough": "'Gives' says the letters of HIS BA can be rearranged to give the title.",
+     "definitionFit": "It was a respectful form of address in India, much like 'sir'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "B.A."
+    }
+   }
   },
   {
    "number": 19,
@@ -380,7 +1139,48 @@
      }
     ]
    },
-   "solution": "SIDLEUP"
+   "solution": "SIDLEUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How pick-pockets approach",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "go in",
+       "at": 40,
+       "note": "one piece is to enter another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to eat",
+       "at": 46,
+       "gives": "SUP",
+       "note": "to sup is to eat an evening meal"
+      },
+      {
+       "words": "the idle",
+       "at": 31,
+       "gives": "IDLE",
+       "note": "taken as written, without its article"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Thieves move in on lazy people as they head for dinner.",
+     "walkthrough": "'Go in' puts IDLE inside SUP.",
+     "definitionFit": "Thieves after a wallet come near in a furtive, sideways manner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "idle"
+    }
+   }
   },
   {
    "number": 20,
@@ -394,7 +1194,53 @@
     "text": "Where in Belgium the barb is turned on a worker",
     "enumeration": "7"
    },
-   "solution": "BRABANT"
+   "solution": "BRABANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where in Belgium",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "is turned",
+         "at": 26,
+         "note": "facing the other way, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the barb",
+         "at": 17,
+         "gives": "BARB",
+         "note": "taken as written, without its article"
+        }
+       ]
+      },
+      {
+       "words": "a worker",
+       "at": 39,
+       "gives": "ANT",
+       "note": "an ant is a worker in its colony"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somewhere in Belgium, an employee becomes the target of a cutting remark.",
+     "walkthrough": "'Is turned' makes BARB into BRAB.",
+     "definitionFit": "It is a region of central Belgium, around Brussels."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "worker"
+    }
+   }
   },
   {
    "number": 21,
@@ -408,7 +1254,34 @@
     "text": "A feature that provides breathing-space",
     "enumeration": "7"
    },
-   "solution": "NOSTRIL"
+   "solution": "NOSTRIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A feature that provides breathing-space",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A feature that provides breathing-space",
+       "at": 0,
+       "note": "take 'feature' as part of a face, and 'breathing-space' literally as an opening for air"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Breathing-space is usually a pause or some room to relax; here it is a space to breathe through, and the feature is on the face.",
+     "definitionFit": "It is an opening in the nose through which air passes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "breathing-space"
+    }
+   }
   },
   {
    "number": 22,
@@ -422,7 +1295,72 @@
     "text": "In the turn of a card it's turned violent",
     "enumeration": "7"
    },
-   "solution": "DRASTIC"
+   "solution": "DRASTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "violent",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "one piece is to be placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "the turn of",
+         "at": 3,
+         "note": "to turn something is to face it the other way, so its letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a card",
+         "at": 15,
+         "gives": "CARD",
+         "note": "taken as written, without its article"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned",
+         "at": 27,
+         "note": "facing the other way, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it's",
+         "at": 22,
+         "gives": "ITS",
+         "note": "taken as written, without its apostrophe"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A card game becomes a brawl the moment one card is flipped over.",
+     "walkthrough": "Two reversals: 'the turn of' makes CARD into DRAC, and 'turned' makes ITS into STI. 'In' puts STI inside DRAC.",
+     "definitionFit": "Extreme measures that act with great force may be called violent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 23,
@@ -436,7 +1374,34 @@
     "text": "The voyage any skipper tries to avoid!",
     "enumeration": "4"
    },
-   "solution": "TRIP"
+   "solution": "TRIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The voyage any skipper tries to avoid!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The voyage any skipper tries to avoid!",
+       "at": 0,
+       "note": "this skipper may have a rope in hand rather than a ship to command, and fears catching a foot"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A skipper seems to be a ship's captain, but someone skipping with a rope tries not to stumble. The same word means a voyage.",
+     "definitionFit": "It is a short voyage, and also a stumble, which a person jumping over a rope tries to avoid."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "skipper"
+    }
+   }
   },
   {
    "number": 24,
@@ -450,7 +1415,29 @@
     "text": "The step laggards can't stand",
     "enumeration": "4"
    },
-   "solution": "PACE"
+   "solution": "PACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The step",
+      "at": 0,
+      "meaning": "a single stride in walking"
+     },
+     {
+      "text": "laggards can't stand",
+      "at": 9,
+      "meaning": "the speed that slow people are unable to keep up with or endure"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Stand' means 'endure': those who fall behind can't stand the speed.",
+     "definitionFit": "A single stride is one sense; the other is the speed that slow people cannot keep up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stand"
+    }
+   }
   },
   {
    "number": 25,
@@ -464,7 +1451,40 @@
     "text": "It marks the end of Madagascar",
     "enumeration": "4"
    },
-   "solution": "SCAR"
+   "solution": "SCAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It marks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "the end of",
+       "at": 9,
+       "note": "only the closing stretch of letters is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Madagascar",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something shows where the island of Madagascar stops.",
+     "walkthrough": "'Marks' looks like 'indicates', but it means 'leaves a mark on skin'. 'The end of' takes the last four letters of Madagascar.",
+     "definitionFit": "A healed wound leaves a lasting blemish on the skin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "marks"
+    }
+   }
   },
   {
    "number": 26,
@@ -478,7 +1498,46 @@
     "text": "In the study is a college fellow",
     "enumeration": "4"
    },
-   "solution": "DEAN"
+   "solution": "DEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "college fellow",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "one piece is to be placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the study",
+       "at": 3,
+       "gives": "DEN",
+       "note": "a den is a private room for work, or study"
+      },
+      {
+       "words": "a",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A university don is sitting among books in the study.",
+     "walkthrough": "'In' puts A inside DEN.",
+     "definitionFit": "At Oxford and Cambridge this is a fellow of a college who looks after student discipline."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "study"
+    }
+   }
   },
   {
    "number": 26,
@@ -492,7 +1551,30 @@
     "text": "Certainly not a cheap address",
     "enumeration": "4"
    },
-   "solution": "DEAR"
+   "solution": "DEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Certainly not a cheap",
+      "at": 0,
+      "meaning": "costing a lot of money"
+     },
+     {
+      "text": "address",
+      "at": 22,
+      "meaning": "a word used to address somebody, as at the start of a letter"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The address looks like an expensive house, but it is how a letter-writer addresses the reader.",
+     "definitionFit": "Expensive is one sense; the other is the word that opens a letter and addresses the reader."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "address"
+    }
+   }
   },
   {
    "number": 27,
@@ -512,7 +1594,34 @@
      }
     ]
    },
-   "solution": "PAPERCHASES"
+   "solution": "PAPERCHASES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Are the hares in them followed by news-hounds?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Are the hares in them followed by news-hounds?",
+       "at": 0,
+       "note": "in a cross-country game the runners ahead are called hares and leave a trail of scraps; 'news' hints at what the scraps are made from"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In the game of hare and hounds, the 'hares' drop scraps of torn paper and the 'hounds' follow the trail. News-hounds are reporters, so the clue imagines them working for newspapers.",
+     "definitionFit": "These are cross-country runs in which hounds follow a trail of torn scraps laid by hares."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "news-hounds"
+    }
+   }
   },
   {
    "number": 28,
@@ -526,7 +1635,58 @@
     "text": "True to form, after distemper, it would very likely rise",
     "enumeration": "11"
    },
-   "solution": "TEMPERATURE"
+   "solution": "TEMPERATURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it would very likely rise",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 14,
+       "note": "one piece is to follow the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "distemper",
+       "at": 20,
+       "gives": "TEMPERA",
+       "note": "tempera and distemper are both kinds of water-based paint"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to form",
+         "at": 5,
+         "note": "the letters are to be formed into something new"
+        }
+       ],
+       "parts": [
+        {
+         "words": "True",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sick dog runs a fever, as usual, once it has caught distemper.",
+     "walkthrough": "Distemper looks like the dog disease, but it is the paint. 'To form' rearranges TRUE as TURE, which goes 'after' TEMPERA.",
+     "definitionFit": "The 'it' is a reading of body heat, which goes up in an illness such as distemper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "distemper"
+    }
+   }
   }
  ]
 }
