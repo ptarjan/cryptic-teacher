@@ -15,8 +15,86 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 64 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "GOINGON",
+    "sure": 93,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "GREENBELT",
+    "sure": 98,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "TICKS",
+    "sure": 99,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "DIDDLED",
+    "sure": 93,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "IMITATE",
+    "sure": 97,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "CUSTARD",
+    "sure": 98,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "GREETINGS",
+    "sure": 98,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "OVEREATEN",
+    "sure": 98,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "CAROLLERS",
+    "sure": 98,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "HARVESTER",
+    "sure": 98,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "ROLLS",
+    "sure": 97,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "LOOKSUP",
+    "sure": 98,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "SPENDER",
+    "sure": 99,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "TWISTER",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -27,7 +105,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Meeting with strong dis approval for obtaining traditional Christmas fare?",
+    "text": "Meeting with strong disapproval for obtaining traditional Christmas fare?",
     "enumeration": "7,3,4",
     "separators": [
      {
@@ -36,10 +114,35 @@
      }
     ]
    },
+   "solution": "GETTING",
    "group": [
     "1-across",
     "5-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Meeting with strong disapproval",
+      "at": 0,
+      "meaning": "being hissed and booed, as a performer is by an unhappy audience"
+     },
+     {
+      "text": "obtaining traditional Christmas fare?",
+      "at": 36,
+      "meaning": "buying the turkey or goose for the festive table"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone shopping for a Christmas dinner runs into fierce criticism.",
+     "walkthrough": "'Meeting' looks like a gathering, but it means encountering. In theatre slang, an act that is hissed like an angry goose gets the bird.",
+     "definitionFit": "An actor who is booed and hissed gets the bird in stage slang; a shopper does so literally when fetching the turkey."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Meeting"
+    }
+   }
   },
   {
    "number": 1,
@@ -58,6 +161,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GOINGON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Continuous",
+      "at": 0,
+      "meaning": "carrying on without a stop"
+     },
+     {
+      "text": "railing?",
+      "at": 11,
+      "meaning": "complaining or ranting at length, not a fence"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue pictures an unbroken fence, but 'railing' is from the verb to rail, to complain bitterly.",
+     "definitionFit": "Something still going on is continuing, and a person who keeps going on about a grievance is ranting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "railing"
+    }
    }
   },
   {
@@ -69,8 +196,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "A fish-spear Id employ in a Midland river",
+    "text": "A fish-spear I'd employ in a Midland river",
     "enumeration": "7"
+   },
+   "solution": "TRIDENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A fish-spear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "employ in",
+       "at": 17,
+       "note": "to employ something in a place is to put it to use inside there"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a Midland river",
+       "at": 27,
+       "gives": "TRENT",
+       "note": "the Trent flows through the English Midlands"
+      },
+      {
+       "words": "I'd",
+       "at": 13,
+       "gives": "ID",
+       "note": "taken as written, without the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An angler describes the weapon they would take to a river in the English Midlands.",
+     "walkthrough": "The signal is 'employ in'. The English Midlands are the middle of England, and their best-known river runs through Nottingham and Stoke.",
+     "definitionFit": "Neptune's three-pronged weapon is of the kind used for spearing fish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "employ"
+    }
    }
   },
   {
@@ -84,6 +253,60 @@
    "clue": {
     "text": "It holds Peter up as unsuitable",
     "enumeration": "5"
+   },
+   "solution": "INAPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unsuitable",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holds",
+       "at": 3,
+       "note": "to hold something is to have it inside, so one part contains another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It",
+       "at": 0,
+       "gives": "IT",
+       "note": "taken as written"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 15,
+         "note": "in a down answer up means written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Peter",
+         "at": 9,
+         "gives": "PAN",
+         "note": "Pan, from Peter Pan, the boy who would not grow up"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something shows Peter to be the wrong person for the job.",
+     "walkthrough": "'holds ... up' reads as one phrase but is two signals: 'up' turns the boy's surname, 'holds' is the container.",
+     "definitionFit": "Both mean not right for the occasion, as of a remark or a comparison."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "holds"
+    }
    }
   },
   {
@@ -103,6 +326,33 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GREENBELT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fresh restriction on urban development?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fresh restriction on urban development?",
+       "at": 0,
+       "note": "'fresh' hints at a colour and at open country, and the restriction is a strip of land around a town"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Fresh' looks like 'new', but it points to the colour of unspoilt fields. British planning law keeps a ring of open land round a city free of building.",
+     "definitionFit": "A ring of protected countryside round a British city stops it spreading."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fresh"
+    }
    }
   },
   {
@@ -121,7 +371,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "THEBIRD"
   },
   {
    "number": 5,
@@ -134,6 +385,31 @@
    "clue": {
     "text": "Parasites that make timely noises",
     "enumeration": "5"
+   },
+   "solution": "TICKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Parasites",
+      "at": 0,
+      "meaning": "small bloodsucking creatures found on dogs and sheep"
+     },
+     {
+      "text": "timely noises",
+      "at": 20,
+      "meaning": "the sounds made by a clock"
+     }
+    ],
+    "explanation": {
+     "surface": "Some bugs choose just the right moment to be heard.",
+     "walkthrough": "'timely' usually means well timed; here it means to do with telling the time.",
+     "definitionFit": "The bloodsuckers on a dog share their name with the sounds of a clock."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "timely"
+    }
    }
   },
   {
@@ -153,6 +429,43 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "EASYCHAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for the rest of the day?",
+      "at": 37,
+      "note": "'rest' means repose, so the phrase describes what a thing is used for"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "offering no problems",
+       "at": 16,
+       "gives": "EASY",
+       "note": "something that offers no problems is easy"
+      },
+      {
+       "words": "A professorship",
+       "at": 0,
+       "gives": "CHAIR",
+       "note": "a university professor's post is called a chair"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An academic is handed an undemanding post until evening.",
+     "walkthrough": "'the rest of the day' sounds like the remaining hours, but 'rest' is relaxation.",
+     "definitionFit": "It is the comfortable seat in which to take your daily rest."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rest"
+    }
    }
   },
   {
@@ -166,6 +479,48 @@
    "clue": {
     "text": "Scottish boy embracing a dusky queen of Persia",
     "enumeration": "7"
+   },
+   "solution": "IRANIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of Persia",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embracing",
+       "at": 13,
+       "note": "to embrace is to wrap the arms round, so one part encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Scottish boy",
+       "at": 0,
+       "gives": "IAN",
+       "note": "Ian is a typically Scottish boy's name"
+      },
+      {
+       "words": "a dusky queen",
+       "at": 23,
+       "gives": "RANI",
+       "note": "a rani is an Indian queen; 'dusky' is a dated word for dark-skinned"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lad from Scotland hugs a dark Persian monarch.",
+     "walkthrough": "'queen of Persia' wants to be one phrase, but the queen is Indian and only 'of Persia' is the definition.",
+     "definitionFit": "Persia is the old name of Iran."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "queen"
+    }
    }
   },
   {
@@ -179,6 +534,33 @@
    "clue": {
     "text": "Commonly done…",
     "enumeration": "7"
+   },
+   "solution": "DIDDLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Commonly done…",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Commonly done…",
+       "at": 0,
+       "note": "'commonly' hints at slang, where to be done is to be cheated"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It reads as 'often performed', but 'commonly' points to slang, in which somebody who has been done has been cheated.",
+     "definitionFit": "In everyday slang, a person who has been done has been swindled."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Commonly"
+    }
    }
   },
   {
@@ -192,6 +574,32 @@
    "clue": {
     "text": "Make no effort to be original",
     "enumeration": "7"
+   },
+   "solution": "IMITATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make no effort to be original",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Make no effort to be original",
+       "at": 0,
+       "note": "someone with no wish to be original simply copies what others do"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a roundabout description with no letter wordplay: a person who does not try to be original copies.",
+     "definitionFit": "Copying somebody else is what you do when you do not try for anything new."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -205,6 +613,34 @@
    "clue": {
     "text": "When hot it may get upset over trifles!",
     "enumeration": "7"
+   },
+   "solution": "CUSTARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When hot it may get upset over trifles!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When hot it may get upset over trifles!",
+       "at": 0,
+       "note": "'upset' means tipped out, and trifles are British layered puddings of sponge, fruit and cream"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a bad temper flaring over petty matters, but 'upset' means poured and a trifle is a British layered dessert.",
+     "definitionFit": "This yellow sauce is poured warm on to the sponge and fruit when the layered pudding is made."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "trifles"
+    }
    }
   },
   {
@@ -218,6 +654,31 @@
    "clue": {
     "text": "Tearful Scottish scenes we get on Christmas cards",
     "enumeration": "9"
+   },
+   "solution": "GREETINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tearful Scottish scenes",
+      "at": 0,
+      "meaning": "bouts of weeping, using a Scots verb for crying"
+     },
+     {
+      "text": "we get on Christmas cards",
+      "at": 24,
+      "meaning": "the good wishes written or printed inside a seasonal card"
+     }
+    ],
+    "explanation": {
+     "surface": "Christmas cards arrive showing weepy views of Scotland.",
+     "walkthrough": "'Scottish scenes' suggests snowy Highland pictures on the cards. In Scots, though, to greet is to weep.",
+     "definitionFit": "In Scots, to greet is to cry, so greetings are weepings; in ordinary English they are the good wishes a card carries."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "scenes"
+    }
    }
   },
   {
@@ -231,6 +692,42 @@
    "clue": {
     "text": "Honourable companion sick of one?",
     "enumeration": "5"
+   },
+   "solution": "CHILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one?",
+      "at": 29,
+      "note": "'one' points back to the thing the companion is sick of, an ailment"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Honourable companion",
+       "at": 0,
+       "gives": "CH",
+       "note": "CH stands for Companion of Honour, a British award"
+      },
+      {
+       "words": "sick",
+       "at": 21,
+       "gives": "ILL",
+       "note": "sick means ill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worthy friend has grown tired of somebody.",
+     "walkthrough": "The definition leans on the rest of the clue: 'sick of one' suggests an ailment somebody is sick with. CH is Companion of Honour, a British award.",
+     "definitionFit": "The companion is sick of 'one', so it is a complaint such as a feverish cold."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sick"
+    }
    }
   },
   {
@@ -250,6 +747,71 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NOTSO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Untrue!",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 10,
+         "note": "about can mean around, so one part goes on either side of another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Two Poles",
+         "at": 0,
+         "gives": "NS",
+         "note": "N and S are the north and south poles"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "return",
+           "at": 19,
+           "note": "return means go back, so what it points at is read from right to left"
+          }
+         ],
+         "parts": [
+          {
+           "words": "to",
+           "at": 16,
+           "gives": "TO",
+           "note": "taken as written"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "nothing",
+       "at": 26,
+       "gives": "O",
+       "note": "nothing is zero, written O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pair of people from Poland are accused of planning to give nothing back.",
+     "walkthrough": "'Poles' are the Earth's, not people. 'about to return' reads as one phrase, but 'about' is a container and 'return' a turnaround.",
+     "definitionFit": "As a flat denial, each says that a statement is false."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Poles"
+    }
    }
   },
   {
@@ -263,6 +825,32 @@
    "clue": {
     "text": "… what most of us will have done before Christmas is past!",
     "enumeration": "9"
+   },
+   "solution": "OVEREATEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "… what most of us will have done before Christmas is past!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "… what most of us will have done before Christmas is past!",
+       "at": 0,
+       "note": "think of the festive table, and how much most people manage at it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a straight-faced observation about festive greed, with no letter wordplay: most people have too much turkey and pudding.",
+     "definitionFit": "By the end of the festive season most people have had too much food."
+    },
+    "features": {
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -276,6 +864,40 @@
    "clue": {
     "text": "Replaced each in den, with little freedom of movement",
     "enumeration": "9"
+   },
+   "solution": "ENCHAINED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with little freedom of movement",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Replaced",
+       "at": 0,
+       "note": "read as re-placed, put in different places, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "each in den",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Animals are put back one by one in a cramped lair.",
+     "walkthrough": "'Replaced' is read as re-placed: the letters of EACH IN DEN take new places.",
+     "definitionFit": "A prisoner held in shackles can hardly move."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Replaced"
+    }
    }
   },
   {
@@ -289,6 +911,34 @@
    "clue": {
     "text": "Waits for Noel",
     "enumeration": "9"
+   },
+   "solution": "CAROLLERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Waits for Noel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Waits for Noel",
+       "at": 0,
+       "note": "waits are bands of street singers, an old word, out at Christmas time"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Waits' looks like a verb, with a child longing for Christmas. It is an old noun for festive street singers.",
+     "definitionFit": "Waits is the old name for people who sing in the streets at Christmas."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Waits"
+    }
    }
   },
   {
@@ -302,6 +952,33 @@
    "clue": {
     "text": "It saves a lot of work when cereals have to be cut down",
     "enumeration": "9"
+   },
+   "solution": "HARVESTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It saves a lot of work when cereals have to be cut down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It saves a lot of work when cereals have to be cut down",
+       "at": 0,
+       "note": "'cut down' is literal here: cereals are standing crops such as wheat, and a machine mows them"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a dieter eating less breakfast cereal, but the cereals are crops in a field and 'cut down' is literal.",
+     "definitionFit": "This farm machine reaps wheat or barley, sparing many hands with scythes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cereals"
+    }
    }
   },
   {
@@ -315,6 +992,46 @@
    "clue": {
     "text": "Liverish chap with tie crumpled",
     "enumeration": "7"
+   },
+   "solution": "HEPATIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Liverish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "crumpled",
+       "at": 23,
+       "note": "crumpled means creased out of shape, so the letters are disordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "chap",
+       "at": 9,
+       "note": "taken as written"
+      },
+      {
+       "words": "tie",
+       "at": 19,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bilious fellow stands there in a wrinkled necktie.",
+     "walkthrough": "'crumpled' seems to describe only the tie, but it disorders the letters of CHAP as well.",
+     "definitionFit": "It is the medical adjective for anything to do with the liver."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crumpled"
+    }
    }
   },
   {
@@ -328,6 +1045,57 @@
    "clue": {
     "text": "The composer Cromarty's partner and I turn in",
     "enumeration": "7"
+   },
+   "solution": "ROSSINI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The composer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cromarty's partner",
+       "at": 13,
+       "gives": "ROSS",
+       "note": "Ross and Cromarty was a county in northern Scotland"
+      },
+      {
+       "words": "I",
+       "at": 36,
+       "note": "taken as written"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 38,
+         "note": "to turn something is to make it face the other way, so it is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "in",
+         "at": 43,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician's companion and the speaker go to bed.",
+     "walkthrough": "'turn in' sounds like going to bed; it is an instruction to turn the word IN, giving NI. Ross and Cromarty was a Scottish county.",
+     "definitionFit": "The Italian wrote operas including The Barber of Seville and William Tell."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -341,6 +1109,30 @@
    "clue": {
     "text": "Lists waiters may be asked for",
     "enumeration": "5"
+   },
+   "solution": "ROLLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lists",
+      "at": 0,
+      "meaning": "registers of names, as called out in a classroom"
+     },
+     {
+      "text": "waiters may be asked for",
+      "at": 6,
+      "meaning": "small pieces of bread that diners request at table"
+     }
+    ],
+    "explanation": {
+     "surface": "Diners ask the restaurant staff for menus.",
+     "walkthrough": "'Lists' that waiters bring suggests menus, but the two parts are separate: registers of names, and bread at table.",
+     "definitionFit": "A roll is a register of names, and also a small loaf a diner may want with the soup."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lists"
+    }
    }
   },
   {
@@ -360,6 +1152,33 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LOOKSUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the astronomer does when unsure of his facts?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What the astronomer does when unsure of his facts?",
+       "at": 0,
+       "note": "one phrase covers both gazing at the sky and checking something in a reference book"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A single phrase describes an astronomer's ordinary work, facing the sky, and consulting a book to check a fact.",
+     "definitionFit": "The astronomer gazes skyward, and anyone unsure of a fact consults a reference book."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -373,6 +1192,34 @@
    "clue": {
     "text": "Not a miserly poet!",
     "enumeration": "7"
+   },
+   "solution": "SPENDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a miserly poet!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a miserly poet!",
+       "at": 0,
+       "note": "a poet's surname also describes somebody who is free with money"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The poet is Stephen, an English writer of the 1930s; his surname, read as an ordinary word, is the opposite of a miser.",
+     "definitionFit": "The English poet Stephen has a surname that means somebody who parts with money."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "miserly"
+    }
    }
   },
   {
@@ -386,6 +1233,56 @@
    "clue": {
     "text": "Step awkwardly round a stick",
     "enumeration": "5"
+   },
+   "solution": "PASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stick",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 15,
+       "note": "round means surrounding, so one part goes on either side of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "awkwardly",
+         "at": 5,
+         "note": "awkwardly means clumsily, so the letters fall out of their usual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Step",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone picks their way clumsily past a stick on the ground.",
+     "walkthrough": "'awkwardly' makes STEP into PSTE, and 'round' sets that about A. 'stick' is a verb, not a piece of wood.",
+     "definitionFit": "Both are verbs for fixing with glue, as with pictures in a scrapbook."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stick"
+    }
    }
   },
   {
@@ -399,6 +1296,57 @@
    "clue": {
     "text": "I go inside new motel bar on the coast of Maryland",
     "enumeration": "9"
+   },
+   "solution": "BALTIMORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the coast of Maryland",
+      "at": 26,
+      "note": "a phrase of location, standing for the port found there"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "go inside",
+       "at": 2,
+       "note": "to go inside is to enter, so one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 12,
+         "note": "new suggests a fresh arrangement of the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "motel bar",
+         "at": 16
+        }
+       ]
+      },
+      {
+       "words": "I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller enters a recently opened seaside bar in Maryland.",
+     "walkthrough": "'new' makes MOTEL BAR into BALTMORE, and 'go inside' puts I within it.",
+     "definitionFit": "This American city is a seaport, the largest city in that state."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "new"
+    }
    }
   },
   {
@@ -412,6 +1360,48 @@
    "clue": {
     "text": "Go wrong by holding a colourful bit of holly",
     "enumeration": "5"
+   },
+   "solution": "BERRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a colourful bit of holly",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 12,
+       "note": "holding means having in one's grasp, so one part contains another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "by",
+       "at": 9,
+       "gives": "BY",
+       "note": "taken as written"
+      },
+      {
+       "words": "Go wrong",
+       "at": 0,
+       "gives": "ERR",
+       "note": "to go wrong is to err"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes a mistake in picking up a prickly Christmas sprig.",
+     "walkthrough": "The little word 'by' looks like a mere connection explaining the mistake, yet it is the one doing the 'holding'.",
+     "definitionFit": "The red fruit is the bright part of the holly sprig."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "by"
+    }
    }
   },
   {
@@ -425,6 +1415,40 @@
    "clue": {
     "text": "In no mood to enjoy the festivities, I reckon!",
     "enumeration": "5"
+   },
+   "solution": "IRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In no mood to enjoy the festivities",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 37,
+       "note": "taken as written"
+      },
+      {
+       "words": "reckon",
+       "at": 39,
+       "gives": "RATE",
+       "note": "to reckon is to rate, or judge the value of"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An onlooker judges that somebody is too glum for the party.",
+     "walkthrough": "'I reckon' looks like a casual aside, but it supplies every letter.",
+     "definitionFit": "Somebody who is furious will hardly join in the merriment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reckon"
+    }
    }
   },
   {
@@ -438,6 +1462,31 @@
    "clue": {
     "text": "A contortionist whose act is a swindle?",
     "enumeration": "7"
+   },
+   "solution": "TWISTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A contortionist",
+      "at": 0,
+      "meaning": "a performer who bends the body into odd shapes"
+     },
+     {
+      "text": "whose act is a swindle?",
+      "at": 16,
+      "meaning": "describes a cheat or con artist"
+     }
+    ],
+    "explanation": {
+     "surface": "A circus bender turns out to be a fraud.",
+     "walkthrough": "Both senses come from one verb: the performer twists the body, while in British slang the same word names a swindler.",
+     "definitionFit": "A bendy performer twists the body, and twister is British slang for a cheat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "act"
+    }
    }
   },
   {
@@ -451,6 +1500,40 @@
    "clue": {
     "text": "Went by, inordinately pleased",
     "enumeration": "7"
+   },
+   "solution": "ELAPSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Went by",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "inordinately",
+       "at": 9,
+       "note": "inordinately comes from a word for not in order, so the letters are out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pleased",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone walked past looking far too delighted.",
+     "walkthrough": "'inordinately' usually means excessively, but its root sense, not in order, makes it the signal to rearrange PLEASED.",
+     "definitionFit": "Both describe time that passed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "inordinately"
+    }
    }
   },
   {
@@ -471,10 +1554,38 @@
      }
     ]
    },
+   "solution": "CHIMNEY",
    "group": [
     "27-across",
     "28-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His traditional role is to clear the way for Santa Claus",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His traditional role is to clear the way for Santa Claus",
+       "at": 0,
+       "note": "think of the route by which Santa enters a house, and who removes the soot from it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It suggests a herald walking ahead of Santa, but Santa's way into a house is down the flue, and clearing it means removing soot.",
+     "definitionFit": "This worker brushes soot out of the flue, which is Santa's way in on Christmas Eve."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 28,
@@ -486,7 +1597,8 @@
    "length": 7,
    "clue": {
     "text": "See 27"
-   }
+   },
+   "solution": "SWEEPER"
   }
  ]
 }
