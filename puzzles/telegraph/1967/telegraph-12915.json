@@ -17,6 +17,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +33,29 @@
     "text": "Hot snack for a citizen of Germany",
     "enumeration": "9"
    },
-   "solution": "HAMBURGER"
+   "solution": "HAMBURGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hot snack",
+      "at": 0,
+      "meaning": "a cooked meat patty served in a bun"
+     },
+     {
+      "text": "a citizen of Germany",
+      "at": 14,
+      "meaning": "someone who lives in a big port city on the Elbe"
+     }
+    ],
+    "explanation": {
+     "surface": "A German is being served something warm to eat.",
+     "definitionFit": "The beef patty in a bun is a hot snack, and it is named after the German port whose inhabitants share the word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "for"
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +69,42 @@
     "text": "A portion of jam bought for the old preacher's use",
     "enumeration": "4"
    },
-   "solution": "AMBO"
+   "solution": "AMBO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for the old preacher's use",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "A portion of",
+       "at": 0,
+       "note": "A portion of says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "jam bought",
+       "at": 13,
+       "gives": "AMBO",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has bought some jam for an elderly clergyman.",
+     "walkthrough": "'A portion of' marks the hidden word. 'Old' describes the early Christian church, not the preacher's age.",
+     "definitionFit": "An ambo was the raised reading desk or pulpit of early churches, provided for whoever gave the sermon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "old"
+    }
+   }
   },
   {
    "number": 3,
@@ -64,7 +124,51 @@
      }
     ]
    },
-   "solution": "BYELAWS"
+   "solution": "BYELAWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Regulations affecting local communities",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "not far from",
+       "at": 40,
+       "gives": "BY",
+       "note": "something not far from a place is by it"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wild",
+         "at": 53,
+         "note": "wild means out of control, so the letters run about into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Wales",
+         "at": 58
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rules apply to villages near the rugged Welsh countryside.",
+     "walkthrough": "'wild' scrambles WALES into ELAWS, which follows BY.",
+     "definitionFit": "Byelaws are rules made by a council that apply only in its own district."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wild"
+    }
+   }
   },
   {
    "number": 4,
@@ -78,7 +182,46 @@
     "text": "Is taken in by a kingdom seeing things are as they are!",
     "enumeration": "7"
    },
-   "solution": "REALISM"
+   "solution": "REALISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "seeing things are as they are",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taken in by",
+       "at": 3,
+       "note": "what is taken in is absorbed, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a kingdom",
+       "at": 15,
+       "gives": "REALM",
+       "note": "a realm is a kingdom"
+      },
+      {
+       "words": "Is",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is fooled by a whole country despite seeing clearly.",
+     "walkthrough": "'taken in by' suggests being deceived, but it simply puts IS inside REALM.",
+     "definitionFit": "Someone with a clear, unsentimental outlook accepts the facts without illusion, which is realism."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "taken"
+    }
+   }
   },
   {
    "number": 5,
@@ -92,7 +235,35 @@
     "text": "One horse power Indian carriage",
     "enumeration": "4"
    },
-   "solution": "EKKA"
+   "solution": "EKKA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One horse power Indian carriage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One horse power Indian carriage",
+       "at": 0,
+       "note": "the power rating is literal: a single animal pulls the vehicle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A feeble Indian motor vehicle has a tiny engine rating.",
+     "walkthrough": "'Horse power' sounds like an engine's rating, but a real horse does the pulling.",
+     "definitionFit": "An ekka is a light two-wheeled vehicle of the subcontinent drawn by a single animal; its name comes from the Hindi for 'one'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "power"
+    }
+   }
   },
   {
    "number": 6,
@@ -112,7 +283,41 @@
      }
     ]
    },
-   "solution": "GOODHOUSEWIFE"
+   "solution": "GOODHOUSEWIFE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the lady who knows how to ply them with skill",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Not a bad",
+       "at": 0,
+       "gives": "GOOD",
+       "note": "what is not bad is good"
+      },
+      {
+       "words": "case for needles and thread",
+       "at": 10,
+       "gives": "HOUSEWIFE",
+       "note": "a pocket sewing kit, traditionally called a housewife and often said 'hussif'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A decent sewing kit is matched with the skilled woman who uses it.",
+     "walkthrough": "A housewife (often pronounced 'hussif') is an old name for a small sewing kit, long issued to soldiers.",
+     "definitionFit": "A woman who runs her home well was traditionally expected to be skilled at sewing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "case"
+    }
+   }
   },
   {
    "number": 7,
@@ -126,7 +331,34 @@
     "text": "Proficient as a competitor, that can't be denied!",
     "enumeration": "13"
    },
-   "solution": "INCONTESTABLE"
+   "solution": "INCONTESTABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that can't be denied",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN CONTEST ABLE",
+     "parts": [
+      {
+       "words": "Proficient as a competitor",
+       "at": 0,
+       "note": "someone skilled when taking part in a match is capable there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sports player is undoubtedly very good.",
+     "walkthrough": "Split the long word in three and it describes someone who is capable when competing.",
+     "definitionFit": "Something beyond dispute leaves no room for anyone to argue against it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -146,7 +378,31 @@
      }
     ]
    },
-   "solution": "DOUBLEBANKING"
+   "solution": "DOUBLEBANKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inconsiderate parking",
+      "at": 0,
+      "meaning": "leaving a car alongside one already at the kerb"
+     },
+     {
+      "text": "on a bireme",
+      "at": 22,
+      "meaning": "the arrangement of oars on an ancient galley, in a pair of tiers on each side"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone has parked badly on the deck of an ancient ship.",
+     "walkthrough": "A bireme was an ancient galley with two tiers, or banks, of oars on each side.",
+     "definitionFit": "Leaving a car beside a parked one blocks the road, and a bireme seats its rowers in two tiers, so both are double-banking."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "parking"
+    }
+   }
   },
   {
    "number": 9,
@@ -166,7 +422,35 @@
      }
     ]
    },
-   "solution": "SEACANARY"
+   "solution": "SEACANARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But it's a white whale, not an ocean roller!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But it's a white whale, not an ocean roller!",
+       "at": 0,
+       "note": "a roller is also a trilling cage bird, so the name suggests a bird of the deep, but it belongs to the beluga"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something out at sea turns out to be a whale and not a big wave.",
+     "walkthrough": "An ocean roller is normally a wave, but a roller is also a canary bred for its trilling song. The whale's name sounds like a seagoing one.",
+     "definitionFit": "The beluga is nicknamed the sea canary because of its chirping calls."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "roller"
+    }
+   }
   },
   {
    "number": 10,
@@ -186,7 +470,41 @@
      }
     ]
    },
-   "solution": "SMALLTALK"
+   "solution": "SMALLTALK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "exchanged at an informal gathering",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Short",
+       "at": 0,
+       "gives": "SMALL",
+       "note": "short can mean small, little in size"
+      },
+      {
+       "words": "address",
+       "at": 6,
+       "gives": "TALK",
+       "note": "an address is a talk given to an audience"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Guests at a casual party swap brief details of where they live.",
+     "walkthrough": "'Address' is a speech, not where someone lives.",
+     "definitionFit": "Light, polite chat is what people swap at parties."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "address"
+    }
+   }
   },
   {
    "number": 11,
@@ -200,7 +518,33 @@
     "text": "These violent delights have violent (Romeo & Juliet)",
     "enumeration": "4"
    },
-   "solution": "ENDS"
+   "solution": "ENDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These violent delights have violent (Romeo & Juliet)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "These violent delights have violent (Romeo & Juliet)",
+       "at": 0,
+       "note": "a Shakespeare quotation with its last word missing: Friar Laurence's warning to Romeo"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A line from Shakespeare breaks off before its final word.",
+     "walkthrough": "This is a plain quotation to complete, from Act 2 Scene 6: 'and in their triumph die' comes next.",
+     "definitionFit": "Friar Laurence warns Romeo that fierce passions finish badly, and this word completes his line."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -214,7 +558,41 @@
     "text": "He gives the American lawyer sixpence",
     "enumeration": "5"
    },
-   "solution": "DAVID"
+   "solution": "DAVID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the American lawyer",
+       "at": 9,
+       "gives": "DA",
+       "note": "DA is short for district attorney, a US prosecutor"
+      },
+      {
+       "words": "sixpence",
+       "at": 29,
+       "gives": "VID",
+       "note": "VI is the Roman six and D the old British symbol for a penny"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man hands a small coin to a US attorney.",
+     "walkthrough": "In pre-decimal British money a penny was written d, from the Latin denarius, so sixpence is VI plus D.",
+     "definitionFit": "'He' stands for any male, and this is a man's name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gives"
+    }
+   }
   },
   {
    "number": 13,
@@ -228,7 +606,29 @@
     "text": "Yet so much trade may prevent ships from getting into harbour",
     "enumeration": "4"
    },
-   "solution": "BOOM"
+   "solution": "BOOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "so much trade",
+      "at": 4,
+      "meaning": "a time when business is thriving"
+     },
+     {
+      "text": "may prevent ships from getting into harbour",
+      "at": 18,
+      "meaning": "a floating barrier stretched across the entrance"
+     }
+    ],
+    "explanation": {
+     "surface": "Thriving commerce might leave the port too crowded for vessels.",
+     "definitionFit": "Trade soars in an economic boom, and a boom is also a floating barrier closing a harbour mouth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trade"
+    }
+   }
   },
   {
    "number": 14,
@@ -242,7 +642,51 @@
     "text": "A Hardy heroine turns up something well worth having",
     "enumeration": "5"
    },
-   "solution": "ASSET"
+   "solution": "ASSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "something well worth having",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns up",
+         "at": 16,
+         "note": "in a down entry, turning up means reading from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Hardy heroine",
+         "at": 2,
+         "gives": "TESS",
+         "note": "Tess of the d'Urbervilles is the heroine of Thomas Hardy's novel"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman in a Thomas Hardy novel discovers a valuable find.",
+     "walkthrough": "'turns up' seems to mean finds, but it reverses TESS to SSET, after A.",
+     "definitionFit": "An asset is a valuable possession or advantage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
+   }
   },
   {
    "number": 15,
@@ -256,7 +700,35 @@
     "text": "Lachrymose old news-reader!",
     "enumeration": "5"
    },
-   "solution": "CRIER"
+   "solution": "CRIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lachrymose old news-reader!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lachrymose old news-reader!",
+       "at": 0,
+       "note": "the person who once shouted announcements in the street, taken as if shedding tears"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly broadcaster weeps while reading the bulletin.",
+     "walkthrough": "'Lachrymose' means tearful, which plays on the other sense of the verb to cry: to shout out.",
+     "definitionFit": "The town crier proclaimed the news aloud before newspapers and radio; someone in tears cries as well."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "old"
+    }
+   }
   },
   {
    "number": 16,
@@ -270,7 +742,11 @@
     "text": "A king who had plenty of courses!",
     "enumeration": "7"
    },
-   "solution": "CROESUS"
+   "solution": "CROESUS",
+   "annotationWithheld": {
+    "why": "'A king who had plenty of courses!': COURSES is an anagram of CROESUS and 'A king who had plenty' defines it, but no word in the clue as held indicates the anagram.",
+    "clue": "A king who had plenty of courses!"
+   }
   },
   {
    "number": 17,
@@ -284,7 +760,58 @@
     "text": "Unusual alarm about it is relevant to union matters.",
     "enumeration": "7"
    },
-   "solution": "MARITAL"
+   "solution": "MARITAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "relevant to union matters",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 14,
+       "note": "about means around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Unusual",
+         "at": 0,
+         "note": "unusual means not in the normal form, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "alarm",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "it",
+       "at": 20,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An odd panic concerns the affairs of a trade union.",
+     "walkthrough": "'Unusual' scrambles ALARM into MARAL, and 'about' wraps it round IT. The union is a wedding, not workers.",
+     "definitionFit": "A marriage is a union, and this adjective describes anything to do with one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "union"
+    }
+   }
   },
   {
    "number": 18,
@@ -298,7 +825,40 @@
     "text": "… beginning to develop in China's central provinces",
     "enumeration": "7"
    },
-   "solution": "NASCENT"
+   "solution": "NASCENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "beginning to develop",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in means that the letters lie within the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "China's central provinces",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The middle regions of China are seeing the start of growth.",
+     "walkthrough": "'in' marks the hidden run, which spans the first two words after it.",
+     "definitionFit": "Something nascent is just being born or coming into existence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 19,
@@ -318,7 +878,40 @@
      }
     ]
    },
-   "solution": "TOPLINE"
+   "solution": "TOPLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "meriting maximum publicity",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "First",
+       "at": 0,
+       "gives": "TOP",
+       "note": "whoever is first is top, as in a class"
+      },
+      {
+       "words": "shipping service",
+       "at": 6,
+       "gives": "LINE",
+       "note": "a line is a company running ships, as in Cunard Line"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The earliest passenger ship company deserves wide advertising.",
+     "definitionFit": "A top-line performer or story is important enough for the headline or the head of the bill."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "First"
+    }
+   }
   },
   {
    "number": 20,
@@ -332,7 +925,35 @@
     "text": "In bygone emergencies it held its fire as a warning",
     "enumeration": "7"
    },
-   "solution": "CRESSET"
+   "solution": "CRESSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In bygone emergencies it held its fire as a warning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In bygone emergencies it held its fire as a warning",
+       "at": 0,
+       "note": "holding fire is literal here: a container in which flames burned as a signal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In past crises an armed force refrained from shooting.",
+     "walkthrough": "'Held its fire' normally means did not shoot, but here something physically contained the flames.",
+     "definitionFit": "A cresset is an iron basket on a pole, filled with burning fuel and used as a beacon."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "held"
+    }
+   }
   },
   {
    "number": 20,
@@ -346,7 +967,47 @@
     "text": "Hill to study about a famous Swiss castle",
     "enumeration": "7"
    },
-   "solution": "CHILLON"
+   "solution": "CHILLON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a famous Swiss castle",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 14,
+       "note": "about means around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to study",
+       "at": 5,
+       "gives": "CON",
+       "note": "con is an old verb for learning or studying closely"
+      },
+      {
+       "words": "Hill",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hill near a Swiss fortress is worth researching.",
+     "walkthrough": "'about' seems to belong with the studying, but it puts CON round HILL. Con is an old word for study.",
+     "definitionFit": "The fortress of Chillon on Lake Geneva was made famous by Byron's poem about its prisoner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 21,
@@ -360,7 +1021,30 @@
     "text": "Goes on the river in Chester",
     "enumeration": "4"
    },
-   "solution": "ROWS"
+   "solution": "ROWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Goes on the river",
+      "at": 0,
+      "meaning": "moves a boat along with oars"
+     },
+     {
+      "text": "in Chester",
+      "at": 18,
+      "meaning": "the old two-level galleries of shops that the English city is known for"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone takes a boat trip through an English city.",
+     "walkthrough": "Chester, a city in north-west England, is known for The Rows, medieval covered walkways of shops above street level.",
+     "definitionFit": "An oarsman rows on the river, and the Rows are Chester's medieval shopping galleries."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 22,
@@ -374,7 +1058,40 @@
     "text": "Health resort in a country sunnier than ours",
     "enumeration": "5"
    },
-   "solution": "SPAIN"
+   "solution": "SPAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a country sunnier than ours",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Health resort",
+       "at": 0,
+       "gives": "SPA",
+       "note": "a spa is a resort with healing springs"
+      },
+      {
+       "words": "in",
+       "at": 14,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A place to recuperate lies somewhere warmer abroad.",
+     "walkthrough": "'in' looks like a plain joining word, but it supplies its own letters. 'Ours' is Britain.",
+     "definitionFit": "Spain is a Mediterranean land where British holidaymakers go for better weather."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 23,
@@ -388,7 +1105,30 @@
     "text": "Decline a bout of wrestling, maybe",
     "enumeration": "4"
    },
-   "solution": "PALL"
+   "solution": "FALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Decline",
+      "at": 0,
+      "meaning": "to drop or go down"
+     },
+     {
+      "text": "a bout of wrestling",
+      "at": 8,
+      "meaning": "a wrestling round, decided by pinning the opponent"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone may turn down a wrestling match.",
+     "walkthrough": "'Decline' looks like refusing the match, but it means to go down.",
+     "definitionFit": "To decline is to drop, and a round of wrestling is called a fall."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Decline"
+    }
+   }
   },
   {
    "number": 24,
@@ -402,7 +1142,47 @@
     "text": "In India but one god, though in South Africa four",
     "enumeration": "4"
    },
-   "solution": "SIVA"
+   "solution": "SIVA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In India but one god",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "though in",
+       "at": 22,
+       "note": "in means inside, so one piece is set within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "South Africa",
+       "at": 32,
+       "gives": "SA"
+      },
+      {
+       "words": "four",
+       "at": 45,
+       "gives": "IV",
+       "note": "IV is four in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "India has a single deity while South Africa has several.",
+     "walkthrough": "'though in' puts IV inside SA; the count of gods is a blind.",
+     "definitionFit": "Siva, also spelt Shiva, is one of the chief Hindu deities."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "four"
+    }
+   }
   },
   {
    "number": 25,
@@ -416,7 +1196,30 @@
     "text": "No honours to go by?",
     "enumeration": "4"
    },
-   "solution": "PASS"
+   "solution": "PASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No honours",
+      "at": 0,
+      "meaning": "a degree result without distinction"
+     },
+     {
+      "text": "to go by",
+      "at": 11,
+      "meaning": "to move past something"
+     }
+    ],
+    "explanation": {
+     "surface": "There are no awards to use as a guide.",
+     "walkthrough": "'Honours' is a British class of university degree; scraping through without it earns the plain grade.",
+     "definitionFit": "A pass degree is one without honours, and to go by someone is to pass them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "honours"
+    }
+   }
   },
   {
    "number": 26,
@@ -436,7 +1239,41 @@
      }
     ]
    },
-   "solution": "OFFICIALCALLS"
+   "solution": "OFFICIALCALLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The result of a complaint to some authority, perhaps",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "from the office",
+       "at": 6,
+       "gives": "OFFICIAL",
+       "note": "what comes from a public office is official"
+      },
+      {
+       "words": "Rings",
+       "at": 0,
+       "gives": "CALLS",
+       "note": "rings are phone calls"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The phone rings from work after someone has complained.",
+     "walkthrough": "The clue gives the two halves in the opposite order from the answer.",
+     "definitionFit": "After a complaint to the council, say, an inspector may come round: visits made on duty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rings"
+    }
+   }
   },
   {
    "number": 27,
@@ -450,7 +1287,58 @@
     "text": "Strong desire of eagles in different ages",
     "enumeration": "9"
    },
-   "solution": "EAGERNESS"
+   "solution": "EAGERNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strong desire",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "in means inside, so one piece is set within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "different",
+         "at": 27,
+         "note": "different means changed, so the letters take a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ages",
+         "at": 37
+        }
+       ]
+      },
+      {
+       "words": "eagles",
+       "at": 17,
+       "gives": "ERNES",
+       "note": "an erne is a sea eagle, so more than one are ernes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Birds of prey through history have had a powerful longing.",
+     "walkthrough": "'in' puts ERNES inside EAGS, the anagram of AGES signalled by 'different'.",
+     "definitionFit": "Being very keen to do or have something is a strong desire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "different"
+    }
+   }
   }
  ]
 }
