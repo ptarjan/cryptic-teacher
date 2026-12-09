@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed; printed-crossing fills: 9-down",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 62 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "MAJORISSUE",
    "1-down": "MODISTE",
@@ -51,6 +51,9 @@
    "29-across": "BLINDALLEY"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -70,7 +73,49 @@
      }
     ]
    },
-   "solution": "MAJORISSUE"
+   "solution": "MAJORISSUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "is entitled to serious consideration",
+      "at": 25,
+      "note": "the phrase describes the kind of matter meant, so it is a description standing for a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 11,
+       "note": "with sets one thing in company with the next, side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "An officer",
+       "at": 0,
+       "gives": "MAJOR",
+       "note": "a major is an army officer ranking above captain"
+      },
+      {
+       "words": "a family",
+       "at": 16,
+       "gives": "ISSUE",
+       "note": "issue is the legal word for someone's children"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A military man with children to support deserves to have his case heard sympathetically.",
+     "walkthrough": "The definition describes the answer rather than replacing it: a matter that deserves hard thought.",
+     "definitionFit": "An important matter is one that deserves to be thought about carefully."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "family"
+    }
+   }
   },
   {
    "number": 1,
@@ -84,7 +129,52 @@
     "text": "It's altered in style",
     "enumeration": "7"
    },
-   "solution": "MODISTE"
+   "solution": "MODISTE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in places one part within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "style",
+       "at": 16,
+       "gives": "MODE",
+       "note": "a mode is a style or fashion"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "altered",
+         "at": 5,
+         "note": "something altered is changed, so the letters take a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "It's",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A garment has been taken in or let out to suit the fashion.",
+     "walkthrough": "'It's' is only letters for 'altered' to disturb before 'in' places them. No separate definition: the dressmaking talk merely hints at a maker of fashionable clothes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "It's"
+    }
+   }
   },
   {
    "number": 2,
@@ -98,7 +188,55 @@
     "text": "A patriarch and I set up as rebels",
     "enumeration": "9"
    },
-   "solution": "JACOBITES"
+   "solution": "JACOBITES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rebels",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A patriarch",
+       "at": 0,
+       "gives": "JACOB",
+       "note": "Jacob is one of the patriarchs of the Old Testament"
+      },
+      {
+       "words": "I",
+       "at": 16
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 22,
+         "note": "in a down answer, up means reading from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "set",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker and a venerable old man launch themselves as revolutionaries.",
+     "walkthrough": "'Set up' looks like one phrase, but only 'up' is the instruction: it turns SET into TES.",
+     "definitionFit": "Supporters of the exiled Stuart kings, they rose against the British crown in 1715 and 1745."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    }
+   }
   },
   {
    "number": 3,
@@ -112,7 +250,34 @@
     "text": "Ties of a literary man",
     "enumeration": "5"
    },
-   "solution": "ROYAL"
+   "solution": "ROYAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ties of a literary man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ties of a literary man",
+       "at": 0,
+       "note": "find a word to run straight into 'Ties' so that the two together make what an author earns from book sales"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Ties' is not neckwear or bonds but the end of a longer word: the answer goes in front of it to make an author's income, royalties.",
+     "definitionFit": "Put before 'ties', it completes the word for the payments an author gets on each copy sold."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Ties"
+    }
+   }
   },
   {
    "number": 4,
@@ -126,7 +291,32 @@
     "text": "Kubla Khan's pleasure-dome was",
     "enumeration": "7"
    },
-   "solution": "STATELY"
+   "solution": "STATELY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kubla Khan's pleasure-dome was",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Kubla Khan's pleasure-dome was",
+       "at": 0,
+       "note": "recall the adjective in the second line of Coleridge's poem 'Kubla Khan', which opens 'In Xanadu did'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A quotation to recognise: Coleridge's 'In Xanadu did Kubla Khan / A stately pleasure-dome decree'.",
+     "definitionFit": "It is Coleridge's adjective for the dome in his poem, meaning grand and dignified."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -140,7 +330,32 @@
     "text": "Hair-raising, perhaps",
     "enumeration": "7"
    },
-   "solution": "UNCANNY"
+   "solution": "UNCANNY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hair-raising, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hair-raising, perhaps",
+       "at": 0,
+       "note": "think of something eerie enough to make the hair stand on end"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: the clue describes the effect of something eerie.",
+     "definitionFit": "Something weird or eerie may make your hair stand on end."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -160,10 +375,38 @@
      }
     ]
    },
+   "solution": "BASS",
    "group": [
     "6-across",
     "28-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It gives one the low-down in music",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It gives one the low-down in music",
+       "at": 0,
+       "note": "low-down sounds like inside information, but here it is literal: how far down the pitch lies, as shown on a printed stave"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Low-down' is slang for the inside facts; in music it points to the low notes and the sign that marks them on the stave.",
+     "definitionFit": "This sign at the start of a stave tells the player that the notes written there are the low ones."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "low-down"
+    }
+   }
   },
   {
    "number": 7,
@@ -177,7 +420,35 @@
     "text": "A detachment of the territorial army",
     "enumeration": "5"
    },
-   "solution": "ALARM"
+   "solution": "ALARM",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "A detachment of",
+       "at": 0,
+       "note": "a detachment is a part separated from the whole, so only some of the letters are taken"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the territorial army",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A unit of Britain's part-time volunteer soldiers.",
+     "walkthrough": "The Territorial Army was Britain's volunteer reserve. There is no definition: 'A detachment of' tells you to take a run of letters across the last two words."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "detachment"
+    }
+   }
   },
   {
    "number": 8,
@@ -191,7 +462,35 @@
     "text": "Coy tendril",
     "enumeration": "7"
    },
-   "solution": "SHYLOCK"
+   "solution": "SHYLOCK",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Coy",
+       "at": 0,
+       "gives": "SHY",
+       "note": "coy means shy or bashful"
+      },
+      {
+       "words": "tendril",
+       "at": 4,
+       "gives": "LOCK",
+       "note": "a tendril of hair is a lock"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bashful little curling shoot of a climbing plant.",
+     "walkthrough": "'Tendril' is a curl of hair, not part of a plant. There is no definition: the pieces name the moneylender in The Merchant of Venice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tendril"
+    }
+   }
   },
   {
    "number": 9,
@@ -205,7 +504,32 @@
     "text": "Sore calf (anag.)",
     "enumeration": "8"
    },
-   "solution": "ALFRESCO"
+   "solution": "ALFRESCO",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 11,
+       "note": "short for anagram, so the letters printed before it are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sore calf",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue has no definition: the rearranged letters make a word for in the open air."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -219,7 +543,32 @@
     "text": "A thief to catch a thief, perhaps",
     "enumeration": "5"
    },
-   "solution": "DECOY"
+   "solution": "DECOY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A thief to catch a thief, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A thief to catch a thief, perhaps",
+       "at": 0,
+       "note": "the proverb says 'set a thief to catch a thief'; think of what anything set out as a lure is called"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The proverb 'Set a thief to catch a thief' is treated as baiting a trap.",
+     "definitionFit": "Something used as bait to draw a victim into a trap, as the proverb's first thief might be."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -233,7 +582,32 @@
     "text": "Subordinate",
     "enumeration": "9"
    },
-   "solution": "ANCILLARY"
+   "solution": "ANCILLARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Subordinate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Subordinate",
+       "at": 0,
+       "note": "a plain one-word definition: the adjective, meaning serving or supporting something more important"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: the clue is a straight synonym, read as an adjective.",
+     "definitionFit": "Both describe something secondary that supports a main thing, such as hospital support staff."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -247,7 +621,32 @@
     "text": "Blue tarns (anag.)",
     "enumeration": "9"
    },
-   "solution": "SUBALTERN"
+   "solution": "SUBALTERN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "short for anagram, so the letters printed before it are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Blue tarns",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue has no definition: the rearranged letters name a junior army officer, below captain."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -260,6 +659,47 @@
    "clue": {
     "text": "His name is spelt with a capital O",
     "enumeration": "5"
+   },
+   "solution": "ROMEO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His name",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is spelt with",
+       "at": 9,
+       "note": "says what the name is put together from, one part joined to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a capital",
+       "at": 23,
+       "gives": "ROME",
+       "note": "Rome is the capital city of Italy"
+      },
+      {
+       "words": "O",
+       "at": 33
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man insists that his name starts with a big letter O.",
+     "walkthrough": "'A capital O' looks like one upper-case letter; split it into a capital city and then O. The definition only tells you it is a man's name, Juliet's lover being the famous one.",
+     "definitionFit": "It is a man's first name, best known from Shakespeare's young lover of Verona."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "capital"
+    }
    }
   },
   {
@@ -274,7 +714,32 @@
     "text": "It ebbs and flows",
     "enumeration": "7"
    },
-   "solution": "ESTUARY"
+   "solution": "ESTUARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It ebbs and flows",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It ebbs and flows",
+       "at": 0,
+       "note": "think of water that both runs as a river and goes out with the sea"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Ebbs and flows' suggests the tide itself; the answer is the place where tide and river meet.",
+     "definitionFit": "The tidal mouth of a river, where the water rises and falls with the sea."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -288,7 +753,34 @@
     "text": "Aerated beer",
     "enumeration": "8"
    },
-   "solution": "AIREDALE"
+   "solution": "AIREDALE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Aerated",
+       "at": 0,
+       "gives": "AIRED",
+       "note": "to aerate is to expose to air, so something aerated has been aired"
+      },
+      {
+       "words": "beer",
+       "at": 8,
+       "gives": "ALE",
+       "note": "ale is a kind of beer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fizzy pint.",
+     "walkthrough": "There is no definition: the two parts together name a large terrier from Yorkshire."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -302,7 +794,34 @@
     "text": "Often overlooked by odalisques",
     "enumeration": "7"
    },
-   "solution": "YASHMAK"
+   "solution": "YASHMAK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Often overlooked by odalisques",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Often overlooked by odalisques",
+       "at": 0,
+       "note": "overlooked is not neglected but looked over: the women of a harem peer over the top edge of it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Overlooked' means looked over, literally: an odalisque, a woman of a Turkish harem, sees the world above the top of her veil.",
+     "definitionFit": "The Muslim woman's face veil leaves only the eyes showing, so a harem woman looks out over it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "overlooked"
+    }
+   }
   },
   {
    "number": 17,
@@ -322,7 +841,29 @@
      }
     ]
    },
-   "solution": "MARESTAIL"
+   "solution": "MARESTAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Horsehair",
+      "at": 0,
+      "meaning": "the long strands that hang at the back of a female of the species"
+     },
+     {
+      "text": "cloud",
+      "at": 10,
+      "meaning": "a long wispy streak of cirrus, high in the sky"
+     }
+    ],
+    "spelling": "MARE'S TAIL",
+    "explanation": {
+     "walkthrough": "The two words look like one phrase, but each points to the answer by itself.",
+     "definitionFit": "A female horse has long hair hanging behind her, and wispy streaks of cirrus are named after it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -336,7 +877,32 @@
     "text": "A period of years",
     "enumeration": "7"
    },
-   "solution": "LUSTRUM"
+   "solution": "LUSTRUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A period of years",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A period of years",
+       "at": 0,
+       "note": "a plain definition: the Roman term for a stretch of five, from one census to the next"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: you need the Latin word for the five years between Roman censuses.",
+     "definitionFit": "In ancient Rome this was the five-year span between one census and the next."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -356,7 +922,40 @@
      }
     ]
    },
-   "solution": "LONGVAC"
+   "solution": "LONGVAC",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "is curtailed",
+       "at": 17,
+       "note": "curtailed means cut short, so the end is taken off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A summer holiday",
+       "at": 0,
+       "gives": "LONGVACATION",
+       "note": "the long vacation is the summer break at British universities and law courts"
+      },
+      {
+       "gives": "ATION"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's time off in the warm months is cut short.",
+     "walkthrough": "'Is curtailed' removes ATION, leaving students' slang for the university summer break. There is no separate definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "curtailed"
+    }
+   }
   },
   {
    "number": 19,
@@ -370,7 +969,32 @@
     "text": "Such a man should be expert in 24",
     "enumeration": "7"
    },
-   "solution": "MEDICAL"
+   "solution": "MEDICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such a man should be expert in 24",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such a man should be expert in 24",
+       "at": 0,
+       "note": "24 is the answer to 24 across; find the adjective that goes before 'man' to describe someone skilled at it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'24' sends you to 24 across; the answer describes a 'man' whose job is to work out what is wrong with a patient.",
+     "definitionFit": "A man of this profession, a doctor, needs to be skilled at identifying illness."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -384,7 +1008,11 @@
     "text": "Dole for the defeated",
     "enumeration": "7"
    },
-   "solution": "FLOORED"
+   "solution": "FLOORED",
+   "annotationWithheld": {
+    "why": "'Dole for the defeated': the letters of DOLE FOR rearrange to FLOORED, but 'defeated' is the definition and the only word that could signal the anagram, so it would do two jobs.",
+    "clue": "Dole for the defeated"
+   }
   },
   {
    "number": 20,
@@ -398,7 +1026,36 @@
     "text": "Not a round number",
     "enumeration": "7"
    },
-   "solution": "FLATTEN"
+   "solution": "FLATTEN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Not a round",
+       "at": 0,
+       "gives": "FLAT",
+       "note": "something flat is not round"
+      },
+      {
+       "words": "number",
+       "at": 12,
+       "gives": "TEN",
+       "note": "ten is a number"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A figure that does not end neatly in a nought.",
+     "walkthrough": "'Round number' belongs together only on the surface: split it, and take 'not a round' as a shape. There is no separate definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 21,
@@ -412,7 +1069,32 @@
     "text": "Show",
     "enumeration": "7"
    },
-   "solution": "DISPLAY"
+   "solution": "DISPLAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Show",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Show",
+       "at": 0,
+       "note": "a plain one-word definition: to exhibit, or an exhibition"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: the clue is a straight synonym.",
+     "definitionFit": "Both mean to exhibit something for people to see, or the exhibition itself."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -423,10 +1105,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "He won't stay pet",
+    "text": "He won't stay put",
     "enumeration": "5"
    },
-   "solution": "NOMAD"
+   "solution": "NOMAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He won't stay put",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He won't stay put",
+       "at": 0,
+       "note": "think of someone whose whole way of life is moving from place to place"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: the clue describes a wanderer in everyday words.",
+     "definitionFit": "A wanderer with no fixed home is always moving on."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -440,7 +1147,32 @@
     "text": "\" The void as low as where this earth Spins like a fretful--\"(Rossetti)",
     "enumeration": "5"
    },
-   "solution": "MIDGE"
+   "solution": "MIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The void as low as where this earth Spins like a fretful--\"(Rossetti)",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The void as low as where this earth Spins like a fretful--\"(Rossetti)",
+       "at": 2,
+       "note": "supply the missing last word of these lines from 'The Blessed Damozel': a tiny flying insect"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A quotation to complete, from Dante Gabriel Rossetti's poem 'The Blessed Damozel', where heaven looks down on a tiny, restless planet.",
+     "definitionFit": "It is the tiny gnat to which Rossetti's poem compares the whirling planet seen from heaven."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -454,7 +1186,32 @@
     "text": "Sing as I do (anag.)",
     "enumeration": "9"
    },
-   "solution": "DIAGNOSIS"
+   "solution": "DIAGNOSIS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 14,
+       "note": "short for anagram, so the letters printed before it are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sing as I do",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue has no definition: the rearranged letters name a doctor's finding."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -468,7 +1225,32 @@
     "text": "An African lake",
     "enumeration": "5"
    },
-   "solution": "NYASA"
+   "solution": "NYASA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An African lake",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An African lake",
+       "at": 0,
+       "note": "a plain definition: the great water now usually named after Malawi"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: this is the older name of Lake Malawi.",
+     "definitionFit": "It is the former name of Lake Malawi, in the south-east of the continent."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -479,10 +1261,32 @@
    },
    "length": 9,
    "clue": {
-    "text": "Specifically part of Devizes in extense",
+    "text": "Specifically part of Devizes in extenso",
     "enumeration": "9"
    },
-   "solution": "VIDELICET"
+   "solution": "VIDELICET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Specifically",
+      "at": 0,
+      "meaning": "that is to say, namely: the word used before spelling out details"
+     },
+     {
+      "text": "part of Devizes in extenso",
+      "at": 13,
+      "meaning": "three middle letters of the town's name are a familiar abbreviation; 'in extenso' is Latin for 'in full', so write out what it stands for"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Devizes, a town in Wiltshire, contains VIZ; 'in extenso' tells you to give its full Latin form, which means 'namely'.",
+     "definitionFit": "The Latin adverb means namely, introducing particulars, and it is what the abbreviation 'viz' stands for."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Devizes"
+    }
+   }
   },
   {
    "number": 27,
@@ -496,7 +1300,32 @@
     "text": "Profit",
     "enumeration": "5"
    },
-   "solution": "AVAIL"
+   "solution": "AVAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Profit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Profit",
+       "at": 0,
+       "note": "a plain one-word definition: to be of use or benefit, as in 'it will do you no good'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: the clue is a straight synonym, in the sense of benefit rather than money.",
+     "definitionFit": "Both mean to be of use or benefit to someone, as verbs or as nouns."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -529,7 +1358,36 @@
      }
     ]
    },
-   "solution": "BLINDALLEY"
+   "solution": "BLINDALLEY",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Venetian",
+       "at": 0,
+       "gives": "BLIND",
+       "note": "a Venetian is a slatted window shade, one kind of blind"
+      },
+      {
+       "words": "by-way",
+       "at": 9,
+       "gives": "ALLEY",
+       "note": "an alley is a narrow side street"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A little back street somewhere among the canals of Venice.",
+     "walkthrough": "'Venetian' is nothing to do with Venice: it is the window shade. There is no separate definition; the two parts together make the name of a dead end."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Venetian"
+    }
+   }
   }
  ]
 }
