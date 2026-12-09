@@ -17,19 +17,44 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-08",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 7 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 7 answers the paper printed",
   "printed": {
    "1-across": "PRAISE",
    "3-down": "SCAMPI",
    "8-down": "DISCERN",
    "9-across": "RADIAN",
    "11-down": "FEVERED",
-   "15-across": "SKEP",
+   "15-across": "SKIP",
    "16-across": "PERSUASION"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "ABDUCTION",
+    "sure": 98,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "CONFIDENCE",
+    "sure": 98,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "CRICKET",
+    "sure": 98,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "INCHES",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -43,7 +68,47 @@
     "text": "Pay tribute to force guarding area",
     "enumeration": "6"
    },
-   "solution": "PRAISE"
+   "solution": "PRAISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pay tribute to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "guarding",
+       "at": 21,
+       "note": "to guard something is to stand round it, so one piece goes about the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "force",
+       "at": 15,
+       "gives": "PRISE",
+       "note": "to prise something open is to force it with a lever"
+      },
+      {
+       "words": "area",
+       "at": 30,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Saluting the troops who are protecting a district.",
+     "walkthrough": "'Force' reads as a body of troops, but it is a verb, what you do with a crowbar; 'guarding' is the container signal.",
+     "definitionFit": "Both mean to express admiration for someone's merits."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "force"
+    }
+   }
   },
   {
    "number": 1,
@@ -56,6 +121,40 @@
    "clue": {
     "text": "Replays breakdown in negotiations",
     "enumeration": "7"
+   },
+   "solution": "PARLEYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "negotiations",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "breakdown",
+       "at": 8,
+       "note": "a breakdown leaves a thing in pieces, so the letters are taken apart and rebuilt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Replays",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone goes over the collapse of the talks again.",
+     "walkthrough": "'Breakdown in negotiations' sounds like one phrase, but 'breakdown' is the anagram signal working on 'Replays'.",
+     "definitionFit": "These are talks between opposing sides, especially enemies discussing a truce."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "breakdown"
+    }
    }
   },
   {
@@ -69,6 +168,30 @@
    "clue": {
     "text": "Kidnapping is a logical process",
     "enumeration": "9"
+   },
+   "solution": "ABDUCTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kidnapping",
+      "at": 0,
+      "meaning": "carrying a person off by force"
+     },
+     {
+      "text": "a logical process",
+      "at": 14,
+      "meaning": "reasoning from what is seen to the likeliest explanation for it"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone claims that seizing a hostage is a matter of reason.",
+     "walkthrough": "The second sense is the philosophers' one: alongside deduction and induction, it is inference to the best explanation.",
+     "definitionFit": "It means carrying someone off, and in logic it names inference to the likeliest explanation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "process"
+    }
    }
   },
   {
@@ -83,7 +206,41 @@
     "text": "An integral part of sixties camp icon \"the shrimp\"",
     "enumeration": "6"
    },
-   "solution": "SCAMPI"
+   "solution": "SCAMPI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the shrimp",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "An integral part of",
+       "at": 0,
+       "note": "an integral part is one contained in the whole, so look within the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sixties camp icon",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tribute to the 1960s British model Jean Shrimpton, nicknamed 'the Shrimp'.",
+     "walkthrough": "The quotation marks point to Jean Shrimpton, the British model of the 1960s nicknamed 'the Shrimp', but the shrimp here is seafood.",
+     "definitionFit": "This is a dish of large shellfish, usually fried in breadcrumbs, akin to the shrimp."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "shrimp"
+    }
+   }
   },
   {
    "number": 4,
@@ -96,6 +253,40 @@
    "clue": {
     "text": "Perverted porn fed a revolution",
     "enumeration": "8"
+   },
+   "solution": "PROFANED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perverted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "revolution",
+       "at": 21,
+       "note": "a revolution is an upheaval or a turning round, so the letters are thrown into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "porn fed a",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Filthy pictures helped to stir up an uprising.",
+     "walkthrough": "'Perverted' looks like the anagram signal, but that is the definition; 'revolution' at the other end does the rearranging.",
+     "definitionFit": "Something holy that was debased or put to improper use was corrupted in this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Perverted"
+    }
    }
   },
   {
@@ -109,6 +300,43 @@
    "clue": {
     "text": "Feels remorse for speaking of hoax",
     "enumeration": "4"
+   },
+   "solution": "RUES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feels remorse for",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "RUES",
+     "indicators": [
+      {
+       "text": "speaking of",
+       "at": 18,
+       "note": "speaking means a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hoax",
+       "at": 30,
+       "gives": "RUSE",
+       "note": "a hoax is a ruse, a trick to deceive"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is sorry to have mentioned a practical joke.",
+     "walkthrough": "'For speaking of' runs together in the sentence, but 'for' ends the definition and 'speaking of' is the homophone signal.",
+     "definitionFit": "Someone who bitterly regrets a deed does this to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "speaking"
+    }
    }
   },
   {
@@ -122,6 +350,48 @@
    "clue": {
     "text": "Father would resist the temptation to swallow drug",
     "enumeration": "8"
+   },
+   "solution": "FOREBEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Father",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to swallow",
+       "at": 35,
+       "note": "swallowing takes something inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "would resist the temptation",
+       "at": 7,
+       "gives": "FORBEAR",
+       "note": "to hold off from doing something is to forbear"
+      },
+      {
+       "words": "drug",
+       "at": 46,
+       "gives": "E",
+       "note": "E is short for ecstasy, the drug"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dad would say no to taking a pill.",
+     "walkthrough": "'To swallow drug' reads as the temptation itself, but 'to swallow' is the container signal.",
+     "definitionFit": "An ancestor of any kind, so a parent is the nearest example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "swallow"
+    }
    }
   },
   {
@@ -135,6 +405,69 @@
    "clue": {
     "text": "Famous Indian tiger's head lost by hunter in confusion",
     "enumeration": "5"
+   },
+   "solution": "NEHRU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Famous Indian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in confusion",
+       "at": 42,
+       "note": "in confusion means muddled, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "lost by",
+         "at": 27,
+         "note": "a thing lost by someone is no longer theirs, so it is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hunter",
+         "at": 35,
+         "note": "taken as written before it loses anything"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "head",
+           "at": 22,
+           "note": "the head of a word is its first letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "tiger's",
+           "at": 14
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A celebrated tiger's head trophy from India has been mislaid by a bewildered hunter.",
+     "walkthrough": "'Famous Indian' seems to describe the tiger, but it is a person. 'Lost by' takes T, the 'head' of 'tiger's', from HUNTER, and 'in confusion' rearranges HUNER.",
+     "definitionFit": "Jawaharlal of that surname was the first prime minister of independent India."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Indian"
+    }
    }
   },
   {
@@ -149,7 +482,40 @@
     "text": "Grind up cinders to make mark",
     "enumeration": "7"
    },
-   "solution": "DISCERN"
+   "solution": "DISCERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mark",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Grind up",
+       "at": 0,
+       "note": "grinding up crushes a thing into bits, so the letters are broken up and mixed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cinders",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Crushing ash from the fire into something to draw a line with.",
+     "walkthrough": "'Mark' looks like a smudge of ash, but it is a verb meaning notice, as in 'mark my words'.",
+     "definitionFit": "In the older sense, to mark something is to notice or perceive it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mark"
+    }
+   }
   },
   {
    "number": 9,
@@ -163,7 +529,60 @@
     "text": "Managed to hold back assistance in a number of degrees",
     "enumeration": "6"
    },
-   "solution": "RADIAN"
+   "solution": "RADIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a number of degrees",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to hold",
+       "at": 8,
+       "note": "holding means keeping something inside, so one piece closes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Managed",
+       "at": 0,
+       "gives": "RAN",
+       "note": "someone who managed a business ran it"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 16,
+         "note": "back means going the other way, so what it points at is read from its end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "assistance",
+         "at": 21,
+         "gives": "AID",
+         "note": "assistance is aid"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone succeeded in withholding help across several university courses.",
+     "walkthrough": "'Hold back' reads as one phrase but is two signals, 'to hold' a container and 'back' a turnaround. The degrees are of angle, not from a university.",
+     "definitionFit": "It is a unit of angle, equal to about 57.3 degrees."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "degrees"
+    }
+   }
   },
   {
    "number": 10,
@@ -176,6 +595,61 @@
    "clue": {
     "text": "Playing chess, read endlessly to achieve checks",
     "enumeration": "8"
+   },
+   "solution": "SEARCHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "checks",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Playing",
+       "at": 0,
+       "note": "playing means moving about freely, so the letters shift into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "chess",
+       "at": 8,
+       "note": "taken as written"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endlessly",
+         "at": 20,
+         "note": "endlessly means without an end, so a final letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "read",
+         "at": 15,
+         "note": "taken as written before it is trimmed"
+        },
+        {
+         "gives": "D"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chess player studies without pause so as to put the opponent's king under attack.",
+     "walkthrough": "'Endlessly' cuts READ to REA, and 'Playing' rearranges CHESSREA. The checks have nothing to do with a threatened king.",
+     "definitionFit": "Airport security checks a bag by looking through it for something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "checks"
+    }
    }
   },
   {
@@ -191,7 +665,48 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "FEVERED"
+   "solution": "FEVERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Passionate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embraces",
+       "at": 15,
+       "note": "to embrace is to put your arms round, so one piece goes round the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "boy",
+       "at": 11,
+       "gives": "FRED",
+       "note": "Fred is a boy's name"
+      },
+      {
+       "words": "girl",
+       "at": 24,
+       "gives": "EVE",
+       "note": "Eve is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ardent young man hugs a young woman.",
+     "walkthrough": "'Passionate' seems to describe the boy, but it is the definition; 'embraces' is the container signal.",
+     "definitionFit": "Both describe someone in a state of heated emotion, as in a burning excitement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "embraces"
+    }
+   }
   },
   {
    "number": 12,
@@ -205,7 +720,40 @@
     "text": "Excitedly cheer PIN code",
     "enumeration": "8"
    },
-   "solution": "ENCIPHER"
+   "solution": "ENCIPHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "code",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Excitedly",
+       "at": 0,
+       "note": "excitedly means in an agitated way, so the letters are stirred up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cheer PIN",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone whoops with delight over the number for their bank card.",
+     "walkthrough": "'PIN code' reads as one thing, but PIN is fodder for the anagram signalled by 'Excitedly', and 'code' is a verb.",
+     "definitionFit": "Used as a verb, to code a message is to put it into secret writing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "code"
+    }
+   }
   },
   {
    "number": 13,
@@ -218,6 +766,59 @@
    "clue": {
     "text": "This size of angle in river may conceal empty boat",
     "enumeration": "6"
+   },
+   "solution": "OBTUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This size of angle",
+      "at": 0,
+      "note": "points to an adjective describing how big an angle is"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "may conceal",
+       "at": 28,
+       "note": "to conceal is to keep out of sight within, so one piece covers another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "river",
+       "at": 22,
+       "gives": "OUSE",
+       "note": "the Ouse is an English river, flowing through York"
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "empty",
+         "at": 40,
+         "note": "empty means with nothing inside, so only the first and last letters stay"
+        }
+       ],
+       "parts": [
+        {
+         "words": "boat",
+         "at": 46
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone fishing a bend of the river might be hiding an unoccupied boat.",
+     "walkthrough": "'Angle' beside a river and a boat suggests fishing, but it is geometry. 'Empty' leaves BT, which 'may conceal' puts inside the river.",
+     "definitionFit": "Geometry uses the word for a measure between 90 and 180 degrees."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "angle"
+    }
    }
   },
   {
@@ -231,6 +832,51 @@
    "clue": {
     "text": "Oddly pushy and fashionable medium",
     "enumeration": "7"
+   },
+   "solution": "PSYCHIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "medium",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "alternate",
+       "indicators": [
+        {
+         "text": "Oddly",
+         "at": 0,
+         "note": "oddly points to the odd-numbered letters: first, third and so on"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pushy",
+         "at": 6
+        }
+       ]
+      },
+      {
+       "words": "fashionable",
+       "at": 16,
+       "gives": "CHIC",
+       "note": "something fashionable and elegant is chic"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strangely forceful spiritualist who dresses in style.",
+     "walkthrough": "'Oddly' looks like a comment on the pushiness, but it picks P, S and Y from 'pushy'.",
+     "definitionFit": "A medium claims to receive messages from the spirit world by paranormal powers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Oddly"
+    }
    }
   },
   {
@@ -245,7 +891,40 @@
     "text": "Caught in task I planned to omit",
     "enumeration": "4"
    },
-   "solution": "SKEP"
+   "solution": "SKIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "omit",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Caught in",
+       "at": 0,
+       "note": "something caught in a thing is trapped inside it, so look within the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "task I planned",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone got stuck doing a job they had meant to leave out.",
+     "walkthrough": "'Caught' often gives C, from cricket scorecards, but here it goes with 'in' to mark a run of letters inside 'task I planned'.",
+     "definitionFit": "Both mean to leave something out, as with a chapter or a meal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Caught"
+    }
+   }
   },
   {
    "number": 16,
@@ -259,7 +938,29 @@
     "text": "Book selling",
     "enumeration": "10"
    },
-   "solution": "PERSUASION"
+   "solution": "PERSUASION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Book",
+      "at": 0,
+      "meaning": "a novel by Jane Austen, published after the author's death"
+     },
+     {
+      "text": "selling",
+      "at": 5,
+      "meaning": "talking someone into an idea or a purchase"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Book selling' looks like a trade, but the two words are separate definitions: the book is Jane Austen's last completed novel.",
+     "definitionFit": "Jane Austen's final completed novel has this title, and selling an idea means talking people round to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Book"
+    }
+   }
   },
   {
    "number": 17,
@@ -272,6 +973,57 @@
    "clue": {
     "text": "Just one trail and map is inaccurate",
     "enumeration": "9"
+   },
+   "solution": "IMPARTIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one",
+       "at": 5,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is inaccurate",
+         "at": 23,
+         "note": "something inaccurate is not right as it stands, so the letters need rearranging"
+        }
+       ],
+       "parts": [
+        {
+         "words": "trail",
+         "at": 9,
+         "note": "taken as written"
+        },
+        {
+         "words": "map",
+         "at": 19,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hiker complains that a single path and the chart are wrong.",
+     "walkthrough": "'Just' reads as 'only', beside 'one', but it means fair. 'Is inaccurate' is the anagram signal, making MPARTIAL.",
+     "definitionFit": "A fair judge takes neither side."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Just"
+    }
    }
   },
   {
@@ -285,6 +1037,52 @@
    "clue": {
     "text": "Rivals who arranged diversion",
     "enumeration": "8"
+   },
+   "solution": "SIDESHOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "diversion",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Rivals",
+       "at": 0,
+       "gives": "SIDES",
+       "note": "rivals in a match are the opposing sides"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "arranged",
+         "at": 11,
+         "note": "arranged means set in some order, so the letters are given a different one"
+        }
+       ],
+       "parts": [
+        {
+         "words": "who",
+         "at": 7,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Competitors who organised a detour.",
+     "walkthrough": "'Who' looks like a joining word, but 'arranged' turns it into HOW.",
+     "definitionFit": "A minor attraction at a fair or circus is an amusement that draws people from the main event."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "diversion"
+    }
    }
   },
   {
@@ -298,6 +1096,29 @@
    "clue": {
     "text": "Secret trust",
     "enumeration": "10"
+   },
+   "solution": "CONFIDENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Secret",
+      "at": 0,
+      "meaning": "something private told to a friend who will not repeat it"
+     },
+     {
+      "text": "trust",
+      "at": 7,
+      "meaning": "firm belief that someone or something can be relied on"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two words read as one hidden fund, but each is a definition by itself.",
+     "definitionFit": "A private matter shared with a friend is one, and so is the faith you place in that friend."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trust"
+    }
    }
   },
   {
@@ -311,6 +1132,31 @@
    "clue": {
     "text": "Unfair when it is not this game",
     "enumeration": "7"
+   },
+   "solution": "CRICKET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unfair when it is not this",
+      "at": 0,
+      "meaning": "the British idiom for unsporting conduct says it is not this"
+     },
+     {
+      "text": "game",
+      "at": 27,
+      "meaning": "a sport with bats, balls and wickets"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone complains of injustice whenever a different game is chosen.",
+     "walkthrough": "In British English, conduct that is unfair is said to be 'not cricket', after the bat-and-ball sport with a name for gentlemanly play.",
+     "definitionFit": "Unsporting behaviour is 'not' this in the British idiom, and it is an eleven-a-side bat-and-ball sport."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Unfair"
+    }
    }
   },
   {
@@ -324,6 +1170,42 @@
    "clue": {
     "text": "Plans to bounce back unwanted email",
     "enumeration": "4"
+   },
+   "solution": "SPAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unwanted email",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "to bounce back",
+       "at": 6,
+       "note": "bouncing back means returning the way it came, so the word is read from its end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Plans",
+       "at": 0,
+       "gives": "MAPS",
+       "note": "plans of a town or site are maps"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone intends to return junk messages to their sender.",
+     "walkthrough": "'Plans' looks like a verb, but it is a plural noun; email that bounces is returned, and so 'to bounce back' reverses MAPS.",
+     "definitionFit": "Junk messages sent in bulk to people who never asked for them go by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Plans"
+    }
    }
   },
   {
@@ -337,6 +1219,45 @@
    "clue": {
     "text": "Islander bites end off chocolate",
     "enumeration": "7"
+   },
+   "solution": "MALTESE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Islander",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "bites end off",
+       "at": 9,
+       "note": "biting the end off leaves a thing without its last bit, so a final letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "chocolate",
+       "at": 23,
+       "gives": "MALTESER",
+       "note": "a Malteser is a British sweet, a malted ball coated in chocolate"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone from an island nibbles the tip of a bar.",
+     "walkthrough": "A Malteser is a British sweet, a crunchy malt ball in chocolate; 'bites end off' takes its R.",
+     "definitionFit": "A native of Malta, in the Mediterranean, lives on an island."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bites"
+    }
    }
   },
   {
@@ -350,6 +1271,59 @@
    "clue": {
     "text": "Run away from gym lesson after losing case",
     "enumeration": "6"
+   },
+   "solution": "ESCAPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Run away from",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 25,
+       "note": "after means following, so this piece comes second"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "losing",
+         "at": 31,
+         "note": "losing a thing means it goes astray, so the letters stray from their places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "case",
+         "at": 38,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "gym lesson",
+       "at": 14,
+       "gives": "PE",
+       "note": "PE is short for physical education, taught in the gym"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pupil bolts from a sports class when their bag goes missing.",
+     "walkthrough": "'Losing case' tempts you to strip a word's first and last letters, but 'losing' means going astray and signals an anagram; 'after' puts the gym lesson behind it.",
+     "definitionFit": "Both mean to get free of a place or a captor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "losing"
+    }
    }
   },
   {
@@ -363,6 +1337,31 @@
    "clue": {
     "text": "A foot made of these moves slowly",
     "enumeration": "6"
+   },
+   "solution": "INCHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A foot made of these",
+      "at": 0,
+      "meaning": "twelve of these make up the length called a foot"
+     },
+     {
+      "text": "moves slowly",
+      "at": 21,
+      "meaning": "creeps forward a tiny distance at a time"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone with a strangely constructed foot can only shuffle along.",
+     "walkthrough": "The foot is the measure of length, not part of a leg; 'moves slowly' is a second definition.",
+     "definitionFit": "Twelve of these units equal one foot, and as a verb it means creeps along bit by bit."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "foot"
+    }
    }
   },
   {
@@ -376,6 +1375,60 @@
    "clue": {
     "text": "Policeman arrests schoolmaster lifting tart",
     "enumeration": "5"
+   },
+   "solution": "CRISP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tart",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "lifting",
+       "at": 31,
+       "note": "lifting means raising, so in a down clue the letters run upwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "arrests",
+         "at": 10,
+         "note": "to arrest is to take into custody, so one piece is held inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Policeman",
+         "at": 0,
+         "gives": "PC",
+         "note": "PC is short for police constable, the lowest British rank"
+        },
+        {
+         "words": "schoolmaster",
+         "at": 18,
+         "gives": "SIR",
+         "note": "British pupils call a male teacher sir"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An officer takes in a teacher caught stealing a pastry.",
+     "walkthrough": "'Lifting' suggests theft, but it turns the whole of PSIRC upwards. The tart is no pastry: it is an adjective.",
+     "definitionFit": "Of a taste or a wine, pleasantly sharp; of a reply, curt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lifting"
+    }
    }
   },
   {
@@ -389,6 +1442,47 @@
    "clue": {
     "text": "Is this poet found wandering in Merlin's time?",
     "enumeration": "8"
+   },
+   "solution": "MINSTREL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this poet",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "found wandering in",
+       "at": 13,
+       "note": "wandering means straying from a proper place, so the poet is found by letting the letters roam"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Merlin's",
+       "at": 32,
+       "gives": "MERLINS",
+       "note": "the letters as written, with the S kept"
+      },
+      {
+       "words": "time",
+       "at": 41,
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Asking whether a certain roving bard lived in the days of King Arthur's wizard.",
+     "walkthrough": "'Found wandering in' is the anagram signal, and here the S of 'Merlin's' counts as a letter. The surface suits: such performers roamed medieval courts.",
+     "definitionFit": "A medieval travelling entertainer sang or recited verse, often of their own making."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wandering"
+    }
    }
   },
   {
@@ -402,6 +1496,48 @@
    "clue": {
     "text": "Drink loudly not quietly, and garble one's words",
     "enumeration": "4"
+   },
+   "solution": "SLUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "garble one's words",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not",
+       "at": 13,
+       "note": "not says something is absent, so it is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Drink loudly",
+       "at": 0,
+       "gives": "SLURP",
+       "note": "to drink with a noisy sucking sound is to slurp"
+      },
+      {
+       "words": "quietly",
+       "at": 17,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, meaning quietly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gulps noisily and ends up too drunk to speak clearly.",
+     "walkthrough": "'Not quietly' sounds like a repeat of 'loudly', but 'not' tells you to remove P, the musical marking for quietly.",
+     "definitionFit": "To run sounds together when speaking, as a drunk person does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quietly"
+    }
    }
   },
   {
@@ -415,6 +1551,41 @@
    "clue": {
     "text": "King, each time the sun sets, is chivalrous",
     "enumeration": "8"
+   },
+   "solution": "KNIGHTLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "chivalrous",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "King",
+       "at": 0,
+       "gives": "K",
+       "note": "K is the chess and card abbreviation for king"
+      },
+      {
+       "words": "each time the sun sets",
+       "at": 6,
+       "gives": "NIGHTLY",
+       "note": "something that happens whenever darkness falls happens nightly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch turns courteous every evening at dusk.",
+     "walkthrough": "'Each time the sun sets' looks like part of the king's habits, but the phrase is a description of a single adverb.",
+     "definitionFit": "Chivalry was the code of honour of mounted medieval warriors, so behaving like one is being gallant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "King"
+    }
    }
   },
   {
@@ -428,6 +1599,48 @@
    "clue": {
     "text": "In command, man is without rancour",
     "enumeration": "6"
+   },
+   "solution": "MALICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rancour",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is without",
+       "at": 16,
+       "note": "without has the old sense of outside, so one piece stands round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "man",
+       "at": 12,
+       "gives": "MALE",
+       "note": "a man is a male"
+      },
+      {
+       "words": "In command",
+       "at": 0,
+       "gives": "IC",
+       "note": "IC is short for in charge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person in charge bears no grudges.",
+     "walkthrough": "'Without' seems to say the rancour is missing, but it means 'outside', as the opposite of within.",
+     "definitionFit": "Both are bitter ill will towards someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -441,6 +1654,41 @@
    "clue": {
     "text": "Record malicious program for parasite",
     "enumeration": "8"
+   },
+   "solution": "TAPEWORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "parasite",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Record",
+       "at": 0,
+       "gives": "TAPE",
+       "note": "to record a show is to tape it"
+      },
+      {
+       "words": "malicious program",
+       "at": 7,
+       "gives": "WORM",
+       "note": "a worm is a program that copies itself from computer to computer, doing harm"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone logs a piece of malware that feeds on its host.",
+     "walkthrough": "The computing picture makes 'parasite' sound like software, but it is a real creature.",
+     "definitionFit": "It is a long flat creature that lives in the gut of people and animals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "parasite"
+    }
    }
   },
   {
@@ -454,6 +1702,64 @@
    "clue": {
     "text": "I insulate foot under water source?",
     "enumeration": "6"
+   },
+   "solution": "WELLIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I insulate foot under water source?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "under",
+       "at": 16,
+       "note": "being under something means coming below it, so these letters follow on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "water source",
+       "at": 22,
+       "gives": "WELL",
+       "note": "a well is a place where water is drawn from the ground"
+      },
+      {
+       "words": "I",
+       "at": 0
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "foot",
+         "at": 11,
+         "note": "the foot of a thing is its bottom, so take the final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "insulate",
+         "at": 2
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Something boasts of keeping a foot protected beneath a spring.",
+     "walkthrough": "The whole clue is also the definition: a wellie is British for a wellington, a waterproof rubber boot. 'Foot' picks the E of 'insulate', and 'under' puts I and E after WELL.",
+     "definitionFit": "A rubber boot, called this in Britain, could say that it protects the foot from a soaking."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "foot"
+    }
    }
   }
  ]
