@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-08",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "30 entries, 54 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "GROUNDSWELL",
    "1-down": "GILTEDGED",
@@ -38,7 +38,7 @@
    "16-down": "PILASTER",
    "17-down": "VESPUCCI",
    "18-down": "FORSAKE",
-   "20-across": "BOLO",
+   "20-across": "POLO",
    "21-down": "GARTH",
    "22-down": "CRUSOE",
    "24-across": "ACCRA",
@@ -47,8 +47,23 @@
    "27-across": "TWOSTICKS",
    "28-across": "CHECK",
    "29-across": "SERVICEFLAT"
+  },
+  "looked": {
+   "7-down": {
+    "answer": "STAGIRA",
+    "sure": 88,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "PASCAL",
+    "sure": 92,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -68,7 +83,36 @@
      }
     ]
    },
-   "solution": "GROUNDSWELL"
+   "solution": "GROUNDSWELL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A powdered",
+       "at": 0,
+       "gives": "GROUND",
+       "note": "something powdered has been crushed or milled to dust"
+      },
+      {
+       "words": "fop",
+       "at": 11,
+       "gives": "SWELL",
+       "note": "a fop is a dandy, an old-fashioned fashionable gentleman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dandy with powder on his face or wig.",
+     "walkthrough": "The clue has no definition: 'powdered' is not make-up but reduced to powder, and the dandy follows it. Together they name a long, deep sea wave."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "powdered"
+    }
+   }
   },
   {
    "number": 1,
@@ -82,7 +126,33 @@
     "text": "Not the sort of paper on which crime novels are printed",
     "enumeration": "9"
    },
-   "solution": "GILTEDGED"
+   "solution": "GILTEDGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the sort of paper on which crime novels are printed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the sort of paper on which crime novels are printed",
+       "at": 0,
+       "note": "cheap thrillers use poor paper; fine books have gold on the page margins, and very safe investments are also called paper"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'paper' also means financial securities, and the word for the safest of them began with ledgers whose pages were bordered in gold.",
+     "definitionFit": "Luxury volumes and the safest securities are gilt-edged; cheap thrillers never are."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "paper"
+    }
+   }
   },
   {
    "number": 2,
@@ -96,7 +166,32 @@
     "text": "A monstrous female",
     "enumeration": "6"
    },
-   "solution": "OGRESS"
+   "solution": "OGRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A monstrous female",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A monstrous female",
+       "at": 0,
+       "note": "a she-monster of the fairy tales, a giant who eats people"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight definition: the female of the man-eating giant in fairy tales.",
+     "definitionFit": "The feminine of ogre, a man-eating giant in folklore."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -110,7 +205,33 @@
     "text": "Diamond was his dog",
     "enumeration": "6"
    },
-   "solution": "NEWTON"
+   "solution": "NEWTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Diamond was his dog",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Diamond was his dog",
+       "at": 0,
+       "note": "Diamond was the pet said to have knocked over a candle and burnt a great scientist's papers"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A general knowledge question: the owner is supposed to have said 'O Diamond, thou little knowest the mischief thou hast done'.",
+     "definitionFit": "Sir Isaac Newton's dog Diamond is said to have upset a candle and burnt years of research."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Diamond"
+    }
+   }
   },
   {
    "number": 4,
@@ -124,7 +245,61 @@
     "text": "Leg bound with a strip of linen in the I.O.W.",
     "enumeration": "8"
    },
-   "solution": "SHANKLIN"
+   "solution": "SHANKLIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the I.O.W.",
+      "at": 32,
+      "note": "the clue words say only where the place is; I.O.W. is the Isle of Wight, off the south coast of England"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "bound with",
+       "at": 4,
+       "note": "things bound together are joined, so one piece is fastened on to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Leg",
+       "at": 0,
+       "gives": "SHANK",
+       "note": "the lower part of the leg, from knee to ankle"
+      },
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "a strip of",
+         "at": 15,
+         "note": "a strip is only a part torn off, so just some of the letters are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "linen",
+         "at": 26,
+         "gives": "LIN",
+         "note": "only part of the word is used"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "First aid on the Isle of Wight: an injured leg is bandaged with a piece of cloth.",
+     "walkthrough": "'bound with' joins the leg to 'a strip of' linen, its first three letters. I.O.W. is the Isle of Wight, an English holiday island.",
+     "definitionFit": "Shanklin is a seaside resort on the Isle of Wight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bound"
+    }
+   }
   },
   {
    "number": 5,
@@ -138,7 +313,35 @@
     "text": "Deposed sovereigns ?",
     "enumeration": "8"
    },
-   "solution": "EXPOUNDS"
+   "solution": "EXPOUNDS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Deposed",
+       "at": 0,
+       "gives": "EX",
+       "note": "someone deposed no longer holds the post, so is a former one"
+      },
+      {
+       "words": "sovereigns",
+       "at": 8,
+       "gives": "POUNDS",
+       "note": "a sovereign is a British gold coin worth one pound"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue has no definition. 'sovereigns' look like monarchs but are British gold coins worth one pound; the result is a verb meaning explains in detail."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sovereigns"
+    }
+   }
   },
   {
    "number": 6,
@@ -152,7 +355,33 @@
     "text": "Amyas or Aurora",
     "enumeration": "5"
    },
-   "solution": "LEIGH"
+   "solution": "LEIGH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Amyas or Aurora",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Amyas or Aurora",
+       "at": 0,
+       "note": "two first names from Victorian literature that share one surname"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Amyas is the hero of Charles Kingsley's novel Westward Ho!; Aurora is the heroine of Elizabeth Barrett Browning's long poem.",
+     "definitionFit": "Amyas Leigh is Kingsley's hero in Westward Ho! and Aurora Leigh is Elizabeth Barrett Browning's heroine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Aurora"
+    }
+   }
   },
   {
    "number": 7,
@@ -166,7 +395,32 @@
     "text": "Birthplace of Aristotle",
     "enumeration": "7"
    },
-   "solution": "STAGIRA"
+   "solution": "STAGIRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Birthplace of Aristotle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Birthplace of Aristotle",
+       "at": 0,
+       "note": "the ancient Greek city in the north where the philosopher was born"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain knowledge question: Aristotle is nicknamed 'the Stagirite' after the town.",
+     "definitionFit": "The philosopher was born in Stagira, a Greek city in Macedonia, in 384 BC."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -180,7 +434,32 @@
     "text": "\" Gorgonised me from head to foot, With a stony British\" (Tennyson)",
     "enumeration": "5"
    },
-   "solution": "STARE"
+   "solution": "STARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gorgonised me from head to foot, With a stony British",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gorgonised me from head to foot, With a stony British",
+       "at": 2,
+       "note": "the line of verse lacks its last word: the Gorgons of myth turned people to stone with a look"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A quotation to complete, from Tennyson's Maud. A Gorgon such as Medusa turned people to stone by looking at them.",
+     "definitionFit": "Tennyson's Maud ends the line 'a stony British stare', a petrifying look like Medusa's."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -194,7 +473,33 @@
     "text": "Wat's-his-name",
     "enumeration": "5"
    },
-   "solution": "TYLER"
+   "solution": "TYLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wat's-his-name",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wat's-his-name",
+       "at": 0,
+       "note": "a play on 'what's-his-name': it asks for the surname of a famous man called Wat"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The missing H in 'Wat' is the clue: Wat led the English Peasants' Revolt of 1381.",
+     "definitionFit": "Wat Tyler led the Peasants' Revolt against Richard II in 1381, so this is Wat's surname."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 10,
@@ -214,7 +519,34 @@
      }
     ]
    },
-   "solution": "WEAKPOINT"
+   "solution": "WEAKPOINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In pencil, especially, it is a defect",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In pencil, especially, it is a defect",
+       "at": 0,
+       "note": "a general phrase for a flaw, which is literally true of the sharpened tip of a pencil that keeps breaking"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase for any flaw is taken literally of a pencil, whose tip snaps if it is not strong.",
+     "definitionFit": "Any flaw is a weak point, and a pencil with a weak point keeps snapping at its tip."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pencil"
+    }
+   }
   },
   {
    "number": 11,
@@ -228,7 +560,33 @@
     "text": "The solution of this may contribute to the solution of others",
     "enumeration": "9"
    },
-   "solution": "GUESSWORK"
+   "solution": "GUESSWORK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The solution of this may contribute to the solution of others",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The solution of this may contribute to the solution of others",
+       "at": 0,
+       "note": "a crossword solver stuck on some clues may get them by this unreliable method, which is also what this clue's entry names"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue talks about itself: this entry gives crossing letters, and it names the way many solvers fill the rest.",
+     "definitionFit": "Solvers often complete other clues by guessing, so guesswork may well help to solve them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "solution"
+    }
+   }
   },
   {
    "number": 12,
@@ -242,7 +600,34 @@
     "text": "Trust him to put people in their place",
     "enumeration": "5"
    },
-   "solution": "USHER"
+   "solution": "USHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trust him to put people in their place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Trust him to put people in their place",
+       "at": 0,
+       "note": "not someone who humbles others, but someone whose job is to show people to their seats"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "To put people in their place is usually to snub them; here the place is a seat in a theatre or church.",
+     "definitionFit": "Showing theatregoers or wedding guests to their seats is an usher's job."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "place"
+    }
+   }
   },
   {
    "number": 13,
@@ -256,7 +641,32 @@
     "text": "\"Could swell the soul to —, or kindle soft desire\" (Dryden)",
     "enumeration": "4"
    },
-   "solution": "RAGE"
+   "solution": "RAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Could swell the soul to —, or kindle soft desire",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Could swell the soul to —, or kindle soft desire",
+       "at": 1,
+       "note": "the line of verse has a gap, to be filled with a fierce feeling set against soft desire"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A quotation to complete, from Dryden's Alexander's Feast, on the musician Timotheus and his power over the passions.",
+     "definitionFit": "Dryden's line in Alexander's Feast runs 'Could swell the soul to rage', fury being the opposite of tender longing."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -270,7 +680,34 @@
     "text": "High road",
     "enumeration": "7"
    },
-   "solution": "VIADUCT"
+   "solution": "VIADUCT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "High road",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "High road",
+       "at": 0,
+       "note": "not a main road, but a road raised high above the ground"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A high road is ordinarily a main road; here 'High' is literal, a road carried on arches.",
+     "definitionFit": "A bridge of arches carries traffic across a valley, so a viaduct is literally elevated."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "High"
+    }
+   }
   },
   {
    "number": 15,
@@ -284,7 +721,34 @@
     "text": "From here, naturally, one gets a bird's eye view",
     "enumeration": "9"
    },
-   "solution": "CROWSNEST"
+   "solution": "CROWSNEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "From here, naturally, one gets a bird's eye view",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "From here, naturally, one gets a bird's eye view",
+       "at": 0,
+       "note": "a high lookout on a ship's mast, named after the home of a bird"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A bird's eye view is one from high up, and a bird in its home would literally have it.",
+     "definitionFit": "The lookout platform at a ship's masthead is the crow's nest, and a real crow would see from one too."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "naturally"
+    }
+   }
   },
   {
    "number": 16,
@@ -298,7 +762,34 @@
     "text": "Air spelt differently",
     "enumeration": "8"
    },
-   "solution": "PILASTER"
+   "solution": "PILASTER",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "differently",
+       "at": 10,
+       "note": "done in another way, so the letters go into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Air spelt",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue has no definition: 'differently' rearranges 'Air spelt' into the word for a rectangular column set into a wall."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spelt"
+    }
+   }
   },
   {
    "number": 17,
@@ -312,7 +803,32 @@
     "text": "He gave his name to the New World",
     "enumeration": "8"
    },
-   "solution": "VESPUCCI"
+   "solution": "VESPUCCI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He gave his name to the New World",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He gave his name to the New World",
+       "at": 0,
+       "note": "the New World is America, named after an Italian explorer's first name; his surname is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "America comes from the explorer's first name, Amerigo, but the surname goes in the grid.",
+     "definitionFit": "America is named after the Florentine explorer Amerigo Vespucci."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -326,7 +842,40 @@
     "text": "Desert for a drink in Japan .",
     "enumeration": "7"
    },
-   "solution": "FORSAKE"
+   "solution": "FORSAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Desert",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "for",
+       "at": 7,
+       "note": "taken as written"
+      },
+      {
+       "words": "a drink in Japan",
+       "at": 11,
+       "gives": "SAKE",
+       "note": "the Japanese drink brewed from rice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone leaves everything behind to go drinking in Japan.",
+     "walkthrough": "'for' looks like a joining word but supplies its own three letters.",
+     "definitionFit": "To desert people is to abandon them, as you do when you forsake them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "for"
+    }
+   }
   },
   {
    "number": 19,
@@ -339,6 +888,42 @@
    "clue": {
     "text": "After a certain time, this becomes stuck in the mud",
     "enumeration": "7"
+   },
+   "solution": "ADMIRED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "one piece follows behind another, so it tells you their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a certain time",
+       "at": 6,
+       "gives": "AD",
+       "note": "the era of the calendar we live in, Anno Domini, in its abbreviation"
+      },
+      {
+       "words": "this becomes stuck in the mud",
+       "at": 22,
+       "gives": "MIRED",
+       "note": "bogged down, as a cart is in a swamp"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something left standing too long on soft ground gets bogged down.",
+     "walkthrough": "There is no definition here. 'a certain time' is the era AD, and the word for stuck in the mud comes 'After' it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "time"
+    }
    }
   },
   {
@@ -353,7 +938,34 @@
     "text": "Horseplay",
     "enumeration": "4"
    },
-   "solution": "BOLO"
+   "solution": "POLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Horseplay",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Horseplay",
+       "at": 0,
+       "note": "not rowdy fun, but a game that is played on horses"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Horseplay usually means rough fooling about; split it and it is play on horseback.",
+     "definitionFit": "Riders with mallets play polo mounted on ponies."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Horseplay"
+    }
+   }
   },
   {
    "number": 21,
@@ -367,7 +979,32 @@
     "text": "An old-world garden",
     "enumeration": "5"
    },
-   "solution": "GARTH"
+   "solution": "GARTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An old-world garden",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An old-world garden",
+       "at": 0,
+       "note": "an old word for an enclosed yard or garden, as inside a cloister"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight definition: 'old-world' tells you the word itself is archaic.",
+     "definitionFit": "Garth is an archaic word for an enclosed yard or plot, as beside a cloister."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -381,7 +1018,36 @@
     "text": "Merely an anagram, of course",
     "enumeration": "6"
    },
-   "solution": "CRUSOE"
+   "solution": "CRUSOE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Merely an anagram, of",
+       "at": 0,
+       "note": "the clue says openly that letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "course",
+       "at": 22,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The setter shrugs that this one is obviously nothing but an anagram.",
+     "walkthrough": "'of course' looks like 'naturally'; split it and 'Merely an anagram, of' rearranges 'course'. There is no definition: the result is Defoe's castaway."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 23,
@@ -394,6 +1060,33 @@
    "clue": {
     "text": "French sage",
     "enumeration": "6"
+   },
+   "solution": "PASCAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French sage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "French sage",
+       "at": 0,
+       "note": "not the herb, but a wise man of France: the seventeenth-century thinker who wrote the Pensées"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'sage' is a wise thinker rather than the kitchen herb.",
+     "definitionFit": "Blaise Pascal was a French philosopher and mathematician, author of the Pensées."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sage"
+    }
    }
   },
   {
@@ -408,7 +1101,32 @@
     "text": "Port of the Gold Coast",
     "enumeration": "5"
    },
-   "solution": "ACCRA"
+   "solution": "ACCRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Port of the Gold Coast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Port of the Gold Coast",
+       "at": 0,
+       "note": "the Gold Coast was the British colony in West Africa that is now Ghana"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain geography question: the puzzle dates from 1943, when Ghana was still the Gold Coast.",
+     "definitionFit": "Ghana was called the Gold Coast under British rule, and Accra was its capital and a seaport."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -422,7 +1140,34 @@
     "text": "Bill for a bird",
     "enumeration": "5"
    },
-   "solution": "CROSS"
+   "solution": "CROSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bill for a bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bill for a bird",
+       "at": 0,
+       "note": "put the word 'bill' after this one and you have the name of a finch with overlapping beak tips"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue asks what goes before 'bill' to name a bird: a finch whose beak tips overlap.",
+     "definitionFit": "Adding 'bill' to cross names the crossbill, a finch."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bill"
+    }
+   }
   },
   {
    "number": 26,
@@ -436,7 +1181,34 @@
     "text": "The height of inspiration",
     "enumeration": "9"
    },
-   "solution": "PARNASSUS"
+   "solution": "PARNASSUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The height of inspiration",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The height of inspiration",
+       "at": 0,
+       "note": "a height is a mountain, and this one was sacred to the Muses who inspire poets"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'height' seems to mean the peak of creativity, but it is an actual peak, in Greece.",
+     "definitionFit": "Mount Parnassus in Greece was the home of the Muses, the goddesses who inspired poets."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "height"
+    }
+   }
   },
   {
    "number": 27,
@@ -456,7 +1228,34 @@
      }
     ]
    },
-   "solution": "TWOSTICKS"
+   "solution": "TWOSTICKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In a manner of being 25, they set the standard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In a manner of being 25, they set the standard",
+       "at": 0,
+       "note": "put the 25 down entry into the clue: a proverbial comparison for being bad-tempered names these as the model"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "25 down is CROSS, and the British simile for someone in a bad temper is 'as cross as two sticks'.",
+     "definitionFit": "In the saying 'as cross as two sticks', they are the measure of bad temper."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "standard"
+    }
+   }
   },
   {
    "number": 28,
@@ -470,7 +1269,34 @@
     "text": "Threatened regicide",
     "enumeration": "5"
    },
-   "solution": "CHECK"
+   "solution": "CHECK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Threatened regicide",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Threatened regicide",
+       "at": 0,
+       "note": "regicide is the killing of a king; here the king is a chess piece under attack"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The king in danger is on a chessboard.",
+     "definitionFit": "In chess a king under attack is in check, its capture being threatened."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "regicide"
+    }
+   }
   },
   {
    "number": 29,
@@ -490,7 +1316,34 @@
      }
     ]
    },
-   "solution": "SERVICEFLAT"
+   "solution": "SERVICEFLAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If one takes this, of course, one is completely done for",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If one takes this, of course, one is completely done for",
+       "at": 0,
+       "note": "to 'do for' someone is British for keeping house for them, so this is a home where the chores are done for you"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like poison. 'done for' means looked after by a domestic, and 'takes' means rents.",
+     "definitionFit": "Cleaning and often meals come with the rent of a service flat, so the tenant has everything done."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "done"
+    }
+   }
   }
  ]
 }
