@@ -109,3 +109,27 @@ def offsets(text, new):
         tail += 1
     return [i if i <= keep else (i - (len(text) - len(new)) if i >= len(text) - tail else keep)
             for i in range(len(text) + 1)]
+
+
+def offsets_cuts(text, new):
+    """[new offset of each old offset 0..len(text)] for `new` made from `text` by cutting any number of spans (and
+    mending a word where they met): offsets() when one span explains it, else each span mapped on its own, so what
+    stands after a cut moves by the length of every cut before it, and what stood inside a cut moves to where it was."""
+    keep = 0
+    while keep < min(len(text), len(new)) and text[keep] == new[keep]:
+        keep += 1
+    tail = 0
+    while tail < min(len(text), len(new)) - keep and text[len(text) - 1 - tail] == new[len(new) - 1 - tail]:
+        tail += 1
+    if new == text[:keep] + text[len(text) - tail:] and tail <= len(new) - keep:
+        return offsets(text, new)
+    import difflib
+    at = [0] * (len(text) + 1)
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, text, new, autojunk=False).get_opcodes():
+        for i in range(i1, i2 + 1):
+            at[i] = j1 + (i - i1) if op == "equal" else j1
+        if op != "equal":
+            at[i2] = j2
+    at[len(text)] = len(new)
+    return at
+

@@ -27,11 +27,36 @@ def cut(text):
 
 
 def recut(entry, words):
-    """A copy of `entry` whose clue text is `words`, its hint offsets moved with the cut."""
+    """A copy of `entry` whose clue text is `words`, its hint offsets moved with the cut (each cut span on its
+    own: count_leak.offsets_cuts), or None when the cut would change what the annotation quotes: every definition,
+    leaf and other quoted string of the clue must keep its own words, still standing where its `at` says."""
     text = entry["clue"].get("text") or ""
     out = json.loads(json.dumps(entry))
-    enumeration.rewrite_entry(out, lambda t: (words, count_leak.offsets(t, words)) if t == text
+    was = [(h[k], h.get("at") if isinstance(h, dict) else None) for h, k in enumeration._quoted_strings(out)]
+    enumeration.rewrite_entry(out, lambda t: (words, count_leak.offsets_cuts(t, words)) if t == text
                               else (t, list(range(len(t) + 1))))
+    now = [(h[k], h.get("at") if isinstance(h, dict) else None) for h, k in enumeration._quoted_strings(out)]
+    if len(now) != len(was):
+        return None
+    for (before, _), (after, at) in zip(was, now):
+        if not isinstance(after, str) or not after.strip() or after != before:
+            return None
+        if isinstance(at, int) and out["clue"]["text"][at:at + len(after)] != after:
+            return None
+    return out
+
+
+def swapped(puzzle, entries, i, words):
+    """`entries` (puzzle's, copied) with light `i` recut to `words`, or None when the cut is refused: recut's own
+    refusal, or a puzzle that puzzle_schema.validate faults where the filed one was not."""
+    import puzzle_schema
+    new = recut(entries[i], words)
+    if new is None:
+        return None
+    out = list(entries)
+    out[i] = new
+    if set(puzzle_schema.validate({**puzzle, "entries": out})) - set(puzzle_schema.validate(puzzle)):
+        return None
     return out
 
 
@@ -50,7 +75,7 @@ def mended(puzzle):
         words = cut(text)
         if words is None or words == text:
             continue
-        if out is None:
-            out = list(entries)
-        out[i] = recut(e, words)
+        got = swapped(puzzle, out or entries, i, words)
+        if got is not None:
+            out = got
     return puzzle if out is None else {**puzzle, "entries": out}

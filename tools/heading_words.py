@@ -105,9 +105,10 @@ def cut(text, windows):
     return rest if rest.strip() and headed(m.group(1), rest, windows) else None
 
 
-def mended(puzzle, windows):
+def mended(puzzle, windows, refused=None):
     """`puzzle` with each light's clue stripped of a label word the page's heading put there (see cut), its hint
-    offsets moved with the cut; `puzzle` itself when none."""
+    offsets moved with the cut; `puzzle` itself when none. A cut label_words.swapped refuses (it would change
+    what the annotation quotes, or the schema faults the puzzle) leaves its clue as filed and its index in `refused`."""
     entries = puzzle.get("entries") or []
     out = None
     for i, e in enumerate(entries):
@@ -117,7 +118,10 @@ def mended(puzzle, windows):
         words = cut(clue.get("text"), windows)
         if words is None:
             continue
-        if out is None:
-            out = list(entries)
-        out[i] = label_words.recut(e, words)
+        got = label_words.swapped(puzzle, out or entries, i, words)
+        if got is None:
+            if refused is not None:
+                refused.append(i)
+            continue
+        out = got
     return puzzle if out is None else {**puzzle, "entries": out}

@@ -94,6 +94,50 @@ check("stripped keeps spaced words and lower-case letters", F.stripped("Mechanic
 check("a furniture correction is no reworded clue", V.ocr_misread_edits("Wood piles round a corner U L C Y", "Wood piles round a corner") == 0)
 check("another rewording still counts", V.ocr_misread_edits("Wood piles round a corner U L C Y", "Wood piles round a cornet") == 1)
 
+# Two cuts in one clue (independent-6982 7-down): the hint leaves between them move by both cuts before them, and a
+# cut that would change what the annotation quotes is refused, the clue left as filed.
+import count_leak
+import label_words
+
+STRAY = "Hanging due to setback A U of one pardon, refusals B A being ignored"
+CLEAN = "Hanging due to setback of one pardon, refusals being ignored"
+check("two cuts shift what stands after them by both", count_leak.offsets_cuts(STRAY, CLEAN)[STRAY.index("pardon")] == CLEAN.index("pardon")
+      and count_leak.offsets_cuts(STRAY, CLEAN)[STRAY.index("being")] == CLEAN.index("being")
+      and count_leak.offsets_cuts(STRAY, CLEAN)[STRAY.index("one")] == CLEAN.index("one"))
+check("one cut is mapped as it was", count_leak.offsets_cuts("Down Standing by", "Standing by")[5] == 0)
+
+
+def leaf(text, words, **more):
+    return {"words": words, "at": text.index(words), **more}
+
+
+def drape(text):
+    return {"number": 7, "direction": "down", "clue": {"text": text, "enumeration": "5"}, "solution": "DRAPE",
+            "annotation": {"definitions": [{"text": "Hanging", "at": 0}], "wordplay": {"op": "deletion", "parts": [
+                {"op": "charade", "parts": [leaf(text, "one"), leaf(text, "pardon")]}, leaf(text, "refusals", gives="NONO")],
+                "indicators": [{"text": "being ignored", "at": text.index("being ignored")}]}}}
+
+
+cut_entry = label_words.recut(drape(STRAY), CLEAN)
+leaves = cut_entry["annotation"]["wordplay"]["parts"]
+check("a two-cut clue keeps every leaf's words where they stand now",
+      cut_entry["clue"]["text"] == CLEAN and leaves[0]["parts"][0] == {"words": "one", "at": CLEAN.index("one")}
+      and leaves[0]["parts"][1] == {"words": "pardon", "at": CLEAN.index("pardon")}
+      and leaves[1]["words"] == "refusals" and leaves[1]["at"] == CLEAN.index("refusals")
+      and cut_entry["annotation"]["wordplay"]["indicators"][0]["at"] == CLEAN.index("being ignored"))
+over = drape(STRAY)
+over["annotation"]["wordplay"]["parts"][1]["words"] = "refusals B A"
+check("a leaf whose words the cut would change refuses the mend", label_words.recut(over, CLEAN) is None)
+puzzle = {"date": "2009-11-04", "entries": [drape(STRAY), over]}
+out = label_words.swapped(puzzle, puzzle["entries"], 1, CLEAN)
+check("a refused cut leaves the entry as filed", out is None)
+refused = []
+touch = drape(STRAY)
+touch["annotation"]["definitions"] = [{"text": "setback A U of", "at": STRAY.index("setback")}]
+check("mended reports the refused light and keeps its clue", F.mended({"date": "2009-11-04", "entries": [touch]},
+      [[box(1000, 100, 1100, 120, "A"), box(1150, 100, 1170, 120, "U"), box(10, 100, 900, 125, "Hanging due to setback of one pardon, refusals being ignored")]],
+      refused)["entries"][0]["clue"]["text"] == STRAY and refused == [0])
+
 # A puzzle: the cut moves the hint offsets, other clues stay, the same object comes back when nothing is cut.
 entry = {"number": 4, "direction": "down", "clue": {"text": "A number being endlessly Solution 11,292 ambitious", "enumeration": "7"},
          "annotation": {"definitions": [{"text": "ambitious", "at": 41}]}}

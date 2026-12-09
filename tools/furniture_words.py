@@ -365,9 +365,10 @@ def stripped(text):
     return re.sub(r"\s+", " ", " ".join(out)).strip()
 
 
-def mended(puzzle, windows):
+def mended(puzzle, windows, refused=None):
     """`puzzle` with each clue stripped of the page furniture the cached `windows` prove it holds, its hint
-    offsets moved with the cut; `puzzle` itself when none."""
+    offsets moved with the cut; `puzzle` itself when none. A cut label_words.swapped refuses (it would change
+    what the annotation quotes, or the schema faults the puzzle) leaves its clue as filed and its index in `refused`."""
     entries = puzzle.get("entries") or []
     date = puzzle.get("date")
     out = None
@@ -378,7 +379,10 @@ def mended(puzzle, windows):
         words = cut(clue.get("text"), windows, date)
         if words is None or words == clue.get("text"):
             continue
-        if out is None:
-            out = list(entries)
-        out[i] = label_words.recut(e, words)
+        got = label_words.swapped(puzzle, out or entries, i, words)
+        if got is None:
+            if refused is not None:
+                refused.append(i)
+            continue
+        out = got
     return puzzle if out is None else {**puzzle, "entries": out}
