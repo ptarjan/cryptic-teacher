@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 66 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-down": "FLAMBEAU",
    "2-down": "ROOSTERS",
@@ -47,8 +47,33 @@
    "27-across": "ARCHIVES",
    "28-across": "FOWLRUN",
    "29-across": "MEASURES"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "FURLINED",
+    "sure": 88,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "OLDCLOTHES",
+    "sure": 88,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "GULLIVER",
+    "sure": 95,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "QUEERED",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,6 +86,34 @@
    "clue": {
     "text": "Sort of coat originally worn inside out",
     "enumeration": "8"
+   },
+   "solution": "FURLINED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of coat originally worn inside out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sort of coat originally worn inside out",
+       "at": 0,
+       "note": "the first wearer was an animal, whose hair grew on the outside; on the human garment that hair faces inwards"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Originally' means by the animal, which wore its pelt with the hair outwards; the human wearer has it turned in.",
+     "definitionFit": "Such a garment has an animal's pelt on its inner side, the opposite of how the beast wore it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "originally"
+    }
    }
   },
   {
@@ -75,7 +128,11 @@
     "text": "Torch mostly made of mutton and water",
     "enumeration": "8"
    },
-   "solution": "FLAMBEAU"
+   "solution": "FLAMBEAU",
+   "annotationWithheld": {
+    "why": "Torch mostly made of mutton and water: LAMB (mutton) + EAU (water) gives all but the opening F of FLAMBEAU, which no clue word supplies; 'mostly' only admits the gap",
+    "clue": "Torch mostly made of mutton and water"
+   }
   },
   {
    "number": 2,
@@ -89,7 +146,34 @@
     "text": "Birds with a taste for perch apparently",
     "enumeration": "8"
    },
-   "solution": "ROOSTERS"
+   "solution": "ROOSTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Birds with a taste for perch apparently",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Birds with a taste for perch apparently",
+       "at": 0,
+       "note": "perch looks like a fish for dinner, but it is the rail on which farmyard birds settle for the night"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Taste for perch' suggests fish-eaters such as herons; the perch is a resting place.",
+     "definitionFit": "Cockerels are named for settling on a perch to sleep, so by name they are fond of one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "perch"
+    }
+   }
   },
   {
    "number": 3,
@@ -103,7 +187,34 @@
     "text": "This may be due to bad blood or poor blood",
     "enumeration": "10"
    },
-   "solution": "ILLFEELING"
+   "solution": "ILLFEELING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This may be due to bad blood or poor blood",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This may be due to bad blood or poor blood",
+       "at": 0,
+       "note": "bad blood is hostility between people, while poor blood, as in anaemia, makes a person unwell"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase works twice: animosity comes of bad blood, and being unwell comes of thin, unhealthy blood.",
+     "definitionFit": "Animosity springs from bad blood, and a sense of sickness springs from poor blood."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "poor"
+    }
+   }
   },
   {
    "number": 4,
@@ -117,7 +228,42 @@
     "text": "Eve's all right at heart",
     "enumeration": "6"
    },
-   "solution": "EVOKES"
+   "solution": "EVOKES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "at heart",
+       "at": 16,
+       "note": "at heart means in the middle, so one piece sits at the centre of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Eve's",
+       "at": 0,
+       "gives": "EVES",
+       "note": "the letters as written, without the apostrophe"
+      },
+      {
+       "words": "all right",
+       "at": 6,
+       "gives": "OK",
+       "note": "all right means OK"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The first woman is a good sort underneath it all.",
+     "walkthrough": "The clue has no definition: the wordplay is all there is, a habit of early Times puzzles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heart"
+    }
+   }
   },
   {
    "number": 5,
@@ -131,7 +277,34 @@
     "text": "It's enough to turn your hair white",
     "enumeration": "7"
    },
-   "solution": "SHAMPOO"
+   "solution": "SHAMPOO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's enough to turn your hair white",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's enough to turn your hair white",
+       "at": 0,
+       "note": "the idiom is about shock or worry, but the white here is a head of lather at the washbasin"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A fright is said to turn hair white; this does it with suds.",
+     "definitionFit": "Hair-washing liquid works up a white lather that covers the head."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "white"
+    }
+   }
   },
   {
    "number": 6,
@@ -145,7 +318,34 @@
     "text": "Anywhere near the Island of Egg?",
     "enumeration": "7"
    },
-   "solution": "MINORCA"
+   "solution": "MINORCA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anywhere near the Island of Egg?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Anywhere near the Island of Egg?",
+       "at": 0,
+       "note": "the Scottish isle of Eigg is suggested, but this is a Mediterranean island that shares its name with a laying breed of hen"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Island of Egg' hints at Eigg in the Hebrides, off Scotland; the island wanted is Balearic, and its black hens are known for large white eggs.",
+     "definitionFit": "The Balearic island gave its name to a breed of hen kept for laying, so eggs belong to it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Egg"
+    }
+   }
   },
   {
    "number": 7,
@@ -159,7 +359,34 @@
     "text": "Not Little Red Riding, evidently",
     "enumeration": "7"
    },
-   "solution": "BOYHOOD"
+   "solution": "BOYHOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not Little Red Riding, evidently",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not Little Red Riding, evidently",
+       "at": 0,
+       "note": "the fairy-tale name stops before its last word, and the child it belongs to is a girl, so here the sex is changed"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The heroine's name is missing its last word; as she was a girl, the one with that name who is not her must be male.",
+     "definitionFit": "Red Riding Hood was female, so a Hood of the other sex gives the word for a male's early years."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Riding"
+    }
+   }
   },
   {
    "number": 8,
@@ -173,7 +400,32 @@
     "text": "Baptismal robe",
     "enumeration": "7"
    },
-   "solution": "CHRISOM"
+   "solution": "CHRISOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Baptismal robe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Baptismal robe",
+       "at": 0,
+       "note": "a plain definition: the white garment put on a child at its christening"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight definition with no wordplay, as early Times puzzles allowed.",
+     "definitionFit": "The word, related to chrism or holy oil, names the white garment worn by a child being christened."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -187,7 +439,30 @@
     "text": "What a parrot is on is not defined",
     "enumeration": "8"
    },
-   "solution": "APOLLYON"
+   "solution": "APOLLYON",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "A POLLY ON",
+     "parts": [
+      {
+       "words": "What a parrot is on is not defined",
+       "at": 0,
+       "note": "a parrot is traditionally called Polly, and the phrase breaks off before saying what she is standing on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has failed to say where a pet parrot is perched.",
+     "walkthrough": "The clue has no definition of the answer, the destroying angel of Revelation and fiend of The Pilgrim's Progress; 'not defined' says the perch goes unnamed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "defined"
+    }
+   }
   },
   {
    "number": 10,
@@ -201,7 +476,32 @@
     "text": "Hot moss (anag.)",
     "enumeration": "7"
    },
-   "solution": "SMOOTHS"
+   "solution": "SMOOTHS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 10,
+       "note": "short for anagram, so the letters given are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hot moss",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a bare anagram with no definition, as early Times puzzles allowed."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -215,7 +515,41 @@
     "text": "What use is she?",
     "enumeration": "5"
    },
-   "solution": "SUSIE"
+   "solution": "SUSIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "she",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "What",
+       "at": 0,
+       "note": "the questioning word asks what can be made of some letters, so they are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "use is",
+       "at": 5,
+       "note": "the letters as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rude question about whether a certain woman serves any purpose.",
+     "walkthrough": "'What' asks what the letters of USE IS can make; the definition is merely a female.",
+     "definitionFit": "The name belongs to a woman, so the pronoun stands for any female called that."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "use"
+    }
+   }
   },
   {
    "number": 11,
@@ -235,7 +569,34 @@
      }
     ]
    },
-   "solution": "BUTTEREDUP"
+   "solution": "BUTTEREDUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This seems to go well with having been toasted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This seems to go well with having been toasted",
+       "at": 0,
+       "note": "toasted can mean browned like bread, or honoured with raised glasses, and both lead on to being spread with something rich"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Being toasted is what happens to bread and to a guest of honour; flattery follows for one, a spread for the other.",
+     "definitionFit": "Toasted bread gets a spread on top, and a toasted guest gets flattered, which is the phrasal sense."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "toasted"
+    }
+   }
   },
   {
    "number": 12,
@@ -248,6 +609,48 @@
    "clue": {
     "text": "So precede the Officer Commanding, and how!",
     "enumeration": "7"
+   },
+   "solution": "SOOCHOW",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "precede",
+       "at": 3,
+       "note": "to precede is to go in front, so one piece stands before what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "So",
+       "at": 0,
+       "gives": "SO",
+       "note": "the word as written"
+      },
+      {
+       "words": "the Officer Commanding",
+       "at": 11,
+       "gives": "OC",
+       "note": "OC is the army abbreviation for Officer Commanding"
+      },
+      {
+       "words": "how",
+       "at": 39,
+       "gives": "HOW",
+       "note": "the word how is taken as written, with and joining it on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier is told to march ahead of the commander, and to do it in style.",
+     "walkthrough": "The clue has no definition: the letters spell the Chinese city now written Suzhou."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "how"
+    }
    }
   },
   {
@@ -267,6 +670,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "OLDCLOTHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As now worn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "As now worn",
+       "at": 0,
+       "note": "worn means both dressed in and threadbare, and now is 1942, when British garments were rationed"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The puzzle is from 1942, when Britain's wartime rationing made people go on wearing what they had; 'worn' also means shabby.",
+     "definitionFit": "Under wartime rationing people dressed in garments they had owned for years, and these were worn in both senses."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "worn"
+    }
    }
   },
   {
@@ -281,7 +712,34 @@
     "text": "Not breathlessly, in a manner of speaking",
     "enumeration": "6"
    },
-   "solution": "AIRILY"
+   "solution": "AIRILY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not breathlessly, in a manner of speaking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not breathlessly, in a manner of speaking",
+       "at": 0,
+       "note": "someone not out of breath has plenty of oxygen, and the same idea describes a light, casual way of talking"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'In a manner of speaking' looks like a hedge, but is also literal: it is a way of saying something, lightly.",
+     "definitionFit": "To speak so is to talk in a light, breezy way, and by its root the adverb suggests ample breath."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "speaking"
+    }
+   }
   },
   {
    "number": 15,
@@ -295,7 +753,34 @@
     "text": "An instrumental girl",
     "enumeration": "5"
    },
-   "solution": "VIOLA"
+   "solution": "VIOLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An instrumental girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An instrumental girl",
+       "at": 0,
+       "note": "the girl's name is also that of a musical instrument, one of the strings"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Instrumental' usually means helpful in bringing something about; here it is musical. The girl is in Shakespeare's Twelfth Night.",
+     "definitionFit": "The heroine of Twelfth Night shares her name with the stringed instrument slightly larger than a violin."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "instrumental"
+    }
+   }
   },
   {
    "number": 16,
@@ -309,7 +794,11 @@
     "text": "Kentish region to manage ?",
     "enumeration": "5"
    },
-   "solution": "WEALD"
+   "solution": "WEALD",
+   "annotationWithheld": {
+    "why": "Kentish region to manage ?: WEALD is the Kentish region and 'manage' is WIELD, which sounds much like it, but the clue prints no homophone indicator",
+    "clue": "Kentish region to manage ?"
+   }
   },
   {
    "number": 17,
@@ -323,7 +812,32 @@
     "text": "He seems to have got about a bit",
     "enumeration": "8"
    },
-   "solution": "GULLIVER"
+   "solution": "GULLIVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He seems to have got about a bit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He seems to have got about a bit",
+       "at": 0,
+       "note": "a wry understatement about a famous traveller of fiction, whose voyages took him to lands of tiny people and giants"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Got about a bit' is understatement for the hero of Jonathan Swift's novel of travels.",
+     "definitionFit": "Swift's hero voyaged to Lilliput, Brobdingnag and beyond, so he certainly travelled."
+    },
+    "features": {
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 18,
@@ -337,7 +851,34 @@
     "text": "It puts one off so",
     "enumeration": "8"
    },
-   "solution": "HYPNOSIS"
+   "solution": "HYPNOSIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It puts one off so",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It puts one off so",
+       "at": 0,
+       "note": "to put someone off can be to send them to sleep, rather than to repel or discourage them"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Puts one off' sounds like something disagreeable; here it sends a person off into a trance.",
+     "definitionFit": "The technique sends a subject off into a sleep-like trance."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "off"
+    }
+   }
   },
   {
    "number": 19,
@@ -357,7 +898,32 @@
      }
     ]
    },
-   "solution": "SETUPON"
+   "solution": "SETUPON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Attacked",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Attacked",
+       "at": 0,
+       "note": "a plain definition: assaulted, as by a gang of robbers"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight definition with no wordplay; the clue's '(two words)' is the old way of showing the word lengths.",
+     "definitionFit": "A traveller assaulted by robbers is described by this past participle phrase."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -371,7 +937,42 @@
     "text": "Gets on with a number of the same sort",
     "enumeration": "5"
    },
-   "solution": "ONSET"
+   "solution": "ONSET",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 8,
+       "note": "with places one piece beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gets on",
+       "at": 0,
+       "gives": "ON",
+       "note": "the word on as written, which the clue says is got"
+      },
+      {
+       "words": "a number of the same sort",
+       "at": 13,
+       "gives": "SET",
+       "note": "a number of things of the same kind make a set"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is friendly with several people of their own kind.",
+     "walkthrough": "The clue has no definition: it says only that ON is got together with SET."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Gets"
+    }
+   }
   },
   {
    "number": 20,
@@ -385,7 +986,34 @@
     "text": "He is not 'responsible for the mess, or is he?",
     "enumeration": "7"
    },
-   "solution": "ORDERLY"
+   "solution": "ORDERLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He is not 'responsible for the mess, or is he?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He is not 'responsible for the mess, or is he?",
+       "at": 0,
+       "note": "a mess is untidiness, which a tidy man would not cause, but also a military dining room, where a soldier may be on duty"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Mess' is played both ways: a tidy person makes none, but a soldier-servant may look after the officers' dining room.",
+     "definitionFit": "As an adjective it means tidy, so no mess; as a noun it is a soldier who may attend to the officers' mess."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mess"
+    }
+   }
   },
   {
    "number": 21,
@@ -399,7 +1027,33 @@
     "text": "Old toper",
     "enumeration": "7"
    },
-   "solution": "SILENUS"
+   "solution": "SILENUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old toper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Old toper",
+       "at": 0,
+       "note": "a plain definition: a toper is a drunkard, and this one is old both in years and as a figure of Greek myth"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight definition: the drunken old companion and tutor of the wine god Dionysus.",
+     "definitionFit": "In Greek myth he was the elderly, constantly drunk tutor of Dionysus, god of wine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Old"
+    }
+   }
   },
   {
    "number": 22,
@@ -413,7 +1067,32 @@
     "text": "Take possession",
     "enumeration": "6"
    },
-   "solution": "OCCUPY"
+   "solution": "OCCUPY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take possession",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Take possession",
+       "at": 0,
+       "note": "a plain definition: to move into a place and hold it, as an army or tenant does"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight definition with no wordplay, as early Times puzzles allowed.",
+     "definitionFit": "An army or tenant that does this moves in and holds the place."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -427,7 +1106,33 @@
     "text": "Parts of America and Russia that share our patron saint?",
     "enumeration": "7"
    },
-   "solution": "GEORGIA"
+   "solution": "GEORGIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Parts of America and Russia that share our patron saint?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Parts of America and Russia that share our patron saint?",
+       "at": 0,
+       "note": "a US state and a Soviet republic of 1942 have one name, which recalls the dragon-slaying saint of England"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Our' is England's, whose saint is George. In 1942 the Caucasian country was a Soviet republic, loosely called part of Russia.",
+     "definitionFit": "The American state and the then Soviet republic share this name, which sounds derived from England's St George."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "share"
+    }
+   }
   },
   {
    "number": 24,
@@ -441,7 +1146,54 @@
     "text": "A broken nut with a herb ; but not honesty",
     "enumeration": "6"
    },
-   "solution": "UNTRUE"
+   "solution": "UNTRUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not honesty",
+      "at": 31,
+      "note": "the clue uses the noun for the sake of the plant called honesty; the sense wanted is the adjective, not honest"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 2,
+         "note": "something broken is in pieces, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nut",
+         "at": 9,
+         "note": "the letters as written"
+        }
+       ]
+      },
+      {
+       "words": "herb",
+       "at": 20,
+       "gives": "RUE",
+       "note": "rue is a bitter herb"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A list of plant matter: a cracked nut and a herb, though not the plant called honesty.",
+     "walkthrough": "Honesty is also a garden plant, so it looks like one more item in the botanical list after 'broken' has done its rearranging.",
+     "definitionFit": "What lacks honesty is false, though the clue's noun stands loosely for the adjective."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "honesty"
+    }
+   }
   },
   {
    "number": 25,
@@ -455,7 +1207,33 @@
     "text": "Famous for its ladies",
     "enumeration": "10"
    },
-   "solution": "LLANGOLLEN"
+   "solution": "LLANGOLLEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Famous for its ladies",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Famous for its ladies",
+       "at": 0,
+       "note": "a Welsh town where two Irish gentlewomen set up house together around 1780 and became celebrities"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "General knowledge: Lady Eleanor Butler and Sarah Ponsonby lived together in this Welsh town and were known as its Ladies.",
+     "definitionFit": "The Welsh town was home to Eleanor Butler and Sarah Ponsonby, a celebrated pair known by its name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ladies"
+    }
+   }
   },
   {
    "number": 26,
@@ -468,6 +1246,33 @@
    "clue": {
     "text": "Sabotaged pitch",
     "enumeration": "7"
+   },
+   "solution": "QUEERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sabotaged pitch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sabotaged pitch",
+       "at": 0,
+       "note": "pitch suggests a vandalised sports ground, but it is the street trader's spot in a British idiom for spoiling someone's chances"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The British idiom 'to queer someone's pitch' means to spoil their plans; the pitch was a market trader's place.",
+     "definitionFit": "In the British idiom, a pitch so treated has been spoilt, a rival's plans wrecked."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pitch"
+    }
    }
   },
   {
@@ -482,7 +1287,32 @@
     "text": "Eva's rich (anag.)",
     "enumeration": "8"
    },
-   "solution": "ARCHIVES"
+   "solution": "ARCHIVES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "short for anagram, so the letters given are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Eva's rich",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a bare anagram with no definition, as early Times puzzles allowed."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -496,7 +1326,34 @@
     "text": "Seen on the poultry-farm, not the cricket 'field",
     "enumeration": "7"
    },
-   "solution": "FOWLRUN"
+   "solution": "FOWLRUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seen on the poultry-farm, not the cricket 'field",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Seen on the poultry-farm, not the cricket 'field",
+       "at": 0,
+       "note": "cricketers score by running between the wickets, but the farm's kind is an enclosure for hens, and its first word sounds like unfair play"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A run is cricket's unit of scoring, and one that sounded 'foul' would not be allowed there; on the farm it is a hen enclosure.",
+     "definitionFit": "Hens are kept in this enclosure, while a run on a cricket field is a point scored."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cricket"
+    }
+   }
   },
   {
    "number": 29,
@@ -510,7 +1367,32 @@
     "text": "Rue a mess (anag.)",
     "enumeration": "8"
    },
-   "solution": "MEASURES"
+   "solution": "MEASURES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "short for anagram, so the letters given are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rue a mess",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a bare anagram with no definition, as early Times puzzles allowed."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
