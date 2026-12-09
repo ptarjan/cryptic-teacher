@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 24 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "28 entries, 60 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "1-across": "WADERS",
    "1-down": "WINDMILL",
@@ -44,8 +44,23 @@
    "25-across": "INGLE",
    "26-across": "MISTRUST",
    "27-across": "STATES"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "DETTINGEN",
+    "sure": 98,
+    "flag": false
+   },
+   "4-across": {
+    "answer": "BLOOMERS",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,7 +74,31 @@
     "text": "The fisherman may get these birds on foot",
     "enumeration": "6"
    },
-   "solution": "WADERS"
+   "solution": "WADERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The fisherman may get these",
+      "at": 0,
+      "meaning": "long waterproof boots that an angler puts on to stand in a river"
+     },
+     {
+      "text": "birds on foot",
+      "at": 28,
+      "meaning": "long-legged birds such as herons, which walk through shallow water to feed"
+     }
+    ],
+    "explanation": {
+     "surface": "An angler out on the bank catches birds by walking up to them.",
+     "walkthrough": "'Get' suggests a catch, but the angler is only acquiring waterproof boots.",
+     "definitionFit": "Anglers buy thigh-high waterproof boots of this name, and herons and stilts are shorebirds that walk in shallow water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "get"
+    }
+   }
   },
   {
    "number": 1,
@@ -73,7 +112,34 @@
     "text": "Though driven by sails it has no sailors",
     "enumeration": "8"
    },
-   "solution": "WINDMILL"
+   "solution": "WINDMILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Though driven by sails it has no sailors",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Though driven by sails it has no sailors",
+       "at": 0,
+       "note": "not a ship at all: a building on land, with turning arms that catch the breeze"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Everything suggests a ghost ship, but 'sails' is also the name for the arms that turn a machine for grinding corn.",
+     "definitionFit": "Its rotating arms are called sails, and a miller rather than a crew looks after it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sails"
+    }
+   }
   },
   {
    "number": 2,
@@ -87,7 +153,34 @@
     "text": "When the British were royally led, by George",
     "enumeration": "9"
    },
-   "solution": "DETTINGEN"
+   "solution": "DETTINGEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When the British were royally led, by George",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When the British were royally led, by George",
+       "at": 0,
+       "note": "a battle of 1743, the last at which a reigning British king commanded his troops in person"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'By George' reads as an exclamation, but it names the leader: George II commanded his army against the French at this Bavarian village.",
+     "definitionFit": "At this 1743 battle George II became the last reigning British monarch to lead troops in the field."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "George"
+    }
+   }
   },
   {
    "number": 3,
@@ -101,7 +194,11 @@
     "text": "Rattled in Herts",
     "enumeration": "7"
    },
-   "solution": "RADLETT"
+   "solution": "RADLETT",
+   "annotationWithheld": {
+    "why": "Rattled in Herts (7), RADLETT: the answer is an anagram of 'Rattled', which has to be both the fodder and the anagram indicator; the clue prints no other indicator.",
+    "clue": "Rattled in Herts"
+   }
   },
   {
    "number": 4,
@@ -115,7 +212,34 @@
     "text": "Mistaken garments",
     "enumeration": "8"
    },
-   "solution": "BLOOMERS"
+   "solution": "BLOOMERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mistaken garments",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mistaken garments",
+       "at": 0,
+       "note": "a comic name for baggy old-fashioned knickers, whose name is also a slang word for blunders"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In British slang a 'bloomer' is an embarrassing blunder, so the knickers of the same name are the clothes that are all mistakes.",
+     "definitionFit": "These are loose knee-length knickers, and in British slang a bloomer is also an embarrassing error."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Mistaken"
+    }
+   }
   },
   {
    "number": 5,
@@ -135,7 +259,33 @@
      }
     ]
    },
-   "solution": "LOCALAUTHORITY"
+   "solution": "LOCALAUTHORITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A little rule in a confined space",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A little rule in a confined space",
+       "at": 0,
+       "note": "rule here is government, and the confined space is one town or district"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Rule' looks like a regulation or a measuring stick, but it is government: the council that runs a single district.",
+     "definitionFit": "A town or county council has power to govern, but only within its own small district."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "rule"
+    }
+   }
   },
   {
    "number": 6,
@@ -149,7 +299,34 @@
     "text": "What the super does ?",
     "enumeration": "7"
    },
-   "solution": "OVERACT"
+   "solution": "OVERACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the super does",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What the super does",
+       "at": 0,
+       "note": "super is theatre slang for an extra on stage, and it is also the Latin for above or beyond"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A 'super' is a supernumerary, a theatre extra, who may ham it up; 'super' is also Latin for 'over', so the extra's job translates literally.",
+     "definitionFit": "A stage extra may ham it up, and the Latin prefix super- means over."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "super"
+    }
+   }
   },
   {
    "number": 7,
@@ -163,7 +340,32 @@
     "text": "An important time in 17",
     "enumeration": "5"
    },
-   "solution": "EPOCH"
+   "solution": "EPOCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An important time in 17",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An important time in 17",
+       "at": 0,
+       "note": "a plain definition leaning on the clue numbered 17: a notable period in its story"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The 17 sends you to the answer at 17 across, which says what kind of time is meant.",
+     "definitionFit": "A period of the past marked out by notable events, as in 'epoch-making'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -177,7 +379,30 @@
     "text": "Talkers like a boxer or novelist",
     "enumeration": "6"
    },
-   "solution": "SAYERS"
+   "solution": "SAYERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Talkers",
+      "at": 0,
+      "meaning": "people who speak, or who utter things"
+     },
+     {
+      "text": "like a boxer or novelist",
+      "at": 8,
+      "meaning": "the surname shared by Tom, a Victorian prizefighter, and Dorothy L., who created Lord Peter Wimsey"
+     }
+    ],
+    "explanation": {
+     "surface": "Some people chatter on just as fighters and writers do.",
+     "walkthrough": "The boxer is Tom Sayers, English bare-knuckle champion of the 1850s; the novelist is Dorothy L. Sayers, who wrote detective stories.",
+     "definitionFit": "Those who say things are talkers, and the name belonged to prizefighter Tom and crime writer Dorothy L."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "like"
+    }
+   }
   },
   {
    "number": 9,
@@ -200,6 +425,32 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CUPSANDSAUCERS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 18,
+       "note": "the standard abbreviation telling you to rearrange the letters given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "An accursed puss",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition; the rearranged letters make a set of tea things."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -214,7 +465,48 @@
     "text": "Edward gets a refusal which is marked",
     "enumeration": "5"
    },
-   "solution": "NOTED"
+   "solution": "NOTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "which is marked",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 7,
+       "note": "one thing that gets another has it attached alongside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a refusal",
+       "at": 12,
+       "gives": "NO",
+       "note": "the plainest way to turn someone down is to say no"
+      },
+      {
+       "words": "Edward",
+       "at": 0,
+       "gives": "TED",
+       "note": "Ted is a familiar short form of Edward"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Edward applies for something and has the form stamped with a rejection.",
+     "walkthrough": "'Gets' joins the two pieces with the refusal coming first.",
+     "definitionFit": "To mark something can be to observe it or write it down, as in 'mark my words'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "marked"
+    }
+   }
   },
   {
    "number": 11,
@@ -234,7 +526,42 @@
      }
     ]
    },
-   "solution": "UNCLETOBY"
+   "solution": "UNCLETOBY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shandy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a related",
+       "at": 11,
+       "gives": "UNCLE",
+       "note": "someone related to you, here a parent's brother"
+      },
+      {
+       "words": "sort of jug",
+       "at": 21,
+       "gives": "TOBY",
+       "note": "a Toby jug is a pottery mug shaped like a stout seated man in a three-cornered hat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drink of beer and lemonade is served in a jug of a similar kind.",
+     "walkthrough": "Shandy looks like the British mix of beer and lemonade, but it is the family name in Sterne's novel Tristram Shandy.",
+     "definitionFit": "Tristram's kindly old-soldier relative, Captain Toby, is a leading character in Laurence Sterne's novel about the family."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Shandy"
+    }
+   }
   },
   {
    "number": 12,
@@ -248,7 +575,31 @@
     "text": "Girls one does not score off",
     "enumeration": "7"
    },
-   "solution": "MAIDENS"
+   "solution": "MAIDENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girls",
+      "at": 0,
+      "meaning": "young unmarried women, in an old-fashioned word"
+     },
+     {
+      "text": "one does not score off",
+      "at": 6,
+      "meaning": "in cricket, sets of six balls from which the batsman makes no runs"
+     }
+    ],
+    "explanation": {
+     "surface": "There are certain young women nobody ever gets the better of.",
+     "walkthrough": "'Score off' sounds like getting the better of someone, but it is cricket: an over (six balls) with no runs made from it.",
+     "definitionFit": "It is an old word for young women, and in cricket maiden overs are those yielding no runs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "score"
+    }
+   }
   },
   {
    "number": 13,
@@ -259,10 +610,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "There's nothing like this er-cut",
+    "text": "There's nothing like this",
     "enumeration": "7"
    },
-   "solution": "LEATHER"
+   "solution": "LEATHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There's nothing like this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There's nothing like this",
+       "at": 0,
+       "note": "an old saying with its last word left out: a tradesman recommends his own material for every purpose"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In the fable, a besieged town asks how to strengthen its walls, and the currier, who dresses hides, recommends his own goods with the now proverbial words.",
+     "definitionFit": "The proverb 'There's nothing like leather' mocks people who think their own trade's goods solve everything."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -273,7 +649,7 @@
    },
    "length": 14,
    "clue": {
-    "text": "The job of the Big Ben coat, electricians ?",
+    "text": "The job of the Big Ben electricians?",
     "enumeration": "8,2,4",
     "separators": [
      {
@@ -286,7 +662,34 @@
      }
     ]
    },
-   "solution": "LIGHTINGUPTIME"
+   "solution": "LIGHTINGUPTIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The job of the Big Ben electricians",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The job of the Big Ben electricians",
+       "at": 0,
+       "note": "take a phrase for the hour when drivers must switch on their lamps, and apply it to people who illuminate a famous clock"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In Britain the phrase is the hour at which vehicles must show lights; here the clock in London stands for time itself, and the electricians illuminate it.",
+     "definitionFit": "Electricians who illuminate a great clock are making the hour shine, a play on the motorist's dusk deadline."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "job"
+    }
+   }
   },
   {
    "number": 15,
@@ -300,7 +703,40 @@
     "text": "It changes the thin gloom",
     "enumeration": "9"
    },
-   "solution": "MOONLIGHT"
+   "solution": "MOONLIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It changes the thin gloom",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changes",
+       "at": 3,
+       "note": "to change something is to alter it, so letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "thin gloom",
+       "at": 15
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Something transforms a faint darkness.",
+     "walkthrough": "'Changes' rearranges 'thin gloom', and the whole clue also describes what the answer does to the night.",
+     "definitionFit": "A glow from the night sky brightens and transforms partial darkness."
+    },
+    "features": {
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 16,
@@ -314,7 +750,51 @@
     "text": "Fire seen rising in the mountains",
     "enumeration": "8"
    },
-   "solution": "PYRENEES"
+   "solution": "PYRENEES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the mountains",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fire",
+       "at": 0,
+       "gives": "PYRE",
+       "note": "a funeral fire is a pyre"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 10,
+         "note": "in a down entry, something that rises is read from the bottom up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "seen",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Flames are spotted climbing among the peaks.",
+     "walkthrough": "'Rising' turns SEEN upwards to give NEES; only that word is turned, not the fire.",
+     "definitionFit": "They are the range on the border between France and Spain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rising"
+    }
+   }
   },
   {
    "number": 17,
@@ -334,7 +814,33 @@
      }
     ]
    },
-   "solution": "ENGLISHHISTORY"
+   "solution": "ENGLISHHISTORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Made nationally in the past, and still being made",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Made nationally in the past, and still being made",
+       "at": 0,
+       "note": "not goods from a factory: think of the record of a nation's events, which people are said to make"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Made' suggests manufacture, but a nation also makes its past by its deeds, and goes on adding to it. The nation is the newspaper's own.",
+     "definitionFit": "A country makes its own past through great events, and each new one adds to the record."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Made"
+    }
+   }
   },
   {
    "number": 18,
@@ -348,7 +854,32 @@
     "text": "Alice confessed that she had never been introduced to one",
     "enumeration": "7"
    },
-   "solution": "LOBSTER"
+   "solution": "LOBSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Alice confessed that she had never been introduced to one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Alice confessed that she had never been introduced to one",
+       "at": 0,
+       "note": "recall Lewis Carroll's heroine talking to the Mock Turtle about a seaside dance"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In Alice's Adventures in Wonderland the Mock Turtle supposes she was never introduced to one; she nearly says she once tasted it, then agrees.",
+     "definitionFit": "The Mock Turtle asks her about this shellfish before describing the quadrille it dances."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -362,7 +893,11 @@
     "text": "He goes into ships",
     "enumeration": "7"
    },
-   "solution": "SOPHIST"
+   "solution": "SOPHIST",
+   "annotationWithheld": {
+    "why": "He goes into ships (7), SOPHIST: the letters are an anagram of TO + SHIPS, but the clue prints 'into' as one word, so it would have to be split, half indicator and half fodder.",
+    "clue": "He goes into ships"
+   }
   },
   {
    "number": 20,
@@ -376,7 +911,32 @@
     "text": "This may be of laughter",
     "enumeration": "6"
    },
-   "solution": "SCREAM"
+   "solution": "SCREAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This may be of laughter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This may be of laughter",
+       "at": 0,
+       "note": "a loud, shrill sound that fills the gap in the phrase 'a ... of laughter'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A fill-in-the-phrase clue, and the next down clue carries on its sentence.",
+     "definitionFit": "People let out a scream of laughter, a shrill cry of amusement."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -390,7 +950,29 @@
     "text": "Deer island in Lake Superior",
     "enumeration": "7"
    },
-   "solution": "CARIBOU"
+   "solution": "CARIBOU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deer",
+      "at": 0,
+      "meaning": "the large North American animal known in Europe as the reindeer"
+     },
+     {
+      "text": "island in Lake Superior",
+      "at": 5,
+      "meaning": "a small, remote Canadian island in the greatest of the Great Lakes"
+     }
+    ],
+    "explanation": {
+     "surface": "There is an island full of deer in one of the Great Lakes.",
+     "walkthrough": "The two halves run together as if 'Deer island' were a place name, but each defines the answer separately.",
+     "definitionFit": "It is the North American reindeer, and also the name of a Canadian island in that lake."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -401,10 +983,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "and so may those",
+    "text": "and so may these",
     "enumeration": "5"
    },
-   "solution": "ROARS"
+   "solution": "ROARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "and so may these",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "and so may these",
+       "at": 0,
+       "note": "it continues the clue before it: more loud noises that can be 'of laughter'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It finishes the sentence begun at 20 down, 'This may be of laughter'; 'these' asks for a plural.",
+     "definitionFit": "Continuing the previous clue, an audience can give roars of laughter, deep loud bursts of mirth."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -418,7 +1025,29 @@
     "text": "Defensive action for a warship",
     "enumeration": "7"
    },
-   "solution": "REPULSE"
+   "solution": "REPULSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Defensive action",
+      "at": 0,
+      "meaning": "the act of driving back an attacker"
+     },
+     {
+      "text": "a warship",
+      "at": 21,
+      "meaning": "a British battlecruiser of this name was sunk off Malaya in December 1941"
+     }
+    ],
+    "explanation": {
+     "surface": "A naval vessel manoeuvres to protect itself.",
+     "walkthrough": "The ship is HMS Repulse, a battlecruiser lost with the Prince of Wales in 1941 and well remembered when this puzzle appeared.",
+     "definitionFit": "To beat off an attack is a defender's work, and HMS Repulse was a Royal Navy battlecruiser."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -432,7 +1061,32 @@
     "text": "Decree",
     "enumeration": "9"
    },
-   "solution": "ENACTMENT"
+   "solution": "ENACTMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Decree",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Decree",
+       "at": 0,
+       "note": "a plain definition with no wordplay: something made law by authority"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This old puzzle gives a bare synonym here, so only the crossing letters help.",
+     "definitionFit": "Both are laws or orders formally laid down by those in power."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -446,7 +1100,40 @@
     "text": "A warm bit in the tragedy of King Lear",
     "enumeration": "5"
    },
-   "solution": "INGLE"
+   "solution": "INGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A warm bit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "the letters wanted lie within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the tragedy of King Lear",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shakespeare's bleak play has one touching moment.",
+     "walkthrough": "'Warm' suggests a tender scene in the play, but the title itself holds the letters, across its two words.",
+     "definitionFit": "An old word for a fireside or the fire burning there, the cosiest corner of a house."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "warm"
+    }
+   }
   },
   {
    "number": 26,
@@ -460,7 +1147,43 @@
     "text": "Oxidation by fog?",
     "enumeration": "8"
    },
-   "solution": "MISTRUST"
+   "solution": "MISTRUST",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 10,
+       "note": "by means next to, so one piece stands beside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fog",
+       "at": 13,
+       "gives": "MIST",
+       "note": "low cloud near the ground, a thin form of which is mist"
+      },
+      {
+       "words": "Oxidation",
+       "at": 0,
+       "gives": "RUST",
+       "note": "when iron oxidises, the result is rust"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Damp air is suspected of corroding metal.",
+     "walkthrough": "There is no definition: the two pieces together suggest damp air turning iron red, and make a word for suspicion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "by"
+    }
+   }
   },
   {
    "number": 27,
@@ -474,7 +1197,29 @@
     "text": "Conditions in America",
     "enumeration": "6"
    },
-   "solution": "STATES"
+   "solution": "STATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conditions",
+      "at": 0,
+      "meaning": "the ways things are, as in poor or critical ones"
+     },
+     {
+      "text": "America",
+      "at": 14,
+      "meaning": "the country's informal short name, dropping the word 'United'"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone reports on how people live in the USA.",
+     "walkthrough": "The short name for the USA usually has 'the' in front.",
+     "definitionFit": "Conditions are situations that things are in, and the USA is informally called 'the States'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
