@@ -15,8 +15,55 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
+  "printed": {
+   "1-across": "SIMULTANEOUS",
+   "1-down": "SENTRYBOX",
+   "2-down": "MAN",
+   "3-down": "LISTENS",
+   "4-down": "ARIADNE",
+   "6-down": "UNION",
+   "7-down": "STET",
+   "8-down": "ASSESSES",
+   "9-across": "TENANTS",
+   "10-across": "IMPLIES",
+   "11-across": "TARES",
+   "12-down": "SKIRMISHERS",
+   "13-across": "ENDURANCE",
+   "14-across": "VIBRISSAE",
+   "14-down": "VAMPLATE",
+   "15-across": "COPES",
+   "16-down": "PROCEEDED",
+   "17-across": "MAXIM",
+   "18-across": "PAVILIONS",
+   "18-down": "PRODUCT",
+   "19-down": "VALLEYS",
+   "20-across": "LAMBSWOOL",
+   "21-down": "MAORI",
+   "24-across": "THOREAU",
+   "25-across": "EMENDED",
+   "26-down": "ELI",
+   "27-across": "DISSATISFIED"
+  },
+  "looked": {
+   "5-down": {
+    "answer": "EMPIRICALLY",
+    "sure": 96,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "YIELD",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -27,10 +74,36 @@
    },
    "length": 12,
    "clue": {
-    "text": "Must I lose Una? (anag he main.)",
+    "text": "Must I lose Una? (anag.)",
     "enumeration": "12"
    },
-   "solution": "SIMULTANEOUS"
+   "solution": "SIMULTANEOUS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 18,
+       "note": "the printed label for an anagram: the letters are to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Must I lose Una",
+       "at": 0,
+       "note": "these twelve letters are the raw material"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "An old-style clue with no definition: 'anag.' is the setter's plain label, and the crossing letters confirm the result."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -41,7 +114,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "In which the troops make unga a stand, one at a time room",
+    "text": "In which the troops make a stand, one at a time",
     "enumeration": "6,3",
     "separators": [
      {
@@ -50,7 +123,34 @@
      }
     ]
    },
-   "solution": "SENTRYBOX"
+   "solution": "SENTRYBOX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In which the troops make a stand, one at a time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In which the troops make a stand, one at a time",
+       "at": 0,
+       "note": "making a stand here is simply being on one's feet, in a shelter with room for a single soldier on guard"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Make a stand' suggests a heroic last defence; it means literally standing, on guard duty.",
+     "definitionFit": "A soldier on guard stands alone in this narrow wooden shelter."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stand"
+    }
+   }
   },
   {
    "number": 2,
@@ -64,7 +164,34 @@
     "text": "He is much the same when he gets kind",
     "enumeration": "3"
    },
-   "solution": "MAN"
+   "solution": "MAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He is much the same when he gets kind",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He is much the same when he gets kind",
+       "at": 0,
+       "note": "a word for a male that can also mean all people; add the letters of 'kind' and it still means all people"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Gets kind' is not about becoming gentle: put KIND after the word and the longer word, the human race, means much the same.",
+     "definitionFit": "The word for a male person also means the human race, as it does with 'kind' attached."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "kind"
+    }
+   }
   },
   {
    "number": 3,
@@ -78,7 +205,42 @@
     "text": "Is it in a glass contraption ?",
     "enumeration": "7"
    },
-   "solution": "LISTENS"
+   "solution": "LISTENS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "in says that one part is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a glass contraption",
+       "at": 9,
+       "gives": "LENS",
+       "note": "a lens is a device made of glass"
+      },
+      {
+       "words": "Is it",
+       "at": 0,
+       "gives": "IST",
+       "note": "is't is the old poetic shortening of 'is it'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether a thing is inside a glass gadget.",
+     "walkthrough": "No definition is printed, so every word is wordplay. 'Is it' must be shortened in the old poetic way, and 'in' is the container signal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "glass"
+    }
+   }
   },
   {
    "number": 4,
@@ -92,7 +254,47 @@
     "text": "How does the operatic extract end up ?",
     "enumeration": "7"
    },
-   "solution": "ARIADNE"
+   "solution": "ARIADNE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "How does the operatic extract",
+       "at": 0,
+       "gives": "ARIA",
+       "note": "a song taken out of an opera is an aria"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 34,
+         "note": "in a down entry, up means written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "end",
+         "at": 30,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks how a piece from an opera finishes.",
+     "walkthrough": "'end up' is literal in a down clue: 'up' turns END into DNE. No definition is printed; she is the Cretan princess who helped Theseus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 5,
@@ -105,6 +307,32 @@
    "clue": {
     "text": "On the hit or miss principle",
     "enumeration": "11"
+   },
+   "solution": "EMPIRICALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "On the hit or miss principle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "On the hit or miss principle",
+       "at": 0,
+       "note": "working by trying things and seeing which succeed, instead of from theory"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Barely cryptic: the clue is a colloquial description of proceeding by trial and error.",
+     "definitionFit": "Going by experiment and experience, without theory, is a matter of trial and error."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -119,7 +347,49 @@
     "text": "I get on with the United Nations",
     "enumeration": "5"
    },
-   "solution": "UNION"
+   "solution": "UNION",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 9,
+       "note": "with sets one part alongside another"
+      },
+      {
+       "text": "get",
+       "at": 2,
+       "note": "get has one part acquire another next to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the United Nations",
+       "at": 14,
+       "gives": "UN",
+       "note": "UN is the abbreviation for the United Nations"
+      },
+      {
+       "words": "I",
+       "at": 0
+      },
+      {
+       "words": "on",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is on good terms with the international organisation.",
+     "walkthrough": "'get on with' looks like being friendly; split it up and each word has its own job. No definition is printed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
+   }
   },
   {
    "number": 7,
@@ -133,7 +403,46 @@
     "text": "Unissued hat, but let it stand",
     "enumeration": "4"
    },
-   "solution": "STET"
+   "solution": "STET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "let it stand",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Unissued",
+       "at": 0,
+       "note": "issue means offspring, so un-issued is deprived of a male child"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hat",
+       "at": 9,
+       "gives": "STETSON",
+       "note": "a Stetson is a cowboy's hat"
+      },
+      {
+       "gives": "SON"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hat was never handed out, but leave it be.",
+     "walkthrough": "'Unissued' seems to mean not handed out; read it as 'without issue', so STETSON loses SON.",
+     "definitionFit": "Proof-readers write this Latin word to cancel a correction."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Unissued"
+    }
+   }
   },
   {
    "number": 8,
@@ -147,7 +456,43 @@
     "text": "Calculating she-donkeys?",
     "enumeration": "8"
    },
-   "solution": "ASSESSES"
+   "solution": "ASSESSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Calculating",
+      "at": 0,
+      "note": "the setter's grammar is loose: the verb wanted is 'calculates'"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "donkeys",
+       "at": 16,
+       "gives": "ASS",
+       "note": "a donkey is an ass"
+      },
+      {
+       "words": "she",
+       "at": 12,
+       "gives": "ESSES",
+       "note": "-ess is the female ending, as in lioness, made plural here"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Are these scheming female donkeys?",
+     "walkthrough": "Invent a female donkey on the model of lioness, then make her plural. The definition is loose, giving 'calculating' for 'calculates'.",
+     "definitionFit": "To work out the value of something is to calculate it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Calculating"
+    }
+   }
   },
   {
    "number": 9,
@@ -161,7 +506,34 @@
     "text": "They don't hold their own in quarters",
     "enumeration": "7"
    },
-   "solution": "TENANTS"
+   "solution": "TENANTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They don't hold their own in quarters",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They don't hold their own in quarters",
+       "at": 0,
+       "note": "quarters are living accommodation, and these people do not own the place where they live"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Hold their own' sounds like standing firm in a fight; here it means possessing property, and 'quarters' are lodgings.",
+     "definitionFit": "People who rent live in quarters that belong to a landlord, so what they hold is not their own."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hold"
+    }
+   }
   },
   {
    "number": 10,
@@ -175,7 +547,41 @@
     "text": "Suggests junior infernal mendacity",
     "enumeration": "7"
    },
-   "solution": "IMPLIES"
+   "solution": "IMPLIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suggests",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "junior infernal",
+       "at": 9,
+       "gives": "IMP",
+       "note": "a young creature of hell is a little devil, an imp"
+      },
+      {
+       "words": "mendacity",
+       "at": 25,
+       "gives": "LIES",
+       "note": "mendacity is untruthfulness, the telling of lies"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hints at devilish dishonesty from a junior.",
+     "walkthrough": "'Infernal' reads as an insult thrown at the mendacity, but it is a noun here: a being from hell.",
+     "definitionFit": "To hint at something without stating it outright is to suggest it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "infernal"
+    }
+   }
   },
   {
    "number": 11,
@@ -189,7 +595,29 @@
     "text": "Weeds seen on trucks",
     "enumeration": "5"
    },
-   "solution": "TARES"
+   "solution": "TARES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weeds",
+      "at": 0,
+      "meaning": "in the Bible's parable, the unwanted plants growing among the wheat"
+     },
+     {
+      "text": "seen on trucks",
+      "at": 6,
+      "meaning": "the unladen weights painted on the sides of goods wagons"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Railway trucks have their empty weight painted on the side, under the same name as the weeds in the parable.",
+     "definitionFit": "The biblical cornfield plants are weeds, and the unladen weights of goods wagons are marked on their sides."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Weeds"
+    }
+   }
   },
   {
    "number": 12,
@@ -203,7 +631,33 @@
     "text": "He smirks, sir (anag.)",
     "enumeration": "11"
    },
-   "solution": "SKIRMISHERS"
+   "solution": "SKIRMISHERS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 16,
+       "note": "the printed label for an anagram: the letters are to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "He smirks, sir",
+       "at": 0,
+       "note": "these eleven letters are the raw material"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "An old-style clue with no definition: 'anag.' is the setter's plain label, and the crossing letters confirm the result."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -214,10 +668,37 @@
    },
    "length": 9,
    "clue": {
-    "text": "No doubt the shoemaker main expects it of his last",
+    "text": "No doubt the shoemaker expects it of his last",
     "enumeration": "9"
    },
-   "solution": "ENDURANCE"
+   "solution": "ENDURANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No doubt the shoemaker expects it of his last",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No doubt the shoemaker expects it of his last",
+       "at": 0,
+       "note": "a last is the foot-shaped block a cobbler works on, but to last is also to keep going"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A shoemaker's last is a foot-shaped block. The same word as a verb means to keep going, the quality wanted.",
+     "definitionFit": "The power to keep going is what anything called a 'last' ought to have."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "last"
+    }
+   }
   },
   {
    "number": 14,
@@ -231,7 +712,34 @@
     "text": "The cat's whiskers",
     "enumeration": "9"
    },
-   "solution": "VIBRISSAE"
+   "solution": "VIBRISSAE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The cat's whiskers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The cat's whiskers",
+       "at": 0,
+       "note": "ignore the slang for something excellent and take it literally: the animal's stiff facial hairs, in scientific language"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'The cat's whiskers' is slang for the very best, but the clue means the actual hairs and wants their zoological name.",
+     "definitionFit": "Zoologists use this Latin plural for the stiff sensitive bristles on an animal's face."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "whiskers"
+    }
+   }
   },
   {
    "number": 14,
@@ -245,7 +753,41 @@
     "text": "Protection for the hand of the tardy man-hunter",
     "enumeration": "8"
    },
-   "solution": "VAMPLATE"
+   "solution": "VAMPLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Protection for the hand",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "man-hunter",
+       "at": 37,
+       "gives": "VAMP",
+       "note": "a vamp is a woman who preys on men"
+      },
+      {
+       "words": "tardy",
+       "at": 31,
+       "gives": "LATE",
+       "note": "tardy means late"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A slow pursuer of fugitives wears something to guard the hand.",
+     "walkthrough": "The 'man-hunter' is a seductress, not a detective, and the adjective 'tardy' follows its noun in the answer.",
+     "definitionFit": "A round plate fixed on a lance shielded the jouster's hand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "man-hunter"
+    }
+   }
   },
   {
    "number": 15,
@@ -259,7 +801,35 @@
     "text": "They give one scope",
     "enumeration": "5"
    },
-   "solution": "COPES"
+   "solution": "COPES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "They give one",
+       "at": 0,
+       "note": "says that the letters to be entered can be made to supply the word that follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "scope",
+       "at": 14,
+       "note": "these five letters are the raw material"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain things allow a person room to act.",
+     "walkthrough": "There is no real definition: 'They give one' says the entered letters supply 'scope' when rearranged. The word made is the plural of a priest's cloak."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "give"
+    }
+   }
   },
   {
    "number": 16,
@@ -273,7 +843,32 @@
     "text": "Went",
     "enumeration": "9"
    },
-   "solution": "PROCEEDED"
+   "solution": "PROCEEDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Went",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Went",
+       "at": 0,
+       "note": "a plain definition: moved along or carried on"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: the clue is a bare one-word definition, so the crossing letters must do the work.",
+     "definitionFit": "Both verbs are past tenses meaning moved onward."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -287,7 +882,42 @@
     "text": "Mother, kiss 'im !",
     "enumeration": "5"
    },
-   "solution": "MAXIM"
+   "solution": "MAXIM",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Mother",
+       "at": 0,
+       "gives": "MA",
+       "note": "ma is a familiar word for mother"
+      },
+      {
+       "words": "kiss",
+       "at": 8,
+       "gives": "X",
+       "note": "an X at the foot of a letter stands for a kiss"
+      },
+      {
+       "words": "'im",
+       "at": 13,
+       "gives": "IM",
+       "note": "him with its H dropped, as printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Cockney child urges Mum to give a fellow a kiss.",
+     "walkthrough": "No definition is printed: the three short pieces run straight through to a word for a wise saying."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "kiss"
+    }
+   }
   },
   {
    "number": 18,
@@ -301,7 +931,53 @@
     "text": "A spiv in a muddle about Leo",
     "enumeration": "9"
    },
-   "solution": "PAVILIONS"
+   "solution": "PAVILIONS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 19,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "in a muddle",
+         "at": 7,
+         "note": "things in a muddle are out of order, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A spiv",
+         "at": 0,
+         "note": "these five letters are the raw material"
+        }
+       ]
+      },
+      {
+       "words": "Leo",
+       "at": 25,
+       "gives": "LION",
+       "note": "Leo is the zodiac's lion"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shady dealer is confused over somebody called Leo.",
+     "walkthrough": "'in a muddle' turns A SPIV into PAVIS, and 'about' wraps it round LION. A spiv is a British black-market dealer; no definition is printed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 18,
@@ -312,10 +988,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "\"Falsehood and fraud shoot up on every soil, The of all climes \"> (Addison)",
+    "text": "\"Falsehood and fraud shoot up on every soil, The —— of all climes\" (Addison)",
     "enumeration": "7"
    },
-   "solution": "PRODUCT"
+   "solution": "PRODUCT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Falsehood and fraud shoot up on every soil, The —— of all climes\" (Addison)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Falsehood and fraud shoot up on every soil, The —— of all climes\" (Addison)",
+       "at": 1,
+       "note": "a line from Addison's play Cato with one word left blank: a thing grown or yielded"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A quotation to complete, from Joseph Addison's tragedy Cato; the farming image of soil and climate points to the missing word.",
+     "definitionFit": "Addison likens deceit to a crop, so the blank is what every climate grows."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -329,7 +1030,42 @@
     "text": "Five by-ways, very low",
     "enumeration": "7"
    },
-   "solution": "VALLEYS"
+   "solution": "VALLEYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very low",
+      "at": 14,
+      "note": "loosely describes the answer, a plural noun, by how such places lie"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Five",
+       "at": 0,
+       "gives": "V",
+       "note": "V is the Roman numeral for five"
+      },
+      {
+       "words": "by-ways",
+       "at": 5,
+       "gives": "ALLEYS",
+       "note": "narrow side passages are alleys"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Five back streets lie far down, or are thoroughly disreputable.",
+     "walkthrough": "'Very low' hints at seedy back streets; it describes land at the bottom of hills.",
+     "definitionFit": "Land between hills lies far beneath its surroundings, so the adjective describes it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "low"
+    }
+   }
   },
   {
    "number": 20,
@@ -340,7 +1076,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Dressing used, perhaps, company's by the not-so-young ewe cession",
+    "text": "Dressing used, perhaps, by the not-so-young ewe",
     "enumeration": "5,4",
     "separators": [
      {
@@ -349,7 +1085,35 @@
      }
     ]
    },
-   "solution": "LAMBSWOOL"
+   "solution": "LAMBSWOOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dressing used, perhaps, by the not-so-young ewe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dressing used, perhaps, by the not-so-young ewe",
+       "at": 0,
+       "note": "think of the saying about mutton dressed up as something younger, and what it would have to wear"
+      }
+     ]
+    },
+    "spelling": "LAMB'S WOOL",
+    "explanation": {
+     "walkthrough": "'Mutton dressed as lamb' is a British jibe at an older woman in youthful clothes. Here a real sheep does the dressing up.",
+     "definitionFit": "An ageing ewe wishing to pass for younger would put on the soft fleece of a young sheep."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Dressing"
+    }
+   }
   },
   {
    "number": 21,
@@ -363,7 +1127,43 @@
     "text": "The aborigine gives up the nomad's confession",
     "enumeration": "5"
    },
-   "solution": "MAORI"
+   "solution": "MAORI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The aborigine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 20,
+       "note": "in a down entry, up means written from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the nomad's confession",
+       "at": 23,
+       "gives": "IROAM",
+       "note": "a wanderer might own up with 'I roam'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A native surrenders what a wanderer has admitted.",
+     "walkthrough": "'gives up' looks like surrendering; 'gives' only joins, and 'up' turns I ROAM round in a down clue.",
+     "definitionFit": "An aborigine is an original inhabitant, here of New Zealand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 22,
@@ -374,8 +1174,34 @@
    },
    "length": 5,
    "clue": {
-    "text": "Oft did the harvest to their sickle — \" (Gray)",
+    "text": "\"Oft did the harvest to their sickle ——\" (Gray)",
     "enumeration": "5"
+   },
+   "solution": "YIELD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oft did the harvest to their sickle ——\" (Gray)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Oft did the harvest to their sickle ——\" (Gray)",
+       "at": 1,
+       "note": "a line of Gray's Elegy Written in a Country Churchyard with its last word left blank"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A quotation to complete, from Thomas Gray's Elegy Written in a Country Churchyard; the missing word rhymes with 'afield'.",
+     "definitionFit": "In Gray's poem the crops gave way before the reapers' blades, the sense of the missing verb."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -389,6 +1215,43 @@
    "clue": {
     "text": "Positively insistent old bird",
     "enumeration": "4"
+   },
+   "solution": "DODO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "old bird",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "repeat",
+     "indicators": [
+      {
+       "text": "insistent",
+       "at": 11,
+       "note": "an insistent person says a thing over again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Positively",
+       "at": 0,
+       "gives": "DO",
+       "note": "the positive command is 'do', as against 'don't'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly woman absolutely will not take no for an answer.",
+     "walkthrough": "'Old bird' suggests an elderly woman, but it is an extinct species. Someone insisting positively repeats DO.",
+     "definitionFit": "The flightless creature of Mauritius died out in the seventeenth century."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bird"
+    }
    }
   },
   {
@@ -403,7 +1266,49 @@
     "text": "A writer of thunder and water and woods",
     "enumeration": "7"
    },
-   "solution": "THOREAU"
+   "solution": "THOREAU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A writer of thunder and water and woods",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 20,
+       "note": "and simply joins one part to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "thunder",
+       "at": 12,
+       "gives": "THOR",
+       "note": "Thor is the Norse god of thunder"
+      },
+      {
+       "words": "water",
+       "at": 24,
+       "gives": "EAU",
+       "note": "eau is the French for water"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A nature author describes storms, lakes and forests.",
+     "walkthrough": "The whole clue describes the author, whose Walden is subtitled Life in the Woods and set beside a pond; only 'thunder' and 'water' give letters.",
+     "definitionFit": "Henry David, American author of Walden; or, Life in the Woods, wrote about nature beside a pond."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "thunder"
+    }
+   }
   },
   {
    "number": 25,
@@ -417,7 +1322,52 @@
     "text": "Men indeed confused",
     "enumeration": "7"
    },
-   "solution": "EMENDED"
+   "solution": "EMENDED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 4,
+       "note": "split off from the longer word it begins, in says one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confused",
+         "at": 11,
+         "note": "confused letters have lost their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "deed",
+         "at": 6,
+         "note": "the end of a longer clue word, whose four letters are the raw material"
+        }
+       ]
+      },
+      {
+       "words": "Men",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain fellows are truly bewildered.",
+     "walkthrough": "Split 'indeed' into two words. 'confused' makes EDED, with 'in' as the container signal; no definition is printed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "indeed"
+    }
+   }
   },
   {
    "number": 26,
@@ -431,7 +1381,33 @@
     "text": "Samuel disturbed him",
     "enumeration": "3"
    },
-   "solution": "ELI"
+   "solution": "ELI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Samuel disturbed him",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Samuel disturbed him",
+       "at": 0,
+       "note": "the Bible's old priest, woken in the night by the boy who thought he had been called"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In the Bible (1 Samuel 3) the boy hears God's voice and three times wakes the old priest, thinking he called.",
+     "definitionFit": "The priest at Shiloh had his sleep broken three times by the boy Samuel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disturbed"
+    }
+   }
   },
   {
    "number": 27,
@@ -442,10 +1418,57 @@
    },
    "length": 12,
    "clue": {
-    "text": "Ass if it's hashed one COT must have died thereabouts ed bath",
+    "text": "Ass, if it's hashed one must have died thereabouts",
     "enumeration": "12"
    },
-   "solution": "DISSATISFIED"
+   "solution": "DISSATISFIED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "thereabouts",
+       "at": 39,
+       "note": "read as 'about there': one part stands around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one must have died",
+       "at": 20,
+       "gives": "DIED",
+       "note": "taken from its last word as written"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "hashed",
+         "at": 13,
+         "note": "hashed means chopped and jumbled, so letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ass, if it's",
+         "at": 0,
+         "note": "these eight letters are the raw material"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "If donkey is served up as hash, one must have expired nearby.",
+     "walkthrough": "'hashed' mixes ASS IF ITS into SSATISFI, and 'thereabouts' wraps DIED around it. No definition is printed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "hashed"
+    }
+   }
   }
  ]
 }
