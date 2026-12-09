@@ -127,7 +127,8 @@ _SHARE_PROBE = []
 def _share_mount():
     """The mount options of the CIFS share ROOT is on; None when it is on none."""
     try:
-        mounts = [line.split() for line in Path("/proc/mounts").read_text().splitlines()]
+        with open("/proc/mounts") as f:
+            mounts = [line.split() for line in f]
     except OSError:
         return None
     root, best = os.fspath(ROOT), None
