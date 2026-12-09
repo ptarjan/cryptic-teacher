@@ -289,19 +289,19 @@ def _answers_by_id(puzzle):
 
 def solve_over_fill(o, a, b, fixes):
     """Origin's puzzle `a` with the solve of `b` in it (its `solutions` record and every answer), where all `a`
-    did to the answers since the base `o` is a program's fill of some blank lights (provenance.CLUE_SOLVER) and
+    did to the answers since the base `o` is a program's fill of some blank lights (puzzle_schema.CLUE_SOLVER) and
     `b` solved the whole grid; else None. telegraph-15592 (12-09): origin took two such fills, both wrong, while
     the burn solved and hinted all 30 lights, and origin's record standing dropped 17 of them.
 
     The paper's answers are origin's all the same: `b` must hold each one `a` lists as printed, as `a` has it or
     as `b` corrected it, `fixes` {light id: [printed, corrected, ...]} naming it (its source_answer_wrong rows). A
     light `a` hinted since the base must have `b`'s answer."""
-    import provenance
+    import puzzle_schema
     if not all(isinstance(x, dict) for x in (o, a, b)):
         return None
     ours, theirs = b.get("solutions") or {}, a.get("solutions") or {}
-    if (theirs.get("model") != provenance.CLUE_SOLVER or theirs == o.get("solutions")
-            or not ours.get("model") or ours["model"] == provenance.CLUE_SOLVER):
+    if (theirs.get("model") != puzzle_schema.CLUE_SOLVER or theirs == o.get("solutions")
+            or not ours.get("model") or ours["model"] == puzzle_schema.CLUE_SOLVER):
         return None
     mine, held = _answers_by_id(b), _answers_by_id(a)
     printed = theirs.get("printed") or {}

@@ -38,6 +38,9 @@ from pathlib import Path
 TOOLS = Path(__file__).resolve().parent
 SCHEMA_PATH = TOOLS / "data" / "puzzle.schema.json"
 SCHEMA = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+#: solutions.model of a file whose blank lights a program filled from their clues and crossings
+#: (file_archive_org_puzzles.clue_solved_reads): our guess, weaker than a solve of the whole grid.
+CLUE_SOLVER = "clue-wordplay+wordnet"
 
 def is_empty(v):
     return v is None or v == "" or v == [] or v == {}

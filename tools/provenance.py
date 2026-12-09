@@ -657,11 +657,6 @@ def partial_lights(puzzle):
     return [i for i in listed if i in blanks]
 
 
-#: solutions.model of a file whose blank lights a program filled from their clues and crossings
-#: (file_archive_org_puzzles.clue_solved_reads): our guess, weaker than a solve of the whole grid.
-CLUE_SOLVER = "clue-wordplay+wordnet"
-
-
 def model_partial(puzzle):
     """The blank lights of a model's solve (solutions.partial beside solutions.model): lights the
     solve was refused for (apply_solution.partial_plan) and the solve queues must not offer again.

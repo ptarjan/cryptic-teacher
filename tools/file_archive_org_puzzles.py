@@ -192,6 +192,7 @@ import file_trove_puzzles as ftp
 import clue_preamble
 import ocr_clues
 import provenance
+import puzzle_schema
 import punctuation
 import reconstruct_grid as rg
 import scan_queue
@@ -18419,7 +18420,7 @@ def wordplay_reads(entries, answers, info, grid, enums, crop, crossed=True, ever
 
 #: solutions.model of a Times file whose blank lights clue_solved_reads filled: the answers are our solve
 #: of the clue, not the paper's print (provenance "model"; the paper's own in solutions.printed).
-CLUE_SOLVER = provenance.CLUE_SOLVER
+CLUE_SOLVER = puzzle_schema.CLUE_SOLVER
 
 
 def clue_solvable(held):

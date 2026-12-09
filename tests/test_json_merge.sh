@@ -440,14 +440,14 @@ merge: [('r', 'AB'), (None, 'EF')]"
 fcheck() { python3 -c '
 import copy, sys
 sys.path.insert(0, sys.argv[1] + "/tools")
-import json_merge as J, provenance
+import json_merge as J, puzzle_schema
 def e(n, sol, ann=None):
     d = {"number": n, "direction": "down", "clue": {"text": f"Clue {n}"}}
     if sol: d["solution"] = sol
     if ann: d["annotation"] = {"by": ann}
     return d
 o = {"id": "x-9", "solutions": {"origin": "published"}, "entries": [e(1, "TASK"), e(2, None), e(3, None)]}
-a = {"id": "x-9", "solutions": {"origin": "model", "model": provenance.CLUE_SOLVER, "printed": {"1-down": "TASK"}},
+a = {"id": "x-9", "solutions": {"origin": "model", "model": puzzle_schema.CLUE_SOLVER, "printed": {"1-down": "TASK"}},
      "entries": [e(1, "TASK"), e(2, "BAD"), e(3, None)]}
 b = {"id": "x-9", "solutions": {"origin": "model", "model": "m", "printed": {"1-down": "TACK"}},
      "entries": [e(1, "TACK", "r"), e(2, "GOOD", "r"), e(3, "FINE", "r")]}
