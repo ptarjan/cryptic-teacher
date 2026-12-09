@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-06",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "28 entries, 52 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-down": "DESIST",
    "2-down": "URSULA",
@@ -47,6 +47,9 @@
    "27-across": "ESTRANGE"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -66,10 +69,34 @@
      }
     ]
    },
+   "solution": "DOUBLECR",
    "group": [
     "1-across",
     "5-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Duplicity",
+      "at": 0,
+      "meaning": "deceit, the betrayal of somebody who trusts you"
+     },
+     {
+      "text": "in the manner of this puzzle pattern",
+      "at": 10,
+      "meaning": "the words in the grid run over one another both ways, across and down"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half points at the crossword grid itself, where lights intersect in two directions.",
+     "definitionFit": "Treachery towards a partner is the idiom's usual sense; taken literally, it describes lights that intersect both ways in a grid."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pattern"
+    }
+   }
   },
   {
    "number": 1,
@@ -83,7 +110,33 @@
     "text": "Give over",
     "enumeration": "6"
    },
-   "solution": "DESIST"
+   "solution": "DESIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give over",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Give over",
+       "at": 0,
+       "note": "a British colloquial way of telling somebody to stop"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Give over' looks like handing something on; in British speech it means stop doing that.",
+     "definitionFit": "Both are ways to say stop or leave off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Give"
+    }
+   }
   },
   {
    "number": 2,
@@ -97,7 +150,32 @@
     "text": "Saint and martyr",
     "enumeration": "6"
    },
-   "solution": "URSULA"
+   "solution": "URSULA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Saint and martyr",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Saint and martyr",
+       "at": 0,
+       "note": "a legendary British princess killed at Cologne with eleven thousand virgins"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A general-knowledge clue with no wordplay; the crossing letters choose among many saints.",
+     "definitionFit": "Legend says she was killed at Cologne with eleven thousand virgin companions."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -111,7 +189,34 @@
     "text": "It can be made fast",
     "enumeration": "6"
    },
-   "solution": "LOCKER"
+   "solution": "LOCKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It can be made fast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It can be made fast",
+       "at": 0,
+       "note": "'fast' means secure here, as when a door is shut with a key"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Fast' suggests speed; it means firmly secured.",
+     "definitionFit": "A cupboard of this kind is secured with a key."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fast"
+    }
+   }
   },
   {
    "number": 4,
@@ -131,7 +236,34 @@
      }
     ]
    },
-   "solution": "CARDTABLES"
+   "solution": "CARDTABLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A good deal often happens on these",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A good deal often happens on these",
+       "at": 0,
+       "note": "the deal is the handing out of a pack to the players"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'A good deal' sounds like 'a lot' or a bargain; it is a hand dealt to players.",
+     "definitionFit": "Players of bridge or whist sit round this furniture while the pack is dealt."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "deal"
+    }
+   }
   },
   {
    "number": 5,
@@ -143,7 +275,8 @@
    "length": 6,
    "clue": {
     "text": "See 1"
-   }
+   },
+   "solution": "OSSING"
   },
   {
    "number": 6,
@@ -157,7 +290,60 @@
     "text": "He might be silent and listen about the north-east",
     "enumeration": "8"
    },
-   "solution": "SENTINEL"
+   "solution": "SENTINEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He might be silent and listen about the north-east",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 30,
+       "note": "in the sense of around: one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "might be",
+         "at": 3,
+         "note": "what might be is another possible form, so the letters take a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "silent",
+         "at": 12,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "the north-east",
+       "at": 36,
+       "gives": "NE",
+       "note": "NE is the compass abbreviation for north-east"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Somebody keeps quiet and pricks up their ears for news of the north-east.",
+     "walkthrough": "The whole clue pictures the man at his post. 'might be' gives SENTIL, set outside by 'about'; 'listen' has the same six letters, so either word serves.",
+     "definitionFit": "A guard on watch keeps quiet and listens for an enemy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 7,
@@ -171,7 +357,34 @@
     "text": "I am lbs:",
     "enumeration": "8"
    },
-   "solution": "IMPOUNDS"
+   "solution": "IMPOUNDS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I am",
+       "at": 0,
+       "gives": "IM",
+       "note": "contracted to I'm"
+      },
+      {
+       "words": "lbs",
+       "at": 5,
+       "gives": "POUNDS",
+       "note": "lbs is the written abbreviation of the weight, here given in full"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone claims to be a weight.",
+     "walkthrough": "There is no definition: the answer, meaning confiscates, comes from the two pieces alone."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -185,7 +398,32 @@
     "text": "\"The Adam and his wife Smile at the claims of long descent\" (Tennyson)",
     "enumeration": "8"
    },
-   "solution": "GARDENER"
+   "solution": "GARDENER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"The Adam and his wife Smile at the claims of long descent\" (Tennyson)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"The Adam and his wife Smile at the claims of long descent\" (Tennyson)",
+       "at": 0,
+       "note": "a quotation from 'Lady Clara Vere de Vere' with one word left out before 'Adam', giving his occupation in Eden"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A missing-word quotation: the gap falls between 'The' and 'Adam', and the word is Adam's job in Eden.",
+     "definitionFit": "Tennyson's line gives Adam this job, since he tended the plants of Eden."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -199,7 +437,34 @@
     "text": "Its purpose is to maintain a frame up",
     "enumeration": "8"
    },
-   "solution": "SASHCORD"
+   "solution": "SASHCORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its purpose is to maintain a frame up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its purpose is to maintain a frame up",
+       "at": 0,
+       "note": "the frame is the sliding part of a window, which has to be held at the height it is raised to"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Frame up' suggests a false criminal charge; it is really a window frame that has been raised.",
+     "definitionFit": "The rope joins a sliding window to its counterweight, so the window stays raised."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "frame"
+    }
+   }
   },
   {
    "number": 10,
@@ -213,7 +478,32 @@
     "text": "He isn't usually out for snipe",
     "enumeration": "6"
    },
-   "solution": "SNIPER"
+   "solution": "SNIPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He isn't usually out for snipe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He isn't usually out for snipe",
+       "at": 0,
+       "note": "his name comes from shooting a marsh bird, but today he aims at people"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The word began with shooters of the snipe, a hard bird to hit; the modern one has human targets.",
+     "definitionFit": "A hidden marksman takes his name from the bird but nowadays shoots at enemy soldiers."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -227,7 +517,33 @@
     "text": "If a reduction, is wanted these are the agents to employ",
     "enumeration": "8"
    },
-   "solution": "SOLVENTS"
+   "solution": "SOLVENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If a reduction, is wanted these are the agents to employ",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If a reduction, is wanted these are the agents to employ",
+       "at": 0,
+       "note": "the agents are chemical ones, and the reduction is of a solid to a liquid"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The agents sound like people hired to cut a price; they are chemicals that reduce solids to liquid.",
+     "definitionFit": "These liquids dissolve a substance, reducing it to a solution."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "agents"
+    }
+   }
   },
   {
    "number": 12,
@@ -241,7 +557,32 @@
     "text": "Called by Kipling \" unforgiving\"",
     "enumeration": "6"
    },
-   "solution": "MINUTE"
+   "solution": "MINUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Called by Kipling \" unforgiving\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Called by Kipling \" unforgiving\"",
+       "at": 0,
+       "note": "a line near the end of Kipling's poem 'If' gives this adjective to a short stretch of time"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A literary reference to the last verse of 'If', where the unforgiving thing is to be filled with sixty seconds' worth of distance run.",
+     "definitionFit": "Kipling's poem 'If' applies the adjective to sixty seconds of time."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -255,7 +596,33 @@
     "text": "Chestertonian trifles",
     "enumeration": "10"
    },
-   "solution": "TREMENDOUS"
+   "solution": "TREMENDOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chestertonian trifles",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Chestertonian trifles",
+       "at": 0,
+       "note": "a 1909 book of essays by G. K. Chesterton puts a paradoxical adjective before 'trifles'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A literary reference: Chesterton's essay collection has a two-word title ending in 'Trifles', and the first word is wanted.",
+     "definitionFit": "G. K. Chesterton's 1909 essay collection put this adjective in its title, describing the trifles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trifles"
+    }
+   }
   },
   {
    "number": 14,
@@ -269,7 +636,33 @@
     "text": "Idle bargee (anag.)",
     "enumeration": "10"
    },
-   "solution": "ABERGELDIE"
+   "solution": "ABERGELDIE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "short for anagram: the letters printed before it are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Idle bargee",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition: Abergeldie is a castle near Balmoral in Scotland."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -283,7 +676,33 @@
     "text": "Their work should certainly be accurate",
     "enumeration": "8"
    },
-   "solution": "PLUMBERS"
+   "solution": "PLUMBERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Their work should certainly be accurate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Their work should certainly be accurate",
+       "at": 0,
+       "note": "a weight on a line shows what is exactly vertical, and these workers share its name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The pun is on 'plumb', meaning exactly vertical or true: workers named after it ought to be accurate.",
+     "definitionFit": "Something plumb is exactly true, so tradesmen with that word in their name ought to be precise."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 16,
@@ -297,7 +716,32 @@
     "text": "A sinister fictional figure celebrated for voice-production",
     "enumeration": "8"
    },
-   "solution": "SVENGALI"
+   "solution": "SVENGALI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sinister fictional figure celebrated for voice-production",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A sinister fictional figure celebrated for voice-production",
+       "at": 0,
+       "note": "the hypnotist of George du Maurier's novel 'Trilby', who turns a tone-deaf girl into a great singer"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A literary reference to du Maurier's 'Trilby', whose villain makes the heroine sing under hypnosis.",
+     "definitionFit": "The villain of du Maurier's 'Trilby' hypnotises the heroine into becoming a great singer."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -317,7 +761,33 @@
      }
     ]
    },
-   "solution": "ALTEREGO"
+   "solution": "ALTEREGO",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Change",
+       "at": 0,
+       "gives": "ALTER",
+       "note": "to change something is to modify it"
+      },
+      {
+       "words": "myself",
+       "at": 7,
+       "gives": "EGO",
+       "note": "the self is the Latin word for I"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no separate definition: the two pieces make the phrase for a second self."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -337,7 +807,34 @@
      }
     ]
    },
-   "solution": "LEVELTERMS"
+   "solution": "LEVELTERMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What one would expect to, find even, at school ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What one would expect to, find even, at school ?",
+       "at": 0,
+       "note": "'even' is an adjective here, and the school year is split into equal periods"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Even' reads as an adverb, but it is the adjective meaning flat or equal, applied to the periods of a school year.",
+     "definitionFit": "Even is flat or equal, and a school year is divided into such periods; the phrase means an equal footing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "even"
+    }
+   }
   },
   {
    "number": 19,
@@ -348,10 +845,52 @@
    },
    "length": 6,
    "clue": {
-    "text": "He makes a feline sound round the south-cast",
+    "text": "He makes a feline sound round the south-east",
     "enumeration": "6"
    },
-   "solution": "PURSER"
+   "solution": "PURSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 24,
+       "note": "what goes round something has it on the inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "makes a feline sound",
+       "at": 3,
+       "gives": "PURR",
+       "note": "to make the noise of a contented cat"
+      },
+      {
+       "words": "the south-east",
+       "at": 30,
+       "gives": "SE",
+       "note": "SE is the compass abbreviation for south-east"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man wanders round Kent and Sussex imitating a cat.",
+     "walkthrough": "The only definition is 'He', so the wordplay must do the work: 'round' sets the cat's noise outside the compass point.",
+     "definitionFit": "'He' says only that this is a man: here, the officer who keeps a ship's accounts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 20,
@@ -365,7 +904,34 @@
     "text": "He waits in France",
     "enumeration": "6"
    },
-   "solution": "GARCON"
+   "solution": "GARCON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He waits in France",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He waits in France",
+       "at": 0,
+       "note": "he waits at table, and the French word for him is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Waits' suggests a man lingering; he is serving in a café.",
+     "definitionFit": "The French call a café waiter by this word, literally 'boy'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "waits"
+    }
+   }
   },
   {
    "number": 21,
@@ -379,7 +945,34 @@
     "text": "A Waterloo hero ?",
     "enumeration": "6"
    },
-   "solution": "RENNIE"
+   "solution": "RENNIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A Waterloo hero ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A Waterloo hero ?",
+       "at": 0,
+       "note": "not a soldier at the battle but the engineer of the London bridge named after it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The battle suggests Wellington; the question mark points to Waterloo Bridge in London, and its engineer.",
+     "definitionFit": "John, the Scottish engineer, designed the first Waterloo Bridge over the Thames."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Waterloo"
+    }
+   }
   },
   {
    "number": 22,
@@ -393,7 +986,33 @@
     "text": "Fought in the Seven' Years War",
     "enumeration": "6"
    },
-   "solution": "MINDEN"
+   "solution": "MINDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fought in the Seven' Years War",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fought in the Seven' Years War",
+       "at": 0,
+       "note": "it is a battle of 1759 that was fought, not a soldier who did the fighting"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Fought' looks active, but it is passive: a battle that was fought.",
+     "definitionFit": "British and allied troops beat the French at this German town in 1759."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fought"
+    }
+   }
   },
   {
    "number": 23,
@@ -407,7 +1026,33 @@
     "text": "Use Latin (anag.)",
     "enumeration": "8"
    },
-   "solution": "INSULATE"
+   "solution": "INSULATE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 11,
+       "note": "short for anagram: the letters printed before it are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Use Latin",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no definition, just the letters to rearrange."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -421,7 +1066,35 @@
     "text": "What's happened to the Red Sea ?",
     "enumeration": "6"
    },
-   "solution": "ERASED"
+   "solution": "ERASED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "What's happened to the",
+       "at": 0,
+       "note": "asking what has become of something suggests it has been changed, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Red Sea",
+       "at": 23,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody wonders what has become of a stretch of water by Egypt.",
+     "walkthrough": "There is no separate definition, though the question hints that a sea may have been wiped off the map."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "happened"
+    }
+   }
   },
   {
    "number": 25,
@@ -435,7 +1108,34 @@
     "text": "Can he be of this nationality? Of course he can",
     "enumeration": "8"
    },
-   "solution": "CORSICAN"
+   "solution": "CORSICAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Can he be of this nationality? Of course he can",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Can he be of this nationality? Of course he can",
+       "at": 0,
+       "note": "the last three words, run together quickly with a dropped H, sound like an islander's nationality"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Say 'course he can' quickly: the reply to the question names the nationality it asks about.",
+     "definitionFit": "A man from Napoleon's island birthplace has this nationality, and it resembles the closing words spoken fast."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 26,
@@ -446,10 +1146,35 @@
    },
    "length": 6,
    "clue": {
-    "text": "26 6 A round peg in a round hole .",
+    "text": "A round peg in a round hole",
     "enumeration": "6"
    },
-   "solution": "SPIGOT"
+   "solution": "SPIGOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A round peg in a round hole",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A round peg in a round hole",
+       "at": 0,
+       "note": "a plug that stops the vent of a cask, turning round the saying about square pegs"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue plays on 'a square peg in a round hole': this peg is the right shape, plugging a cask.",
+     "definitionFit": "The small wooden plug fits snugly in the vent of a barrel."
+    },
+    "features": {
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 27,
@@ -463,7 +1188,32 @@
     "text": "Alienate",
     "enumeration": "8"
    },
-   "solution": "ESTRANGE"
+   "solution": "ESTRANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Alienate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Alienate",
+       "at": 0,
+       "note": "a plain synonym: to make somebody unfriendly or distant"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight synonym with no wordplay, as old Times puzzles allowed.",
+     "definitionFit": "Both verbs mean to turn a person's affection away."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
