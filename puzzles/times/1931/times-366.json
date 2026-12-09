@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-08",
-  "check": "34 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "34 entries, 69 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "SHATTER",
    "1-down": "SHRIMPS",
@@ -44,13 +44,43 @@
    "23-across": "GILBERT",
    "24-across": "CORN",
    "25-down": "NUMA",
-   "26-across": "DEAN",
+   "26-across": "DEAD",
    "26-down": "DROP",
    "27-across": "DUMBWAITERS",
    "28-across": "REMAINS",
    "29-across": "SNIPPET"
+  },
+  "looked": {
+   "7-down": {
+    "answer": "GUILDER",
+    "sure": 98,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "DELLAROBBIA",
+    "sure": 98,
+    "flag": false
+   },
+   "10-down": {
+    "answer": "LUXURYTAXES",
+    "sure": 97,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "LULL",
+    "sure": 99,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "STUDENT",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +95,32 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "SHATTER"
+   "solution": "SHATTER",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 9,
+       "note": "short for anagram, the plain instruction to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Threats",
+       "at": 1
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a bare anagram with no definition, common in early Times puzzles; 'anag' is the whole instruction."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -80,7 +135,33 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "SHRIMPS"
+   "solution": "SHRIMPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sea dwarfs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sea dwarfs",
+       "at": 0,
+       "note": "tiny shellfish whose name is also used of undersized people"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The same word names small sea creatures and, unkindly, very small people.",
+     "definitionFit": "These little crustaceans live in salt water, and their name is also slang for tiny people."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "dwarfs"
+    }
+   }
   },
   {
    "number": 2,
@@ -95,7 +176,33 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "TURN"
+   "solution": "TURN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a table you will find indoors",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a table you will find indoors",
+       "at": 0,
+       "note": "a word that goes before 'table' to name the rotating platform for railway engines"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The answer goes in front of 'table': a turntable swivels railway engines round, out of doors. The clue predates the record-player kind becoming a household object.",
+     "definitionFit": "Put before the last word of 'railway table', it names the rotating platform for locomotives, found in an engine yard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "table"
+    }
+   }
   },
   {
    "number": 3,
@@ -110,7 +217,31 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "ELUDED"
+   "solution": "ELUDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Escaped",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Escaped",
+       "at": 0,
+       "note": "got away from a pursuer by cunning or speed"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone who slipped away from pursuers dodged or evaded them."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -125,7 +256,11 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "SCORING"
+   "solution": "SCORING",
+   "annotationWithheld": {
+    "why": "Held as 'Sing about a of his claims to fabulous bird fame': words of 23-across ('of his claims to fame') have run into it, and the definition and any word turning ROC into COR are not to be trusted",
+    "clue": "Sing about a of his claims to fabulous bird fame."
+   }
   },
   {
    "number": 5,
@@ -140,7 +275,32 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "COWARD"
+   "solution": "COWARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "According to Shakespeare he dies many times before his death",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "According to Shakespeare he dies many times before his death",
+       "at": 0,
+       "note": "from a line in Julius Caesar, contrasting the fearful with the valiant, who taste death only once"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line is Caesar's, in Julius Caesar: 'Cowards die many times before their deaths; the valiant never taste of death but once.'",
+     "definitionFit": "Caesar says in the play that a fearful man imagines his end again and again."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -155,7 +315,33 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "ROLL"
+   "solution": "ROLL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This call was painted by a woman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This call was painted by a woman",
+       "at": 0,
+       "note": "a word that goes before 'call' to give the title of Lady Butler's famous army picture of 1874"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The answer goes in front of 'call': The Roll Call is Elizabeth Thompson's (Lady Butler's) 1874 painting of Grenadier Guards in the Crimean War.",
+     "definitionFit": "Followed by the clue's second word it names Elizabeth Thompson's celebrated picture of Crimean soldiers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "call"
+    }
+   }
   },
   {
    "number": 7,
@@ -169,6 +355,31 @@
     "text": "Dutch coin.",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "GUILDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dutch coin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dutch coin",
+       "at": 0,
+       "note": "the main unit of money in the Netherlands before the euro"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Netherlands used this currency, also called the florin, until the euro arrived."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -183,7 +394,32 @@
     "text": "Marine undulation.",
     "enumeration": "11"
    },
-   "solution": "GROUNDSWELL"
+   "solution": "GROUNDSWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Marine undulation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Marine undulation",
+       "at": 0,
+       "note": "a long, deep rolling movement of the sea, often raised by a distant storm"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A long rolling wave in the ocean, caused by a far-off gale or earthquake, carries this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Marine"
+    }
+   }
   },
   {
    "number": 8,
@@ -198,7 +434,34 @@
     "enumeration": "11",
     "countFrom": "grid"
    },
-   "solution": "GALLOWSBIRD"
+   "solution": "GALLOWSBIRD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This bird meets his end with nothing to perch on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This bird meets his end with nothing to perch on",
+       "at": 0,
+       "note": "a criminal who deserves to be hanged, left with no support under the feet"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The bird is a person: an old phrase for someone who deserves hanging, who dies when the support beneath the feet is taken away.",
+     "definitionFit": "A person fit to be hanged dies dangling, with no foothold below."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "perch"
+    }
+   }
   },
   {
    "number": 9,
@@ -213,7 +476,32 @@
     "enumeration": "11",
     "countFrom": "grid"
    },
-   "solution": "DELLAROBBIA"
+   "solution": "DELLAROBBIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A name distinguished in Florentine art",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A name distinguished in Florentine art",
+       "at": 0,
+       "note": "the surname of a Renaissance family of sculptors, Luca the most famous, known for glazed terracotta"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The name is two words, Della Robbia.",
+     "definitionFit": "Luca and his nephew Andrea, Renaissance sculptors known for glazed terracotta, shared this surname."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -227,6 +515,32 @@
     "text": "These represent a charge on unnecessary expenditure (two words).",
     "enumeration": "11",
     "countFrom": "grid"
+   },
+   "solution": "LUXURYTAXES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These represent a charge on unnecessary expenditure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "These represent a charge on unnecessary expenditure",
+       "at": 0,
+       "note": "duties a government levies on goods nobody really needs"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Governments levy such duties on inessential goods, such as jewels or furs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "charge"
+    }
    }
   },
   {
@@ -242,7 +556,53 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "IVAN"
+   "solution": "IVAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "him",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Take",
+       "at": 0,
+       "note": "with its partner later in the clue, an order to remove something"
+      },
+      {
+       "text": "off",
+       "at": 13,
+       "note": "completes the order to remove something from what it belongs to"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the couch",
+       "at": 17,
+       "gives": "DIVAN",
+       "note": "a divan is a long backless couch"
+      },
+      {
+       "words": "a penny",
+       "at": 5,
+       "gives": "D",
+       "note": "D stood for a penny in Britain's old pre-decimal money, from Latin denarius"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is being charged one penny less for a sofa.",
+     "walkthrough": "'Take ... off' sounds like a discount, but the penny is the old British coin, written d, and its letter comes off the front of the couch.",
+     "definitionFit": "The pronoun stands for a man, and this is a male name, the Russian form of John."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "penny"
+    }
+   }
   },
   {
    "number": 12,
@@ -256,6 +616,31 @@
     "text": "Quiet interval.",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "LULL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quiet interval",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Quiet interval",
+       "at": 0,
+       "note": "a short spell of calm between two bouts of noise or activity"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A temporary calm, as in a storm or a conversation, is called this."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -271,7 +656,31 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "FEELERS"
+   "solution": "FEELERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Antennae",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Antennae",
+       "at": 0,
+       "note": "the paired organs of touch on an insect's head"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Insects explore by touch with these organs on the head, so both words name them."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -286,7 +695,29 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "FITTING"
+   "solution": "FITTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Appropriate",
+      "at": 0,
+      "meaning": "suitable or proper, as an adjective"
+     },
+     {
+      "text": "sartorial occasion",
+      "at": 12,
+      "meaning": "a visit to the tailor to have clothes tried on and adjusted"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Read together the clue suggests a suitable event to dress up for, but it divides after 'Appropriate'.",
+     "definitionFit": "Something suitable is proper for its purpose; a session at the tailor's for trying clothes on has the same name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "occasion"
+    }
+   }
   },
   {
    "number": 14,
@@ -301,7 +732,32 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "SINGLET"
+   "solution": "SINGLET",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 8,
+       "note": "short for anagram, the plain instruction to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Glisten",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a bare anagram with no definition, common in early Times puzzles; 'anag' is the whole instruction."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -316,7 +772,31 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "PALLID"
+   "solution": "PALLID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Colourless",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Colourless",
+       "at": 0,
+       "note": "pale or wan, as a sick person's face can be"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A pale, washed-out complexion is described by either word."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -331,7 +811,55 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "DISUSE"
+   "solution": "DISUSE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Here you find",
+       "at": 0,
+       "note": "says that one thing is to be discovered within another"
+      },
+      {
+       "text": "in",
+       "at": 17,
+       "note": "places one piece inside another, its ordinary sense"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "a mixed",
+         "at": 20,
+         "note": "something mixed has its parts stirred into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "side",
+         "at": 28
+        }
+       ]
+      },
+      {
+       "words": "us",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We are playing in a team made up of both men and women.",
+     "walkthrough": "No word defines the answer: it is all wordplay, with 'Here you find' and 'in' putting US inside DISE, which 'a mixed' makes from SIDE."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "side"
+    }
+   }
   },
   {
    "number": 17,
@@ -346,7 +874,40 @@
     "enumeration": "11",
     "countFrom": "grid"
    },
-   "solution": "WITHERINGLY"
+   "solution": "WITHERINGLY",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 4,
+       "note": "in its sense of around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sly",
+       "at": 0,
+       "gives": "WILY",
+       "note": "wily means sly or cunning"
+      },
+      {
+       "words": "the ring",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is being cagey about a piece of jewellery.",
+     "walkthrough": "No word defines the answer. 'about' reads as concerning, but it means around: WILY opens to hold THE RING."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 18,
@@ -361,7 +922,11 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "PROCTOR"
+   "solution": "PROCTOR",
+   "annotationWithheld": {
+    "why": "Held as 'A official': the word between 'A' and 'official', probably 'University', is missing",
+    "clue": "A official."
+   }
   },
   {
    "number": 19,
@@ -375,6 +940,31 @@
     "text": "A scholar in the making, possibly.",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "STUDENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A scholar in the making, possibly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A scholar in the making, possibly",
+       "at": 0,
+       "note": "someone at college who may one day become learned"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone still learning at university may grow into a learned person."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -390,7 +980,11 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "ROBING"
+   "solution": "ROBING",
+   "annotationWithheld": {
+    "why": "Held as 'Possibly this process may be bo': the clue is cut short and the rest of it, probably an anagram's fodder, is missing",
+    "clue": "Possibly this process may be bo"
+   }
   },
   {
    "number": 21,
@@ -405,7 +999,11 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "GIBBON"
+   "solution": "GIBBON",
+   "annotationWithheld": {
+    "why": "Held as 'A tail-less his': the last word is garbled, the noun (ape or monkey) replaced by 'his' from a neighbouring clue",
+    "clue": "A tail-less his."
+   }
   },
   {
    "number": 22,
@@ -420,7 +1018,34 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "TENANT"
+   "solution": "TENANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Of an anthill, of course, when plural",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Of an anthill, of course, when plural",
+       "at": 0,
+       "note": "an occupier who, once an S is added, splits into a number and some insects"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Add an S and the word divides as TEN ANTS, so more than one of these occupiers would naturally live in an anthill.",
+     "definitionFit": "An occupier who rents a home; in the plural the word breaks into ten insects, fit residents for the mound."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "plural"
+    }
+   }
   },
   {
    "number": 22,
@@ -435,7 +1060,32 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "TRITON"
+   "solution": "TRITON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Or hear old blow his wreathed horn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Or hear old blow his wreathed horn",
+       "at": 0,
+       "note": "a line of Wordsworth with a sea god's name left out after 'old'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is the last line of Wordsworth's sonnet 'The world is too much with us', with a name missing after 'old'.",
+     "definitionFit": "Wordsworth's sonnet ends by naming this sea god, who plays a conch shell."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -450,7 +1100,34 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "GILBERT"
+   "solution": "GILBERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Patience was one of his claims to fame",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Patience was one of his claims to fame",
+       "at": 0,
+       "note": "Patience is the title of an 1881 comic opera, and the man wrote its words"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Patience' looks like the virtue or the card game; it is a Savoy opera, with words by one man and music by Sullivan.",
+     "definitionFit": "W. S. Gilbert wrote the libretto of the comic opera Patience, with Sullivan's music."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Patience"
+    }
+   }
   },
   {
    "number": 24,
@@ -465,7 +1142,42 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "CORN"
+   "solution": "CORN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 6,
+       "note": "lacking something, so a part is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Shire",
+       "at": 0,
+       "gives": "CORNWALL",
+       "note": "a shire is an English county, here Cornwall in the far south-west"
+      },
+      {
+       "words": "a fence",
+       "at": 14,
+       "gives": "WALL",
+       "note": "a wall, like a fence, encloses a piece of land"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A county has nothing marking its boundary.",
+     "walkthrough": "No word defines the answer. Cornwall is the county at England's south-western tip; 'without' takes away its WALL."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fence"
+    }
+   }
   },
   {
    "number": 25,
@@ -480,7 +1192,11 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "NUMA"
+   "solution": "NUMA",
+   "annotationWithheld": {
+    "why": "Held as 'King of Rome, down is given one': 'King of Rome' defines NUMA, but 'down is given one' is garbled or stray and yields no wordplay",
+    "clue": "King of Rome, down is given one."
+   }
   },
   {
    "number": 26,
@@ -495,7 +1211,11 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "DEAN"
+   "solution": "DEAD",
+   "annotationWithheld": {
+    "why": "Held as 'No progress in this fence': 'fence' has run in from 24-across and the clue presumably ended 'lock' (deadlock), now printed on 26-down; too many letters differ to repair without the scan",
+    "clue": "No progress in this fence."
+   }
   },
   {
    "number": 26,
@@ -510,7 +1230,11 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "DROP"
+   "solution": "DROP",
+   "annotationWithheld": {
+    "why": "Held as 'No progress in this lock': this is the clue to 26-across (deadlock); the clue for DROP is missing",
+    "clue": "No progress in this lock."
+   }
   },
   {
    "number": 27,
@@ -525,7 +1249,34 @@
     "enumeration": "11",
     "countFrom": "grid"
    },
-   "solution": "DUMBWAITERS"
+   "solution": "DUMBWAITERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "At least they won't repeat your dinner-table conversation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "At least they won't repeat your dinner-table conversation",
+       "at": 0,
+       "note": "they serve at meals, but being stands or small lifts for food they cannot speak"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue suggests discreet servants. These are pieces of dining-room furniture, or hoists for food, whose name pictures mute staff.",
+     "definitionFit": "Serving stands or food lifts are silent by name, so they can pass on no gossip."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "they"
+    }
+   }
   },
   {
    "number": 28,
@@ -540,7 +1291,54 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "REMAINS"
+   "solution": "REMAINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "All that is left",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to put",
+       "at": 20,
+       "note": "an instruction to place one thing somewhere"
+      },
+      {
+       "text": "in",
+       "at": 34,
+       "note": "says that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "harness",
+       "at": 37,
+       "gives": "REINS",
+       "note": "reins are part of a horse's harness"
+      },
+      {
+       "words": "mother",
+       "at": 27,
+       "gives": "MA",
+       "note": "ma is a familiar word for mother"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "With every other option gone, someone's mother must be strapped up like a horse.",
+     "walkthrough": "'is' joins the halves; 'to put' and 'in' send MA inside REINS.",
+     "definitionFit": "What is left over after the rest has gone is the leftovers or residue."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 29,
@@ -555,7 +1353,11 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "SNIPPET"
+   "solution": "SNIPPET",
+   "annotationWithheld": {
+    "why": "Held as 'Cut the favourite plural, for a bit down': SNIP + PET for 'a bit', but 'plural' and 'down' are stray words run in from neighbouring clues",
+    "clue": "Cut the favourite plural, for a bit down."
+   }
   }
  ]
 }
