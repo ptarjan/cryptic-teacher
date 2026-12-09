@@ -84,7 +84,8 @@ ROOM = os.environ.get("HOUSEHOLD_ROOM", "cryptic-crosswords")
 # Priced by the session's own model id, so runs with no .effort ("fable/?") cost the same.
 PRICES = {provenance.ANNOTATOR_MODEL: (4, 20, 0.20, 5, 8),
           "claude-fable-5-2": (8, 40, 0.20, 10, 16)}
-MIN_SESSIONS = 30          # per window, before a trend or a finding may wake anyone
+RECENT_HOURS = 12          # the fix target is ranked on this many latest hours when they hold MIN_SESSIONS
+MIN_SESSIONS = 30       # per window, before a trend or a finding may wake anyone
 FIX_FLOOR = 0.03           # a finding must touch this share of sessions to be a fix target
 COOLDOWN_DAYS = 7          # a woken finding is skipped this long unless it has grown
 KEEP_ATTEMPTS = 60
@@ -947,6 +948,19 @@ def findings(rows):
     return out
 
 
+def recent_findings(rows, now):
+    """The findings the fix target is chosen from: each cause's rate in the sessions of the last
+    RECENT_HOURS when they number MIN_SESSIONS, else in all of `rows`. A cause fixed hours ago
+    is at 0 there, so a window's old failures never keep it the target. The detail says which."""
+    recent = [r for r in rows if r["start"] >= now - datetime.timedelta(hours=RECENT_HOURS)]
+    if len(recent) < MIN_SESSIONS:
+        return findings(rows)
+    out = findings(recent)
+    for f in out:
+        f["detail"] = f"in the last {RECENT_HOURS}h ({len(recent)} sessions): {f['detail']}"
+    return out
+
+
 def trend_items(cur, prev):
     """A median that regressed against the previous window, as a finding."""
     out = []
@@ -1247,7 +1261,7 @@ def _main(argv=None):
     STATE_DIR.mkdir(exist_ok=True)
     state_path = STATE_DIR / "state.json"
     state = json.loads(state_path.read_text()) if state_path.exists() else {}
-    target = pick(ranked, trends, state, now, ledger_muted()) if cur["n"] >= MIN_SESSIONS else None
+    target = pick(recent_findings(cur_rows, now), trends, state, now, ledger_muted()) if cur["n"] >= MIN_SESSIONS else None
     extra = refusal_section(target[0], args.hours, now) if target else ""
     if args.dry_run:
         print("\n--- would wake ---\n" + wake_text(*target, cur, extra) if target

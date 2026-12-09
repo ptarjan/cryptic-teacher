@@ -203,6 +203,16 @@ check([i["key"] for i in a.trend_items(cur, prev)], ["trend:cost_per_clue"],
 check(a.trend_items(dict(cur, cost_per_clue=0.10), prev), [],
       "a dearer session median alone is not (a bag's redo puzzles have few clues)")
 check(a.trend_items(dict(cur, n=5), prev), [], "not on too few sessions")
+def at(hours_ago, *names):
+    return dict(mrow(*names), start=now - a.datetime.timedelta(hours=hours_ago))
+old = [at(20, "check_thin") for _ in range(40)]
+new = [at(2, "other_rule") for _ in range(40)]
+got = a.recent_findings(old + new, now)
+check([(x["key"], x["share"]) for x in got], [("rule:other_rule", 1.0)],
+      "a cause fixed hours ago (no hits in the latest sessions) is not ranked, whatever the window holds")
+check("last 12h" in got[0]["detail"], True, "the message says it is the recent rate")
+check([x["key"] for x in a.recent_findings(old + new[:5], now)], ["rule:check_thin", "rule:other_rule"],
+      "too few recent sessions: the whole window ranks")
 import turn_cost
 check([turn_cost.is_annotate_session(x) for x in (
     "Annotate the crossword nation-1 in this repo",
