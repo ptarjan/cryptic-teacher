@@ -67,6 +67,10 @@ check("a line-end half laid in beside its whole word", False, fa.fuller_reading(
     "Stray cat I recollect wandering", "Stray cat I recollect wan wandering", {}))
 check("a hyphened line-end half laid in beside its whole word", False, fa.fuller_reading(
     "Round sum a prophet returns", "Round sum a pro- prophet returns", {}))
+check("words after a clue already ended by an anagram note", False, fa.fuller_reading(
+    "Send spies (anag.).", "Send spies (anag.). appearance.", {}))
+check("a held end mark the reread moves to a longer clue's end", True, fa.fuller_reading(
+    "Involved in dancing? Not!", "Involved in dancing? Not I!", {}))
 check("a stray figure", False, fa.fuller_reading("Take shelter here.", "Take shelter here. 2", {}))
 check("a notice row is the notice alone, for columns() to drop", [fa.NOTICE], [l[4] for l in fa.merge_rows(
     [(10, 30, 0, 100, "The nine hundred and tenth"), (12, 32, 120, 300, fa.NOTICE)])])
