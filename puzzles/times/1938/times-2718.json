@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-06",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "PALINDROME",
    "1-down": "PADS",
@@ -54,8 +54,18 @@
   "hand": {
    "18-down": "2026-12-07",
    "26-across": "2026-12-07"
+  },
+  "looked": {
+   "6-across": {
+    "answer": "OHMS",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -69,7 +79,11 @@
     "text": "\"Madam, you are one,\"—\"the comedian to the same to you, move on\"",
     "enumeration": "10"
    },
-   "solution": "PALINDROME"
+   "solution": "PALINDROME",
+   "annotationWithheld": {
+    "why": "Clue held as '\"Madam, you are one,\"—\"the comedian to the same to you, move on\"': words of 20-across ('the comedian to', 'move on') have run into it and its own ending is lost",
+    "clue": "\"Madam, you are one,\"—\"the comedian to the same to you, move on\""
+   }
   },
   {
    "number": 1,
@@ -83,7 +97,35 @@
     "text": "Taken on tow in Cornwall",
     "enumeration": "4"
    },
-   "solution": "PADS"
+   "solution": "PADS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Taken on tow in Cornwall",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Taken on tow in Cornwall",
+       "at": 0,
+       "note": "treat 'tow' as three letters: what goes on the front of it to make a Cornish fishing port?"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boat is being pulled along off the Cornish coast.",
+     "walkthrough": "Nothing is being pulled: the answer is taken on to the letters TOW to complete Padstow, a harbour town in Cornwall, the south-western tip of England.",
+     "definitionFit": "Placed on the letters TOW, it completes Padstow, a Cornish port."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tow"
+    }
+   }
   },
   {
    "number": 2,
@@ -97,7 +139,34 @@
     "text": "Resting place of a noble German?",
     "enumeration": "9"
    },
-   "solution": "LANDGRAVE"
+   "solution": "LANDGRAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Resting place of a noble German?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Resting place of a noble German?",
+       "at": 0,
+       "note": "a German count's title ends in an English word for where the dead lie"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A German nobleman's title splits into two English words, the second of which is a burial place.",
+     "definitionFit": "It is the title of a German count with territorial powers, and its second half is an English tomb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Resting"
+    }
+   }
   },
   {
    "number": 3,
@@ -111,7 +180,32 @@
     "text": "Observe",
     "enumeration": "6"
    },
-   "solution": "NOTICE"
+   "solution": "NOTICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Observe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Observe",
+       "at": 0,
+       "note": "a straight definition: to see something and become aware of it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a plain definition with no wordplay, as many early Times clues were.",
+     "definitionFit": "To become aware of something by seeing it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -125,7 +219,11 @@
     "text": "A set purpose, as to get rich now",
     "enumeration": "9"
    },
-   "solution": "RECEPTION"
+   "solution": "RECEPTION",
+   "annotationWithheld": {
+    "why": "Clue held as 'A set purpose, as to get rich now': 'to get rich now' has run in from 9-down and the clue's own ending is lost",
+    "clue": "A set purpose, as to get rich now"
+   }
   },
   {
    "number": 5,
@@ -139,7 +237,11 @@
     "text": "Chaucer's second am",
     "enumeration": "5"
    },
-   "solution": "MARCH"
+   "solution": "MARCH",
+   "annotationWithheld": {
+    "why": "Clue held as 'Chaucer's second am': 'am' looks run in from 14-down and the word after 'second' is lost",
+    "clue": "Chaucer's second am"
+   }
   },
   {
    "number": 6,
@@ -152,6 +254,30 @@
    "clue": {
     "text": "Units in Government employment?",
     "enumeration": "4"
+   },
+   "solution": "OHMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Units",
+      "at": 0,
+      "meaning": "the units in which electrical resistance is measured"
+     },
+     {
+      "text": "in Government employment?",
+      "at": 6,
+      "meaning": "the initials for 'On His Majesty's Service', stamped on British official mail"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half reads as the four initials printed on British government envelopes, On His (or Her) Majesty's Service.",
+     "definitionFit": "Electrical resistance is measured in these, and the same letters abbreviate On His Majesty's Service, the mark of official government work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Units"
+    }
    }
   },
   {
@@ -166,7 +292,11 @@
     "text": "Eva and he are in cornwall the cast",
     "enumeration": "5"
    },
-   "solution": "HEAVE"
+   "solution": "HEAVE",
+   "annotationWithheld": {
+    "why": "Clue held as 'Eva and he are in cornwall the cast': an anagram of EVA and HE, but the stray word 'cornwall' has run in from 1-down",
+    "clue": "Eva and he are in cornwall the cast"
+   }
   },
   {
    "number": 8,
@@ -180,7 +310,34 @@
     "text": "Progressive member of the nursing profession",
     "enumeration": "10"
    },
-   "solution": "STEPSISTER"
+   "solution": "STEPSISTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Progressive member of the nursing profession",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Progressive member of the nursing profession",
+       "at": 0,
+       "note": "progress is made on foot, one pace at a time, and a senior nurse has a family title"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "To progress is to take a pace forward, and a senior British hospital nurse is called Sister; together they name a relation by remarriage.",
+     "definitionFit": "A nurse who moves forward: a step for progress, then Sister, the title of a senior British nurse."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Progressive"
+    }
+   }
   },
   {
    "number": 9,
@@ -194,7 +351,41 @@
     "text": "Where it is possible to get rich now",
     "enumeration": "7"
    },
-   "solution": "NORWICH"
+   "solution": "NORWICH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where",
+      "at": 0,
+      "note": "the question word stands for a place"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "it is possible to get",
+       "at": 6,
+       "note": "these words say that something else can be made from the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rich now",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somewhere there are quick fortunes to be made.",
+     "walkthrough": "'Where' is all the definition you get: the place is a cathedral city in Norfolk, in eastern England. 'it is possible to get' rearranges RICH NOW.",
+     "definitionFit": "The question word asks for a location, and this one is a city in the east of England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rich"
+    }
+   }
   },
   {
    "number": 10,
@@ -208,7 +399,40 @@
     "text": "Don't a change make a star?",
     "enumeration": "5"
    },
-   "solution": "DONAT"
+   "solution": "DONAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a star",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "change",
+       "at": 8,
+       "note": "to change something is to alter it, so letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Don't a",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether switching things around would create a celebrity.",
+     "walkthrough": "The star is a film actor of the 1930s, Robert Donat, who was at his peak when this puzzle appeared. 'change' rearranges DONT A.",
+     "definitionFit": "Robert Donat was a leading British film actor of the 1930s, famous for The 39 Steps."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "star"
+    }
+   }
   },
   {
    "number": 11,
@@ -222,7 +446,32 @@
     "text": "Near a cord (anag.)",
     "enumeration": "9"
    },
-   "solution": "CARRONADE"
+   "solution": "CARRONADE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "short for anagram, the plain instruction to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Near a cord",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue gives no definition: the answer is a short, large-bore naval cannon, named after the Carron ironworks in Scotland."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -236,7 +485,34 @@
     "text": "Prize at a poultry show?",
     "enumeration": "6"
    },
-   "solution": "EGGCUP"
+   "solution": "EGGCUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prize at a poultry show?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Prize at a poultry show?",
+       "at": 0,
+       "note": "a winner's prize is often a trophy; here think of one that suits what hens produce"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A trophy is a cup, and a hen's speciality is laying, so the breakfast-table holder would make a suitable award.",
+     "definitionFit": "A trophy for hens would be a cup for eggs, which is what the breakfast item sounds like."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Prize"
+    }
+   }
   },
   {
    "number": 13,
@@ -250,7 +526,11 @@
     "text": "Not bird-fanciers",
     "enumeration": "7"
    },
-   "solution": "HAWKERS"
+   "solution": "HAWKERS",
+   "annotationWithheld": {
+    "why": "Clue held as 'Not bird-fanciers', apparently cut short (perhaps 'Not necessarily bird-fanciers'): as held nothing in it means HAWKERS",
+    "clue": "Not bird-fanciers"
+   }
   },
   {
    "number": 14,
@@ -264,7 +544,11 @@
     "text": "It indicates that I second am not in \"Who's Who\"",
     "enumeration": "10"
    },
-   "solution": "APOSTROPHE"
+   "solution": "APOSTROPHE",
+   "annotationWithheld": {
+    "why": "Clue held as 'It indicates that I second am not in \"Who's Who\"': the stray word 'second' has run in from 5-down",
+    "clue": "It indicates that I second am not in \"Who's Who\""
+   }
   },
   {
    "number": 15,
@@ -278,7 +562,11 @@
     "text": "A sound rind",
     "enumeration": "4"
    },
-   "solution": "PEAL"
+   "solution": "PEAL",
+   "annotationWithheld": {
+    "why": "Clue held as 'A sound rind': 'sound' is needed both as the definition of PEAL and as the homophone indicator for PEEL (rind)",
+    "clue": "A sound rind"
+   }
   },
   {
    "number": 16,
@@ -292,7 +580,34 @@
     "text": "What strikers use to settle their disputes?",
     "enumeration": "10"
    },
-   "solution": "FISTICUFFS"
+   "solution": "FISTICUFFS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What strikers use to settle their disputes?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What strikers use to settle their disputes?",
+       "at": 0,
+       "note": "not workers on strike: these strikers hit people, so think of a brawl"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'strikers' and 'disputes' suggest trade unions, but these strikers land blows.",
+     "definitionFit": "People who strike one another with their fists are settling a quarrel by fighting."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "strikers"
+    }
+   }
   },
   {
    "number": 17,
@@ -306,7 +621,41 @@
     "text": "Where to find rash Scots, perhaps",
     "enumeration": "9"
    },
-   "solution": "TROSSACHS"
+   "solution": "TROSSACHS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where to find",
+      "at": 0,
+      "note": "the phrase stands for a place"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 26,
+       "note": "perhaps suggests one possibility among others, so the letters may fall another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rash Scots",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks where reckless Scottish people might be found.",
+     "walkthrough": "'Where to find' just asks for a place, a wooded Highland beauty spot in Scotland where Scots may indeed be met. 'perhaps' rearranges RASH SCOTS.",
+     "definitionFit": "It names a location, the scenic glens of central Scotland where Scots might be met."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rash"
+    }
+   }
   },
   {
    "number": 18,
@@ -326,7 +675,34 @@
      }
     ]
    },
-   "solution": "FREEFIGHT"
+   "solution": "FREEFIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The box office receipts are evidently nil here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The box office receipts are evidently nil here",
+       "at": 0,
+       "note": "nothing is taken at the door, so the spectators pay nothing to watch a contest, perhaps of boxers"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "No takings means nobody paid to see the bout; the phrase for that really means a brawl anyone may join. 'box' slyly suggests the sport.",
+     "definitionFit": "A bout costing nothing to watch would bring in no money; the phrase normally means a general brawl."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "box"
+    }
+   }
   },
   {
    "number": 19,
@@ -340,7 +716,32 @@
     "text": "Coax",
     "enumeration": "7"
    },
-   "solution": "WHEEDLE"
+   "solution": "WHEEDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coax",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Coax",
+       "at": 0,
+       "note": "a straight definition: to win someone over with flattery"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a plain definition with no wordplay, as many early Times clues were.",
+     "definitionFit": "Both mean persuading someone by flattery and soft words."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -354,7 +755,49 @@
     "text": "The engineer urges the comedian to move on",
     "enumeration": "10"
    },
-   "solution": "STEPHENSON"
+   "solution": "STEPHENSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The engineer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "urges",
+       "at": 13,
+       "note": "urging someone means giving an order, so the command comes before the person told to do it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to move on",
+       "at": 32,
+       "gives": "STEP",
+       "note": "to move on is to step"
+      },
+      {
+       "words": "the comedian",
+       "at": 19,
+       "gives": "HENSON",
+       "note": "Leslie Henson was a popular English comedian of the 1920s and 1930s"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A technician on the job tells a comic to get going.",
+     "walkthrough": "The engineer is the one giving the order: 'urges' makes it a command addressed to a comic well known in 1938.",
+     "definitionFit": "George Stephenson, builder of early steam railways, is among the most famous British engineers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "urges"
+    }
+   }
   },
   {
    "number": 21,
@@ -368,7 +811,11 @@
     "text": "French version of units the \"Lady of the ment\" employment?",
     "enumeration": "4"
    },
-   "solution": "MEDE"
+   "solution": "MEDE",
+   "annotationWithheld": {
+    "why": "Clue held as 'French version of units the \"Lady of the ment\" employment?': words of 6-across ('units', '-ment employment') have run into it and its own words are lost",
+    "clue": "French version of units the \"Lady of the ment\" employment?"
+   }
   },
   {
    "number": 22,
@@ -382,7 +829,11 @@
     "text": "Scottish municipal Scots, perhaps",
     "enumeration": "6"
    },
-   "solution": "BAILIE"
+   "solution": "BAILIE",
+   "annotationWithheld": {
+    "why": "Clue held as 'Scottish municipal Scots, perhaps': 'Scots, perhaps' has run in from 17-down and the clue's own ending (perhaps 'officer') is lost",
+    "clue": "Scottish municipal Scots, perhaps"
+   }
   },
   {
    "number": 23,
@@ -402,7 +853,34 @@
      }
     ]
    },
-   "solution": "REDLEAD"
+   "solution": "REDLEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "and white and blue followed?",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "and white and blue followed?",
+       "at": 2,
+       "note": "complete the patriotic trio of colours: if these two came behind, ask what the missing one did"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The opening word is left blank. White and blue followed, so the missing colour must have been in front; run together, that names a pigment.",
+     "definitionFit": "If white and blue followed, red took the lead; the two words also name an orange-red paint pigment."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "followed"
+    }
+   }
   },
   {
    "number": 24,
@@ -416,7 +894,42 @@
     "text": "Game to put up an old violin",
     "enumeration": "5"
    },
-   "solution": "DARTS"
+   "solution": "DARTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "to put up",
+       "at": 5,
+       "note": "in a down entry, putting something up makes it run from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an old violin",
+       "at": 15,
+       "gives": "STRAD",
+       "note": "a Strad is a violin made by Antonio Stradivari around 1700"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone stakes an antique fiddle in a game.",
+     "walkthrough": "'to put up' sounds like staking the violin as a bet, but in a down clue it turns STRAD upwards.",
+     "definitionFit": "It is the pub pastime of throwing small pointed missiles at a board."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 25,
@@ -430,7 +943,33 @@
     "text": "Red in Worcestershire",
     "enumeration": "5"
    },
-   "solution": "DITCH"
+   "solution": "DITCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Red in Worcestershire",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Red in Worcestershire",
+       "at": 0,
+       "note": "treat 'Red' as three letters: what must follow them to make a Worcestershire town?"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The answer follows RED to complete Redditch, a needle-making town in Worcestershire, a county in the English Midlands.",
+     "definitionFit": "Added to the letters RED, it completes Redditch, a Worcestershire town."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Red"
+    }
+   }
   },
   {
    "number": 26,
@@ -444,7 +983,29 @@
     "text": "County employees",
     "enumeration": "6"
    },
-   "solution": "STAFFS"
+   "solution": "STAFFS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "County",
+      "at": 0,
+      "meaning": "the usual short form of an English Midlands county's name"
+     },
+     {
+      "text": "employees",
+      "at": 7,
+      "meaning": "the workers at more than one firm"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Staffordshire, a county in the English Midlands, is commonly shortened this way in addresses.",
+     "definitionFit": "Staffordshire is abbreviated like this, and bodies of employees at several workplaces go by the same plural."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "County"
+    }
+   }
   },
   {
    "number": 27,
@@ -458,7 +1019,35 @@
     "text": "Found in the most unlikely places",
     "enumeration": "4"
    },
-   "solution": "STUN"
+   "solution": "STUN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Found in",
+       "at": 0,
+       "note": "something found in other words is sitting inside their letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the most unlikely places",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something keeps turning up where nobody would think to look.",
+     "walkthrough": "There is no definition: the sentence simply describes where the letters lie, across the join of 'most unlikely'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "places"
+    }
+   }
   },
   {
    "number": 28,
@@ -472,7 +1061,11 @@
     "text": "Pity Clara is not show?",
     "enumeration": "9"
    },
-   "solution": "PARALYTIC"
+   "solution": "PARALYTIC",
+   "annotationWithheld": {
+    "why": "Clue held as 'Pity Clara is not show?': an anagram of PITY CLARA, but 'show?' has run in from 12-across and the clue's own ending is lost",
+    "clue": "Pity Clara is not show?"
+   }
   },
   {
    "number": 29,
@@ -486,7 +1079,40 @@
     "text": "Slightly less cunning",
     "enumeration": "5"
    },
-   "solution": "LIGHT"
+   "solution": "LIGHT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "less",
+       "at": 9,
+       "note": "less means minus, so something is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Slightly",
+       "at": 0
+      },
+      {
+       "words": "cunning",
+       "at": 14,
+       "gives": "SLY",
+       "note": "cunning means sly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is a little bit less crafty than another.",
+     "walkthrough": "There is no definition. 'less' is minus, and the letters of SLY come off both ends: S from the front, LY from the back."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "less"
+    }
+   }
   },
   {
    "number": 30,
@@ -500,7 +1126,34 @@
     "text": "Middy brought to book",
     "enumeration": "4"
    },
-   "solution": "EASY"
+   "solution": "EASY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Middy brought to book",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Middy brought to book",
+       "at": 0,
+       "note": "a middy is a midshipman; he is not punished but put into a novel, one by Captain Marryat"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'brought to book' sounds like being disciplined, but this midshipman is in a book: the hero of Frederick Marryat's naval novel of 1836.",
+     "definitionFit": "Marryat's novel Mr Midshipman Easy put a young naval officer of that surname into a book."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "book"
+    }
+   }
   },
   {
    "number": 31,
@@ -514,7 +1167,59 @@
     "text": "The author has not returned to the city",
     "enumeration": "10"
    },
-   "solution": "CHESTERTON"
+   "solution": "CHESTERTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The author",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 28,
+       "note": "one thing is brought to another, so they are joined side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the city",
+       "at": 31,
+       "gives": "CHESTER",
+       "note": "Chester is a cathedral city in north-west England"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returned",
+         "at": 19,
+         "note": "returned means gone back, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "not",
+         "at": 15,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer is still away from town.",
+     "walkthrough": "'has not returned' reads as one verb, but 'returned' turns NOT into TON, which is added to the cathedral city of Chester.",
+     "definitionFit": "G. K. Chesterton was the English writer who created the Father Brown stories."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "returned"
+    }
+   }
   }
  ]
 }
