@@ -41887,11 +41887,14 @@ def fuller_reading(was, now, others, printed=()):
             return False  # a capitalised word laid in mid-clue is the neighbouring column's line start ("kind Peel of rubber"), as ft_cut_restored holds
         if op == "replace":
             used = []
-            for h in a[i0:i1]:
+            for at, h in enumerate(a[i0:i1], i0):
                 done = stub_of(h, region)
                 # one reread word completing two held words ("a" "wait" read "await") is a joined line, not a stub
                 if done is None or any(w in used for w in done):
                     return False
+                rest = h[len("".join(done[:-1])):]
+                if at and ocr_clues.is_word(rest) and len(done[-1]) == len(rest) + 1 and done[-1].endswith(rest) and a[at - 1][-1:] == done[-1][0]:
+                    return False  # STUB_IS_WORD: a held word the reread lengthens by the last letter of the word before it ("Fancies" "one" "sone") was a word, not a stub
                 used.extend(done)
             region = [w for w in region if w not in used]
         if not own_words(region, names):

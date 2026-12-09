@@ -57,6 +57,12 @@ check("two stray words put before a capitalised first word", False, fa.fuller_re
     "Girl with a Christmas song in the East", "A year Girl with a Christmas song in the East", {}))
 check("a real word put before a capitalised first word", True, fa.fuller_reading(
     "Victor loses his head", "Close to The Bull, Victor loses his head", {}))
+check("a word lengthened by the last letter of the word before it", False, fa.fuller_reading(
+    "Fancies one would have English capital since", "Fancies sone would have English capital since", {}))
+check("a word lengthened by a doubled letter, in the middle of a clue", False, fa.fuller_reading(
+    "French dogs in prickly shrub extremely dangerous", "French dogs sin prickly shrub extremely dangerous", {}))
+check("a word lengthened by a letter other than the one before", True, fa.fuller_reading(
+    "Prisoner ravelled when taken round", "Prisoner travelled when taken round", {}))
 check("a stray figure", False, fa.fuller_reading("Take shelter here.", "Take shelter here. 2", {}))
 check("a notice row is the notice alone, for columns() to drop", [fa.NOTICE], [l[4] for l in fa.merge_rows(
     [(10, 30, 0, 100, "The nine hundred and tenth"), (12, 32, 120, 300, fa.NOTICE)])])
