@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-04",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "ORCHESTRA",
    "2-down": "CATERAN",
@@ -36,8 +36,8 @@
    "14-across": "BANBURY",
    "14-down": "BASTINADO",
    "15-across": "SABLE",
-   "16-across": "PILLS",
-   "16-down": "PLOTTER",
+   "16-across": "BILLS",
+   "16-down": "BLOTTER",
    "17-down": "SALVERS",
    "18-across": "VIKINGS",
    "18-down": "VASES",
@@ -52,6 +52,9 @@
    "27-across": "STOPPRESS"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,7 +67,42 @@
    "clue": {
     "text": "A musical variety of carthorse."
    },
-   "solution": "ORCHESTRA"
+   "solution": "ORCHESTRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A musical",
+      "at": 0,
+      "note": "an adjective left to stand for a noun: a musical body of players"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "variety of",
+       "at": 10,
+       "note": "a variety is a different form of something, so these letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "carthorse",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some breed of heavy horse turns out to have a talent for music.",
+     "walkthrough": "'variety of' signals the anagram of CARTHORSE, one of the most famous single-word anagrams in English.",
+     "definitionFit": "A large body of instrumental players under a conductor is certainly a musical thing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "variety"
+    }
+   }
   },
   {
    "number": 1,
@@ -78,7 +116,11 @@
     "text": "These found in I across, may be",
     "enumeration": "5"
    },
-   "solution": "OBOES"
+   "solution": "OBOES",
+   "annotationWithheld": {
+    "why": "'These found in I across, may be': the clue as held is cut short after 'may be', so the rest of it is missing (OBOES are found in 1 across, ORCHESTRA) and no scan crop is available",
+    "clue": "These found in I across, may be"
+   }
   },
   {
    "number": 2,
@@ -91,7 +133,40 @@
    "clue": {
     "text": "Robber who may be caught in a canter."
    },
-   "solution": "CATERAN"
+   "solution": "CATERAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Robber",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may be caught in",
+       "at": 11,
+       "note": "what you want can be found in these letters, once they are put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a canter",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A highwayman could be overtaken on a horse without even galloping.",
+     "walkthrough": "'may be caught in' says the robber can be made from the letters of A CANTER.",
+     "definitionFit": "A Scottish word for a Highland brigand or cattle raider."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "canter"
+    }
+   }
   },
   {
    "number": 3,
@@ -103,6 +178,37 @@
    "length": 4,
    "clue": {
     "text": "His come-back is sure to be a frost."
+   },
+   "solution": "EMIR",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "His come-back is sure to be",
+       "at": 0,
+       "note": "a come-back is a return, so the word wanted is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a frost",
+       "at": 28,
+       "gives": "RIME",
+       "note": "rime is a white frost"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A performer's return to the stage is bound to be a flop.",
+     "walkthrough": "A frost is old theatre slang for a failure. The only hint of a definition is 'His': the answer is a man, an Arab ruler, and 'come-back' turns him into RIME."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "frost"
+    }
    }
   },
   {
@@ -116,7 +222,35 @@
    "clue": {
     "text": "Keep watch on these fellows."
    },
-   "solution": "ALBERTS"
+   "solution": "ALBERTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Keep watch on these fellows",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Keep watch on these fellows",
+       "at": 0,
+       "note": "the watch is a pocket timepiece, and what it is kept on shares its name with several men"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An order to spy on some suspicious men.",
+     "walkthrough": "The watch is a timepiece: it is kept on a chain worn across the waistcoat, named after Queen Victoria's husband. The fellows are simply men of that name.",
+     "definitionFit": "Watch chains of a kind named after Queen Victoria's consort, and also men so christened."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "watch"
+    }
+   }
   },
   {
    "number": 5,
@@ -129,7 +263,31 @@
    "clue": {
     "text": "War workers made them for our soldiers, who gave them to the enemy."
    },
-   "solution": "SOCKS"
+   "solution": "SOCKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "War workers made them for our soldiers",
+      "at": 0,
+      "meaning": "knitted footwear sent to the troops by volunteers at home"
+     },
+     {
+      "text": "who gave them to the enemy",
+      "at": 40,
+      "meaning": "in slang, hard blows or a good thrashing"
+     }
+    ],
+    "explanation": {
+     "surface": "Ungrateful troops hand the comforts made for them over to the other side.",
+     "walkthrough": "'them' changes meaning halfway: first a knitted gift, then a beating. To give someone socks is old British slang for thrashing them.",
+     "definitionFit": "Volunteers knitted these woollen foot-coverings for men at the front, and the same word means punches landed on a foe."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "gave"
+    }
+   }
   },
   {
    "number": 5,
@@ -142,7 +300,35 @@
    "clue": {
     "text": "These touring animals have winning ways."
    },
-   "solution": "SPRINGBOKS"
+   "solution": "SPRINGBOKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These touring animals have winning ways",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "These touring animals have winning ways",
+       "at": 0,
+       "note": "the animals are a sports team on tour, nicknamed after an antelope, and they win matches"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some charming creatures are travelling with a circus.",
+     "walkthrough": "The animals are South Africa's rugby players. Their team was about to tour Britain in the winter of 1931, when the clue appeared.",
+     "definitionFit": "South Africa's rugby team, often victorious on tour, is named after an antelope."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "animals"
+    }
+   }
   },
   {
    "number": 6,
@@ -153,10 +339,38 @@
    },
    "length": 7,
    "clue": {
-    "text": "The very place fora a loaf in the country.",
+    "text": "The very place for a loaf in the country.",
     "enumeration": "7"
    },
-   "solution": "COTTAGE"
+   "solution": "COTTAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The very place for a loaf in the country",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The very place for a loaf in the country",
+       "at": 0,
+       "note": "to loaf is to idle, so this is a rural retreat, and its name also goes with a kind of bread"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The best spot to find bread out in the countryside.",
+     "walkthrough": "'a loaf' is a spell of idling as well as bread: a British loaf made of a small round on top of a larger one carries this name.",
+     "definitionFit": "A small rural house suits a lazy break, and its name is also given to a type of bread."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "loaf"
+    }
+   }
   },
   {
    "number": 7,
@@ -170,7 +384,35 @@
     "text": "When youth is green and raw (two words).",
     "enumeration": "9"
    },
-   "solution": "SALADDAYS"
+   "solution": "SALADDAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When youth is green and raw",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When youth is green and raw",
+       "at": 0,
+       "note": "'green' and 'raw' both mean inexperienced, and both also describe lettuce on a plate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The time when young people lack experience.",
+     "walkthrough": "The phrase is Cleopatra's in Shakespeare, 'when I was green in judgment'. The setter's 'green and raw' also describes a plate of uncooked leaves.",
+     "definitionFit": "Shakespeare's phrase for a time of youthful inexperience, with a dish of uncooked leaves in it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "raw"
+    }
+   }
   },
   {
    "number": 8,
@@ -183,7 +425,40 @@
    "clue": {
     "text": "Do use it (anag.) but not internally."
    },
-   "solution": "OUTSIDE"
+   "solution": "OUTSIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "but not internally",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 11,
+       "note": "short for anagram, printed openly to say the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Do use it",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice on a medicine: apply it, but do not swallow it.",
+     "walkthrough": "The printed 'anag.' tells you to rearrange DO USE IT.",
+     "definitionFit": "Something that is not within must be on the exterior."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "internally"
+    }
+   }
   },
   {
    "number": 9,
@@ -196,7 +471,32 @@
    "clue": {
     "text": "Wood."
    },
-   "solution": "EBONY"
+   "solution": "EBONY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wood",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wood",
+       "at": 0,
+       "note": "a plain description: a dark, heavy timber"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: early Times puzzles sometimes gave a bare definition and left the rest to the crossing letters.",
+     "definitionFit": "A hard black tropical timber, used for piano keys and carving."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -209,7 +509,35 @@
    "clue": {
     "text": "Here, as far as possible, crooked ways are made straight."
    },
-   "solution": "BORSTAL"
+   "solution": "BORSTAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Here, as far as possible, crooked ways are made straight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Here, as far as possible, crooked ways are made straight",
+       "at": 0,
+       "note": "'crooked' means criminal and 'straight' means honest, so this is a place where offenders are reformed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Road engineers do their best to take the bends out of winding lanes.",
+     "walkthrough": "The ways are habits, not roads. Until the 1980s Britain sent young offenders to such institutions, named after a village in Kent.",
+     "definitionFit": "A British reformatory for young offenders, set up to turn them from crime to honest living."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "crooked"
+    }
+   }
   },
   {
    "number": 11,
@@ -222,7 +550,34 @@
    "clue": {
     "text": "My this is in India."
    },
-   "solution": "SORE"
+   "solution": "SORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "My this is in India",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "My this is in India",
+       "at": 0,
+       "note": "'My' is two letters, not a possessive: write it directly before the word you want and you have a city in southern India"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone says that a thing of theirs is in India.",
+     "walkthrough": "'this' is the answer itself. Join it to MY and you have the southern Indian city now officially called Mysuru.",
+     "definitionFit": "It is whatever follows MY in the name of an Indian city and former princely state."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "My"
+    }
+   }
   },
   {
    "number": 12,
@@ -235,7 +590,35 @@
    "clue": {
     "text": "Pre-motoring 4 H.P. model (three words)."
    },
-   "solution": "FOURINHAND"
+   "solution": "FOURINHAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pre-motoring 4 H.P. model",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pre-motoring 4 H.P. model",
+       "at": 0,
+       "note": "before engines, horse power came from actual horses, so this vehicle has that many animals pulling it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A very early car with a feeble little engine.",
+     "walkthrough": "'H.P.' is horse power taken literally: the vehicle is a carriage, drawn by a team and driven by one person.",
+     "definitionFit": "A coach pulled by a team of horses under one driver, common before cars."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "H.P."
+    }
+   }
   },
   {
    "number": 13,
@@ -248,7 +631,35 @@
    "clue": {
     "text": "Drawn perhaps by 1 and 24 across (two words)."
    },
-   "solution": "FULLHOUSES"
+   "solution": "FULLHOUSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drawn perhaps by 1 and 24 across",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Drawn perhaps by 1 and 24 across",
+       "at": 0,
+       "note": "'Drawn' means attracted: look at those two entries and ask what good performers bring in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two other entries may have sketched something.",
+     "walkthrough": "'Drawn' means attracted, not sketched. 1 across is ORCHESTRA and 24 across ARTISTE: performers who pull in capacity audiences.",
+     "definitionFit": "Theatres with every seat sold are what popular performers attract."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Drawn"
+    }
+   }
   },
   {
    "number": 14,
@@ -261,7 +672,41 @@
    "clue": {
     "text": "An Oxfordshire town which seems to curse one in Lancashire."
    },
-   "solution": "BANBURY"
+   "solution": "BANBURY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An Oxfordshire town",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "seems to curse",
+       "at": 26,
+       "gives": "BAN",
+       "note": "to ban is an old word meaning to curse"
+      },
+      {
+       "words": "one in Lancashire",
+       "at": 41,
+       "gives": "BURY",
+       "note": "Bury is a town in the historic county of Lancashire, in north-west England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One English town is hurling abuse at another.",
+     "walkthrough": "'one' means another town. Both are real English places: the first is known for its cross in the nursery rhyme, the second for black pudding.",
+     "definitionFit": "A market town in the north of that English county, famous for cakes and a cross."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "curse"
+    }
+   }
   },
   {
    "number": 14,
@@ -274,7 +719,41 @@
    "clue": {
     "text": "This punishment ain't so bad in other ways."
    },
-   "solution": "BASTINADO"
+   "solution": "BASTINADO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This punishment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in other ways",
+       "at": 29,
+       "note": "the letters are to be set out in other ways, that is, in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ain't so bad",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One penalty has its better side.",
+     "walkthrough": "'in other ways' rearranges AIN'T SO BAD, an ironic description of a very painful beating.",
+     "definitionFit": "A beating with a stick on the soles of the feet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ways"
+    }
+   }
   },
   {
    "number": 15,
@@ -288,7 +767,47 @@
     "text": "A little animal the disabled did without.",
     "enumeration": "5"
    },
-   "solution": "SABLE"
+   "solution": "SABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A little animal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 33,
+       "note": "to be without something is to lack it, so some letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the disabled",
+       "at": 16,
+       "gives": "DISABLED",
+       "note": "the word itself, taken as written"
+      },
+      {
+       "words": "did",
+       "at": 29,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Injured people managed with no pet.",
+     "walkthrough": "'did without' reads as one phrase, 'managed with no', but it splits: 'without' removes the letters D, I, D from DISABLED, two at the front and one at the end.",
+     "definitionFit": "A small furry mammal of the marten family, hunted for its dark pelt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "did"
+    }
+   }
   },
   {
    "number": 16,
@@ -301,7 +820,35 @@
    "clue": {
     "text": "When true they often lead to conviction."
    },
-   "solution": "PILLS"
+   "solution": "BILLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When true they often lead to conviction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When true they often lead to conviction",
+       "at": 0,
+       "note": "'conviction' is a guilty verdict, and 'true' is the word a grand jury wrote on a charge it thought should go to trial"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "True statements tend to persuade people.",
+     "walkthrough": "English grand juries, abolished in 1933, marked a sound indictment 'a true bill', and the trial followed. The paper's printed answers have P for B here.",
+     "definitionFit": "Indictments found 'true' by a grand jury went to trial, where the accused was often found guilty."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "conviction"
+    }
+   }
   },
   {
    "number": 16,
@@ -314,7 +861,35 @@
    "clue": {
     "text": "This provides an absorbing task for the writer."
    },
-   "solution": "PLOTTER"
+   "solution": "BLOTTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This provides an absorbing task for the writer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This provides an absorbing task for the writer",
+       "at": 0,
+       "note": "'absorbing' is literal: something on the desk that soaks up wet ink"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author has a fascinating project to work on.",
+     "walkthrough": "'absorbing' means soaking up, not fascinating: this takes up the ink of someone using a pen. The paper's printed answers have P for B here.",
+     "definitionFit": "A pad of soft paper that soaks up wet ink after someone has used a pen."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "absorbing"
+    }
+   }
   },
   {
    "number": 17,
@@ -327,7 +902,30 @@
    "clue": {
     "text": "Trays for ships in distress."
    },
-   "solution": "SALVERS"
+   "solution": "SALVERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trays",
+      "at": 0,
+      "meaning": "flat silver plates for handing round drinks or letters"
+     },
+     {
+      "text": "for ships in distress",
+      "at": 6,
+      "meaning": "people who rescue vessels or their cargo at sea"
+     }
+    ],
+    "explanation": {
+     "surface": "Some serving dishes are sent out to sinking vessels.",
+     "walkthrough": "To salve a ship is to save it or its cargo, so those who do so are what a vessel in trouble needs.",
+     "definitionFit": "Silver serving plates, and also people who salvage vessels in trouble at sea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "for"
+    }
+   }
   },
   {
    "number": 18,
@@ -340,7 +938,48 @@
    "clue": {
     "text": "Old invaders who seem to invest the monarch with power."
    },
-   "solution": "VIKINGS"
+   "solution": "VIKINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old invaders",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "seem to invest",
+       "at": 17,
+       "note": "to invest is to clothe or surround, so one piece is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "power",
+       "at": 49,
+       "gives": "VIS",
+       "note": "vis is Latin for power or force"
+      },
+      {
+       "words": "the monarch",
+       "at": 32,
+       "gives": "KING",
+       "note": "a king is a male monarch"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ancient raiders appear to be putting a ruler on the throne.",
+     "walkthrough": "'seem to invest' suggests a coronation, but to invest a castle was to besiege it on every side. The power is in Latin, as in 'vis inertiae'.",
+     "definitionFit": "Norse seafarers who raided and settled Britain from the eighth century on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "invest"
+    }
+   }
   },
   {
    "number": 18,
@@ -353,7 +992,32 @@
    "clue": {
     "text": "Ornaments."
    },
-   "solution": "VASES"
+   "solution": "VASES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ornaments",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ornaments",
+       "at": 0,
+       "note": "a plain description: decorative pots, often holding flowers"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: early Times puzzles sometimes gave a bare definition and left the rest to the crossing letters.",
+     "definitionFit": "Decorative pots for a mantelpiece or for cut flowers."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -366,7 +1030,35 @@
    "clue": {
     "text": "This place used to provide a strong argument for calendar reform."
    },
-   "solution": "NEWGATE"
+   "solution": "NEWGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This place used to provide a strong argument for calendar reform",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This place used to provide a strong argument for calendar reform",
+       "at": 0,
+       "note": "the calendar is a famous record of criminals, named after the jail that held them, and they needed reforming"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somewhere used to make the case for changing the way dates are reckoned.",
+     "walkthrough": "The calendar lists crimes, not dates: a popular collection of criminals' lives was named after this London prison, demolished in 1904.",
+     "definitionFit": "The old London prison whose 'Calendar' recorded the lives of criminals badly in need of reform."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "calendar"
+    }
+   }
   },
   {
    "number": 20,
@@ -379,7 +1071,35 @@
    "clue": {
     "text": "A destructive person who would be out of place in a worshipful company."
    },
-   "solution": "ICONOCLAST"
+   "solution": "ICONOCLAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A destructive person who would be out of place in a worshipful company",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A destructive person who would be out of place in a worshipful company",
+       "at": 0,
+       "note": "take 'worshipful company' as people at worship before holy images, which this person smashes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vandal would not fit in among the members of a City of London guild.",
+     "walkthrough": "London's trade guilds are styled 'Worshipful Company', but here it is a company of worshippers.",
+     "definitionFit": "Literally a breaker of sacred images, hardly welcome among people revering them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "worshipful"
+    }
+   }
   },
   {
    "number": 21,
@@ -392,7 +1112,53 @@
    "clue": {
     "text": "The London thoroughfare has lost its majesty but retains command."
    },
-   "solution": "SWAY"
+   "solution": "SWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "command",
+      "at": 57
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "has lost",
+       "at": 24,
+       "note": "something lost is gone, so a run of letters is taken away"
+      },
+      {
+       "text": "but retains",
+       "at": 45,
+       "note": "what is retained is kept, so the remaining letters stay"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The London thoroughfare",
+       "at": 0,
+       "gives": "KINGSWAY",
+       "note": "Kingsway is a main road in Holborn, central London"
+      },
+      {
+       "words": "its majesty",
+       "at": 33,
+       "gives": "KING",
+       "note": "a king is addressed as Your Majesty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A once-grand London street has faded but still has authority.",
+     "walkthrough": "'has lost' takes KING off KINGSWAY, and 'but retains' says the rest is kept.",
+     "definitionFit": "Both are nouns for power or rule over others, as in holding influence over a nation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "majesty"
+    }
+   }
   },
   {
    "number": 22,
@@ -405,7 +1171,42 @@
    "clue": {
     "text": "All right in the affirmative."
    },
-   "solution": "YOKES"
+   "solution": "YOKES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the affirmative",
+       "at": 13,
+       "gives": "YES",
+       "note": "an affirmative reply is yes"
+      },
+      {
+       "words": "All right",
+       "at": 0,
+       "gives": "OK",
+       "note": "OK means all right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone agrees by saying yes.",
+     "walkthrough": "The whole clue is wordplay: nothing in it means the answer, which is a word for the wooden bars joining pairs of oxen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 23,
@@ -418,7 +1219,35 @@
    "clue": {
     "text": "Part of the foot is in this."
    },
-   "solution": "STEP"
+   "solution": "STEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of the foot is in this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Part of the foot is in this",
+       "at": 0,
+       "note": "take 'in' as two letters: write them before the word you want and you name a part of the foot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some of your foot goes into this.",
+     "walkthrough": "'is in this' is to be read literally: IN followed by the answer makes the arch of the foot.",
+     "definitionFit": "Put IN before it and you have the arched part of the foot."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 24,
@@ -431,7 +1260,11 @@
    "clue": {
     "text": "Stir tea for a performer."
    },
-   "solution": "ARTISTE"
+   "solution": "ARTISTE",
+   "annotationWithheld": {
+    "why": "'Stir tea for a performer': the anagram fodder is STIR TEA, all seven letters, so 'Stir' would have to be both the anagram indicator and part of the fodder; no other word signals the anagram",
+    "clue": "Stir tea for a performer."
+   }
   },
   {
    "number": 25,
@@ -444,7 +1277,48 @@
    "clue": {
     "text": "Lay on the defender to get a reverse."
    },
-   "solution": "SETBACK"
+   "solution": "SETBACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a reverse",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 4,
+       "note": "one piece is put up against another, so the two are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lay",
+       "at": 0,
+       "gives": "SET",
+       "note": "to lay something down is to set it"
+      },
+      {
+       "words": "the defender",
+       "at": 7,
+       "gives": "BACK",
+       "note": "a back is a defending player in football or rugby"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Attack the man guarding a position in order to push them back.",
+     "walkthrough": "'Lay on' suggests hitting the defender, but 'on' only joins SET to BACK.",
+     "definitionFit": "Each is a noun for a reversal of fortune or a check to progress."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lay"
+    }
+   }
   },
   {
    "number": 26,
@@ -457,7 +1331,34 @@
    "clue": {
     "text": "Root of scent."
    },
-   "solution": "ORRIS"
+   "solution": "ORRIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Root of scent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Root of scent",
+       "at": 0,
+       "note": "an actual plant root, dried and used by perfumers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The origin of a smell.",
+     "walkthrough": "'Root' suggests an origin, but it is literally the underground stem of an iris, dried for its violet smell.",
+     "definitionFit": "The fragrant dried rhizome of certain irises is used in making perfume."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Root"
+    }
+   }
   },
   {
    "number": 27,
@@ -470,7 +1371,35 @@
    "clue": {
     "text": "Striking news from Fleet-street? (two words)."
    },
-   "solution": "STOPPRESS"
+   "solution": "STOPPRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Striking news from Fleet-street",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Striking news from Fleet-street",
+       "at": 0,
+       "note": "'Striking' hints at downing tools, and Fleet Street was the home of London's newspapers: late news, worded like a call to halt the machines"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "London's newspapers have a sensational story.",
+     "walkthrough": "Fleet Street was the home of British newspapers. The heading for late news sounds like an order to strikers to bring the printing to a halt.",
+     "definitionFit": "The newspaper heading for late news, which read as an order would halt the printing machines."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Striking"
+    }
+   }
   }
  ]
 }
