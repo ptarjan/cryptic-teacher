@@ -15,8 +15,61 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "28 entries, 52 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "PUPILS",
+    "sure": 97,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "RAILED",
+    "sure": 92,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "INTHERIGHT",
+    "sure": 95,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "TURNSOUR",
+    "sure": 97,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "PALMISTS",
+    "sure": 97,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "WITHOUTEND",
+    "sure": 96,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "REMANDHOME",
+    "sure": 97,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "SPIDER",
+    "sure": 93,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "CLEAVE",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +82,59 @@
    "clue": {
     "text": "The artist left it around? But perhaps that's what he was asked to do!",
     "enumeration": "8"
+   },
+   "solution": "PORTRAIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But perhaps that's what he was asked to do",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 19,
+       "note": "around means on both sides of something, so one part encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "left",
+         "at": 11,
+         "gives": "PORT",
+         "note": "on a ship, port is the left-hand side"
+        },
+        {
+         "words": "it",
+         "at": 16,
+         "gives": "IT",
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "The artist",
+       "at": 0,
+       "gives": "RA",
+       "note": "an RA is a Royal Academician, a member of Britain's Royal Academy of Arts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter carelessly leaves something lying about, though that may have been the instruction.",
+     "walkthrough": "'left' reads as a verb but is a ship's side; 'around' wraps it and 'it' about the artist. The definition's 'he' points back to the artist.",
+     "definitionFit": "A picture of a sitter is the usual commission a painter is asked to carry out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -42,6 +148,30 @@
    "clue": {
     "text": "Those who are learning have them in sight",
     "enumeration": "6"
+   },
+   "solution": "PUPILS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Those who are learning",
+      "at": 0,
+      "meaning": "children being taught at a school"
+     },
+     {
+      "text": "have them in sight",
+      "at": 23,
+      "meaning": "'sight' is the eyes, where everyone has a pair of dark openings that let in light"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'in sight' seems to mean visible; it points to the eyes themselves, where the second sense of the word is found.",
+     "definitionFit": "One word covers both schoolchildren and the dark openings at the centre of the eyes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sight"
+    }
    }
   },
   {
@@ -55,6 +185,11 @@
    "clue": {
     "text": "Give an account of Tralee",
     "enumeration": "6"
+   },
+   "solution": "RELATE",
+   "annotationWithheld": {
+    "why": "Give an account of Tralee (6): RELATE is an anagram of TRALEE, defined by 'Give an account of', but no clue word is left to signal the anagram.",
+    "clue": "Give an account of Tralee"
    }
   },
   {
@@ -68,6 +203,29 @@
    "clue": {
     "text": "Indulged in abusive talk with a guard?",
     "enumeration": "6"
+   },
+   "solution": "RAILED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indulged in abusive talk",
+      "at": 0,
+      "meaning": "ranted or complained bitterly"
+     },
+     {
+      "text": "with a guard",
+      "at": 25,
+      "meaning": "fitted with a protective barrier or fence"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The guard sounds like a man being sworn at, but it is a protective barrier fitted along an edge.",
+     "definitionFit": "The word means ranted at someone, and also fitted with a fence or barrier."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "guard"
+    }
    }
   },
   {
@@ -79,7 +237,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Where Government sup porters see our future salvation? Correct!",
+    "text": "Where Government supporters see our future salvation? Correct!",
     "enumeration": "2,3,5",
     "separators": [
      {
@@ -91,6 +249,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "INTHERIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where Government supporters see our future salvation",
+      "at": 0,
+      "meaning": "this clue is from 1970, when the Conservatives governed Britain, and their backers put their faith in that wing of politics"
+     },
+     {
+      "text": "Correct",
+      "at": 54,
+      "meaning": "not mistaken in what one says or does"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The final 'Correct!' seems to cheer the political view; it is a second definition. The Conservatives came to power in Britain in 1970.",
+     "definitionFit": "Conservative voters put their faith in that side of politics, and someone who is not mistaken has justice on their side."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Correct"
+    }
    }
   },
   {
@@ -104,6 +286,60 @@
    "clue": {
     "text": "Hot stew swallowed by everybody in Perthshire",
     "enumeration": "6"
+   },
+   "solution": "ATHOLL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Perthshire",
+      "at": 32,
+      "note": "the definition only gives a location: the answer is a district to be found there"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "swallowed by",
+       "at": 9,
+       "note": "what is swallowed ends up within the swallower, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "everybody",
+       "at": 22,
+       "gives": "ALL",
+       "note": "everybody means all the people"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "stew",
+         "at": 4,
+         "note": "a stew is a jumbled mixture, so letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Hot",
+         "at": 0,
+         "note": "taken as written, to be mixed"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The whole of a Scottish county tucks into a warming casserole.",
+     "walkthrough": "'stew' looks like the dish but mixes HOT into THO, and 'swallowed by' puts that inside ALL. Perthshire is a county in Scotland.",
+     "definitionFit": "Atholl is a historic district of the Scottish Highlands, in the north of that county."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stew"
+    }
    }
   },
   {
@@ -123,6 +359,29 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TURNSOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Become embittered",
+      "at": 0,
+      "meaning": "of a person or a relationship: grow resentful"
+     },
+     {
+      "text": "go off",
+      "at": 22,
+      "meaning": "of milk: spoil and become acid"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'go off' suggests storming away in resentment, but it is what milk does when it spoils.",
+     "definitionFit": "People or friendships do it when they grow resentful, and milk does it when it spoils."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "off"
+    }
    }
   },
   {
@@ -136,6 +395,46 @@
    "clue": {
     "text": "Archaic duet strangely associated with doom",
     "enumeration": "8"
+   },
+   "solution": "OUTMODED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Archaic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "strangely associated with",
+       "at": 13,
+       "note": "strangely means oddly, so letters are mingled in an unusual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "duet",
+       "at": 8,
+       "note": "taken as written, to be mingled"
+      },
+      {
+       "words": "doom",
+       "at": 39,
+       "note": "taken as written, to be mingled"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient song for two has an eerie link with disaster.",
+     "walkthrough": "'Archaic' seems to describe the duet but is the whole definition; 'strangely associated with' mingles the letters on either side of it.",
+     "definitionFit": "Something belonging to a past age is no longer in fashion or use."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Archaic"
+    }
    }
   },
   {
@@ -149,6 +448,35 @@
    "clue": {
     "text": "A countrywoman defining Mistress Quickly's status?",
     "enumeration": "8"
+   },
+   "solution": "LANDLADY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mistress Quickly's status",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "LAND LADY",
+     "parts": [
+      {
+       "words": "A countrywoman defining",
+       "at": 0,
+       "note": "split 'countrywoman' into its two halves and find another word for each: a nation, and a female"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rural woman explains the social standing of a Shakespearean character.",
+     "walkthrough": "'countrywoman' must be cut into 'country' and 'woman'. Mistress Quickly keeps the Boar's Head tavern in Shakespeare's Henry IV plays.",
+     "definitionFit": "Shakespeare's Mistress Quickly keeps an inn, the Boar's Head tavern in Eastcheap."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "countrywoman"
+    }
    }
   },
   {
@@ -162,6 +490,35 @@
    "clue": {
     "text": "They can't say what's in store unless they are given a hand",
     "enumeration": "8"
+   },
+   "solution": "PALMISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They can't say what's in store unless they are given a hand",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They can't say what's in store unless they are given a hand",
+       "at": 0,
+       "note": "'in store' means coming in the future, and the hand is a real one held out to be read"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shop staff cannot take stock without some help.",
+     "walkthrough": "'in store' suggests a shop and 'given a hand' suggests help; both are literal fortune-telling, where the future is read from a customer's hand.",
+     "definitionFit": "Fortune-tellers of this kind read the lines of a client's hand to foretell the future."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hand"
+    }
    }
   },
   {
@@ -175,6 +532,41 @@
    "clue": {
     "text": "He speaks a foreign language in sombre tones",
     "enumeration": "6"
+   },
+   "solution": "BRETON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He speaks a foreign language",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 29,
+       "note": "in means within, so look inside the letters of neighbouring words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sombre tones",
+       "at": 32,
+       "note": "the run crosses the gap between these two words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A foreigner talks in a gloomy voice.",
+     "walkthrough": "'in sombre tones' sounds like how he speaks; 'in' really says where his name can be found.",
+     "definitionFit": "A native of Brittany, in north-west France, may speak the Celtic tongue of that region."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -188,6 +580,59 @@
    "clue": {
     "text": "Young shaver outside the Royal Exchange, ready to be shaved?",
     "enumeration": "8"
+   },
+   "solution": "LATHERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ready to be shaved",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 13,
+       "note": "being outside something means surrounding it, so one part encloses the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Young shaver",
+       "at": 0,
+       "gives": "LAD",
+       "note": "a young shaver is an old phrase for a boy"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "the",
+         "at": 21,
+         "note": "taken as written"
+        },
+        {
+         "words": "Royal Exchange",
+         "at": 25,
+         "gives": "RE",
+         "note": "the initials of the Royal Exchange, a historic trading hall in London"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A youth stands in front of a London landmark, in need of a razor.",
+     "walkthrough": "'Young shaver' has nothing to do with razors: it is dated British slang for a boy. 'outside' wraps him round the rest.",
+     "definitionFit": "A face covered with soapy foam is prepared for the razor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "shaver"
+    }
    }
   },
   {
@@ -199,8 +644,48 @@
    },
    "length": 6,
    "clue": {
-    "text": "A ship with liquid fuel to dis charge",
+    "text": "A ship with liquid fuel to discharge",
     "enumeration": "6"
+   },
+   "solution": "ASSOIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "discharge",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "ship",
+       "at": 2,
+       "gives": "SS",
+       "note": "SS stands for steamship"
+      },
+      {
+       "words": "liquid fuel",
+       "at": 12,
+       "gives": "OIL",
+       "note": "oil is a fuel in liquid form"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tanker has a cargo of petroleum to unload.",
+     "walkthrough": "'discharge' suggests unloading cargo; here it is to release someone from guilt, and the answer is an archaic verb.",
+     "definitionFit": "An archaic verb meaning to absolve or acquit, that is, to release from sin or blame."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "discharge"
+    }
    }
   },
   {
@@ -214,6 +699,48 @@
    "clue": {
     "text": "A French wine room with metal flooring",
     "enumeration": "10"
+   },
+   "solution": "CHAMBERTIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A French wine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "flooring",
+       "at": 30,
+       "note": "a floor lies at the bottom, so in this down entry one part goes beneath another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "room",
+       "at": 14,
+       "gives": "CHAMBER",
+       "note": "a chamber is a room"
+      },
+      {
+       "words": "metal",
+       "at": 24,
+       "gives": "TIN",
+       "note": "tin is a metal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cellar for bottles from France has a steel floor.",
+     "walkthrough": "'wine room' reads together as a cellar, but the definition ends at 'wine'. 'flooring' sets the metal at the foot.",
+     "definitionFit": "A celebrated red Burgundy, from the vineyards of Gevrey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "room"
+    }
    }
   },
   {
@@ -233,6 +760,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WITHOUTEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Always",
+      "at": 0,
+      "meaning": "for ever, with no finish in time"
+     },
+     {
+      "text": "untipped",
+      "at": 7,
+      "meaning": "lacking a tip, as a plain cigarette lacks a filter"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'untipped' suggests a waiter or a cigarette; a tip is simply the extremity of something, here lacking.",
+     "definitionFit": "What has no finish goes on for ever, and a thing lacking its tip lacks its extremity."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "untipped"
+    }
    }
   },
   {
@@ -246,6 +797,60 @@
    "clue": {
     "text": "They pull right up before the players",
     "enumeration": "8"
+   },
+   "solution": "TRACTORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They pull",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 19,
+       "note": "before means ahead of, so one part comes ahead of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 16,
+         "note": "in a down entry, up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "right",
+         "at": 10,
+         "gives": "RT",
+         "note": "Rt is short for right, as in Rt Hon, the title of senior British politicians"
+        }
+       ]
+      },
+      {
+       "words": "the players",
+       "at": 26,
+       "gives": "ACTORS",
+       "note": "actors are players on the stage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A car stops directly in front of a team.",
+     "walkthrough": "'pull right up' reads as a vehicle stopping. Instead 'up' turns RT into TR, and 'before' sets it ahead of the players, who are on stage.",
+     "definitionFit": "Farm vehicles of this kind are built to haul ploughs and trailers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "players"
+    }
    }
   },
   {
@@ -259,6 +864,48 @@
    "clue": {
     "text": "I'm favourite and I go and make a superficial complaint!",
     "enumeration": "8"
+   },
+   "solution": "IMPETIGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a superficial complaint",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I'm",
+       "at": 0,
+       "gives": "IM",
+       "note": "taken as written, without the apostrophe"
+      },
+      {
+       "words": "favourite",
+       "at": 4,
+       "gives": "PET",
+       "note": "a pet is a favourite, as in teacher's pet"
+      },
+      {
+       "words": "I go",
+       "at": 18,
+       "gives": "IGO",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pampered person walks out with a trivial grumble.",
+     "walkthrough": "'superficial complaint' sounds like a petty grumble, but superficial means on the surface and the complaint is an illness.",
+     "definitionFit": "A contagious disease of the skin, so an ailment on the body's surface."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "complaint"
+    }
    }
   },
   {
@@ -270,7 +917,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Calling on a 5,is it?",
+    "text": "Calling on a 5, is it?",
     "enumeration": "2,1,5",
     "separators": [
      {
@@ -282,6 +929,47 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ONAVISIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Calling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "on a",
+       "at": 8,
+       "gives": "ONA",
+       "note": "taken as written"
+      },
+      {
+       "words": "5",
+       "at": 13,
+       "gives": "V",
+       "note": "V is the Roman numeral for five"
+      },
+      {
+       "words": "is it",
+       "at": 16,
+       "gives": "ISIT",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether a bid of five is being made.",
+     "walkthrough": "The 5 looks like a reference to another clue, but it is just a Roman numeral.",
+     "definitionFit": "Someone who has dropped in at another's house is paying a social call."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "5"
+    }
    }
   },
   {
@@ -301,6 +989,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "REMANDHOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The errors of youth may cause him to go there",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The errors of youth may cause him to go there",
+       "at": 0,
+       "note": "'youth' is one young person, and the errors are crimes that bring him before a court"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Youthful mistakes lead a person somewhere in later life.",
+     "walkthrough": "'youth' seems to be a time of life, but 'him' shows it is a lad. In Britain, young offenders were once held in such places by court order.",
+     "definitionFit": "A British institution where juvenile offenders were detained, often while awaiting trial."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "youth"
+    }
    }
   },
   {
@@ -312,8 +1028,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "A sulky fy should disregard its invitation!",
+    "text": "A sulky fly should disregard its invitation!",
     "enumeration": "6"
+   },
+   "solution": "SPIDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sulky fly should disregard its invitation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A sulky fly should disregard its invitation",
+       "at": 0,
+       "note": "recall Mary Howitt's poem, where a fly is asked to walk into a parlour; in a bad mood it would hardly want to go"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An insect in a bad mood ought to turn down a request for its company.",
+     "walkthrough": "The poem begins 'Will you walk into my parlour?' and the host means to eat the guest.",
+     "definitionFit": "In Mary Howitt's poem the web-spinner lures its victim with 'Will you walk into my parlour?'"
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd"
+    }
    }
   },
   {
@@ -327,6 +1071,48 @@
    "clue": {
     "text": "Male offspring holding War Office passes out",
     "enumeration": "6"
+   },
+   "solution": "SWOONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "passes out",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 15,
+       "note": "holding something means having it in one's grasp, so one part contains another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Male offspring",
+       "at": 0,
+       "gives": "SONS",
+       "note": "sons are male children"
+      },
+      {
+       "words": "War Office",
+       "at": 23,
+       "gives": "WO",
+       "note": "WO stands for the War Office, the former British army ministry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young man in charge of the army ministry graduates from cadet training.",
+     "walkthrough": "'passes out' suggests a cadet's graduation parade, but here it means losing consciousness. 'holding' puts the ministry's initials inside the children.",
+     "definitionFit": "Someone who faints loses consciousness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "passes"
+    }
    }
   },
   {
@@ -340,6 +1126,49 @@
    "clue": {
     "text": "Rex, put into pants, apparently comprehends!",
     "enumeration": "6"
+   },
+   "solution": "GRASPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "comprehends",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put into",
+       "at": 5,
+       "note": "to put something into another is to place it inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pants, apparently",
+       "at": 14,
+       "gives": "GASPS",
+       "note": "pants is a verb here: breathes hard, or gasps"
+      },
+      {
+       "words": "Rex",
+       "at": 0,
+       "gives": "R",
+       "note": "R stands for Rex, Latin for king"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lad called Rex is dressed in trousers and seems to understand.",
+     "walkthrough": "The pants are not clothing but a verb for breathing hard; 'apparently' hints at that double sense. 'put into' places the king inside.",
+     "definitionFit": "To get a mental hold of an idea is to understand it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "pants"
+    }
    }
   },
   {
@@ -353,6 +1182,29 @@
    "clue": {
     "text": "Stick split with an axe, maybe",
     "enumeration": "6"
+   },
+   "solution": "CLEAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stick",
+      "at": 0,
+      "meaning": "a verb: to adhere or cling to something"
+     },
+     {
+      "text": "split with an axe, maybe",
+      "at": 6,
+      "meaning": "to chop apart along the grain"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Stick' looks like a piece of wood for the axe, but it is a verb. The same word has opposite meanings: hold together and part.",
+     "definitionFit": "One verb means both to cling to something and to chop it apart."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stick"
+    }
    }
   },
   {
@@ -372,6 +1224,42 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SEAPOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Main force",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Main",
+       "at": 0,
+       "gives": "SEA",
+       "note": "the main is a poetic name for the ocean"
+      },
+      {
+       "words": "force",
+       "at": 5,
+       "gives": "POWER",
+       "note": "force means strength or might"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "walkthrough": "'Main' seems to mean chief, but it is the ocean. The two words give the pieces and together define the whole.",
+     "definitionFit": "A nation's naval strength is its might upon the ocean."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Main"
+    }
    }
   },
   {
@@ -385,6 +1273,47 @@
    "clue": {
     "text": "Sort of soot that is superfluous",
     "enumeration": "6"
+   },
+   "solution": "OTIOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "superfluous",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Sort of",
+       "at": 0,
+       "note": "to sort is to put into a different order, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "soot",
+       "at": 8,
+       "note": "taken as written, to be rearranged"
+      },
+      {
+       "words": "that is",
+       "at": 13,
+       "gives": "IE",
+       "note": "i.e. is short for the Latin id est, 'that is'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A kind of chimney grime nobody needs.",
+     "walkthrough": "'that is' looks like grammar but supplies IE, which joins SOOT; 'Sort of' rearranges all six letters.",
+     "definitionFit": "A formal adjective for something serving no useful purpose, and so not needed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sort"
+    }
    }
   },
   {
@@ -398,6 +1327,41 @@
    "clue": {
     "text": "Anxious to learn from where the broadcast is made to the States",
     "enumeration": "8"
+   },
+   "solution": "STUDIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anxious to learn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "where the broadcast is made",
+       "at": 22,
+       "gives": "STUDIO",
+       "note": "radio and television programmes are made in a studio"
+      },
+      {
+       "words": "the States",
+       "at": 53,
+       "gives": "US",
+       "note": "US is short for the United States"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is eager to know which place is transmitting to America.",
+     "walkthrough": "'Anxious to learn' seems to run on into 'from where', as if somebody wants information; the definition stops at 'learn'.",
+     "definitionFit": "Someone keen on acquiring knowledge works hard at their books."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "learn"
+    }
    }
   },
   {
@@ -411,6 +1375,47 @@
    "clue": {
     "text": "Places about right for games",
     "enumeration": "6"
+   },
+   "solution": "SPORTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "games",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 7,
+       "note": "about can mean surrounding, so one part encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Places",
+       "at": 0,
+       "gives": "SPOTS",
+       "note": "places are spots, or locations"
+      },
+      {
+       "words": "right",
+       "at": 13,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some venues are more or less suitable for matches.",
+     "walkthrough": "'about right' reads as 'roughly suitable', but 'about' wraps the places round the abbreviation.",
+     "definitionFit": "Football, tennis and cricket are all competitive physical pastimes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -424,6 +1429,41 @@
    "clue": {
     "text": "Has confidence in varied set turns",
     "enumeration": "8"
+   },
+   "solution": "ENTRUSTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Has confidence in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "varied",
+       "at": 18,
+       "note": "varied means changed, so letters are put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "set turns",
+       "at": 25,
+       "note": "taken as written, to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A producer relies on a mixed bill of fixed variety acts.",
+     "walkthrough": "'varied set turns' reads as a mixed list of stage acts, but 'varied' rearranges the letters of the two words after it.",
+     "definitionFit": "Giving someone a duty to look after shows that one relies on them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
    }
   }
  ]
