@@ -33,5 +33,23 @@ check("the neighbour's run goes", "China town.", got.get("5-down"))
 check("a clue the reread leaves is not trimmed", None, got.get("17-down"))
 check("words no other clue has stay, the neighbour's go", "City famed for its good temper.", got.get("8-down"))
 check("the reread's lost words stay", "Tidy up the garden and mend fence.", got.get("9-down"))
+
+# FULLER_READING (tls-414, 2001): the reread keeps the held words in order and adds words no other clue has.
+others = {"21-across": "Poets' island concealed in Carlyle's bosom"}
+check("a cut word's stub and the words after it", True, fa.fuller_reading(
+    "Hotelier, per", "Hotelier, perhaps, who offered Shangri-la?", others))
+check("a word cut at a line's end and its neighbour", True, fa.fuller_reading(
+    "Successor to Shaw who appears inner", "Successor to Shaw who appears in Poets' Corner", others))
+check("a name and a cross-reference gained", True, fa.fuller_reading(
+    "Reach aim somehow with fabulous", "Reach aim somehow with fabulous sort of 26", {}))
+check("a held word the reread lacks", False, fa.fuller_reading("Sent free, nation.", "Sent free.", {}))
+check("a word broken in two is no stub", False, fa.fuller_reading("Out of place in fashionable English port", "Out of place in fashion- able English port", {}))
+check("two held words read as one", False, fa.fuller_reading("Before the circle is complete a wait finishes the song.", "Before the circle is complete await finishes the song.", {}))
+check("a neighbour's line laid in", False, fa.fuller_reading(
+    "China town.", "China town, to find bred in the.", {"17-down": "Not what one likes to find bred in the bone."}))
+check("a stray figure", False, fa.fuller_reading("Take shelter here.", "Take shelter here. 2", {}))
+check("a notice row is the notice alone, for columns() to drop", [fa.NOTICE], [l[4] for l in fa.merge_rows(
+    [(10, 30, 0, 100, "The nine hundred and tenth"), (12, 32, 120, 300, fa.NOTICE)])])
+
 print("FAILED" if fails else "ok")
 sys.exit(1 if fails else 0)

@@ -6936,8 +6936,11 @@ def merge_rows(col):
             if (head and r[k][3] > r[k + 1][2] and last.isalpha() and first.isalpha()
                     and len(last) < len(first) and first.lower().startswith(last.lower())):
                 texts[k] = head
+        # NOTICE_ROW: a row any piece of which is a line printed across both columns (columns() put NOTICE for it) is that notice's whole
+        # row: joined with its neighbour piece it read "The nine hundred and tenth \x00across the columns", no line columns() recognises,
+        # and the marker went into the clue before it (times-909's 19 down).
         out.append((min(l[0] for l in r), max(l[1] for l in r), r[0][2], max(l[3] for l in r),
-                    " ".join(texts)))
+                    NOTICE if any(t == NOTICE for t in texts) else " ".join(texts)))
     return out
 
 
@@ -41396,6 +41399,9 @@ def keep_held_clues(puzzle, old):
     publisher = (old.get("source") or {}).get("publisher")
     swapped, glued, spliced = mend_lights(old, puzzle)
     trimmed = trimmed_lights(old, puzzle)
+    # every other clue's held and reread words ("~" marks the held ones): where a gained word may have come from
+    texts = {k + "~": (e.get("clue") or {}).get("text") or "" for k, e in was.items()}
+    texts.update({entry_id(e): e["clue"]["text"] for e in puzzle["entries"] if isinstance(e.get("clue"), dict) and e["clue"].get("text")})
     for e in puzzle["entries"]:
         lid, h = entry_id(e), was.get(entry_id(e))
         held, now = (h or {}).get("clue") or {}, e.get("clue") or {}
@@ -41403,6 +41409,9 @@ def keep_held_clues(puzzle, old):
             continue
         if linked_head_mended(h, e, was):
             continue  # LINKED_HEAD_MENDED: the reading's linked clue (head, words, count) replaces the held clue's
+        if fuller_reading(held["text"], now.get("text"), {k: t for k, t in texts.items() if k.rstrip("~") != lid}, now.get("asPrinted") or ()) \
+                and not count_slipped(held, now, h.get("solution") or e.get("solution")) and (now.get("enumeration") or not held.get("enumeration")):
+            continue  # FULLER_READING: the reread keeps the held words in order and adds words no other clue has: it is the clue
         if lid in trimmed and lid not in spliced and lid not in swapped:
             # TRIMMED_HELD: the held clue less the words the reread lays in another clue; the words no clue has stay.
             e["clue"] = {**held, "text": trimmed[lid]}
@@ -41799,6 +41808,89 @@ def drops_orphans(was, now, others):
     kept |= {x for a, b in zip(gone, gone[1:]) if a + b in words for x in (a, b)}
     return any(op == "delete" and any(w not in kept for w in content_words(" ".join(old[i0:i1])))
                for op, i0, i1, _, _ in ops)
+
+
+def stub_of(held, region):
+    """The words of `region` (reread tokens) that complete the held token `held` as a cut word's stub, or None: `held` is made of whole
+    words of `region`, in order, and at least one piece that is the start ("per" of "perhaps") or the end ("merce" of "commerce",
+    "ner" of "corner") of a longer dictionary word, the words between the pieces the reread's own ("in", "poets", "corner" for
+    "inner"). Whole words only is a word the reread broke in two ("fashion-" "able"), not a stub."""
+    def go(rest, k, partial, used):
+        if not rest:
+            return used if partial else None
+        for m in range(k, len(region)):
+            w = region[m]
+            if w == rest[:len(w)] and w != rest:
+                found = go(rest[len(w):], m + 1, partial, used + [w])
+                if found is not None:
+                    return found
+            if len(w) > len(rest) and ocr_clues.is_word(w) and (w.startswith(rest) or w.endswith(rest)):
+                return used + [w]
+        return None
+    return go(held, 0, False, [])
+
+
+def own_words(words, names=()):
+    """Whether every one of `words` (a reread's gained tokens, in order) is a word a clue holds: a dictionary word, "a" or "i", or a
+    number standing after a gained word in the same run ("sort of 26"), or a name (`names`: a word the reread sets with a capital and
+    lower-case letters after it, three letters or more: "Wilson", "Shavian"), never a stray letter or figure, a joined line or a speck."""
+    for n, w in enumerate(words):
+        if w.isdigit():
+            if n == 0 or words[n - 1].isdigit() or not ocr_clues.is_word(words[n - 1]):
+                return False
+        elif not (ocr_clues.is_word(w) or w in ("a", "i") or w in names) or len(w) == 1 and w not in ("a", "i"):
+            return False
+    return True
+
+
+def fuller_reading(was, now, others, printed=()):
+    """Whether the reread clue `now` is the held clue `was` read fuller (FULLER_READING): every held word stands in `now`, in order, and
+    what `now` has besides is no other clue's. A held word `now` lacks is not lost when it is the stub of a longer form at that place
+    (stub_of: "per" in "perhaps, who offered", "inner" in "in Poets' Corner", "merce" in "French commerce"). The words `now` adds are
+    its own words (own_words) and no run of them is a run of another clue of `others` ({light: text}, the file's other clues, held and
+    reread) laid in this one; a gained content word that no other clue has settles it; two or more, all of them another clue's, are a neighbour's.
+    `now` is clean (not suspect, bled, stray, nor a punctuation fault)."""
+    if not (was or "").strip() or not (now or "").strip() or now == was or ocr_clues.suspect(now, printed=printed) \
+            or ocr_clues.bled(now, printed) or ocr_clues.stray(now) or punctuation.faults(now):
+        return False
+    a = [m.group().lower() for m in CLUE_TOKEN.finditer(BROKEN_NOTE.sub(" ", CLUE_NOTE.sub(" ", was)))]
+    b = [m.group().lower() for m in CLUE_TOKEN.finditer(BROKEN_NOTE.sub(" ", CLUE_NOTE.sub(" ", now)))]
+    names = {m.group().lower() for m in CLUE_TOKEN.finditer(now) if len(m.group()) >= 3 and m.group()[:1].isupper() and m.group()[1:].islower()}
+    gained, changed = [], False
+    for op, i0, i1, j0, j1 in SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if op == "equal":
+            continue
+        changed = True
+        region = b[j0:j1]
+        if j0 == 0 and region and clue_text.heading_of(region[0].upper()):
+            return False  # a list's heading ("DOWN") ahead of the clue is the page's furniture
+        if op == "delete":
+            return False
+        if op == "replace":
+            used = []
+            for h in a[i0:i1]:
+                done = stub_of(h, region)
+                # one reread word completing two held words ("a" "wait" read "await") is a joined line, not a stub
+                if done is None or any(w in used for w in done):
+                    return False
+                used.extend(done)
+            region = [w for w in region if w not in used]
+        if not own_words(region, names):
+            return False
+        gained.extend(region)
+    if not changed:
+        return False
+    pool = {w for t in others.values() for w in CLUE_TOKEN.findall((t or "").lower())}
+    new = content_words(" ".join(gained))
+    # A run of gained words that is a run of another clue, word for word, is that clue's line.
+    for n in range(2, len(gained) + 1):
+        for k in range(len(gained) - n + 1):
+            run = gained[k:k + n]
+            if content_words(" ".join(run)) and any(" ".join(run) in " ".join(m.group().lower() for m in CLUE_TOKEN.finditer(t or ""))
+                                                     for t in others.values()):
+                return False
+    # One gained word another clue has too ("poets", "sea") is chance; two or more, every one of them another clue's, are its words.
+    return len(new) < 2 or not new <= pool
 
 
 def foreign_count(text, cells):
