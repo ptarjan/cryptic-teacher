@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-08",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "2-down": "MACHINERY",
    "3-down": "OBLIGE",
@@ -35,7 +35,7 @@
    "13-across": "AZALEA",
    "14-down": "OFFSIDE",
    "16-across": "MISFORTUNE",
-   "17-down": "UNDERNINE",
+   "17-down": "UNDERMINE",
    "18-down": "INFORMER",
    "19-across": "MAYONNAISE",
    "19-down": "MATADOR",
@@ -49,6 +49,9 @@
    "29-across": "RESERVED"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,6 +64,60 @@
    "clue": {
     "text": "Fruit crackers rejected by boy",
     "enumeration": "6"
+   },
+   "solution": "DAMSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 24,
+       "note": "by sets one piece next to another, side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rejected",
+         "at": 15,
+         "note": "something rejected is sent back, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "crackers",
+         "at": 6,
+         "gives": "MAD",
+         "note": "crackers is British slang for mad"
+        }
+       ]
+      },
+      {
+       "words": "boy",
+       "at": 27,
+       "gives": "SON",
+       "note": "a boy is a son to his parents"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boy turns down some fruit-flavoured biscuits.",
+     "walkthrough": "'Crackers' is no biscuit: in British slang it means insane. 'Rejected' turns MAD into DAM.",
+     "definitionFit": "A small dark plum, often made into jam."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crackers"
+    }
    }
   },
   {
@@ -74,6 +131,48 @@
    "clue": {
     "text": "Prepare to meet Elizabeth the theatre worker",
     "enumeration": "7"
+   },
+   "solution": "DRESSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the theatre worker",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to meet",
+       "at": 8,
+       "note": "things that meet come together, so the pieces touch"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Prepare",
+       "at": 0,
+       "gives": "DRESS",
+       "note": "to dress a salad or a crab is to prepare it"
+      },
+      {
+       "words": "Elizabeth",
+       "at": 16,
+       "gives": "ER",
+       "note": "ER, Elizabeth Regina, was Queen Elizabeth's royal cipher"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Instructions to get ready for an audience with a stagehand called Elizabeth.",
+     "walkthrough": "ER is Elizabeth Regina, the Queen's royal initials; 'to meet' joins them to DRESS.",
+     "definitionFit": "The person backstage who helps actors with their costumes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "meet"
+    }
    }
   },
   {
@@ -88,7 +187,48 @@
     "text": "Contrary girl shown round French China works",
     "enumeration": "9"
    },
-   "solution": "MACHINERY"
+   "solution": "MACHINERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "works",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "shown round",
+       "at": 14,
+       "note": "appearing round something means enclosing it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Contrary girl",
+       "at": 0,
+       "gives": "MARY",
+       "note": "Mary is quite contrary in the nursery rhyme"
+      },
+      {
+       "words": "French China",
+       "at": 26,
+       "gives": "CHINE",
+       "note": "Chine is the French name for China"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An awkward girl gets a tour of a French porcelain factory.",
+     "walkthrough": "'China works' looks like a pottery, but 'China' is the country as the French spell it, and 'works' is the moving parts. 'Shown round' puts MARY outside.",
+     "definitionFit": "The moving parts of a mechanism, like the insides of a clock."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "China"
+    }
+   }
   },
   {
    "number": 3,
@@ -102,7 +242,71 @@
     "text": "Compel many an upstanding soldier to enter order",
     "enumeration": "6"
    },
-   "solution": "OBLIGE"
+   "solution": "OBLIGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Compel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to enter",
+       "at": 34,
+       "note": "to enter is to go inside something"
+      }
+     ],
+     "parts": [
+      {
+       "words": "order",
+       "at": 43,
+       "gives": "OBE",
+       "note": "OBE is the Order of the British Empire"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "many an",
+         "at": 7,
+         "gives": "L",
+         "note": "L is 50 in Roman numerals, a large number"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "upstanding",
+           "at": 15,
+           "note": "in a down clue, standing up means reading from the bottom upwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "soldier",
+           "at": 26,
+           "gives": "GI",
+           "note": "a GI is an American soldier"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Forcing plenty of decent soldiers to join a monastic order.",
+     "walkthrough": "The order is a British honour, not a command or a monastery. 'Upstanding' seems to praise the soldier, but it stands his letters on their head before they go 'to enter' the honour.",
+     "definitionFit": "Both mean to force someone by law, duty or necessity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upstanding"
+    }
+   }
   },
   {
    "number": 4,
@@ -116,7 +320,66 @@
     "text": "Surgeon noticed smell before nurse returned",
     "enumeration": "8"
    },
-   "solution": "SAWBONES"
+   "solution": "SAWBONES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Surgeon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 22,
+       "note": "before says which piece comes earlier in the order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "noticed",
+       "at": 8,
+       "gives": "SAW",
+       "note": "noticed means saw"
+      },
+      {
+       "words": "smell",
+       "at": 16,
+       "gives": "BO",
+       "note": "BO is short for body odour"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returned",
+         "at": 35,
+         "note": "returned means gone back, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nurse",
+         "at": 29,
+         "gives": "SEN",
+         "note": "SEN is a State Enrolled Nurse, a former British qualification"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A surgeon detects an odour while the nurse is out of the room.",
+     "walkthrough": "The nurse is a State Enrolled Nurse, a former British grade; 'returned' turns the abbreviation round, and 'before' puts the smell ahead of it.",
+     "definitionFit": "Old slang for a doctor who operates, from the cutting up of limbs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "returned"
+    }
+   }
   },
   {
    "number": 5,
@@ -130,7 +393,53 @@
     "text": "Dismissed article by Times editor",
     "enumeration": "4"
    },
-   "solution": "AXED"
+   "solution": "AXED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dismissed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 18,
+       "note": "by sets one piece next to another, side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "article",
+       "at": 10,
+       "gives": "A",
+       "note": "a is the indefinite article"
+      },
+      {
+       "words": "Times",
+       "at": 21,
+       "gives": "X",
+       "note": "x is the multiplication sign, read as times"
+      },
+      {
+       "words": "editor",
+       "at": 27,
+       "gives": "ED"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece by the editor of a London newspaper is waved away.",
+     "walkthrough": "'Times' looks like the newspaper but is the multiplication sign.",
+     "definitionFit": "Newspaper slang for sacked from a job."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Times"
+    }
+   }
   },
   {
    "number": 6,
@@ -144,7 +453,78 @@
     "text": "Loves leaving zoo in black leather when it snows hard",
     "enumeration": "8"
    },
-   "solution": "BLIZZARD"
+   "solution": "BLIZZARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "when it snows hard",
+      "at": 35,
+      "note": "a description of the weather, standing for the name of that weather"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "black",
+       "at": 21,
+       "gives": "B",
+       "note": "B is short for black, as on pencils"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 18,
+         "note": "in places some letters within others"
+        }
+       ],
+       "parts": [
+        {
+         "words": "leather",
+         "at": 27,
+         "gives": "LIZARD",
+         "note": "lizard is a leather made from the reptile's skin"
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "leaving",
+           "at": 6,
+           "note": "leaving means going away, so letters are taken out"
+          }
+         ],
+         "parts": [
+          {
+           "words": "zoo",
+           "at": 14,
+           "note": "taken as written"
+          },
+          {
+           "words": "Loves",
+           "at": 0,
+           "gives": "OO",
+           "note": "love is a score of nothing in tennis, so each one looks like an O"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in black leather adores walking out of the zoo in heavy snow.",
+     "walkthrough": "'Loves' are tennis zeros: 'leaving' takes both Os out of 'zoo', and 'in' drops the remaining Z into the leather.",
+     "definitionFit": "A severe storm of driving snow and wind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Loves"
+    }
+   }
   },
   {
    "number": 7,
@@ -158,7 +538,47 @@
     "text": "In a tale that is ignored from birth",
     "enumeration": "5"
    },
-   "solution": "NATAL"
+   "solution": "NATAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from birth",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "ignored",
+       "at": 18,
+       "note": "what is ignored is disregarded, so letters are left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "In a tale",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "that is",
+       "at": 10,
+       "gives": "IE",
+       "note": "i.e. is short for id est, Latin for that is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A story about someone neglected since infancy.",
+     "walkthrough": "'That is' gives IE, and 'ignored' drops the I and E from the two ends of IN A TALE.",
+     "definitionFit": "Relating to being born, as in the stars at one's nativity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "that"
+    }
+   }
   },
   {
    "number": 8,
@@ -172,7 +592,39 @@
     "text": "Make sure servant finds leak",
     "enumeration": "7"
    },
-   "solution": "SEEPAGE"
+   "solution": "SEEPAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "leak",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Make sure",
+       "at": 0,
+       "gives": "SEE",
+       "note": "to see that something happens is to make sure of it"
+      },
+      {
+       "words": "servant",
+       "at": 10,
+       "gives": "PAGE",
+       "note": "a page is a boy servant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An order to have the household staff track down a drip.",
+     "definitionFit": "Liquid oozing slowly out through cracks."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -186,7 +638,70 @@
     "text": "Is very good engineer a novice in kinky sex?",
     "enumeration": "6"
    },
-   "solution": "EXCELS"
+   "solution": "EXCELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is very good",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 31,
+       "note": "in places some letters within others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "kinky",
+         "at": 34,
+         "note": "kinky means twisted or bent, so letters are put out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sex",
+         "at": 40,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "engineer",
+         "at": 13,
+         "gives": "CE",
+         "note": "CE is a civil engineer"
+        },
+        {
+         "words": "a novice",
+         "at": 22,
+         "gives": "L",
+         "note": "L is the learner's letter, from the plates on a learner driver's car"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A question about whether a talented engineer is inexperienced in the bedroom.",
+     "walkthrough": "'Very good' seems to describe the engineer, but the definition stops before it. 'Kinky' turns SEX into EXS, and 'in' puts CEL inside.",
+     "definitionFit": "Someone who does extremely well at a thing shines at it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "kinky"
+    }
+   }
   },
   {
    "number": 10,
@@ -200,7 +715,58 @@
     "text": "Beautiful girl embraces one teetotal dwarf",
     "enumeration": "8"
    },
-   "solution": "BELITTLE"
+   "solution": "BELITTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dwarf",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embraces",
+       "at": 15,
+       "note": "to embrace is to wrap around, so one part holds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Beautiful girl",
+       "at": 0,
+       "gives": "BELLE",
+       "note": "a belle is a beautiful girl"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 24,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "teetotal",
+         "at": 28,
+         "gives": "TT"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something like Snow White hugging a dwarf who doesn't drink.",
+     "walkthrough": "'Dwarf' looks like a little person but is a verb; 'embraces' wraps BELLE round ITT.",
+     "definitionFit": "Both verbs mean to make something seem small or unimportant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dwarf"
+    }
+   }
   },
   {
    "number": 11,
@@ -214,7 +780,59 @@
     "text": "Latin-American team caught in middle",
     "enumeration": "7"
    },
-   "solution": "MEXICAN"
+   "solution": "MEXICAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Latin-American",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 27,
+       "note": "in places some letters within others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "middle",
+       "at": 30,
+       "gives": "MEAN",
+       "note": "the mean is the middle or average value"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "team",
+         "at": 15,
+         "gives": "XI",
+         "note": "XI is eleven, the number in a football or cricket team"
+        },
+        {
+         "words": "caught",
+         "at": 20,
+         "gives": "C",
+         "note": "C is the cricket abbreviation for caught"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A South American football side is trapped in midfield.",
+     "walkthrough": "A football or cricket team has eleven players, hence the Roman numeral. 'Caught in' splits: the first word is a cricket abbreviation, the second the container signal.",
+     "definitionFit": "Someone from the country just south of the United States is one example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "caught"
+    }
+   }
   },
   {
    "number": 12,
@@ -228,7 +846,48 @@
     "text": "Hospital records about disease",
     "enumeration": "8"
    },
-   "solution": "SHINGLES"
+   "solution": "SHINGLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "disease",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 17,
+       "note": "about means around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "records",
+       "at": 9,
+       "gives": "SINGLES",
+       "note": "singles are records with one main song on each side"
+      },
+      {
+       "words": "Hospital",
+       "at": 0,
+       "gives": "H",
+       "note": "H is the sign for a hospital"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hospital's medical files on an illness.",
+     "walkthrough": "The records are the vinyl kind, and 'about' puts them around the hospital's H.",
+     "definitionFit": "A viral illness with a painful rash, caused by the chickenpox virus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "records"
+    }
+   }
   },
   {
    "number": 13,
@@ -242,7 +901,77 @@
     "text": "Bloomer in AA guide book returned by the French",
     "enumeration": "6"
    },
-   "solution": "AZALEA"
+   "solution": "AZALEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bloomer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in places some letters within others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "AA",
+       "at": 11,
+       "note": "taken as written"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "by",
+         "at": 34,
+         "note": "by sets one piece next to another, side by side"
+        }
+       ],
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "returned",
+           "at": 25,
+           "note": "returned means gone back, so the letters run backwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "guide book",
+           "at": 14,
+           "gives": "AZ",
+           "note": "an A-Z is a British book of street maps"
+          }
+         ]
+        },
+        {
+         "words": "the French",
+         "at": 37,
+         "gives": "LE",
+         "note": "le is French for the"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The French send back a motoring guide with a blunder in it.",
+     "walkthrough": "'Bloomer' suggests a mistake, but this one blooms. 'AA guide book' suggests the British motoring club, but the book is a street atlas, 'returned', and 'in' puts it within the club's letters.",
+     "definitionFit": "A flowering shrub, so literally a thing that blooms."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bloomer"
+    }
+   }
   },
   {
    "number": 14,
@@ -256,7 +985,48 @@
     "text": "Cancelled camp after sporting violation",
     "enumeration": "7"
    },
-   "solution": "OFFSIDE"
+   "solution": "OFFSIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sporting violation",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 15,
+       "note": "after says which piece comes later in the order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cancelled",
+       "at": 0,
+       "gives": "OFF",
+       "note": "a match that is off has been cancelled"
+      },
+      {
+       "words": "camp",
+       "at": 10,
+       "gives": "SIDE",
+       "note": "a camp is one party or faction in a dispute"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A training camp is called off because someone broke the rules of sport.",
+     "walkthrough": "Read 'camp after' as the camp coming second. It is a faction, not tents.",
+     "definitionFit": "An attacker's illegal position in football, penalised with a free kick."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "camp"
+    }
+   }
   },
   {
    "number": 15,
@@ -269,6 +1039,42 @@
    "clue": {
     "text": "Regretted sounding discourteous",
     "enumeration": "4"
+   },
+   "solution": "RUED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Regretted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "RUED",
+     "indicators": [
+      {
+       "text": "sounding",
+       "at": 10,
+       "note": "sounding says a word is taken by ear, not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "discourteous",
+       "at": 19,
+       "gives": "RUDE",
+       "note": "discourteous means rude"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone was sorry for having come across as impolite.",
+     "definitionFit": "To rue a thing is to be sorry about it, here in the past tense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sounding"
+    }
    }
   },
   {
@@ -283,7 +1089,59 @@
     "text": "Kingsley doesn't have a lot; that's bad luck",
     "enumeration": "10"
    },
-   "solution": "MISFORTUNE"
+   "solution": "MISFORTUNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bad luck",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "doesn't have",
+         "at": 9,
+         "note": "not having something means it is missing, so it is taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Kingsley",
+         "at": 0,
+         "gives": "AMIS",
+         "note": "Kingsley Amis wrote the novel Lucky Jim"
+        },
+        {
+         "words": "a",
+         "at": 22,
+         "gives": "A",
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "lot",
+       "at": 24,
+       "gives": "FORTUNE",
+       "note": "your lot is your fate in life"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sympathy for a man named Kingsley who is short of possessions.",
+     "walkthrough": "Kingsley is the novelist Amis, and 'doesn't have' strips his A to leave MIS. 'A lot' splits: the A goes, and 'lot' means fate.",
+     "definitionFit": "Ill chance or adversity, something unlucky that befalls a person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lot"
+    }
+   }
   },
   {
    "number": 17,
@@ -297,7 +1155,51 @@
     "text": "Undies, half fur, gradually weaken",
     "enumeration": "9"
    },
-   "solution": "UNDERNINE"
+   "solution": "UNDERMINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gradually weaken",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half",
+         "at": 8,
+         "note": "half says only part of a word is used, three letters out of six"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Undies",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "fur",
+       "at": 13,
+       "gives": "ERMINE",
+       "note": "ermine is the white winter fur of a stoat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Underwear made partly of fur slowly saps someone's strength.",
+     "walkthrough": "The comma misleads: 'half' belongs to 'Undies', keeping UND, and not to the fur.",
+     "definitionFit": "To sap little by little, as if digging away the foundations."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "half"
+    }
+   }
   },
   {
    "number": 18,
@@ -311,7 +1213,41 @@
     "text": "Nark, getting home late",
     "enumeration": "8"
    },
-   "solution": "INFORMER"
+   "solution": "INFORMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nark",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "home",
+       "at": 14,
+       "gives": "IN",
+       "note": "to be in is to be at home"
+      },
+      {
+       "words": "late",
+       "at": 19,
+       "gives": "FORMER",
+       "note": "late means previous, as in the late prime minister"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A police spy arrives back after dark.",
+     "walkthrough": "'Nark' is British slang for a police spy. 'Late' means previous, not behind time.",
+     "definitionFit": "One who passes secrets to the police."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "late"
+    }
+   }
   },
   {
    "number": 19,
@@ -322,10 +1258,68 @@
    },
    "length": 10,
    "clue": {
-    "text": "Dressing after 3l days in, as one's going out",
+    "text": "Dressing after 31 days in, as one's going out",
     "enumeration": "10"
    },
-   "solution": "MAYONNAISE"
+   "solution": "MAYONNAISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dressing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 9,
+       "note": "after says which piece comes later in the order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "31 days",
+       "at": 15,
+       "gives": "MAY",
+       "note": "May is a month of 31 days"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "going out",
+         "at": 36,
+         "note": "going out suggests leaving the usual position, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "in",
+         "at": 23,
+         "note": "taken as written"
+        },
+        {
+         "words": "as one's",
+         "at": 27,
+         "gives": "ASONE",
+         "note": "as one is taken as written, without the 's"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone stuck indoors for a month is at last putting on clothes for an evening out.",
+     "walkthrough": "'Dressing' is for salad, not clothes. 'Going out' makes ONNAISE, which comes 'after' the month.",
+     "definitionFit": "A creamy sauce of egg yolk and oil, used on salads."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dressing"
+    }
+   }
   },
   {
    "number": 19,
@@ -339,7 +1333,60 @@
     "text": "Mother volunteers to stick up for beastly opponent",
     "enumeration": "7"
    },
-   "solution": "MATADOR"
+   "solution": "MATADOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "beastly opponent",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Mother",
+       "at": 0,
+       "gives": "MA",
+       "note": "ma is an informal word for mother"
+      },
+      {
+       "words": "volunteers",
+       "at": 7,
+       "gives": "TA",
+       "note": "the TA was the Territorial Army, Britain's volunteer reserve"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 27,
+         "note": "in a down clue, up means reading from the bottom upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "stick",
+         "at": 21,
+         "gives": "ROD",
+         "note": "a rod is a stick"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mum offers to defend a thoroughly nasty rival.",
+     "walkthrough": "'Stick up for' breaks apart: 'up' turns ROD into DOR. The TA, Territorial Army, was Britain's volunteer reserve.",
+     "definitionFit": "A bullfighter's opponent is a beast, so 'beastly' is taken literally."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "beastly"
+    }
+   }
   },
   {
    "number": 20,
@@ -353,7 +1400,51 @@
     "text": "Bride's reply to front line hero",
     "enumeration": "4"
    },
-   "solution": "IDOL"
+   "solution": "IDOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hero",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bride's reply",
+       "at": 0,
+       "gives": "IDO",
+       "note": "I do is what a bride answers at her wedding"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "front",
+         "at": 17,
+         "note": "the front of something is its start, so take the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "line",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bride answers the soldier who fought in the front line.",
+     "walkthrough": "'Front line' is not a battlefield phrase here: 'front' takes the L of 'line'.",
+     "definitionFit": "Someone greatly admired or worshipped by fans."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "front"
+    }
+   }
   },
   {
    "number": 21,
@@ -367,7 +1458,42 @@
     "text": "Angela's cooked food",
     "enumeration": "7"
    },
-   "solution": "LASAGNE"
+   "solution": "LASAGNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "food",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "cooked",
+       "at": 9,
+       "note": "cooking changes the ingredients, so the letters are changed about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Angela's",
+       "at": 0,
+       "gives": "ANGELAS",
+       "note": "taken as written, with its S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Angela has made dinner.",
+     "walkthrough": "'Cooked' rearranges all the letters of ANGELA'S, the S included.",
+     "definitionFit": "An Italian dish of layered pasta sheets, sauce and cheese."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cooked"
+    }
+   }
   },
   {
    "number": 22,
@@ -381,7 +1507,59 @@
     "text": "Force Frenchman to exercise in the saddle",
     "enumeration": "6"
    },
-   "solution": "COMPEL"
+   "solution": "COMPEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Force",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 28,
+       "note": "in places some letters within others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the saddle",
+       "at": 31,
+       "gives": "COL",
+       "note": "a col is a saddle, the dip between two mountain peaks"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Frenchman",
+         "at": 6,
+         "gives": "M",
+         "note": "M is short for Monsieur"
+        },
+        {
+         "words": "exercise",
+         "at": 19,
+         "gives": "PE",
+         "note": "PE is physical education, exercise at school"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Making a Frenchman keep fit on horseback.",
+     "walkthrough": "The saddle belongs to a mountain ridge rather than a horse, and 'in' puts MPE inside it.",
+     "definitionFit": "Both verbs mean to make someone do something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "saddle"
+    }
+   }
   },
   {
    "number": 23,
@@ -395,7 +1573,48 @@
     "text": "Candle maker entirely in drag",
     "enumeration": "6"
    },
-   "solution": "TALLOW"
+   "solution": "TALLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Candle maker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in places some letters within others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drag",
+       "at": 25,
+       "gives": "TOW",
+       "note": "to drag something along is to tow it"
+      },
+      {
+       "words": "entirely",
+       "at": 13,
+       "gives": "ALL",
+       "note": "entirely means all"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chandler dressed completely in women's clothes.",
+     "walkthrough": "The candle maker is a substance rather than a person, and 'in' puts ALL inside the pulling kind of drag.",
+     "definitionFit": "Hard animal fat, the stuff from which cheap candles were made."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "drag"
+    }
+   }
   },
   {
    "number": 24,
@@ -408,6 +1627,57 @@
    "clue": {
     "text": "Comes ashore and hides in hollow logs",
     "enumeration": "5"
+   },
+   "solution": "LANDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Comes ashore",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "hides in",
+       "at": 17,
+       "note": "what hides in something goes inside it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "hollow",
+         "at": 26,
+         "note": "a hollow thing has nothing in the middle, so only the first and last letters stay"
+        }
+       ],
+       "parts": [
+        {
+         "words": "logs",
+         "at": 33
+        }
+       ]
+      },
+      {
+       "words": "and",
+       "at": 13,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fugitive reaches the beach and takes cover inside empty tree trunks.",
+     "walkthrough": "The innocent 'and' is what 'hides in' LS, which is 'logs' made 'hollow'.",
+     "definitionFit": "Arrives on shore from the sea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "and"
+    }
    }
   },
   {
@@ -422,7 +1692,47 @@
     "text": "Postpones for a time a day in French Nova Scotia",
     "enumeration": "8"
    },
-   "solution": "ADJOURNS"
+   "solution": "ADJOURNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Postpones",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a time",
+       "at": 14,
+       "gives": "AD",
+       "note": "AD, Anno Domini, labels a time: the years since the birth of Christ"
+      },
+      {
+       "words": "a day in French",
+       "at": 21,
+       "gives": "JOUR",
+       "note": "jour is French for day"
+      },
+      {
+       "words": "Nova Scotia",
+       "at": 37,
+       "gives": "NS",
+       "note": "NS is the postal abbreviation for Nova Scotia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone puts off a day trip to a French-speaking part of Canada.",
+     "walkthrough": "'For a time' reads as part of the definition, but 'a time' supplies AD, the era.",
+     "definitionFit": "Puts off to a later date, as a court or committee does with a meeting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "time"
+    }
+   }
   },
   {
    "number": 26,
@@ -436,7 +1746,62 @@
     "text": "Was last yet developed eyelid trouble",
     "enumeration": "4"
    },
-   "solution": "STYE"
+   "solution": "STYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "eyelid trouble",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "last",
+         "at": 4,
+         "note": "last points to the final letter of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Was",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "developed",
+         "at": 13,
+         "note": "something developed has changed form, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "yet",
+         "at": 9,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who finished at the back has gone on to get a sore eye.",
+     "walkthrough": "'Last' takes the S of 'Was', and 'developed' turns YET into TYE.",
+     "definitionFit": "A swollen, inflamed spot at the edge of the eye."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "last"
+    }
+   }
   },
   {
    "number": 27,
@@ -450,7 +1815,41 @@
     "text": "Made tiny monkey with mine",
     "enumeration": "8"
    },
-   "solution": "DYNAMITE"
+   "solution": "DYNAMITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mine",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "monkey with",
+       "at": 10,
+       "note": "to monkey with something is to tamper with it, so letters are disturbed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Made tiny",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone shrank a monkey that belonged to a person like me.",
+     "walkthrough": "'Monkey' is a verb: to 'monkey with' is to tamper, so the letters of MADE TINY are rearranged. 'Mine' is the explosive sense.",
+     "definitionFit": "Both are explosives, or as verbs mean to blow up with a buried charge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "monkey"
+    }
+   }
   },
   {
    "number": 28,
@@ -464,7 +1863,29 @@
     "text": "Appear well",
     "enumeration": "6"
    },
-   "solution": "SPRING"
+   "solution": "SPRING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Appear",
+      "at": 0,
+      "meaning": "to come up suddenly, as weeds do"
+     },
+     {
+      "text": "well",
+      "at": 7,
+      "meaning": "a place where water comes out of the ground"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Well' is a noun, a source of water, not the healthy kind the phrase suggests.",
+     "definitionFit": "To emerge suddenly is to leap into view; a source of water is a natural outflow from the ground."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "well"
+    }
+   }
   },
   {
    "number": 29,
@@ -478,7 +1899,48 @@
     "text": "Kept coloured suit inside",
     "enumeration": "8"
    },
-   "solution": "RESERVED"
+   "solution": "RESERVED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kept",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 19,
+       "note": "inside places some letters within others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "coloured",
+       "at": 5,
+       "gives": "RED",
+       "note": "red is an example of being coloured"
+      },
+      {
+       "words": "suit",
+       "at": 14,
+       "gives": "SERVE",
+       "note": "to suit a purpose is to serve it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone left a brightly coloured outfit indoors.",
+     "walkthrough": "'Suit' is a verb, to do for a purpose, and goes 'inside' the colour.",
+     "definitionFit": "Held back for later or set aside for someone, like a table."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "suit"
+    }
+   }
   },
   {
    "number": 30,
@@ -491,6 +1953,65 @@
    "clue": {
     "text": "Fancy Les taking girl behind bush!",
     "enumeration": "6"
+   },
+   "solution": "SLEEVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bush",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 10,
+       "note": "taking means acquiring, so a further piece is added on"
+      },
+      {
+       "text": "behind",
+       "at": 22,
+       "note": "behind says which piece comes at the rear"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Fancy",
+         "at": 0,
+         "note": "fancy can mean ornate or elaborate, so plain letters are reworked"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Les",
+         "at": 6,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "girl",
+       "at": 17,
+       "gives": "EVE",
+       "note": "Eve is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shock that Les would lead a girl off behind the shrubbery!",
+     "walkthrough": "The bush is an engineer's, a metal lining for a hole. 'Fancy' turns LES into SLE; 'taking' and 'behind' attach the girl at the rear.",
+     "definitionFit": "In engineering, each is a tube-shaped lining fitted round a shaft or in a hole."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bush"
+    }
    }
   }
  ]
