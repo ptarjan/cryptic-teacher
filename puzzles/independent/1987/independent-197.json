@@ -15,8 +15,51 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "28 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "GODFATHER",
+    "sure": 98,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "APPLEOFDISCORD",
+    "sure": 99,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "DOWNMEMORYLANE",
+    "sure": 97,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "LETUP",
+    "sure": 96,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "CRIMEREPORTER",
+    "sure": 97,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "ARTICLE",
+    "sure": 98,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "RAKE",
+    "sure": 94,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +72,29 @@
    "clue": {
     "text": "Well-known film sponsor",
     "enumeration": "9"
+   },
+   "solution": "GODFATHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Well-known film",
+      "at": 0,
+      "meaning": "the 1972 Mafia picture starring Marlon Brando, usually with 'The' in front"
+     },
+     {
+      "text": "sponsor",
+      "at": 16,
+      "meaning": "someone who makes the promises for a child at a christening"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Film sponsor' reads as one phrase, a movie's backer; the two words belong to different definitions, and the sponsor is at a baptism.",
+     "definitionFit": "Coppola's Mafia classic is the film, and a man who speaks for a baby at baptism is its sponsor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sponsor"
+    }
    }
   },
   {
@@ -42,6 +108,67 @@
    "clue": {
     "text": "Lively dance — girl puts on fat out one",
     "enumeration": "8"
+   },
+   "solution": "GALLIARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lively dance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "puts on",
+       "at": 20,
+       "note": "to put something on is to add it, so one part is attached to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "girl",
+       "at": 15,
+       "gives": "GAL",
+       "note": "gal is an informal word for a girl"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 32,
+         "note": "out here means on the outside, so one part goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fat",
+         "at": 28,
+         "gives": "LARD",
+         "note": "lard is pig fat used in cooking"
+        },
+        {
+         "words": "one",
+         "at": 36,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At an energetic dance a young woman is putting on weight.",
+     "walkthrough": "'Out' is short for 'outside': LARD goes round the Roman one, and 'puts on' joins the result to the girl.",
+     "definitionFit": "A spirited leaping dance in triple time, popular at the Elizabethan court."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -55,6 +182,48 @@
    "clue": {
     "text": "Stop here before mine has come to an end",
     "enumeration": "5"
+   },
+   "solution": "DETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "here before",
+       "at": 5,
+       "note": "the part wanted stands here in front of some other letters, which are not used"
+      }
+     ],
+     "parts": [
+      {
+       "words": "come to an end",
+       "at": 26,
+       "gives": "DETERMINE",
+       "note": "determine, in legal use, means to come to an end, as a lease does"
+      },
+      {
+       "words": "mine",
+       "at": 17,
+       "gives": "MINE",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Halt at this spot, short of where the pit finishes.",
+     "walkthrough": "Put what you want 'here before' MINE and you have DETERMINE, the lawyer's word for coming to an end; so take MINE away.",
+     "definitionFit": "To discourage someone from acting is to stop them doing it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mine"
+    }
    }
   },
   {
@@ -78,6 +247,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "APPLEOFDISCORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruitful cause of dispute in Greek beauty contest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fruitful cause of dispute in Greek beauty contest",
+       "at": 0,
+       "note": "'fruitful' is literal: the goddesses Hera, Athena and Aphrodite quarrelled over a piece of fruit, and Paris was the judge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The judging of a pageant in Athens keeps producing rows.",
+     "walkthrough": "'Fruitful' means productive at first glance; here the cause of the quarrel really was a fruit, the golden prize that Paris awarded to Aphrodite.",
+     "definitionFit": "Eris, goddess of strife, threw the golden fruit marked 'for the fairest' that set three goddesses quarrelling."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Fruitful"
+    }
    }
   },
   {
@@ -91,6 +289,58 @@
    "clue": {
     "text": "Drug remains and is to be found in hospitals",
     "enumeration": "7"
+   },
+   "solution": "HASHISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drug",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to be found in",
+       "at": 20,
+       "note": "something found in another thing is inside it, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hospitals",
+       "at": 35,
+       "gives": "HH",
+       "note": "H is the map abbreviation for hospital, here twice for the plural"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "remains",
+         "at": 5,
+         "gives": "ASH",
+         "note": "ash is what remains after a fire"
+        },
+        {
+         "words": "is",
+         "at": 17,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Medicine is still around and available on the wards.",
+     "walkthrough": "'Remains' looks like a verb but is a noun, what a fire leaves; the plural 'hospitals' gives an H at each side.",
+     "definitionFit": "The resin of the cannabis plant, taken as an illegal drug."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "remains"
+    }
    }
   },
   {
@@ -103,6 +353,11 @@
    "length": 7,
    "clue": {
     "text": "Overturning or crashing had to"
+   },
+   "solution": "ROADHOG",
+   "annotationWithheld": {
+    "why": "Held as 'Overturning or crashing had to' with no letter count: the clue is cut short. ROADHOG fits every crossing and is an anagram of OR + HAD + GO, so 'go' and the definition are missing.",
+    "clue": "Overturning or crashing had to"
    }
   },
   {
@@ -116,6 +371,43 @@
    "clue": {
     "text": "Stabling of poetic character, it's said",
     "enumeration": "4"
+   },
+   "solution": "MEWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stabling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "MEWS",
+     "indicators": [
+      {
+       "text": "it's said",
+       "at": 30,
+       "note": "what is said is heard, so a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "poetic character",
+       "at": 12,
+       "gives": "MUSE",
+       "note": "a Muse is one of the Greek goddesses who inspire poets"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody out of a poem is apparently being put up in a stable.",
+     "walkthrough": "The poetic character is the goddess who inspires poems rather than a figure inside one.",
+     "definitionFit": "A set of stables round a yard or lane, now often turned into smart London houses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "character"
+    }
    }
   },
   {
@@ -127,8 +419,43 @@
    },
    "length": 9,
    "clue": {
-    "text": "Site meant to be developed as small caté",
+    "text": "Site meant to be developed as small café",
     "enumeration": "9"
+   },
+   "solution": "ESTAMINET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "small café",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to be developed",
+       "at": 11,
+       "note": "developing something changes its form, so letters are worked into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Site meant",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plot of land is earmarked for a little coffee shop.",
+     "walkthrough": "'Developed' sounds like building work on the site, but it reworks letters; the result is a French word.",
+     "definitionFit": "A French word for a modest bar or bistro serving drinks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "developed"
+    }
    }
   },
   {
@@ -142,6 +469,48 @@
    "clue": {
     "text": "Expression always put into squeal",
     "enumeration": "6"
+   },
+   "solution": "SAYING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Expression",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put into",
+       "at": 18,
+       "note": "to put a thing into another is to place it inside, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "squeal",
+       "at": 27,
+       "gives": "SING",
+       "note": "to sing is slang for informing on accomplices"
+      },
+      {
+       "words": "always",
+       "at": 11,
+       "gives": "AY",
+       "note": "ay is an old poetic word for always or ever"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "However the creature squeals, there is real feeling in it.",
+     "walkthrough": "To 'squeal' is to inform on fellow criminals rather than to shriek.",
+     "definitionFit": "A common phrase or proverb is an expression."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "squeal"
+    }
    }
   },
   {
@@ -165,6 +534,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DOWNMEMORYLANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where the road takes older people who are jogging?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where the road takes older people who are jogging?",
+       "at": 0,
+       "note": "the jogging is of the mind, not the legs, and the road is a figurative one into the past"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some pensioners are out for a run along the street.",
+     "walkthrough": "What is jogged is recollection, not the body, and the road is the proverbial one that the nostalgic travel.",
+     "definitionFit": "Older people who are reminiscing are said to take a trip along this figurative road."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "jogging"
+    }
    }
   },
   {
@@ -184,6 +582,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LETUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stop",
+      "at": 0,
+      "meaning": "to ease off or cease, as rain may do"
+     },
+     {
+      "text": "to admit climbers?",
+      "at": 5,
+      "meaning": "to allow people to go higher"
+     }
+    ],
+    "explanation": {
+     "surface": "A halt is called so that some mountaineers can come in.",
+     "walkthrough": "The second definition takes the two words literally: climbers are allowed to ascend.",
+     "definitionFit": "Rain that eases off or ceases does this; and those allowed to ascend are being admitted upwards."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "admit"
+    }
    }
   },
   {
@@ -197,6 +620,42 @@
    "clue": {
     "text": "Why a store that's well organised is unlikely to go under",
     "enumeration": "9"
+   },
+   "solution": "SEAWORTHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unlikely to go under",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "that's well organised",
+       "at": 12,
+       "note": "organising things means putting them into a new order, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Why a store",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The reason an efficiently run shop will probably not go bust.",
+     "walkthrough": "'Go under' suggests bankruptcy, but here it means to sink.",
+     "definitionFit": "A vessel fit for a voyage is one that should not sink."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "under"
+    }
    }
   },
   {
@@ -210,6 +669,45 @@
    "clue": {
     "text": "P.M once beheaded by foreigner",
     "enumeration": "7"
+   },
+   "solution": "ISRAELI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "foreigner",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "beheaded",
+       "at": 9,
+       "note": "to behead is to cut off the top, so the first letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "P.M once",
+       "at": 0,
+       "gives": "DISRAELI",
+       "note": "Benjamin Disraeli was a Victorian British prime minister"
+      },
+      {
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A former prime minister has had their head chopped off by somebody from abroad.",
+     "walkthrough": "'Beheaded' takes the D from Disraeli, the Victorian British prime minister; 'by' only joins the two halves.",
+     "definitionFit": "To a British solver, a citizen of this Middle Eastern country is from abroad."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "beheaded"
+    }
    }
   },
   {
@@ -223,6 +721,42 @@
    "clue": {
     "text": "He arranged trap, having knack of using a person",
     "enumeration": "7"
+   },
+   "solution": "HANGMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He arranged trap",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "knack of using",
+       "at": 25,
+       "gives": "HANG",
+       "note": "to get the hang of something is to learn how to use it"
+      },
+      {
+       "words": "a person",
+       "at": 40,
+       "gives": "MAN",
+       "note": "a man is a person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone skilled at exploiting people laid a snare.",
+     "walkthrough": "The trap is the trapdoor of the gallows, not a snare.",
+     "definitionFit": "An executioner set up the trapdoor through which the condemned fell."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "trap"
+    }
    }
   },
   {
@@ -250,6 +784,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "RUBOFTHEGREEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "outside interference?",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "difficulty",
+       "at": 19,
+       "gives": "RUB",
+       "note": "a rub is a snag, as in Hamlet's 'there's the rub'"
+      },
+      {
+       "words": "Environmentalist's",
+       "at": 0,
+       "gives": "OFTHEGREEN",
+       "note": "an environmentalist is a Green, and the possessive is turned round into 'of the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A conservation campaigner has trouble with people meddling from elsewhere.",
+     "walkthrough": "The possessive puts the environmentalist's part after the difficulty.",
+     "definitionFit": "In golf, the phrase covers a ball being accidentally stopped or deflected by an outside agency."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outside"
+    }
    }
   },
   {
@@ -263,6 +832,41 @@
    "clue": {
     "text": "Return to bet on course",
     "enumeration": "9"
+   },
+   "solution": "BACKTRACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Return",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to bet on",
+       "at": 7,
+       "gives": "BACK",
+       "note": "to back a horse is to bet on it"
+      },
+      {
+       "words": "course",
+       "at": 17,
+       "gives": "TRACK",
+       "note": "a track is a course for racing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gambler goes back to place wagers at the races.",
+     "walkthrough": "'Return' is the whole definition; 'to' belongs with 'bet on'.",
+     "definitionFit": "To retrace your steps is to return the way you came."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Return"
+    }
    }
   },
   {
@@ -276,6 +880,48 @@
    "clue": {
     "text": "Amount of rise long included in allowance",
     "enumeration": "8"
+   },
+   "solution": "GRADIENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Amount of rise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "included in",
+       "at": 20,
+       "note": "what is included is contained, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "allowance",
+       "at": 32,
+       "gives": "GRANT",
+       "note": "a grant is money allowed to someone, such as a student"
+      },
+      {
+       "words": "long",
+       "at": 15,
+       "gives": "DIE",
+       "note": "to be dying for something is to long for it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An increase has for some time been built into someone's pay.",
+     "walkthrough": "'Long' looks like a stretch of time but is the verb meaning to yearn.",
+     "definitionFit": "The steepness of a slope, measured by how much it rises over a distance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "long"
+    }
    }
   },
   {
@@ -295,6 +941,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CRIMEREPORTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's given offence as a story-teller",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He's given offence as a story-teller",
+       "at": 0,
+       "note": "the offence is a breach of the law handed out as a job, and the stories are in a newspaper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A raconteur has upset the audience.",
+     "walkthrough": "'Given offence' looks like causing upset; instead a newspaper assigns the person an illegal act to write up.",
+     "definitionFit": "This journalist is handed offences, such as murders and robberies, to write stories about."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "offence"
+    }
    }
   },
   {
@@ -314,6 +989,47 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "EYEWASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deception",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to note",
+       "at": 10,
+       "gives": "EYE",
+       "note": "to eye something is to observe it"
+      },
+      {
+       "words": "beside",
+       "at": 18,
+       "gives": "W",
+       "note": "W is the abbreviation for with, meaning alongside"
+      },
+      {
+       "words": "trees",
+       "at": 25,
+       "gives": "ASH",
+       "note": "ash can be a collective word for a group of such trees"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Keep an eye out for trickery near the wood.",
+     "walkthrough": "'Note' is a verb here, to observe, so it does not supply a musical letter.",
+     "definitionFit": "An informal word for nonsense meant to mislead or hoodwink."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
    }
   },
   {
@@ -327,6 +1043,41 @@
    "clue": {
     "text": "Art seen distorted by reality",
     "enumeration": "7"
+   },
+   "solution": "EARNEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "reality",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "distorted",
+       "at": 9,
+       "note": "distorting something twists it out of shape, so letters are moved about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Art seen",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The real world gets in the way of how we look at paintings.",
+     "walkthrough": "'By' only joins; the definition is a noun, the sense heard in 'in' this, meaning for real.",
+     "definitionFit": "As a noun it means seriousness or the real thing, as opposed to jest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "distorted"
+    }
    }
   },
   {
@@ -340,6 +1091,53 @@
    "clue": {
     "text": "Old hedges about to be pulled up by rope",
     "enumeration": "6"
+   },
+   "solution": "HAWSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rope",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Old hedges",
+       "at": 0,
+       "gives": "HAWS",
+       "note": "haw is an old word for a hedge or hedged enclosure"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to be pulled up",
+         "at": 17,
+         "note": "in a down entry, pulling up makes the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "about",
+         "at": 11,
+         "gives": "RE",
+         "note": "re means about or concerning"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ancient hedgerows are going to be uprooted with a line.",
+     "walkthrough": "'About' looks like part of 'about to be'; it is RE, and being 'pulled up' in a down light makes it ER.",
+     "definitionFit": "A thick rope or cable for mooring or towing a ship."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -353,6 +1151,29 @@
    "clue": {
     "text": "Object to a clause",
     "enumeration": "7"
+   },
+   "solution": "ARTICLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Object",
+      "at": 0,
+      "meaning": "a thing or item, as of clothing"
+     },
+     {
+      "text": "a clause",
+      "at": 10,
+      "meaning": "a numbered section of a treaty or contract"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Object' looks like a verb, protesting about a clause; it is the noun meaning a thing.",
+     "definitionFit": "It can be a thing, as an item of clothing is, or a separate section of a legal document."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Object"
+    }
    }
   },
   {
@@ -366,6 +1187,63 @@
    "clue": {
     "text": "Night prowler shows some hesitation going over road",
     "enumeration": "7"
+   },
+   "solution": "REYNARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Night prowler",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "going over",
+         "at": 36,
+         "note": "something going over is being turned, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "some",
+           "at": 20,
+           "gives": "ANY",
+           "note": "some means any, as in 'have you any?'"
+          },
+          {
+           "words": "hesitation",
+           "at": 25,
+           "gives": "ER",
+           "note": "er is a sound made when hesitating"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "road",
+       "at": 47,
+       "gives": "RD"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A creature of the dark pauses nervously before crossing the street.",
+     "walkthrough": "'Going over' looks like crossing the road, but it turns ANY ER into REYNA before the road is added.",
+     "definitionFit": "The traditional name for the fox, an animal that hunts after dark."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -379,6 +1257,53 @@
    "clue": {
     "text": "To stop flight upsets airline a bit",
     "enumeration": "5"
+   },
+   "solution": "ABORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To stop flight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upsets",
+         "at": 15,
+         "note": "to upset is to turn over, so in a down entry the letters are read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "airline",
+         "at": 22,
+         "gives": "BA",
+         "note": "BA is British Airways"
+        }
+       ]
+      },
+      {
+       "words": "a bit",
+       "at": 30,
+       "gives": "ORT",
+       "note": "an ort is an old word for a scrap of food"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Grounding a plane is a mild annoyance to the carrier.",
+     "walkthrough": "'Upsets' turns BA, British Airways, into AB; 'a bit' is not a small degree but ORT, an old word for a leftover scrap.",
+     "definitionFit": "To call off a mission, take-off or space flight before it is completed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bit"
+    }
    }
   },
   {
@@ -392,6 +1317,41 @@
    "clue": {
     "text": "A rise acts perversely to cause spiral maybe",
     "enumeration": "9"
+   },
+   "solution": "STAIRCASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "spiral maybe",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perversely",
+       "at": 12,
+       "note": "perverse means contrary or turned from the proper way, so letters go astray"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A rise acts",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An increase in prices has the unwelcome effect of setting off an inflationary spiral.",
+     "walkthrough": "The economic spiral is a disguise: 'maybe' says it is one example, the winding sort.",
+     "definitionFit": "A spiral one is an example of a flight of steps."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spiral"
+    }
    }
   },
   {
@@ -405,6 +1365,41 @@
    "clue": {
     "text": "House one has to show beforehand",
     "enumeration": "5"
+   },
+   "solution": "ABODE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "House",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one",
+       "at": 6,
+       "gives": "A",
+       "note": "one can be replaced by the article a"
+      },
+      {
+       "words": "to show beforehand",
+       "at": 14,
+       "gives": "BODE",
+       "note": "to bode is to be an omen of something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An estate agent has a property to show first.",
+     "walkthrough": "'Show beforehand' suggests a viewing of the house; it means to foretell.",
+     "definitionFit": "A formal or old-fashioned word for the place where someone lives."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "show"
+    }
    }
   },
   {
@@ -418,6 +1413,35 @@
    "clue": {
     "text": "Shoot along slope to get clear",
     "enumeration": "4"
+   },
+   "solution": "RAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shoot along",
+      "at": 0,
+      "meaning": "to sweep a line of troops or a ship with gunfire from end to end"
+     },
+     {
+      "text": "slope",
+      "at": 12,
+      "meaning": "a slant, as of a stage or a mast"
+     },
+     {
+      "text": "to get clear",
+      "at": 18,
+      "meaning": "to tidy leaves or stones off the ground"
+     }
+    ],
+    "explanation": {
+     "surface": "A skier hurtles down the hillside to escape.",
+     "walkthrough": "Three definitions run together as one escape scene: gunfire, a tilt such as a stage has, and a gardener's tidying.",
+     "definitionFit": "Gunfire sweeping a line, the tilt of a stage, and tidying leaves off a lawn all share this word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shoot"
+    }
    }
   },
   {
@@ -431,6 +1455,54 @@
    "clue": {
     "text": "Barbarian's stolen number before drink",
     "enumeration": "9"
+   },
+   "solution": "HOTTENTOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Barbarian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 26,
+       "note": "before says one part stands ahead of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stolen",
+       "at": 12,
+       "gives": "HOT",
+       "note": "hot is slang for stolen, of goods"
+      },
+      {
+       "words": "number",
+       "at": 19,
+       "gives": "TEN",
+       "note": "ten is a number"
+      },
+      {
+       "words": "drink",
+       "at": 33,
+       "gives": "TOT",
+       "note": "a tot is a small measure of spirits"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An uncouth type has pinched quite a few things before having a drink.",
+     "walkthrough": "The 's is 'is' in the surface and only a join in the wordplay.",
+     "definitionFit": "An offensive colonial name for the Khoikhoi of southern Africa, which old dictionaries also give as a term for an uncivilised person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
    }
   }
  ]
