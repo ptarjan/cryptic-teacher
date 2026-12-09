@@ -109,7 +109,8 @@ def settled_ids(puzzle):
 def definition_lights(puzzle):
     """The entries to second-solve: a model's own answer to an annotated clue
     with no wordplay or a cryptic one, not printed, graded, reopened or looked
-    at, and not part of a linked answer."""
+    at, and not part of a linked answer or one a themed puzzle alters (the
+    crossings spell the altered form, so a solver from the clue always differs)."""
     if provenance.solution_origin_from_file(puzzle) != "model" or puzzle.get("numeric") is True:
         return []
     skip = settled_ids(puzzle) | set(leader_of(puzzle["entries"]))
@@ -117,7 +118,7 @@ def definition_lights(puzzle):
     for e in puzzle["entries"]:
         ann = e.get("annotation")
         if (entry_id(e) in skip or not isinstance(ann, dict) or not letters(e.get("solution"))
-                or len(e.get("group") or []) > 1 or not (e.get("clue") or {}).get("text")):
+                or e.get("alteration") or len(e.get("group") or []) > 1 or not (e.get("clue") or {}).get("text")):
             continue
         wp = ann.get("wordplay")
         if wp is None or (isinstance(wp, dict) and wp.get("op") == "cryptic"):

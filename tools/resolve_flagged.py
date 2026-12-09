@@ -56,6 +56,7 @@ def pending_lights(puzzle):
     return [eid for eid, r in (d.get("looked") or {}).items()
             if isinstance(r, dict) and r.get("flag") and "now" not in r and eid in by
             and by[eid].get("solution") and eid not in printed and eid not in done
+            and not by[eid].get("alteration")   # no blank may end one, and the crossings spell the altered answer
             and len(by[eid].get("group") or []) <= 1]
 
 

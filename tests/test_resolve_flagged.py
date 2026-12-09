@@ -36,6 +36,9 @@ head["solutions"] = {**head["solutions"], "looked": {
     "16-across": {"answer": "JUMPS", "sure": 90, "flag": True}}}
 check("the fixture is a published puzzle: every light answered", fetch_puzzle.puzzle_is_solved(head))
 check("both flagged lights are pending", F.pending_lights(head) == ["12-across", "16-across"])
+altered = copy.deepcopy(head)
+{entry_id(e): e for e in altered["entries"]}["12-across"]["alteration"] = {"from": "LEAP"}
+check("a light the theme alters is never re-solved: no file may hold it blank", F.pending_lights(altered) == ["16-across"])
 
 free = next(i for i, c in enumerate(S.cells(by["16-across"]))
             if not any(c in S.cells(o) for o in head["entries"] if o is not by["16-across"]))

@@ -1493,7 +1493,7 @@ look_refill() {
   marked=$(look_marked)
   if [ $(( now - LOOK_RESOLVE_US )) -ge $(( 600 * 1000000 )) ]; then
     LOOK_RESOLVE_US=$now
-    for id in $(python3 tools/resolve_flagged.py --ids 3 2>/dev/null); do
+    for id in $(python3 tools/resolve_flagged.py --ids $(( 3 + $(wc -w <<<"$marked") )) 2>/dev/null); do
       grep -qxF "$id" <<<"$marked" || LOOK_QUEUE+=("resolve:$id")
     done
   fi
@@ -1511,7 +1511,7 @@ look_refill() {
   fi
   # Nothing left to look at: the lane is free for every flagged puzzle, not three per ten minutes.
   if [ ${#LOOK_QUEUE[@]} -eq 0 ]; then
-    for id in $(python3 tools/resolve_flagged.py --ids 30 2>/dev/null); do
+    for id in $(python3 tools/resolve_flagged.py --ids $(( 30 + $(wc -w <<<"$marked") )) 2>/dev/null); do
       grep -qxF "$id" <<<"$marked" || LOOK_QUEUE+=("resolve:$id")
     done
   fi
