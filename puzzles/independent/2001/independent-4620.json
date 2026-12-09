@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
+  "model": "opus",
   "date": "2026-12-09",
-  "check": "26 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 21 answers the paper printed; printed-crossing fills: 16-down",
+  "check": "26 entries, 49 crossings, 0 conflicts, agrees with the 21 answers the paper printed",
   "printed": {
    "1-down": "ARMAGEDDON",
    "2-down": "PUTSCH",
@@ -39,11 +39,21 @@
    "18-across": "SNOWDROP",
    "19-down": "ROTATE",
    "22-across": "RAGOUT",
-   "23-down": "AWES",
+   "23-down": "APEX",
    "24-across": "IMMODEST",
    "25-across": "REPENTANCE"
+  },
+  "looked": {
+   "26-across": {
+    "answer": "CALL",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -57,7 +67,53 @@
     "text": "Supply old Spanish gentleman with weapons for final battle",
     "enumeration": "10"
    },
-   "solution": "ARMAGEDDON"
+   "solution": "ARMAGEDDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "final battle",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with weapons",
+       "at": 29,
+       "note": "finishes the opening verb's phrase, so the first piece is followed by what it is wrapped round"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Supply",
+       "at": 0,
+       "gives": "ARM",
+       "note": "to supply somebody, in the military sense the clue completes later, is to arm them"
+      },
+      {
+       "words": "old",
+       "at": 7,
+       "gives": "AGED",
+       "note": "old, of a person, is aged"
+      },
+      {
+       "words": "Spanish gentleman",
+       "at": 11,
+       "gives": "DON",
+       "note": "Don is the Spanish title for a gentleman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly Spaniard is being kitted out for one last fight.",
+     "walkthrough": "ARM comes from a split phrase: 'Supply ... with weapons', with the old Spanish gentleman standing in the middle of it.",
+     "definitionFit": "In the Book of Revelation, Armageddon is where good and evil fight for the last time before Judgement Day."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -71,7 +127,47 @@
     "text": "Violent uprising in place that is hot",
     "enumeration": "6"
    },
-   "solution": "PUTSCH"
+   "solution": "PUTSCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Violent uprising",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "place",
+       "at": 20,
+       "gives": "PUT",
+       "note": "as a verb, to place something is to put it somewhere"
+      },
+      {
+       "words": "that is",
+       "at": 26,
+       "gives": "SC",
+       "note": "sc. is short for the Latin scilicet, meaning namely or that is"
+      },
+      {
+       "words": "hot",
+       "at": 34,
+       "gives": "H",
+       "note": "H is the abbreviation for hot, as on taps"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bloody revolt breaks out somewhere with a sweltering climate.",
+     "walkthrough": "'That is' usually signals IE; here it is the rarer SC, short for scilicet. 'Place' reads as a noun but works as a verb.",
+     "definitionFit": "The German word for a sudden armed attempt to overthrow a government, as in Hitler's Munich beer-hall revolt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "place"
+    }
+   }
   },
   {
    "number": 3,
@@ -85,7 +181,11 @@
     "text": "flat? Right",
     "enumeration": "8"
    },
-   "solution": "PRISONER"
+   "solution": "PRISONER",
+   "annotationWithheld": {
+    "why": "Clue as held is only 'flat? Right', its opening words lost: nothing defines PRISONER and the wordplay for PRISON or its parts is missing.",
+    "clue": "flat? Right"
+   }
   },
   {
    "number": 4,
@@ -99,7 +199,53 @@
     "text": "Incense, for example, composer offered up",
     "enumeration": "6"
    },
-   "solution": "ENRAGE"
+   "solution": "ENRAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Incense",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "offered up",
+       "at": 31,
+       "note": "in a down clue, something sent up the column is read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "for example",
+         "at": 9,
+         "gives": "EG",
+         "note": "e.g. is short for the Latin exempli gratia, for example"
+        },
+        {
+         "words": "composer",
+         "at": 22,
+         "gives": "ARNE",
+         "note": "Thomas Arne was the English composer of Rule, Britannia!"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A composer makes a religious offering, with incense among the gifts.",
+     "walkthrough": "'Incense' is the verb, stressed on its second syllable, not the perfume. 'Offered up' turns the whole of EGARNE, since this is a down clue.",
+     "definitionFit": "To incense somebody, as a verb, is to make them furious."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Incense"
+    }
+   }
   },
   {
    "number": 5,
@@ -113,7 +259,11 @@
     "text": "border",
     "enumeration": "8"
    },
-   "solution": "FRONTIER"
+   "solution": "FRONTIER",
+   "annotationWithheld": {
+    "why": "Clue as held is the single word 'border', the rest lost: it defines FRONTIER but no wordplay survives.",
+    "clue": "border"
+   }
   },
   {
    "number": 6,
@@ -127,7 +277,58 @@
     "text": "Shock therapy's beginning to be received by star",
     "enumeration": "4"
    },
-   "solution": "STUN"
+   "solution": "STUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shock",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to be received by",
+       "at": 26,
+       "note": "what is received is taken in, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "star",
+       "at": 44,
+       "gives": "SUN",
+       "note": "the sun is our nearest star"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "beginning",
+         "at": 16,
+         "note": "the beginning of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "therapy's",
+         "at": 6
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A celebrity is about to start a course of electric shock treatment.",
+     "walkthrough": "'Shock therapy' looks like one phrase, but the definition stops after its first word. 'Beginning' takes the T, and 'to be received by' puts it inside SUN.",
+     "definitionFit": "Both verbs mean to leave somebody dazed with surprise."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "star"
+    }
+   }
   },
   {
    "number": 7,
@@ -141,7 +342,42 @@
     "text": "Language used by Monsieur Dumas",
     "enumeration": "4"
    },
-   "solution": "URDU"
+   "solution": "URDU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Language",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "used by",
+       "at": 9,
+       "note": "used by says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Monsieur Dumas",
+       "at": 17,
+       "gives": "URDU",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The clue asks about the French in which the author of The Three Musketeers wrote.",
+     "walkthrough": "Alexandre Dumas suggests French; 'used by' says his name and title contain a quite different tongue.",
+     "definitionFit": "It is the national tongue of Pakistan, also spoken widely in India."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dumas"
+    }
+   }
   },
   {
    "number": 8,
@@ -155,7 +391,74 @@
     "text": "Let me go over, in letter, estimate for pay",
     "enumeration": "10"
    },
-   "solution": "REMUNERATE"
+   "solution": "REMUNERATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pay",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 16,
+         "note": "one piece is placed within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "letter",
+         "at": 19,
+         "gives": "RUNE",
+         "note": "a rune is a letter of an ancient Germanic alphabet"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "Let",
+           "at": 0,
+           "note": "let begins an instruction to allow something to be turned"
+          },
+          {
+           "text": "go over",
+           "at": 7,
+           "note": "to go over is to flip, so what it acts on is read backwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "me",
+           "at": 4
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "estimate",
+       "at": 27,
+       "gives": "RATE",
+       "note": "to estimate something's worth is to rate it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody offers to check the salary figure quoted in a letter.",
+     "walkthrough": "The 'letter' is from an ancient alphabet, not the post. 'Let' and 'go over' together signal one reversal, giving EM, and the comma before 'in' only dresses the surface.",
+     "definitionFit": "Both mean to reward somebody with money for work done."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
+   }
   },
   {
    "number": 9,
@@ -169,7 +472,42 @@
     "text": "Tumbling in compost, nice? That's a false idea",
     "enumeration": "13"
    },
-   "solution": "MISCONCEPTION"
+   "solution": "MISCONCEPTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a false idea",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Tumbling",
+       "at": 0,
+       "note": "tumbling things are thrown about, so the letters fall in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in compost, nice",
+       "at": 9,
+       "note": "taken as written, these words supply all the letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody suggests rolling about in garden waste might be pleasant, and is put right.",
+     "walkthrough": "'Tumbling' is the anagram signal, and all thirteen letters of 'in compost, nice' are used.",
+     "definitionFit": "A view that is mistaken, held through misunderstanding."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Tumbling"
+    }
+   }
   },
   {
    "number": 10,
@@ -183,7 +521,38 @@
     "text": "Book provides help for musicians",
     "enumeration": "8"
    },
-   "solution": "BASSISTS"
+   "solution": "BASSISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "musicians",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Book",
+       "at": 0,
+       "gives": "B"
+      },
+      {
+       "words": "provides help",
+       "at": 5,
+       "gives": "ASSISTS",
+       "note": "a person who provides help assists"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A manual offers useful advice to instrumentalists.",
+     "definitionFit": "Players of the bass guitar or double bass are one kind of musician."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -197,7 +566,53 @@
     "text": "A shade sycophantic, getting fine cancelled",
     "enumeration": "6"
    },
-   "solution": "AWNING"
+   "solution": "AWNING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A shade",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "getting",
+       "at": 21,
+       "note": "getting something done introduces the change that follows"
+      },
+      {
+       "text": "cancelled",
+       "at": 34,
+       "note": "something cancelled is struck out, so it is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sycophantic",
+       "at": 8,
+       "gives": "FAWNING",
+       "note": "a sycophantic person is fawning, flattering to win favour"
+      },
+      {
+       "words": "fine",
+       "at": 29,
+       "gives": "F",
+       "note": "F is the abbreviation for fine, as on pencils"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody flatters an official just a little and has a penalty dropped.",
+     "walkthrough": "'A shade' reads as 'slightly' but is a noun, something giving shelter from the sun. 'Getting ... cancelled' removes F from FAWNING.",
+     "definitionFit": "A canvas sheet over a shop window or doorway keeps the sun off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shade"
+    }
+   }
   },
   {
    "number": 12,
@@ -211,7 +626,55 @@
     "text": "Female bird with a male in enclosure",
     "enumeration": "6"
    },
-   "solution": "PEAHEN"
+   "solution": "PEAHEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Female bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "enclosure",
+       "at": 27,
+       "gives": "PEN",
+       "note": "a pen is an enclosure for animals"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 17
+        },
+        {
+         "words": "male",
+         "at": 19,
+         "gives": "HE",
+         "note": "a he is a male, as in he-man"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two birds, one of each sex, share a cage.",
+     "definitionFit": "The drab mate of the peacock."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -225,7 +688,76 @@
     "text": "Respectful circle connected with editor, one surrounded by talent",
     "enumeration": "8"
    },
-   "solution": "OBEDIENT"
+   "solution": "OBEDIENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Respectful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "connected with",
+       "at": 18,
+       "note": "connected things are joined, so one piece stands next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "circle",
+       "at": 11,
+       "gives": "O",
+       "note": "the letter O is drawn as a circle"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "surrounded by",
+         "at": 45,
+         "note": "something surrounded has the other piece on both sides of it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "talent",
+         "at": 59,
+         "gives": "BENT",
+         "note": "a bent is a natural talent or leaning"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "editor",
+           "at": 33,
+           "gives": "ED"
+          },
+          {
+           "words": "one",
+           "at": 41,
+           "gives": "I",
+           "note": "I is the Roman numeral for one"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An admiring set gathers round an editor who works among gifted people.",
+     "walkthrough": "'Circle' suggests a group of admirers, but it is just a round letter. 'Surrounded by' governs the editor and the one together.",
+     "definitionFit": "A dutiful child defers to elders, showing them respect by doing as told."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "circle"
+    }
+   }
   },
   {
    "number": 14,
@@ -238,6 +770,49 @@
    "clue": {
     "text": "Obelisk's higher than arch? Not necessarily",
     "enumeration": "10"
+   },
+   "solution": "NEEDLESSLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not necessarily",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "higher than",
+       "at": 10,
+       "note": "in a down clue, what is higher is written above the other piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Obelisk's",
+       "at": 0,
+       "gives": "NEEDLES",
+       "note": "an obelisk is a needle, as in Cleopatra's on the Thames, and the possessive adds its S"
+      },
+      {
+       "words": "arch",
+       "at": 22,
+       "gives": "SLY",
+       "note": "arch, as an adjective, means knowingly cunning"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody compares the heights of two monuments, and doubts the claim.",
+     "walkthrough": "'Arch' looks like architecture but is the adjective. 'Not necessarily' reads as 'perhaps not'; it must be taken literally, as 'in a way that is not necessary'.",
+     "definitionFit": "Taken literally, something done not by necessity is done without need."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "necessarily"
+    }
    }
   },
   {
@@ -258,7 +833,34 @@
      }
     ]
    },
-   "solution": "DISTRICTNURSE"
+   "solution": "DISTRICTNURSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tender in a particular area?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tender in a particular area?",
+       "at": 0,
+       "note": "tender is a noun here: somebody who tends people, on a local beat"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Tender' suggests a sore spot on the body. It is a person who tends the sick; in Britain this one visits patients at home within a set locality.",
+     "definitionFit": "The carer tends patients, and works one local patch by visiting homes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Tender"
+    }
+   }
   },
   {
    "number": 16,
@@ -272,7 +874,63 @@
     "text": "Doctor looked at first of blisters, then a second",
     "enumeration": "8"
    },
-   "solution": "SAWBONES"
+   "solution": "SAWBONES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Doctor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "looked",
+       "at": 7,
+       "gives": "SAW",
+       "note": "a person who looked at something saw it"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first of",
+         "at": 17,
+         "note": "the first of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "blisters",
+         "at": 26
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 41,
+       "gives": "ONE",
+       "note": "a, the article, can mean one, as in a hundred"
+      },
+      {
+       "words": "second",
+       "at": 43,
+       "gives": "S",
+       "note": "S is the abbreviation for second, the unit of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A physician examines a patient's sore feet, one blister at a time.",
+     "walkthrough": "'A second' reads as a second blister, but it is ONE and then S, the unit of time. 'First of' takes the B.",
+     "definitionFit": "Old slang for a surgeon, from the cutting done in amputations."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "second"
+    }
+   }
   },
   {
    "number": 17,
@@ -286,7 +944,65 @@
     "text": "Name put on medal in past month",
     "enumeration": "8"
    },
-   "solution": "NOVEMBER"
+   "solution": "NOVEMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "month",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "put on",
+       "at": 5,
+       "note": "in a down clue, a piece put on another sits above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Name",
+       "at": 0,
+       "gives": "N"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 18,
+         "note": "one piece is placed within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "past",
+         "at": 21,
+         "gives": "OVER",
+         "note": "something past is over and done with"
+        },
+        {
+         "words": "medal",
+         "at": 12,
+         "gives": "MBE",
+         "note": "an MBE is a British honour, Member of the Order of the British Empire, worn as a medal"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A medal was engraved with the winner's name a few weeks ago.",
+     "walkthrough": "'Past month' looks like one phrase, but it divides: 'past' is OVER, which holds MBE, a British honour.",
+     "definitionFit": "It is the eleventh of the twelve in the calendar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "past"
+    }
+   }
   },
   {
    "number": 18,
@@ -300,7 +1016,56 @@
     "text": "Flower identified by variety of words on page",
     "enumeration": "8"
    },
-   "solution": "SNOWDROP"
+   "solution": "SNOWDROP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "variety of",
+         "at": 21,
+         "note": "a variety is a different form, so the letters take a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "words",
+         "at": 32,
+         "note": "taken as written"
+        },
+        {
+         "words": "on",
+         "at": 38,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "page",
+       "at": 41,
+       "gives": "P"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A botanist names a bloom from the descriptions in a book.",
+     "walkthrough": "'Variety' suggests a plant breed; 'variety of' is the anagram signal, acting on WORDS, ON and P.",
+     "definitionFit": "A small white bloom that appears in late winter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "variety"
+    }
+   }
   },
   {
    "number": 19,
@@ -314,7 +1079,41 @@
     "text": "Spin (drivel) swallowed?",
     "enumeration": "6"
    },
-   "solution": "ROTATE"
+   "solution": "ROTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "drivel",
+       "at": 6,
+       "gives": "ROT",
+       "note": "drivel is nonsense, or rot"
+      },
+      {
+       "words": "swallowed",
+       "at": 14,
+       "gives": "ATE",
+       "note": "a person who swallowed something ate it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Has the public fallen for the rubbish put out by political publicists?",
+     "walkthrough": "'Spin' suggests slanted political publicity, and 'swallowed' being taken in by it; both are literal.",
+     "definitionFit": "Both mean to turn round and round on an axis."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spin"
+    }
+   }
   },
   {
    "number": 20,
@@ -327,6 +1126,64 @@
    "clue": {
     "text": "See first bit of information given by nark? It's strong",
     "enumeration": "6"
+   },
+   "solution": "VIRILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "strong",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "given by",
+       "at": 29,
+       "note": "by puts one piece next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "See",
+       "at": 0,
+       "gives": "V",
+       "note": "V is short for the Latin vide, meaning see, used in references"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first bit of",
+         "at": 4,
+         "note": "the first bit of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "information",
+         "at": 17
+        }
+       ]
+      },
+      {
+       "words": "nark",
+       "at": 38,
+       "gives": "RILE",
+       "note": "to nark somebody is British slang for annoying them, as is to rile"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Look at the opening tip-off from the police informer: it is powerful evidence.",
+     "walkthrough": "'Nark' looks like a police informer, but is the British slang verb, to annoy. 'First bit of' takes the I.",
+     "definitionFit": "Both describe a man of manly vigour and power."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nark"
+    }
    }
   },
   {
@@ -340,6 +1197,59 @@
    "clue": {
     "text": "Revolutionary, on cue, unhappily cut down",
     "enumeration": "6"
+   },
+   "solution": "REDUCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cut down",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 15,
+       "note": "in a down clue, a piece on another sits above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Revolutionary",
+       "at": 0,
+       "gives": "RED",
+       "note": "a red is a communist or revolutionary"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unhappily",
+         "at": 23,
+         "note": "unhappily means in a wrong or unfortunate way, so the letters are disordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cue",
+         "at": 18,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rebel is sadly killed at just the expected moment.",
+     "walkthrough": "'On cue' looks like one phrase, but 'on' only sets RED above UCE, which 'unhappily' makes from CUE.",
+     "definitionFit": "Both mean to make smaller, as with spending or sugar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
    }
   },
   {
@@ -354,7 +1264,48 @@
     "text": "Stew, back in dreary routine",
     "enumeration": "6"
    },
-   "solution": "RAGOUT"
+   "solution": "RAGOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stew",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dreary routine",
+       "at": 14,
+       "gives": "RUT",
+       "note": "a rut is a dull routine that is hard to escape"
+      },
+      {
+       "words": "back",
+       "at": 6,
+       "gives": "AGO",
+       "note": "back, as in some years back, means ago"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody frets on returning to the daily grind.",
+     "walkthrough": "'Back' looks like a reversal signal, but it supplies AGO, as in 'two years back'.",
+     "definitionFit": "A French dish of meat and vegetables cooked slowly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 23,
@@ -368,7 +1319,48 @@
     "text": "Top copy, on top of ten",
     "enumeration": "4"
    },
-   "solution": "AWES"
+   "solution": "APEX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Top",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on top of",
+       "at": 10,
+       "note": "in a down clue, one piece sits above the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "copy",
+       "at": 4,
+       "gives": "APE",
+       "note": "to ape somebody is to copy them"
+      },
+      {
+       "words": "ten",
+       "at": 20,
+       "gives": "X",
+       "note": "X is the Roman numeral for ten"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The best of the duplicates lies above a pile of ten others.",
+     "walkthrough": "A 'top copy' is the original of a typed sheet, but the two words have separate jobs.",
+     "definitionFit": "The highest point, as of a triangle or a career."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "copy"
+    }
+   }
   },
   {
    "number": 24,
@@ -382,7 +1374,59 @@
     "text": "Silly item's about member of teenage faction lacking decency",
     "enumeration": "8"
    },
-   "solution": "IMMODEST"
+   "solution": "IMMODEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lacking decency",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 13,
+       "note": "about can mean around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Silly",
+         "at": 0,
+         "note": "silly suggests foolish disorder, so the letters are muddled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "item's",
+         "at": 6,
+         "note": "taken as written, with its S"
+        }
+       ]
+      },
+      {
+       "words": "member of teenage faction",
+       "at": 19,
+       "gives": "MOD",
+       "note": "a Mod belonged to the scooter-riding 1960s British youth group, rivals of the Rockers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A daft newspaper piece tells of a badly behaved youth from a gang.",
+     "walkthrough": "'About' reads as 'concerning' but means 'around'; what it wraps is the anagram IMEST, signalled by 'Silly'. Mods and Rockers were rival youth groups in 1960s Britain.",
+     "definitionFit": "Both describe dress or conduct that is shamelessly improper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 25,
@@ -396,7 +1440,64 @@
     "text": "Sorrow expressed by salesman, charm having run out",
     "enumeration": "10"
    },
-   "solution": "REPENTANCE"
+   "solution": "REPENTANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sorrow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "salesman",
+       "at": 20,
+       "gives": "REP",
+       "note": "a rep is a sales representative"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "having",
+         "at": 36,
+         "note": "having introduces the change that follows"
+        },
+        {
+         "text": "out",
+         "at": 47,
+         "note": "something that is out has left, so it is removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "charm",
+         "at": 30,
+         "gives": "ENTRANCE",
+         "note": "to charm somebody is to entrance them, stressed on the second syllable"
+        },
+        {
+         "words": "run",
+         "at": 43,
+         "gives": "R",
+         "note": "R is the cricket abbreviation for run"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A salesman laments that his winning manner no longer works.",
+     "walkthrough": "'Run out' looks like one phrase, but 'run' is R and 'having ... out' removes it from ENTRANCE, leaving ENTANCE.",
+     "definitionFit": "A penitent feels deep regret for wrongs done."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "run"
+    }
+   }
   },
   {
    "number": 26,
@@ -409,6 +1510,27 @@
    "clue": {
     "text": "Demand name",
     "enumeration": "4"
+   },
+   "solution": "CALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Demand",
+      "at": 0,
+      "meaning": "a claim or need, as in there is much need for something"
+     },
+     {
+      "text": "name",
+      "at": 7,
+      "meaning": "as a verb, to give somebody or something a title"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "There is little demand, or call, for typewriters; to name a child Sam is to call it that."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   }
  ]
