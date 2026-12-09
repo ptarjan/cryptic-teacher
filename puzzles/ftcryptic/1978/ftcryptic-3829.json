@@ -15,8 +15,41 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "28 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "APPRECIATION",
+    "sure": 99,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "PARTIAL",
+    "sure": 98,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "ICING",
+    "sure": 98,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "BLIGHTER",
+    "sure": 98,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "CRACK",
+    "sure": 93,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +62,28 @@
    "clue": {
     "text": "Gratitude for an increase in value",
     "enumeration": "12"
+   },
+   "solution": "APPRECIATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gratitude",
+      "at": 0,
+      "meaning": "thankfulness for something done for you"
+     },
+     {
+      "text": "an increase in value",
+      "at": 14,
+      "meaning": "what happens to a house or painting that becomes worth more"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is thankful that their property is worth more.",
+     "definitionFit": "Thanks shown to someone is one sense; the other is financial, the opposite of depreciation."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -40,8 +95,31 @@
    },
    "length": 7,
    "clue": {
-    "text": "Inclined to favour une person but not all",
+    "text": "Inclined to favour one person but not all",
     "enumeration": "7"
+   },
+   "solution": "PARTIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inclined to favour one person",
+      "at": 0,
+      "meaning": "biased, as an unfair judge would be"
+     },
+     {
+      "text": "not all",
+      "at": 34,
+      "meaning": "incomplete, as in an eclipse that covers some of the sun"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue reads as one statement about favouritism but splits at 'but' into two meanings.",
+     "definitionFit": "A biased judge leans to one side; an incomplete eclipse covers just a portion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "all"
+    }
    }
   },
   {
@@ -55,6 +133,53 @@
    "clue": {
     "text": "Soldiers going to north-eastern entrance for a deserter",
     "enumeration": "8"
+   },
+   "solution": "RENEGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a deserter",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "going to",
+       "at": 9,
+       "note": "one piece travels up to the next and stands against it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Soldiers",
+       "at": 0,
+       "gives": "RE",
+       "note": "RE is the Royal Engineers, a corps of the British Army"
+      },
+      {
+       "words": "north-eastern",
+       "at": 18,
+       "gives": "NE",
+       "note": "NE is the compass abbreviation for north-east"
+      },
+      {
+       "words": "entrance",
+       "at": 32,
+       "gives": "GATE",
+       "note": "a gate is a way in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Troops head for one of the gates to catch a runaway.",
+     "walkthrough": "'Going to' just joins the pieces. The -ATE ending is the old spelling, after the Latin 'renegatus'.",
+     "definitionFit": "It is an old word for one who abandons a faith, party or army."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -68,6 +193,51 @@
    "clue": {
     "text": "Head of corn to cut and grind",
     "enumeration": "4"
+   },
+   "solution": "CHEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "grind",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Head of",
+         "at": 0,
+         "note": "the head of something is its top, here its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "corn",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "cut",
+       "at": 16,
+       "gives": "HEW",
+       "note": "to hew is to cut with an axe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ear of grain is ready for harvesting and milling.",
+     "walkthrough": "'Head of' takes the C of CORN; the grinding is done by teeth, not a mill.",
+     "definitionFit": "Teeth crush food between them in this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Head"
+    }
    }
   },
   {
@@ -81,6 +251,39 @@
    "clue": {
     "text": "Forgiveness for sailor with the answer",
     "enumeration": "10"
+   },
+   "solution": "ABSOLUTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Forgiveness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "sailor",
+       "at": 16,
+       "gives": "AB",
+       "note": "AB is an able-bodied seaman, a rank of sailor"
+      },
+      {
+       "words": "the answer",
+       "at": 28,
+       "gives": "SOLUTION",
+       "note": "a solution is the answer to a problem"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman who knows the right reply is pardoned.",
+     "definitionFit": "It is the pardon of sins, as granted by a priest after confession."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -94,6 +297,30 @@
    "clue": {
     "text": "Getting cold but it could be sweet on top",
     "enumeration": "5"
+   },
+   "solution": "ICING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Getting cold",
+      "at": 0,
+      "meaning": "freezing over, as a wing or a pond might"
+     },
+     {
+      "text": "it could be sweet on top",
+      "at": 17,
+      "meaning": "the sugary layer spread over a cake"
+     }
+    ],
+    "explanation": {
+     "surface": "Something is cooling down, perhaps with a sugary layer.",
+     "walkthrough": "The second half describes a cake's sugar coating, which lies on top.",
+     "definitionFit": "Freezing over is one sense; the other is the sugar coating on a cake."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "top"
+    }
    }
   },
   {
@@ -107,6 +334,40 @@
    "clue": {
     "text": "Favouring the Family with unusually nice pot",
     "enumeration": "7"
+   },
+   "solution": "NEPOTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Favouring the Family",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unusually",
+       "at": 26,
+       "note": "in an unusual way, so the letters are out of their normal order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nice pot",
+       "at": 36
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone treats their relations to a remarkably fine pot.",
+     "walkthrough": "'Unusually' looks like praise for the pot, but it calls for NICE POT to be rearranged.",
+     "definitionFit": "It describes giving jobs and advantages to one's relatives."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unusually"
+    }
    }
   },
   {
@@ -119,6 +380,58 @@
    "length": 13,
    "clue": {
     "text": "Whip Tom on in eastern evening-dress"
+   },
+   "solution": "CATONINETAILS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whip",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Tom",
+       "at": 5,
+       "gives": "CAT",
+       "note": "a tom is a male cat"
+      },
+      {
+       "words": "on",
+       "at": 9,
+       "note": "taken as written"
+      },
+      {
+       "words": "in",
+       "at": 12,
+       "note": "taken as written"
+      },
+      {
+       "words": "eastern",
+       "at": 15,
+       "gives": "E"
+      },
+      {
+       "words": "evening-dress",
+       "at": 23,
+       "gives": "TAILS",
+       "note": "tails are a man's formal tailcoat"
+      }
+     ]
+    },
+    "spelling": "CAT-O'-NINE-TAILS",
+    "explanation": {
+     "surface": "Somebody is told to flog Tom, who is dressed in oriental formal wear.",
+     "walkthrough": "'Whip' reads as a command, but it is a noun; 'Tom' is an animal, not a person.",
+     "definitionFit": "It is the knotted lash once used to flog sailors."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Tom"
+    }
    }
   },
   {
@@ -130,8 +443,69 @@
    },
    "length": 13,
    "clue": {
-    "text": "Hearing about start of tea break could he tortuous",
+    "text": "Hearing about start of tea break could be torturous",
     "enumeration": "13"
+   },
+   "solution": "HEARTBREAKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "torturous",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 8,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hearing",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "start of",
+           "at": 14,
+           "note": "the start of a word is its opening letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "tea",
+           "at": 23
+          }
+         ]
+        },
+        {
+         "words": "break",
+         "at": 27,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is agony to be told that others are stopping for a cuppa.",
+     "walkthrough": "The surface wants 'about' to mean 'concerning' and 'tea break' to be one thing; 'about' is the wrapper, and 'start of' cuts the tea off from its break.",
+     "definitionFit": "Both describe something that causes extreme anguish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hearing"
+    }
    }
   },
   {
@@ -145,6 +519,53 @@
    "clue": {
     "text": "Order gunners In return to place for shooting",
     "enumeration": "7"
+   },
+   "solution": "ARRANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Order",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "In return",
+         "at": 14,
+         "note": "something in return comes back, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gunners",
+         "at": 6,
+         "gives": "RA",
+         "note": "RA is the Royal Artillery, the British Army's gunners"
+        }
+       ]
+      },
+      {
+       "words": "place for shooting",
+       "at": 27,
+       "gives": "RANGE",
+       "note": "people practise with guns on a range"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Artillerymen are commanded to come back to the firing ground.",
+     "walkthrough": "'In return' turns RA, the Royal Artillery, into AR. 'Order' looks like a military command but is the definition.",
+     "definitionFit": "To put things in order is to set them out or organise them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Order"
+    }
    }
   },
   {
@@ -158,6 +579,48 @@
    "clue": {
     "text": "Spotted picture of drink from the south",
     "enumeration": "7"
+   },
+   "solution": "STIPPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spotted picture",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 25,
+       "note": "what comes from a place has that place as its starting point"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the south",
+       "at": 30,
+       "gives": "S",
+       "note": "S is the abbreviation for south"
+      },
+      {
+       "words": "drink",
+       "at": 19,
+       "gives": "TIPPLE",
+       "note": "a tipple is an alcoholic drink"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone noticed a painting of a southern beverage.",
+     "walkthrough": "'Spotted' looks like a verb, noticed, but it describes a picture made of dots. 'From' sets TIPPLE after its source, S.",
+     "definitionFit": "It is a drawing or engraving made up of many small dots."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Spotted"
+    }
    }
   },
   {
@@ -171,6 +634,41 @@
    "clue": {
     "text": "Duck and fly when in debt",
     "enumeration": "5"
+   },
+   "solution": "OWING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in debt",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Duck",
+       "at": 0,
+       "gives": "O",
+       "note": "a duck is a cricket score of nought, which looks like the letter O"
+      },
+      {
+       "words": "fly",
+       "at": 9,
+       "gives": "WING",
+       "note": "to wing is to travel through the air"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone short of money dodges creditors and flees.",
+     "walkthrough": "'Duck' is neither bird nor dodge: in cricket it is a batter's score of zero.",
+     "definitionFit": "Someone who has yet to pay what is due to others is in this state."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Duck"
+    }
    }
   },
   {
@@ -184,6 +682,30 @@
    "clue": {
     "text": "Scamp could be a cause of disease in plants",
     "enumeration": "8"
+   },
+   "solution": "BLIGHTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scamp",
+      "at": 0,
+      "meaning": "British slang for a mischievous or annoying fellow"
+     },
+     {
+      "text": "a cause of disease in plants",
+      "at": 15,
+      "meaning": "a thing that makes crops wither, such as the fungus that ruins potatoes"
+     }
+    ],
+    "explanation": {
+     "surface": "A young rogue may be infecting the garden.",
+     "walkthrough": "The second sense is read literally: that which causes blight.",
+     "definitionFit": "A rascal in old-fashioned British slang; also, taken literally, whatever brings blight to crops."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -197,6 +719,47 @@
    "clue": {
     "text": "Supply gun to old fellow for battlefield",
     "enumeration": "10"
+   },
+   "solution": "ARMAGEDDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "battlefield",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Supply gun to",
+       "at": 0,
+       "gives": "ARM",
+       "note": "to arm someone is to give them a weapon"
+      },
+      {
+       "words": "old",
+       "at": 14,
+       "gives": "AGED",
+       "note": "aged means old"
+      },
+      {
+       "words": "fellow",
+       "at": 18,
+       "gives": "DON",
+       "note": "a don is a fellow of a university college"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A veteran is handed a weapon before going to fight.",
+     "walkthrough": "'Old fellow' splits in two, and the 'fellow' is an academic at a college such as Oxford's.",
+     "definitionFit": "In the Book of Revelation it is the site of the last great conflict between good and evil."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fellow"
+    }
    }
   },
   {
@@ -210,6 +773,40 @@
    "clue": {
     "text": "Uneducated I'll repeat",
     "enumeration": "10"
+   },
+   "solution": "ILLITERATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Uneducated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I'll",
+       "at": 11,
+       "gives": "ILL",
+       "note": "taken as written, without its apostrophe"
+      },
+      {
+       "words": "repeat",
+       "at": 16,
+       "gives": "ITERATE",
+       "note": "to iterate is to say or do again"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person without schooling promises to say something again.",
+     "definitionFit": "A person who never learned to read or write lacks basic schooling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "I'll"
+    }
    }
   },
   {
@@ -223,6 +820,41 @@
    "clue": {
     "text": "Second taxi for black-leg",
     "enumeration": "4"
+   },
+   "solution": "SCAB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "black-leg",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Second",
+       "at": 0,
+       "gives": "S",
+       "note": "S is the abbreviation for second, the unit of time"
+      },
+      {
+       "words": "taxi",
+       "at": 7,
+       "gives": "CAB",
+       "note": "a cab is a taxi"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Another cab is called to carry a strike-breaker.",
+     "walkthrough": "'Blackleg' is the British word for someone who works on through a strike.",
+     "definitionFit": "Both are insulting names for a worker who breaks a strike."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Second"
+    }
    }
   },
   {
@@ -236,6 +868,50 @@
    "clue": {
     "text": "Idleness in Act I that's now playing",
     "enumeration": "8"
+   },
+   "solution": "INACTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Idleness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 9,
+       "note": "taken as written"
+      },
+      {
+       "words": "Act",
+       "at": 12,
+       "note": "taken as written"
+      },
+      {
+       "words": "I",
+       "at": 16,
+       "note": "taken as written"
+      },
+      {
+       "words": "that's now playing",
+       "at": 18,
+       "gives": "ON",
+       "note": "a show that is on is being performed at present"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nothing much happens in the first act of the current play.",
+     "walkthrough": "'Act I' looks like part of a play, but its letters are simply used as they stand.",
+     "definitionFit": "Doing nothing at all is another way to describe being idle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Act"
+    }
    }
   },
   {
@@ -249,6 +925,39 @@
    "clue": {
     "text": "Irish in another sense",
     "enumeration": "4"
+   },
+   "solution": "ERSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Irish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "the letters wanted lie inside the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "another sense",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is Irish, but not in the usual meaning of the word.",
+     "definitionFit": "An old name for the Gaelic language of Ireland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sense"
+    }
    }
   },
   {
@@ -262,6 +971,39 @@
    "clue": {
     "text": "Kicked to urge on little donkey",
     "enumeration": "7"
+   },
+   "solution": "SPURNED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kicked",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "urge",
+       "at": 10,
+       "gives": "SPUR",
+       "note": "to spur is to drive forward, as a rider does a horse"
+      },
+      {
+       "words": "little donkey",
+       "at": 18,
+       "gives": "NED",
+       "note": "Neddy is a pet name for a donkey, and Ned is its short form"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone boots a small ass to make it move.",
+     "definitionFit": "An old sense of the verb is to strike or push away with the foot."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -275,6 +1017,40 @@
    "clue": {
     "text": "A noisy name that could be sauce",
     "enumeration": "10"
+   },
+   "solution": "MAYONNAISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sauce",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "that could be",
+       "at": 13,
+       "note": "what could be something else is open to being remade, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A noisy name",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A loud name might count as cheek.",
+     "walkthrough": "'Sauce' suggests impudence, but it is the kind you eat.",
+     "definitionFit": "It is a cold, creamy dressing of egg yolks and oil."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sauce"
+    }
    }
   },
   {
@@ -288,6 +1064,59 @@
    "clue": {
     "text": "Suppose I'm a spirit going to the east",
     "enumeration": "7"
+   },
+   "solution": "IMAGINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suppose",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "going to",
+       "at": 21,
+       "note": "one piece travels up to the next and stands against it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I'm",
+       "at": 8,
+       "gives": "IM",
+       "note": "taken as written, without its apostrophe"
+      },
+      {
+       "words": "a",
+       "at": 12,
+       "note": "taken as written"
+      },
+      {
+       "words": "spirit",
+       "at": 14,
+       "gives": "GIN",
+       "note": "gin is a strong alcoholic drink"
+      },
+      {
+       "words": "the east",
+       "at": 30,
+       "gives": "E",
+       "note": "E is the abbreviation for east"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speaker pretends to be a ghost heading for the Orient.",
+     "walkthrough": "The 'spirit' is a drink, not a ghost; 'going to' leads GIN up to E.",
+     "definitionFit": "To picture something as being so is to assume it for the moment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spirit"
+    }
    }
   },
   {
@@ -301,6 +1130,57 @@
    "clue": {
     "text": "Praised adult about article to editor",
     "enumeration": "8"
+   },
+   "solution": "ADULATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Praised",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 14,
+         "note": "about can mean around, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "adult",
+         "at": 8,
+         "note": "taken as written"
+        },
+        {
+         "words": "article",
+         "at": 20,
+         "gives": "A",
+         "note": "A is the indefinite article in grammar"
+        }
+       ]
+      },
+      {
+       "words": "editor",
+       "at": 31,
+       "gives": "ED"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody commended a grown-up to the newspaper's boss over a piece of writing.",
+     "walkthrough": "'About' puts ADULT around A; the 'article' is grammatical, not a newspaper piece.",
+     "definitionFit": "To flatter or admire someone to excess is to heap compliments on them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
    }
   },
   {
@@ -314,6 +1194,40 @@
    "clue": {
     "text": "Collect from a service",
     "enumeration": "5"
+   },
+   "solution": "AMASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Collect",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 13,
+       "note": "taken as written"
+      },
+      {
+       "words": "service",
+       "at": 15,
+       "gives": "MASS",
+       "note": "Mass is a Catholic church service"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is picked up after church.",
+     "walkthrough": "A collect is also a short prayer, so 'service' seems to make it a noun; here it is a verb.",
+     "definitionFit": "To gather a large quantity over time, such as a fortune."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Collect"
+    }
    }
   },
   {
@@ -327,6 +1241,34 @@
    "clue": {
     "text": "Common objective of safe-breakers and code breakers",
     "enumeration": "5"
+   },
+   "solution": "CRACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Common objective of safe-breakers and code breakers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Common objective of safe-breakers and code breakers",
+       "at": 0,
+       "note": "burglars and cryptographers use the same verb for what they hope to do, one to a strongbox and the other to a cipher"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "One verb covers both trades: burglars force open a safe, cryptographers work out a cipher.",
+     "definitionFit": "Opening a safe and deciphering a message are both described by this one verb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Common"
+    }
    }
   },
   {
@@ -340,6 +1282,39 @@
    "clue": {
     "text": "Network making me keep quiet",
     "enumeration": "4"
+   },
+   "solution": "MESH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Network",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "me",
+       "at": 15,
+       "note": "taken as written"
+      },
+      {
+       "words": "keep quiet",
+       "at": 18,
+       "gives": "SH",
+       "note": "sh is what one says to ask for silence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A broadcaster or group of contacts forces the speaker to say nothing.",
+     "definitionFit": "Threads or wires woven together with gaps between them form this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Network"
+    }
    }
   },
   {
@@ -353,6 +1328,47 @@
    "clue": {
     "text": "Any fat put around rope",
     "enumeration": "7"
+   },
+   "solution": "LANYARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rope",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put around",
+       "at": 8,
+       "note": "one piece is placed on both sides of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fat",
+       "at": 4,
+       "gives": "LARD",
+       "note": "lard is pig fat used in cooking"
+      },
+      {
+       "words": "Any",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Grease of whatever kind is smeared on a cord.",
+     "walkthrough": "'Put around' looks like an instruction to grease the rope, but it only says that the fat goes on the outside.",
+     "definitionFit": "It is a short cord used on a ship or worn round the neck to hold a whistle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fat"
+    }
    }
   },
   {
@@ -364,8 +1380,70 @@
    },
    "length": 7,
    "clue": {
-    "text": "Tide must turn before I take on issue of hook",
+    "text": "Tide must turn before I take on issue of book",
     "enumeration": "7"
+   },
+   "solution": "EDITION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "issue of book",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 15,
+       "note": "what stands here goes ahead of what follows"
+      },
+      {
+       "text": "take",
+       "at": 24,
+       "note": "to take something is to have it added on"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "must turn",
+         "at": 5,
+         "note": "what must turn has to face the other way, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tide",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "I",
+       "at": 22,
+       "note": "taken as written"
+      },
+      {
+       "words": "on",
+       "at": 29,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone waits for the sea to change direction before tackling a question raised by a book.",
+     "walkthrough": "'Issue' looks like a problem to tackle, but it is a publication. 'Must turn' makes EDIT, 'before' places it first, and 'take' adds the last piece.",
+     "definitionFit": "All the copies of a title published at one time make up this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "issue"
+    }
    }
   },
   {
@@ -379,6 +1457,58 @@
    "clue": {
     "text": "One who removes illusions is in den with part of bagpipes",
     "enumeration": "12"
+   },
+   "solution": "DISENCHANTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who removes illusions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 29,
+         "note": "one piece sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "den",
+         "at": 32,
+         "note": "taken as written"
+        },
+        {
+         "words": "is",
+         "at": 26,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "part of bagpipes",
+       "at": 41,
+       "gives": "CHANTER",
+       "note": "the chanter is the pipe with finger holes on which the tune is played"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shatterer of dreams sits in a private room with a piece of a musical instrument.",
+     "walkthrough": "'Is in den' reads as a location, but it is an instruction: 'in' sends the verb inside the room. A chanter is a bagpipe's melody pipe.",
+     "definitionFit": "To free people from a spell or false belief is to strip away their fancies."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "is"
+    }
    }
   }
  ]
