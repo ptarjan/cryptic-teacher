@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 20 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 20 answers the paper printed",
   "printed": {
    "2-down": "IRATE",
    "3-down": "EMPOWER",
@@ -40,8 +40,48 @@
    "27-across": "IMPEL",
    "28-across": "BRIGANTINES",
    "15-down": "PALGRAVE"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "LITERARYMAN",
+    "sure": 93,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "ANGLER",
+    "sure": 96,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "NIBBLING",
+    "sure": 80,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "THEBIGBADWOLF",
+    "sure": 99,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "JELLYBAG",
+    "sure": 94,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "FRIGGA",
+    "sure": 98,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "RAREE",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -60,6 +100,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LITERARYMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His work should, as they say, look very well on paper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His work should, as they say, look very well on paper",
+       "at": 0,
+       "note": "a saying about plans that seem good in theory, taken at face value: what he produces is meant for the page"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Look well on paper' is usually faint praise for a plan that may not work in practice; here paper is simply where his finished work appears.",
+     "definitionFit": "An author's output is read in print, so the page is where it has to impress."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "paper"
+    }
    }
   },
   {
@@ -74,7 +142,39 @@
     "text": "I standardize, though cross",
     "enumeration": "5"
    },
-   "solution": "IRATE"
+   "solution": "IRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "though cross",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 0
+      },
+      {
+       "words": "standardize",
+       "at": 2,
+       "gives": "RATE",
+       "note": "to standardize is to set at a fixed value or scale, to rate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in a bad temper is still bringing things into line.",
+     "walkthrough": "'Cross' means angry here, and 'though' only leads into it.",
+     "definitionFit": "Cross in the sense of angry or very annoyed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cross"
+    }
+   }
   },
   {
    "number": 3,
@@ -88,7 +188,57 @@
     "text": "Put me up on strength",
     "enumeration": "7"
    },
-   "solution": "EMPOWER"
+   "solution": "EMPOWER",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 10,
+       "note": "in a down entry, one thing on another sits above it, so it comes first"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Put",
+         "at": 0,
+         "note": "to put something a certain way is to place it so, here turned over"
+        },
+        {
+         "text": "up",
+         "at": 7,
+         "note": "in a down entry, going up the column means reading backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "me",
+         "at": 4
+        }
+       ]
+      },
+      {
+       "words": "strength",
+       "at": 13,
+       "gives": "POWER",
+       "note": "strength and power are synonyms"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks to be given a higher dose or a stronger diet.",
+     "walkthrough": "Every word is wordplay: 'Put' and 'up' turn ME into EM, and 'on' sets that above POWER. Nothing is left over to define the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
+   }
   },
   {
    "number": 4,
@@ -101,6 +251,34 @@
    "clue": {
     "text": "A man of cast not necessarily interested in Euclid",
     "enumeration": "6"
+   },
+   "solution": "ANGLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A man of cast not necessarily interested in Euclid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A man of cast not necessarily interested in Euclid",
+       "at": 0,
+       "note": "he casts a line rather than acting in a play, and his name hints at the figures of geometry"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Cast' suggests actors, but he casts with a rod. Euclid wrote the classic geometry textbook, full of angles, and the man's name only sounds as if he studies them.",
+     "definitionFit": "Someone fishing casts a line, and the name suggests a student of geometrical angles."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cast"
+    }
    }
   },
   {
@@ -121,7 +299,34 @@
      }
     ]
    },
-   "solution": "YALELOCK"
+   "solution": "YALELOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To prevent university gatecrashing in U.S.A.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "To prevent university gatecrashing in U.S.A.",
+       "at": 0,
+       "note": "something that keeps intruders out, with a brand name shared by a famous American campus"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The common make of door fastening shares its name with the university at New Haven, Connecticut, so it seems the right thing for that campus gate.",
+     "definitionFit": "A brand of door security whose maker shares a name with an American Ivy League college."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "university"
+    }
+   }
   },
   {
    "number": 6,
@@ -135,7 +340,32 @@
     "text": "Affection's proverbial stimulus",
     "enumeration": "7"
    },
-   "solution": "ABSENCE"
+   "solution": "ABSENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Affection's proverbial stimulus",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Affection's proverbial stimulus",
+       "at": 0,
+       "note": "a proverb names something that makes the heart grow fonder"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The proverb is the one about what 'makes the heart grow fonder'.",
+     "definitionFit": "The proverb says being apart makes the heart grow fonder."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -159,7 +389,34 @@
      }
     ]
    },
-   "solution": "STIFFUPPERLIP"
+   "solution": "STIFFUPPERLIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One should keep it especially when shaving the moustache",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One should keep it especially when shaving the moustache",
+       "at": 0,
+       "note": "an idiom for showing no emotion, taken literally as advice to hold part of the face still"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "To keep one is to hide emotion in trouble, traditionally a British virtue; the razor makes the idiom literal, since that part of the face must be held firm.",
+     "definitionFit": "Keeping it means staying unemotional, and a razor under the nose needs that skin held rigid."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "keep"
+    }
+   }
   },
   {
    "number": 8,
@@ -172,6 +429,34 @@
    "clue": {
     "text": "It isn't done with a nib",
     "enumeration": "8"
+   },
+   "solution": "NIBBLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It isn't done with a nib",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It isn't done with a nib",
+       "at": 0,
+       "note": "an action whose name begins as if it used a pen point, but which uses teeth"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The word looks as though it should be something a pen does, but the tool for it is the teeth.",
+     "definitionFit": "Taking small bites needs teeth, whatever the pen point at the start of the word suggests."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "nib"
+    }
    }
   },
   {
@@ -199,6 +484,32 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "THEBIGBADWOLF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Who, it 'has been asked, fears him",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Who, it 'has been asked, fears him",
+       "at": 0,
+       "note": "a song in Disney's cartoon of three little pigs asks who is afraid of this villain"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The question was asked in the hit song from Disney's 1933 cartoon Three Little Pigs.",
+     "definitionFit": "The Disney song asks who is afraid of this fairy-tale villain, the pigs' enemy."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -213,7 +524,28 @@
     "text": "Walking ship",
     "enumeration": "5"
    },
-   "solution": "TRAMP"
+   "solution": "TRAMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Walking",
+      "at": 0,
+      "meaning": "travel on foot, especially a long hike"
+     },
+     {
+      "text": "ship",
+      "at": 8,
+      "meaning": "a cargo vessel with no fixed route"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A long hike on foot, and also a cargo vessel that takes freight wherever it is offered."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Walking"
+    }
+   }
   },
   {
    "number": 11,
@@ -227,7 +559,33 @@
     "text": "It suggests Cellini's association with English poetry",
     "enumeration": "9"
    },
-   "solution": "GOLDSMITH"
+   "solution": "GOLDSMITH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It suggests Cellini's association with English poetry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It suggests Cellini's association with English poetry",
+       "at": 0,
+       "note": "the craft of the Italian artist Cellini is also the surname of a poet"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Benvenuto Cellini was a Renaissance Italian who worked in precious metal. His trade is also the surname of Oliver, who wrote The Deserted Village.",
+     "definitionFit": "Cellini's trade was working precious metal, and Oliver, author of The Deserted Village, has that surname."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "association"
+    }
+   }
   },
   {
    "number": 12,
@@ -241,7 +599,35 @@
     "text": "Nothing to pay for the bicycle ?",
     "enumeration": "9"
    },
-   "solution": "FREEWHEEL"
+   "solution": "FREEWHEEL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Nothing to pay",
+       "at": 0,
+       "gives": "FREE",
+       "note": "where there is nothing to pay, the thing is free"
+      },
+      {
+       "words": "the bicycle",
+       "at": 19,
+       "gives": "WHEEL",
+       "note": "a wheel is an old informal word for a bicycle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cyclist is surprised to be given a machine without charge.",
+     "walkthrough": "Both halves are wordplay, with no separate definition, though the bicycle hints at coasting without pedalling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bicycle"
+    }
+   }
   },
   {
    "number": 13,
@@ -255,7 +641,42 @@
     "text": "No Scots with a shilling",
     "enumeration": "5"
    },
-   "solution": "NABOB"
+   "solution": "NABOB",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 9,
+       "note": "with sets one piece beside the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No Scots",
+       "at": 0,
+       "gives": "NA",
+       "note": "na is the Scots form of no"
+      },
+      {
+       "words": "a shilling",
+       "at": 14,
+       "gives": "BOB",
+       "note": "a bob was slang for a shilling, an old British coin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Not one person from Scotland has any money.",
+     "walkthrough": "'No Scots' is not an absence of people but the Scots word for 'no'. Every word is wordplay, so there is no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Scots"
+    }
+   }
   },
   {
    "number": 14,
@@ -269,7 +690,34 @@
     "text": "The ultimate in and out man",
     "enumeration": "6"
    },
-   "solution": "UMPIRE"
+   "solution": "UMPIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The ultimate in and out man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The ultimate in and out man",
+       "at": 0,
+       "note": "in cricket a batsman is in or out, and this man has the last word on which"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In cricket a batsman is 'in' while batting and 'out' when dismissed; 'ultimate' means final, as this official's ruling is.",
+     "definitionFit": "The cricket official who finally decides whether a batsman is in or out."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ultimate"
+    }
+   }
   },
   {
    "number": 15,
@@ -283,7 +731,34 @@
     "text": "A I who may be said to have treasured gold",
     "enumeration": "8"
    },
-   "solution": "PALGRAVE"
+   "solution": "PALGRAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A I who may be said to have treasured gold",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A I who may be said to have treasured gold",
+       "at": 0,
+       "note": "an editor of a famous verse anthology whose title joins gold and treasure"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Treasured gold' points to The Golden Treasury, the Victorian anthology of English poems; the clue wants its editor, not a miser.",
+     "definitionFit": "Francis Turner of that surname edited The Golden Treasury, the best-known anthology of English verse."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "treasured"
+    }
+   }
   },
   {
    "number": 16,
@@ -297,7 +772,31 @@
     "text": "Granting",
     "enumeration": "8"
    },
-   "solution": "ACCEDING"
+   "solution": "ACCEDING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Granting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Granting",
+       "at": 0,
+       "note": "a plain definition: agreeing to a request"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To grant a request is to agree or consent to it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -311,7 +810,34 @@
     "text": "Not a catch of transparent finless fish",
     "enumeration": "8"
    },
-   "solution": "JELLYBAG"
+   "solution": "JELLYBAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a catch of transparent finless fish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a catch of transparent finless fish",
+       "at": 0,
+       "note": "a catch is what a fisherman takes home, and the see-through creature's name starts with a word for a wobbly food"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A haul of sea creatures would suit the two words, but this is the kitchen strainer used in making preserves from fruit.",
+     "definitionFit": "A cloth strainer for fruit juice, which sounds as if it might be a haul of see-through sea creatures."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "catch"
+    }
+   }
   },
   {
    "number": 18,
@@ -325,7 +851,29 @@
     "text": "Ripe salt (anag.)",
     "enumeration": "8"
    },
-   "solution": "PILASTER"
+   "solution": "PILASTER",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 11,
+       "note": "the printed label says outright that the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ripe salt",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -336,13 +884,38 @@
    },
    "length": 7,
    "clue": {
-    "text": "He wrote \"Sweetc Themmes! runne softly, till I end my Song\"",
+    "text": "He wrote \"Sweete Themmes! runne softly, till I end my Song\"",
     "enumeration": "7",
     "asPrinted": [
      "runne"
     ]
    },
-   "solution": "SPENSER"
+   "solution": "SPENSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He wrote \"Sweete Themmes! runne softly, till I end my Song\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He wrote \"Sweete Themmes! runne softly, till I end my Song\"",
+       "at": 0,
+       "note": "the line is the refrain of Prothalamion, an Elizabethan wedding poem"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line is the refrain of Prothalamion, a wedding poem of 1596; Themmes is the river Thames.",
+     "definitionFit": "Edmund, the Elizabethan poet of The Faerie Queene, also wrote Prothalamion, which has this refrain."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -355,6 +928,31 @@
    "clue": {
     "text": "Wife of Odin",
     "enumeration": "6"
+   },
+   "solution": "FRIGGA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wife of Odin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wife of Odin",
+       "at": 0,
+       "note": "a plain definition: the queen of the gods in Norse myth"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The Norse goddess married to the chief god, also known as Frigg."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -369,7 +967,33 @@
     "text": "He wrote The Barber of Seville",
     "enumeration": "7"
    },
-   "solution": "ROSSINI"
+   "solution": "ROSSINI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He wrote The Barber of Seville",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He wrote The Barber of Seville",
+       "at": 0,
+       "note": "wrote means composed: the question is about the opera"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Wrote' might suggest Beaumarchais, author of the original play; the clue wants the opera's composer.",
+     "definitionFit": "The Italian composer of the 1816 opera about Figaro."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wrote"
+    }
+   }
   },
   {
    "number": 22,
@@ -383,7 +1007,31 @@
     "text": "Aft",
     "enumeration": "6"
    },
-   "solution": "ASTERN"
+   "solution": "ASTERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Aft",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Aft",
+       "at": 0,
+       "note": "a plain definition: a sailor's word for at or towards the back of a ship"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both are nautical words for towards the back of a ship."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -396,6 +1044,34 @@
    "clue": {
     "text": "This old show required some looking into",
     "enumeration": "5"
+   },
+   "solution": "RAREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This old show required some looking into",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This old show required some looking into",
+       "at": 0,
+       "note": "looking into is literal: a peep-show carried in a box"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Looking into' suggests an investigation, but customers of this old street entertainment literally peered into a box.",
+     "definitionFit": "The word names an old peep-show in a box, which spectators had to peer inside."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "looking"
+    }
    }
   },
   {
@@ -416,7 +1092,30 @@
      }
     ]
    },
-   "solution": "LASTSTRAW"
+   "solution": "LASTSTRAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Luton's final product",
+      "at": 0,
+      "meaning": "Luton is an English town once famous for hat-making, so this is the end of its plaited material"
+     },
+     {
+      "text": "simply too much",
+      "at": 25,
+      "meaning": "the small extra thing that finally makes a situation unbearable"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Luton, a town north of London, was the centre of the trade in hats plaited from dried stalks; the second half is the burden that broke the camel's back.",
+     "definitionFit": "Luton made hats from plaited stalks, so its final one is literal; the idiom is the thing past bearing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "product"
+    }
+   }
   },
   {
    "number": 25,
@@ -430,7 +1129,11 @@
     "text": "The price of soup ?",
     "enumeration": "5"
    },
-   "solution": "RUPEE"
+   "solution": "RUPEE",
+   "annotationWithheld": {
+    "why": "'The price of soup ?' for RUPEE: the only wordplay found is an anagram of PUREE (soup), and the clue has no anagram indicator",
+    "clue": "The price of soup ?"
+   }
   },
   {
    "number": 26,
@@ -444,7 +1147,33 @@
     "text": "Man of Wells",
     "enumeration": "9"
    },
-   "solution": "INVISIBLE"
+   "solution": "INVISIBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Man of Wells",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Man of Wells",
+       "at": 0,
+       "note": "Wells is the novelist H. G. Wells, and the word wanted describes the man in one of his titles"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Wells looks like the cathedral city in Somerset, England, but it is the novelist H. G. Wells, whose 1897 title supplies the adjective before 'Man'.",
+     "definitionFit": "H. G. Wells wrote a novel about a man nobody could see."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wells"
+    }
+   }
   },
   {
    "number": 27,
@@ -458,7 +1187,32 @@
     "text": "Force",
     "enumeration": "5"
    },
-   "solution": "IMPEL"
+   "solution": "IMPEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Force",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Force",
+       "at": 0,
+       "note": "a plain definition, as a verb: to drive or urge into action"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Force' is a verb here.",
+     "definitionFit": "As verbs, both mean to drive someone to act."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -472,7 +1226,29 @@
     "text": "Get in bairns ! (anag.)",
     "enumeration": "11"
    },
-   "solution": "BRIGANTINES"
+   "solution": "BRIGANTINES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 17,
+       "note": "the printed label says outright that the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Get in bairns",
+       "at": 0
+      }
+     ]
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
