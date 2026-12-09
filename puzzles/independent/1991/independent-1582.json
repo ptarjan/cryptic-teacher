@@ -16,8 +16,61 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "30 entries, 64 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "POWDERROOM",
+    "sure": 97,
+    "flag": false
+   },
+   "1-down": {
+    "answer": "PROCEEDS",
+    "sure": 99,
+    "flag": false
+   },
+   "6-across": {
+    "answer": "EPEE",
+    "sure": 97,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "EYELID",
+    "sure": 80,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "ASMADASAHATTER",
+    "sure": 99,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "OBELI",
+    "sure": 96,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "SANDSTONE",
+    "sure": 95,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "RETALIATE",
+    "sure": 92,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "AUDIT",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,6 +89,31 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "POWDERROOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Magazine",
+      "at": 0,
+      "meaning": "a magazine is a store for gunpowder and other explosives, on a ship or in a fort"
+     },
+     {
+      "text": "the ladies",
+      "at": 13,
+      "meaning": "in Britain 'the ladies' is the women's public lavatory"
+     }
+    ],
+    "explanation": {
+     "surface": "A glossy publication aimed at women.",
+     "walkthrough": "Neither half is about reading matter: the magazine stores explosives, and 'the ladies' is a British name for the women's lavatory.",
+     "definitionFit": "A gunpowder store is one sense; the other is the coy name for a women's lavatory, where noses are powdered."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Magazine"
+    }
    }
   },
   {
@@ -49,6 +127,29 @@
    "clue": {
     "text": "Goes on for profits",
     "enumeration": "8"
+   },
+   "solution": "PROCEEDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Goes on",
+      "at": 0,
+      "meaning": "goes on in the sense of continues or carries forward"
+     },
+     {
+      "text": "profits",
+      "at": 12,
+      "meaning": "profits in the sense of the money raised by a sale or event"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody keeps at it to make money.",
+     "walkthrough": "The stress shifts: the verb is spoken with weight on its second half, the money noun with weight on its first.",
+     "definitionFit": "As a verb it means continues; as a plural noun it is the takings from a sale or event."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -62,6 +163,62 @@
    "clue": {
     "text": "Beetles bad in west, mostly",
     "enumeration": "7"
+   },
+   "solution": "WEEVILS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beetles",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in means that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 21,
+         "note": "mostly means not the whole word, so its last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "west",
+         "at": 15,
+         "note": "taken as written, before it is shortened"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      },
+      {
+       "words": "bad",
+       "at": 8,
+       "gives": "EVIL",
+       "note": "bad means evil"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Insect pests are a nuisance, chiefly in western parts.",
+     "walkthrough": "'mostly' sounds like 'chiefly', hedging where the insects live, but it trims the compass point by a letter before 'in' does its work.",
+     "definitionFit": "They are a family of small snouted beetles that damage crops and stored grain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mostly"
+    }
    }
   },
   {
@@ -75,6 +232,41 @@
    "clue": {
     "text": "Like Sartre titles set in Aix, perhaps",
     "enumeration": "14"
+   },
+   "solution": "EXISTENTIALIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like Sartre",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 31,
+       "note": "perhaps means it could be otherwise, so the letters may be put another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "titles set in Aix",
+       "at": 12,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Novels located in a town in Provence, as Sartre's might be.",
+     "walkthrough": "'perhaps' looks like a casual afterthought, but it tells you to rearrange TITLES SET IN AIX.",
+     "definitionFit": "Jean-Paul Sartre was the leading philosopher of individual freedom and choice, and the word works as an adjective."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "perhaps"
+    }
    }
   },
   {
@@ -88,6 +280,41 @@
    "clue": {
     "text": "The classic thing pressing and coming back to life",
     "enumeration": "9"
+   },
+   "solution": "RESURGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "coming back to life",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The classic thing",
+       "at": 0,
+       "gives": "RES",
+       "note": "classic points to Latin, where res means thing"
+      },
+      {
+       "words": "pressing",
+       "at": 18,
+       "gives": "URGENT",
+       "note": "a pressing matter is urgent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old favourite is in demand and being revived.",
+     "walkthrough": "'classic' points to the classics, so the 'thing' is wanted in Latin.",
+     "definitionFit": "The adjective describes something rising again after a decline, as in a revived team or movement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "classic"
+    }
    }
   },
   {
@@ -101,6 +328,40 @@
    "clue": {
     "text": "Avifauna of the Cornish interior",
     "enumeration": "5"
+   },
+   "solution": "ORNIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Avifauna",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "interior",
+       "at": 24,
+       "note": "the interior is the inside part, so look within the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Cornish",
+       "at": 12,
+       "note": "taken as written, with a run of letters to find in it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The bird life found inland in Cornwall.",
+     "definitionFit": "Both are technical terms for the bird life of a region."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "interior"
+    }
    }
   },
   {
@@ -114,6 +375,35 @@
    "clue": {
     "text": "What is the point of fencing?",
     "enumeration": "4"
+   },
+   "solution": "EPEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What is the point of fencing?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What is the point of fencing",
+       "at": 0,
+       "note": "the point is a literal sharp tip, carried by someone engaged in the sport of fencing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders why anyone bothers with fencing at all.",
+     "walkthrough": "The question sounds like a query about purpose, but it wants something with a physical point used in the sport.",
+     "definitionFit": "This fencing sword scores only with its tip, so it is literally the sport's point."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "point"
+    }
    }
   },
   {
@@ -127,6 +417,74 @@
    "clue": {
     "text": "Outsize article in cut-price flat",
     "enumeration": "7"
+   },
+   "solution": "PROSAIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flat",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in means that something is placed inside another piece"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "cut",
+         "at": 19,
+         "note": "cut means shortened, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "price",
+         "at": 23,
+         "gives": "PRICE",
+         "note": "taken as written, before it is shortened"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Outsize",
+         "at": 0,
+         "gives": "OS",
+         "note": "OS is the clothing abbreviation for outsize"
+        },
+        {
+         "words": "article",
+         "at": 8,
+         "gives": "A",
+         "note": "a is the indefinite article in grammar"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is something far too big in a cheap apartment.",
+     "walkthrough": "'cut-price' splits: 'cut' trims PRICE to PRIC, which holds the rest. 'flat' is not a British apartment but an adjective.",
+     "definitionFit": "Flat writing is dull and unimaginative, lacking poetry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flat"
+    }
    }
   },
   {
@@ -140,6 +498,33 @@
    "clue": {
     "text": "Revealing opener?",
     "enumeration": "6"
+   },
+   "solution": "EYELID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Revealing opener?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Revealing opener",
+       "at": 0,
+       "note": "something on the body that uncovers a thing beneath it, and the view, whenever it opens"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It could be a candid first remark or a cricketer's first innings, but this opener lifts every time you wake.",
+     "definitionFit": "When this flap of skin lifts, it uncovers what you see with."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "opener"
+    }
    }
   },
   {
@@ -171,6 +556,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ASMADASAHATTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How batty was one dealing with bowlers?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How batty was one dealing with bowlers",
+       "at": 0,
+       "note": "bowlers are headgear, so the person dealing in them follows a trade that was proverbially crazy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "How crazy was the cricketer facing the bowling?",
+     "walkthrough": "'batty' and 'bowlers' set up a cricket match, but bowlers are hats, and the trader in them is the one in the simile.",
+     "definitionFit": "The proverbial simile for being crazy names the tradesman who makes or sells bowler hats."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bowlers"
+    }
    }
   },
   {
@@ -184,6 +598,34 @@
    "clue": {
     "text": "Daggers drawn",
     "enumeration": "5"
+   },
+   "solution": "OBELI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Daggers drawn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Daggers drawn",
+       "at": 0,
+       "note": "these daggers are drawn with a pen or printed on a page, not pulled from a sheath"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'At daggers drawn' means openly hostile, but these are the dagger-shaped signs (†) printers use to mark footnotes.",
+     "definitionFit": "An obelus is the printed dagger sign (†) used for references, and this is its plural."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drawn"
+    }
    }
   },
   {
@@ -197,6 +639,35 @@
    "clue": {
     "text": "Building-material of the Strand, say?",
     "enumeration": "9"
+   },
+   "solution": "SANDSTONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Building-material of the Strand, say?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Building-material of the Strand, say",
+       "at": 0,
+       "note": "the Strand is a London street, but a strand is also a beach: think what a beach is made of"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Asking what the buildings along a famous London street are made of.",
+     "walkthrough": "The capital suggests the Strand, a London street. A strand is also a beach, which supplies the first half of the building material's name.",
+     "definitionFit": "This rock is quarried for building, and its name begins with what covers a strand, or beach."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Strand"
+    }
    }
   },
   {
@@ -210,6 +681,57 @@
    "clue": {
     "text": "Very little money needed to start studies at establishment for mature students",
     "enumeration": "3"
+   },
+   "solution": "SOU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very little money",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 42,
+       "note": "at places one piece right beside the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "needed to start",
+         "at": 18,
+         "note": "what is needed to start a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "studies",
+         "at": 34
+        }
+       ]
+      },
+      {
+       "words": "establishment for mature students",
+       "at": 45,
+       "gives": "OU",
+       "note": "OU is the Open University, the British distance-learning university popular with adult learners"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An adult-education college can be joined for a tiny fee.",
+     "definitionFit": "A French coin of trifling value, the word is used for the smallest amount of cash."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "start"
+    }
    }
   },
   {
@@ -221,11 +743,50 @@
    },
    "length": 5,
    "clue": {
-    "text": "Conservative in to revise manifeste",
-    "enumeration": "5",
-    "asPrinted": [
-     "manifeste"
-    ]
+    "text": "Conservative in to revise manifesto",
+    "enumeration": "5"
+   },
+   "solution": "EDICT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "manifesto",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in means that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to revise",
+       "at": 16,
+       "gives": "EDIT",
+       "note": "to revise a text is to edit it"
+      },
+      {
+       "words": "Conservative",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the abbreviation for the Conservative party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Tory has got into power and means to rewrite the party's election promises.",
+     "walkthrough": "'to revise' looks like the Conservative's purpose, but it is the word that 'in' puts him inside.",
+     "definitionFit": "Both are public proclamations issued by a person or body in authority."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Conservative"
+    }
    }
   },
   {
@@ -245,6 +806,57 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "RASTAFARI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "who was a leader of Ethiopia",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Wandering",
+         "at": 0,
+         "note": "wandering means straying about, so the letters move out of their places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "star",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "words": "at a great distance",
+       "at": 15,
+       "gives": "AFAR",
+       "note": "something at a great distance is afar"
+      },
+      {
+       "words": "one",
+       "at": 36,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A far-off roaming star is likened to a past Ethiopian ruler.",
+     "walkthrough": "'Wandering' rearranges STAR as RAST. The break in the answer falls elsewhere: 'Ras' was an Ethiopian title, and Tafari the man's name.",
+     "definitionFit": "This was the title and name of Haile Selassie before he became emperor, and Rastafarians are named after him."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "star"
+    }
    }
   },
   {
@@ -258,6 +870,41 @@
    "clue": {
     "text": "In being cut off without a shilling, I need Christian order",
     "enumeration": "14"
+   },
+   "solution": "DISINHERITANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "being cut off without a shilling",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "order",
+       "at": 54,
+       "note": "to order things is to arrange them, here in a new sequence"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I need Christian",
+       "at": 37,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone left penniless by the family looks to a religious community for help.",
+     "walkthrough": "'Christian order' looks like a body of monks, but 'order' tells you to rearrange I NEED CHRISTIAN.",
+     "definitionFit": "To cut someone off without a shilling (an old British coin) is to leave them nothing in your will."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
    }
   },
   {
@@ -271,6 +918,41 @@
    "clue": {
     "text": "Rough in a gentle way, paradoxically",
     "enumeration": "9"
+   },
+   "solution": "INELEGANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rough",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "way, paradoxically",
+       "at": 18,
+       "note": "a way that is paradoxical is contrary to expectation, so the letters take an unexpected order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in a gentle",
+       "at": 6,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person manages to be both coarse and tender.",
+     "walkthrough": "The paradox is that rearranging IN A GENTLE gives a word for rough; 'way, paradoxically' is the signal to do it.",
+     "definitionFit": "Something rough is unrefined and lacking in grace."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gentle"
+    }
    }
   },
   {
@@ -284,6 +966,78 @@
    "clue": {
     "text": "Given endless rude health, set up as runners",
     "enumeration": "8"
+   },
+   "solution": "ATHLETES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "runners",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rude",
+         "at": 14,
+         "note": "rude can mean rough or crudely made, so the letters are thrown into disorder"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "endless",
+           "at": 6,
+           "note": "endless means lacking the end, so a final letter goes"
+          }
+         ],
+         "parts": [
+          {
+           "words": "health",
+           "at": 19,
+           "note": "taken as written, before it is shortened"
+          },
+          {
+           "gives": "H"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 31,
+         "note": "in a down entry, up means written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "set",
+         "at": 27,
+         "note": "taken as written, before it is turned"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Blessed with boundless fitness, some people took up running.",
+     "walkthrough": "'endless' cuts HEALTH to HEALT, 'rude' rearranges that as ATHLE, and 'up' turns SET into TES. 'Rude health' is a British phrase for robust health.",
+     "definitionFit": "Runners are one example of people who compete in track and field."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rude"
+    }
    }
   },
   {
@@ -297,6 +1051,52 @@
    "clue": {
     "text": "Hospital technician set against the violent criminal",
     "enumeration": "14"
+   },
+   "solution": "RADIOTHERAPIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hospital technician",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "against",
+       "at": 24,
+       "note": "against means up next to, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "set",
+       "at": 20,
+       "gives": "RADIO",
+       "note": "a set can be a wireless receiver, a radio"
+      },
+      {
+       "words": "the",
+       "at": 32
+      },
+      {
+       "words": "violent criminal",
+       "at": 36,
+       "gives": "RAPIST",
+       "note": "a rapist is a violent criminal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A member of the hospital staff is hostile to a brutal offender.",
+     "walkthrough": "'set against' reads as 'opposed to', but 'set' is a wireless and 'against' just puts it next to the rest.",
+     "definitionFit": "This hospital worker treats cancer patients with radiation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    }
    }
   },
   {
@@ -310,6 +1110,64 @@
    "clue": {
     "text": "A leading member of cast with hair-piece?",
     "enumeration": "7"
+   },
+   "solution": "ACTRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A leading member of cast with hair-piece?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 25,
+       "note": "with sets one piece next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leading member of",
+         "at": 2,
+         "note": "the leading member of a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cast",
+         "at": 20
+        }
+       ]
+      },
+      {
+       "words": "hair-piece",
+       "at": 30,
+       "gives": "TRESS",
+       "note": "a tress is a piece, or lock, of hair"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "The star of a play is wearing a wig.",
+     "walkthrough": "The whole clue is both wordplay and definition. 'leading member of' means the first letter, and the 'hair-piece' is a lock of hair, not a wig.",
+     "definitionFit": "A leading woman in a play's cast might well wear a wig on stage."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hair-piece"
+    }
    }
   },
   {
@@ -323,6 +1181,40 @@
    "clue": {
     "text": "To read between the lines, Japanese drama is hell",
     "enumeration": "7"
+   },
+   "solution": "INFERNO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hell",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "To read between the lines",
+       "at": 0,
+       "gives": "INFER",
+       "note": "to read between the lines is to infer an unstated meaning"
+      },
+      {
+       "words": "Japanese drama",
+       "at": 27,
+       "gives": "NO",
+       "note": "No (or Noh) is classical Japanese drama"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Trying to find the hidden meaning in Japanese theatre is torture.",
+     "definitionFit": "This Italian word for hell is the title of the first part of Dante's Divine Comedy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hell"
+    }
    }
   },
   {
@@ -336,6 +1228,41 @@
    "clue": {
     "text": "Playwright born right in Germany",
     "enumeration": "6"
+   },
+   "solution": "BRECHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Playwright",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "born",
+       "at": 11,
+       "gives": "B",
+       "note": "b is the abbreviation for born in family records"
+      },
+      {
+       "words": "right in Germany",
+       "at": 16,
+       "gives": "RECHT",
+       "note": "the German word for right is recht"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dramatist whose birthplace was in the very heart of Germany.",
+     "walkthrough": "'right in Germany' does not mean a location: it asks for the German word for 'right'.",
+     "definitionFit": "Bertolt, the German dramatist, wrote Mother Courage and The Threepenny Opera."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -349,6 +1276,34 @@
    "clue": {
     "text": "Exact compensation?",
     "enumeration": "9"
+   },
+   "solution": "RETALIATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exact compensation?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Exact compensation",
+       "at": 0,
+       "note": "exact is a verb here, meaning to demand or extract, and the compensation is taken by way of revenge"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Exact' looks like an adjective, the precise sum owed, but it is a verb: extract payment for a wrong.",
+     "definitionFit": "To strike back at someone is to exact a kind of compensation for the harm they did."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Exact"
+    }
    }
   },
   {
@@ -362,6 +1317,34 @@
    "clue": {
     "text": "Check over-balancing?",
     "enumeration": "5"
+   },
+   "solution": "AUDIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Check over-balancing?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Check over-balancing",
+       "at": 0,
+       "note": "the balancing is of financial accounts, and someone has to check over it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The hyphen suggests stopping someone from toppling, but read it as 'check over balancing': going through accounts to see that they balance.",
+     "definitionFit": "Accountants do this when they inspect a firm's books to see that the figures balance."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "over-balancing"
+    }
    }
   },
   {
@@ -375,6 +1358,45 @@
    "clue": {
     "text": "Harrowing is legal without a leader",
     "enumeration": "5"
+   },
+   "solution": "AWFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Harrowing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without a leader",
+       "at": 19,
+       "note": "a word's leader is its first letter, and without says it is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "legal",
+       "at": 13,
+       "gives": "LAWFUL",
+       "note": "legal means lawful"
+      },
+      {
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Breaking up the soil is allowed even with nobody in charge.",
+     "walkthrough": "'without a leader' takes the first L off LAWFUL.",
+     "definitionFit": "A harrowing experience is a dreadful, deeply distressing one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Harrowing"
+    }
    }
   },
   {
@@ -388,6 +1410,42 @@
    "clue": {
     "text": "Pull back the belly!",
     "enumeration": "3"
+   },
+   "solution": "GUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the belly",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 5,
+       "note": "back means going the other way, so read right to left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pull",
+       "at": 0,
+       "gives": "TUG",
+       "note": "to pull is to tug"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An order to suck in your stomach.",
+     "walkthrough": "'back' turns TUG round; in the surface it is part of 'pull back'.",
+     "definitionFit": "Both are informal names for the stomach, as in a beer drinker's paunch."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -401,6 +1459,42 @@
    "clue": {
     "text": "Dry places spoiled this old timer",
     "enumeration": "9"
+   },
+   "solution": "CLEPSYDRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this old timer",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "spoiled",
+       "at": 11,
+       "note": "something spoiled is ruined, so the letters lose their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dry places",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly person came to grief living in deserts.",
+     "walkthrough": "'old timer' suggests a veteran, but it is an ancient device for timing; 'spoiled' rearranges DRY PLACES.",
+     "definitionFit": "It is the water clock of the ancient world, which told the time by a steady flow of water."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "timer"
+    }
    }
   },
   {
@@ -414,6 +1508,48 @@
    "clue": {
     "text": "Card cutting oxygen inside",
     "enumeration": "5"
+   },
+   "solution": "TAROT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Card",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 20,
+       "note": "inside says that one piece is contained by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cutting",
+       "at": 5,
+       "gives": "TART",
+       "note": "a cutting remark is tart, sharp in tone"
+      },
+      {
+       "words": "oxygen",
+       "at": 13,
+       "gives": "O",
+       "note": "O is the chemical symbol for oxygen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of card is reducing the oxygen supply within something.",
+     "walkthrough": "'cutting' looks like an action on the oxygen, but it is an adjective meaning sharp, with the gas 'inside' it.",
+     "definitionFit": "It is the kind of card used in fortune-telling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cutting"
+    }
    }
   },
   {
@@ -428,6 +1564,41 @@
     "text": "Launch in direction of ship",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "TOSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Launch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in direction of",
+       "at": 7,
+       "gives": "TO",
+       "note": "going in the direction of somewhere is going to it"
+      },
+      {
+       "words": "ship",
+       "at": 23,
+       "gives": "SS",
+       "note": "SS, short for steamship, goes before a ship's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small boat is sent out towards a larger vessel.",
+     "walkthrough": "'Launch' looks like a boat or its setting off, but here it is a verb meaning to throw.",
+     "definitionFit": "To launch something into the air is to throw it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Launch"
+    }
    }
   },
   {
@@ -447,6 +1618,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "STATEROOMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "palatial accommodation",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Express",
+       "at": 0,
+       "gives": "STATE",
+       "note": "to express something is to state it"
+      },
+      {
+       "words": "flat terms",
+       "at": 8,
+       "gives": "ROOMS",
+       "note": "a flat, the British word for an apartment, is described in terms of its rooms"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Setting out the rent conditions for a luxurious apartment.",
+     "walkthrough": "'flat terms' sounds like a lease, but it is how a flat (a British apartment) is described. 'Express' is a verb.",
+     "definitionFit": "These are the grand apartments in a palace, used for ceremonies and receptions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "terms"
+    }
    }
   }
  ]
