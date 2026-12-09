@@ -5,6 +5,21 @@
  "date": "2006-07-02",
  "preamble": "With the exception of 13 (for which a simple definition is given), across clues contain a misprint of one letter in each, always occurring in the definition part. Their answers should be entered correctly spelt. Down clues are normal but their answers should be entered with a misprint of one letter in each, creating non-words. The correct forms of the letters misprinted in the across clues, followed by the correct forms of the letters misprinted in the down answers, when read in clue order, spell out, with a letter for 13 to be deduced, an appropriate quotation in the Oxford Dictionary of Quotations. Competitors should submit with their solutions a misprinted clue to 13 in the style of the other acrosses, so that the missing letter completes the quotation.",
  "preambleGrants": [],
+ "messages": [
+  {
+   "text": "MIS-SED WORDS GENERATE",
+   "kind": "misprint",
+   "direction": "across",
+   "order": "clues"
+  },
+  {
+   "text": "MISLEADING THOUGHTS",
+   "kind": "alteration",
+   "direction": "down",
+   "order": "clues",
+   "correct": true
+  }
+ ],
  "dimensions": {
   "cols": 12,
   "rows": 12
@@ -43,7 +58,8 @@
    "8-down": {
     "answer": "DIVINE",
     "sure": 88,
-    "flag": true
+    "flag": true,
+    "now": "LIVINE"
    },
    "13-across": {
     "answer": "NEWEL",
@@ -52,6 +68,9 @@
    }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +84,65 @@
     "text": "It's misshapen within small elevation, lacking enough roof for growth",
     "enumeration": "7"
    },
-   "solution": "POTSICK"
+   "solution": "POTSICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lacking enough roof for growth",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "within",
+       "at": 15,
+       "note": "being within something means sitting inside its letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "small elevation",
+       "at": 22,
+       "gives": "POCK",
+       "note": "a pock is a small raised spot on the skin"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "misshapen",
+         "at": 5,
+         "note": "misshapen means put out of its proper form, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "It's",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crooked house on a little hill has too little roof over it to grow.",
+     "walkthrough": "'roof' is a misprint for 'room', so the growth is a plant's. 'misshapen' makes TSI, and 'within' says where it goes.",
+     "definitionFit": "A potsick plant is potbound: its roots fill the container and leave no room for more."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "roof"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "M",
+     "printed": "F",
+     "at": 57
+    }
+   }
   },
   {
    "number": 1,
@@ -79,7 +156,66 @@
     "text": "Lambast Harp drunk with burgundy as treatment for all ills",
     "enumeration": "12"
    },
-   "solution": "PANPHARGACON"
+   "solution": "PANPHARGACON",
+   "alteration": {
+    "from": "PANPHARMACON",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "treatment for all ills",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Lambast",
+       "at": 0,
+       "gives": "PAN",
+       "note": "to pan something is to criticise it harshly"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "drunk",
+         "at": 13,
+         "note": "drunk means unsteady, so letters reel about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Harp",
+         "at": 8,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "burgundy",
+       "at": 24,
+       "gives": "MACON",
+       "note": "Mâcon is a wine from that part of France"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Attack a lager, taken with red wine, as a cure for everything.",
+     "walkthrough": "Harp is a lager brand in Britain and Ireland. 'drunk' rearranges HARP as PHAR. The M is misprinted as G in the grid.",
+     "definitionFit": "A panpharmacon is a universal remedy, a medicine for every illness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Harp"
+    }
+   }
   },
   {
    "number": 2,
@@ -93,7 +229,57 @@
     "text": "Recognize in scarf one unlikely to be seen with gown",
     "enumeration": "6"
    },
-   "solution": "TOWNSE"
+   "solution": "TOWNSE",
+   "alteration": {
+    "from": "TOWNIE",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one unlikely to be seen with gown",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "being in something means sitting inside its letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "scarf",
+       "at": 13,
+       "gives": "TIE",
+       "note": "a tie is a band of cloth worn round the neck"
+      },
+      {
+       "words": "Recognize",
+       "at": 0,
+       "gives": "OWN",
+       "note": "to own a fault or a child is to acknowledge it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Identify by a scarf somebody who would not go out in a formal dress.",
+     "walkthrough": "'gown' is the university side of 'town and gown', the phrase for residents and students; 'in' marks the container. The I is misprinted as S in the grid.",
+     "definitionFit": "A townie is a local with no university link, so belongs with the town side against students in gowns."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "gown"
+    }
+   }
   },
   {
    "number": 3,
@@ -107,7 +293,49 @@
     "text": "Denoting subphylum of Arthropoda ancients ground up",
     "enumeration": "8"
    },
-   "solution": "INLECTAN"
+   "solution": "INLECTAN",
+   "alteration": {
+    "from": "INSECTAN",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Denoting subphylum of Arthropoda",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "ground up",
+       "at": 42,
+       "note": "ground up means milled to bits, so letters are mixed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ancients",
+       "at": 33,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Crushed fossils give their name to a group of jointed creatures.",
+     "walkthrough": "'ground up' rearranges ANCIENTS. The S is misprinted as L in the grid.",
+     "definitionFit": "The adjective describes insects, a major division of the arthropods."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ancients"
+    }
+   }
   },
   {
    "number": 4,
@@ -121,7 +349,48 @@
     "text": "Rustic college fling",
     "enumeration": "5"
    },
-   "solution": "CHURD"
+   "solution": "CHURD",
+   "alteration": {
+    "from": "CHURL",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rustic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "college",
+       "at": 7,
+       "gives": "C"
+      },
+      {
+       "words": "fling",
+       "at": 15,
+       "gives": "HURL",
+       "note": "to hurl is to fling"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A country lad has a brief romance at university.",
+     "walkthrough": "'fling' is a throw, not a romance. The final L is misprinted as D in the grid.",
+     "definitionFit": "A churl was a peasant, so a country fellow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fling"
+    }
+   }
   },
   {
    "number": 5,
@@ -135,7 +404,50 @@
     "text": "Opposite of cooker that is seen in restaurant",
     "enumeration": "7"
    },
-   "solution": "KATERIE"
+   "solution": "KATERIE",
+   "alteration": {
+    "from": "EATERIE",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "restaurant",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Opposite of cooker",
+       "at": 0,
+       "gives": "EATER",
+       "note": "an eater is an apple eaten raw, as against one for cooking"
+      },
+      {
+       "words": "that is",
+       "at": 19,
+       "gives": "IE",
+       "note": "i.e. is short for id est, Latin for that is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fridge is on show in a dining room.",
+     "walkthrough": "A 'cooker' here is a cooking apple, whose opposite is an eating apple. The first E is misprinted as K in the grid.",
+     "definitionFit": "An eaterie is an informal word for a place that serves meals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cooker"
+    }
+   }
   },
   {
    "number": 6,
@@ -149,7 +461,51 @@
     "text": "In ragment (old) it's gone in recurrent series with first missing",
     "enumeration": "5"
    },
-   "solution": "YCLED"
+   "solution": "YCLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In ragment (old)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "with first missing",
+       "at": 47,
+       "note": "the opening letter is absent, so it is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it's gone in recurrent series",
+       "at": 17,
+       "gives": "CYCLED",
+       "note": "something that went round and round in a repeating sequence cycled"
+      },
+      {
+       "gives": "C"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of an old document has vanished from a repeating set whose first item is lost.",
+     "walkthrough": "'ragment' is a misprint for 'raiment', so the definition is an old word for clothed. 'with first missing' takes the C off CYCLED.",
+     "definitionFit": "Ycled is Spenser's form of yclad, an archaic word for clothed, which is to be in raiment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ragment"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "I",
+     "printed": "G",
+     "at": 5
+    }
+   }
   },
   {
    "number": 7,
@@ -163,7 +519,56 @@
     "text": "Murderer one put in jug",
     "enumeration": "4"
    },
-   "solution": "CCIN"
+   "solution": "CCIN",
+   "alteration": {
+    "from": "CAIN",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Murderer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put in",
+       "at": 13,
+       "note": "putting one thing in another means placing it inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "jug",
+       "at": 20,
+       "gives": "CAN",
+       "note": "can and jug are both slang for prison"
+      },
+      {
+       "words": "one",
+       "at": 9,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A killer has landed somebody in prison.",
+     "walkthrough": "'put in' places I inside CAN. The A is misprinted as C in the grid.",
+     "definitionFit": "In Genesis he killed his brother Abel, the first murder."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 8,
@@ -176,6 +581,37 @@
    "clue": {
     "text": "Wonderful theologian",
     "enumeration": "6"
+   },
+   "solution": "LIVINE",
+   "alteration": {
+    "from": "DIVINE",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wonderful",
+      "at": 0,
+      "meaning": "gushing praise for something heavenly or delightful"
+     },
+     {
+      "text": "theologian",
+      "at": 10,
+      "meaning": "a member of the clergy learned in religion"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first D is misprinted as L in the grid.",
+     "definitionFit": "Divine is gushing praise for something wonderful, and as a noun it is a clergyman or theologian."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wonderful"
+    }
    }
   },
   {
@@ -190,7 +626,56 @@
     "text": "Clear card maybe registered in sporting competition",
     "enumeration": "7"
    },
-   "solution": "EVEDENT"
+   "solution": "EVEDENT",
+   "alteration": {
+    "from": "EVIDENT",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "registered in",
+       "at": 17,
+       "note": "being registered in something means being entered into it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sporting competition",
+       "at": 31,
+       "gives": "EVENT",
+       "note": "an event is a contest at a sports meeting"
+      },
+      {
+       "words": "card maybe",
+       "at": 6,
+       "gives": "ID",
+       "note": "ID can come in the form of a card"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A player's caution in a tournament is wiped from the record.",
+     "walkthrough": "'card' suggests a referee's, but it is proof of identity; 'registered in' marks the container. The second vowel, I, is misprinted as E in the grid.",
+     "definitionFit": "What is evident is plain to see."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "card"
+    }
+   }
   },
   {
    "number": 10,
@@ -204,7 +689,72 @@
     "text": "Lying dormant, having deserted chosen college in area of activity",
     "enumeration": "12"
    },
-   "solution": "DELITESCERCE"
+   "solution": "DELITESCERCE",
+   "alteration": {
+    "from": "DELITESCENCE",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lying dormant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "having deserted",
+       "at": 15,
+       "gives": "D",
+       "note": "D is an abbreviation for deserted"
+      },
+      {
+       "words": "chosen",
+       "at": 31,
+       "gives": "ELITE",
+       "note": "elite means chosen or select"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 46,
+         "note": "being in something means sitting inside its letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "area of activity",
+         "at": 49,
+         "gives": "SCENE",
+         "note": "a scene is a sphere of activity, as in the music scene"
+        },
+        {
+         "words": "college",
+         "at": 38,
+         "gives": "C"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dropout idles after leaving the university they picked in their field.",
+     "walkthrough": "'in' puts C inside SCENE. The N is misprinted as R in the grid.",
+     "definitionFit": "Delitescence is the state of being latent, so it is the act of lying dormant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "college"
+    }
+   }
   },
   {
    "number": 11,
@@ -218,7 +768,61 @@
     "text": "One precious stone turned up, enormous",
     "enumeration": "4"
    },
-   "solution": "MEIA"
+   "solution": "MEIA",
+   "alteration": {
+    "from": "MEGA",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "enormous",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turned up",
+       "at": 19,
+       "note": "in a down entry, turned up means reading from the bottom"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "One",
+         "at": 0,
+         "gives": "A",
+         "note": "one thing is a thing"
+        },
+        {
+         "words": "precious stone",
+         "at": 4,
+         "gives": "GEM",
+         "note": "a gem is a precious stone"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A huge jewel has come to light.",
+     "walkthrough": "'turned up' sends A GEM the other way. The G is misprinted as I in the grid.",
+     "definitionFit": "Mega is informal for huge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turned"
+    }
+   }
   },
   {
    "number": 12,
@@ -232,7 +836,47 @@
     "text": "Inordinately vain, hence adding to coat?",
     "enumeration": "9"
    },
-   "solution": "ENHANCIVE"
+   "solution": "ENHANCIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "adding to coat?",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Inordinately",
+       "at": 0,
+       "note": "inordinately means in a disordered way, so letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vain, hence",
+       "at": 13,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A very vain person keeps putting more trimmings on a coat.",
+     "walkthrough": "'coat' is a misprint for 'cost'. 'Inordinately' rearranges VAIN HENCE.",
+     "definitionFit": "Something enhancive raises value or price, so it may well push up the cost."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Inordinately"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "S",
+     "printed": "A",
+     "at": 37
+    }
+   }
   },
   {
    "number": 13,
@@ -246,7 +890,32 @@
     "text": "A novelty",
     "enumeration": "5"
    },
-   "solution": "NEWEL"
+   "solution": "NEWEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A novelty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A novelty",
+       "at": 0,
+       "note": "a straight definition, as the preamble says: an old Spenserian word for a new thing"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The preamble says this clue is only a simple definition, so there is no wordplay: the setter left solvers to write their own clue.",
+     "definitionFit": "In Spenser a newel, or newell, is a new thing."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -260,7 +929,71 @@
     "text": "Create locally something to span drive and lawn side by side",
     "enumeration": "5"
    },
-   "solution": "RIVEL"
+   "solution": "RIVEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Create locally",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "something to span",
+         "at": 15,
+         "note": "a thing that spans others stretches from part of one into part of the next"
+        }
+       ],
+       "parts": [
+        {
+         "words": "drive",
+         "at": 33,
+         "gives": "RIVE",
+         "note": "the run takes in all but this word's first letter"
+        }
+       ]
+      },
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "side by side",
+         "at": 48,
+         "note": "set next to each other with no gap, so one run of letters crosses the join"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lawn",
+         "at": 43,
+         "gives": "L",
+         "note": "the run ends on this word's first letter"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener wants a local feature made to link the driveway and the grass.",
+     "walkthrough": "'Create' is a misprint for 'Crease'. Write DRIVE and LAWN 'side by side', without the 'and', and the answer is the 'something to span' their join.",
+     "definitionFit": "Rivel is a dialect word meaning to wrinkle, which is to crease."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Create"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "S",
+     "printed": "T",
+     "at": 4
+    }
+   }
   },
   {
    "number": 15,
@@ -274,7 +1007,65 @@
     "text": "Peak, before breaking record? Hold tight",
     "enumeration": "8"
    },
-   "solution": "PINCERED"
+   "solution": "PINCERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hold tight",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Peak",
+       "at": 0,
+       "gives": "PIN",
+       "note": "a pin is a peak in Chambers, as in the name of a pointed summit"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "breaking",
+         "at": 13,
+         "note": "breaking something means splitting it open and going in"
+        }
+       ],
+       "parts": [
+        {
+         "words": "record",
+         "at": 22,
+         "gives": "CD",
+         "note": "a CD is a disc of recorded music"
+        },
+        {
+         "words": "before",
+         "at": 6,
+         "gives": "ERE",
+         "note": "ere is an old poetic word for before"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A record attempt is about to peak, so brace yourself.",
+     "walkthrough": "'Hold' is a misprint for 'Held', which turns the command into a past tense. 'breaking' a record means going inside it.",
+     "definitionFit": "Something gripped between two jaws or claws is held fast by them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "record"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "E",
+     "printed": "O",
+     "at": 31
+    }
+   }
   },
   {
    "number": 16,
@@ -288,7 +1079,54 @@
     "text": "Bears in front of king what may once have contained mace",
     "enumeration": "4"
    },
-   "solution": "HASK"
+   "solution": "HASK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what may once have contained mace",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "in front of",
+       "at": 6,
+       "note": "being in front of something means coming before it in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bears",
+       "at": 0,
+       "gives": "HAS",
+       "note": "to bear a thing, such as a name or a scar, is to have it"
+      },
+      {
+       "words": "king",
+       "at": 18,
+       "gives": "K",
+       "note": "K is the chess abbreviation for king"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone carries before the king the case that used to hold his ceremonial staff.",
+     "walkthrough": "'mace' is a misprint for 'dace', a freshwater fish. 'Bears' looks like animals but is a verb, and 'in front of' puts it first.",
+     "definitionFit": "A hask is Spenser's word for a fish basket, so dace could have been carried in one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bears"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "D",
+     "printed": "M",
+     "at": 52
+    }
+   }
   },
   {
    "number": 17,
@@ -302,7 +1140,65 @@
     "text": "Man panted? This may find him tense after awful danger",
     "enumeration": "7"
    },
-   "solution": "DRAGNET"
+   "solution": "DRAGNET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Man panted? This may find him",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 36,
+       "note": "coming after means being placed behind"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "awful",
+         "at": 42,
+         "note": "awful means in a dreadful state, so letters are disturbed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "danger",
+         "at": 48,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "tense",
+       "at": 30,
+       "gives": "T",
+       "note": "T is the grammar abbreviation for tense"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man gasping for breath is still on edge after a terrible peril.",
+     "walkthrough": "'panted' is a misprint for 'wanted', as by the police. 'awful' makes DRAGNE, and 'after' says the grammar abbreviation follows.",
+     "definitionFit": "A police dragnet is a systematic hunt that may catch a wanted man."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tense"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "W",
+     "printed": "P",
+     "at": 4
+    }
+   }
   },
   {
    "number": 18,
@@ -316,7 +1212,56 @@
     "text": "Fringe in caper driving audience wild?",
     "enumeration": "8"
    },
-   "solution": "ANPHEMIC"
+   "solution": "ANPHEMIC",
+   "alteration": {
+    "from": "ANTHEMIC",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "driving audience wild?",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "being in something means sitting inside its letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "caper",
+       "at": 10,
+       "gives": "ANTIC",
+       "note": "an antic is a caper or prank"
+      },
+      {
+       "words": "Fringe",
+       "at": 0,
+       "gives": "HEM",
+       "note": "a hem is the edge of a garment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Performers at the Edinburgh Fringe put on a romp that has the crowd roaring.",
+     "walkthrough": "'Fringe' suggests the alternative festival at Edinburgh, but it is the edge of a garment; 'in' marks the container. The T is misprinted as P in the grid.",
+     "definitionFit": "An anthemic rock song is rousing enough to have a whole crowd cheering."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fringe"
+    }
+   }
   },
   {
    "number": 19,
@@ -330,7 +1275,46 @@
     "text": "The old make hut from barrels, no longer easy",
     "enumeration": "5"
    },
-   "solution": "BEATH"
+   "solution": "BEATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The old make hut",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "barrels",
+       "at": 22,
+       "gives": "B"
+      },
+      {
+       "words": "no longer easy",
+       "at": 31,
+       "gives": "EATH",
+       "note": "eath is an obsolete word for easy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Elderly people knock up a shed out of casks, which has become a hard job.",
+     "walkthrough": "'hut' is a misprint for 'hot'. 'The old' marks a verb people used to use, and 'no longer' marks an obsolete word for easy.",
+     "definitionFit": "Beath is Spenser's verb for heating, especially unseasoned wood, so it is what the old did to make things hot."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "easy"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "O",
+     "printed": "U",
+     "at": 14
+    }
+   }
   },
   {
    "number": 19,
@@ -344,7 +1328,67 @@
     "text": "Cross-dresser sporting red in party",
     "enumeration": "7"
    },
-   "solution": "BERDASO"
+   "solution": "BERDASO",
+   "alteration": {
+    "from": "BERDASH",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cross-dresser",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 27,
+       "note": "being in something means sitting inside its letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "party",
+       "at": 30,
+       "gives": "BASH",
+       "note": "a bash is a party"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "sporting",
+         "at": 14,
+         "note": "sporting means playing about, so letters are moved around"
+        }
+       ],
+       "parts": [
+        {
+         "words": "red",
+         "at": 23,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drag artist turns up to a do dressed in scarlet.",
+     "walkthrough": "'sporting' seems to mean wearing, but it signals the anagram, ERD, and 'in' the container. The H is misprinted as O in the grid.",
+     "definitionFit": "A berdash, or berdache, was a Native American who took on the dress and role of the opposite sex."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sporting"
+    }
+   }
   },
   {
    "number": 20,
@@ -358,7 +1402,68 @@
     "text": "Divine 'leading lady' enters a bit tiddly, in Shakespeare indeterminate",
     "enumeration": "7"
    },
-   "solution": "HDDEVEN"
+   "solution": "HDDEVEN",
+   "alteration": {
+    "from": "ODDEVEN",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Shakespeare indeterminate",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "enters",
+       "at": 22,
+       "note": "entering something means going inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a bit tiddly",
+       "at": 29,
+       "gives": "ON",
+       "note": "on is slang for slightly drunk"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Divine",
+         "at": 0,
+         "gives": "DD",
+         "note": "DD is a Doctor of Divinity, so a clergyman"
+        },
+        {
+         "words": "'leading lady'",
+         "at": 7,
+         "gives": "EVE",
+         "note": "Eve was the first woman in the Bible"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gorgeous star comes on stage slightly drunk and gives a vague Shakespearean performance.",
+     "walkthrough": "The 'leading lady' is the first woman of all, and 'Divine' is a noun, a cleric; 'enters' marks the container. The O is misprinted as H in the grid.",
+     "definitionFit": "In Othello odd-even describes the time around midnight, neither one thing nor the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "leading"
+    }
+   }
   },
   {
    "number": 21,
@@ -372,7 +1477,48 @@
     "text": "Coal tax may produce this contribution to wind energy",
     "enumeration": "6"
    },
-   "solution": "INDENE"
+   "solution": "INDENE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coal tax may produce this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "contribution to",
+       "at": 26,
+       "note": "contribution to says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wind energy",
+       "at": 42,
+       "gives": "INDENE",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A levy on coal could pay towards renewable power.",
+     "walkthrough": "'tax' is a misprint for 'tar'. The answer is the 'contribution to' WIND ENERGY, found inside it.",
+     "definitionFit": "Indene is a hydrocarbon obtained by distilling coal tar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "contribution"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "R",
+     "printed": "X",
+     "at": 7
+    }
+   }
   },
   {
    "number": 22,
@@ -386,7 +1532,55 @@
     "text": "Scotsman's completely cemented the old woman inside rubbish!",
     "enumeration": "6"
    },
-   "solution": "REDMAD"
+   "solution": "REDMAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scotsman's completely cemented",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 45,
+       "note": "being inside means sitting within other letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rubbish",
+       "at": 52,
+       "gives": "REDD",
+       "note": "redd is a Scots word for rubbish or refuse"
+      },
+      {
+       "words": "the old woman",
+       "at": 31,
+       "gives": "MA",
+       "note": "one's old woman can be one's mother, so ma"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scot has walled up his elderly wife in a heap of refuse.",
+     "walkthrough": "'cemented' is a misprint for 'demented'. 'Scotsman's' says the answer is a Scots word, and the rubbish is Scots too; 'inside' marks the container.",
+     "definitionFit": "Red-mad is a Scots term for utterly insane."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "cemented"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "D",
+     "printed": "C",
+     "at": 22
+    }
+   }
   },
   {
    "number": 23,
@@ -400,7 +1594,79 @@
     "text": "Oil spilt in inverted clay pot, Roman",
     "enumeration": "6"
    },
-   "solution": "DOLIMM"
+   "solution": "DOLIMM",
+   "alteration": {
+    "from": "DOLIUM",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pot, Roman",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "being in something means sitting inside its letters"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "inverted",
+         "at": 13,
+         "note": "in a down entry, inverted means turned upside down"
+        }
+       ],
+       "parts": [
+        {
+         "words": "clay",
+         "at": 22,
+         "gives": "MUD",
+         "note": "mud is wet clay"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "spilt",
+         "at": 4,
+         "note": "spilt means scattered, so letters run anywhere"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Oil",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has upset an ancient earthenware jar and its contents have leaked.",
+     "walkthrough": "'clay pot' splits between wordplay and definition. 'inverted' makes DUM, 'spilt' makes OLI, and 'in' joins them. The U is misprinted as M in the grid.",
+     "definitionFit": "A dolium was a large earthenware jar in ancient Rome for storing oil, wine or grain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clay"
+    }
+   }
   },
   {
    "number": 24,
@@ -414,7 +1680,64 @@
     "text": "What's agreed after end of warfare? Calendar excels",
     "enumeration": "5"
    },
-   "solution": "EPACT"
+   "solution": "EPACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Calendar excels",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 14,
+       "note": "coming after means being placed behind"
+      }
+     ],
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end of",
+         "at": 20,
+         "note": "the end of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "warfare",
+         "at": 27
+        }
+       ]
+      },
+      {
+       "words": "What's agreed",
+       "at": 0,
+       "gives": "PACT",
+       "note": "a pact is something agreed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Once the fighting stops and terms are settled, the calendar shines.",
+     "walkthrough": "'excels' is a misprint for 'excess'. 'after' puts the agreement behind the 'end of' warfare, E.",
+     "definitionFit": "An epact is the number of days by which the solar year or calendar month exceeds the lunar one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "excels"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "S",
+     "printed": "L",
+     "at": 49
+    }
+   }
   },
   {
    "number": 25,
@@ -428,7 +1751,54 @@
     "text": "In clear enjoyment I scored at a reasonable pace",
     "enumeration": "6"
    },
-   "solution": "CIUSTO"
+   "solution": "CIUSTO",
+   "alteration": {
+    "from": "GIUSTO",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "scored at a reasonable pace",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "being in something means sitting inside its letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "clear enjoyment",
+       "at": 3,
+       "gives": "GUSTO",
+       "note": "gusto is keen and obvious relish"
+      },
+      {
+       "words": "I",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Having a lovely time at the crease, I made runs fairly quickly.",
+     "walkthrough": "'scored' suggests runs or goals, but here it means written on a musical score. 'In' puts I inside GUSTO. The G is misprinted as C in the grid.",
+     "definitionFit": "Giusto on a musical score tells the player to take a suitable, strict tempo."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "scored"
+    }
+   }
   },
   {
    "number": 26,
@@ -442,7 +1812,54 @@
     "text": "Dress circle in G & S",
     "enumeration": "7"
    },
-   "solution": "GROUNDS"
+   "solution": "GROUNDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "being in something means sitting inside its letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "G & S",
+       "at": 16,
+       "gives": "GS",
+       "note": "the two letters themselves; the ampersand only joins them"
+      },
+      {
+       "words": "circle",
+       "at": 6,
+       "gives": "ROUND",
+       "note": "a round is a circle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Theatre seats are booked for a Gilbert and Sullivan operetta.",
+     "walkthrough": "'Dress circle' is a tier of theatre seats, so it seems one phrase; but 'Dress' is a misprint for 'Dregs', the definition. 'in' puts ROUND between G and S.",
+     "definitionFit": "Coffee grounds are the dregs left at the bottom of the cup."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "circle"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "G",
+     "printed": "S",
+     "at": 3
+    }
+   }
   },
   {
    "number": 27,
@@ -456,7 +1873,62 @@
     "text": "Prop menacing at Murrayfield, irritable, hard inside",
     "enumeration": "5"
    },
-   "solution": "SBORE"
+   "solution": "SBORE",
+   "alteration": {
+    "from": "SHORE",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prop",
+      "at": 0,
+      "meaning": "a timber support for a wall or ship"
+     },
+     {
+      "text": "menacing at Murrayfield",
+      "at": 5,
+      "meaning": "a Scots word for threatening"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 46,
+       "note": "being inside means sitting within other letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "irritable",
+       "at": 30,
+       "gives": "SORE",
+       "note": "sore can mean easily annoyed"
+      },
+      {
+       "words": "hard",
+       "at": 41,
+       "gives": "H",
+       "note": "H is the pencil-grade abbreviation for hard"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A front-row rugby player at Scotland's ground is in a bad temper and tough underneath.",
+     "walkthrough": "Murrayfield is Scotland's rugby stadium, so it marks a Scots sense, and a 'prop' is a rugby position too. 'inside' puts H in SORE. The H is misprinted as B in the grid.",
+     "definitionFit": "A shore is a supporting beam, and in Scots the same word is to do with threatening."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Prop"
+    }
+   }
   },
   {
    "number": 28,
@@ -470,7 +1942,80 @@
     "text": "Plato perhaps, mostly cut up about Socrates's end",
     "enumeration": "4"
    },
-   "solution": "DISC"
+   "solution": "DISC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plato perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 29,
+       "note": "being about something means going round it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 15,
+         "note": "mostly means not quite all, so the final letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cut up",
+         "at": 22,
+         "gives": "DICE",
+         "note": "to dice food is to cut it up into cubes"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end",
+         "at": 46,
+         "note": "the end of a name is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Socrates's",
+         "at": 35
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A philosopher is deeply upset by the death of his teacher.",
+     "walkthrough": "'Plato' is a misprint for 'Plate'. 'mostly' shortens DICE to DIC, which goes 'about' S, the 'end' of Socrates.",
+     "definitionFit": "A plate is an example of a flat round object."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cut"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "E",
+     "printed": "O",
+     "at": 4
+    }
+   }
   },
   {
    "number": 29,
@@ -484,7 +2029,51 @@
     "text": "Soaks upside down in fish pond",
     "enumeration": "4"
    },
-   "solution": "SDEW"
+   "solution": "SDEW",
+   "alteration": {
+    "from": "STEW",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fish pond",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "upside down",
+       "at": 6,
+       "note": "in a down entry, upside down means read from the bottom"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Soaks",
+       "at": 0,
+       "gives": "WETS",
+       "note": "to wet something is to soak it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drunks have fallen head first into an ornamental pool.",
+     "walkthrough": "'upside down' turns WETS over. The T is misprinted as D in the grid.",
+     "definitionFit": "A stew is an old word for a pond where fish were kept for the table."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Soaks"
+    }
+   }
   },
   {
    "number": 30,
@@ -498,7 +2087,56 @@
     "text": "A star group? Rap got this rocking maybe",
     "enumeration": "4"
    },
-   "solution": "UREA"
+   "solution": "UREA",
+   "alteration": {
+    "from": "URSA",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A star group? Rap got this rocking maybe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "rocking maybe",
+       "at": 27,
+       "note": "rocking means shaken about, so letters are mixed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A star group",
+       "at": 0,
+       "note": "taken as written: the letters the others must together make"
+      },
+      {
+       "words": "Rap got",
+       "at": 14,
+       "note": "taken as written: to be added to the answer's letters"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A top-rated band has had the crowd moving with its hip-hop.",
+     "walkthrough": "RAP GOT plus the answer ('this'), 'rocking', gives A STAR GROUP. The S is misprinted as E in the grid.",
+     "definitionFit": "Ursa, Latin for bear, names two constellations, Major and Minor, so it is a group of stars."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "star"
+    }
+   }
   },
   {
    "number": 31,
@@ -512,7 +2150,65 @@
     "text": "Archetypal youth introducing ragged duet — being far from keep?",
     "enumeration": "8"
    },
-   "solution": "HEBETUDE"
+   "solution": "HEBETUDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "being far from keep?",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "introducing",
+       "at": 17,
+       "note": "to introduce something is to come first and lead it in"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Archetypal youth",
+       "at": 0,
+       "gives": "HEBE",
+       "note": "Hebe was the Greek goddess of youth"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "ragged",
+         "at": 29,
+         "note": "ragged means uneven or untidy, so letters are disordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "duet",
+         "at": 36,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A typical teenager starts a rough two-part song a long way from the castle.",
+     "walkthrough": "'keep' is a misprint for 'keen'. 'ragged' rearranges DUET as TUDE, with the goddess 'introducing' it.",
+     "definitionFit": "Hebetude is dullness or lethargy, the opposite of being keen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "keep"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "N",
+     "printed": "P",
+     "at": 61
+    }
+   }
   },
   {
    "number": 32,
@@ -526,7 +2222,57 @@
     "text": "Carnoustie's first? Iron there for wee tarrier",
     "enumeration": "5"
    },
-   "solution": "CAIRN"
+   "solution": "CAIRN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wee tarrier",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first",
+         "at": 13,
+         "note": "first means the opening letter only"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Carnoustie's",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "Iron there",
+       "at": 20,
+       "gives": "AIRN",
+       "note": "airn is the Scots word for iron, and the place named is in Scotland"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "On the opening hole at a Scottish golf course, a dawdler reaches for an iron.",
+     "walkthrough": "'tarrier' is a misprint for 'terrier'. Carnoustie is a Scottish golf course, so 'there' asks for the Scots for iron, after C, its 'first'.",
+     "definitionFit": "A cairn is a small breed of Scottish terrier."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Iron"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "E",
+     "printed": "A",
+     "at": 40
+    }
+   }
   },
   {
    "number": 33,
@@ -540,7 +2286,51 @@
     "text": "Manner e.g. in which one aims to avoid tricks (all but last)",
     "enumeration": "5"
    },
-   "solution": "MISER"
+   "solution": "MISER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Manner e.g.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "all but last",
+       "at": 47,
+       "note": "everything except the final letter is kept"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in which one aims to avoid tricks",
+       "at": 12,
+       "gives": "MISERE",
+       "note": "misère is a call in card games undertaking to lose every trick"
+      },
+      {
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An honest person tries to behave without any deceit until the very end.",
+     "walkthrough": "'Manner' is a misprint for 'Marner': Silas Marner, the hoarding weaver of George Eliot's novel. The 'tricks' are in cards, and 'all but last' takes the final E off MISERE.",
+     "definitionFit": "Silas Marner, hoarding his gold, is an example of one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tricks"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "R",
+     "printed": "N",
+     "at": 2
+    }
+   }
   },
   {
    "number": 34,
@@ -554,7 +2344,47 @@
     "text": "Stinkers behind herd of caterpillars, some irate, frantic",
     "enumeration": "9"
    },
-   "solution": "OSMETERIA"
+   "solution": "OSMETERIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stinkers behind herd of caterpillars",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "frantic",
+       "at": 50,
+       "note": "frantic means wildly agitated, so letters are thrown about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "some irate",
+       "at": 38,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Smelly creatures trail after a swarm of grubs, some angry and in a panic.",
+     "walkthrough": "'herd' is a misprint for 'head'. 'frantic' rearranges SOME IRATE.",
+     "definitionFit": "Osmeteria are forked organs behind the head of some caterpillars that give off a foul smell."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "some"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "A",
+     "printed": "R",
+     "at": 18
+    }
+   }
   },
   {
    "number": 35,
@@ -568,7 +2398,48 @@
     "text": "He's errand boy (with suggestion of tameness) on the way back",
     "enumeration": "5"
    },
-   "solution": "NOMAD"
+   "solution": "NOMAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's errand",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "on the way back",
+       "at": 46,
+       "note": "on the way back means returning, so it is read from the other end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "boy (with suggestion of tameness)",
+       "at": 12,
+       "gives": "DAMON",
+       "note": "Damon is a name traced to a Greek verb meaning to tame"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rather meek delivery lad is returning from his job.",
+     "walkthrough": "'errand' is a misprint for 'errant', so 'errand boy' splits: 'He's errant' defines the answer, and the boy is DAMON, turned round by 'on the way back'.",
+     "definitionFit": "A wanderer with no fixed home is errant, always travelling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "boy"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "T",
+     "printed": "D",
+     "at": 10
+    }
+   }
   },
   {
    "number": 36,
@@ -582,7 +2453,69 @@
     "text": "Din as cells rebelled after curtailment of drink?",
     "enumeration": "7"
    },
-   "solution": "NECROSE"
+   "solution": "NECROSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Din as cells",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 22,
+       "note": "coming after means being placed behind"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "curtailment of",
+         "at": 28,
+         "note": "curtailment means cutting short, so the final letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "drink",
+         "at": 43,
+         "gives": "NECK",
+         "note": "to neck something is slang for to drink it quickly"
+        },
+        {
+         "gives": "K"
+        }
+       ]
+      },
+      {
+       "words": "rebelled",
+       "at": 13,
+       "gives": "ROSE",
+       "note": "people who rose in revolt rebelled"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Prisoners make a racket in revolt when their drink is rationed.",
+     "walkthrough": "'Din' is a misprint for 'Die', and the cells are living tissue, not prison. 'curtailment of' drops a K, and 'after' sets the order.",
+     "definitionFit": "Tissue that undergoes necrosis suffers the death of its cells."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cells"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "E",
+     "printed": "N",
+     "at": 2
+    }
+   }
   }
  ]
 }
