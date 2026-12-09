@@ -32,7 +32,14 @@
   "origin": "model",
   "model": "opus",
   "date": "2026-12-05",
-  "check": "32 entries, 80 crossings, 0 conflicts"
+  "check": "32 entries, 80 crossings, 0 conflicts",
+  "looked": {
+   "24-down": {
+    "answer": "REARS",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
  "annotatedBy": [
   "claude-opus-5-5"
@@ -101,7 +108,53 @@
    "clue": {
     "text": "Anxious: savage dog's rolled over (6, 2 words)"
    },
-   "solution": "HUNGUP"
+   "solution": "HUNGUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anxious",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "savage",
+       "at": 9,
+       "gives": "HUN",
+       "note": "a Hun is a barbarian, so a savage person"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rolled over",
+         "at": 22,
+         "note": "something rolled over ends up the other way round, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dog's",
+         "at": 16,
+         "gives": "PUG",
+         "note": "a pug is a small flat-nosed breed"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nervous owner watches a fierce dog turn on to its back.",
+     "walkthrough": "'Savage' looks like an adjective for the dog, but it is a noun; 'rolled over' turns only PUG, making GUP.",
+     "definitionFit": "Someone with hang-ups is emotionally uneasy or inhibited, the slang sense of the phrase."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "savage"
+    }
+   }
   },
   {
    "number": 3,

@@ -32,7 +32,14 @@
   "origin": "model",
   "model": "opus",
   "date": "2026-12-05",
-  "check": "34 entries, 92 crossings, 0 conflicts"
+  "check": "34 entries, 92 crossings, 0 conflicts",
+  "looked": {
+   "26-down": {
+    "answer": "EXON",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
  "annotatedBy": [
   "claude-opus-5-5"
@@ -219,7 +226,63 @@
     "text": "Repellent tribe mostly found around Rhode Island",
     "enumeration": "6"
    },
-   "solution": "HORRID"
+   "solution": "HORRID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Repellent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found around",
+       "at": 23,
+       "note": "what is found around something encloses it, so letters go outside others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 16,
+         "note": "mostly means not entirely, so the final letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tribe",
+         "at": 10,
+         "gives": "HORDE",
+         "note": "a horde is a nomadic tribe, as of the Tartars"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "Rhode Island",
+       "at": 36,
+       "gives": "RI",
+       "note": "RI is the postal abbreviation of the US state"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An insect spray, or a disgusting people, turns up across an American state.",
+     "walkthrough": "'Repellent' suggests a spray, but it is an adjective; 'mostly' trims the last letter and 'found around' signals the container.",
+     "definitionFit": "Both words describe something so nasty that it drives people away."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Repellent"
+    }
+   }
   },
   {
    "number": 4,

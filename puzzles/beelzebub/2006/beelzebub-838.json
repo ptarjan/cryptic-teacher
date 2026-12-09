@@ -32,7 +32,14 @@
   "origin": "model",
   "model": "opus",
   "date": "2026-12-05",
-  "check": "32 entries, 92 crossings, 0 conflicts"
+  "check": "32 entries, 92 crossings, 0 conflicts",
+  "looked": {
+   "5-down": {
+    "answer": "CIGS",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
  "annotatedBy": [
   "claude-opus-5-5"
@@ -245,7 +252,60 @@
     "text": "Exaggerated a difficulty with urinal — a lot of swimming creatures?",
     "enumeration": "12"
    },
-   "solution": "CAMPANULARIA"
+   "solution": "CAMPANULARIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lot of swimming creatures",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Exaggerated",
+       "at": 0,
+       "gives": "CAMP",
+       "note": "camp behaviour is theatrically overdone"
+      },
+      {
+       "words": "a",
+       "at": 12
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "difficulty with",
+         "at": 14,
+         "note": "trouble with something suggests it is out of order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "urinal",
+         "at": 30
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 39
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone overstates a plumbing problem in the gents, where a great many creatures are swimming.",
+     "walkthrough": "'A lot of' splits: 'a' is a letter and 'lot' starts the definition; 'difficulty with' signals the anagram.",
+     "definitionFit": "It is a genus of hydrozoans, tiny marine animals, so a whole group of sea life."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "lot"
+    }
+   }
   },
   {
    "number": 4,

@@ -32,7 +32,19 @@
   "origin": "model",
   "model": "opus",
   "date": "2026-12-05",
-  "check": "30 entries, 82 crossings, 0 conflicts"
+  "check": "30 entries, 82 crossings, 0 conflicts",
+  "looked": {
+   "23-down": {
+    "answer": "PEGGY",
+    "sure": 96,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "TWENTYTWENTY",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
  "annotatedBy": [
   "claude-opus-5-5"
@@ -109,7 +121,6 @@
      "definitionFit": "It is an Italian musical term telling a string player to let the bow bounce on the strings."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "curious"
     }
@@ -174,7 +185,6 @@
      "definitionFit": "The place meant is a historic region of the Loire valley, around Angers."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "One"
     }
@@ -191,7 +201,40 @@
    "clue": {
     "text": "Lists the dances cancelled (8, 2 words)"
    },
-   "solution": "REELSOFF"
+   "solution": "REELSOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lists",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the dances",
+       "at": 6,
+       "gives": "REELS",
+       "note": "reels are lively Scottish or Irish dances"
+      },
+      {
+       "words": "cancelled",
+       "at": 17,
+       "gives": "OFF",
+       "note": "an event that is off will not take place"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone itemises the balls that have been called off.",
+     "definitionFit": "To rattle out a string of items rapidly from memory is to list them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lists"
+    }
+   }
   },
   {
    "number": 3,
@@ -264,7 +307,6 @@
      "definitionFit": "This is the branch of geography that describes and maps high ground."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "work"
     }
@@ -319,7 +361,6 @@
      "definitionFit": "A rider in the saddle is described this way."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "outside"
     }
@@ -375,7 +416,6 @@
      "definitionFit": "It was a cuirass, the body armour worn by Roman soldiers."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "stripped"
     }
@@ -441,7 +481,6 @@
      "definitionFit": "It is government by three people."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "One"
     }
@@ -504,7 +543,6 @@
      "definitionFit": "An old short form of 'anointed', meaning touched with holy oil, as royalty may be at a coronation."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Number"
     }
@@ -559,7 +597,6 @@
      "definitionFit": "The adjective relates to the period when a female animal is on heat."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Examination"
     }
@@ -619,7 +656,6 @@
      "definitionFit": "Nerve cells release this kind of messenger substance into the blood."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "single"
     }
@@ -696,7 +732,6 @@
      "definitionFit": "These are medicines that make people sleep, one type among many."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "dropping"
     }
@@ -767,7 +802,6 @@
      "definitionFit": "A medical name for passing abnormally little urine, so that fluid stays in the body."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "accepted"
     }
@@ -817,7 +851,6 @@
      "definitionFit": "Both mean a fit of sulks; one is chiefly North American slang."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Pet"
     }
@@ -866,7 +899,6 @@
      "definitionFit": "This is a hydrated aluminium phosphate that forms in rounded masses, one example of the type."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Mineral"
     }
@@ -929,7 +961,6 @@
      "definitionFit": "Both describe seizing power or a position, often without any right to it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "head"
     }
@@ -947,7 +978,58 @@
     "text": "Wager society woman in part has evidence of gambling",
     "enumeration": "8"
    },
-   "solution": "PLAYDEBT"
+   "solution": "PLAYDEBT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "evidence of gambling",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "one thing in another sits inside it, so letters go within other letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "part",
+       "at": 23,
+       "gives": "PT"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Wager",
+         "at": 0,
+         "gives": "LAY",
+         "note": "to lay is to bet"
+        },
+        {
+         "words": "society woman",
+         "at": 6,
+         "gives": "DEB",
+         "note": "a deb, or debutante, is a young woman making her entry into high society"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bet involving a socialite leaves signs of gaming.",
+     "walkthrough": "'Wager' and 'gambling' both point to betting, but only the last three words define; 'in' puts the first two pieces inside PT.",
+     "definitionFit": "Money owed after losing at the tables proves that somebody has been betting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
+   }
   },
   {
    "number": 15,
@@ -996,7 +1078,6 @@
      "definitionFit": "Both describe someone cheeky who shows no respect."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "rule"
     }
@@ -1051,7 +1132,6 @@
      "definitionFit": "Both can describe the garish colours or noisy behaviour that force themselves on your notice more than any others."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "collared"
     }
@@ -1117,7 +1197,6 @@
      "definitionFit": "A computer disconnected from the internet cannot collect messages."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "end"
     }
@@ -1173,7 +1252,6 @@
      "definitionFit": "Each can be a model or pattern against which other things are organised."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "it"
     }
@@ -1220,7 +1298,6 @@
      "definitionFit": "Knowing a speech this way means reciting it perfectly without notes."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "union"
     }
@@ -1275,7 +1352,6 @@
      "definitionFit": "A waiter may do this to diners by moving them to another table."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "still"
     }
@@ -1328,7 +1404,6 @@
      "definitionFit": "It is a childish British slang term for the male organ."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "artless"
     }
@@ -1394,7 +1469,6 @@
      "definitionFit": "It is a small vessel for rinsing the eye, which British people also call an eyebath."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "bath"
     }
@@ -1430,7 +1504,6 @@
      "definitionFit": "It is an old name for a laundry stirring stick and also a country name for the whitethroat."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Dolly"
     }
@@ -1486,7 +1559,6 @@
      "definitionFit": "Something that happens this way comes at the proper time, when it is due."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "line"
     }
@@ -1563,7 +1635,6 @@
      "definitionFit": "An old verb for demoting someone, stripping them of their position."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Lower"
     }
@@ -1652,7 +1723,6 @@
      "definitionFit": "A zoologist's adjective for behaviour in which animals care for the young or others of their group."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "confused"
     }
@@ -1701,7 +1771,6 @@
      "definitionFit": "Grit is fired at a building's surface under high pressure to scour off the dirt."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Contributors"
     }
@@ -1737,7 +1806,6 @@
      "definitionFit": "Perfect vision is rated 20/20, and Twenty20 is a short form of cricket named with two scores."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "scores"
