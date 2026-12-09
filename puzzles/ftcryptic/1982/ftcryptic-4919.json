@@ -15,8 +15,73 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 20 answers the paper printed",
+  "printed": {
+   "1-across": "CRUSADE",
+   "1-down": "CRASHED",
+   "3-down": "ASSET",
+   "4-down": "ESTABLISH",
+   "5-down": "FROZE",
+   "6-down": "REHEARSAL",
+   "9-across": "ALDIS",
+   "11-across": "HERITABLE",
+   "13-across": "DROVE",
+   "14-down": "ECTOPLASM",
+   "15-across": "IMPASSION",
+   "16-down": "PAPERBACK",
+   "17-down": "INCOGNITO",
+   "18-across": "CADETSHIP",
+   "18-down": "CRUNCHY",
+   "21-across": "UNRIP",
+   "22-down": "RUNES",
+   "23-down": "WHISK",
+   "25-across": "CONTADINA",
+   "27-across": "YASHMAK"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "UNDERWOOD",
+    "sure": 96,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "GREMLIN",
+    "sure": 97,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "TOOTHACHE",
+    "sure": 96,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "APRIL",
+    "sure": 99,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "SERVICE",
+    "sure": 97,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "WARMONGER",
+    "sure": 97,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "KEYHOLE",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +95,40 @@
     "text": "Early war over used car",
     "enumeration": "7"
    },
-   "solution": "CRUSADE"
+   "solution": "CRUSADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Early war",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 10,
+       "note": "knocked over, so the letters that follow end up tumbled into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "used car",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old war is fought about a second-hand car.",
+     "walkthrough": "'over' seems to mean 'concerning', but it is the anagram signal, and 'used' is part of the fodder rather than a description of the car.",
+     "definitionFit": "The medieval Christian campaigns to the Holy Land were among the early wars of European history."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +142,30 @@
     "text": "Suffered business failure — went to the wall?",
     "enumeration": "7"
    },
-   "solution": "CRASHED"
+   "solution": "CRASHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suffered business failure",
+      "at": 0,
+      "meaning": "collapsed financially"
+     },
+     {
+      "text": "went to the wall?",
+      "at": 28,
+      "meaning": "hit the brickwork, as a car out of control might"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'went to the wall' is itself an idiom for going bust; the question mark invites you to take it literally, as a car hitting one.",
+     "definitionFit": "A failed firm has crashed, and so has a car that has run into a wall."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wall"
+    }
+   }
   },
   {
    "number": 2,
@@ -57,6 +178,29 @@
    "clue": {
     "text": "Bowler found in coppice",
     "enumeration": "9"
+   },
+   "solution": "UNDERWOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bowler",
+      "at": 0,
+      "meaning": "Derek, the left-arm spinner who played cricket for Kent and England"
+     },
+     {
+      "text": "found in coppice",
+      "at": 7,
+      "meaning": "the bushes and small trees growing low among taller ones"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The bowler is not a hat but a cricketer: Derek Underwood, who delivered the ball for Kent and England in the 1960s to 1980s.",
+     "definitionFit": "Derek Underwood bowled for England at cricket, and underwood is the low growth of a coppice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bowler"
+    }
    }
   },
   {
@@ -71,7 +215,51 @@
     "text": "Hardy girl retiring with a valuable property",
     "enumeration": "5"
    },
-   "solution": "ASSET"
+   "solution": "ASSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "valuable property",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 25
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "retiring",
+         "at": 11,
+         "note": "retiring means going back, so what it governs is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Hardy girl",
+         "at": 0,
+         "gives": "TESS",
+         "note": "Tess of the d'Urbervilles is Thomas Hardy's heroine"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tough young woman gives up work, owning an expensive house.",
+     "walkthrough": "Hardy is Thomas Hardy the novelist. 'retiring' turns round TESS and A together.",
+     "definitionFit": "Anything of worth that a person or company owns counts as one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hardy"
+    }
+   }
   },
   {
    "number": 4,
@@ -85,7 +273,40 @@
     "text": "Less habit-forming, it is found",
     "enumeration": "9"
    },
-   "solution": "ESTABLISH"
+   "solution": "ESTABLISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "found",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "forming",
+       "at": 11,
+       "note": "forming means shaping, so the letters are shaped into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Less habit",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is discovered to be less addictive.",
+     "walkthrough": "'found' looks like the past of 'find', but it is the verb meaning to set up. The hyphen hides 'forming', the anagram signal.",
+     "definitionFit": "To found a school or a company is to set it up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "found"
+    }
+   }
   },
   {
    "number": 5,
@@ -98,6 +319,41 @@
    "clue": {
     "text": "Husbandry in distant China",
     "enumeration": "7"
+   },
+   "solution": "FARMING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Husbandry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "distant",
+       "at": 13,
+       "gives": "FAR",
+       "note": "distant means far"
+      },
+      {
+       "words": "China",
+       "at": 21,
+       "gives": "MING",
+       "note": "porcelain of the Ming dynasty is the prized sort of china"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Agriculture in a remote Asian country.",
+     "walkthrough": "China is the porcelain, not the country, and 'in' only links.",
+     "definitionFit": "Husbandry is the old word for agriculture: raising crops and livestock."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "China"
+    }
    }
   },
   {
@@ -112,7 +368,50 @@
     "text": "Zero Fahrenheit perhaps — what happened to it?-",
     "enumeration": "5"
    },
-   "solution": "FROZE"
+   "solution": "FROZE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what happened to it?",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fahrenheit",
+       "at": 5,
+       "gives": "F"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 16,
+         "note": "perhaps suggests one possible arrangement of the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Zero",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has been left out at 32 degrees below freezing, and one wonders how it fared.",
+     "walkthrough": "The definition leans on the rest of the clue: 'it' is whatever was left at zero Fahrenheit, about -18 Celsius.",
+     "definitionFit": "At zero Fahrenheit, far below freezing point, water turned to ice."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Zero"
+    }
+   }
   },
   {
    "number": 6,
@@ -126,7 +425,34 @@
     "text": "It helps people prepare for the night",
     "enumeration": "9"
    },
-   "solution": "REHEARSAL"
+   "solution": "REHEARSAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It helps people prepare for the night",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It helps people prepare for the night",
+       "at": 0,
+       "note": "the night is opening night at the theatre, not bedtime"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some bedtime aid, such as cocoa, gets people ready for sleep.",
+     "walkthrough": "Pyjamas or cocoa come to mind, but 'the night' is a performance: the first night of a play.",
+     "definitionFit": "Actors run through a play beforehand to be ready for opening night."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "night"
+    }
+   }
   },
   {
    "number": 7,
@@ -139,6 +465,42 @@
    "clue": {
     "text": "Become liable for 50 per cent charges?",
     "enumeration": "5"
+   },
+   "solution": "INCUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Become liable for",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "50 per cent",
+       "at": 18,
+       "note": "fifty per cent is a half, so only half of the letters are wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "charges",
+       "at": 30,
+       "gives": "INCURSIONS",
+       "note": "charges are attacks: incursions into enemy ground"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finds they have to pay half the bill.",
+     "walkthrough": "The charges are not fees but military ones, INCURSIONS, and '50 per cent' keeps the first five of its ten letters.",
+     "definitionFit": "To bring a debt or cost on yourself is to become liable for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "charges"
+    }
    }
   },
   {
@@ -152,6 +514,35 @@
    "clue": {
     "text": "It hindered the taking off of wellingtons",
     "enumeration": "7"
+   },
+   "solution": "GREMLIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It hindered the taking off of wellingtons",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It hindered the taking off of wellingtons",
+       "at": 0,
+       "note": "the Wellington was a wartime RAF bomber, and taking off is leaving the runway"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something made it hard to pull off a pair of rubber boots.",
+     "walkthrough": "Wellingtons are rubber boots in Britain, but the Wellington was also an RAF bomber of the Second World War. The lower-case w hides that.",
+     "definitionFit": "RAF crews blamed this imaginary mischief-maker when aircraft such as Wellington bombers developed faults."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wellingtons"
+    }
    }
   },
   {
@@ -166,7 +557,39 @@
     "text": "Lamp used in signal displaying?",
     "enumeration": "5"
    },
-   "solution": "ALDIS"
+   "solution": "ALDIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lamp",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "used in",
+       "at": 5,
+       "note": "the letters wanted are put to use within the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "signal displaying",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lamp is employed for showing signals.",
+     "walkthrough": "The whole clue also describes the thing: it is a hand-held lamp that navies used for flashing Morse code.",
+     "definitionFit": "This hand-held signalling lamp for Morse code takes its name from its inventor, Arthur Aldis."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -179,6 +602,34 @@
    "clue": {
     "text": "The backbiter's complaint",
     "enumeration": "9"
+   },
+   "solution": "TOOTHACHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The backbiter's complaint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The backbiter's complaint",
+       "at": 0,
+       "note": "take the biter literally as something at the back of the mouth that bites, and the complaint as a medical one"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A backbiter is normally a malicious gossip; here it is a molar, and the complaint is an ailment.",
+     "definitionFit": "A back biter is a molar, and the ailment it suffers from is pain in the jaw."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "backbiter's"
+    }
    }
   },
   {
@@ -193,7 +644,40 @@
     "text": "Battered halbert ie, that may come down to us",
     "enumeration": "9"
    },
-   "solution": "HERITABLE"
+   "solution": "HERITABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that may come down to us",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Battered",
+       "at": 0,
+       "note": "something battered is knocked out of shape, so these letters are too"
+      }
+     ],
+     "parts": [
+      {
+       "words": "halbert ie",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A damaged old weapon, one that might be handed down to us.",
+     "walkthrough": "A halbert is a medieval spear and axe combined. 'ie' is not an aside: it is two more letters of the fodder.",
+     "definitionFit": "What can be inherited passes down the generations to us."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ie"
+    }
+   }
   },
   {
    "number": 12,
@@ -206,6 +690,34 @@
    "clue": {
     "text": "Worst of times for T. S. Eliot?",
     "enumeration": "5"
+   },
+   "solution": "APRIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Worst of times for T. S. Eliot?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Worst of times for T. S. Eliot?",
+       "at": 0,
+       "note": "The Waste Land opens by naming the cruellest of twelve stretches of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet goes through a wretched period, in words borrowed from Dickens.",
+     "walkthrough": "'Worst of times' echoes the opening of A Tale of Two Cities, but the poem needed is The Waste Land, whose first line calls one month the cruellest.",
+     "definitionFit": "Eliot's The Waste Land begins 'April is the cruellest month'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "times"
+    }
    }
   },
   {
@@ -220,7 +732,29 @@
     "text": "Number of cattle moved — went by road",
     "enumeration": "5"
    },
-   "solution": "DROVE"
+   "solution": "DROVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Number of cattle moved",
+      "at": 0,
+      "meaning": "a herd being walked along together"
+     },
+     {
+      "text": "went by road",
+      "at": 25,
+      "meaning": "travelled in a car"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first is a noun for a moving herd, the second a past-tense verb.",
+     "definitionFit": "A drove is a herd on the move, and someone who drove travelled by road."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "moved"
+    }
+   }
   },
   {
    "number": 14,
@@ -234,7 +768,41 @@
     "text": "Tom's place renovated to a medium appearance",
     "enumeration": "9"
    },
-   "solution": "ECTOPLASM"
+   "solution": "ECTOPLASM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a medium appearance",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "renovated",
+       "at": 12,
+       "note": "renovated means done up afresh, so the letters are rebuilt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tom's place",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tom's home has been done up to look fairly average.",
+     "walkthrough": "'medium' seems to mean middling, but it is the person who holds a seance.",
+     "definitionFit": "This substance is supposed to appear from the body of a spiritualist medium in a trance."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "medium"
+    }
+   }
   },
   {
    "number": 15,
@@ -248,7 +816,40 @@
     "text": "Get really hot — miss piano rendering",
     "enumeration": "9"
    },
-   "solution": "IMPASSION"
+   "solution": "IMPASSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get really hot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "rendering",
+       "at": 28,
+       "note": "a rendering is a version of something, so the letters appear in another version"
+      }
+     ],
+     "parts": [
+      {
+       "words": "miss piano",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone told to warm up while a piano performance goes unattended.",
+     "walkthrough": "'rendering' looks like a musical performance, but it is the anagram signal.",
+     "definitionFit": "To inflame someone with strong feeling is to get them heated."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rendering"
+    }
+   }
   },
   {
    "number": 16,
@@ -262,7 +863,36 @@
     "text": "Semit on the book-stall?",
     "enumeration": "9"
    },
-   "solution": "PAPERBACK"
+   "solution": "PAPERBACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the book-stall?",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "reverse",
+     "reading": "PAPER + BACK",
+     "parts": [
+      {
+       "words": "Semit",
+       "at": 0,
+       "note": "this is Times, the newspaper, written the wrong way round"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some person is standing on a stall that sells books.",
+     "walkthrough": "'Semit' is TIMES, the London newspaper, turned round, so it is itself a paper going back.",
+     "definitionFit": "A cheap soft-covered book is what a book-stall typically sells."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Semit"
+    }
+   }
   },
   {
    "number": 17,
@@ -276,7 +906,40 @@
     "text": "Unidentified coin, got in change",
     "enumeration": "9"
    },
-   "solution": "INCOGNITO"
+   "solution": "INCOGNITO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unidentified",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "change",
+       "at": 26,
+       "note": "change means alter, so the letters are altered in their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "coin, got in",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mysterious coin turned up among the money handed back.",
+     "walkthrough": "'change' looks like coins handed back in a shop, but it is the anagram signal, and 'in' belongs to the fodder.",
+     "definitionFit": "Someone travelling under a disguise or false name goes unidentified."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
+   }
   },
   {
    "number": 18,
@@ -287,10 +950,37 @@
    },
    "length": 9,
    "clue": {
-    "text": "Condition of younger son in ETC?",
+    "text": "Condition of younger son in OTC?",
     "enumeration": "9"
    },
-   "solution": "CADETSHIP"
+   "solution": "CADETSHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Condition of younger son in OTC?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Condition of younger son in OTC?",
+       "at": 0,
+       "note": "one word names both a younger son and a trainee officer, and the clue asks for the state of being one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "How is the younger boy getting on in his military training?",
+     "walkthrough": "The OTC is the Officers' Training Corps, for students in Britain. 'Cadet' means a younger son as well as a trainee officer, so the clue describes him twice over.",
+     "definitionFit": "A cadet is both a younger son and a trainee in the corps, and the suffix '-ship' gives his status."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Condition"
+    }
+   }
   },
   {
    "number": 18,
@@ -304,7 +994,35 @@
     "text": "How food will taste when the real test comes?",
     "enumeration": "7"
    },
-   "solution": "CRUNCHY"
+   "solution": "CRUNCHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How food will taste when the real test comes?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How food will taste when the real test comes?",
+       "at": 0,
+       "note": "the decisive moment has a name that, turned into an adjective, describes crisp food"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wondering how a dish will turn out on the day it is judged.",
+     "walkthrough": "The moment of truth is 'the crunch', as in 'when it comes to the crunch'; a -y makes a texture of it.",
+     "definitionFit": "Crisp food is so described, and the crunch is the decisive moment, the real test."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "test"
+    }
+   }
   },
   {
    "number": 19,
@@ -317,6 +1035,45 @@
    "clue": {
     "text": "Just the place for a tailless insect",
     "enumeration": "5"
+   },
+   "solution": "LOCUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just the place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "tailless",
+       "at": 21,
+       "note": "having no tail, so the final letter is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "insect",
+       "at": 30,
+       "gives": "LOCUST",
+       "note": "a locust is a swarming insect"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ideal home for a bug that has lost its tail.",
+     "walkthrough": "'Just the place' reads as 'the ideal spot', but it only defines: simply a place. 'tailless' takes the T off LOCUST.",
+     "definitionFit": "Latin for 'place', used in English for an exact position or point."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Just"
+    }
    }
   },
   {
@@ -330,6 +1087,29 @@
    "clue": {
     "text": "Good turn for the RAF for example",
     "enumeration": "7"
+   },
+   "solution": "SERVICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Good turn",
+      "at": 0,
+      "meaning": "a helpful act done for somebody"
+     },
+     {
+      "text": "the RAF for example",
+      "at": 14,
+      "meaning": "one of a nation's armed forces"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The RAF is Britain's Royal Air Force, so 'Good turn' suggests a flying manoeuvre; it is a favour.",
+     "definitionFit": "To do someone a service is to do them a good turn, and the RAF is an armed service."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -344,7 +1124,41 @@
     "text": "French epitaph brings tear",
     "enumeration": "5"
    },
-   "solution": "UNRIP"
+   "solution": "UNRIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tear",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "French",
+       "at": 0,
+       "gives": "UN",
+       "note": "un is the French word for 'a' or 'one'"
+      },
+      {
+       "words": "epitaph",
+       "at": 7,
+       "gives": "RIP",
+       "note": "RIP, rest in peace, is carved on gravestones"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Words on a gravestone in France make someone weep.",
+     "walkthrough": "'tear' looks like a drop from the eye, but it rhymes with 'bear'. 'French' alone loosely stands for the French article.",
+     "definitionFit": "To tear something open along its seam is to rip it apart, the 'un-' adding only force."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tear"
+    }
+   }
   },
   {
    "number": 22,
@@ -358,7 +1172,52 @@
     "text": "Single by Essex openers — such old characters!",
     "enumeration": "5"
    },
-   "solution": "RUNES"
+   "solution": "RUNES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "such old characters!",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Single",
+       "at": 0,
+       "gives": "RUN",
+       "note": "in cricket a single is one run"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "openers",
+         "at": 16,
+         "note": "openers come at the start, so the opening letters are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Essex",
+         "at": 10
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two veteran cricketers opening the batting for Essex manage to score one.",
+     "walkthrough": "Essex is an English county with a cricket team, and its openers are the first two batsmen; here they are its first two letters. The characters are letters, not people.",
+     "definitionFit": "These are the letters of the ancient Germanic alphabets."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "characters"
+    }
+   }
   },
   {
    "number": 23,
@@ -371,6 +1230,35 @@
    "clue": {
     "text": "Did one start as a scrap-merchant?",
     "enumeration": "9"
+   },
+   "solution": "WARMONGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Did one start as a scrap-merchant?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Did one start as a scrap-merchant?",
+       "at": 0,
+       "note": "a scrap is also a fight, so this merchant deals in fighting"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A question about whether somebody began a career dealing in old metal.",
+     "walkthrough": "The scrap is a fight, not old metal. '-monger' is a merchant, as in fishmonger, so this is a person who peddles conflict.",
+     "definitionFit": "Someone who promotes conflict deals in scraps, meaning fights, and is keen to start one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "scrap-merchant"
+    }
    }
   },
   {
@@ -385,7 +1273,45 @@
     "text": "Scotch not finished — move quickly!",
     "enumeration": "5"
    },
-   "solution": "WHISK"
+   "solution": "WHISK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "move quickly!",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not finished",
+       "at": 7,
+       "note": "stopped before the end, so the final letter is left off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Scotch",
+       "at": 0,
+       "gives": "WHISKY",
+       "note": "Scotch is whisky from Scotland"
+      },
+      {
+       "gives": "Y"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is still drink in the glass, so hurry up.",
+     "walkthrough": "'not finished' takes the Y off WHISKY.",
+     "definitionFit": "To dart or sweep rapidly along is to move quickly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "finished"
+    }
+   }
   },
   {
    "number": 24,
@@ -398,6 +1324,64 @@
    "clue": {
     "text": "Seal having a try somehow to get a ball on its head",
     "enumeration": "5"
+   },
+   "solution": "OTARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to get",
+       "at": 26,
+       "note": "getting something means it is joined on"
+      },
+      {
+       "text": "on its head",
+       "at": 40,
+       "note": "in a down clue the head is the top, so this piece goes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a ball",
+       "at": 33,
+       "gives": "O",
+       "note": "the letter O is round like a ball"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "somehow",
+         "at": 18,
+         "note": "in one way or another, so the letters take some other order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a try",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A circus seal attempts to balance a ball on its head.",
+     "walkthrough": "The answer reads downwards, so the O really does sit on top of TARY, the anagram of A TRY that 'somehow' signals.",
+     "definitionFit": "The eared seal goes by this name; sea lions, the circus performers, are among them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -412,7 +1396,40 @@
     "text": "Action and movement from her in rural Italy",
     "enumeration": "9"
    },
-   "solution": "CONTADINA"
+   "solution": "CONTADINA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "her in rural Italy",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "movement from",
+       "at": 11,
+       "note": "the letters are moved about to make something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Action and",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lively woman stirs in the Italian countryside.",
+     "walkthrough": "'and' looks like a joining word, but it is part of the fodder for the anagram that 'movement from' signals.",
+     "definitionFit": "An Italian peasant woman is called this, so it is a 'her' of the countryside there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "and"
+    }
+   }
   },
   {
    "number": 26,
@@ -425,6 +1442,40 @@
    "clue": {
     "text": "In trial I bid for an excuse",
     "enumeration": "5"
+   },
+   "solution": "ALIBI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an excuse",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "the letters wanted lie inside the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "trial I bid",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A defendant in court tries to find a way out.",
+     "walkthrough": "The courtroom surface suits the answer, since a trial is where one is offered.",
+     "definitionFit": "A claim to have been elsewhere is a defence in law, and loosely any excuse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bid"
+    }
    }
   },
   {
@@ -439,7 +1490,59 @@
     "text": "Eastern veil may shake endlessly perhaps",
     "enumeration": "7"
    },
-   "solution": "YASHMAK"
+   "solution": "YASHMAK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eastern veil",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 33,
+       "note": "perhaps suggests one possibility among several, here one possible ordering"
+      }
+     ],
+     "parts": [
+      {
+       "words": "may",
+       "at": 13
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endlessly",
+         "at": 23,
+         "note": "without its end, so the final letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "shake",
+         "at": 17
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A face covering from the East might flutter for ever.",
+     "walkthrough": "'endlessly' looks like 'for ever', but it cuts the E from 'shake'; 'perhaps' then rearranges MAY and SHAK.",
+     "definitionFit": "Some Muslim women wear this veil over the face, leaving only the eyes showing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "endlessly"
+    }
+   }
   },
   {
    "number": 28,
@@ -452,6 +1555,30 @@
    "clue": {
     "text": "Spy might stoop to this kind of surgery",
     "enumeration": "7"
+   },
+   "solution": "KEYHOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spy might stoop to this",
+      "at": 0,
+      "meaning": "a snooper bends down at a door to look through it"
+     },
+     {
+      "text": "kind of surgery",
+      "at": 24,
+      "meaning": "operating through a tiny cut"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'stoop' suggests moral lowering, but the spy simply bends down to peep through a door.",
+     "definitionFit": "A snooper bends to peep through a door's keyhole, and keyhole surgery is done through a tiny incision."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stoop"
+    }
    }
   }
  ]
