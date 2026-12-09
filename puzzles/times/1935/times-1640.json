@@ -15,8 +15,59 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
+  "printed": {
+   "1-across": "CONSISTENT",
+   "1-down": "COWL",
+   "2-down": "NINE",
+   "3-down": "IRENE",
+   "4-down": "TOLLS",
+   "5-down": "NONSMOKER",
+   "6-across": "FLAG",
+   "7-down": "LOOKOUTMAN",
+   "8-down": "GRASSSNAKE",
+   "9-across": "WONDERLAND",
+   "10-across": "NORA",
+   "12-across": "JETSAM",
+   "13-across": "LOOTS",
+   "14-down": "TIMBERYARD",
+   "15-down": "STRINGBAND",
+   "16-across": "INTHEDARK",
+   "17-down": "ESPIED",
+   "18-down": "AMBULANCE",
+   "19-across": "ASTON",
+   "20-across": "BLIMP",
+   "21-across": "BIRTHMARK",
+   "22-across": "ROGUE",
+   "28-across": "ARAB",
+   "29-across": "ANNODOMINI",
+   "30-across": "DODO",
+   "31-across": "PERSISTENT"
+  },
+  "looked": {
+   "11-down": {
+    "answer": "BLEACH",
+    "sure": 93,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "LODGER",
+    "sure": 93,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "DOORS",
+    "sure": 91,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +81,50 @@
     "text": "Study seven letters of 31",
     "enumeration": "10"
    },
-   "solution": "CONSISTENT"
+   "solution": "CONSISTENT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Study",
+       "at": 0,
+       "gives": "CON",
+       "note": "to con is an old word for to study or learn by heart"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "seven letters of",
+         "at": 6,
+         "note": "only part of a ten-letter word is wanted, so three letters are dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "31",
+         "at": 23,
+         "gives": "PERSISTENT",
+         "note": "the number points to the answer at 31 across in this grid"
+        },
+        {
+         "gives": "PER"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student is told to examine seven pieces of mail from a batch of thirty-one.",
+     "walkthrough": "'Letters' look like post, but they are the last seven of the answer at 31 across. Nothing in the clue defines the answer: the wordplay is all there is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letters"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +138,11 @@
     "text": "Hooded bird",
     "enumeration": "4"
    },
-   "solution": "COWL"
+   "solution": "COWL",
+   "annotationWithheld": {
+    "why": "Hooded bird (COWL): OWL is the bird and a cowl is a hood, but no clue word gives the C and 'Hooded' would be both definition and wordplay",
+    "clue": "Hooded bird"
+   }
   },
   {
    "number": 2,
@@ -55,10 +153,36 @@
    },
    "length": 4,
    "clue": {
-    "text": "Mr. W. B. Yeats's — bean, rows",
+    "text": "Mr. W. B. Yeats's — bean-rows",
     "enumeration": "4"
    },
-   "solution": "NINE"
+   "solution": "NINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mr. W. B. Yeats's — bean-rows",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mr. W. B. Yeats's — bean-rows",
+       "at": 0,
+       "note": "fill the gap from The Lake Isle of Innisfree, where the poet counts the rows he will plant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The poet Yeats is tending his vegetable garden.",
+     "walkthrough": "This is a quotation to complete, with the dash standing for the missing word. The poem is The Lake Isle of Innisfree.",
+     "definitionFit": "Yeats's poem The Lake Isle of Innisfree says 'Nine bean-rows will I have there'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +196,40 @@
     "text": "A girl in dire need",
     "enumeration": "5"
    },
-   "solution": "IRENE"
+   "solution": "IRENE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "being inside something means the letters run within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dire need",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman is desperate for help.",
+     "walkthrough": "'In dire need' reads as one phrase about the girl's troubles, but 'in' is a plain instruction to look inside the two words after it.",
+     "definitionFit": "Irene is a female first name, so any bearer is an example of a girl."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 4,
@@ -86,7 +243,32 @@
     "text": "Telephone charges ?",
     "enumeration": "5"
    },
-   "solution": "TOLLS"
+   "solution": "TOLLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Telephone charges",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Telephone charges",
+       "at": 0,
+       "note": "fees for calls over a distance, named with the word for a payment on a road or bridge"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The question mark hints at a second sense: the same word is used of a bell ringing, as a telephone does.",
+     "definitionFit": "A toll was the fee for a telephone call beyond the local exchange."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -100,7 +282,35 @@
     "text": "Abstemious aspect of an extinct volcano",
     "enumeration": "9"
    },
-   "solution": "NONSMOKER"
+   "solution": "NONSMOKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Abstemious aspect of an extinct volcano",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Abstemious aspect of an extinct volcano",
+       "at": 0,
+       "note": "think of what a dead volcano has stopped giving off, then of a person who abstains from the same thing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dead volcano is credited with a sober and temperate look.",
+     "walkthrough": "'Abstemious' suggests drink or food, but the habit given up here is tobacco.",
+     "definitionFit": "An extinct volcano emits no fumes, like a person who abstains from tobacco."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Abstemious"
+    }
+   }
   },
   {
    "number": 6,
@@ -114,7 +324,35 @@
     "text": "It hardly sounds possible to maintain this standard",
     "enumeration": "4"
    },
-   "solution": "FLAG"
+   "solution": "FLAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It hardly sounds possible to maintain this standard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It hardly sounds possible to maintain this standard",
+       "at": 0,
+       "note": "the standard is a banner, and its name is also a verb meaning to droop or lose strength"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody doubts that such high quality can be kept up.",
+     "walkthrough": "A 'standard' seems to be a level of quality, but it is a banner. Its name also means to droop, which is why it sounds hard to keep up.",
+     "definitionFit": "A standard is a military banner, and to flag is to tire, the reverse of maintaining."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "standard"
+    }
+   }
   },
   {
    "number": 7,
@@ -125,7 +363,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "He might be called Albert as, he is, on the watch (two words)",
+    "text": "He might be called Albert, as he is on the watch (two words)",
     "enumeration": "7,3",
     "separators": [
      {
@@ -134,7 +372,35 @@
      }
     ]
    },
-   "solution": "LOOKOUTMAN"
+   "solution": "LOOKOUTMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He might be called Albert, as he is on the watch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He might be called Albert, as he is on the watch",
+       "at": 0,
+       "note": "an albert is a chain worn on a pocket watch, but this person is on watch as a sentry is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man gets his nickname from something to do with a timepiece.",
+     "walkthrough": "An albert is a watch chain named after Queen Victoria's husband. 'On the watch' also means keeping guard, which is this person's job.",
+     "definitionFit": "Someone on the watch is keeping guard, the duty of a sentry posted to spot danger."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "watch"
+    }
+   }
   },
   {
    "number": 8,
@@ -148,7 +414,34 @@
     "text": "Evergreen creeper",
     "enumeration": "10"
    },
-   "solution": "GRASSSNAKE"
+   "solution": "GRASSSNAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Evergreen creeper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Evergreen creeper",
+       "at": 0,
+       "note": "not a climbing plant: something that creeps along the ground and is always green"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Evergreen creeper' looks like ivy, but the thing that creeps is an animal.",
+     "definitionFit": "This reptile slithers along, and its greenish colour lasts all year."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "creeper"
+    }
+   }
   },
   {
    "number": 9,
@@ -162,7 +455,35 @@
     "text": "The answer to \"Alice, where art thou?\"",
     "enumeration": "10"
    },
-   "solution": "WONDERLAND"
+   "solution": "WONDERLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The answer to \"Alice, where art thou?\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The answer to \"Alice, where art thou?\"",
+       "at": 0,
+       "note": "the question is the title of a Victorian love song; take it as put to Lewis Carroll's heroine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lovesick singer calls out for the missing Alice.",
+     "walkthrough": "'Alice, Where Art Thou?' is a Victorian parlour song. The setter answers it as if its Alice were Lewis Carroll's.",
+     "definitionFit": "Lewis Carroll's Alice would reply with the place she reached down the rabbit hole."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Alice"
+    }
+   }
   },
   {
    "number": 10,
@@ -176,7 +497,40 @@
     "text": ". She is completely in ignorance",
     "enumeration": "4"
    },
-   "solution": "NORA"
+   "solution": "NORA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "completely in",
+       "at": 9,
+       "note": "wholly inside means every letter wanted lies within the word that follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ignorance",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman knows nothing at all about what is going on.",
+     "walkthrough": "'Completely in ignorance' seems to describe what she knows, but it says where her name is to be found.",
+     "definitionFit": "Nora is a female name, so a woman bearing it can be called 'she'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ignorance"
+    }
+   }
   },
   {
    "number": 11,
@@ -189,6 +543,35 @@
    "clue": {
     "text": "Not the way to keep things dark",
     "enumeration": "6"
+   },
+   "solution": "BLEACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the way to keep things dark",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the way to keep things dark",
+       "at": 0,
+       "note": "keeping things dark is taken literally, as a matter of colour and not of secrecy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is giving away secrets.",
+     "walkthrough": "To keep something dark is to keep it secret. Here the darkness is a colour, and the answer takes it out.",
+     "definitionFit": "Whitening cloth or hair with chemicals makes it lighter, so its dark colour is lost."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dark"
+    }
    }
   },
   {
@@ -200,10 +583,33 @@
    },
    "length": 6,
    "clue": {
-    "text": "Overboard on the! wireless",
+    "text": "Overboard on the wireless",
     "enumeration": "6"
    },
-   "solution": "JETSAM"
+   "solution": "JETSAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Overboard",
+      "at": 0,
+      "meaning": "goods thrown over the side of a ship to lighten it"
+     },
+     {
+      "text": "on the wireless",
+      "at": 10,
+      "meaning": "one of a pair of comic singers heard on British radio between the wars"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody falls off a ship during a radio play.",
+     "walkthrough": "Flotsam and Jetsam were a British singing duo, popular on BBC radio in the 1930s. The wireless is the radio.",
+     "definitionFit": "Jetsam is cargo thrown overboard, and was also the stage name of Malcolm McEachern, who broadcast with his partner Flotsam."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Overboard"
+    }
+   }
   },
   {
    "number": 13,
@@ -217,7 +623,35 @@
     "text": "Back seat",
     "enumeration": "5"
    },
-   "solution": "LOOTS"
+   "solution": "LOOTS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Back",
+       "at": 0,
+       "note": "going back means what it points at is read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "seat",
+       "at": 5,
+       "gives": "STOOL",
+       "note": "a stool is a seat without arms or a back"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Back seat' sounds like part of a car, but 'Back' is an instruction. Nothing in the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Back"
+    }
+   }
   },
   {
    "number": 14,
@@ -231,7 +665,35 @@
     "text": "Where three boot trees can be made?",
     "enumeration": "10"
    },
-   "solution": "TIMBERYARD"
+   "solution": "TIMBERYARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where three boot trees can be made?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where three boot trees can be made?",
+       "at": 0,
+       "note": "trees suggest wood, and three boots hold three feet, which is a measure of length"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants a workshop that makes wooden shapers for footwear.",
+     "walkthrough": "Boot trees are wooden shapes that keep boots in form. Trees give timber, and three boots suggest three feet, which make a yard.",
+     "definitionFit": "A place that stores and cuts wood could supply wooden boot trees."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "boot"
+    }
+   }
   },
   {
    "number": 15,
@@ -251,7 +713,35 @@
      }
     ]
    },
-   "solution": "STRINGBAND"
+   "solution": "STRINGBAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Theirs is fiddling work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Theirs is fiddling work",
+       "at": 0,
+       "note": "fiddling is not petty or dishonest here: it is what players of violins do"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people are stuck with petty, finicky jobs.",
+     "walkthrough": "'Fiddling' suggests trifling or cheating, but here it means playing the fiddle.",
+     "definitionFit": "This group of musicians plays violins, so its members fiddle for a living."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fiddling"
+    }
+   }
   },
   {
    "number": 16,
@@ -275,7 +765,35 @@
      }
     ]
    },
-   "solution": "INTHEDARK"
+   "solution": "INTHEDARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Apparently it's no light matter to be ignorant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Apparently it's no light matter to be ignorant",
+       "at": 0,
+       "note": "'no light' is meant literally, as when the lamps are out, and the idiom for that also means knowing nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lacking knowledge is a serious business.",
+     "walkthrough": "'No light matter' normally means something serious. Here it is a matter of there being no light.",
+     "definitionFit": "Someone uninformed is said to be where no light reaches."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "light"
+    }
+   }
   },
   {
    "number": 17,
@@ -289,7 +807,32 @@
     "text": "Observed",
     "enumeration": "6"
    },
-   "solution": "ESPIED"
+   "solution": "ESPIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Observed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Observed",
+       "at": 0,
+       "note": "caught sight of, in a rather literary word"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a plain definition with no wordplay.",
+     "definitionFit": "To espy is to catch sight of something, so its past tense means saw or noticed."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -303,7 +846,35 @@
     "text": "Its occupants are patient",
     "enumeration": "9"
    },
-   "solution": "AMBULANCE"
+   "solution": "AMBULANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its occupants are patient",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its occupants are patient",
+       "at": 0,
+       "note": "patient suggests people waiting calmly, but think of the sick and how they travel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The people inside are waiting without complaint.",
+     "walkthrough": "'Patient' is printed as an adjective, but the noun is the point: those inside are patients.",
+     "definitionFit": "The people carried in this vehicle are patients on their way to hospital."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "patient"
+    }
+   }
   },
   {
    "number": 19,
@@ -317,7 +888,11 @@
     "text": "Not as in Birmingham",
     "enumeration": "5"
    },
-   "solution": "ASTON"
+   "solution": "ASTON",
+   "annotationWithheld": {
+    "why": "Not as in Birmingham (ASTON): an anagram of 'Not as' with 'in Birmingham' as the definition, but no clue word indicates the anagram",
+    "clue": "Not as in Birmingham"
+   }
   },
   {
    "number": 20,
@@ -331,7 +906,35 @@
     "text": "Observant old gasbag",
     "enumeration": "5"
    },
-   "solution": "BLIMP"
+   "solution": "BLIMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Observant old gasbag",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Observant old gasbag",
+       "at": 0,
+       "note": "a gasbag is a windy talker, but also literally a bag of gas sent up to keep watch"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A talkative old bore notices everything.",
+     "walkthrough": "A gasbag is a person who talks too much, but here it is a small airship used for observation. Colonel Blimp was a pompous old cartoon officer.",
+     "definitionFit": "This small airship was a bag of gas used for spotting in the First World War."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "gasbag"
+    }
+   }
   },
   {
    "number": 21,
@@ -345,7 +948,36 @@
     "text": "Natal gift to a German?",
     "enumeration": "9"
    },
-   "solution": "BIRTHMARK"
+   "solution": "BIRTHMARK",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Natal",
+       "at": 0,
+       "gives": "BIRTH",
+       "note": "natal means to do with being born"
+      },
+      {
+       "words": "gift to a German",
+       "at": 6,
+       "gives": "MARK",
+       "note": "the mark was the German unit of money, so one might be given as a present"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A present from the South African province of Natal is sent to somebody in Germany.",
+     "walkthrough": "'Natal' looks like the South African province, but it is the adjective about being born. Nothing in the clue stands apart as a definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Natal"
+    }
+   }
   },
   {
    "number": 22,
@@ -359,7 +991,36 @@
     "text": "A French Red may be",
     "enumeration": "5"
    },
-   "solution": "ROGUE"
+   "solution": "ROGUE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may be",
+       "at": 13,
+       "note": "what something may be is another form it could take, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A French Red",
+       "at": 0,
+       "gives": "ROUGE",
+       "note": "rouge is the French word for red"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some doubt hangs over what a communist from France is like.",
+     "walkthrough": "A 'Red' looks like a communist, but it is the colour in French: ROUGE, whose letters 'may be' rearranged. Nothing in the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Red"
+    }
+   }
   },
   {
    "number": 23,
@@ -372,6 +1033,34 @@
    "clue": {
     "text": "Cowper wanted to be one in a wilderness",
     "enumeration": "6"
+   },
+   "solution": "LODGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cowper wanted to be one in a wilderness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cowper wanted to be one in a wilderness",
+       "at": 0,
+       "note": "the poet wrote 'Oh for a lodge in some vast wilderness'; think what one living there might be called"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The poet Cowper dreams of becoming a hermit.",
+     "walkthrough": "William Cowper's poem The Task has the line 'Oh for a lodge in some vast wilderness'. The setter plays on the name for one who lives in a lodge.",
+     "definitionFit": "Cowper longed for a lodge in the wild, and anyone living in a lodge might be called this."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -385,6 +1074,32 @@
    "clue": {
     "text": "They swing",
     "enumeration": "5"
+   },
+   "solution": "DOORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They swing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They swing",
+       "at": 0,
+       "note": "think of household things that move to and fro on hinges"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a short description: the things that swing do so on hinges.",
+     "definitionFit": "Being hung on hinges, they swing open and shut."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -398,6 +1113,41 @@
    "clue": {
     "text": "Islands-they may be so yet",
     "enumeration": "5"
+   },
+   "solution": "EYOTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Islands",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "they may be",
+       "at": 8,
+       "note": "saying what something may become suggests another arrangement of the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "so yet",
+       "at": 20,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some pieces of land could still turn out to be islands.",
+     "walkthrough": "'So yet' reads as 'still like that', but those five letters are the fodder, and 'they may be' tells you to rearrange them.",
+     "definitionFit": "An eyot, or ait, is a small isle in a river, especially the Thames."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "yet"
+    }
    }
   },
   {
@@ -411,6 +1161,43 @@
    "clue": {
     "text": "I'm wrapped up in myself",
     "enumeration": "4"
+   },
+   "solution": "MIME",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "wrapped up in",
+       "at": 4,
+       "note": "something wrapped up in another thing has that thing on both sides of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "myself",
+       "at": 18,
+       "gives": "ME",
+       "note": "me is the plain pronoun for myself"
+      },
+      {
+       "words": "I'm",
+       "at": 0,
+       "gives": "IM",
+       "note": "taken as written, without its apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A self-centred person admits to thinking of nobody else.",
+     "walkthrough": "'Wrapped up in myself' sounds like a confession of vanity, but it is literal packing. Nothing in the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "wrapped"
+    }
    }
   },
   {
@@ -424,6 +1211,48 @@
    "clue": {
     "text": "Something to get on with in college",
     "enumeration": "4"
+   },
+   "solution": "GIRT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Something to get",
+       "at": 0,
+       "note": "what is wanted is only the part still to be found, so the rest is taken away"
+      },
+      {
+       "text": "with",
+       "at": 20,
+       "note": "what comes along with the wanted part is supplied by the clue and left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in college",
+       "at": 25,
+       "gives": "GIRTON",
+       "note": "Girton is a college of Cambridge University"
+      },
+      {
+       "words": "on",
+       "at": 17,
+       "gives": "ON",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student needs some work to be busy with at university.",
+     "walkthrough": "'Get on with' looks like one phrase, but 'on' is two letters. 'Something to get' and 'with' ask what joins them to make Girton, a Cambridge college."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "on"
+    }
    }
   },
   {
@@ -435,10 +1264,37 @@
    },
    "length": 4,
    "clue": {
-    "text": "One of those wh according to Longfellow, silently steal away",
+    "text": "One of those who, according to Longfellow, silently steal away",
     "enumeration": "4"
    },
-   "solution": "ARAB"
+   "solution": "ARAB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of those who, according to Longfellow, silently steal away",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of those who, according to Longfellow, silently steal away",
+       "at": 0,
+       "note": "recall the poem The Day Is Done, where cares fold their tents and go like desert travellers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet describes people slipping off quietly.",
+     "walkthrough": "The quotation is from Longfellow's The Day Is Done. The plural in the poem becomes one person here.",
+     "definitionFit": "Longfellow's cares 'fold their tents, like the Arabs, and as silently steal away'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "steal"
+    }
+   }
   },
   {
    "number": 29,
@@ -449,7 +1305,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Initially 'used for date-bearing (two words)",
+    "text": "Initially used for date-bearing (two words)",
     "enumeration": "4,6",
     "separators": [
      {
@@ -458,7 +1314,35 @@
      }
     ]
    },
-   "solution": "ANNODOMINI"
+   "solution": "ANNODOMINI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Initially used for date-bearing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Initially used for date-bearing",
+       "at": 0,
+       "note": "initially means by its initials, and the dates are years and not the fruit of a palm"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something was first employed for growing the fruit of a palm tree.",
+     "walkthrough": "'Date-bearing' hints at a palm tree, but the dates are years. 'Initially' means that only the initials, AD, are normally used.",
+     "definitionFit": "Its initials AD are attached to years in the Christian calendar."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Initially"
+    }
+   }
   },
   {
    "number": 30,
@@ -472,7 +1356,36 @@
     "text": "An inciting old bird",
     "enumeration": "4"
    },
-   "solution": "DODO"
+   "solution": "DODO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "old bird",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "DO DO",
+     "parts": [
+      {
+       "words": "An inciting",
+       "at": 0,
+       "note": "an urging to act, said twice over for emphasis"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A troublesome old woman keeps stirring things up.",
+     "walkthrough": "'Old bird' sounds like an elderly person, but it is an extinct creature. Someone egging you on might say 'Do, do!'",
+     "definitionFit": "The dodo of Mauritius died out in the seventeenth century, so it is a bird of the past."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bird"
+    }
+   }
   },
   {
    "number": 31,
@@ -486,7 +1399,33 @@
     "text": "Ten priests (anag.)",
     "enumeration": "10"
    },
-   "solution": "PERSISTENT"
+   "solution": "PERSISTENT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "the usual short form telling you outright to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ten priests",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a bare anagram, labelled as one, with no definition."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
