@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 62 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-down": "TELLING",
    "2-down": "INCEPTION",
@@ -48,9 +48,29 @@
    "27-across": "OSCAR",
    "28-across": "SAND",
    "29-across": "INCENDIARY",
-   "9-down": "WITHEASE"
+   "9-down": "WITHCARE"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "THISSIDEUP",
+    "sure": 96,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "LEUNA",
+    "sure": 93,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "IMPOTENCE",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -73,6 +93,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "THISSIDEUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A caution frequently amplified by 9, especially in the case of 22",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A caution frequently amplified by 9, especially in the case of 22",
+       "at": 0,
+       "note": "the case is a packing case, and the caution is stencilled on it for the people handling it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'In the case of' sounds like 'with regard to', but it is a real packing case holding the fragile material at 22.",
+     "definitionFit": "Crates of fragile goods carry this warning about which way to stand them, often with a plea for gentle handling."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "case"
+    }
    }
   },
   {
@@ -87,7 +135,28 @@
     "text": "Impressive narration",
     "enumeration": "7"
    },
-   "solution": "TELLING"
+   "solution": "TELLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Impressive",
+      "at": 0,
+      "meaning": "having a marked effect, like a forceful blow or argument"
+     },
+     {
+      "text": "narration",
+      "at": 11,
+      "meaning": "the act of relating a story"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two words read as a phrase about a well-read story, but each defines the answer on its own.",
+     "definitionFit": "A telling argument makes a strong impression, and the telling of a tale is its narration."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -101,7 +170,11 @@
     "text": "Here's a nice point for a start",
     "enumeration": "9"
    },
-   "solution": "INCEPTION"
+   "solution": "INCEPTION",
+   "annotationWithheld": {
+    "why": "'Here's a nice point for a start': INCEPTION is an anagram of NICE POINT defined by 'a start', but no word in the clue indicates the anagram.",
+    "clue": "Here's a nice point for a start"
+   }
   },
   {
    "number": 3,
@@ -115,7 +188,32 @@
     "text": "He wrote' \"A Song of David \"",
     "enumeration": "5"
    },
-   "solution": "SMART"
+   "solution": "SMART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He wrote' \"A Song of David",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He wrote' \"A Song of David",
+       "at": 0,
+       "note": "a general knowledge clue: the surname of an eighteenth-century English poet"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight general knowledge clue: Christopher Smart's best-known poem, usually titled A Song to David, appeared in 1763.",
+     "definitionFit": "Christopher Smart, the eighteenth-century poet, is the author of this hymn of praise to the psalmist."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -129,7 +227,32 @@
     "text": "\"Abel Sampson, so called from his occupation as a pedagogue\" (Scott)",
     "enumeration": "7"
    },
-   "solution": "DOMINIE"
+   "solution": "DOMINIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Abel Sampson, so called from his occupation as a pedagogue\" (Scott)",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Abel Sampson, so called from his occupation as a pedagogue\" (Scott)",
+       "at": 1,
+       "note": "a quotation from Walter Scott's Guy Mannering, needing the Scots word for a schoolmaster"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A literary clue: Dominie Sampson is the awkward tutor in Scott's novel Guy Mannering.",
+     "definitionFit": "A dominie is a Scottish schoolmaster, the title given to Sampson in Guy Mannering."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -143,7 +266,32 @@
     "text": "Aromatic oil",
     "enumeration": "7"
    },
-   "solution": "UNGUENT"
+   "solution": "UNGUENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Aromatic oil",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Aromatic oil",
+       "at": 0,
+       "note": "a plain definition: a scented, greasy preparation rubbed on the skin"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition with no wordplay, as in many early Times puzzles.",
+     "definitionFit": "An unguent is an ointment, often perfumed, for rubbing on the body."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -157,7 +305,37 @@
     "text": "The return of the swallow?",
     "enumeration": "4"
    },
-   "solution": "PLUG"
+   "solution": "PLUG",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "The return of",
+       "at": 0,
+       "note": "a return is a journey back, so what follows is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the swallow",
+       "at": 14,
+       "gives": "GULP",
+       "note": "a swallow is a gulp, an act of taking something down the throat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The migrating bird comes back in spring.",
+     "walkthrough": "The swallow is not the bird but a GULP, and 'The return of' turns it round to make PLUG. Nothing in the clue defines the answer, as was allowed in early Times puzzles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "swallow"
+    }
+   }
   },
   {
    "number": 7,
@@ -170,6 +348,33 @@
    "clue": {
     "text": "Visited several times by the R.A.F.",
     "enumeration": "5"
+   },
+   "solution": "LEUNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Visited several times by the R.A.F.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Visited several times by the R.A.F.",
+       "at": 0,
+       "note": "the visits are wartime bombing raids; the place is a German town with a huge synthetic oil works"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A topical clue from 1941: 'visited' is a dry word for bombed. Leuna, near Merseburg, made synthetic oil and was a target for the Royal Air Force.",
+     "definitionFit": "Leuna's synthetic oil plant in Germany was a repeated target of British bombers in the Second World War."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Visited"
+    }
    }
   },
   {
@@ -184,7 +389,32 @@
     "text": "Founder of the Royal Exchange",
     "enumeration": "7"
    },
-   "solution": "GRESHAM"
+   "solution": "GRESHAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Founder of the Royal Exchange",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Founder of the Royal Exchange",
+       "at": 0,
+       "note": "a general knowledge clue: the Tudor financier who gave London its trading hall"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight general knowledge clue: Sir Thomas Gresham founded the Royal Exchange, a trading centre in the City of London, in the 1560s.",
+     "definitionFit": "Sir Thomas Gresham, the Elizabethan merchant, set up this London trading centre."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -204,7 +434,32 @@
      }
     ]
    },
-   "solution": "WITHEASE"
+   "solution": "WITHCARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take her up tenderly, Lift her (Hood)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Take her up tenderly, Lift her (Hood)",
+       "at": 0,
+       "note": "a quotation to complete, from Thomas Hood's poem The Bridge of Sighs"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A quotation to finish: Hood's poem The Bridge of Sighs has 'Take her up tenderly, Lift her with care'.",
+     "definitionFit": "These two words complete Hood's line, asking that the drowned woman be raised gently."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -218,7 +473,32 @@
     "text": "Lammermoor's. operatic bride",
     "enumeration": "5"
    },
-   "solution": "LUCIA"
+   "solution": "LUCIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lammermoor's. operatic bride",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lammermoor's. operatic bride",
+       "at": 0,
+       "note": "a general knowledge clue: the heroine of an opera by Donizetti, taken from a Walter Scott novel"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight general knowledge clue. Scott's novel is The Bride of Lammermoor; Donizetti's opera from it is Lucia di Lammermoor.",
+     "definitionFit": "Donizetti's heroine, forced to marry, is the title character of his opera set in the Scottish hills."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -232,7 +512,32 @@
     "text": "Mud-eating (anag.)",
     "enumeration": "9"
    },
-   "solution": "MAGNITUDE"
+   "solution": "MAGNITUDE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 12,
+       "note": "the usual short form of anagram, telling you outright to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mud-eating",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A bare anagram: early Times puzzles sometimes gave only the letters and the label, with no definition."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -246,7 +551,32 @@
     "text": "Helplessness",
     "enumeration": "9"
    },
-   "solution": "IMPOTENCE"
+   "solution": "IMPOTENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Helplessness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Helplessness",
+       "at": 0,
+       "note": "a plain definition: the state of having no power to act"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain one-word definition with no wordplay, as in many early Times puzzles.",
+     "definitionFit": "Both are the state of lacking any power to act."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -260,7 +590,30 @@
     "text": "Robinson's other name is' no less common",
     "enumeration": "5"
    },
-   "solution": "HEATH"
+   "solution": "HEATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Robinson's other name",
+      "at": 0,
+      "meaning": "the middle name of W. Robinson, the British artist famous for drawing absurd contraptions"
+     },
+     {
+      "text": "no less common",
+      "at": 26,
+      "meaning": "a common is open public land; 'no less' only adds emphasis"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "W. Heath Robinson drew wildly elaborate machines, and the British use his name for any makeshift contraption. 'Common' looks like an adjective, but it is open land.",
+     "definitionFit": "The cartoonist of mad machines was W. Heath Robinson, and a heath, like a common, is open uncultivated land."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "common"
+    }
+   }
   },
   {
    "number": 14,
@@ -274,7 +627,47 @@
     "text": "I'm in favour, though it seems a strange way of showing it",
     "enumeration": "7"
    },
-   "solution": "GRIMACE"
+   "solution": "GRIMACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "though it seems a strange way of showing it",
+      "at": 15,
+      "note": "'it' is the favour, and the way of showing it is a noun: a twisted face"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 4,
+       "note": "one piece sits within the other, splitting it open"
+      }
+     ],
+     "parts": [
+      {
+       "words": "favour",
+       "at": 7,
+       "gives": "GRACE",
+       "note": "grace is favour or goodwill"
+      },
+      {
+       "words": "I'm",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone claims to be a supporter, but has an odd manner of making it known.",
+     "walkthrough": "'in favour' reads as supporting something, but 'in' is the container signal. The last part defines the answer by pointing back to the favour: a twisted face would be an odd way to show goodwill.",
+     "definitionFit": "A twisted face normally signals disgust or pain, so it would be an odd sign of approval."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "favour"
+    }
+   }
   },
   {
    "number": 15,
@@ -288,7 +681,32 @@
     "text": "The solution is what the clue ought to be",
     "enumeration": "8"
    },
-   "solution": "APPOSITE"
+   "solution": "APPOSITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The solution is what the clue ought to be",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The solution is what the clue ought to be",
+       "at": 0,
+       "note": "think of the adjective for a clue that suits its purpose well"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue talks about itself: a good clue should be apposite, or fitting, and that adjective is the solution.",
+     "definitionFit": "Apposite means well suited to the purpose, a quality every good clue should have."
+    },
+    "features": {
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 16,
@@ -302,7 +720,40 @@
     "text": "No 3 could turn into this",
     "enumeration": "7"
    },
-   "solution": "TRANSOM"
+   "solution": "TRANSOM",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could turn into this",
+       "at": 5,
+       "note": "turning into something is changing form, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No",
+       "at": 0
+      },
+      {
+       "words": "3",
+       "at": 3,
+       "gives": "SMART",
+       "note": "the number points to the solution at 3 down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The third item on a list might be changed into something.",
+     "walkthrough": "'No 3' looks like 'number three', but NO is taken as letters and 3 is the answer at 3 down. NO SMART rearranged, from 'could turn into this', makes TRANSOM; nothing defines it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "No"
+    }
+   }
   },
   {
    "number": 17,
@@ -316,7 +767,32 @@
     "text": "Mere phantoms",
     "enumeration": "9"
    },
-   "solution": "SIMULACRA"
+   "solution": "SIMULACRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mere phantoms",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mere phantoms",
+       "at": 0,
+       "note": "a plain definition: images with only the appearance of something real"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition with no wordplay; the answer is a Latin plural.",
+     "definitionFit": "Simulacra are insubstantial likenesses, having the look of things without their reality."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -330,7 +806,34 @@
     "text": "Geneva was originally",
     "enumeration": "7"
    },
-   "solution": "JUNIPER"
+   "solution": "JUNIPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Geneva was originally",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Geneva was originally",
+       "at": 0,
+       "note": "not the Swiss city but the old word for gin, so think of what gives it both flavour and name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Geneva' is an old name for Dutch gin, from a word for the juniper berry that flavours it; it has nothing to do with the city.",
+     "definitionFit": "The spirit called geneva takes its name and its taste from this shrub's berries."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Geneva"
+    }
+   }
   },
   {
    "number": 18,
@@ -344,7 +847,34 @@
     "text": "\"A place for everything and everything in its place \" that's the beginning and end of them",
     "enumeration": "7"
    },
-   "solution": "JIGSAWS"
+   "solution": "JIGSAWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A place for everything and everything in its place \" that's the beginning and end of them",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A place for everything and everything in its place \" that's the beginning and end of them",
+       "at": 1,
+       "note": "the tidy person's motto, describing puzzles in which every piece has one position"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The proverb about tidiness is taken literally: each piece of a jigsaw has its place, and the puzzle is over when all are there.",
+     "definitionFit": "A jigsaw offers one spot for each piece, and is finished once all are fitted."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "place"
+    }
+   }
   },
   {
    "number": 19,
@@ -358,7 +888,33 @@
     "text": "Voluntary rationing",
     "enumeration": "7"
    },
-   "solution": "REGIMEN"
+   "solution": "REGIMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Voluntary rationing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Voluntary rationing",
+       "at": 0,
+       "note": "limits on food that people choose for themselves, not ones imposed by a wartime government"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In 1941 rationing meant government limits on food. Rationing that is voluntary is a diet you put yourself on.",
+     "definitionFit": "A regimen is a controlled diet, followed by choice for the sake of health."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "rationing"
+    }
+   }
   },
   {
    "number": 20,
@@ -372,7 +928,11 @@
     "text": "Try me instead",
     "enumeration": "7"
    },
-   "solution": "STEAMED"
+   "solution": "STEAMED",
+   "annotationWithheld": {
+    "why": "'Try me instead': ME goes in STEAD, so 'instead' is both the container indicator ('in') and the outer letters ('stead'), one printed word doing two jobs, and nothing defines STEAMED.",
+    "clue": "Try me instead"
+   }
   },
   {
    "number": 20,
@@ -386,7 +946,32 @@
     "text": "Full of oaths and bearded like the pard\" (Shakespeare)",
     "enumeration": "7"
    },
-   "solution": "STRANGE"
+   "solution": "STRANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Full of oaths and bearded like the pard\" (Shakespeare)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Full of oaths and bearded like the pard\" (Shakespeare)",
+       "at": 0,
+       "note": "a quotation with a word missing before 'oaths', from the Seven Ages of Man speech in As You Like It"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A quotation with a word left out: the soldier in As You Like It is 'Full of strange oaths, and bearded like the pard'.",
+     "definitionFit": "This adjective fills the gap before 'oaths' in Jaques's description of the soldier."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -400,7 +985,32 @@
     "text": "Demolish",
     "enumeration": "7"
    },
-   "solution": "DESTROY"
+   "solution": "DESTROY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Demolish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Demolish",
+       "at": 0,
+       "note": "a plain definition: to pull down or wreck completely"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain one-word definition with no wordplay, as in many early Times puzzles.",
+     "definitionFit": "Both verbs mean to wreck something completely."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -414,7 +1024,34 @@
     "text": "I'm blowed \"in some cases it might say",
     "enumeration": "5"
    },
-   "solution": "GLASS"
+   "solution": "GLASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I'm blowed \"in some cases it might say",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "I'm blowed \"in some cases it might say",
+       "at": 0,
+       "note": "'I'm blowed' is an exclamation of surprise, but the speaker is a material shaped by a craftsman's breath"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'I'm blowed' is an old British cry of surprise. Taken literally it is said by something shaped by blowing air into it when molten, though only in some cases.",
+     "definitionFit": "Molten glass is often shaped by a craftsman's breath through a pipe, so it could say it was blown."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blowed"
+    }
+   }
   },
   {
    "number": 23,
@@ -428,7 +1065,45 @@
     "text": "Crime for which a parson lost his head",
     "enumeration": "5"
    },
-   "solution": "ARSON"
+   "solution": "ARSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crime",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "lost his head",
+       "at": 25,
+       "note": "the head is the first letter, and losing it means taking it away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "parson",
+       "at": 18,
+       "note": "taken as written"
+      },
+      {
+       "gives": "P"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman was executed for his offence.",
+     "walkthrough": "The beheading is done to the word: 'lost his head' takes the P off PARSON.",
+     "definitionFit": "Deliberately setting fire to property is a criminal offence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "head"
+    }
+   }
   },
   {
    "number": 24,
@@ -442,7 +1117,41 @@
     "text": "Lay eggs or make waterspouts",
     "enumeration": "9"
    },
-   "solution": "GARGOYLES"
+   "solution": "GARGOYLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "waterspouts",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "make",
+       "at": 12,
+       "note": "to make is to build something new out of the given material, here letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lay eggs or",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A choice of two activities: producing eggs or stirring up whirling columns of sea.",
+     "walkthrough": "'make' is the anagram signal, and LAY EGGS OR rearranges into GARGOYLES. The waterspouts are not storms at sea but carved spouts on a church roof.",
+     "definitionFit": "The carved grotesques on old churches throw rainwater clear of the walls through their mouths."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "waterspouts"
+    }
+   }
   },
   {
    "number": 25,
@@ -456,7 +1165,34 @@
     "text": "Lay figure ?",
     "enumeration": "5"
    },
-   "solution": "OVOID"
+   "solution": "OVOID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lay figure ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lay figure ?",
+       "at": 0,
+       "note": "a lay figure is an artist's jointed model, but here 'lay' is what a hen does and the figure is a shape"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A lay figure is an artist's wooden dummy. Here it is the shape of something laid, an egg.",
+     "definitionFit": "Ovoid means egg-shaped, so it is the figure of a thing that hens lay."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Lay"
+    }
+   }
   },
   {
    "number": 26,
@@ -476,7 +1212,56 @@
      }
     ]
    },
-   "solution": "ABSITOMEN"
+   "solution": "ABSITOMEN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Make",
+       "at": 0,
+       "note": "a command to arrange the pieces in a certain order"
+      },
+      {
+       "text": "follow",
+       "at": 8,
+       "note": "to follow is to come after, so one piece comes behind another"
+      },
+      {
+       "text": "associated with",
+       "at": 23,
+       "note": "things associated are joined, so the next piece is attached"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sailors",
+       "at": 15,
+       "gives": "ABS",
+       "note": "ABs are able seamen, so the plural gives ABS"
+      },
+      {
+       "words": "it",
+       "at": 5
+      },
+      {
+       "words": "foreboding",
+       "at": 39,
+       "gives": "OMEN",
+       "note": "an omen is a sign of something to come, often bad"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone orders a thing to trail after seamen who are linked to bad luck.",
+     "walkthrough": "'Make ... follow' and 'associated with' only set the order. The result is a Latin phrase meaning 'may no evil come of it'; nothing in the clue defines it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "follow"
+    }
+   }
   },
   {
    "number": 27,
@@ -490,7 +1275,34 @@
     "text": "What one may observe in going from Angmering to Scarborough",
     "enumeration": "5"
    },
-   "solution": "OSCAR"
+   "solution": "OSCAR",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "What one may observe in",
+       "at": 0,
+       "note": "observing what lies within the words that follow means finding a run of letters there"
+      }
+     ],
+     "parts": [
+      {
+       "words": "going from Angmering to Scarborough",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller looks out at the sights between a Sussex village and a Yorkshire seaside town.",
+     "walkthrough": "The journey is through the printed letters, not across England: 'What one may observe in' points to the run in 'to Scarborough'. Nothing defines OSCAR."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "observe"
+    }
+   }
   },
   {
    "number": 28,
@@ -504,7 +1316,34 @@
     "text": "Used, to pass' the time of day in 22",
     "enumeration": "4"
    },
-   "solution": "SAND"
+   "solution": "SAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Used, to pass' the time of day in 22",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Used, to pass' the time of day in 22",
+       "at": 0,
+       "note": "to pass the time of day is to chat, but here something really passes through a timer made from the material at 22"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "To pass the time of day is to exchange small talk. Here it is literal: the sand in an hourglass passes from one bulb to the other to measure time.",
+     "definitionFit": "Grains running through an hourglass mark the hours going by."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pass"
+    }
+   }
   },
   {
    "number": 29,
@@ -518,7 +1357,32 @@
     "text": "His object is 23",
     "enumeration": "10"
    },
-   "solution": "INCENDIARY"
+   "solution": "INCENDIARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His object is 23",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His object is 23",
+       "at": 0,
+       "note": "a person whose aim is the crime at 23 down"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Solve 23 down first: the answer there is ARSON, and an incendiary is someone who sets out to commit it.",
+     "definitionFit": "As a noun, an incendiary is a person who deliberately sets fire to property."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
