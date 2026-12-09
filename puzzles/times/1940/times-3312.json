@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 22 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "30 entries, 56 crossings, 0 conflicts, agrees with the 22 answers the paper printed",
   "printed": {
    "2-down": "IDIOTIC",
    "3-down": "LEADPENCIL",
@@ -42,8 +42,36 @@
    "26-across": "PRELATE",
    "27-across": "RIOTOUS",
    "28-across": "FREEMASONRY"
+  },
+  "reopened": {
+   "6-down": "RAGS"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "QUILLDRIVER",
+    "sure": 95,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "REPAYS",
+    "sure": 93,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "RAGS",
+    "sure": 60,
+    "flag": true
+   },
+   "15-across": {
+    "answer": "SANDBAGS",
+    "sure": 94,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -56,6 +84,34 @@
    "clue": {
     "text": "Not necessarily applicable to one who writes \"winged \"words \"",
     "enumeration": "11"
+   },
+   "solution": "QUILLDRIVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not necessarily applicable to one who writes \"winged \"words",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not necessarily applicable to one who writes \"winged \"words",
+       "at": 0,
+       "note": "the writer's old pen came from a wing, so the nickname for a clerk suits literal 'winged words', though the writer may be no poet"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Winged words' is Homer's phrase for fine speech; here the wing is where the pen's feather came from. A quill-driver is a drudge with a pen, whose words need not soar.",
+     "definitionFit": "A clerk or hack author was mockingly called this, after the feather pen pushed across the page."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "winged"
+    }
    }
   },
   {
@@ -76,10 +132,38 @@
      }
     ]
    },
+   "solution": "QUEER",
    "group": [
     "1-down",
     "18-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where you might expect to find the headquarters of 13",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where you might expect to find the headquarters of 13",
+       "at": 0,
+       "note": "13 down is a society whose name suggests peculiar people, so its address ought to sound peculiar too"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "13 is ODDFELLOWS, the friendly society. Odd people should have an odd address, and Queer Street is the old British expression for being in money trouble.",
+     "definitionFit": "An imaginary address for people in debt, whose first word also means odd, so it suits the members."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "headquarters"
+    }
+   }
   },
   {
    "number": 2,
@@ -93,7 +177,32 @@
     "text": "Like Wordsworth's boy",
     "enumeration": "7"
    },
-   "solution": "IDIOTIC"
+   "solution": "IDIOTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like Wordsworth's boy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like Wordsworth's boy",
+       "at": 0,
+       "note": "recall the title of Wordsworth's poem about Johnny Foy, a simple lad sent out at night to fetch a doctor"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Wordsworth wrote a poem called 'The Idiot Boy', so what is like that boy is idiotic.",
+     "definitionFit": "The poet's ballad 'The Idiot Boy' supplies the adjective."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -113,7 +222,34 @@
      }
     ]
    },
-   "solution": "LEADPENCIL"
+   "solution": "LEADPENCIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having taken it up, you must now put it down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Having taken it up, you must now put it down",
+       "at": 0,
+       "note": "two things called 'it': you pick up what you are solving with, then write something in the grid"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The setter is talking to the solver. You took one up to do the crossword; 'put it down' means write it, so now you must write down its name.",
+     "definitionFit": "The solver's writing tool is picked up, and its name must now be written down."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "down"
+    }
+   }
   },
   {
    "number": 4,
@@ -126,6 +262,32 @@
    "clue": {
     "text": "Returns",
     "enumeration": "6"
+   },
+   "solution": "REPAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Returns",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Returns",
+       "at": 0,
+       "note": "a plain definition: a verb meaning gives back what is owed"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Returns' could be a noun, or mean comes back; here it is gives back, as with a loan or a favour.",
+     "definitionFit": "To give back money or a favour that is owed."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -140,7 +302,52 @@
     "text": "Good-bye to the disordered rain",
     "enumeration": "8"
    },
-   "solution": "VALERIAN"
+   "solution": "VALERIAN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to the",
+       "at": 9,
+       "note": "one part is joined to the other, so they stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Good-bye",
+       "at": 0,
+       "gives": "VALE",
+       "note": "vale is Latin for farewell"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disordered",
+         "at": 16,
+         "note": "put out of its proper order, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rain",
+         "at": 27
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farewell to some unruly wet weather.",
+     "walkthrough": "VALE is Latin for farewell, and 'disordered' turns RAIN into RIAN. Nothing in the clue mentions the plant, or the sedative made from it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disordered"
+    }
+   }
   },
   {
    "number": 6,
@@ -167,7 +374,34 @@
     "text": "This friendly idiot is only made of straw",
     "enumeration": "9"
    },
-   "solution": "PALLIASSE"
+   "solution": "PALLIASSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This friendly idiot is only made of straw",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This friendly idiot is only made of straw",
+       "at": 0,
+       "note": "say a chummy adjective and a word for a fool together, and you hear the name of a straw mattress"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Friendly idiot' is a PALLY ASS, which is nearly how the word sounds. The thing made of straw is a rough mattress.",
+     "definitionFit": "A rough mattress stuffed with straw, whose name sounds like 'pally ass'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "idiot"
+    }
+   }
   },
   {
    "number": 8,
@@ -181,7 +415,34 @@
     "text": "Port wine, but not port wine",
     "enumeration": "6"
    },
-   "solution": "MALAGA"
+   "solution": "MALAGA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Port wine, but not port wine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Port wine, but not port wine",
+       "at": 0,
+       "note": "the first 'port' is a harbour town which gives its name to a wine; the second is the drink from Portugal"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The contradiction goes when 'port' changes sense. Malaga is a Spanish seaport with a sweet wine named after it, and that wine is not port.",
+     "definitionFit": "A sweet wine named after a Spanish harbour city, so from a port without being port."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Port"
+    }
+   }
   },
   {
    "number": 9,
@@ -194,6 +455,48 @@
    "clue": {
     "text": "Peel takes poetic measures of defence",
     "enumeration": "7"
+   },
+   "solution": "EPICARP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Peel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 5,
+       "note": "to take something is to have it join on, so the next part follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "poetic",
+       "at": 11,
+       "gives": "EPIC",
+       "note": "poetry on a heroic scale, such as Homer's, is called epic"
+      },
+      {
+       "words": "measures of defence",
+       "at": 18,
+       "gives": "ARP",
+       "note": "ARP stood for Air Raid Precautions, Britain's civil defence in the Second World War"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sir Robert Peel, the statesman, takes lyrical steps to protect the country.",
+     "walkthrough": "'Peel' looks like the Victorian prime minister Sir Robert Peel; it is the skin of a fruit. ARP was topical in 1940.",
+     "definitionFit": "Botanists use this term for the outermost skin of a fruit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Peel"
+    }
    }
   },
   {
@@ -207,6 +510,29 @@
    "clue": {
     "text": "Does a Scotsman. suffer from otalgia when his?",
     "enumeration": "7"
+   },
+   "solution": "LUGSAIL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "LUGS AIL",
+     "parts": [
+      {
+       "words": "Does a Scotsman. suffer from otalgia when his?",
+       "at": 0,
+       "note": "otalgia is earache; finish the question with a Scots word for ears and a verb for being unwell"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A medical enquiry about a Scotsman with earache.",
+     "walkthrough": "The question breaks off, and the answer finishes it: a Scot has otalgia (earache) when his LUGS AIL. Nothing in the clue mentions the four-sided sail itself."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -221,7 +547,34 @@
     "text": "The charge, in their case, is \" on the house\"",
     "enumeration": "10"
    },
-   "solution": "RATEPAYERS"
+   "solution": "RATEPAYERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The charge, in their case, is \" on the house",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The charge, in their case, is \" on the house",
+       "at": 0,
+       "note": "in a pub 'on the house' means free, but here a tax is literally laid on a house"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'On the house' normally means there is no charge. Rates were the British local tax levied on property, so for these people the charge really is on the house.",
+     "definitionFit": "British householders paid local tax, called rates, according to the value of their property."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "house"
+    }
+   }
   },
   {
    "number": 12,
@@ -235,7 +588,32 @@
     "text": "Requested by Omar to turn down an empty glass",
     "enumeration": "4"
    },
-   "solution": "SAKI"
+   "solution": "SAKI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Requested by Omar to turn down an empty glass",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Requested by Omar to turn down an empty glass",
+       "at": 0,
+       "note": "Omar Khayyam's Rubaiyat, in FitzGerald's version, ends by asking the cupbearer to 'turn down an empty Glass'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Omar is the poet Omar Khayyam. FitzGerald's translation of the Rubaiyat ends by addressing the wine-server, Saki, who is to turn down an empty glass where the poet once sat.",
+     "definitionFit": "The Persian cupbearer is the person addressed in the closing lines of the Rubaiyat."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -249,7 +627,33 @@
     "text": "They **'do good by stealth \"",
     "enumeration": "10"
    },
-   "solution": "ODDFELLOWS"
+   "solution": "ODDFELLOWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They **'do good by stealth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They **'do good by stealth",
+       "at": 0,
+       "note": "Pope's phrase, 'Do good by stealth, and blush to find it fame', fits members of a secret benevolent society"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The quotation is from Pope. The Oddfellows are a friendly society, with secret rites like the Masons, whose members help one another in sickness and hardship.",
+     "definitionFit": "Members of a secret fraternal society which helps those in need."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stealth"
+    }
+   }
   },
   {
    "number": 14,
@@ -263,7 +667,33 @@
     "text": "A nut from the U.S.A.",
     "enumeration": "5"
    },
-   "solution": "PECAN"
+   "solution": "PECAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A nut from the U.S.A.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A nut from the U.S.A.",
+       "at": 0,
+       "note": "a plain description: an edible kernel that grows on a North American hickory"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Nut' could be a crazy American, but the clue means just what it says.",
+     "definitionFit": "This hickory kernel, popular in pies, is native to the southern United States."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nut"
+    }
+   }
   },
   {
    "number": 14,
@@ -277,7 +707,31 @@
     "text": "The Head is a capital fellow",
     "enumeration": "9"
    },
-   "solution": "PRINCIPAL"
+   "solution": "PRINCIPAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Head",
+      "at": 0,
+      "meaning": "the person in charge of a school or college"
+     },
+     {
+      "text": "a capital fellow",
+      "at": 12,
+      "meaning": "capital can mean chief or leading, so this is the leading person"
+     }
+    ],
+    "explanation": {
+     "surface": "The headmaster is a splendid chap.",
+     "walkthrough": "'Capital' seems to mean splendid; it means chief, and also hints at a capital sum of money, for which the same word is used.",
+     "definitionFit": "The head of a college has this title, and it also means chief, as capital does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 15,
@@ -291,7 +745,32 @@
     "text": "They may be used for attack or defence",
     "enumeration": "8"
    },
-   "solution": "SANDBAGS"
+   "solution": "SANDBAGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They may be used for attack or defence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They may be used for attack or defence",
+       "at": 0,
+       "note": "one object with two uses: a mugger's cosh, or part of a wall against bullets and blast"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A sandbag can be a robber's weapon for knocking someone out, or it can be piled up to protect a building, a common sight in wartime Britain.",
+     "definitionFit": "Filled sacks shield buildings from blast, and a small one makes a thug's cosh."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -305,7 +784,47 @@
     "text": "Eli's name for a foreign citizen",
     "enumeration": "8"
    },
-   "solution": "MILANESE"
+   "solution": "MILANESE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "citizen",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "foreign",
+       "at": 17,
+       "note": "foreign means strange or unfamiliar, so letters appear in an unfamiliar order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Eli's",
+       "at": 0,
+       "gives": "ELIS",
+       "note": "taken as written, without the apostrophe"
+      },
+      {
+       "words": "name",
+       "at": 6,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Eli has a word he uses for people from abroad.",
+     "walkthrough": "'Foreign' does not describe the citizen; it rearranges ELIS NAME. The answer is a citizen in the old sense, someone who belongs to a city, here Milan.",
+     "definitionFit": "Someone who lives in the Italian city of Milan, so an example of a city-dweller."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "foreign"
+    }
+   }
   },
   {
    "number": 17,
@@ -319,7 +838,32 @@
     "text": "Cheer",
     "enumeration": "8"
    },
-   "solution": "INSPIRIT"
+   "solution": "INSPIRIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cheer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cheer",
+       "at": 0,
+       "note": "a plain definition: a verb meaning to hearten or put life into someone"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Cheer' may suggest a shout or a noun for merriment; it is the verb, to hearten.",
+     "definitionFit": "Both verbs mean to hearten someone or fill them with fresh courage."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -346,7 +890,34 @@
     "text": "Playing this isn't cricket",
     "enumeration": "5"
    },
-   "solution": "FALSE"
+   "solution": "FALSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Playing this isn't cricket",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Playing this isn't cricket",
+       "at": 0,
+       "note": "'not cricket' is a British idiom for unfair, so find how a cheat or deceiver is said to play"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue sounds as if it wants another sport. 'It isn't cricket' is British for 'it isn't fair', and to play someone false is to cheat or betray them.",
+     "definitionFit": "To play someone this way is to deceive them, which is unfair or 'not cricket'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cricket"
+    }
+   }
   },
   {
    "number": 20,
@@ -360,7 +931,30 @@
     "text": "Mean, perhaps, but informative",
     "enumeration": "7"
    },
-   "solution": "LOWDOWN"
+   "solution": "LOWDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mean, perhaps",
+      "at": 0,
+      "meaning": "mean in the sense of nasty or contemptible"
+     },
+     {
+      "text": "informative",
+      "at": 19,
+      "meaning": "an adjective here for a noun: inside information, the true facts of a matter"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone may be stingy, yet they do tell you things.",
+     "walkthrough": "'Mean' is contemptible, not stingy. The second half is loose: the lowdown is the inside information, so it is informative.",
+     "definitionFit": "Low-down behaviour is contemptible, and the lowdown on something is the inside information."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mean"
+    }
+   }
   },
   {
    "number": 21,
@@ -374,7 +968,34 @@
     "text": "This is an eye-opener",
     "enumeration": "6"
    },
-   "solution": "ALARUM"
+   "solution": "ALARUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is an eye-opener",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This is an eye-opener",
+       "at": 0,
+       "note": "take it literally: something that makes a sleeper's eyes open in the morning"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "An eye-opener is usually a surprising fact. Here it opens eyes literally, by waking the sleeper; the answer is an old spelling of alarm.",
+     "definitionFit": "An old spelling of alarm, the bell or clock that wakes sleepers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "eye-opener"
+    }
+   }
   },
   {
    "number": 22,
@@ -388,7 +1009,36 @@
     "text": "Part of 9",
     "enumeration": "4"
    },
-   "solution": "CARP"
+   "solution": "CARP",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Part of",
+       "at": 0,
+       "note": "only a portion is wanted, so take a run of letters from something longer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "9",
+       "at": 8,
+       "gives": "EPICARP",
+       "note": "the number points to the word entered at 9 across"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bare fraction, as if from an arithmetic lesson.",
+     "walkthrough": "The 9 is the entry at 9 across, EPICARP, whose last four letters are the answer. Nothing in the clue mentions the fish or the complaining."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "9"
+    }
+   }
   },
   {
    "number": 23,
@@ -402,7 +1052,34 @@
     "text": "Flora doesn't seem to have had much success at the ball",
     "enumeration": "10"
    },
-   "solution": "WALLFLOWER"
+   "solution": "WALLFLOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flora doesn't seem to have had much success at the ball",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Flora doesn't seem to have had much success at the ball",
+       "at": 0,
+       "note": "flora means plants as well as being a girl's name; find a plant whose name is given to someone nobody asks to dance"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Flora looks like a girl, but flora is plant life. A wallflower is both a garden plant and someone left sitting out at a dance.",
+     "definitionFit": "It is a garden plant, and also the name for someone left without a dance partner."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Flora"
+    }
+   }
   },
   {
    "number": 24,
@@ -416,7 +1093,34 @@
     "text": "Not the worse for wear, but for want of it",
     "enumeration": "5"
    },
-   "solution": "RUSTY"
+   "solution": "RUSTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the worse for wear, but for want of it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the worse for wear, but for want of it",
+       "at": 0,
+       "note": "use does no harm here; lack of use does, as with neglected metal or a neglected skill"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'The worse for wear' means shabby from too much use. This is the opposite: tools and skills that get too little use go rusty.",
+     "definitionFit": "Metal or a skill left unused deteriorates and becomes like this."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wear"
+    }
+   }
   },
   {
    "number": 25,
@@ -429,6 +1133,49 @@
    "clue": {
     "text": "Was unfinished if final",
     "enumeration": "4"
+   },
+   "solution": "WAIF",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "unfinished",
+         "at": 4,
+         "note": "something unfinished stops before its end, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Was",
+         "at": 0,
+         "note": "taken as written before it is cut"
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      },
+      {
+       "words": "if final",
+       "at": 15,
+       "gives": "IF",
+       "note": "the word 'if' as written, placed at the end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something was left incomplete, supposing it was the last.",
+     "walkthrough": "'Unfinished' cuts WAS to WA, and 'final' puts IF at the end. Nothing in the clue mentions the homeless child."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "final"
+    }
    }
   },
   {
@@ -443,7 +1190,48 @@
     "text": "He's in advance and also in arrear",
     "enumeration": "7"
    },
-   "solution": "PRELATE"
+   "solution": "PRELATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and also",
+       "at": 16,
+       "note": "and also adds one thing to another, so the two parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in advance",
+       "at": 5,
+       "gives": "PRE",
+       "note": "the prefix for before, or ahead of time"
+      },
+      {
+       "words": "in arrear",
+       "at": 25,
+       "gives": "LATE",
+       "note": "someone behind with what is due is overdue, or late"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man has somehow paid his bills both too early and too late.",
+     "walkthrough": "PRE and LATE contradict each other, which makes the paradox. The definition is only 'He': the clue says nothing about his being a churchman.",
+     "definitionFit": "A bare pronoun for a person, here a bishop or other high churchman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "advance"
+    }
+   }
   },
   {
    "number": 27,
@@ -457,7 +1245,32 @@
     "text": "Lord George Gordon was",
     "enumeration": "7"
    },
-   "solution": "RIOTOUS"
+   "solution": "RIOTOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lord George Gordon was",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lord George Gordon was",
+       "at": 0,
+       "note": "he led the anti-Catholic mob disturbances in London in 1780"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Lord George Gordon gave his name to the Gordon Riots, the violent anti-Catholic disorder in London in 1780.",
+     "definitionFit": "He stirred up the violent London mobs of 1780 that bear his name."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -471,7 +1284,34 @@
     "text": "Not a system of tied houses, obviously",
     "enumeration": "11"
    },
-   "solution": "FREEMASONRY"
+   "solution": "FREEMASONRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a system of tied houses, obviously",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a system of tied houses, obviously",
+       "at": 0,
+       "note": "a tied house is a pub bound to one brewery; its opposite is a free house, and houses are built of stonework"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A British pub bound to one brewery is a tied house; an independent one is a free house. The brotherhood's name pretends to be brickwork that is FREE, so not tied.",
+     "definitionFit": "Its first syllable contradicts 'tied', and the rest is building work; the real thing is a secret brotherhood organised in lodges."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tied"
+    }
+   }
   }
  ]
 }
