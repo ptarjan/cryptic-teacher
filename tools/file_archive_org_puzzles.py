@@ -41889,6 +41889,8 @@ def fuller_reading(was, now, others, printed=()):
             return False
         if j0 == 0 and j1 < len(b) and capped[j1][:1].isupper() and capped[j1] != "I" and op == "insert" and len(region[0]) <= 3:
             return False  # STRAY_BEFORE_CAPITAL: words put ahead of a capitalised first word ("IS What organised") are the column's, not the clue's
+        if op == "insert" and j1 < len(b) and len(region[-1]) > 1 and b[j1] != region[-1] and b[j1].startswith(region[-1]):
+            return False  # STUB_BESIDE_WORD: the line-end half of a word laid in beside the word whole ("wan wandering", "In- inflame") is a stray
         if op == "insert" and j0 > 0 and any(len(w) > 1 and w[:1].isupper() for w in capped[j0:j1]):
             return False  # a capitalised word laid in mid-clue is the neighbouring column's line start ("kind Peel of rubber"), as ft_cut_restored holds
         if op == "replace":
