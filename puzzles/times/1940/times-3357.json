@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-05",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 50 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "CORSICAN",
    "1-down": "CHARLOCK",
@@ -46,8 +46,33 @@
    "28-across": "PROTESTATIONS",
    "29-across": "ENSIGN",
    "30-across": "ADHESION"
+  },
+  "looked": {
+   "5-down": {
+    "answer": "LIFE",
+    "sure": 98,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "TAHITI",
+    "sure": 97,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "APOUNDOFFLESH",
+    "sure": 99,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "BRASS",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +86,45 @@
     "text": "Does he briefly say \"Of course I am able to \"?",
     "enumeration": "8"
    },
-   "solution": "CORSICAN"
+   "solution": "CORSICAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does he",
+      "at": 0,
+      "note": "the pronoun stands for a man from a particular place"
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CORSICAN",
+     "indicators": [
+      {
+       "text": "briefly say",
+       "at": 8,
+       "note": "to say something briefly is to speak it in a clipped way, so it is taken as it sounds"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Of course I am able to",
+       "at": 21,
+       "gives": "COURSEICAN",
+       "note": "of course is clipped to 'course', and I am able to is 'I can'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked whether they give a short, confident yes.",
+     "walkthrough": "'Briefly say' clips the reply to 'Course I can', which spoken aloud gives the islander's name. The definition is only the pronoun.",
+     "definitionFit": "The pronoun points to a man of Napoleon's native island, whose nationality the reply sounds like."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "briefly"
+    }
+   }
   },
   {
    "number": 1,
@@ -75,7 +138,41 @@
     "text": "Clean the fastening, it's a' weed",
     "enumeration": "8"
    },
-   "solution": "CHARLOCK"
+   "solution": "CHARLOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a' weed",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Clean",
+       "at": 0,
+       "gives": "CHAR",
+       "note": "to char is to do house-cleaning for pay, as a British charwoman does"
+      },
+      {
+       "words": "the fastening",
+       "at": 6,
+       "gives": "LOCK",
+       "note": "a lock fastens a door"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to scrub a catch because a weed is growing on it.",
+     "walkthrough": "'Char' is British for doing household cleaning as a job.",
+     "definitionFit": "Charlock is wild mustard, a yellow-flowered pest of cornfields."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Clean"
+    }
+   }
   },
   {
    "number": 2,
@@ -89,7 +186,35 @@
     "text": "I do like the start 'of it",
     "enumeration": "4"
    },
-   "solution": "IDOL"
+   "solution": "IDOL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "the start 'of it",
+       "at": 10,
+       "note": "the start of something is its opening part, so only the opening letters are kept"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I do like",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody enjoys how a thing begins.",
+     "walkthrough": "'The start of it' tells you to keep the opening letters of the words 'I do like'. Nothing in the clue defines the result."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "start"
+    }
+   }
   },
   {
    "number": 3,
@@ -103,7 +228,32 @@
     "text": "Others abide our question. Thou art free\"",
     "enumeration": "6"
    },
-   "solution": "ARNOLD"
+   "solution": "ARNOLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Others abide our question. Thou art free\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Others abide our question. Thou art free\"",
+       "at": 0,
+       "note": "the opening of a Victorian poet's sonnet addressed to Shakespeare; the poet is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line opens the sonnet 'Shakespeare', so Shakespeare is the one addressed; the clue wants the writer, Matthew Arnold.",
+     "definitionFit": "Matthew Arnold wrote this line, the opening of the sonnet 'Shakespeare'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -117,7 +267,32 @@
     "text": "Where Caesar's will was found",
     "enumeration": "6"
    },
-   "solution": "CLOSET"
+   "solution": "CLOSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where Caesar's will was found",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where Caesar's will was found",
+       "at": 0,
+       "note": "in Shakespeare's play Mark Antony says in which private room the parchment turned up"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In Julius Caesar, Antony says of the parchment, 'I found it in his closet, 'tis his will'. The clue is a test of that line.",
+     "definitionFit": "A closet was a private room or study, and Antony names it as where the parchment lay."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -130,6 +305,34 @@
    "clue": {
     "text": "A fatal complaint, and an eminently contagious one; said O. W. Holmes",
     "enumeration": "4"
+   },
+   "solution": "LIFE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A fatal complaint, and an eminently contagious one; said O. W. Holmes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A fatal complaint, and an eminently contagious one; said O. W. Holmes",
+       "at": 0,
+       "note": "the American doctor and essayist's quip about something everyone has, nobody survives, and people pass on"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Complaint' suggests a disease, but Oliver Wendell Holmes, a physician and wit, was describing existence itself.",
+     "definitionFit": "Holmes quipped that existence always ends in death and is passed from person to person."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "complaint"
+    }
    }
   },
   {
@@ -144,7 +347,30 @@
     "text": "Miles's. hat's. wet (anag.)",
     "enumeration": "13"
    },
-   "solution": "STEAMWHISTLES"
+   "solution": "STEAMWHISTLES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 21,
+       "note": "the label is short for anagram, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Miles's. hat's. wet",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -157,6 +383,34 @@
    "clue": {
     "text": "Geographically it has a' society connexion",
     "enumeration": "6"
+   },
+   "solution": "TAHITI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Geographically it has a' society connexion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Geographically it has a' society connexion",
+       "at": 0,
+       "note": "Society is the name of a Pacific island group, and one of its members is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Society connexion' suggests smart social circles; 'Geographically' points instead to the Society Islands in the Pacific.",
+     "definitionFit": "It is the largest of the Society Islands in French Polynesia."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "society"
+    }
    }
   },
   {
@@ -171,7 +425,35 @@
     "text": "No doubt it's twenty: cwt.",
     "enumeration": "7"
    },
-   "solution": "TONSURE"
+   "solution": "TONSURE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "it's twenty: cwt.",
+       "at": 9,
+       "gives": "TON",
+       "note": "cwt is a hundredweight, and twenty of them make a ton"
+      },
+      {
+       "words": "No doubt",
+       "at": 0,
+       "gives": "SURE",
+       "note": "having no doubt means being sure"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is certain how heavy a load is.",
+     "walkthrough": "A cwt, or hundredweight, is an old British unit of 112 pounds. The weight comes first, and nothing in the clue defines the result."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "doubt"
+    }
+   }
   },
   {
    "number": 9,
@@ -198,6 +480,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "APOUNDOFFLESH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shylock's ration",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shylock's ration",
+       "at": 0,
+       "note": "what the moneylender in The Merchant of Venice is allowed under the bond, put as if it were a wartime food allowance"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The puzzle dates from 1940, when meat was rationed in Britain; Shylock's bond entitles the moneylender to a measured cut of Antonio.",
+     "definitionFit": "The bond in The Merchant of Venice fixes this weight of meat as the forfeit owed by Antonio."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ration"
+    }
    }
   },
   {
@@ -212,7 +522,11 @@
     "text": "Donkey always with 'allowances of food'?",
     "enumeration": "13"
    },
-   "solution": "ASSEVERATIONS"
+   "solution": "ASSEVERATIONS",
+   "annotationWithheld": {
+    "why": "Donkey always with allowances of food: ASS + EVER + RATIONS gives ASSEVERRATIONS, one R more than ASSEVERATIONS, and no clue word signals dropping or sharing the R.",
+    "clue": "Donkey always with 'allowances of food'?"
+   }
   },
   {
    "number": 10,
@@ -226,7 +540,32 @@
     "text": "\"We have - -him ; he is gone: We know him now : all narrow jealousies are silent \" (Tennyson)",
     "enumeration": "4"
    },
-   "solution": "LOST"
+   "solution": "LOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"We have - -him ; he is gone: We know him now : all narrow jealousies are silent \" (Tennyson)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"We have - -him ; he is gone: We know him now : all narrow jealousies are silent \" (Tennyson)",
+       "at": 0,
+       "note": "a quotation with one word missing, from Tennyson's tribute to the dead Prince Albert"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line is from the Dedication of Idylls of the King, mourning Prince Albert; 'he is gone' tells you the missing word is one of bereavement.",
+     "definitionFit": "Tennyson wrote 'We have lost him', the usual phrase of mourners for someone who has died."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -240,7 +579,33 @@
     "text": "This note isn't necessarily a bright note",
     "enumeration": "5"
    },
-   "solution": "CLASH"
+   "solution": "CLASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This note isn't necessarily a bright note",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This note isn't necessarily a bright note",
+       "at": 0,
+       "note": "a note can be a jarring sound or a touch of colour, and colours can jar without being vivid"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Note' covers both sound and colour: a discordant noise, or two shades that do not go together, dull or vivid.",
+     "definitionFit": "A clash is a harsh discordant sound, or a discord of colours, which need not be vivid ones."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bright"
+    }
+   }
   },
   {
    "number": 12,
@@ -254,7 +619,42 @@
     "text": "It follows order",
     "enumeration": "4"
    },
-   "solution": "OMIT"
+   "solution": "OMIT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follows",
+       "at": 3,
+       "note": "something that follows comes after, so this fixes which piece is placed last"
+      }
+     ],
+     "parts": [
+      {
+       "words": "order",
+       "at": 11,
+       "gives": "OM",
+       "note": "OM is the Order of Merit, a British honour"
+      },
+      {
+       "words": "It",
+       "at": 0,
+       "gives": "IT",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something happens because a command was given.",
+     "walkthrough": "'Order' is a British honour, the Order of Merit, rather than a command. Nothing in the clue defines the result."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 13,
@@ -268,7 +668,32 @@
     "text": "Anstey's bottle",
     "enumeration": "5"
    },
-   "solution": "BRASS"
+   "solution": "BRASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anstey's bottle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Anstey's bottle",
+       "at": 0,
+       "note": "F. Anstey's comic novel of 1900 has a genie's bottle in its title, and the metal it is made of is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "F. Anstey wrote The Brass Bottle, a comic novel in which an architect releases a genie.",
+     "definitionFit": "The Brass Bottle is F. Anstey's comic novel about a genie, so this metal is what the vessel is made of."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -282,7 +707,35 @@
     "text": "Kean's degraded",
     "enumeration": "5"
    },
-   "solution": "SNEAK"
+   "solution": "SNEAK",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "degraded",
+       "at": 7,
+       "note": "something degraded is broken down or spoilt, so the letters lose their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Kean's",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The great actor Edmund Kean has been brought low.",
+     "walkthrough": "'Degraded' breaks up the letters of KEANS. Edmund Kean was a famous English tragic actor; nothing in the clue defines the result."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "degraded"
+    }
+   }
   },
   {
    "number": 15,
@@ -296,7 +749,36 @@
     "text": "Found on the cricket field, but few have bowled so many",
     "enumeration": "6"
    },
-   "solution": "COVERS"
+   "solution": "COVERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Found on the cricket field",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "C OVERS",
+     "parts": [
+      {
+       "words": "but few have bowled so many",
+       "at": 28,
+       "note": "a cricket bowler delivers sets of six balls, and a Roman hundred of those is more than almost anyone manages"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something seen at a cricket match is rarely delivered in such quantity by a bowler.",
+     "walkthrough": "In cricket a bowler delivers overs, sets of six balls; C is the Roman hundred, so few have bowled C OVERS.",
+     "definitionFit": "The covers are fielding positions on the off side in cricket."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "many"
+    }
+   }
   },
   {
    "number": 16,
@@ -310,7 +792,33 @@
     "text": "It suggests a similarity between a tree and a chain-store",
     "enumeration": "7"
    },
-   "solution": "BRANCHY"
+   "solution": "BRANCHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It suggests a similarity between a tree and a chain-store",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It suggests a similarity between a tree and a chain-store",
+       "at": 0,
+       "note": "an adjective for something with many offshoots, which a tree grows and a retail chain opens"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A tree has boughs and a chain-store has local shops, and one word names both; the adjective made from it suits either.",
+     "definitionFit": "Both have many branches: limbs on the tree, local shops for the retailer."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 17,
@@ -324,7 +832,33 @@
     "text": "Jerome wrote 'it",
     "enumeration": "7"
    },
-   "solution": "VULGATE"
+   "solution": "VULGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jerome wrote 'it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Jerome wrote 'it",
+       "at": 0,
+       "note": "the writer is the saint who put the Bible into Latin, not the humorist"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Jerome K. Jerome, author of Three Men in a Boat, is the first thought; it is St Jerome, who translated the Bible.",
+     "definitionFit": "St Jerome made this Latin translation of the Bible around the year 400."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Jerome"
+    }
+   }
   },
   {
    "number": 18,
@@ -338,7 +872,34 @@
     "text": "He will give you shelter:",
     "enumeration": "8"
    },
-   "solution": "ANDERSON"
+   "solution": "ANDERSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He will give you shelter:",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He will give you shelter:",
+       "at": 0,
+       "note": "the minister whose name was given to the small air-raid refuge in British gardens"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In 1940 British families had Anderson shelters, corrugated-steel air-raid refuges in the garden, named after Sir John Anderson.",
+     "definitionFit": "Sir John Anderson was the minister whose name was given to the wartime garden air-raid refuge."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shelter"
+    }
+   }
   },
   {
    "number": 19,
@@ -352,7 +913,42 @@
     "text": "Sums are reversed in his case",
     "enumeration": "7"
    },
-   "solution": "ERASMUS"
+   "solution": "ERASMUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in his case",
+      "at": 18,
+      "note": "the pronoun stands for a person, here a famous scholar"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "reversed",
+       "at": 9,
+       "note": "reversed means turned round, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sums are",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's arithmetic comes out the wrong way round.",
+     "walkthrough": "'Reversed' turns the two words SUMS ARE round as one run. The definition is only a pronoun, for the man named.",
+     "definitionFit": "The pronoun points to a man, the Dutch Renaissance scholar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sums"
+    }
+   }
   },
   {
    "number": 20,
@@ -366,7 +962,36 @@
     "text": "The lawyer — politician did not spring from an automobile",
     "enumeration": "6"
    },
-   "solution": "CARSON"
+   "solution": "CARSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The lawyer — politician",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "CAR SON",
+     "parts": [
+      {
+       "words": "did not spring from an automobile",
+       "at": 24,
+       "note": "to spring from something is to be its child, and despite the denial the name looks like a motor's boy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A public figure declined to leap out of a vehicle.",
+     "walkthrough": "The name reads as CAR SON, offspring of an automobile, which the clue points out is not his real parentage.",
+     "definitionFit": "Edward Carson was the barrister who cross-examined Oscar Wilde and later led the Ulster Unionists."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spring"
+    }
+   }
   },
   {
    "number": 21,
@@ -379,6 +1004,35 @@
    "clue": {
     "text": "Not much as a rule, but more than enough",
     "enumeration": "6"
+   },
+   "solution": "SAMPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not much as a rule",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "S AMPLE",
+     "parts": [
+      {
+       "words": "but more than enough",
+       "at": 20,
+       "note": "ample is enough, and with one extra letter in front it is more than that"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something usually scanty turns out to be plenty.",
+     "walkthrough": "'More than enough' is taken literally: AMPLE with an extra letter, S, added on the front.",
+     "definitionFit": "A trial portion, such as a shop gives away, is usually a small amount."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "more"
+    }
    }
   },
   {
@@ -393,7 +1047,34 @@
     "text": "Standing 'state",
     "enumeration": "6"
    },
-   "solution": "UNITED"
+   "solution": "UNITED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Standing 'state",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Standing 'state",
+       "at": 0,
+       "note": "the condition in which, according to the proverb, we stand rather than fall"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The motto says 'United we stand, divided we fall', so this is the state of those standing.",
+     "definitionFit": "The proverb says people stand when they are together and fall when divided."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "state"
+    }
+   }
   },
   {
    "number": 23,
@@ -406,6 +1087,35 @@
    "clue": {
     "text": "It's a comeback",
     "enumeration": "4"
+   },
+   "solution": "ASTI",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "comeback",
+       "at": 7,
+       "note": "a comeback is a return, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It's a",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone announces a return to success.",
+     "walkthrough": "'Comeback' turns ITSA round to give the Italian wine town. Nothing in the clue defines it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "comeback"
+    }
    }
   },
   {
@@ -420,7 +1130,42 @@
     "text": "Father leaves' the pageant",
     "enumeration": "5"
    },
-   "solution": "AGENT"
+   "solution": "AGENT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "leaves",
+       "at": 7,
+       "note": "to leave is to go away, so some letters depart"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the pageant",
+       "at": 15,
+       "gives": "PAGEANT",
+       "note": "the show's own name, taken as written without its article"
+      },
+      {
+       "words": "Father",
+       "at": 0,
+       "gives": "PA",
+       "note": "a father is familiarly called Pa"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dad walks out of a costumed parade.",
+     "walkthrough": "'Leaves' removes P and A from PAGEANT, but the A that goes is the second one. Nothing in the clue defines the result."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Father"
+    }
+   }
   },
   {
    "number": 25,
@@ -434,7 +1179,34 @@
     "text": "Obviously not the gin for \" a quick one'\"",
     "enumeration": "4"
    },
-   "solution": "SLOE"
+   "solution": "SLOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Obviously not the gin for \" a quick one'\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Obviously not the gin for \" a quick one'\"",
+       "at": 0,
+       "note": "a quick one is a hasty drink, and this fruity gin's name sounds like the opposite of quick"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'A quick one' is British slang for a hurried drink. Sloe, the fruit that flavours a gin, sounds like 'slow'.",
+     "definitionFit": "Sloe gin is flavoured with blackthorn fruit, and its name sounds like 'slow', so wrong for haste."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "quick"
+    }
+   }
   },
   {
    "number": 26,
@@ -448,7 +1220,34 @@
     "text": "The tail of more than two cities",
     "enumeration": "4"
    },
-   "solution": "BERG"
+   "solution": "BERG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The tail of more than two cities",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The tail of more than two cities",
+       "at": 0,
+       "note": "the ending shared by the names of many European cities, punning on a Dickens title"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A pun on A Tale of Two Cities: the 'tail' is the ending of names such as Heidelberg, Nuremberg and Bamberg.",
+     "definitionFit": "Many place names end this way, for example Heidelberg and Nuremberg."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tail"
+    }
+   }
   },
   {
    "number": 27,
@@ -462,7 +1261,32 @@
     "text": "\" I will roar you as gently as any sucking-\" (Shakespeare)",
     "enumeration": "4"
    },
-   "solution": "DOVE"
+   "solution": "DOVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" I will roar you as gently as any sucking-\" (Shakespeare)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\" I will roar you as gently as any sucking-\" (Shakespeare)",
+       "at": 0,
+       "note": "a quotation with its last word missing, spoken by Bottom in A Midsummer Night's Dream"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Bottom, wanting to play the lion too, muddles a sucking lamb with a bird that does no sucking.",
+     "definitionFit": "Bottom promises to roar as gently as any 'sucking dove' in A Midsummer Night's Dream."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -476,7 +1300,30 @@
     "text": "A sitter's on' top (anag.)",
     "enumeration": "13"
    },
-   "solution": "PROTESTATIONS"
+   "solution": "PROTESTATIONS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 20,
+       "note": "the label is short for anagram, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A sitter's on' top",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -490,7 +1337,29 @@
     "text": "It suggests the' Napoleonic cypher",
     "enumeration": "6"
    },
-   "solution": "ENSIGN"
+   "solution": "ENSIGN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "EN SIGN",
+     "parts": [
+      {
+       "words": "It suggests the' Napoleonic cypher",
+       "at": 0,
+       "note": "a cypher is a monogram, and the emperor's is one letter, here spelt out by name and followed by a word for a symbol"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clue turns up to a secret code used by the French emperor.",
+     "walkthrough": "A cypher here is a monogram: Napoleon's was the letter N, so EN SIGN. Nothing in the clue defines the result."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cypher"
+    }
+   }
   },
   {
    "number": 30,
@@ -504,7 +1373,32 @@
     "text": "Achieved by glue",
     "enumeration": "8"
    },
-   "solution": "ADHESION"
+   "solution": "ADHESION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Achieved by glue",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Achieved by glue",
+       "at": 0,
+       "note": "what a paste brings about when two surfaces are joined"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain description with no wordplay: name the result of sticking things together.",
+     "definitionFit": "Sticking is the effect of any paste, and adhesion is the formal noun for it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
