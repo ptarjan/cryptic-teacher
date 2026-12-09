@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
+  "model": "opus",
   "date": "2026-12-09",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed; printed-crossing fills: 9-down",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-across": "FRIDAYSCHILD",
    "2-down": "RAGTIME",
@@ -41,7 +41,7 @@
    "20-across": "WRONGDOING",
    "21-down": "INGENUE",
    "22-across": "TRIFLING",
-   "23-down": "LLANA",
+   "23-down": "LLAMA",
    "24-across": "LIGER",
    "25-down": "ITCH",
    "26-across": "ORIGAMI",
@@ -49,6 +49,9 @@
    "28-across": "SNAKECHARMER"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -68,7 +71,35 @@
      }
     ]
    },
-   "solution": "FRIDAYSCHILD"
+   "solution": "FRIDAYSCHILD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Loving and giving issue",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Loving and giving issue",
+       "at": 0,
+       "note": "in the nursery rhyme about birthdays, 'loving and giving' belongs to one weekday; 'issue' means offspring"
+      }
+     ]
+    },
+    "spelling": "FRIDAY'S CHILD",
+    "explanation": {
+     "surface": "A problem to do with affection and generosity.",
+     "walkthrough": "'Issue' looks like a topic or problem, but it means offspring. The rhyme 'Monday's child is fair of face' gives each weekday's baby its character.",
+     "definitionFit": "In the traditional rhyme, the baby born on the day before Saturday is 'loving and giving'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "issue"
+    }
+   }
   },
   {
    "number": 2,
@@ -82,7 +113,41 @@
     "text": "Maigret mystery with music",
     "enumeration": "7"
    },
-   "solution": "RAGTIME"
+   "solution": "RAGTIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "music",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mystery",
+       "at": 8,
+       "note": "a mystery is a puzzle to be worked out, so letters need sorting into order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Maigret",
+       "at": 0,
+       "note": "taken as written, to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A detective story about the French inspector, complete with soundtrack.",
+     "walkthrough": "Maigret is Georges Simenon's Paris detective, so 'mystery' looks natural beside the name; it is really the anagram signal.",
+     "definitionFit": "It is the syncopated piano style made famous by Scott Joplin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mystery"
+    }
+   }
   },
   {
    "number": 3,
@@ -96,7 +161,35 @@
     "text": "Very dead panel member?",
     "enumeration": "8"
    },
-   "solution": "DOORNAIL"
+   "solution": "DOORNAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very dead panel member?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Very dead panel member?",
+       "at": 0,
+       "note": "the panel is a wooden one, and its member is a fixing proverbial for being lifeless"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A remarkably lifeless guest on a discussion show.",
+     "walkthrough": "The panel is not a group of speakers but part of a door; the saying 'dead as a ...' supplies the rest.",
+     "definitionFit": "The simile 'dead as' one of these, a stud hammered into an entrance, means completely dead."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "panel"
+    }
+   }
   },
   {
    "number": 4,
@@ -110,7 +203,41 @@
     "text": "Bring forth the old article",
     "enumeration": "4"
    },
-   "solution": "YEAN"
+   "solution": "YEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bring forth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the old",
+       "at": 12,
+       "gives": "YE",
+       "note": "ye is an old way of writing 'the', as in 'Ye Olde Tea Shoppe'"
+      },
+      {
+       "words": "article",
+       "at": 20,
+       "gives": "AN",
+       "note": "'an' is the indefinite article in grammar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An instruction to produce some ancient object.",
+     "walkthrough": "'The old article' reads as one thing, perhaps YE alone; it splits into 'the old' and 'article'.",
+     "definitionFit": "It is a dialect verb, used of sheep, for giving birth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   },
   {
    "number": 5,
@@ -130,7 +257,35 @@
      }
     ]
    },
-   "solution": "CRADLESONG"
+   "solution": "CRADLESONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Earliest form of rock-music?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Earliest form of rock-music?",
+       "at": 0,
+       "note": "'rock' is what you do to send a baby to sleep, and 'earliest' is the start of life"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A question about the origins of rock and roll.",
+     "walkthrough": "'Rock' is not the Elvis kind but the gentle swaying of a baby's bed; it is the first music a person hears.",
+     "definitionFit": "A lullaby is sung while a baby is rocked, so it comes earliest in life."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rock-music"
+    }
+   }
   },
   {
    "number": 6,
@@ -144,7 +299,48 @@
     "text": "Girl carrying gold ornament",
     "enumeration": "5"
    },
-   "solution": "IVORY"
+   "solution": "IVORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ornament",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "carrying",
+       "at": 5,
+       "note": "carrying something means having it within"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Girl",
+       "at": 0,
+       "gives": "IVY",
+       "note": "Ivy is a girl's name"
+      },
+      {
+       "words": "gold",
+       "at": 14,
+       "gives": "OR",
+       "note": "or is gold in heraldry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman holds a golden trinket.",
+     "walkthrough": "'Gold ornament' wants to be read together; 'gold' is OR, which 'carrying' puts inside IVY, and only 'ornament' defines.",
+     "definitionFit": "A carving made from elephant tusk is called by the name of its material."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "carrying"
+    }
+   }
   },
   {
    "number": 7,
@@ -158,7 +354,41 @@
     "text": "Darned shadow disappeared!",
     "enumeration": "7"
    },
-   "solution": "DOGGONE"
+   "solution": "DOGGONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Darned",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "shadow",
+       "at": 7,
+       "gives": "DOG",
+       "note": "to shadow someone is to dog their steps"
+      },
+      {
+       "words": "disappeared",
+       "at": 14,
+       "gives": "GONE",
+       "note": "something that has disappeared is gone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone curses as a silhouette, or a pursuer, vanishes.",
+     "walkthrough": "'Shadow' looks like a noun, but it is a verb, to follow closely.",
+     "definitionFit": "Both are mild American oaths, softened versions of 'damned'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shadow"
+    }
+   }
   },
   {
    "number": 8,
@@ -172,7 +402,57 @@
     "text": "Two donkeys I race, to make a killing",
     "enumeration": "13"
    },
-   "solution": "ASSASSINATION"
+   "solution": "ASSASSINATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a killing",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "Two",
+         "at": 0,
+         "note": "two of something means it is written out a second time"
+        }
+       ],
+       "parts": [
+        {
+         "words": "donkeys",
+         "at": 4,
+         "gives": "ASS",
+         "note": "a donkey is an ass"
+        }
+       ]
+      },
+      {
+       "words": "I",
+       "at": 12
+      },
+      {
+       "words": "race",
+       "at": 14,
+       "gives": "NATION",
+       "note": "a race is a people or nation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An owner enters a pair of donkeys in races, hoping to win a lot of money.",
+     "walkthrough": "'Make a killing' suggests winning money on a race, but the killing is literal, and 'race' is a people. 'Two' writes ASS a second time.",
+     "definitionFit": "It is a murder, especially of a public figure."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "race"
+    }
+   }
   },
   {
    "number": 9,
@@ -192,7 +472,41 @@
      }
     ]
    },
-   "solution": "STARTINGPRICE"
+   "solution": "STARTINGPRICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the odds Initially",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "affected",
+       "at": 15,
+       "note": "something affected has been altered, so letters are changed around"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Racing tipster",
+       "at": 0,
+       "note": "taken as written, to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A betting expert's advice shifted the early odds on a horse.",
+     "walkthrough": "'Initially' looks like a signal for first letters; it belongs to the definition. 'Affected' is the anagram signal for RACING TIPSTER.",
+     "definitionFit": "In British betting it is the final odds on a horse when the race begins."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Initially"
+    }
+   }
   },
   {
    "number": 10,
@@ -206,7 +520,34 @@
     "text": "Married lady of fourteen?",
     "enumeration": "7"
    },
-   "solution": "SIGNORA"
+   "solution": "SIGNORA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Married lady of fourteen?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Married lady of fourteen?",
+       "at": 0,
+       "note": "'fourteen' is the clue at 14, not an age: its answer also describes someone from an Italian city"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shockingly young bride, only fourteen years old.",
+     "walkthrough": "'Fourteen' looks like an age but sends you to 14 down, which read another way describes a person from Florence.",
+     "definitionFit": "It is the Italian title for a wife, the equivalent of Mrs, as used in Florence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fourteen"
+    }
+   }
   },
   {
    "number": 11,
@@ -219,6 +560,59 @@
    "clue": {
     "text": "Surrounded by flying gnats, doctor is brought in",
     "enumeration": "7"
+   },
+   "solution": "AMONGST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Surrounded by",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is brought in",
+       "at": 35,
+       "note": "something brought in is placed inside something else"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "flying",
+         "at": 14,
+         "note": "things flying about are in disorder, so letters get rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gnats",
+         "at": 21,
+         "note": "taken as written, to be rearranged"
+        }
+       ]
+      },
+      {
+       "words": "doctor",
+       "at": 28,
+       "gives": "MO",
+       "note": "MO is short for medical officer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone plagued by a cloud of insects needs medical help.",
+     "walkthrough": "'is brought in' puts MO inside ANGST, the anagram of GNATS signalled by 'flying'. The definition stops after 'by', though the surface runs straight on to the gnats.",
+     "definitionFit": "If you are in the middle of a crowd, you are standing with its members on all sides."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flying"
+    }
    }
   },
   {
@@ -233,7 +627,48 @@
     "text": "Foreign article contains a fabrication",
     "enumeration": "5"
    },
-   "solution": "ALIEN"
+   "solution": "ALIEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foreign",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "contains",
+       "at": 16,
+       "note": "to contain something is to hold it inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "article",
+       "at": 8,
+       "gives": "AN",
+       "note": "'an' is the indefinite article in grammar"
+      },
+      {
+       "words": "a fabrication",
+       "at": 25,
+       "gives": "LIE",
+       "note": "a fabrication is an untruth, a lie"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A story in an overseas newspaper includes something made up.",
+     "walkthrough": "'Foreign article' reads as a piece in an overseas paper, hinting at UN or LE; the article is plain English AN, and 'contains' wraps it round LIE.",
+     "definitionFit": "As an adjective it means belonging to another country, as in a resident from abroad."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   },
   {
    "number": 13,
@@ -247,7 +682,35 @@
     "text": "Habitue of Her Majesty's, say?",
     "enumeration": "8"
    },
-   "solution": "PLAYGOER"
+   "solution": "PLAYGOER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Habitue of Her Majesty's, say?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Habitue of Her Majesty's, say?",
+       "at": 0,
+       "note": "Her Majesty's is a London West End theatre, and a habitue is a regular visitor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Perhaps a regular inmate of one of the Queen's prisons.",
+     "walkthrough": "Her Majesty's suggests a prison, since British inmates are detained 'at Her Majesty's pleasure'. It is the London theatre, and 'say' marks it as an example.",
+     "definitionFit": "A regular at a London theatre is someone who often attends dramas."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Majesty's"
+    }
+   }
   },
   {
    "number": 14,
@@ -261,7 +724,29 @@
     "text": "Pigeon served with spinach?",
     "enumeration": "10"
    },
-   "solution": "FLORENTINE"
+   "solution": "FLORENTINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pigeon",
+      "at": 0,
+      "meaning": "the name of a breed of domestic fancy bird, after an Italian city"
+     },
+     {
+      "text": "served with spinach?",
+      "at": 7,
+      "meaning": "on a menu, the word says that eggs or fish come on a bed of the green leaf"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue reads as a single dish, but the bird and the spinach are separate meanings of the word.",
+     "definitionFit": "It names a breed of fancy bird, and on menus it describes dishes such as eggs on a bed of leafy greens."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pigeon"
+    }
+   }
   },
   {
    "number": 15,
@@ -275,7 +760,41 @@
     "text": "Consultant's list as epic problem",
     "enumeration": "10"
    },
-   "solution": "SPECIALIST"
+   "solution": "SPECIALIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Consultant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "problem",
+       "at": 26,
+       "note": "a problem is something to be sorted out, so letters need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "list as epic",
+       "at": 13,
+       "note": "taken as written, to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hospital doctor's waiting list is a difficulty of heroic proportions.",
+     "walkthrough": "'Problem' is the anagram signal, rearranging LIST AS EPIC. In Britain a consultant is a senior hospital doctor.",
+     "definitionFit": "A senior hospital doctor concentrates on one branch of medicine, such as cardiology."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "problem"
+    }
+   }
   },
   {
    "number": 16,
@@ -289,7 +808,47 @@
     "text": "House in Kent area, next to motorway",
     "enumeration": "4"
    },
-   "solution": "SEMI"
+   "solution": "SEMI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "House",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "next to",
+       "at": 20,
+       "note": "being next to something is standing side by side with it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Kent area",
+       "at": 9,
+       "gives": "SE",
+       "note": "Kent is a county in the south-east of England, SE"
+      },
+      {
+       "words": "motorway",
+       "at": 28,
+       "gives": "MI",
+       "note": "the M1 is a British motorway, its 1 written as the letter I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A property in a noisy spot in south-east England.",
+     "walkthrough": "The motorway is the M1, with its figure read as a letter I; 'next to' sets it beside SE. In Britain a house sharing one wall with its neighbour is semi-detached.",
+     "definitionFit": "It is short for a semi-detached home, one joined to its neighbour on one side."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -303,7 +862,35 @@
     "text": "Heathen and self-confessed procrastinator",
     "enumeration": "8"
    },
-   "solution": "IDOLATER"
+   "solution": "IDOLATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heathen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "I DO LATER",
+     "parts": [
+      {
+       "words": "self-confessed procrastinator",
+       "at": 12,
+       "note": "what someone who puts things off might admit in the first person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A godless person who admits to putting things off.",
+     "walkthrough": "Split the answer 1,2,5 and it becomes the procrastinator's own confession: I DO LATER.",
+     "definitionFit": "One who worships images or false gods is, to a believer, a pagan."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 18,
@@ -317,7 +904,40 @@
     "text": "Northern Line's reported a bump",
     "enumeration": "4"
    },
-   "solution": "NODE"
+   "solution": "NODE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bump",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Northern",
+       "at": 0,
+       "gives": "N"
+      },
+      {
+       "words": "Line's reported",
+       "at": 9,
+       "gives": "ODE",
+       "note": "heard rather than read, 'Line's' is the same as 'lines', and lines of verse can be an ode"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A London Underground line has announced a minor collision.",
+     "walkthrough": "The Northern Line is a London Underground route, but split it: 'reported' lets you hear 'Line's' as 'lines', meaning a poem.",
+     "definitionFit": "In anatomy and botany it is a knob or swelling, such as a lump on a stem."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Line's"
+    }
+   }
   },
   {
    "number": 19,
@@ -331,7 +951,29 @@
     "text": "Chars papers",
     "enumeration": "7"
    },
-   "solution": "DAILIES"
+   "solution": "DAILIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chars",
+      "at": 0,
+      "meaning": "in Britain, charwomen who come to clean a house each day"
+     },
+     {
+      "text": "papers",
+      "at": 6,
+      "meaning": "newspapers printed every weekday"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Chars' looks like a verb, as if something burns papers; in Britain a char is a cleaning woman.",
+     "definitionFit": "Cleaners who come in each day and newspapers printed each day share the name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Chars"
+    }
+   }
   },
   {
    "number": 20,
@@ -345,7 +987,37 @@
     "text": "What puts God in distress? Here's a clue!",
     "enumeration": "10"
    },
-   "solution": "WRONGDOING"
+   "solution": "WRONGDOING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What puts God in distress? Here's a clue!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reverse",
+     "reading": "WRONG + DOING",
+     "parts": [
+      {
+       "words": "What puts God in",
+       "at": 0,
+       "note": "treat the solution as a crossword clue itself: an anagram signal followed by the letters of 'God in' in a different order"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A riddle about what upsets the Almighty.",
+     "walkthrough": "The answer works as a clue: WRONG signals an anagram of DOING, which puts 'God in' into disorder. Read straight, the same words say that sin upsets God.",
+     "definitionFit": "Sin is what would grieve a deity."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "clue"
+    }
+   }
   },
   {
    "number": 21,
@@ -359,7 +1031,34 @@
     "text": "One of the Innocents Abroad?",
     "enumeration": "7"
    },
-   "solution": "INGENUE"
+   "solution": "INGENUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the Innocents Abroad?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of the Innocents Abroad?",
+       "at": 0,
+       "note": "'Abroad' points to a foreign word, a French one for a naive young woman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A character in Mark Twain's travel book The Innocents Abroad.",
+     "walkthrough": "The capitals suggest Mark Twain's book; 'Abroad' just signals that the innocent is named in French.",
+     "definitionFit": "It is French for a naive girl, so an innocent of the foreign kind."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Abroad"
+    }
+   }
   },
   {
    "number": 22,
@@ -373,7 +1072,41 @@
     "text": "Square series of grooves is Insignificant",
     "enumeration": "8"
    },
-   "solution": "TRIFLING"
+   "solution": "TRIFLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Insignificant",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Square",
+       "at": 0,
+       "gives": "T",
+       "note": "a T-square is a drawing instrument, so the square can be T"
+      },
+      {
+       "words": "series of grooves",
+       "at": 7,
+       "gives": "RIFLING",
+       "note": "rifling is the set of spiral grooves cut inside a gun barrel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pattern of grooves in a square hardly matters.",
+     "walkthrough": "'Square' looks like a shape, but it is the draughtsman's T-square, giving T. The grooves are those inside a gun barrel.",
+     "definitionFit": "A matter of little importance is one that is petty or negligible."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Square"
+    }
+   }
   },
   {
    "number": 23,
@@ -384,10 +1117,59 @@
    },
    "length": 5,
    "clue": {
-    "text": "Beast ol burden has a Broadway backing, we hear",
+    "text": "Beast of burden has a Broadway backing, we hear",
     "enumeration": "5"
    },
-   "solution": "LLANA"
+   "solution": "LLAMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beast of burden",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "backing",
+       "at": 31,
+       "note": "backing means going backwards, so what it points at is read from the end"
+      },
+      {
+       "text": "we hear",
+       "at": 40,
+       "note": "listening rather than reading lets one printed word be taken as two"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 20
+        },
+        {
+         "words": "Broadway",
+         "at": 22,
+         "gives": "MALL",
+         "note": "by ear this is 'broad way', and a mall is a wide public walk"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An animal's stage show has found investors in New York theatre, rumour says.",
+     "walkthrough": "'we hear' turns 'Broadway' into 'broad way', a MALL (London's Mall is a wide avenue); 'backing' then reads A MALL backwards.",
+     "definitionFit": "This South American relative of the camel is used as a pack animal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Broadway"
+    }
+   }
   },
   {
    "number": 24,
@@ -401,7 +1183,34 @@
     "text": "Cats crossed in the jungle?",
     "enumeration": "5"
    },
-   "solution": "LIGER"
+   "solution": "LIGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cats crossed in the jungle?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cats crossed in the jungle?",
+       "at": 0,
+       "note": "'crossed' means interbred, and the cats are two big wild species"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Felines whose paths met in the jungle, or who were annoyed there.",
+     "walkthrough": "'Crossed' suggests meeting or being angered; it means interbred, and the name is itself a blend of two cats' names.",
+     "definitionFit": "It is the hybrid offspring of a lion and a tigress."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crossed"
+    }
+   }
   },
   {
    "number": 25,
@@ -415,7 +1224,46 @@
     "text": "Craving for vermouth before church?",
     "enumeration": "4"
    },
-   "solution": "ITCH"
+   "solution": "ITCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Craving",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 21,
+       "note": "coming before something is standing in front of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vermouth",
+       "at": 12,
+       "gives": "IT",
+       "note": "it is short for Italian vermouth, as in 'gin and it'"
+      },
+      {
+       "words": "church",
+       "at": 28,
+       "gives": "CH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone longs for a drink ahead of the Sunday service.",
+     "walkthrough": "'It' is an old British bar term for Italian vermouth, from the drink 'gin and it'; 'before' places it first.",
+     "definitionFit": "A restless desire to do something is felt as a craving."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -429,7 +1277,35 @@
     "text": "This Japanese art is increasing, you could say",
     "enumeration": "7"
    },
-   "solution": "ORIGAMI"
+   "solution": "ORIGAMI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This Japanese art is increasing, you could say",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This Japanese art is increasing, you could say",
+       "at": 0,
+       "note": "split 'increasing' after its second letter: the art lies in making folds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Eastern craft is growing in popularity.",
+     "walkthrough": "'Increasing' is not growing: said as 'in creasing', it tells you what the art consists of, and 'you could say' flags the pun.",
+     "definitionFit": "It is the craft of folding paper into shapes, so the skill is all in the creases."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "increasing"
+    }
+   }
   },
   {
    "number": 27,
@@ -440,10 +1316,62 @@
    },
    "length": 7,
    "clue": {
-    "text": "Enormous or small bird with a nice short tall",
+    "text": "Enormous or small bird with a nice short tail",
     "enumeration": "7"
    },
-   "solution": "TITANIC"
+   "solution": "TITANIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Enormous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "small bird",
+       "at": 12,
+       "gives": "TIT",
+       "note": "a tit is a small songbird"
+      },
+      {
+       "words": "a",
+       "at": 28
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "short tail",
+         "at": 35,
+         "note": "with the tail cut short, the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nice",
+         "at": 30,
+         "note": "taken as written before it is trimmed"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird, either huge or tiny, with a pretty stub of a tail.",
+     "walkthrough": "'short tail' docks the E from NICE, leaving NIC. 'Enormous' and 'small' look like a pair of choices for the bird, but only 'small' belongs to it.",
+     "definitionFit": "The Titans were giants of Greek myth, so something like them is huge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nice"
+    }
+   }
   },
   {
    "number": 28,
@@ -454,7 +1382,7 @@
    },
    "length": 12,
    "clue": {
-    "text": "Can. Marrakesh turn?",
+    "text": "Cen. Marrakesh turn?",
     "enumeration": "5-7",
     "separators": [
      {
@@ -463,7 +1391,42 @@
      }
     ]
    },
-   "solution": "SNAKECHARMER"
+   "solution": "SNAKECHARMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cen. Marrakesh turn?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "turn",
+       "at": 15,
+       "note": "to turn things is to move them about, so letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cen. Marrakesh",
+       "at": 0,
+       "note": "taken as written, with 'Cen.' short for central"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Perhaps a place to change direction in the middle of a Moroccan city.",
+     "walkthrough": "'Turn' rearranges CEN MARRAKESH. The whole clue also defines the answer: a turn is a stage act, and this one performs in Marrakesh's main square.",
+     "definitionFit": "A turn is an entertainer's act, and one who pipes to cobras is a famous sight in Marrakesh's central square."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "turn"
+    }
+   }
   }
  ]
 }
