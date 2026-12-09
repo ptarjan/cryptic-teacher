@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
+  "model": "opus",
   "date": "2026-12-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 13 answers the paper printed",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 13 answers the paper printed",
   "printed": {
    "10-across": "SASHES",
    "12-across": "ANIMAL",
@@ -33,8 +33,28 @@
    "26-down": "EMEND",
    "28-across": "STREETARAB",
    "30-across": "DAYDREAMER"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "CASTAWAY",
+    "sure": 96,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "STARRYEYED",
+    "sure": 98,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "DECEMBER",
+    "sure": 88,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -47,6 +67,67 @@
    "clue": {
     "text": "A blooming dangerous marauder held back in a tight spot!",
     "enumeration": "10"
+   },
+   "solution": "CORNFLOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A blooming",
+      "at": 0,
+      "note": "'blooming' is used as a noun here: a thing that blooms"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "held",
+       "at": 30,
+       "note": "something held is kept inside, so one piece is enclosed by another"
+      },
+      {
+       "text": "in",
+       "at": 40,
+       "note": "in says one piece sits within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a tight spot",
+       "at": 43,
+       "gives": "CORNER",
+       "note": "someone in a tight spot is in a corner"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 35,
+         "note": "back means going the other way, so what it points at is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dangerous marauder",
+         "at": 11,
+         "gives": "WOLF",
+         "note": "a wolf is a savage raider of flocks"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wretched, dangerous raider is cornered and kept from escaping.",
+     "walkthrough": "'Blooming' sounds like a mild British swear word, but it means flowering. 'Held back in' is two signals: 'back' gives FLOW, and 'held ... in' encloses it.",
+     "definitionFit": "It is a blue wild plant that flowers in fields of grain, so it is a blooming thing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blooming"
+    }
    }
   },
   {
@@ -60,6 +141,34 @@
    "clue": {
     "text": "Unfortunate craftsman left to fend for himself",
     "enumeration": "8"
+   },
+   "solution": "CASTAWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unfortunate craftsman left to fend for himself",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Unfortunate craftsman left to fend for himself",
+       "at": 0,
+       "note": "the craft is a boat, so the craftsman is a sailor who has lost it and must survive alone"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Craftsman' suggests a carpenter or potter; here the craft is a ship.",
+     "definitionFit": "Someone shipwrecked, like Robinson Crusoe, was once aboard a craft and must now survive alone."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "craftsman"
+    }
    }
   },
   {
@@ -73,6 +182,58 @@
    "clue": {
     "text": "Sort of snare in which there's nothing but logic",
     "enumeration": "6"
+   },
+   "solution": "REASON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "logic",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in which there's",
+       "at": 14,
+       "note": "these words say that one piece is found inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Sort of",
+         "at": 0,
+         "note": "to sort things is to put them in a different order, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "snare",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "nothing but",
+       "at": 31,
+       "gives": "O",
+       "note": "nothing is zero, written O, and it is the only thing put there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trap that contains pure logic and nothing else.",
+     "walkthrough": "'Nothing but logic' reads as one phrase, but it splits: 'Sort of' rearranges SNARE to REASN, and 'in which there's' puts O inside.",
+     "definitionFit": "Both words name the power of thinking soundly from premises to conclusions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
    }
   },
   {
@@ -86,6 +247,46 @@
    "clue": {
     "text": "Made me get into shallow water",
     "enumeration": "6"
+   },
+   "solution": "FORMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Made",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "get into",
+       "at": 8,
+       "note": "to get into something is to go inside it, so one piece enters another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "shallow water",
+       "at": 17,
+       "gives": "FORD",
+       "note": "a ford is a shallow place where a river can be crossed"
+      },
+      {
+       "words": "me",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody forced me to go for a paddle.",
+     "walkthrough": "'Made me' reads as 'forced me', but 'Made' alone is the definition, and 'get into' is an instruction to the letters, not to a paddler.",
+     "definitionFit": "Both are past tenses for shaping or creating something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Made"
+    }
    }
   },
   {
@@ -99,6 +300,40 @@
    "clue": {
     "text": "Kind of acid taken from Derby to Leicester",
     "enumeration": "5"
+   },
+   "solution": "OLEIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind of acid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "taken from",
+       "at": 13,
+       "note": "something taken from a place was in it, so a run of letters is lifted out of the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Derby to Leicester",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chemical is being transported between two cities in the English Midlands.",
+     "walkthrough": "Derby and Leicester are English cities, but the journey is only a string of letters: 'taken from' lifts out the end of 'to' and the start of 'Leicester'.",
+     "definitionFit": "It names the fatty acid that is the chief ingredient of olive oil."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "taken"
+    }
    }
   },
   {
@@ -112,6 +347,49 @@
    "clue": {
     "text": "A flying lead with a heart or a diamond?",
     "enumeration": "8"
+   },
+   "solution": "REDSTART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A flying",
+      "at": 0,
+      "note": "'flying' is used as a noun here: a thing that flies"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 14,
+       "note": "with joins one piece to another, side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a heart or a diamond",
+       "at": 19,
+       "gives": "RED",
+       "note": "hearts and diamonds are the two suits of this colour in a pack of cards"
+      },
+      {
+       "words": "lead",
+       "at": 9,
+       "gives": "START",
+       "note": "to be given a lead in a race is to be given a start"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A card player makes a brisk opening lead in one of two suits.",
+     "walkthrough": "The clue poses as card play, where a lead is the first card of a trick. Here it is a head start, and 'with' adds the cards' colour in front.",
+     "definitionFit": "It is a small songbird with a rusty tail, so it is a flying thing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lead"
+    }
    }
   },
   {
@@ -132,7 +410,40 @@
      }
     ]
    },
-   "solution": "EMISSION"
+   "solution": "EMISSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "issue",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "agitated",
+       "at": 11,
+       "note": "something agitated is shaken up, so letters are thrown into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Is in some",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is at stake in a heated matter.",
+     "walkthrough": "'Agitated' seems to describe 'issue', but it works on the words before it. The (5,3) printed after the clue is a slip: the answer is one word.",
+     "definitionFit": "An issue can be an outflow, something sent or given out, such as gas or light."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "issue"
+    }
+   }
   },
   {
    "number": 7,
@@ -151,6 +462,52 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "UNDERAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "11 across",
+      "at": 0,
+      "note": "'11 across' stands for the answer at that light, used as an adjective"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "convulsed",
+         "at": 15,
+         "note": "to be convulsed is to be violently shaken, so letters are thrown into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nude",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "words": "anger",
+       "at": 30,
+       "gives": "RAGE",
+       "note": "rage is violent anger"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A youngster with no clothes on is shaking with fury.",
+     "walkthrough": "The definition is the answer at 11 across. 'Convulsed' rearranges NUDE to UNDE, and 'with' adds RAGE.",
+     "definitionFit": "The person at 11 across has not yet reached adulthood, so is too young in law."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nude"
+    }
    }
   },
   {
@@ -164,6 +521,35 @@
    "clue": {
     "text": "A fur claimed with some hesitation, apparently",
     "enumeration": "6"
+   },
+   "solution": "ERMINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A fur",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "ER MINE",
+     "parts": [
+      {
+       "words": "claimed with some hesitation, apparently",
+       "at": 6,
+       "note": "'er' is the sound of hesitating, and 'mine' is what someone says to claim a thing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is not quite sure whether to say a fur coat belongs to them.",
+     "walkthrough": "Imagine a nervous owner at the cloakroom: the answer splits into the two words that person would say.",
+     "definitionFit": "It is the white winter coat of the stoat, used to trim ceremonial robes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -183,6 +569,28 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "STARRYEYED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not practical",
+      "at": 0,
+      "meaning": "naively idealistic, with no grip on how things really work"
+     },
+     {
+      "text": "radiantly happy",
+      "at": 19,
+      "meaning": "beaming with joy, as someone newly in love does"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two definitions are two senses of one phrase, with 'but' setting them against each other.",
+     "definitionFit": "A naive idealist is not practical, and someone whose gaze shines with delight is radiantly happy."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -197,7 +605,40 @@
     "text": "Bands of Salvation Army girls",
     "enumeration": "6"
    },
-   "solution": "SASHES"
+   "solution": "SASHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bands",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Salvation Army",
+       "at": 9,
+       "gives": "SA"
+      },
+      {
+       "words": "girls",
+       "at": 24,
+       "gives": "SHES",
+       "note": "a she is a female, so several girls are shes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Women of the Salvation Army play in its brass bands.",
+     "walkthrough": "The Salvation Army is a Christian charity famous for its brass bands, so 'Bands' looks musical; these are bands of cloth.",
+     "definitionFit": "They are strips of cloth worn round the waist or over the shoulder."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bands"
+    }
+   }
   },
   {
    "number": 11,
@@ -210,6 +651,48 @@
    "clue": {
     "text": "Rise with hidden relief for an immature person",
     "enumeration": "10"
+   },
+   "solution": "ADOLESCENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an immature person",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "with hidden",
+       "at": 5,
+       "note": "something hidden is covered up by what surrounds it, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rise",
+       "at": 0,
+       "gives": "ASCENT",
+       "note": "an ascent is a rise or climb"
+      },
+      {
+       "words": "relief",
+       "at": 17,
+       "gives": "DOLE",
+       "note": "dole is relief money or food given to the poor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Get up, secretly glad on behalf of a childish person.",
+     "walkthrough": "'Relief' is not a feeling but help for the poor: in Britain the dole is unemployment benefit. 'With hidden' puts it inside ASCENT.",
+     "definitionFit": "A teenager is still growing up, so is not yet mature."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "relief"
+    }
    }
   },
   {
@@ -224,7 +707,49 @@
     "text": "An assortment of mail devoid of intellectual content",
     "enumeration": "6"
    },
-   "solution": "ANIMAL"
+   "solution": "ANIMAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "devoid of intellectual content",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An",
+       "at": 0
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "assortment of",
+         "at": 3,
+         "note": "an assortment is a mixture, so letters are mixed into another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mail",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The post brought a mixed pile of brainless letters.",
+     "walkthrough": "'An assortment' splits: only 'assortment of' is the signal, making IMAL. The definition is the adjective, as in someone's bodily urges.",
+     "definitionFit": "As an adjective it means purely physical, of the body's instincts and not the mind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "assortment"
+    }
+   }
   },
   {
    "number": 13,
@@ -238,7 +763,40 @@
     "text": "A French wall that runs along the Manchurian border",
     "enumeration": "4"
    },
-   "solution": "AMUR"
+   "solution": "AMUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that runs along the Manchurian border",
+      "at": 14,
+      "note": "the words describe something flowing, without naming it as a river"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "French wall",
+       "at": 2,
+       "gives": "MUR",
+       "note": "mur is the French word for wall"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The French have somehow built a great wall on the edge of China.",
+     "walkthrough": "'French' does not describe who built the wall: it asks for the French word. What runs along the border is water.",
+     "definitionFit": "It is the river that separates Manchuria, in north-east China, from Russia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "runs"
+    }
+   }
   },
   {
    "number": 13,
@@ -252,7 +810,40 @@
     "text": "She may get transformed",
     "enumeration": "3"
    },
-   "solution": "AMY"
+   "solution": "AMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "get transformed",
+       "at": 8,
+       "note": "to be transformed is to change shape, so letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "may",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman might be about to change completely.",
+     "walkthrough": "'May' looks like a plain verb, but it is the letters that 'get transformed' rearranges.",
+     "definitionFit": "It is a woman's name, and 'she' can stand for any woman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "may"
+    }
+   }
   },
   {
    "number": 14,
@@ -266,7 +857,29 @@
     "text": "Custom put to service",
     "enumeration": "3"
    },
-   "solution": "USE"
+   "solution": "USE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Custom",
+      "at": 0,
+      "meaning": "an old or legal word for habit or established practice"
+     },
+     {
+      "text": "put to service",
+      "at": 7,
+      "meaning": "to employ something, to make it work for you"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first definition is a noun and the second a verb, though the spelling is the same.",
+     "definitionFit": "As a noun it can mean habitual practice, and as a verb it means to employ."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Custom"
+    }
+   }
   },
   {
    "number": 15,
@@ -285,6 +898,42 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "YARDARM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with which pirates were once threatened",
+      "at": 18,
+      "note": "the words describe an object without naming it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the CID",
+       "at": 10,
+       "gives": "YARD",
+       "note": "London's detectives are based at Scotland Yard, known as the Yard"
+      },
+      {
+       "words": "Branch",
+       "at": 0,
+       "gives": "ARM",
+       "note": "an arm is a branch of an organisation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A police detective department used to frighten sea robbers.",
+     "walkthrough": "The CID is Britain's police detective department, whose London home is Scotland Yard. The branch belongs to the Yard, so the Yard comes first.",
+     "definitionFit": "Pirates were hanged from this end of the spar that holds a ship's sail."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Branch"
+    }
    }
   },
   {
@@ -298,6 +947,72 @@
    "clue": {
     "text": "You'll find me in a straggling marsh in Bucks",
     "enumeration": "8"
+   },
+   "solution": "AMERSHAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Bucks",
+      "at": 37,
+      "note": "the words say only where the place is: Bucks is the county of Buckinghamshire"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "You'll find",
+       "at": 0,
+       "note": "this tells you that one piece is to be found inside another"
+      },
+      {
+       "text": "in",
+       "at": 15,
+       "pick": 1,
+       "note": "in says one piece sits within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 18
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "straggling",
+           "at": 20,
+           "note": "to straggle is to wander out of line, so letters leave their proper order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "marsh",
+           "at": 31
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "me",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker lives in a sprawling bog in the English countryside.",
+     "walkthrough": "Bucks is Buckinghamshire, an English county, so the answer is a place there. 'Straggling' makes ARSHAM, and 'You'll find ... in' opens it up.",
+     "definitionFit": "It is a market town in Buckinghamshire, north-west of London."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "straggling"
+    }
    }
   },
   {
@@ -311,6 +1026,46 @@
    "clue": {
     "text": "I am brought in to prevent a line going through the centre",
     "enumeration": "8"
+   },
+   "solution": "DIAMETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a line going through the centre",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "brought in to",
+       "at": 5,
+       "note": "something brought in is taken inside, so one piece enters another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "prevent",
+       "at": 19,
+       "gives": "DETER",
+       "note": "to deter is to prevent or discourage"
+      },
+      {
+       "words": "I am",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker is hired to stop a railway being built through the middle of town.",
+     "walkthrough": "'Prevent a line' reads as one action, but the definition starts at 'a line', which is geometrical; 'brought in to' puts I AM inside DETER.",
+     "definitionFit": "In geometry it is the straight line across a circle through its middle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "line"
+    }
    }
   },
   {
@@ -325,7 +1080,40 @@
     "text": "Pleaders made as bad as before",
     "enumeration": "8"
    },
-   "solution": "RELAPSED"
+   "solution": "RELAPSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "as bad as before",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "made",
+       "at": 9,
+       "note": "made means formed, so the letters are built into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pleaders",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lawyers were turned back into the villains they used to be.",
+     "walkthrough": "'Made' seems to belong with 'as bad as before', but it is the signal to rearrange PLEADERS.",
+     "definitionFit": "Someone who has slipped back into illness or bad habits is no better than at first."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pleaders"
+    }
+   }
   },
   {
    "number": 19,
@@ -339,7 +1127,36 @@
     "text": "Naturally not big enough to render Edward insensible!",
     "enumeration": "7"
    },
-   "solution": "STUNTED"
+   "solution": "STUNTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Naturally not big enough",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "STUN TED",
+     "parts": [
+      {
+       "words": "to render Edward insensible",
+       "at": 25,
+       "note": "to stun is to knock senseless, and Ted is short for Edward"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is too small, of course, to knock Edward out.",
+     "walkthrough": "'Naturally' looks like 'of course', but it belongs to the definition: small in growth. The rest is an order to knock out a man called Ted.",
+     "definitionFit": "A plant or creature whose growth has been checked is smaller than nature meant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Naturally"
+    }
+   }
   },
   {
    "number": 20,
@@ -352,6 +1169,32 @@
    "clue": {
     "text": "\"Men are —— when they wed\" (As You Like It, Act 4)",
     "enumeration": "8"
+   },
+   "solution": "DECEMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Men are —— when they wed\" (As You Like It, Act 4)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Men are —— when they wed",
+       "at": 1,
+       "note": "a quotation to complete: Rosalind says men are warm as spring when they woo and quite the opposite later"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight quotation with a blank. Rosalind says men are April when they woo, so the missing word is a colder time of year.",
+     "definitionFit": "Shakespeare's line contrasts spring-like courtship with the wintry month that stands for marriage."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -367,7 +1210,29 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "EYRE"
+   "solution": "EYRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jane's",
+      "at": 0,
+      "meaning": "the surname belonging to Jane, the governess in Charlotte Brontë's novel"
+     },
+     {
+      "text": "roundabout course of justice",
+      "at": 7,
+      "meaning": "the circuit that medieval English judges rode to hold courts"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Roundabout' looks like a fairground ride or a traffic island belonging to Jane; it means going round in a circuit.",
+     "definitionFit": "It is the surname of Brontë's governess Jane, and also the old circuit of travelling judges."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "roundabout"
+    }
+   }
   },
   {
    "number": 22,
@@ -380,6 +1245,40 @@
    "clue": {
     "text": "I blew a fuse to voice discontent!",
     "enumeration": "6"
+   },
+   "solution": "BEWAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to voice discontent",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "fuse",
+       "at": 9,
+       "note": "to fuse is to melt and blend together, so letters are blended into a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I blew a",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker lost their temper to show how unhappy they were.",
+     "walkthrough": "To blow a fuse is to lose your temper, but here 'fuse' is a verb telling you to blend the letters of I BLEW A.",
+     "definitionFit": "To lament something loudly is to give voice to unhappiness about it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fuse"
+    }
    }
   },
   {
@@ -394,7 +1293,46 @@
     "text": "He follows a summons to perform contortions",
     "enumeration": "6"
    },
-   "solution": "WRITHE"
+   "solution": "WRITHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to perform contortions",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follows",
+       "at": 3,
+       "note": "to follow is to come after, so one piece is placed behind another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a summons",
+       "at": 11,
+       "gives": "WRIT",
+       "note": "a writ is a legal document summoning someone to court"
+      },
+      {
+       "words": "He",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A circus acrobat answers a call to go on stage and twist about.",
+     "walkthrough": "'Follows a summons' looks like obeying a call, but 'Follows' only sets the order, and the summons is a legal paper.",
+     "definitionFit": "To twist and squirm, as in pain, is to contort the body."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "follows"
+    }
+   }
   },
   {
    "number": 24,
@@ -407,6 +1345,49 @@
    "clue": {
     "text": "Little Billy taken round an Indian city won by Napoleon",
     "enumeration": "6"
+   },
+   "solution": "WAGRAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "won by Napoleon",
+      "at": 40,
+      "note": "the words describe a battle without naming it as one"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taken round",
+       "at": 13,
+       "note": "something taken round another goes on both sides of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Little Billy",
+       "at": 0,
+       "gives": "WM",
+       "note": "Wm is a short form of William, whose pet form is Billy"
+      },
+      {
+       "words": "an Indian city",
+       "at": 25,
+       "gives": "AGRA",
+       "note": "Agra is the Indian city of the Taj Mahal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small boy is shown the sights of an Indian city that Napoleon captured.",
+     "walkthrough": "Napoleon never won an Indian city: 'won by Napoleon' is the definition, a battle. 'Little' means abbreviated, and 'taken round' wraps WM about AGRA.",
+     "definitionFit": "It is the battle near Vienna in 1809 where Napoleon beat the Austrians."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Little"
+    }
    }
   },
   {
@@ -427,7 +1408,34 @@
      }
     ]
    },
-   "solution": "AXLEGREASE"
+   "solution": "AXLEGREASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It enables revolutions to proceed without friction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It enables revolutions to proceed without friction",
+       "at": 0,
+       "note": "the revolutions are turns of a wheel, and the friction is real rubbing"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue talks politics, as if uprisings could pass off peacefully; the revolutions are those of wheels.",
+     "definitionFit": "It is a lubricant that lets wheels turn smoothly on their shaft."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "revolutions"
+    }
+   }
   },
   {
    "number": 26,
@@ -441,7 +1449,48 @@
     "text": "Correct conclusion about yours truly!",
     "enumeration": "5"
    },
-   "solution": "EMEND"
+   "solution": "EMEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Correct",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 19,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "conclusion",
+       "at": 8,
+       "gives": "END",
+       "note": "an end is a conclusion"
+      },
+      {
+       "words": "yours truly",
+       "at": 25,
+       "gives": "ME",
+       "note": "people say 'yours truly' to refer to themselves"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has judged the speaker rightly.",
+     "walkthrough": "'Correct' looks like an adjective for 'conclusion', but it is a verb; 'about' means around, not concerning.",
+     "definitionFit": "To remove the errors from a text is to correct it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Correct"
+    }
+   }
   },
   {
    "number": 27,
@@ -454,6 +1503,48 @@
    "clue": {
     "text": "Hibernating snake found outside shelter",
     "enumeration": "6"
+   },
+   "solution": "ASLEEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hibernating",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found outside",
+       "at": 18,
+       "note": "what is found outside goes around the other piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "snake",
+       "at": 12,
+       "gives": "ASP",
+       "note": "an asp is a venomous snake"
+      },
+      {
+       "words": "shelter",
+       "at": 32,
+       "gives": "LEE",
+       "note": "the lee is the side sheltered from the wind"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dozy snake spends the winter out in the open.",
+     "walkthrough": "'Hibernating' seems only to describe the snake, but it is the definition; 'found outside' is about letters, not weather.",
+     "definitionFit": "An animal that hibernates spends the winter in deep slumber."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outside"
+    }
    }
   },
   {
@@ -474,7 +1565,33 @@
      }
     ]
    },
-   "solution": "STREETARAB"
+   "solution": "STREETARAB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A waif as opposed to a Bedouin?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A waif as opposed to a Bedouin?",
+       "at": 0,
+       "note": "a Bedouin lives in the desert, so this is the city counterpart by name, an old term for a homeless child"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A Bedouin is a nomad of the desert; the question mark asks for a name that sounds like the town version but means a homeless child.",
+     "definitionFit": "It is a dated, now offensive, term for a homeless child living rough in a city."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "opposed"
+    }
+   }
   },
   {
    "number": 29,
@@ -487,6 +1604,36 @@
    "clue": {
     "text": "My challenge to run for a floral cluster",
     "enumeration": "6"
+   },
+   "solution": "RACEME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a floral cluster",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "RACE ME",
+     "parts": [
+      {
+       "words": "My challenge to run",
+       "at": 0,
+       "note": "these are the words a speaker would use to challenge someone to a running contest"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker dares someone to sprint for a bunch of flowers.",
+     "walkthrough": "Imagine the speaker's own words when daring someone to run: 'My' means the challenger is 'me'.",
+     "definitionFit": "In botany it is a group of flowers on short stalks along one stem, as in lupins."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "run"
+    }
    }
   },
   {
@@ -507,7 +1654,34 @@
      }
     ]
    },
-   "solution": "DAYDREAMER"
+   "solution": "DAYDREAMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One not given to dark imaginings?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One not given to dark imaginings?",
+       "at": 0,
+       "note": "dark means at night, so this person's imaginings come while it is light"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Dark' suggests gloomy thoughts, but it means after nightfall: this person's fantasies come in the light.",
+     "definitionFit": "Someone lost in waking fantasies does their imagining in the light, not at night."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dark"
+    }
+   }
   }
  ]
 }
