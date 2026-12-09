@@ -15,8 +15,86 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "28 entries, 48 crossings, 0 conflicts",
+  "looked": {
+   "3-down": {
+    "answer": "SURPRISEINSTORE",
+    "sure": 97,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "GENERAL",
+    "sure": 96,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "FELL",
+    "sure": 93,
+    "flag": false
+   },
+   "8-across": {
+    "answer": "MORE",
+    "sure": 97,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "POLITICALASYLUM",
+    "sure": 99,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "SINGLET",
+    "sure": 96,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "HAIRPIN",
+    "sure": 97,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "REVEILLE",
+    "sure": 99,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "KEPTINCAPTIVITY",
+    "sure": 97,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "TRACTS",
+    "sure": 98,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "TOLEDO",
+    "sure": 96,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "NOES",
+    "sure": 97,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "EVILLY",
+    "sure": 95,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "OUT",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +107,58 @@
    "clue": {
     "text": "Can turn up in low gambling centre",
     "enumeration": "6"
+   },
+   "solution": "MONACO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gambling centre",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "low",
+       "at": 15,
+       "gives": "MOO",
+       "note": "to low is to make a cow's noise, to moo"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn up",
+         "at": 4,
+         "note": "in a down answer, turning upwards makes the letters run in the opposite order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Can",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One may show up at a seedy casino.",
+     "walkthrough": "'low' looks like an adjective, seedy, but it is the noise of cattle. 'turn up' makes NAC, and 'in' puts it inside.",
+     "definitionFit": "The Mediterranean principality is famous for the casino at Monte Carlo."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "low"
+    }
    }
   },
   {
@@ -42,6 +172,46 @@
    "clue": {
     "text": "It has become involved with change and educational work",
     "enumeration": "8"
+   },
+   "solution": "TEACHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "educational work",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "has become involved with",
+       "at": 3,
+       "note": "to be involved with something is to be tangled up with it, so the letters mix"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "change",
+       "at": 28,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some organisation has taken up reform and schooling.",
+     "walkthrough": "'has become involved with' stands between the two pieces of fodder and tangles them together.",
+     "definitionFit": "It is the job done by a schoolmaster or lecturer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "involved"
+    }
    }
   },
   {
@@ -65,6 +235,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SURPRISEINSTORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A shock to come at a big retail centre?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A shock to come at a big retail centre?",
+       "at": 0,
+       "note": "one phrase means both waiting in the future and inside a large shop"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The last two words of the answer do double duty: they mean both 'to come' and 'at a big retail centre'.",
+     "definitionFit": "Something unexpected that awaits you is a shock to come, and the phrase also places it in a large shop."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "retail"
+    }
    }
   },
   {
@@ -78,6 +276,29 @@
    "clue": {
     "text": "He leads those who fight over a wide area",
     "enumeration": "7"
+   },
+   "solution": "GENERAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He leads those who fight",
+      "at": 0,
+      "meaning": "a senior army commander"
+     },
+     {
+      "text": "over a wide area",
+      "at": 25,
+      "meaning": "widespread, as of rain covering most of a country"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'over a wide area' seems to say where the fighting is, but it is a second definition.",
+     "definitionFit": "A high-ranking army officer commands troops, and as an adjective the word means widespread."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -97,6 +318,48 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "STATEAPARTMENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "accommodation for royalty, for instance",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 8,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Reports",
+       "at": 0,
+       "gives": "STATEMENTS",
+       "note": "formal reports are statements"
+      },
+      {
+       "words": "separate",
+       "at": 14,
+       "gives": "APART",
+       "note": "things that are separate are apart"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumours say the royals are living in different homes.",
+     "walkthrough": "'about' looks like 'concerning' but means around, and 'separate' belongs to the wordplay, not to the accommodation.",
+     "definitionFit": "The grand rooms of a palace, such as those at Windsor Castle, used by monarchs and their guests."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -110,6 +373,47 @@
    "clue": {
     "text": "Atmosphere absorbed by an insect without bias",
     "enumeration": "6"
+   },
+   "solution": "FAIRLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "without bias",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "absorbed by",
+       "at": 11,
+       "note": "to be absorbed is to be taken in, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an insect",
+       "at": 23,
+       "gives": "FLY",
+       "note": "a fly is an insect"
+      },
+      {
+       "words": "Atmosphere",
+       "at": 0,
+       "gives": "AIR",
+       "note": "the atmosphere is the air"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bug breathes in whatever is around it, showing no preference.",
+     "definitionFit": "To judge justly, with no favouritism, is to judge in an even-handed manner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "absorbed"
+    }
    }
   },
   {
@@ -123,6 +427,30 @@
    "clue": {
     "text": "A skin highly thought of in the North, naturally",
     "enumeration": "4"
+   },
+   "solution": "FELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A skin",
+      "at": 0,
+      "meaning": "an old word for an animal's hide or pelt"
+     },
+     {
+      "text": "highly thought of in the North, naturally",
+      "at": 7,
+      "meaning": "a feature of nature in northern England that is thought of as high: a hill"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'highly thought of' sounds like admiration, but it points to height: northern England's hills have this name, from Norse.",
+     "definitionFit": "The word is an old name for an animal's hide, and in northern England for a hill or stretch of high moorland."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "highly"
+    }
    }
   },
   {
@@ -136,6 +464,31 @@
    "clue": {
     "text": "Former chancellor the trade unions keep asking for!",
     "enumeration": "4"
+   },
+   "solution": "MORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Former chancellor",
+      "at": 0,
+      "meaning": "Sir Thomas, Lord Chancellor to Henry VIII, beheaded in 1535"
+     },
+     {
+      "text": "the trade unions keep asking for!",
+      "at": 18,
+      "meaning": "a bigger wage is what union negotiators always want"
+     }
+    ],
+    "explanation": {
+     "surface": "An ex-minister is so popular with the unions that they want that politician back.",
+     "walkthrough": "'Chancellor' suggests a modern finance minister, but this one was Henry VIII's Lord Chancellor.",
+     "definitionFit": "Sir Thomas was Henry VIII's Lord Chancellor, and a larger pay packet is the standing union demand, as with Oliver Twist."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "chancellor"
+    }
    }
   },
   {
@@ -149,6 +502,51 @@
    "clue": {
     "text": "A practice initially American, then English",
     "enumeration": "3"
+   },
+   "solution": "USE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A practice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "initially",
+       "at": 11,
+       "note": "at the start, so this piece comes at the beginning"
+      },
+      {
+       "text": "then",
+       "at": 31,
+       "note": "next in order, so one piece follows the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "American",
+       "at": 21,
+       "gives": "US"
+      },
+      {
+       "words": "English",
+       "at": 36,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A custom began in the United States before England took it up.",
+     "walkthrough": "'initially' looks like a call for first letters, but with 'then' it only gives the order of the pieces.",
+     "definitionFit": "An established custom or habit, as in the old legal phrase about wont and custom."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "initially"
+    }
    }
   },
   {
@@ -162,6 +560,53 @@
    "clue": {
     "text": "He sells or buys Marxist cultural works back",
     "enumeration": "6"
+   },
+   "solution": "TRADER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He sells or buys",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 40,
+       "note": "going backwards, so what it points at is read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Marxist",
+         "at": 17,
+         "gives": "RED",
+         "note": "a communist is a red"
+        },
+        {
+         "words": "cultural works",
+         "at": 25,
+         "gives": "ART",
+         "note": "paintings and sculptures are art"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dealer buys back some communist paintings.",
+     "walkthrough": "'back' seems to go with 'buys', but it turns REDART round.",
+     "definitionFit": "A dealer in a market does both, purchasing goods and disposing of them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -175,6 +620,48 @@
    "clue": {
     "text": "Plan disrupted by a 4 down assistant of reckless character",
     "enumeration": "6"
+   },
+   "solution": "MADCAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of reckless character",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "disrupted by",
+       "at": 5,
+       "note": "to disrupt is to break into something, so one piece splits another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Plan",
+       "at": 0,
+       "gives": "MAP",
+       "note": "a map is a plan of an area"
+      },
+      {
+       "words": "a 4 down assistant",
+       "at": 18,
+       "gives": "ADC",
+       "note": "4 down is a senior army officer, whose assistant is an aide-de-camp, ADC"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scheme is upset by a daredevil assistant.",
+     "walkthrough": "The cross-reference needs 4 down solved first. 'disrupted by' could suggest an anagram, but it marks an insertion.",
+     "definitionFit": "Used as an adjective, it describes someone wildly impulsive, as in a zany escapade."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disrupted"
+    }
    }
   },
   {
@@ -188,6 +675,55 @@
    "clue": {
     "text": "Ten changes I depend on utterly",
     "enumeration": "8"
+   },
+   "solution": "ENTIRELY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "utterly",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "changes",
+         "at": 4,
+         "note": "to change is to alter, so these letters take a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ten",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "I",
+       "at": 12
+      },
+      {
+       "words": "depend on",
+       "at": 14,
+       "gives": "RELY",
+       "note": "to depend on someone is to rely on them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is counting completely on ten alterations.",
+     "walkthrough": "'changes' reads as a noun counted by 'Ten', but it is a verb, making ENT from TEN.",
+     "definitionFit": "Both adverbs mean completely, in every respect."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "changes"
+    }
    }
   },
   {
@@ -207,6 +743,33 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "POLITICALASYLUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "State security for which persecuted aliens may apply",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "State security for which persecuted aliens may apply",
+       "at": 0,
+       "note": "here the security is safety that a country grants to refugees"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'State security' suggests spies and secret police, but it is the shelter a state offers to people fleeing persecution.",
+     "definitionFit": "Refugees persecuted for their beliefs seek this protection from another country's government."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "security"
+    }
    }
   },
   {
@@ -220,6 +783,41 @@
    "clue": {
     "text": "Cantonal tourist centre",
     "enumeration": "3"
+   },
+   "solution": "URI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cantonal",
+      "at": 0,
+      "note": "an adjective in the clue, pointing to one of the cantons of Switzerland, a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "middle",
+     "indicators": [
+      {
+       "text": "centre",
+       "at": 17,
+       "note": "the centre is the middle part, so only the inside letters are kept"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tourist",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is a Swiss region's main attraction for visitors.",
+     "walkthrough": "'tourist centre' reads as a resort, but it asks for the three letters in the middle of 'tourist'.",
+     "definitionFit": "This is one of the Swiss cantons, traditionally the home of William Tell."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "centre"
+    }
    }
   },
   {
@@ -233,6 +831,34 @@
    "clue": {
     "text": "A garment that may bear a running number",
     "enumeration": "7"
+   },
+   "solution": "SINGLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A garment that may bear a running number",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A garment that may bear a running number",
+       "at": 0,
+       "note": "the number is the one pinned on an athlete in a race"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A 'running number' sounds like a serial number, but it is the number worn by someone running a race.",
+     "definitionFit": "A sleeveless vest worn by athletes, on which a competitor's number is pinned."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "running"
+    }
    }
   },
   {
@@ -246,6 +872,48 @@
    "clue": {
     "text": "Keen resentment about one at the top?",
     "enumeration": "3"
+   },
+   "solution": "IRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Keen resentment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at the top",
+       "at": 26,
+       "note": "in a down answer the top is the beginning, so this piece comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 22,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "about",
+       "at": 16,
+       "gives": "RE",
+       "note": "re means about or concerning, as in business letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are bitter about somebody who has reached the summit.",
+     "walkthrough": "'at the top' puts the number first, because a down answer starts at the top.",
+     "definitionFit": "It is a literary word for anger, a sharp sense of grievance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -259,6 +927,34 @@
    "clue": {
     "text": "Its purpose is to secure capital growth!",
     "enumeration": "7"
+   },
+   "solution": "HAIRPIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its purpose is to secure capital growth!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its purpose is to secure capital growth!",
+       "at": 0,
+       "note": "capital can mean of the head, and to secure can mean to fasten"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue sounds like an investment fund, but 'capital' means of the head, and what grows there needs fastening.",
+     "definitionFit": "It fastens locks in place, and they are what grows on the head."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "capital"
+    }
    }
   },
   {
@@ -272,6 +968,34 @@
    "clue": {
     "text": "A call for a military rising",
     "enumeration": "8"
+   },
+   "solution": "REVEILLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A call for a military rising",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A call for a military rising",
+       "at": 0,
+       "note": "the rising is soldiers getting out of bed in the morning"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue sounds like an incitement to revolt, but the 'rising' is troops getting out of bed and the 'call' is on a bugle.",
+     "definitionFit": "The bugle signal that wakes soldiers in the morning tells them to get up."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rising"
+    }
    }
   },
   {
@@ -291,6 +1015,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LAIDLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "brought down",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "distribution",
+       "at": 10,
+       "note": "to distribute is to spread things around, so the letters are dealt out afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I'd allow",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone would let handouts be reduced.",
+     "walkthrough": "'distribution' looks like the thing being allowed, but it signals an anagram.",
+     "definitionFit": "Someone felled by illness or injury has been reduced to lying helpless."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "distribution"
+    }
    }
   },
   {
@@ -314,6 +1072,33 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "KEPTINCAPTIVITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Compelled to live a life of restraint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Compelled to live a life of restraint",
+       "at": 0,
+       "note": "the restraint is imposed from outside, by bars and locks"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'A life of restraint' suggests self-denial, like a monk's, but the restraint here is being locked up.",
+     "definitionFit": "A prisoner or a caged animal is confined and cannot choose to leave."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "restraint"
+    }
    }
   },
   {
@@ -327,6 +1112,29 @@
    "clue": {
     "text": "Regions advocating religious causes, perhaps",
     "enumeration": "6"
+   },
+   "solution": "TRACTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Regions",
+      "at": 0,
+      "meaning": "expanses of land"
+     },
+     {
+      "text": "advocating religious causes, perhaps",
+      "at": 8,
+      "meaning": "describes pamphlets that preach a faith; the clue gives what they do rather than the noun"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two definitions run together as if whole regions were preaching; the second describes religious pamphlets.",
+     "definitionFit": "Large stretches of land share a name with the pamphlets that missionaries hand out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Regions"
+    }
    }
   },
   {
@@ -340,6 +1148,34 @@
    "clue": {
     "text": "A dependable old Spanish brand",
     "enumeration": "6"
+   },
+   "solution": "TOLEDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A dependable old Spanish brand",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A dependable old Spanish brand",
+       "at": 0,
+       "note": "brand is an old poetic word for a sword"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'brand' suggests a trade name, perhaps of sherry, but it is an old word for a sword, and this Spanish city made the best.",
+     "definitionFit": "A trusty sword takes its name from the Spanish city famed for its fine steel blades."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "brand"
+    }
    }
   },
   {
@@ -353,6 +1189,40 @@
    "clue": {
     "text": "A student reform still to be savoured. .",
     "enumeration": "8"
+   },
+   "solution": "UNTASTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "still to be savoured",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "reform",
+       "at": 10,
+       "note": "to re-form is to shape again, so the letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A student",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Students have yet to enjoy some change they campaigned for.",
+     "walkthrough": "'reform' reads as a noun, a student's campaign, but it signals the anagram. The trailing dots only lead on to the next clue.",
+     "definitionFit": "Food or drink that nobody has yet sampled has its flavour still waiting to be enjoyed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reform"
+    }
    }
   },
   {
@@ -366,6 +1236,34 @@
    "clue": {
     "text": "Bill's opponents?",
     "enumeration": "4"
+   },
+   "solution": "NOES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bill's opponents?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bill's opponents?",
+       "at": 0,
+       "note": "the bill is a proposed law being voted on in Parliament"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Bill' looks like a man with enemies, but it is a parliamentary bill, and the opponents are the votes against it.",
+     "definitionFit": "In a parliamentary vote, the members against a proposed law are counted under this name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bill's"
+    }
    }
   },
   {
@@ -379,6 +1277,33 @@
    "clue": {
     "text": "… in a bad way",
     "enumeration": "6"
+   },
+   "solution": "EVILLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in a bad way",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "in a bad way",
+       "at": 2,
+       "note": "take the phrase literally, as the manner in which something is done"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'In a bad way' usually means ill or in trouble; here it is literal, an adverb meaning in a wicked manner.",
+     "definitionFit": "The adverb describes doing something wickedly, in a morally bad manner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
    }
   },
   {
@@ -392,6 +1317,66 @@
    "clue": {
     "text": "He sagely counsels me to go into the North Riding",
     "enumeration": "6"
+   },
+   "solution": "MENTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He sagely counsels",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "me",
+       "at": 19
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "go into",
+         "at": 25,
+         "note": "to go into is to enter, so one piece is placed inside another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "the North",
+           "at": 33,
+           "gives": "N",
+           "note": "N is the compass abbreviation for north"
+          },
+          {
+           "words": "Riding",
+           "at": 43,
+           "gives": "R",
+           "note": "R abbreviates riding, an old division of Yorkshire in northern England"
+          }
+         ]
+        },
+        {
+         "words": "to",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wise adviser tells me to move to part of Yorkshire.",
+     "walkthrough": "'to' looks like part of 'to go into' but supplies letters. The North Riding was one of three old divisions of Yorkshire, an English county.",
+     "definitionFit": "The wise adviser of Telemachus in the Odyssey gave his name to any trusted guide."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "to"
+    }
    }
   },
   {
@@ -405,6 +1390,29 @@
    "clue": {
     "text": "Not exactly dismissed?",
     "enumeration": "3"
+   },
+   "solution": "OUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not exactly",
+      "at": 0,
+      "meaning": "inaccurate, as when a sum is wrong by a few pounds"
+     },
+     {
+      "text": "dismissed?",
+      "at": 12,
+      "meaning": "in cricket, a batter whose innings has been ended"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Not exactly' seems to qualify 'dismissed', but the two are separate definitions. A dismissed cricketer must leave the field.",
+     "definitionFit": "An estimate that is wrong is inexact, and a cricketer who is bowled or caught has been sent off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "exactly"
+    }
    }
   },
   {
@@ -418,6 +1426,48 @@
    "clue": {
     "text": "I'd see about facilities for bathing",
     "enumeration": "4"
+   },
+   "solution": "LIDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "facilities for bathing",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 8,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "see",
+       "at": 4,
+       "gives": "LO",
+       "note": "lo is an old word for look or see"
+      },
+      {
+       "words": "I'd",
+       "at": 0,
+       "gives": "ID",
+       "note": "the letters of I'd as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone would look into arranging somewhere to swim.",
+     "walkthrough": "'see about' reads as arrange, but the two words do separate jobs.",
+     "definitionFit": "An open-air public swimming pool, named after Venice's beach resort."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   }
  ]
