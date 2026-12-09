@@ -20198,7 +20198,8 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
         # HANG_BLANK: so has a page with a light blank whose cached window shows numbers cut off its first column (the default
         # read only; the windows after it are judged as before, so one measured hang costs one more window read).
         return crop_window.poor(v, image_ok=vlm_for is not False) or quarter_plain_short(v, d) or first_clue_cut(v, d) \
-            or indy_blank_clue(v, d) or (hang and hang_blank(v, d, hit)) or glue_suspect(v)
+            or indy_blank_clue(v, d) or (hang and hang_blank(v, d, hit)) or glue_suspect(v) \
+            or v.get("clipped")
     # A window that left an ask for the VLM's drainer (vlm_reader.unanswered) is judged by
     # blanks that are only unanswered: another window is not read (each costs a full page of
     # asks, spooled in this same pass), and the read, deferred, runs again once the drainer has
@@ -23517,16 +23518,38 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
             if indy_like:
                 rapid = lead_foreign(rapid, gbox, right)
                 right, rapid = indy_band_cut(rapid, right)
+    # CLIPPED_WINDOW: the plain window under a grid narrower than its clue columns (TLS 2001-06-15, No 414: grid x 215-935,
+    # window to 965, the down column to 1357) clips the column at its right edge: CUT or more lines open a numbered clue and
+    # end at the edge. The window is widened to the gutter after the clipped column (crop_window.clipped_edge) and read again,
+    # the clipped reading dropped. The grid image below is still the grid's own box (grid_at).
+    grid_at = gbox
+    clipped = None
+    if side == "below" and top is None and not (sides or column or paper.four or third or right or over or lead or wide or beside):
+        reach = (max(0, gbox[0] - m), gbox[3], min(img.width, gbox[2] + RIGHT_REACH), min(img.height, int(gbox[3] + 1.8 * gw)))
+        clip = max((x for x in (crop_window.clipped_edge(img, [w for ws in lines for w in ws], reach)
+                                for lines in rapid.values()) if x is not None), default=None)
+        if clip and clip - RIGHT_REACH > gbox[2]:
+            gbox = (gbox[0], gbox[1], clip - RIGHT_REACH, gbox[3])
+            gw = gbox[2] - gbox[0]
+            rapid = {which: rapid_lines(img, gbox, which, CROPS / "rapid" / f"{key}.{reader_key(which)}.json",
+                                        third, m, top, crop, lead, x0, right) for which in READERS}
+            verdict["clipWidened"] = clip
+            reach = (reach[0], reach[1], min(img.width, gbox[2] + RIGHT_REACH), min(img.height, int(gbox[3] + 1.8 * gw)))
+            clipped = max((x for x in (crop_window.clipped_edge(img, [w for ws in lines for w in ws], reach)
+                                       for lines in rapid.values()) if x is not None), default=None)
+    if clipped:
+        # A window that still clips a clue column files nothing as complete (decide(), weak()).
+        verdict["clipped"] = clipped
     # The scan's grid, read before the clues: the 1930 Times prints no
     # counts, so its clues take theirs from it.
     gpath = CROPS / "grids" / f"{key}.png"
     gpath.parent.mkdir(parents=True, exist_ok=True)
     # Cut afresh on every read, so the crop is always of this grid box.
-    img.crop((gbox[0] - 6, gbox[1] - 6, gbox[2] + 6, gbox[3] + 6)).save(gpath)
+    img.crop((grid_at[0] - 6, grid_at[1] - 6, grid_at[2] + 6, grid_at[3] + 6)).save(gpath)
     image, why = scaled_grid(gpath)
-    if not image and grid_grow.boxes(gbox, why, grid_grow.sizes()):
+    if not image and grid_grow.boxes(grid_at, why, grid_grow.sizes()):
         # GRID_GROW: a lattice a row or column short of a size is a crop cut short of its frame: the one wider cut that reads stands.
-        grown = grid_grow.grow(img, gbox, why, grid_grow.read, grid_grow.sizes())
+        grown = grid_grow.grow(img, grid_at, why, grid_grow.read, grid_grow.sizes())
         if grown is not None:
             gpath.write_bytes(grown[2])
             image, why = scaled_grid(gpath)
@@ -23543,7 +23566,7 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
             # LATTICE_GRID: a grid that read no lattice ("too few neighbouring white cells", "only N white cells found") may be the
             # wrong ink: the lattice block near the title, when it is another box, is read as the grid after a poor default read.
             held = lattice_near_title(img, hit["box"])
-            if held is not None and tuple(held[0]) != tuple(gbox):
+            if held is not None and tuple(held[0]) != tuple(grid_at):
                 alts.append(("latticegrid", None))
     above = left = None
     every = lines + [ws for r in rapid.values() for ws in r]
@@ -40646,7 +40669,7 @@ def decide(verdict, puzzle, series, puzzles, held, commit, path=filer_path, befo
     # a clue with a word OCR made up (suspect), which answers_only does not check, so with --out such a
     # reading filed its answers to the --out copy and the held file never took one (10-25: 111 Times
     # files, 2,390 lights; times-18329's "...like an onion.-" kept 32 read answers out).
-    dest = None if verdict.get("answersOnly") else destination(puzzles, complete(puzzle))
+    dest = None if verdict.get("answersOnly") else destination(puzzles, complete(puzzle) and not verdict.get("clipped"))
     if dest is False:
         verdict["skip"] = "a clue is blank: only a puzzle with every clue goes to the corpus"
         old = json.loads(held_path.read_text()) if held_path.exists() else None
