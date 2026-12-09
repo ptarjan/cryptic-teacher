@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-09",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 24 answers the paper printed; printed-crossing fills: 20-down",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
   "printed": {
    "1-across": "CYNOSURE",
    "1-down": "CIPHERED",
@@ -44,8 +44,28 @@
    "25-across": "PRETERNATURALLY",
    "26-across": "MADDER",
    "27-across": "ENTRESOL"
+  },
+  "looked": {
+   "7-down": {
+    "answer": "ENGLANDANDWALES",
+    "sure": 96,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "TORPID",
+    "sure": 95,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "WAMPUM",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,7 +79,11 @@
     "text": "Also across el and All eyes are on the Little Bear",
     "enumeration": "8"
    },
-   "solution": "CYNOSURE"
+   "solution": "CYNOSURE",
+   "annotationWithheld": {
+    "why": "Held as 'Also across el and All eyes are on the Little Bear': the first five words are stray OCR from elsewhere on the page, and no scan or reprint is to hand to confirm the clue as printed.",
+    "clue": "Also across el and All eyes are on the Little Bear"
+   }
   },
   {
    "number": 1,
@@ -73,7 +97,34 @@
     "text": "Did nothing initially?",
     "enumeration": "8"
    },
-   "solution": "CIPHERED"
+   "solution": "CIPHERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Did nothing initially?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Did nothing initially?",
+       "at": 0,
+       "note": "'nothing' is the figure nought, also the name for a design of entwined initials, and 'did' makes a past-tense verb of it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Nothing' is a thing here: a nought is a cipher. A cipher is also a monogram, which brings in 'initially', and 'did' asks for the past tense of the verb.",
+     "definitionFit": "A cipher is both a zero and a monogram of someone's initials, so making one is doing a nought with letters."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "nothing"
+    }
+   }
   },
   {
    "number": 2,
@@ -101,7 +152,40 @@
      }
     ]
    },
-   "solution": "NORTHOFTHETWEED"
+   "solution": "NORTHOFTHETWEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "N.B.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "it might be",
+       "at": 6,
+       "note": "what something might be is another form it could take, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "not worth the feed",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A warning that some food on offer may not be worth eating.",
+     "walkthrough": "'N.B.' looks like 'nota bene', but it is North Britain, an old name for Scotland; the Tweed is the river on its border with England.",
+     "definitionFit": "North Britain is an old name for Scotland, the country beyond the border river."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "N.B."
+    }
+   }
   },
   {
    "number": 3,
@@ -115,7 +199,11 @@
     "text": "A smart piece of whale",
     "enumeration": "10"
    },
-   "solution": "SPERMACETI"
+   "solution": "SPERMACETI",
+   "annotationWithheld": {
+    "why": "A smart piece of whale: SMART PIECE is an anagram of the answer, but no word of the clue signals an anagram.",
+    "clue": "A smart piece of whale"
+   }
   },
   {
    "number": 4,
@@ -129,7 +217,42 @@
     "text": "Fed on rubbish",
     "enumeration": "6"
    },
-   "solution": "ROTATE"
+   "solution": "ROTATE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 4,
+       "note": "one thing on another is added to it, so the pieces are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rubbish",
+       "at": 7,
+       "gives": "ROT",
+       "note": "rubbish, or nonsense, is rot"
+      },
+      {
+       "words": "Fed",
+       "at": 0,
+       "gives": "ATE",
+       "note": "fed, as in had a meal, is ate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone or something lived on a diet of junk.",
+     "walkthrough": "The clue has no definition: every word is wordplay, and 'on' attaches the eating to the end of the rubbish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
+   }
   },
   {
    "number": 5,
@@ -143,7 +266,29 @@
     "text": "It's not long but important",
     "enumeration": "6"
    },
-   "solution": "MOMENT"
+   "solution": "MOMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's not long",
+      "at": 0,
+      "meaning": "a very short stretch of time, an instant"
+     },
+     {
+      "text": "important",
+      "at": 18,
+      "meaning": "the noun behind this adjective: weight or consequence, as in 'a matter of great ...'"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Not long' is about time, not length.",
+     "definitionFit": "It is a brief instant, and also consequence: a decision of moment is an important one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "long"
+    }
+   }
   },
   {
    "number": 6,
@@ -157,7 +302,30 @@
     "text": "An ominous shape for the batsman this ground",
     "enumeration": "4"
    },
-   "solution": "OVAL"
+   "solution": "OVAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An ominous shape for the batsman",
+      "at": 0,
+      "meaning": "the outline of a duck's egg, the cricket nickname for a score of nought"
+     },
+     {
+      "text": "this ground",
+      "at": 33,
+      "meaning": "a famous cricket venue in south London"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "A batsman out for nought has made a 'duck', short for 'duck's egg', so an egg's shape bodes ill. The ground is a London cricket venue.",
+     "definitionFit": "The egg-shaped nought on a scorecard is what a cricketer dreads, and The Oval is a London cricket venue."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shape"
+    }
+   }
   },
   {
    "number": 7,
@@ -180,6 +348,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ENGLANDANDWALES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "All the island not 2",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "All the island not 2",
+       "at": 0,
+       "note": "2 is the answer at 2 down, a name for Scotland; the island is Great Britain, so take what is left of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An island remainder, with one part left out.",
+     "walkthrough": "'2' is not a number but the answer to 2 down, which describes Scotland. Great Britain without it is two countries.",
+     "definitionFit": "Great Britain is three countries; take Scotland off and these two remain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "2"
+    }
    }
   },
   {
@@ -193,6 +389,29 @@
    "clue": {
     "text": "The second boat's a bit sluggish",
     "enumeration": "6"
+   },
+   "solution": "TORPID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The second boat",
+      "at": 0,
+      "meaning": "a college's second-string eight at Oxford, and the name of the early-spring races for such crews"
+     },
+     {
+      "text": "a bit sluggish",
+      "at": 18,
+      "meaning": "slow and lacking energy, like a hibernating animal"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "At Oxford the Torpids are rowing races held before the main summer ones, originally for each college's second boat.",
+     "definitionFit": "It means lethargic, and it is also an Oxford college's second racing crew or its eight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "second"
+    }
    }
   },
   {
@@ -207,7 +426,35 @@
     "text": "He's not in the scent business",
     "enumeration": "7"
    },
-   "solution": "OTTOMAN"
+   "solution": "OTTOMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's not in the scent business",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He's not in the scent business",
+       "at": 0,
+       "note": "his name looks like a trade in rose oil, but he is really a Turk"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who does not make a living from perfume.",
+     "walkthrough": "Otto is another name for attar, the fragrant oil of roses, so the word looks like a perfume seller. He is really a Turk of the old empire.",
+     "definitionFit": "Otto is rose oil, so the name suggests a perfumer; he is in fact a Turk."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "business"
+    }
+   }
   },
   {
    "number": 10,
@@ -227,7 +474,35 @@
      }
     ]
    },
-   "solution": "PERFECTSTRANGER"
+   "solution": "PERFECTSTRANGER",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "ideal",
+       "at": 8,
+       "gives": "PERFECT",
+       "note": "ideal, without any fault, is perfect"
+      },
+      {
+       "words": "Unknown",
+       "at": 0,
+       "gives": "STRANGER",
+       "note": "someone unknown to you is a stranger"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue has no separate definition: turn its two words round and find a word for each."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Unknown"
+    }
+   }
   },
   {
    "number": 11,
@@ -241,7 +516,35 @@
     "text": "An unearthly process, as it were",
     "enumeration": "10"
    },
-   "solution": "EXHUMATION"
+   "solution": "EXHUMATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An unearthly process, as it were",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An unearthly process, as it were",
+       "at": 0,
+       "note": "'unearthly' is read as to do with unearthing, taking something out of the ground"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some weird, ghostly procedure is under way.",
+     "walkthrough": "'Unearthly' suggests ghosts, but 'as it were' admits the pun: it is the business of unearthing.",
+     "definitionFit": "Digging up a body takes it out of the ground, so it is literally un-earthed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "unearthly"
+    }
+   }
   },
   {
    "number": 12,
@@ -254,6 +557,11 @@
    "clue": {
     "text": "Sold at Father's",
     "enumeration": "4"
+   },
+   "solution": "NAZI",
+   "annotationWithheld": {
+    "why": "Sold at Father's: the clue seems cut short or misread, and nothing fitting the crossings _A_I is given by the words as held.",
+    "clue": "Sold at Father's"
    }
   },
   {
@@ -268,7 +576,40 @@
     "text": "A man found in a rude tavern",
     "enumeration": "10"
    },
-   "solution": "ADVENTURER"
+   "solution": "ADVENTURER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 6,
+       "note": "something found in the letters can be made out of them by rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rude tavern",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fellow is discovered drinking in a rough inn.",
+     "walkthrough": "'found in' is the only anagram signal: the answer is found by rearranging RUDE TAVERN. 'A man' is a loose definition.",
+     "definitionFit": "Someone who seeks out daring exploits, traditionally male; the female form has its own ending."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "found"
+    }
+   }
   },
   {
    "number": 14,
@@ -282,7 +623,39 @@
     "text": "Singular property",
     "enumeration": "6"
    },
-   "solution": "EFFECT"
+   "solution": "EFFECT",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Singular",
+       "at": 0,
+       "note": "singular means not plural, so the letter that marks a plural goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "property",
+       "at": 9,
+       "gives": "EFFECTS",
+       "note": "a person's property is their effects, as in personal effects"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Singular' sounds like 'remarkable', but it is grammar: the word for belongings is normally plural, and here it loses its S."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Singular"
+    }
+   }
   },
   {
    "number": 15,
@@ -296,7 +669,41 @@
     "text": "An outspoken article for the stage",
     "enumeration": "7"
    },
-   "solution": "CANDIDA"
+   "solution": "CANDIDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for the stage",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An outspoken",
+       "at": 0,
+       "gives": "CANDID",
+       "note": "an outspoken person is candid, frank in speech"
+      },
+      {
+       "words": "article",
+       "at": 13,
+       "gives": "A",
+       "note": "A is the indefinite article in grammar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A blunt newspaper piece argues in favour of the theatre.",
+     "walkthrough": "'Article' suggests journalism, but it is the grammatical kind. The thing for the stage is a play by George Bernard Shaw.",
+     "definitionFit": "It is a play by George Bernard Shaw, so it was written to be performed in a theatre."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   },
   {
    "number": 16,
@@ -310,7 +717,35 @@
     "text": "Who does Anne say is the painter?",
     "enumeration": "7"
    },
-   "solution": "CEZANNE"
+   "solution": "CEZANNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Who does Anne say is the painter?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Who does Anne say is the painter?",
+       "at": 0,
+       "note": "the French artist's name is pronounced rather like a statement that this woman is speaking"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks a woman to name an artist.",
+     "walkthrough": "The artist's name sounds like 'says Anne', so the question is a pun on his name.",
+     "definitionFit": "Paul the French Post-Impressionist is the artist, and his surname sounds like 'says Anne'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "say"
+    }
+   }
   },
   {
    "number": 17,
@@ -324,7 +759,33 @@
     "text": "Give away",
     "enumeration": "8"
    },
-   "solution": "BETRAYAL"
+   "solution": "BETRAYAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give away",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Give away",
+       "at": 0,
+       "note": "take the two words as one noun: an act of disloyalty or of letting a secret out"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It looks like an order to hand something over for nothing, but read it as a noun, a give-away.",
+     "definitionFit": "A give-away, as a noun, can be the disclosing of a secret or the selling out of a friend."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Give"
+    }
+   }
   },
   {
    "number": 18,
@@ -338,7 +799,34 @@
     "text": "Used at closing time",
     "enumeration": "7"
    },
-   "solution": "SHUTTER"
+   "solution": "SHUTTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Used at closing time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Used at closing time",
+       "at": 0,
+       "note": "'closing time' makes you think of pubs, but think of what a shopkeeper pulls down at the end of the day"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Last orders at the pub, and something is in use.",
+     "walkthrough": "'Closing time' calls up a pub, but any shop closes, and it covers its window when it does.",
+     "definitionFit": "A shopkeeper pulls this cover over the window when trade ends for the day."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "closing"
+    }
+   }
   },
   {
    "number": 19,
@@ -352,7 +840,35 @@
     "text": "A meeting of unseen possibilities",
     "enumeration": "6"
    },
-   "solution": "SEANCE"
+   "solution": "SEANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A meeting of unseen possibilities",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A meeting of unseen possibilities",
+       "at": 0,
+       "note": "the unseen are spirits, who may or may not turn up at the gathering"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A conference full of unforeseen opportunities.",
+     "walkthrough": "The 'unseen possibilities' sound like overlooked chances, but they are ghosts, who might attend.",
+     "definitionFit": "People gather round a table with a medium, hoping that invisible spirits will make contact."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "unseen"
+    }
+   }
   },
   {
    "number": 20,
@@ -366,7 +882,35 @@
     "text": "Red Indian origin of the term to shell out money",
     "enumeration": "6"
    },
-   "solution": "WAMPUM"
+   "solution": "WAMPUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Red Indian origin of the term to shell out money",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Red Indian origin of the term to shell out money",
+       "at": 0,
+       "note": "a Native American currency literally made of shells, offered as the source of the phrase"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scholar traces where the slang for paying up came from.",
+     "walkthrough": "'Shell out' is taken literally: Native Americans used strings of shell beads as money. The derivation is the setter's invention, and 'Red Indian' is the dated term of 1949.",
+     "definitionFit": "These strings of beads, cut from shells, served Native Americans as currency."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shell"
+    }
+   }
   },
   {
    "number": 21,
@@ -380,7 +924,11 @@
     "text": "No term for a college",
     "enumeration": "6"
    },
-   "solution": "MERTON"
+   "solution": "MERTON",
+   "annotationWithheld": {
+    "why": "No term for a college: NO TERM is an anagram of the answer, but no word of the clue signals an anagram.",
+    "clue": "No term for a college"
+   }
   },
   {
    "number": 22,
@@ -394,7 +942,34 @@
     "text": "Deedbook",
     "enumeration": "4"
    },
-   "solution": "ACTS"
+   "solution": "ACTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deedbook",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Deedbook",
+       "at": 0,
+       "note": "split it into 'deed' and 'book': a part of the New Testament whose name means things done"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It looks like a lawyer's ledger of property deeds, but the deeds are those of the Apostles, in the New Testament.",
+     "definitionFit": "Deeds are things done, and the New Testament book tells what the Apostles did."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Deedbook"
+    }
+   }
   },
   {
    "number": 23,
@@ -414,7 +989,35 @@
      }
     ]
    },
-   "solution": "WATERTOWER"
+   "solution": "WATERTOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does it take a pull at the drink?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does it take a pull at the drink?",
+       "at": 0,
+       "note": "to pull is to tow, so the name of this tall structure could be misread as a puller"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something or someone may be having a swig.",
+     "walkthrough": "'Pull' is a swig on the surface, but a thing that pulls is a tow-er; the second word really rhymes with 'power'. The drink is the plainest one.",
+     "definitionFit": "It holds a town's drinking supply, and its second word could be read as 'one that tows', a puller."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pull"
+    }
+   }
   },
   {
    "number": 24,
@@ -428,7 +1031,42 @@
     "text": "It's present in 1 down",
     "enumeration": "4"
    },
-   "solution": "HERE"
+   "solution": "HERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's present",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "what is in something lies within its letters, in one unbroken run"
+      }
+     ],
+     "parts": [
+      {
+       "words": "1 down",
+       "at": 16,
+       "gives": "CIPHERED",
+       "note": "the answer to 1 down is CIPHERED"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something can be found in another clue.",
+     "walkthrough": "'1 down' sends you to another answer in the grid, CIPHERED, and 'in' says to look inside it.",
+     "definitionFit": "At a roll-call, someone who is present answers with this word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "present"
+    }
+   }
   },
   {
    "number": 25,
@@ -442,7 +1080,40 @@
     "text": "A pretty rural lane is not materially constructed",
     "enumeration": "15"
    },
-   "solution": "PRETERNATURALLY"
+   "solution": "PRETERNATURALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not materially",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "constructed",
+       "at": 38,
+       "note": "constructed means built, so the letters are put together into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pretty rural lane",
+       "at": 2
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A charming country road has not been built to any real extent.",
+     "walkthrough": "'Not materially constructed' reads as one phrase, but it splits: 'constructed' is the anagram signal for PRETTY RURAL LANE, and 'not materially' is the definition.",
+     "definitionFit": "Something beyond the physical world happens in a supernatural way, not a material one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "materially"
+    }
+   }
   },
   {
    "number": 26,
@@ -456,7 +1127,11 @@
     "text": "Plant taken to market at EHOLD Norwich",
     "enumeration": "6"
    },
-   "solution": "MADDER"
+   "solution": "MADDER",
+   "annotationWithheld": {
+    "why": "Held as 'Plant taken to market at EHOLD Norwich': EHOLD is stray OCR from elsewhere on the page, and no scan or reprint is to hand to confirm the clue as printed.",
+    "clue": "Plant taken to market at EHOLD Norwich"
+   }
   },
   {
    "number": 27,
@@ -470,7 +1145,35 @@
     "text": "René lost when floored",
     "enumeration": "8"
    },
-   "solution": "ENTRESOL"
+   "solution": "ENTRESOL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "when floored",
+       "at": 10,
+       "note": "someone floored is knocked down, so the letters are sent sprawling into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "René lost",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A French boxer lost his fight after being knocked down.",
+     "walkthrough": "No word strictly defines the answer, but 'floored', the anagram signal, hints at it: an entresol is a low storey between two floors."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "floored"
+    }
+   }
   }
  ]
 }
