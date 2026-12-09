@@ -64,19 +64,18 @@ check(a.rule_name("  ERROR: puzzle: 1 clue(s) (1D) have blocks whose letters are
       "check_blocks_add_up", "a puzzle-level message is named by its check, whichever clues it lists")
 miss = "  ERROR: {} clue(s) missing {}, and this puzzle is allowed 0 — {} is required on everything annotated since"
 names = [a.rule_name(miss.format(n, k, k), t) for n, k in ((1, "features"), (2, "features"), (1, "wordplay.noIndicator"))]
-check(names, [f"{a.MISSING_KEY}: features"] * 2 + [f"{a.MISSING_KEY}: wordplay.noIndicator"],
+check(names, ["missing features"] * 2 + ["missing wordplay.noIndicator"],
       "a missing-key line is named by its key, whatever the count")
 def mrow(*ns):
     return {"first_rules": a.collections.Counter(ns), "first_fail": True, "tool_errors": a.collections.Counter(),
             "memory": False, "validator_reads": 0, "max_tokens": 0, "cache_1h": False, "cost_after_check": 1.0}
 rows = [mrow(names[0], names[2]), mrow(names[0]), mrow(names[2]), mrow("check_thin")]
 got = {x["key"]: x for x in a.findings(rows)}
-check(sorted(got), ["rule:check_thin", f"rule:{a.MISSING_KEY}"], "and every key ranks as one class")
-got = got[f"rule:{a.MISSING_KEY}"]
-check((got["share"], "3 of 4 sessions" in got["detail"], "$3.00" in got["detail"],
-       "features 2" in got["detail"] and "wordplay.noIndicator 2" in got["detail"]), (0.75, True, True, True),
-      "a session with two keys counts once, its cost once, and the keys are broken down")
-check([c["sessions"] for c in a.causes(rows) if c["key"] == f"rule:{a.MISSING_KEY}"], [3],
+check(sorted(got), ["rule:check_thin", "rule:missing features", "rule:missing wordplay.noIndicator"],
+      "every key ranks as its own class, so a mute or note on one hides no other")
+check((got["rule:missing features"]["share"], "2 of 4 sessions" in got["rule:missing features"]["detail"]), (0.5, True),
+      "a session counts once per key")
+check([c["sessions"] for c in a.causes(rows) if c["key"] == "rule:missing features"], [2],
       "the ledger's causes count the same sessions")
 check({a.rule_name(f"  ERROR: {tag}: wordplay: phrase([{w}], \"{r}\"): the reading cuts the answer where its enumeration does", t)
        for tag, w, r in (("13A", "a job of team selection", "PICK A BACK"), ("4D", "for (good) reception", "SET IN ORDER"))},

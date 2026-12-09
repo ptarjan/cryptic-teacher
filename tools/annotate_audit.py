@@ -205,19 +205,14 @@ def retire(old, current):
     return [(rx, SUPERSEDED + name, chars) for rx, name, chars in old if rx.pattern not in have]
 
 
-# validate_annotations.backlog_errors' "3 clue(s) missing features, and this puzzle is allowed 0": one class,
-# whatever the count or key. Named by its first words it was one class per count AND key, so 1,494 sessions
-# of one fault (12-08) ranked as dozens of small ones. The key rides along in the name for the breakdown.
-MISSING_KEY = "clue(s) missing a required key"
+# validate_annotations.backlog_errors' "3 clue(s) missing features, and this puzzle is allowed 0": one class
+# per KEY, whatever the count ("missing wordplay.reversePhrase"). Named by its first words it was one class
+# per count AND key (1,494 sessions of one fault ranked as dozens, 12-08); lumped as one class it hid ~15
+# unrelated rules behind one label (a mute or a no-lever note on it covered them all).
 _MISSING_LINE = re.compile(r"\d+ clue\(s\) missing (\S+?), and this puzzle")
 # A quoted word, not the apostrophe of "the OCR's 'War secrets'": read as a quote, that one let the clue's
 # own words into the name and made a class of every clue.
 QUOTED = re.compile(r"(?<!\w)'[^']*'(?!\w)|\"[^\"]*\"")
-
-
-def rule_class(name):
-    """The class a rule name is ranked under: the name itself, but every MISSING_KEY name is one."""
-    return MISSING_KEY if name.startswith(MISSING_KEY + ": ") else name
 
 
 def rule_name(line, templates, retired=()):
@@ -226,7 +221,7 @@ def rule_name(line, templates, retired=()):
     body = re.sub(r"^\s*ERROR:\s*", "", line).strip()
     missing = _MISSING_LINE.match(body)
     if missing:
-        return f"{MISSING_KEY}: {missing[1]}"
+        return f"missing {missing[1]}"
     for pool in (templates, retired):
         best = max(((c, n) for rx, n, c in pool if rx.match(body)), default=None)
         if best:
@@ -907,24 +902,19 @@ def findings(rows):
     failed = [r for r in rows if r["first_fail"]]
     by_sessions, by_lines = collections.Counter(), collections.Counter()
     after = collections.Counter()
-    by_key = collections.Counter()      # sessions per key of the MISSING_KEY class
     for r in rows:
-        for name in {rule_class(x) for x in r["first_rules"]}:
+        for name in r["first_rules"]:
             by_sessions[name] += 1
             after[name] += r.get("cost_after_check") or 0
         for name, lines in r["first_rules"].items():
-            by_lines[rule_class(name)] += lines
-            if rule_class(name) != name:
-                by_key[name.partition(": ")[2]] += 1
+            by_lines[name] += lines
     for name, k in by_sessions.items():
         if name.startswith(SUPERSEDED):
             continue
-        keys = ("; sessions by key: " + ", ".join(f"{key} {c}" for key, c in by_key.most_common(6))
-                if name == MISSING_KEY else "")
         out.append({"key": f"rule:{name}", "title": f"first check fails on `{name}`", "share": k / n,
                         "detail": f"{k} of {n} sessions ({k / max(len(failed), 1):.0%} of first-check "
                                f"failures), {by_lines[name]} error lines, "
-                               f"${after[name]:.2f} spent after the check in those sessions{keys}"})
+                               f"${after[name]:.2f} spent after the check in those sessions"})
     kinds, calls = collections.Counter(), collections.Counter()
     for r in rows:
         kinds.update(set(r["tool_errors"]))
@@ -1170,7 +1160,7 @@ def causes(rows):
 def _touches(r, key):
     kind, _, name = key.partition(":")
     if kind == "rule":
-        return any(rule_class(x) == name for x in r["first_rules"])
+        return name in r["first_rules"]
     if kind == "tool":
         return name in r["tool_errors"]
     return bool({"waste:memory": r["memory"], "waste:validator": r["validator_reads"],
