@@ -15,8 +15,43 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published",
-  "previousOrigin": "model"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 31 answers the paper printed",
+  "printed": {
+   "1-across": "KAMIKAZE",
+   "1-down": "KILOWATT",
+   "2-down": "MAGDALENE",
+   "3-down": "KOPJE",
+   "4-down": "ZEALOUS",
+   "5-across": "QUIVER",
+   "6-down": "UNRELATED",
+   "7-down": "VIPER",
+   "8-down": "REASON",
+   "9-down": "FOREST",
+   "10-across": "LEGUP",
+   "11-across": "APOCRYPHA",
+   "12-across": "WHALEBONE",
+   "13-across": "LARGO",
+   "14-across": "TRELLIS",
+   "15-down": "LATERALLY",
+   "16-across": "TATTOO",
+   "17-down": "OBTRUSIVE",
+   "18-down": "ARDENTLY",
+   "19-across": "PESTLE",
+   "21-across": "AUDITOR",
+   "21-down": "ABSENCE",
+   "22-down": "CONRAD",
+   "23-across": "OUTER",
+   "24-down": "TOPIC",
+   "25-across": "OASTHOUSE",
+   "26-down": "HASTE",
+   "27-across": "REPULSION",
+   "28-across": "SWIFT",
+   "29-across": "DACTYL",
+   "30-across": "SERENELY"
+  }
  },
  "annotatedBy": [
   "claude-opus-5-5"
@@ -1050,6 +1085,85 @@
    "clue": {
     "text": "A hundred Manx oxen eat it up? How bizarre!",
     "enumeration": "6"
+   },
+   "solution": "EXOTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How bizarre",
+      "at": 31,
+      "note": "an exclamation at something strikingly strange; 'How' only adds the emphasis"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 27,
+       "note": "in a down entry, going up means the letters are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "eat",
+         "at": 20,
+         "note": "eating takes something inside, so one piece is swallowed by another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "A hundred",
+           "at": 0,
+           "gives": "C",
+           "note": "C is the Roman numeral for a hundred"
+          },
+          {
+           "op": "deletion",
+           "indicators": [
+            {
+             "text": "Manx",
+             "at": 10,
+             "note": "the Manx cat of the Isle of Man has no tail, so a last letter is lost"
+            }
+           ],
+           "parts": [
+            {
+             "words": "oxen",
+             "at": 15,
+             "note": "taken as written, before it is cut short"
+            },
+            {
+             "gives": "N"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "words": "it",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A herd of a hundred cattle from the Isle of Man strangely gobbles something up.",
+     "walkthrough": "Manx cats are tailless, so 'Manx' leaves OXE. 'eat' puts IT inside C + OXE, giving CITOXE, and 'up' turns the whole lot over.",
+     "definitionFit": "Something strikingly strange or unusual, as if from a foreign land, can be called either."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Manx"
+    }
    }
   },
   {
@@ -1340,7 +1454,7 @@
      }
     ]
    },
-   "solution": "BASTHOUSE",
+   "solution": "OASTHOUSE",
    "annotationWithheld": {
     "why": "Hops in here to dry out (4-5): the answer is OAST-HOUSE, but the key holds BASTHOUSE, whose B is fixed by the model's 20-down EMBLIC; 20-down's wordplay gives EXOTIC, and the check refuses correcting either while the other holds the B",
     "clue": "Hops in here to dry out"
