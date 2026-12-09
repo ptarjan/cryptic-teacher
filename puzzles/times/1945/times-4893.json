@@ -15,8 +15,59 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "34 entries, 62 crossings, 0 conflicts, agrees with the 31 answers the paper printed",
+  "printed": {
+   "1-across": "MEANS",
+   "1-down": "MARASCHINO",
+   "2-down": "AXMINSTER",
+   "3-down": "SOUFFLE",
+   "4-across": "PICKABACK",
+   "4-down": "PEDRO",
+   "5-down": "COWED",
+   "6-down": "ALICANT",
+   "7-down": "ATLAS",
+   "8-down": "KIWI",
+   "9-across": "REMOULD",
+   "10-across": "WHITLOW",
+   "11-across": "SANGFROID",
+   "12-across": "ALSO",
+   "13-down": "WEATHEREYE",
+   "14-across": "HYTHE",
+   "15-across": "CONSTANCE",
+   "15-down": "CRA",
+   "16-down": "NED",
+   "17-down": "NONSUITED",
+   "18-across": "NURSEMAID",
+   "19-down": "EBBTIDE",
+   "20-across": "TENET",
+   "20-down": "TRAINER",
+   "21-across": "LIMB",
+   "23-across": "SIGNATURE",
+   "23-down": "SCENE",
+   "24-down": "GAMUT",
+   "27-across": "MANETTE",
+   "28-across": "FORCEMEAT",
+   "29-across": "RIDGE"
+  },
+  "looked": {
+   "22-down": {
+    "answer": "INFER",
+    "sure": 93,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "OFFSIDE",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +81,28 @@
     "text": "Indicates wealth",
     "enumeration": "5"
    },
-   "solution": "MEANS"
+   "solution": "MEANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indicates",
+      "at": 0,
+      "meaning": "a verb here: signifies, stands for"
+     },
+     {
+      "text": "wealth",
+      "at": 10,
+      "meaning": "a noun here: money and resources, as in a person of substance"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A word that signifies something indicates it, and a person of private income is said to have resources by the same word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Indicates"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +116,11 @@
     "text": "A choirman's tipple",
     "enumeration": "10"
    },
-   "solution": "MARASCHINO"
+   "solution": "MARASCHINO",
+   "annotationWithheld": {
+    "why": "A choirman's tipple: MARASCHINO is an anagram of A CHOIRMANS defined by 'tipple', but the clue has no word left to signal the anagram",
+    "clue": "A choirman's tipple"
+   }
   },
   {
    "number": 2,
@@ -58,7 +134,54 @@
     "text": "A church surmounted by a cross in Devon",
     "enumeration": "9"
    },
-   "solution": "AXMINSTER"
+   "solution": "AXMINSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Devon",
+      "at": 31,
+      "note": "the clue gives only the county; the answer is a town there"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "surmounted by",
+       "at": 9,
+       "note": "in a down entry, something surmounted has another piece standing on top of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "words": "a cross",
+       "at": 23,
+       "gives": "X",
+       "note": "an X is a diagonal cross"
+      },
+      {
+       "words": "church",
+       "at": 2,
+       "gives": "MINSTER",
+       "note": "a minster is a large or important church, as at York"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Devon church has a cross on its roof.",
+     "walkthrough": "'Surmounted by' works because this is a down entry: the cross is written above the church.",
+     "definitionFit": "The town, famous for carpets, lies in the English county of Devon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cross"
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +195,34 @@
     "text": "Suitable for one who has been ordered light nourishment",
     "enumeration": "7"
    },
-   "solution": "SOUFFLE"
+   "solution": "SOUFFLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suitable for one who has been ordered light nourishment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Suitable for one who has been ordered light nourishment",
+       "at": 0,
+       "note": "the doctor means an easily digested diet; take 'light' as airy and fluffy instead"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Light' sounds like a doctor's advice about quantity, but here it means full of air.",
+     "definitionFit": "The dish is made with beaten egg whites, so it is literally light food."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "light"
+    }
+   }
   },
   {
    "number": 4,
@@ -86,7 +236,29 @@
     "text": "One of the tasks the Selection Committee of a football club has to perform",
     "enumeration": "9"
    },
-   "solution": "PICKABACK"
+   "solution": "PICKABACK",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "PICK A BACK",
+     "parts": [
+      {
+       "words": "One of the tasks the Selection Committee of a football club has to perform",
+       "at": 0,
+       "note": "selectors choose players for each position, including the defenders"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A football club's selectors have jobs to do before each match.",
+     "walkthrough": "There is no definition: the clue describes the answer split into three words. A back is a defender, and the whole word is an old form of 'piggyback'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 4,
@@ -100,7 +272,33 @@
     "text": "Shakespearian don",
     "enumeration": "5"
    },
-   "solution": "PEDRO"
+   "solution": "PEDRO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shakespearian don",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shakespearian don",
+       "at": 0,
+       "note": "not a university scholar of Shakespeare but a Spanish nobleman in one of the plays"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Don' suggests an Oxford academic who studies Shakespeare; it is the Spanish title.",
+     "definitionFit": "Don Pedro is the Prince of Aragon in Much Ado About Nothing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "don"
+    }
+   }
   },
   {
    "number": 5,
@@ -114,7 +312,42 @@
     "text": "We split a fish",
     "enumeration": "5"
    },
-   "solution": "COWED"
+   "solution": "COWED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "split",
+       "at": 3,
+       "note": "to split something is to come between its parts, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a fish",
+       "at": 9,
+       "gives": "COD",
+       "note": "cod is a common food fish"
+      },
+      {
+       "words": "We",
+       "at": 0,
+       "gives": "WE",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people share a fish between them.",
+     "walkthrough": "There is no definition: 'split' puts WE inside COD, and that is the whole clue. The answer means intimidated."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "split"
+    }
+   }
   },
   {
    "number": 6,
@@ -128,7 +361,41 @@
     "text": "Oriental slang for Spanish wine",
     "enumeration": "7"
    },
-   "solution": "ALICANT"
+   "solution": "ALICANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spanish wine",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Oriental",
+       "at": 0,
+       "gives": "ALI",
+       "note": "Ali is a man's name common in the East, as in Ali Baba; 'Oriental' is dated usage"
+      },
+      {
+       "words": "slang",
+       "at": 9,
+       "gives": "CANT",
+       "note": "cant is the private slang of a group such as thieves"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Eastern language has a slang word for a wine from Spain.",
+     "walkthrough": "The clue seems to ask for a foreign slang term, but 'Oriental' is a man's name and 'slang' a separate piece.",
+     "definitionFit": "This red wine is named after the Mediterranean port of Alicante."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Oriental"
+    }
+   }
   },
   {
    "number": 7,
@@ -142,7 +409,45 @@
     "text": "A book finally left incomplete",
     "enumeration": "5"
    },
-   "solution": "ATLAS"
+   "solution": "ATLAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A book",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "left incomplete",
+       "at": 15,
+       "note": "something incomplete lacks its ending, so a final letter is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "finally",
+       "at": 7,
+       "gives": "ATLAST",
+       "note": "finally means at last"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author gives up on a book before finishing it.",
+     "walkthrough": "'Finally left' reads as one phrase about abandoning the book, but 'finally' is a synonym and 'left incomplete' cuts its final T.",
+     "definitionFit": "It is a bound volume of maps."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "finally"
+    }
+   }
   },
   {
    "number": 8,
@@ -156,7 +461,31 @@
     "text": "This bird can't fly",
     "enumeration": "4"
    },
-   "solution": "KIWI"
+   "solution": "KIWI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This bird can't fly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This bird can't fly",
+       "at": 0,
+       "note": "a plain description: a flightless bird, with four letters"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "New Zealand's national emblem has only tiny wings and stays on the ground."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -170,7 +499,32 @@
     "text": "Shatter it to bits, and then it nearer to the heart's desire \" (Omar)",
     "enumeration": "7"
    },
-   "solution": "REMOULD"
+   "solution": "REMOULD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shatter it to bits, and then it nearer to the heart's desire \" (Omar)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shatter it to bits, and then it nearer to the heart's desire \" (Omar)",
+       "at": 0,
+       "note": "a quotation with a word missing between 'then' and 'it': what you would do to a shattered thing to shape it afresh"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The missing word comes from Edward FitzGerald's translation of the Rubaiyat of Omar Khayyam.",
+     "definitionFit": "FitzGerald's lovers would break the world and then shape it again closer to what they want."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -184,7 +538,42 @@
     "text": "It seems just a wee bit vulgar and may cause pain",
     "enumeration": "7"
    },
-   "solution": "WHITLOW"
+   "solution": "WHITLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "may cause pain",
+      "at": 35,
+      "note": "the clue describes what the thing does; the answer is the thing itself"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "It seems just a wee bit",
+       "at": 0,
+       "gives": "WHIT",
+       "note": "a whit is a tiny amount, as in 'not a whit'"
+      },
+      {
+       "words": "vulgar",
+       "at": 24,
+       "gives": "LOW",
+       "note": "low can mean coarse or vulgar, as in low humour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something slightly coarse might hurt somebody's feelings.",
+     "walkthrough": "The pain sounds like hurt feelings, but it is a sore finger.",
+     "definitionFit": "It is a painful infected swelling beside a fingernail or toenail."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pain"
+    }
+   }
   },
   {
    "number": 11,
@@ -198,7 +587,36 @@
     "text": "This might be the R.A.F.'s doing",
     "enumeration": "9"
    },
-   "solution": "SANGFROID"
+   "solution": "SANGFROID",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "This might be the",
+       "at": 0,
+       "note": "'might be' says the letters that follow could become something else when rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "R.A.F.'s doing",
+       "at": 18,
+       "gives": "RAFSDOING",
+       "note": "taken as written, the S included"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Royal Air Force may be responsible for something.",
+     "walkthrough": "There is no definition: 'This might be the' rearranges RAFSDOING. The answer means coolness under pressure, a quality wartime airmen were praised for."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "doing"
+    }
+   }
   },
   {
    "number": 12,
@@ -212,7 +630,39 @@
     "text": "One should investigate the original source to be certain of finding it",
     "enumeration": "4"
    },
-   "solution": "ALSO"
+   "solution": "ALSO",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "One should investigate the",
+       "at": 0,
+       "note": "to investigate is to look inside, so the letters lie within the words that follow"
+      },
+      {
+       "text": "to be certain of finding it",
+       "at": 43,
+       "note": "what you are looking for is there to be found inside the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "original source",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scholar is advised to check primary sources.",
+     "walkthrough": "There is no definition: 'investigate' and 'finding it' tell you to look inside 'original source' itself."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "source"
+    }
+   }
   },
   {
    "number": 13,
@@ -226,7 +676,66 @@
     "text": "We always get there before the finish, just to see what's in the wind",
     "enumeration": "10"
    },
-   "solution": "WEATHEREYE"
+   "solution": "WEATHEREYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "just to see what's in the wind",
+      "at": 39,
+      "note": "the clue gives a purpose; the answer is the thing used for it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "We",
+       "at": 0,
+       "gives": "WE",
+       "note": "taken as written"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "get",
+         "at": 10,
+         "note": "to get something is to take it in, so one piece holds another"
+        },
+        {
+         "text": "before the finish",
+         "at": 20,
+         "note": "the inner piece arrives before the outer one has ended"
+        }
+       ],
+       "parts": [
+        {
+         "words": "always",
+         "at": 3,
+         "gives": "AYE",
+         "note": "aye is an old word for always, as in 'for aye'"
+        },
+        {
+         "words": "there",
+         "at": 14,
+         "gives": "THERE",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Curious people turn up early to find out what is going on.",
+     "walkthrough": "'Get' and 'before the finish' put THERE inside AYE, an old word for always.",
+     "definitionFit": "To keep one open is to be alert for coming changes, as a sailor watches the sky."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wind"
+    }
+   }
   },
   {
    "number": 14,
@@ -240,7 +749,31 @@
     "text": "Kentish seaport",
     "enumeration": "5"
    },
-   "solution": "HYTHE"
+   "solution": "HYTHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kentish seaport",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Kentish seaport",
+       "at": 0,
+       "note": "a plain description: a coastal town in Kent, in the south-east corner of England"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is one of the old Cinque Ports on the Channel coast, near Folkestone."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -254,7 +787,41 @@
     "text": "Observe carefully the attitude adopted by the lady",
     "enumeration": "9"
    },
-   "solution": "CONSTANCE"
+   "solution": "CONSTANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the lady",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Observe carefully",
+       "at": 0,
+       "gives": "CON",
+       "note": "to con is to study closely, an old sense"
+      },
+      {
+       "words": "the attitude adopted",
+       "at": 18,
+       "gives": "STANCE",
+       "note": "a stance is a pose or attitude someone takes up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You are told to watch how a woman is behaving.",
+     "walkthrough": "'By' only sets the pieces next to the definition.",
+     "definitionFit": "It is a woman's given name, as with the mother of Arthur in Shakespeare's King John."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "attitude"
+    }
+   }
   },
   {
    "number": 15,
@@ -272,7 +839,11 @@
    "group": [
     "15-down",
     "16-down"
-   ]
+   ],
+   "annotationWithheld": {
+    "why": "Dancer at a stretch: CRANED is an anagram of DANCER and 'at a stretch' is its only definition, so no word is left to signal the anagram",
+    "clue": "Dancer at a stretch"
+   }
   },
   {
    "number": 16,
@@ -299,7 +870,36 @@
     "text": "It's undone, and must be done up again",
     "enumeration": "9"
    },
-   "solution": "NONSUITED"
+   "solution": "NONSUITED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "and must be done up again",
+       "at": 13,
+       "note": "doing something up again is putting it together anew, so the letters are rebuilt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It's undone",
+       "at": 0,
+       "gives": "ITSUNDONE",
+       "note": "taken as written, the S included"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fastening has come loose and needs buttoning.",
+     "walkthrough": "There is no definition: 'must be done up again' rearranges ITSUNDONE. The answer is a legal word for having a lawsuit stopped."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "undone"
+    }
+   }
   },
   {
    "number": 18,
@@ -314,7 +914,34 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "NURSEMAID"
+   "solution": "NURSEMAID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Her services are rendered for quite a small charge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Her services are rendered for quite a small charge",
+       "at": 0,
+       "note": "a charge is also a person in someone's care, and a small one is a child"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Small charge' sounds like a low fee; the charge is a young child she looks after.",
+     "definitionFit": "She is employed to look after a young child, her little charge."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "charge"
+    }
+   }
   },
   {
    "number": 19,
@@ -328,7 +955,28 @@
     "text": "Stevenson's reflux",
     "enumeration": "7"
    },
-   "solution": "EBBTIDE"
+   "solution": "EBBTIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stevenson's",
+      "at": 0,
+      "meaning": "a short novel of 1894 by Robert Louis Stevenson, set in the South Seas"
+     },
+     {
+      "text": "reflux",
+      "at": 12,
+      "meaning": "a flowing back, as of the sea"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Stevenson wrote a book of this title, and reflux is the sea's movement away from the shore."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reflux"
+    }
+   }
   },
   {
    "number": 20,
@@ -342,7 +990,44 @@
     "text": "One might hold the contrary opinion and yet 'be in perfect agreement",
     "enumeration": "5"
    },
-   "solution": "TENET"
+   "solution": "TENET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One might hold",
+      "at": 0,
+      "note": "read it as 'one that people might hold'"
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "the contrary opinion and yet 'be in perfect agreement",
+       "at": 15,
+       "note": "taken the contrary way, from the other end, the word agrees perfectly with itself"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One might hold",
+       "at": 0,
+       "gives": "TENET",
+       "note": "read it as 'one that people might hold'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone can disagree with you and agree with you at the same time.",
+     "walkthrough": "The contradiction is solved by spelling: 'contrary' means read from the other end, which changes nothing. The 'opinion' is what is being held.",
+     "definitionFit": "It is a belief or principle, something a person holds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "contrary"
+    }
+   }
   },
   {
    "number": 20,
@@ -356,7 +1041,32 @@
     "text": "He keeps people up to the mark",
     "enumeration": "7"
    },
-   "solution": "TRAINER"
+   "solution": "TRAINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He keeps people up to the mark",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He keeps people up to the mark",
+       "at": 0,
+       "note": "someone who makes sure others, such as athletes, stay at the required standard"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A coach prepares athletes and keeps them fit enough to perform."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mark"
+    }
+   }
   },
   {
    "number": 21,
@@ -367,10 +1077,35 @@
    },
    "length": 4,
    "clue": {
-    "text": "66 lightly draws its breath And feels its life in every (Wordsworth)",
+    "text": "\"— lightly draws its breath And feels its life in every —\" (Wordsworth)",
     "enumeration": "4"
    },
-   "solution": "LIMB"
+   "solution": "LIMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lightly draws its breath And feels its life in every —\" (Wordsworth)",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "lightly draws its breath And feels its life in every —\" (Wordsworth)",
+       "at": 3,
+       "note": "a quotation with its last word missing: a part of a lively child's body"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The missing word ends the first verse of Wordsworth's poem 'We Are Seven'.",
+     "definitionFit": "Wordsworth's simple child feels life in each arm and leg."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -383,6 +1118,31 @@
    "clue": {
     "text": "One can't do it without thinking",
     "enumeration": "5"
+   },
+   "solution": "INFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One can't do it without thinking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One can't do it without thinking",
+       "at": 0,
+       "note": "a mental act: drawing a conclusion from evidence needs thought"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Deducing something is an act of reasoning, so it cannot happen without thought."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -397,7 +1157,35 @@
     "text": "A gurnet is, in this case, not a fish",
     "enumeration": "9"
    },
-   "solution": "SIGNATURE"
+   "solution": "SIGNATURE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in this case, not a fish",
+       "at": 13,
+       "note": "the words are not to be taken at face value here: they are only letters to rearrange"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A gurnet is",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody insists that a gurnet is no fish on this occasion.",
+     "walkthrough": "There is no definition: 'in this case, not a fish' warns that 'A gurnet is' is only letters to rearrange. A gurnet is a spiny sea fish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gurnet"
+    }
+   }
   },
   {
    "number": 23,
@@ -411,7 +1199,32 @@
     "text": "\"Allowing him a breath, a little — To monarchize\" (Richard II)",
     "enumeration": "5"
    },
-   "solution": "SCENE"
+   "solution": "SCENE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Allowing him a breath, a little — To monarchize\" (Richard II)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Allowing him a breath, a little — To monarchize\" (Richard II)",
+       "at": 0,
+       "note": "a quotation with a word missing at the dash: Death lets a king act his part on stage for a moment"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line is from Richard's speech on the death of kings, in Act 3 of Shakespeare's play.",
+     "definitionFit": "Richard pictures a king's reign as a short piece of theatre that Death permits."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -425,7 +1238,31 @@
     "text": "The octave is complete",
     "enumeration": "5"
    },
-   "solution": "GAMUT"
+   "solution": "GAMUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The octave is complete",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The octave is complete",
+       "at": 0,
+       "note": "think of a word for the whole run of musical notes, from bottom to top"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In music it is the entire scale or range of notes."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -436,8 +1273,45 @@
    },
    "length": 4,
    "clue": {
-    "text": "Game on the upbeat, as it were",
+    "text": "Game on the up-beat, as it were",
     "enumeration": "4"
+   },
+   "solution": "GOLF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "on the up",
+       "at": 5,
+       "note": "in a down entry, going up means reading from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "beat",
+       "at": 15,
+       "gives": "FLOG",
+       "note": "to flog is to beat or whip"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sport is in a cheerful, improving state.",
+     "walkthrough": "Split 'up-beat': the 'up' reads FLOG upwards in this down entry. 'As it were' admits the word is being bent.",
+     "definitionFit": "It is a sport played with clubs and a small ball."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "beat"
+    }
    }
   },
   {
@@ -451,6 +1325,34 @@
    "clue": {
     "text": "In this country, at any rate, it is the driver's right",
     "enumeration": "7"
+   },
+   "solution": "OFFSIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In this country, at any rate, it is the driver's right",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In this country, at any rate, it is the driver's right",
+       "at": 0,
+       "note": "'right' is a direction, not an entitlement: which part of the car is on a British driver's right hand?"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Right' sounds like a legal entitlement, but it is the opposite of left. British cars drive on the left, so the half nearer the middle of the road is on the right.",
+     "definitionFit": "In Britain it is the motorist's term for the right-hand half of a vehicle."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -465,7 +1367,31 @@
     "text": "Dickensian doctor",
     "enumeration": "7"
    },
-   "solution": "MANETTE"
+   "solution": "MANETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dickensian doctor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dickensian doctor",
+       "at": 0,
+       "note": "a plain description: a physician in a Dickens novel, once a prisoner in the Bastille"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "He is the physician freed from the Bastille in A Tale of Two Cities."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -479,7 +1405,34 @@
     "text": "But one is under no compulsion to eat it",
     "enumeration": "9"
    },
-   "solution": "FORCEMEAT"
+   "solution": "FORCEMEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But one is under no compulsion to eat it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But one is under no compulsion to eat it",
+       "at": 0,
+       "note": "a food whose name begins with a word for compulsion, though nobody makes you eat it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The 'But' answers the food's own name, which opens with a word for compulsion; that part really comes from 'farce', stuffing.",
+     "definitionFit": "It is a savoury stuffing whose name sounds as if you were made to eat it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "compulsion"
+    }
+   }
   },
   {
    "number": 29,
@@ -493,7 +1446,31 @@
     "text": "Complementary to a furrow",
     "enumeration": "5"
    },
-   "solution": "RIDGE"
+   "solution": "RIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Complementary to a furrow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Complementary to a furrow",
+       "at": 0,
+       "note": "in a ploughed field, the raised strip that goes with each trench"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A plough throws up a raised line of earth beside each trench it cuts."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
