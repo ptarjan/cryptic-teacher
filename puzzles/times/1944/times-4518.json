@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-06",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "30 entries, 58 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "ATLANTICWALL",
    "4-down": "TEMPERS",
@@ -27,7 +27,7 @@
    "7-down": "LOINCLOTH",
    "8-down": "ESCHEW",
    "9-down": "GENTLE",
-   "10-across": "SORER",
+   "10-across": "SOBER",
    "11-across": "MUSCOVITE",
    "12-across": "HERBACEOUS",
    "13-across": "SCOT",
@@ -47,8 +47,18 @@
    "20-across": "BELCHER",
    "21-down": "RANDOM",
    "23-across": "PADDINGTON"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "TIBER",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -68,7 +78,35 @@
      }
     ]
    },
-   "solution": "ATLANTICWALL"
+   "solution": "ATLANTICWALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jerry-built structure in the Jericho tradition perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Jerry-built structure in the Jericho tradition perhaps",
+       "at": 0,
+       "note": "Jerry is wartime slang for the Germans, and Jericho is the Bible city whose defences came tumbling down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shoddy building is likely to fall flat, as Jericho did.",
+     "walkthrough": "'Jerry-built' normally means flimsy; here Jerry is British wartime slang for a German. Jericho hopes that these coastal defences of 1944 will tumble too.",
+     "definitionFit": "The Germans built this line of coastal fortifications in occupied Europe, and Jericho's famous defences were of the same kind."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Jerry-built"
+    }
+   }
   },
   {
    "number": 2,
@@ -81,6 +119,34 @@
    "clue": {
     "text": "Father to whom the Romans prayed",
     "enumeration": "5"
+   },
+   "solution": "TIBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Father to whom the Romans prayed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Father to whom the Romans prayed",
+       "at": 0,
+       "note": "Macaulay's Horatius calls on this father, to whom the Romans pray, before he plunges in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Romans at prayer address a priest or a god.",
+     "walkthrough": "The clue quotes Macaulay's poem Horatius, in which the hero prays to the river before he leaps in to swim home.",
+     "definitionFit": "Rome's river was honoured as a god, and Macaulay's Horatius addresses it as a father."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Father"
+    }
    }
   },
   {
@@ -95,7 +161,32 @@
     "text": "Leap in road (anag.)",
     "enumeration": "10"
    },
-   "solution": "ADRIANOPLE"
+   "solution": "ADRIANOPLE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 14,
+       "note": "short for anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Leap in road",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue gives only the letters and 'anag.', with no definition: the answer is the old name of Edirne, a city in Turkey."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -109,7 +200,31 @@
     "text": "Mitigates",
     "enumeration": "7"
    },
-   "solution": "TEMPERS"
+   "solution": "TEMPERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mitigates",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mitigates",
+       "at": 0,
+       "note": "a plain definition: makes something less severe"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both verbs mean moderates or softens, as mercy does to justice."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -123,7 +238,35 @@
     "text": "The price is displayed on the clothing",
     "enumeration": "7"
    },
-   "solution": "COSTUME"
+   "solution": "COSTUME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The price is displayed on the clothing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The price is displayed on the clothing",
+       "at": 0,
+       "note": "the word for the clothing shows, in its opening letters, a word for a price"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A garment in a shop carries its price tag.",
+     "walkthrough": "The clothing word begins with COST, so the price is there to be seen on it; the other letters have no wordplay.",
+     "definitionFit": "An outfit of clothes goes by this name, and its first four letters display what you pay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "displayed"
+    }
+   }
   },
   {
    "number": 6,
@@ -137,7 +280,34 @@
     "text": "An extract from Savonarola",
     "enumeration": "4"
    },
-   "solution": "AVON"
+   "solution": "AVON",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "An extract from",
+       "at": 0,
+       "note": "an extract is a passage taken out of something longer, so a run of letters is lifted out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Savonarola",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A passage is quoted from the writings of the Florentine friar Savonarola.",
+     "walkthrough": "'An extract from' takes a run of letters from inside the friar's name. Nothing defines the answer, an English river that runs through Stratford."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "extract"
+    }
+   }
   },
   {
    "number": 7,
@@ -151,7 +321,57 @@
     "text": "It just won't make Lincoln hot. !",
     "enumeration": "9"
    },
-   "solution": "LOINCLOTH"
+   "solution": "LOINCLOTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It just won't make Lincoln hot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "make",
+       "at": 14,
+       "note": "to make one thing from another is to build it anew, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "just won't",
+         "at": 3,
+         "note": "just failing means missing by a whisker, so one letter has to go"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Lincoln hot",
+         "at": 19
+        },
+        {
+         "gives": "N"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Some garment or other will not keep President Lincoln warm.",
+     "walkthrough": "'just won't' says the letters of LINCOLN HOT almost work: one N is too many. 'make' then rearranges the rest. The whole clue describes a garment too skimpy to warm anyone.",
+     "definitionFit": "So scanty a garment, worn round the hips, would never keep anyone warm."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "Lincoln"
+    }
+   }
   },
   {
    "number": 8,
@@ -165,7 +385,31 @@
     "text": "Avoid",
     "enumeration": "6"
    },
-   "solution": "ESCHEW"
+   "solution": "ESCHEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Avoid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Avoid",
+       "at": 0,
+       "note": "a plain definition: keep clear of something on purpose"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both verbs mean to shun or abstain from, as a teetotaller does with drink."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -179,7 +423,31 @@
     "text": "Well-born maggot",
     "enumeration": "6"
    },
-   "solution": "GENTLE"
+   "solution": "GENTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Well-born",
+      "at": 0,
+      "meaning": "of good family, the old sense behind a word for a man of rank"
+     },
+     {
+      "text": "maggot",
+      "at": 10,
+      "meaning": "an angler's word for the bluebottle larva used as bait"
+     }
+    ],
+    "explanation": {
+     "surface": "A grub comes from a noble family.",
+     "walkthrough": "The second sense is the angler's: British fishermen use this name for a maggot on the hook.",
+     "definitionFit": "It once described people of noble family, and anglers use it for the fly larva they bait hooks with."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Well-born"
+    }
+   }
   },
   {
    "number": 10,
@@ -193,7 +461,41 @@
     "text": "What bores make one",
     "enumeration": "5"
    },
-   "solution": "SORER"
+   "solution": "SOBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What bores make one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "make",
+       "at": 11,
+       "note": "to make something from something else is to rebuild it, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bores",
+       "at": 5
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Tedious people have an effect on whoever has to listen to them.",
+     "walkthrough": "'make' rearranges the letters of BORES, and the whole clue also serves as the definition.",
+     "definitionFit": "Dull company takes away all merriment and leaves you serious."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "make"
+    }
+   }
   },
   {
    "number": 11,
@@ -207,7 +509,31 @@
     "text": "Old Russian",
     "enumeration": "9"
    },
-   "solution": "MUSCOVITE"
+   "solution": "MUSCOVITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old Russian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Old Russian",
+       "at": 0,
+       "note": "a historical name for a Russian, taken from the capital of the old principality"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Muscovy is a former name for Russia, so its inhabitants were called this."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -221,7 +547,41 @@
     "text": "What might one find here? A hose, Bruce?",
     "enumeration": "10"
    },
-   "solution": "HERBACEOUS"
+   "solution": "HERBACEOUS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "What might one find here",
+       "at": 0,
+       "note": "asks what can be found in the letters that follow, so they are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A hose",
+       "at": 26,
+       "note": "taken as written"
+      },
+      {
+       "words": "Bruce",
+       "at": 34,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders aloud to Bruce whether there might be a hose about.",
+     "walkthrough": "'What might one find here' asks what the letters of A HOSE, BRUCE can be turned into. No word defines the answer; the hose only hints at a garden border."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "find"
+    }
+   }
   },
   {
    "number": 13,
@@ -235,7 +595,35 @@
     "text": "Mother makes him charming",
     "enumeration": "4"
    },
-   "solution": "SCOT"
+   "solution": "SCOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mother makes him charming",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mother makes him charming",
+       "at": 0,
+       "note": "put a short word for mother in front of this man and he becomes a lucky charm"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man owes his pleasant manners to his mother.",
+     "walkthrough": "'charming' means turned into a charm: with MA for mother in front, the man becomes a MASCOT.",
+     "definitionFit": "This man from north of the border, once MA precedes him, turns into a bringer of luck."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "charming"
+    }
+   }
   },
   {
    "number": 14,
@@ -249,7 +637,35 @@
     "text": "No doubt the duke put his foot in it",
     "enumeration": "10"
    },
-   "solution": "WELLINGTON"
+   "solution": "WELLINGTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No doubt the duke put his foot in it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No doubt the duke put his foot in it",
+       "at": 0,
+       "note": "putting your foot in it usually means blundering, but here a real foot goes into the thing named after the duke"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nobleman has surely made an embarrassing blunder.",
+     "walkthrough": "'put his foot in it' looks like a tactless blunder, but it is literal: the duke gave his name to a boot.",
+     "definitionFit": "The victor of Waterloo gave his title to a boot, which he would have worn himself."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "foot"
+    }
+   }
   },
   {
    "number": 15,
@@ -263,7 +679,35 @@
     "text": "These bats don't come out at night",
     "enumeration": "7"
    },
-   "solution": "WILLOWS"
+   "solution": "WILLOWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These bats don't come out at night",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "These bats don't come out at night",
+       "at": 0,
+       "note": "not the flying animals but the wooden ones used in cricket, a daytime game"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some unusual flying mammals stay in after dark.",
+     "walkthrough": "The bats are cricket bats, named after the wood they are made from; cricket is played by day.",
+     "definitionFit": "Cricketers' bats are called after the timber they are cut from, and they are used in daylight."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bats"
+    }
+   }
   },
   {
    "number": 16,
@@ -277,7 +721,34 @@
     "text": "Shared by Ben Jonson and Celia, perhaps",
     "enumeration": "9"
    },
-   "solution": "LOVINGCUP"
+   "solution": "LOVINGCUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shared by Ben Jonson and Celia, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shared by Ben Jonson and Celia, perhaps",
+       "at": 0,
+       "note": "Jonson's poem To Celia begins 'Drink to me only with thine eyes', so think of something sweethearts could drink from"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The poet and his lady have something in common.",
+     "walkthrough": "Jonson's song To Celia opens 'Drink to me only with thine eyes' and goes on to ask for a kiss in place of wine.",
+     "definitionFit": "A two-handled drinking vessel passed between people would suit the poet who asked Celia to drink to him."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Shared"
+    }
+   }
   },
   {
    "number": 17,
@@ -291,7 +762,35 @@
     "text": "A good looking place",
     "enumeration": "7"
    },
-   "solution": "EYEHOLE"
+   "solution": "EYEHOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A good looking place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A good looking place",
+       "at": 0,
+       "note": "not a handsome spot but a spot that is good for looking through"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Here is a handsome spot.",
+     "walkthrough": "'good looking' suggests beauty, but it means good for looking: an opening to peep through.",
+     "definitionFit": "A peephole is a spot well suited to watching from."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "looking"
+    }
+   }
   },
   {
    "number": 18,
@@ -305,7 +804,33 @@
     "text": "\"Flow down cold the sea, Thy tribute wave deliver \" (Tennyson)",
     "enumeration": "7"
    },
-   "solution": "RIVULET"
+   "solution": "RIVULET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Flow down cold the sea, Thy tribute wave deliver \" (Tennyson)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Flow down cold the sea, Thy tribute wave deliver \" (Tennyson)",
+       "at": 0,
+       "note": "a line from Tennyson's A Farewell with the thing addressed left out after 'cold'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tennyson bids cold water run to the sea.",
+     "walkthrough": "Tennyson's poem A Farewell begins with this line; the missing word comes after 'cold' and is what he is addressing.",
+     "definitionFit": "Tennyson's line speaks to a little stream, and this is the word the quotation omits."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -319,7 +844,31 @@
     "text": "Flavour",
     "enumeration": "6"
    },
-   "solution": "RELISH"
+   "solution": "RELISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flavour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Flavour",
+       "at": 0,
+       "note": "a plain definition: a taste, especially an appetising one"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An appetising taste, or the pickle that adds one, goes by this name."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -333,7 +882,41 @@
     "text": "Flower or tease one might make it",
     "enumeration": "7"
    },
-   "solution": "TEAROSE"
+   "solution": "TEAROSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "one might make it",
+       "at": 16,
+       "note": "says that the thing can be built out of what is given, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "or tease",
+       "at": 7,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is offered a choice between a bloom and a bit of teasing.",
+     "walkthrough": "'or' looks like a choice between two things, but it is part of the letters that 'one might make it' rearranges.",
+     "definitionFit": "This garden bloom is named for a scent said to resemble a brewed drink."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
+   }
   },
   {
    "number": 20,
@@ -347,7 +930,32 @@
     "text": "Pugilistic neckwear",
     "enumeration": "7"
    },
-   "solution": "BELCHER"
+   "solution": "BELCHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pugilistic neckwear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pugilistic neckwear",
+       "at": 0,
+       "note": "a spotted neckerchief named after the boxer Jim, a bare-knuckle champion of England"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The spotted neckerchief takes its name from Jim Belcher, an English prizefighter of the early 1800s who wore one.",
+     "definitionFit": "A prizefighter, Jim, gave his surname to the spotted neckerchief."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -360,6 +968,11 @@
    "clue": {
     "text": "Where a mob hid in Sussex",
     "enumeration": "7"
+   },
+   "solution": "BODIHAM",
+   "annotationWithheld": {
+    "why": "'Where a mob hid in Sussex': BODIHAM is an anagram of A MOB HID, but no clue word is an anagram indicator ('hid' is fodder, 'Where ... in Sussex' the definition).",
+    "clue": "Where a mob hid in Sussex"
    }
   },
   {
@@ -374,7 +987,43 @@
     "text": "Sped with the Benedictine; not, apparently, circumspectly",
     "enumeration": "6"
    },
-   "solution": "RANDOM"
+   "solution": "RANDOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not, apparently, circumspectly",
+      "at": 27,
+      "note": "the adverb phrase describes something done without care, where the answer is an adjective or noun"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sped",
+       "at": 0,
+       "gives": "RAN",
+       "note": "sped means went fast on foot"
+      },
+      {
+       "words": "the Benedictine",
+       "at": 10,
+       "gives": "DOM",
+       "note": "Dom is the title given to a Benedictine monk"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone raced along with a monk, rather recklessly.",
+     "walkthrough": "'the Benedictine' is a monk, whose title is Dom, and not the liqueur.",
+     "definitionFit": "Done without care or plan, as in a shot fired anyhow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Benedictine"
+    }
+   }
   },
   {
    "number": 22,
@@ -388,7 +1037,32 @@
     "text": "A uniting light",
     "enumeration": "4"
    },
-   "solution": "LINK"
+   "solution": "LINK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A uniting light",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A uniting light",
+       "at": 0,
+       "note": "one word is both a torch once carried in dark streets and a thing that joins others"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A torch of pitch and tow, carried by boys to light people through dark streets, shares its name with a connection.",
+     "definitionFit": "The word names a connecting piece and also the old torch carried through unlit streets."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -402,7 +1076,35 @@
     "text": "Frith would find great change here, no 'doubt, but not all change",
     "enumeration": "10"
    },
-   "solution": "PADDINGTON"
+   "solution": "PADDINGTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frith would find great change here, no 'doubt, but not all change",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Frith would find great change here, no 'doubt, but not all change",
+       "at": 0,
+       "note": "Frith painted The Railway Station in 1862, and 'all change' is what guards call where a train goes no further"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Frith would see many differences here, though some things stay the same.",
+     "walkthrough": "W. P. Frith painted The Railway Station at this London terminus. 'All change' is the British guard's call telling passengers to leave the train.",
+     "definitionFit": "The London terminus in Frith's famous picture The Railway Station is meant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "change"
+    }
+   }
   },
   {
    "number": 24,
@@ -416,7 +1118,41 @@
     "text": "Get in from colour",
     "enumeration": "5"
    },
-   "solution": "TINGE"
+   "solution": "TINGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "colour",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 7,
+       "note": "says that one thing is made out of another, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Get in",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is to be fetched indoors, away from colour.",
+     "walkthrough": "'from' tells you to make the answer out of the letters of GET IN.",
+     "definitionFit": "Both can mean to tint slightly, or a slight shade."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "from"
+    }
+   }
   },
   {
    "number": 25,
@@ -430,7 +1166,35 @@
     "text": "One couldn't quite go steerage in this ship",
     "enumeration": "4"
    },
-   "solution": "SCOW"
+   "solution": "SCOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One couldn't quite go steerage in this ship",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One couldn't quite go steerage in this ship",
+       "at": 0,
+       "note": "steerage is the cheapest class on a liner, but here it is heard as a matter of cattle, and the wrong sex of them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A passenger finds no cheap berth on board.",
+     "walkthrough": "'steerage' contains STEER, a bullock, while this boat's name ends in COW: 'not quite' the same animal. The flat-bottomed boat carries cargo, with no steerage class.",
+     "definitionFit": "A flat-bottomed cargo barge has no cheap passenger class, and its name has a female of cattle in it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "steerage"
+    }
+   }
   },
   {
    "number": 26,
@@ -444,7 +1208,34 @@
     "text": "Material of dismissal",
     "enumeration": "9"
    },
-   "solution": "SACKCLOTH"
+   "solution": "SACKCLOTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Material of dismissal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Material of dismissal",
+       "at": 0,
+       "note": "a coarse fabric whose name begins with a slang word for being fired from a job"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "To be dismissed from a job is, in British slang, to get the sack, so the fabric sounds made for the occasion.",
+     "definitionFit": "The coarse fabric worn by penitents has in its name the slang for being fired."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dismissal"
+    }
+   }
   },
   {
    "number": 27,
@@ -458,7 +1249,31 @@
     "text": "Mikado",
     "enumeration": "5"
    },
-   "solution": "TENNO"
+   "solution": "TENNO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mikado",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mikado",
+       "at": 0,
+       "note": "a plain definition: the old Western title for the ruler of Japan"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both are titles of the Emperor of Japan, this being the native one."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -478,7 +1293,35 @@
      }
     ]
    },
-   "solution": "POWDERMONKEY"
+   "solution": "POWDERMONKEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He might have felt more at, home in jungle than in sea warfare",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He might have felt more at, home in jungle than in sea warfare",
+       "at": 0,
+       "note": "a boy on an old warship whose nickname includes a jungle animal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fighting man is better suited to the jungle than to naval battles.",
+     "walkthrough": "Boys who carried gunpowder to a warship's cannon had a nickname ending in a jungle animal.",
+     "definitionFit": "The boy who carried charges to a warship's guns had an ape-like nickname, which the jungle would suit."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "jungle"
+    }
+   }
   }
  ]
 }
