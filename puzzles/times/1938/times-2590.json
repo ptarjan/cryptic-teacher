@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "33 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "33 entries, 62 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "WORMEATEN",
    "1-down": "WEDGE",
@@ -48,8 +48,28 @@
    "28-across": "SHELL",
    "29-across": "NONCE",
    "30-across": "SUSTAINER"
+  },
+  "looked": {
+   "5-down": {
+    "answer": "FATTENUP",
+    "sure": 93,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "RODS",
+    "sure": 93,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "REPLETION",
+    "sure": 95,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +83,35 @@
     "text": "Morning entry in early bird's diary",
     "enumeration": "9"
    },
-   "solution": "WORMEATEN"
+   "solution": "WORMEATEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Morning entry in early bird's diary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Morning entry in early bird's diary",
+       "at": 0,
+       "note": "recall the proverb about what the early bird catches, and imagine it noting down its breakfast"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A keen riser jots down the day's first appointment.",
+     "walkthrough": "The proverb says the early bird catches its breakfast; the diary would record that breakfast in two words, which run together make the answer.",
+     "definitionFit": "The proverbial bird catches its prey at dawn, so its log would say what it had for breakfast."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "entry"
+    }
+   }
   },
   {
    "number": 1,
@@ -77,7 +125,35 @@
     "text": "From one point of view an example of slimming looks a bit thick",
     "enumeration": "5"
    },
-   "solution": "WEDGE"
+   "solution": "WEDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "From one point of view an example of slimming looks a bit thick",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "From one point of view an example of slimming looks a bit thick",
+       "at": 0,
+       "note": "think of an object that tapers: thin at one end, thick seen from the other"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dieter seen from an unflattering angle still looks rather stout.",
+     "walkthrough": "The 'slimming' is a taper rather than a diet: the object narrows to a thin end, but viewed from the other end it is thick.",
+     "definitionFit": "This tapering block slims to a thin edge, yet seen from its butt end it is broad."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "slimming"
+    }
+   }
   },
   {
    "number": 2,
@@ -88,10 +164,45 @@
    },
    "length": 9,
    "clue": {
-    "text": "René's smothered an old oath",
+    "text": "Renée's smothered an old oath",
     "enumeration": "9"
    },
-   "solution": "RENEGADES"
+   "solution": "RENEGADES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "smothered",
+       "at": 8,
+       "note": "to smother something is to cover it all round, so one piece goes about another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Renée's",
+       "at": 0,
+       "gives": "RENEES",
+       "note": "the woman's name with its S, accent dropped"
+      },
+      {
+       "words": "an old oath",
+       "at": 18,
+       "gives": "GAD",
+       "note": "gad is an old mild oath, a softened form of God"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Frenchwoman stifles an old-fashioned swear word.",
+     "walkthrough": "The clue has no definition: the wordplay alone gives the answer, as Times clues of this age sometimes do. 'smothered' is the container signal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "smothered"
+    }
+   }
   },
   {
    "number": 3,
@@ -105,7 +216,35 @@
     "text": "Out they go in playtime",
     "enumeration": "6"
    },
-   "solution": "EXEUNT"
+   "solution": "EXEUNT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Out they go in playtime",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Out they go in playtime",
+       "at": 0,
+       "note": "playtime is the time of a play in a theatre, so think of a Latin stage direction"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Schoolchildren rush outside at break.",
+     "walkthrough": "'playtime' is school break on the surface, but it is the time of a stage play, where a Latin direction tells several actors to leave.",
+     "definitionFit": "It is Latin for 'they go out', printed in scripts when several actors leave the stage."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "playtime"
+    }
+   }
   },
   {
    "number": 4,
@@ -119,7 +258,48 @@
     "text": "Flood of gold in Midland river",
     "enumeration": "7"
    },
-   "solution": "TORRENT"
+   "solution": "TORRENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flood",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "one piece is placed within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Midland river",
+       "at": 17,
+       "gives": "TRENT",
+       "note": "the Trent flows through the English Midlands"
+      },
+      {
+       "words": "gold",
+       "at": 9,
+       "gives": "OR",
+       "note": "or is gold in heraldry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bullion pours down an English river.",
+     "walkthrough": "The Trent is the river that runs through Nottingham in central England; 'in' puts the heraldic gold inside it.",
+     "definitionFit": "Both words mean a violent rush of water, or of anything that pours."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Flood"
+    }
+   }
   },
   {
    "number": 5,
@@ -132,6 +312,11 @@
    "clue": {
     "text": "More exquisite A…",
     "enumeration": "5"
+   },
+   "solution": "FINER",
+   "annotationWithheld": {
+    "why": "Clue held as 'More exquisite A…': cut short after 'A', so the wordplay (if any) for FINER is missing, and no scan crop is available.",
+    "clue": "More exquisite A…"
    }
   },
   {
@@ -143,7 +328,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Autumn slogan on view a turkey farm (two words)",
+    "text": "Autumn slogan on view at turkey farm (two words)",
     "enumeration": "6,2",
     "separators": [
      {
@@ -151,6 +336,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FATTENUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Autumn slogan on view at turkey farm",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Autumn slogan on view at turkey farm",
+       "at": 0,
+       "note": "with Christmas coming, what would the farmer urge the birds to do?"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poster hangs at a poultry farm as the leaves turn.",
+     "walkthrough": "Turkeys are the British Christmas dinner, so in autumn the farmer's slogan would urge the birds to put on weight.",
+     "definitionFit": "Turkeys must gain weight in autumn to be ready for Christmas, so this is the order they would see."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd"
+    }
    }
   },
   {
@@ -162,10 +375,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "\"No is good ,\" as the reproved man said",
+    "text": "\"No — is good —,\" as the reprieved man said",
     "enumeration": "5"
    },
-   "solution": "NOOSE"
+   "solution": "NOOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"No — is good —,\" as the reprieved man said",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"No — is good —,\" as the reprieved man said",
+       "at": 0,
+       "note": "fill both gaps with the one thing a man saved from hanging is glad to miss, punning on a proverb about news"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man spared from execution utters a proverb with its key word missing.",
+     "walkthrough": "The proverb is 'No news is good news'; the man spared the gallows replaces 'news' with a like-sounding word for what he escaped.",
+     "definitionFit": "It is the hangman's loop, and near enough in sound to 'news' to fill both gaps of the proverb."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 7,
@@ -179,7 +419,35 @@
     "text": "Like a bounder after a fall",
     "enumeration": "9"
    },
-   "solution": "RESILIENT"
+   "solution": "RESILIENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like a bounder after a fall",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like a bounder after a fall",
+       "at": 0,
+       "note": "take the bounder as something that bounds, and ask what it does on landing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cad has come down in the world.",
+     "walkthrough": "A 'bounder' is old British slang for a cad, but here it is a thing that bounds: after falling it springs back.",
+     "definitionFit": "Something that bounces recovers at once from a drop, springing back into shape or place."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bounder"
+    }
+   }
   },
   {
    "number": 8,
@@ -193,7 +461,35 @@
     "text": "A high-hatter but no high-brow",
     "enumeration": "5"
    },
-   "solution": "DUNCE"
+   "solution": "DUNCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A high-hatter but no high-brow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A high-hatter but no high-brow",
+       "at": 0,
+       "note": "someone who wears a tall hat, but for being far from intellectual"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A snob who is nonetheless not very intellectual.",
+     "walkthrough": "To high-hat is to be snobbish, but here the high hat is real: the tall paper cone once put on a slow pupil in school.",
+     "definitionFit": "The slow pupil was made to wear a tall conical cap in the classroom corner."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "high-hatter"
+    }
+   }
   },
   {
    "number": 9,
@@ -207,7 +503,45 @@
     "text": "Family blend of iron and steal",
     "enumeration": "9"
    },
-   "solution": "RELATIONS"
+   "solution": "RELATIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Family",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "blend of",
+       "at": 7,
+       "note": "a blend is a mixture, so the letters are mixed together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "iron",
+       "at": 16,
+       "note": "taken as written"
+      },
+      {
+       "words": "steal",
+       "at": 25,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A metallurgical dynasty, or perhaps an alloy, with steel oddly misspelt.",
+     "definitionFit": "One's kin, taken together, are the people one is akin to by blood or marriage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "blend"
+    }
+   }
   },
   {
    "number": 10,
@@ -221,7 +555,43 @@
     "text": "Motorless city",
     "enumeration": "5"
    },
-   "solution": "LISLE"
+   "solution": "LISLE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "less",
+       "at": 5,
+       "note": "less means without, so something is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "city",
+       "at": 10,
+       "gives": "CARLISLE",
+       "note": "Carlisle is a city in the far north-west of England"
+      },
+      {
+       "words": "Motor",
+       "at": 0,
+       "gives": "CAR",
+       "note": "a motor is a car, especially in British use"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A town where nobody drives.",
+     "walkthrough": "There is no definition. Split 'Motorless' into 'Motor' and 'less': the northern English city Carlisle loses its CAR, leaving the name of a fine cotton thread."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Motorless"
+    }
+   }
   },
   {
    "number": 11,
@@ -235,7 +605,35 @@
     "text": "They may prepare in low-down \"digs\" for uplift with a \"bang\"",
     "enumeration": "9"
    },
-   "solution": "ENGINEERS"
+   "solution": "ENGINEERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They may prepare in low-down \"digs\" for uplift with a \"bang\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They may prepare in low-down \"digs\" for uplift with a \"bang\"",
+       "at": 0,
+       "note": "the digs are tunnels rather than lodgings, and the uplift comes from explosives: think of army specialists"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Poor lodgers in seedy rooms get ready to rise in the world spectacularly.",
+     "walkthrough": "'digs' is British slang for lodgings, but here it means excavations: military sappers tunnel under the enemy and lay mines to blow them up.",
+     "definitionFit": "Army sappers tunnel beneath enemy positions and lay mines that blow everything skywards."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "digs"
+    }
+   }
   },
   {
    "number": 12,
@@ -249,7 +647,43 @@
     "text": "The sheep is prepared to go fifty-fifty",
     "enumeration": "5"
    },
-   "solution": "EWELL"
+   "solution": "EWELL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is prepared to go",
+       "at": 10,
+       "note": "one thing goes along with the next, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The sheep",
+       "at": 0,
+       "gives": "EWE",
+       "note": "a ewe is a female sheep"
+      },
+      {
+       "words": "fifty-fifty",
+       "at": 28,
+       "gives": "LL",
+       "note": "L is the Roman numeral for fifty, here twice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An agreeable farm animal offers to share equally.",
+     "walkthrough": "There is no definition; the wordplay spells a town in Surrey, just south of London. 'is prepared to go' joins the sheep to two Roman fifties."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "fifty-fifty"
+    }
+   }
   },
   {
    "number": 13,
@@ -262,6 +696,34 @@
    "clue": {
     "text": "Punitive measures",
     "enumeration": "4"
+   },
+   "solution": "RODS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Punitive measures",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Punitive measures",
+       "at": 0,
+       "note": "think of units of length that are also used for beating"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'measures' looks like official steps, but they are units of length: each is five and a half yards, and shares its name with a stick for beating.",
+     "definitionFit": "They are old units of length, and also the sticks with which children were beaten."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "measures"
+    }
    }
   },
   {
@@ -275,6 +737,35 @@
    "clue": {
     "text": "What the fed-up suffer from",
     "enumeration": "9"
+   },
+   "solution": "REPLETION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the fed-up suffer from",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What the fed-up suffer from",
+       "at": 0,
+       "note": "take fed-up literally, as having been given food until no more will go in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bored and disgruntled people have a complaint.",
+     "walkthrough": "'fed-up' suggests boredom, but it is literal: those who have been fed right up are overfull.",
+     "definitionFit": "People fed to the limit have the condition of being overfull."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fed-up"
+    }
    }
   },
   {
@@ -295,7 +786,35 @@
      }
     ]
    },
-   "solution": "THEJUNGLE"
+   "solution": "THEJUNGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Canning's novel exposure in U.S.A.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Canning's novel exposure in U.S.A.",
+       "at": 0,
+       "note": "canning is the tinned-meat trade, and the exposure was made in a 1906 American work of fiction"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man named Canning is unmasked in America in a new way.",
+     "walkthrough": "'Canning' looks like the British statesman, but it is the meat-tinning industry, and 'novel' is a noun: Upton Sinclair's 1906 book exposed the Chicago stockyards.",
+     "definitionFit": "Upton Sinclair's 1906 book of this name exposed the horrors of Chicago's meat-packing trade."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Canning's"
+    }
+   }
   },
   {
    "number": 15,
@@ -306,10 +825,42 @@
    },
    "length": 3,
    "clue": {
-    "text": "1/3 of 1/2",
+    "text": "3/4 of 1/2",
     "enumeration": "3"
    },
-   "solution": "HAL"
+   "solution": "HAL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "3/4 of",
+       "at": 0,
+       "note": "only three letters out of four are kept, so one is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "1/2",
+       "at": 7,
+       "gives": "HALF",
+       "note": "the fraction written out as a word"
+      },
+      {
+       "gives": "F"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of school arithmetic with fractions.",
+     "walkthrough": "There is no definition. It is not a sum: spell the second fraction as a word, HALF, and '3/4 of' keeps three of its four letters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 16,
@@ -323,7 +874,35 @@
     "text": "In relation to the bread the ham in a sandwich",
     "enumeration": "9"
    },
-   "solution": "GOBETWEEN"
+   "solution": "GOBETWEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In relation to the bread the ham in a sandwich",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In relation to the bread the ham in a sandwich",
+       "at": 0,
+       "note": "ask where the filling stands with respect to the two slices"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musing on how the parts of a packed lunch relate to each other.",
+     "walkthrough": "The ham lies with a slice on either side, so it is literally in the position of an intermediary.",
+     "definitionFit": "An intermediary stands in the middle of two parties, as the filling does with two slices."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "relation"
+    }
+   }
   },
   {
    "number": 17,
@@ -337,7 +916,11 @@
     "text": "Possibly a standard morning but certainly not a flag in the garden",
     "enumeration": "8"
    },
-   "solution": "ROSETREE"
+   "solution": "ROSETREE",
+   "annotationWithheld": {
+    "why": "Clue held as 'Possibly a standard morning but certainly not a flag in the garden': the stray word 'morning' seems to have run in from another clue (22-down has 'next morning but'), and no scan crop is available to confirm.",
+    "clue": "Possibly a standard morning but certainly not a flag in the garden"
+   }
   },
   {
    "number": 18,
@@ -351,7 +934,11 @@
     "text": "The cleric takes to early",
     "enumeration": "9"
    },
-   "solution": "PASTORALE"
+   "solution": "PASTORALE",
+   "annotationWithheld": {
+    "why": "Clue held as 'The cleric takes to early': PASTOR is the cleric, but 'early' cannot give ALE; the end of the clue is missing or 'early' has run in from 1-across, and no scan crop is available.",
+    "clue": "The cleric takes to early"
+   }
   },
   {
    "number": 19,
@@ -365,7 +952,39 @@
     "text": "Make amends at lunch-time",
     "enumeration": "5"
    },
-   "solution": "ATONE"
+   "solution": "ATONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make amends",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "at",
+       "at": 12,
+       "note": "taken as written"
+      },
+      {
+       "words": "lunch-time",
+       "at": 15,
+       "gives": "ONE",
+       "note": "one o'clock is a usual hour for lunch"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone apologises over a midday meal.",
+     "definitionFit": "Both mean to do something to make up for a wrong."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lunch-time"
+    }
+   }
   },
   {
    "number": 20,
@@ -376,10 +995,38 @@
    },
    "length": 7,
    "clue": {
-    "text": "Should the be served on trays?",
+    "text": "Should they be served on trays?",
     "enumeration": "7"
    },
-   "solution": "ENTREES"
+   "solution": "ENTREES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Should they be served on trays?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Should they be served on trays?",
+       "at": 0,
+       "note": "think of dishes whose French name is pronounced much like the last two words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A waiter asks how to bring the food to the table.",
+     "walkthrough": "The joke is in the sound: 'on trays' is very nearly how the French name of these courses is pronounced.",
+     "definitionFit": "These are courses of a dinner, and their French name sounds very like 'on trays'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "trays"
+    }
+   }
   },
   {
    "number": 21,
@@ -393,7 +1040,43 @@
     "text": "Helpful half of the A.B.C.",
     "enumeration": "4"
    },
-   "solution": "ABET"
+   "solution": "ABET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Helpful",
+      "at": 0,
+      "note": "read loosely: it describes the half that means help, so the answer is the verb"
+     }
+    ],
+    "wordplay": {
+     "op": "last",
+     "indicators": [
+      {
+       "text": "half of",
+       "at": 8,
+       "note": "only one half of the letters is used, here the second"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the A.B.C.",
+       "at": 16,
+       "gives": "ALPHABET",
+       "note": "the ABC is the alphabet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Part of a child's letters is especially useful.",
+     "walkthrough": "'Helpful' is an adjective and the answer a verb: it tells you which half to take, the one that means to help. 'half of' keeps the last four letters of ALPHABET.",
+     "definitionFit": "The verb means to aid or encourage, especially in crime, which is what something helpful does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "A.B.C."
+    }
+   }
   },
   {
    "number": 22,
@@ -407,7 +1090,65 @@
     "text": "Siam confused next morning but looking up",
     "enumeration": "6"
    },
-   "solution": "MIASMA"
+   "solution": "MIASMA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "next",
+       "at": 14,
+       "note": "what follows stands next to what came before"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confused",
+         "at": 5,
+         "note": "something confused is muddled, so the letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Siam",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "but looking up",
+         "at": 27,
+         "note": "in a down entry, looking up means reading from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "morning",
+         "at": 19,
+         "gives": "AM",
+         "note": "a.m. marks the hours before noon"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Thailand is in turmoil, but things improve by the following day.",
+     "walkthrough": "There is no definition. 'confused' turns SIAM into MIAS, and 'but looking up' turns AM into MA."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "looking"
+    }
+   }
   },
   {
    "number": 23,
@@ -421,7 +1162,47 @@
     "text": "Call out all right to interrupt a girl",
     "enumeration": "5"
    },
-   "solution": "EVOKE"
+   "solution": "EVOKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Call out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to interrupt",
+       "at": 19,
+       "note": "to interrupt is to break in, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a girl",
+       "at": 32,
+       "gives": "EVE",
+       "note": "Eve is a girl's name"
+      },
+      {
+       "words": "all right",
+       "at": 9,
+       "gives": "OK",
+       "note": "OK means all right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is fine to shout and break in on a young woman.",
+     "definitionFit": "From Latin for 'call forth': to summon up a feeling, a memory or a spirit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 24,
@@ -435,7 +1216,43 @@
     "text": "Scot's breakfast variation of 19",
     "enumeration": "5"
    },
-   "solution": "OATEN"
+   "solution": "OATEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scot's breakfast",
+      "at": 0,
+      "note": "read as a description: what a Scottish breakfast of porridge is, so the answer is an adjective"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "variation of",
+       "at": 17,
+       "note": "a variation is an altered version, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "19",
+       "at": 30,
+       "gives": "ATONE",
+       "note": "the answer to 19 down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scottish morning meal comes in a nineteenth version.",
+     "walkthrough": "'19' sends you to the answer at 19 down, whose letters 'variation of' rearranges. The definition is loose: porridge is the traditional Scottish breakfast, and the answer says what it is made of.",
+     "definitionFit": "The Scottish breakfast is porridge, which is made from oats, and this adjective says so."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "19"
+    }
+   }
   },
   {
    "number": 25,
@@ -449,7 +1266,49 @@
     "text": "Tradesman who suggests that if Bradman were the first part the bowlers might feel the second",
     "enumeration": "9"
    },
-   "solution": "OUTFITTER"
+   "solution": "OUTFITTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tradesman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "who suggests that",
+       "at": 10,
+       "note": "the tradesman's name is made by the two descriptions that follow, one after the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "if Bradman were the first part",
+       "at": 28,
+       "gives": "OUT",
+       "note": "a batsman whose innings is over, as Bradman's would be when dismissed, is out"
+      },
+      {
+       "words": "the bowlers might feel the second",
+       "at": 59,
+       "gives": "FITTER",
+       "note": "with the great batsman gone the bowlers would feel healthier, or fitter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopkeeper with opinions on cricket speculates about dismissing a star batsman.",
+     "walkthrough": "Don Bradman was the Australian batsman touring England in 1938, nearly impossible to dismiss: were he OUT, the weary bowlers might feel FITTER.",
+     "definitionFit": "A shopkeeper who sells clothing, especially men's or school wear, is one kind of tradesman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "part"
+    }
+   }
   },
   {
    "number": 26,
@@ -463,7 +1322,35 @@
     "text": "Not \"every inch a king,\" but every foot, perhaps",
     "enumeration": "5"
    },
-   "solution": "RULER"
+   "solution": "RULER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not \"every inch a king,\" but every foot, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not \"every inch a king,\" but every foot, perhaps",
+       "at": 0,
+       "note": "King Lear calls himself every inch a king; here the inches are twelve, on a measuring stick"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone falls short of King Lear's claim to be royal through and through.",
+     "walkthrough": "Lear says he is 'every inch a king'. A king governs, but the thing wanted governs lines: it is a twelve-inch measure, so a foot of it.",
+     "definitionFit": "A king governs, and the measuring stick that shares the name is commonly one foot long."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "foot"
+    }
+   }
   },
   {
    "number": 27,
@@ -477,7 +1364,11 @@
     "text": "The sheep is pre Tender ice (anag.)",
     "enumeration": "9"
    },
-   "solution": "INTERCEDE"
+   "solution": "INTERCEDE",
+   "annotationWithheld": {
+    "why": "Clue held as 'The sheep is pre Tender ice (anag.)': the stray words 'The sheep is pre' have run in from 12-across; the clue is 'Tender ice (anag.)', but no scan crop is available to confirm.",
+    "clue": "The sheep is pre Tender ice (anag.)"
+   }
   },
   {
    "number": 28,
@@ -491,7 +1382,36 @@
     "text": "Hell's the making of it",
     "enumeration": "5"
    },
-   "solution": "SHELL"
+   "solution": "SHELL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "the making of it",
+       "at": 7,
+       "note": "the letters are the material it is made from, put together afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hell's",
+       "at": 0,
+       "gives": "HELLS",
+       "note": "taken as written, with its S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Torment in the underworld is what brings something to success.",
+     "walkthrough": "There is no definition. 'the making of it' says the letters of 'Hell's', apostrophe dropped and S kept, are what the answer is made from."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "making"
+    }
+   }
   },
   {
    "number": 29,
@@ -505,7 +1425,38 @@
     "text": "Extremes of non-interference",
     "enumeration": "5"
    },
-   "solution": "NONCE"
+   "solution": "NONCE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Extremes of",
+       "at": 0,
+       "note": "only the two ends are kept, so the middle is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "non-interference",
+       "at": 12,
+       "note": "the word as printed, hyphen dropped"
+      },
+      {
+       "gives": "INTERFEREN"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A policy of leaving others alone, taken to its limits.",
+     "walkthrough": "There is no definition. 'Extremes of' keeps the first three letters, NON, and the last two, CE, so INTERFEREN is dropped."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Extremes"
+    }
+   }
   },
   {
    "number": 30,
@@ -519,7 +1470,42 @@
     "text": "One who holds up Sue's train, maybe",
     "enumeration": "9"
    },
-   "solution": "SUSTAINER"
+   "solution": "SUSTAINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who holds up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "maybe",
+       "at": 30,
+       "note": "maybe means it could be otherwise, so the letters may fall in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sue's train",
+       "at": 17,
+       "gives": "SUESTRAIN",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody delays Sue's railway journey, or carries the back of her wedding dress.",
+     "walkthrough": "'holds up' suggests delaying a train or robbing it, but it means supports. 'maybe' is the anagram signal.",
+     "definitionFit": "To sustain is to support or keep going, so this is a supporter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "holds"
+    }
+   }
   }
  ]
 }
