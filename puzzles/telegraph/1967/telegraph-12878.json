@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
+  "model": "opus",
   "date": "2026-12-09",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 26 answers the paper printed",
+  "check": "28 entries, 48 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
   "printed": {
    "1-down": "DINNER",
    "2-down": "CATARACT",
@@ -46,8 +46,18 @@
    "26-across": "CASTLE",
    "27-across": "GUN",
    "28-across": "ARNO"
+  },
+  "looked": {
+   "13-across": {
+    "answer": "BREAKINGTHENEWS",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +71,35 @@
     "text": "Possibly the gong that precedes it!",
     "enumeration": "6"
    },
-   "solution": "DINNER"
+   "solution": "DINNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Possibly the gong that precedes it!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Possibly the gong that precedes it!",
+       "at": 0,
+       "note": "the gong is struck to call the household to table, and as a maker of loud noise it could itself be given the name of what follows"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A struck gong announces something that is about to follow it.",
+     "walkthrough": "A gong makes a din, so it might be called a 'din-ner'; it is also what sounds before the evening meal.",
+     "definitionFit": "In a grand house a gong is sounded to announce the evening meal."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "gong"
+    }
+   }
   },
   {
    "number": 2,
@@ -75,7 +113,31 @@
     "text": "Drop of water in sight?",
     "enumeration": "8"
    },
-   "solution": "CATARACT"
+   "solution": "CATARACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drop of water",
+      "at": 0,
+      "meaning": "a drop here is a fall from a height, as a river makes over a cliff"
+     },
+     {
+      "text": "in sight",
+      "at": 14,
+      "meaning": "a clouding of the lens of the eye, so something found in one's sight"
+     }
+    ],
+    "explanation": {
+     "surface": "A single bead of water has just come into view.",
+     "walkthrough": "'Drop' looks like a tiny bead, but it is a huge waterfall; 'in sight' is meant medically.",
+     "definitionFit": "A large waterfall is a drop of water, and the same word names a clouded lens that spoils the eyesight."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Drop"
+    }
+   }
   },
   {
    "number": 3,
@@ -95,7 +157,31 @@
      }
     ]
    },
-   "solution": "CURTAINLECTURES"
+   "solution": "CURTAINLECTURES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perhaps a post-drama course",
+      "at": 0,
+      "meaning": "a series of talks given once the play has come to its end in the theatre"
+     },
+     {
+      "text": "self-expression by retiring wives",
+      "at": 31,
+      "meaning": "scoldings given to a husband in bed, once hidden behind its hangings"
+     }
+    ],
+    "explanation": {
+     "surface": "Shy wives take a class in expressing themselves after the play.",
+     "walkthrough": "'Retiring' suggests shy, but these wives are going to bed, where old four-posters had hangings drawn round them.",
+     "definitionFit": "The phrase is an old name for a wife's bedtime tellings-off; taken literally, it suggests talks after the stage drapes fall."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "retiring"
+    }
+   }
   },
   {
    "number": 4,
@@ -109,7 +195,52 @@
     "text": "Many before our generation have had this quality",
     "enumeration": "7"
    },
-   "solution": "COURAGE"
+   "solution": "COURAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this quality",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 5,
+       "note": "before means ahead of, so one piece stands in front of what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Many",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred, a large number"
+      },
+      {
+       "words": "our",
+       "at": 12
+      },
+      {
+       "words": "generation",
+       "at": 16,
+       "gives": "AGE",
+       "note": "a generation is an age, a period of people's lives"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Our ancestors are praised for a virtue they possessed.",
+     "walkthrough": "The clue reads as a remark about our forebears, which disguises a string of pieces laid end to end.",
+     "definitionFit": "Bravery is a quality a person may have."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Many"
+    }
+   }
   },
   {
    "number": 5,
@@ -137,7 +268,35 @@
      }
     ]
    },
-   "solution": "PASSTHEHATROUND"
+   "solution": "PASSTHEHATROUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How to make money in crowns?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How to make money in crowns?",
+       "at": 0,
+       "note": "crowns suggests old five-shilling coins, but here they are the tops of headgear, into which people drop their contributions"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders how to earn their cash in five-shilling coins.",
+     "walkthrough": "A crown was an old British coin worth five shillings; it is also the top part of a hat, where a collection gathers.",
+     "definitionFit": "Sending headgear among a crowd for donations is a way of collecting money inside it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "crowns"
+    }
+   }
   },
   {
    "number": 6,
@@ -151,7 +310,35 @@
     "text": "Its pride is a growth of capital",
     "enumeration": "6"
    },
-   "solution": "LONDON"
+   "solution": "LONDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its pride is a growth of capital",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its pride is a growth of capital",
+       "at": 0,
+       "note": "growth is a plant and capital is a city: adding 'pride' to the city's name gives a common garden flower"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A business boasts of how its investments have increased.",
+     "walkthrough": "'Growth of capital' sounds like finance, but London pride is a small pink-flowered saxifrage common in British gardens.",
+     "definitionFit": "The English capital lends its name to a garden plant called its 'pride'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 7,
@@ -165,7 +352,37 @@
     "text": "Alternatively an overseas port",
     "enumeration": "4"
    },
-   "solution": "ORAN"
+   "solution": "ORAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "overseas port",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Alternatively",
+       "at": 0,
+       "gives": "OR",
+       "note": "'or' introduces an alternative"
+      },
+      {
+       "words": "an",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A foreign harbour is suggested as another choice.",
+     "definitionFit": "It is a harbour city on the coast of Algeria, overseas from Britain."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -179,7 +396,38 @@
     "text": "A princess of light opera for grand opera",
     "enumeration": "4"
    },
-   "solution": "AIDA"
+   "solution": "AIDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "grand opera",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "princess of light opera",
+       "at": 2,
+       "gives": "IDA",
+       "note": "Princess Ida is the title character of a Gilbert and Sullivan comic opera"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A singer of operetta royalty moves up to serious opera.",
+     "walkthrough": "Gilbert and Sullivan wrote English comic operas in the Victorian era; one is Princess Ida.",
+     "definitionFit": "Verdi's spectacle set in ancient Egypt is a famous example of the form."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -193,7 +441,43 @@
     "text": "You are aware, one hears, of the international body",
     "enumeration": "3"
    },
-   "solution": "UNO"
+   "solution": "UNO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the international body",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "UNO",
+     "indicators": [
+      {
+       "text": "one hears",
+       "at": 15,
+       "note": "what one hears is taken by its sound, not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "You are aware",
+       "at": 0,
+       "gives": "YOUKNOW",
+       "note": "to be aware of something is to know it, so 'you know'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour says that you have heard about a global organisation.",
+     "walkthrough": "'One hears' reads as gossip, but it tells you to say 'you know' and write what you hear.",
+     "definitionFit": "The initials stand for the United Nations Organization, to which most countries belong."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hears"
+    }
+   }
   },
   {
    "number": 10,
@@ -207,7 +491,34 @@
     "text": "Directors afloat?",
     "enumeration": "6"
    },
-   "solution": "ABOARD"
+   "solution": "ABOARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Directors afloat?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Directors afloat?",
+       "at": 0,
+       "note": "a company's directors sit as one group; name that group with its article, close the gap, and you are on a ship"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A company's directors form 'a board'; run together, that is where they would be if they were at sea.",
+     "definitionFit": "To be afloat may be to be on a ship, and a company's directors are collectively a board."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Directors"
+    }
+   }
   },
   {
    "number": 11,
@@ -221,7 +532,39 @@
     "text": "Untouched in ambassadorial quality",
     "enumeration": "6"
    },
-   "solution": "INTACT"
+   "solution": "INTACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Untouched",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 10
+      },
+      {
+       "words": "ambassadorial quality",
+       "at": 13,
+       "gives": "TACT",
+       "note": "an ambassador needs tact, the skill of not giving offence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's diplomatic polish has not been affected at all.",
+     "walkthrough": "'In' looks like a small joining word, but it supplies its own two letters.",
+     "definitionFit": "Something left whole and undamaged has not been touched."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 12,
@@ -235,7 +578,33 @@
     "text": "He's opposed to the visitor",
     "enumeration": "8"
    },
-   "solution": "RESIDENT"
+   "solution": "RESIDENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's opposed to the visitor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He's opposed to the visitor",
+       "at": 0,
+       "note": "opposed means opposite in kind rather than hostile: the visitor is only passing through, while this one lives in the place"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Opposed' suggests hostility, but it only means contrasted: one person stays, the other merely calls.",
+     "definitionFit": "A person who lives in a place is the opposite of one who only calls there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "opposed"
+    }
+   }
   },
   {
    "number": 13,
@@ -258,6 +627,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BREAKINGTHENEWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Informatively ruining the output of Fleet Street?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Informatively ruining the output of Fleet Street?",
+       "at": 0,
+       "note": "Fleet Street was home to the papers; smashing what they produce is also a way to say telling someone what has happened"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is spoiling the work of the national newspapers.",
+     "walkthrough": "Fleet Street is the London street where Britain's national papers were produced. Their output is news, and to ruin a thing is to break it.",
+     "definitionFit": "Being the first to tell someone of an event is informative, though the idiom literally suggests smashing what journalists produce."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ruining"
+    }
    }
   },
   {
@@ -272,7 +670,46 @@
     "text": "We have consumed the duck, that's the trouble!",
     "enumeration": "3"
    },
-   "solution": "WOE"
+   "solution": "WOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the trouble",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "have consumed",
+       "at": 3,
+       "note": "to have consumed something is to have it inside you, so one part holds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "We",
+       "at": 0
+      },
+      {
+       "words": "the duck",
+       "at": 17,
+       "gives": "O",
+       "note": "a duck is a score of nought in cricket, written O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Diners admit that the bird is gone and that this is the problem.",
+     "walkthrough": "The duck is not dinner: it is a batsman's score of nought in cricket, which looks like the letter O.",
+     "definitionFit": "Great distress or affliction is trouble for whoever suffers it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "duck"
+    }
+   }
   },
   {
    "number": 15,
@@ -286,7 +723,43 @@
     "text": "Grim struggles, they sound, to get board and lodging at Oxford",
     "enumeration": "7"
    },
-   "solution": "BATTELS"
+   "solution": "BATTELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "board and lodging at Oxford",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "BATTELS",
+     "indicators": [
+      {
+       "text": "they sound",
+       "at": 16,
+       "note": "to sound like something is to share its noise, not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Grim struggles",
+       "at": 0,
+       "gives": "BATTLES",
+       "note": "battles are fierce and deadly struggles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It seems students fight bitterly for a place to live and eat at university.",
+     "walkthrough": "'They sound' tells you to say 'battles' and write the Oxford word pronounced the same way.",
+     "definitionFit": "At Oxford this is the college account for a student's food and accommodation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 16,
@@ -300,7 +773,39 @@
     "text": "A quiet call from the woodland",
     "enumeration": "3"
    },
-   "solution": "ASH"
+   "solution": "ASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from the woodland",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "quiet call",
+       "at": 2,
+       "gives": "SH",
+       "note": "'sh' is what one says to call for silence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soft cry drifts out of the trees.",
+     "walkthrough": "The 'quiet call' is not a soft cry but a call for quiet.",
+     "definitionFit": "A tree of this kind, or its timber, comes from woods."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quiet"
+    }
+   }
   },
   {
    "number": 17,
@@ -314,7 +819,48 @@
     "text": "Done, making a number more than angry!",
     "enumeration": "7"
    },
-   "solution": "CHEATED"
+   "solution": "CHEATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Done",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "more than",
+       "at": 22,
+       "note": "more than signals something extra added on to what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a number",
+       "at": 13,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred"
+      },
+      {
+       "words": "angry",
+       "at": 32,
+       "gives": "HEATED",
+       "note": "an angry argument is a heated one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has been finished that has left several people furious.",
+     "walkthrough": "'Done' looks like finished, but in slang to be done is to be swindled.",
+     "definitionFit": "In slang, a person who has been done has been swindled."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Done"
+    }
+   }
   },
   {
    "number": 18,
@@ -328,7 +874,30 @@
     "text": "Once a native of Scotland, now of a Communist State",
     "enumeration": "8"
    },
-   "solution": "ALBANIAN"
+   "solution": "ALBANIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Once a native of Scotland",
+      "at": 0,
+      "meaning": "an inhabitant of the old northern kingdom whose Gaelic name is Alba"
+     },
+     {
+      "text": "now of a Communist State",
+      "at": 27,
+      "meaning": "belonging to a Balkan country that was under Communist rule when the clue was printed"
+     }
+    ],
+    "explanation": {
+     "surface": "A Scot has emigrated to live behind the Iron Curtain.",
+     "walkthrough": "The clue dates from 1967, when Albania was Communist; the same word once described people of Alba, or Albany, in Scotland.",
+     "definitionFit": "The word once meant a person of Alba (Scotland), and now means a person from Tirana's country, Communist in 1967."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "native"
+    }
+   }
   },
   {
    "number": 19,
@@ -348,7 +917,48 @@
      }
     ]
    },
-   "solution": "INNSIGN"
+   "solution": "INNSIGN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of public interest",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Entry",
+       "at": 0,
+       "gives": "IN",
+       "note": "a way in is marked IN"
+      },
+      {
+       "words": "point",
+       "at": 6,
+       "gives": "N",
+       "note": "N is north, a point of the compass"
+      },
+      {
+       "words": "notice",
+       "at": 12,
+       "gives": "SIGN",
+       "note": "a notice put up to be read is a sign"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A notice at the entrance tells people something they ought to know.",
+     "walkthrough": "'Public' hints at a public house, the full British name for a pub, and the board hanging outside one.",
+     "definitionFit": "The painted board outside a public house is of interest to anyone looking for a pub."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "public"
+    }
+   }
   },
   {
    "number": 20,
@@ -368,7 +978,41 @@
      }
     ]
    },
-   "solution": "CHIEFCONSTABLES"
+   "solution": "CHIEFCONSTABLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the county police",
+      "at": 61
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Foremost",
+       "at": 0,
+       "gives": "CHIEF",
+       "note": "chief means leading or most important"
+      },
+      {
+       "words": "works of an Eastern counties' painter",
+       "at": 9,
+       "gives": "CONSTABLES",
+       "note": "John Constable painted the Suffolk and Essex countryside, so his pictures are Constables"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Police officers give their opinion on a regional artist's finest pictures.",
+     "walkthrough": "John Constable was an English landscape painter from Suffolk, in eastern England; a painting is called by its artist's name.",
+     "definitionFit": "In Britain each county's police force is headed by an officer of this rank."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "works"
+    }
+   }
   },
   {
    "number": 21,
@@ -382,7 +1026,58 @@
     "text": "Exhausted half the beef before the gala",
     "enumeration": "6"
    },
-   "solution": "EFFETE"
+   "solution": "EFFETE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exhausted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 24,
+       "note": "before means ahead of, so one piece stands in front of what follows"
+      }
+     ],
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "half the",
+         "at": 10,
+         "note": "half means that only two of the four letters are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "beef",
+         "at": 19
+        }
+       ]
+      },
+      {
+       "words": "the gala",
+       "at": 31,
+       "gives": "FETE",
+       "note": "a gala is a festive event, a fete"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Greedy people ate up much of the meat ahead of the party.",
+     "walkthrough": "'Exhausted' looks like used up the meat, but it describes someone worn out. 'Half' leaves EF, the second part of BEEF.",
+     "definitionFit": "Something worn out, with its vigour spent, is exhausted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Exhausted"
+    }
+   }
   },
   {
    "number": 22,
@@ -396,7 +1091,46 @@
     "text": "Having a meal from a tin one gets in for instance",
     "enumeration": "6"
    },
-   "solution": "EATING"
+   "solution": "EATING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having a meal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "one gets in",
+       "at": 25,
+       "note": "getting in means going inside, so one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "for instance",
+       "at": 37,
+       "gives": "EG",
+       "note": "e.g. is short for 'exempli gratia', for instance"
+      },
+      {
+       "words": "a tin",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone dines on canned food they have bought.",
+     "walkthrough": "'One gets in' sounds like buying supplies, but it puts A TIN inside EG.",
+     "definitionFit": "A person having a meal is taking food."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gets"
+    }
+   }
   },
   {
    "number": 23,
@@ -416,7 +1150,42 @@
      }
     ]
    },
-   "solution": "ALLFOURS"
+   "solution": "ALLFOURS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Man's earliest means of progress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "entirely",
+       "at": 34,
+       "gives": "ALL",
+       "note": "entirely means all, as in 'all alone'"
+      },
+      {
+       "words": "figures",
+       "at": 48,
+       "gives": "FOURS",
+       "note": "fours are examples of figures, or numbers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A history of early transport is told wholly in statistics.",
+     "walkthrough": "'Man's earliest' suggests prehistory, but it is each person's own infancy: a baby crawls on hands and knees.",
+     "definitionFit": "A baby first gets about by crawling on hands and knees."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "earliest"
+    }
+   }
   },
   {
    "number": 24,
@@ -430,7 +1199,30 @@
     "text": "Important part, but it's heavy",
     "enumeration": "4"
    },
-   "solution": "LEAD"
+   "solution": "LEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Important part",
+      "at": 0,
+      "meaning": "the principal role in a play or film"
+     },
+     {
+      "text": "it's heavy",
+      "at": 20,
+      "meaning": "a dense grey metal, a byword for weight"
+     }
+    ],
+    "explanation": {
+     "surface": "An actor has a major role, but it is a burden.",
+     "walkthrough": "The two senses are spelt alike but pronounced differently: one rhymes with 'need', the other with 'bed'.",
+     "definitionFit": "The principal role in a play is an important part, and the metal of the same spelling is proverbially heavy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heavy"
+    }
+   }
   },
   {
    "number": 25,
@@ -444,7 +1236,33 @@
     "text": "Rhetorically flowered",
     "enumeration": "6"
    },
-   "solution": "ORNATE"
+   "solution": "ORNATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rhetorically flowered",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Rhetorically flowered",
+       "at": 0,
+       "note": "flowers of rhetoric are fancy turns of phrase, so the style of speech is elaborately decorated"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "No blooms are involved: 'flowers of speech' are the showy phrases of an orator.",
+     "definitionFit": "Flowery speech or writing is elaborately decorated."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flowered"
+    }
+   }
   },
   {
    "number": 26,
@@ -458,7 +1276,30 @@
     "text": "Defensive position that can be taken up on board",
     "enumeration": "6"
    },
-   "solution": "CASTLE"
+   "solution": "CASTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Defensive position",
+      "at": 0,
+      "meaning": "a stronghold built with walls and towers"
+     },
+     {
+      "text": "that can be taken up on board",
+      "at": 19,
+      "meaning": "the board is for chess, where a corner piece may be captured or lifted"
+     }
+    ],
+    "explanation": {
+     "surface": "Sailors on a ship can man a post to fend off attackers.",
+     "walkthrough": "'On board' suggests a ship, but the board is a chessboard, where this is another name for the rook.",
+     "definitionFit": "A fortress is a defensive position, and a rook, its chess namesake, is taken on a board."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "board"
+    }
+   }
   },
   {
    "number": 27,
@@ -472,7 +1313,34 @@
     "text": "Both Johnny and Annie were told to get it",
     "enumeration": "3"
    },
-   "solution": "GUN"
+   "solution": "GUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Both Johnny and Annie were told to get it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Both Johnny and Annie were told to get it",
+       "at": 0,
+       "note": "each name begins a well-known order: Johnny's is in the wartime song 'Over There', Annie's is the title of a musical"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two children are sent to fetch something.",
+     "walkthrough": "'Johnny, get your gun' opens the First World War song 'Over There'; 'Annie Get Your Gun' is Irving Berlin's musical.",
+     "definitionFit": "The song 'Over There' and an Irving Berlin musical both order someone to fetch this weapon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "told"
+    }
+   }
   },
   {
    "number": 28,
@@ -486,7 +1354,42 @@
     "text": "Italian flower from 7 down",
     "enumeration": "4"
    },
-   "solution": "ARNO"
+   "solution": "ARNO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Italian flower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 15,
+       "note": "from means made out of, so new letters order comes out of the old"
+      }
+     ],
+     "parts": [
+      {
+       "words": "7 down",
+       "at": 20,
+       "gives": "ORAN",
+       "note": "the solution at 7 down, the Algerian port"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bloom from Italy has been picked out of another place.",
+     "walkthrough": "'Flower' is not a bloom: it is a thing that flows. Rearrange ORAN, the answer at 7 down.",
+     "definitionFit": "A river flows, and this one runs through Florence and Pisa."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flower"
+    }
+   }
   }
  ]
 }
