@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-08",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 18 answers the paper printed; printed-crossing fills: 13-across",
+  "model": "opus",
+  "date": "2026-12-09",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 18 answers the paper printed",
   "printed": {
    "4-down": "ECLAT",
    "5-down": "REGIMENTS",
@@ -38,8 +38,48 @@
    "24-across": "ENTICER",
    "25-across": "PATENTS",
    "26-across": "MOONLIGHTSONATA"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "COWL",
+    "sure": 98,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "OPIUMDEN",
+    "sure": 99,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "OPERA",
+    "sure": 95,
+    "flag": false
+   },
+   "8-across": {
+    "answer": "WRITERS",
+    "sure": 82,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "UMLAUT",
+    "sure": 96,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "SLEEPWALKING",
+    "sure": 98,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "SHOECREAM",
+    "sure": 92,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -58,6 +98,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CHOCOLATECREAMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such dainties",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may",
+       "at": 14,
+       "note": "may says what these letters could turn into if they were put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "coalesce to charm",
+       "at": 18,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Delicate little treats blend together into something delightful.",
+     "walkthrough": "'may' is the only anagram signal, and 'coalesce', which looks like an instruction to combine, is part of the fodder.",
+     "definitionFit": "These are sweets with a soft fondant filling, so they count as dainty things to eat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "coalesce"
+    }
    }
   },
   {
@@ -71,6 +146,34 @@
    "clue": {
     "text": "Monk's hood, but not aconite",
     "enumeration": "4"
+   },
+   "solution": "COWL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Monk's hood, but not aconite",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Monk's hood, but not aconite",
+       "at": 0,
+       "note": "monkshood is a plant, also called aconite; ruling the plant out leaves what a monk really wears on his head"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Monkshood, written as one word, is the poisonous plant aconite; the clue rules that out, so take the two words at face value.",
+     "definitionFit": "It is the loose head covering attached to a friar's habit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hood"
+    }
    }
   },
   {
@@ -90,6 +193,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "OPIUMDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A kind of smoking-room",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A kind of smoking-room",
+       "at": 0,
+       "note": "not the lounge of a club or hotel set aside for cigars, but a place where something stronger than tobacco goes in the pipe"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A smoking-room suggests a gentleman's club and cigars; here the pipes hold a narcotic.",
+     "definitionFit": "Addicts went there to smoke the drug, so it is literally a room for smoking."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "smoking-room"
+    }
    }
   },
   {
@@ -103,6 +234,34 @@
    "clue": {
     "text": "They'd \"show you the works\" at this show of course",
     "enumeration": "5"
+   },
+   "solution": "OPERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They'd \"show you the works\" at this show of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They'd \"show you the works\" at this show of course",
+       "at": 0,
+       "note": "the works are not machinery but musical compositions, staged by singers and an orchestra"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'The works' sounds like a factory tour or the inside of a watch; a composer's pieces are works too.",
+     "definitionFit": "It is a musical stage performance, where a composer's works are shown to an audience."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "works"
+    }
    }
   },
   {
@@ -117,7 +276,32 @@
     "text": "Brilliance",
     "enumeration": "5"
    },
-   "solution": "ECLAT"
+   "solution": "ECLAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brilliance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Brilliance",
+       "at": 0,
+       "note": "a straight definition: dazzling success or display, in a word borrowed from French"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a plain one-word definition with no wordplay.",
+     "definitionFit": "Both words mean dazzling display or conspicuous success."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -131,7 +315,34 @@
     "text": "Where you find men in force",
     "enumeration": "9"
    },
-   "solution": "REGIMENTS"
+   "solution": "REGIMENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where you find men in force",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where you find men in force",
+       "at": 0,
+       "note": "in force means in large numbers, and a force is also an army: think of its large units"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'In force' usually means in strength; here the force is also an army, and the men are its soldiers.",
+     "definitionFit": "These are large army units, so soldiers gather in them in great numbers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "force"
+    }
+   }
   },
   {
    "number": 6,
@@ -145,7 +356,49 @@
     "text": "No victory for emptiness, though sharp",
     "enumeration": "6"
    },
-   "solution": "ACUITY"
+   "solution": "ACUITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sharp",
+      "at": 33,
+      "note": "the clue gives an adjective where the answer is the noun for being that way"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "No",
+       "at": 0,
+       "note": "no means something is absent, so a piece has to be taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "emptiness",
+       "at": 15,
+       "gives": "VACUITY",
+       "note": "vacuity is the state of being empty"
+      },
+      {
+       "words": "victory",
+       "at": 3,
+       "gives": "V",
+       "note": "V stands for victory, as in the V-sign"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being hollow wins nothing, however keen-edged one may be.",
+     "walkthrough": "'No' removes the V of wartime V-signs from VACUITY. The definition is loose: 'sharp' is an adjective and the answer is a noun.",
+     "definitionFit": "Keenness of sight or mind is meant, the quality a sharp person or sharp eye has."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "victory"
+    }
+   }
   },
   {
    "number": 7,
@@ -165,7 +418,32 @@
      }
     ]
    },
-   "solution": "SALADDAYS"
+   "solution": "SALADDAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"My- - When I was green in judgment\" (Ant, and Cleo.)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"My- - When I was green in judgment\" (Ant, and Cleo.)",
+       "at": 0,
+       "note": "Cleopatra in Shakespeare's Antony and Cleopatra looks back on her inexperienced youth; fill in the missing words"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a quotation to complete, from the end of Act 1 of Antony and Cleopatra; there is no wordplay.",
+     "definitionFit": "Cleopatra's phrase for her time of youthful inexperience has become the ordinary idiom for it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -178,6 +456,34 @@
    "clue": {
     "text": "One must take them literally at their word",
     "enumeration": "7"
+   },
+   "solution": "WRITERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One must take them literally at their word",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One must take them literally at their word",
+       "at": 0,
+       "note": "literally here means to the letter: these people are known to us only through the words they put on a page"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "To take people at their word is normally to trust them; here the words are all that the public gets from them.",
+     "definitionFit": "Authors deal in words, so a reader can only take them by what is on the page."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "word"
+    }
    }
   },
   {
@@ -189,8 +495,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "Radio returned;'. very disappointing",
+    "text": "Radio returned; very disappointing",
     "enumeration": "7"
+   },
+   "solution": "SETBACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very disappointing",
+      "at": 16,
+      "note": "the clue describes such an event with an adjective, where the answer is the noun for it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Radio",
+       "at": 0,
+       "gives": "SET",
+       "note": "a set is an old word for a radio receiver"
+      },
+      {
+       "words": "returned",
+       "at": 6,
+       "gives": "BACK",
+       "note": "someone who has returned is back"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wireless has been sent back because it was such a let-down.",
+     "walkthrough": "'returned' looks like a signal to read something backwards, but it simply means BACK.",
+     "definitionFit": "A reverse or check to one's progress is a disappointing thing, though the clue words it as an adjective."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "returned"
+    }
    }
   },
   {
@@ -211,7 +553,34 @@
      }
     ]
    },
-   "solution": "LEGPULL"
+   "solution": "LEGPULL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a cricket joke",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a cricket joke",
+       "at": 0,
+       "note": "both halves of this kind of joke are terms from cricket, for a side of the field and for a stroke, but the sport has nothing to do with it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In cricket, leg is one side of the field and a pull is a stroke to that side; despite its sound, the thing wanted is just a bit of teasing.",
+     "definitionFit": "It is a hoax or tease played on someone, from the idiom of pulling a person's limb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cricket"
+    }
+   }
   },
   {
    "number": 11,
@@ -224,6 +593,34 @@
    "clue": {
     "text": "It has a literally dotty sign",
     "enumeration": "6"
+   },
+   "solution": "UMLAUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It has a literally dotty sign",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It has a literally dotty sign",
+       "at": 0,
+       "note": "dotty normally means crazy; here it means made of dots, and literally points to letters of the alphabet"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Dotty' is taken as 'consisting of dots', and 'literally' hints that the sign goes on a letter.",
+     "definitionFit": "The German vowel change is marked by a pair of dots placed above the letter."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dotty"
+    }
    }
   },
   {
@@ -235,10 +632,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "One 'may be at the hands of 24",
+    "text": "One may be at the hands of 24",
     "enumeration": "7"
    },
-   "solution": "TEMPTED"
+   "solution": "TEMPTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One may be at the hands of 24",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One may be at the hands of 24",
+       "at": 0,
+       "note": "24 stands for the answer at 24 across, a person; say what that person's victim may be"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The number 24 sends you to the answer at 24 across; this one says what such a person does to you.",
+     "definitionFit": "A person who lures others leaves them feeling drawn towards doing wrong."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -252,7 +674,33 @@
     "text": "Unpremeditated and purposeless progress",
     "enumeration": "12"
    },
-   "solution": "SLEEPWALKING"
+   "solution": "SLEEPWALKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unpremeditated and purposeless progress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Unpremeditated and purposeless progress",
+       "at": 0,
+       "note": "progress here is movement on foot, made by someone with no conscious plan or aim"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Progress' suggests improvement; here it is just going along on foot, by someone not conscious.",
+     "definitionFit": "A somnambulist moves about without planning it and without any aim."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "progress"
+    }
+   }
   },
   {
    "number": 13,
@@ -271,6 +719,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SHOECREAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Only a dandified horse would use it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Only a dandified horse would use it",
+       "at": 0,
+       "note": "dandies polish their footwear, and a horse has footwear too, of iron; what would a vain one put on it?"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A horse wears iron on its feet, and only a very vain one would polish it as a dandy does his leather.",
+     "definitionFit": "It is a polish for footwear, which a horse too fond of its looks might rub on its own."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "horse"
+    }
    }
   },
   {
@@ -285,7 +761,33 @@
     "text": "A cart clip (anag.)",
     "enumeration": "9"
    },
-   "solution": "PRACTICAL"
+   "solution": "PRACTICAL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "the standard abbreviation telling you the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A cart clip",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is fodder and label only, with no definition."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -299,7 +801,42 @@
     "text": "A royal floral trophy",
     "enumeration": "7"
    },
-   "solution": "KINGCUP"
+   "solution": "KINGCUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A royal floral trophy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "royal",
+       "at": 2,
+       "gives": "KING",
+       "note": "a king is a royal person"
+      },
+      {
+       "words": "trophy",
+       "at": 15,
+       "gives": "CUP",
+       "note": "a cup is the prize given to a winner"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A monarch's prize made out of flowers.",
+     "walkthrough": "'floral' tells you that the two pieces, KING and CUP, join to name a flower: the marsh marigold of British wet meadows.",
+     "definitionFit": "The marsh marigold is a flower whose name sounds like a monarch's prize."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trophy"
+    }
+   }
   },
   {
    "number": 16,
@@ -313,7 +850,32 @@
     "text": "The Nizam's diamond city",
     "enumeration": "8"
    },
-   "solution": "GOLCONDA"
+   "solution": "GOLCONDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Nizam's diamond city",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The Nizam's diamond city",
+       "at": 0,
+       "note": "the Nizam ruled Hyderabad in India; near his capital stood an old fortress city famous for its diamond trade"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is general knowledge: the Nizam was the ruler of Hyderabad, in southern India.",
+     "definitionFit": "The ruined fortress city near Hyderabad was once renowned for cutting and trading diamonds."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -333,7 +895,34 @@
      }
     ]
    },
-   "solution": "WALKINGSHOES"
+   "solution": "WALKINGSHOES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unspeakable brogues, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Unspeakable brogues, perhaps",
+       "at": 0,
+       "note": "a brogue is an Irish accent or a sturdy piece of footwear; one that cannot be spoken must be the second"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A brogue can be an accent, which you speak, or stout footwear, which you cannot: 'Unspeakable' rules out the accent.",
+     "definitionFit": "Brogues are stout leather footwear, an example of what one wears for a country stroll."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Unspeakable"
+    }
+   }
   },
   {
    "number": 18,
@@ -347,7 +936,33 @@
     "text": "July 25 was the day to remember this",
     "enumeration": "6"
    },
-   "solution": "GROTTO"
+   "solution": "GROTTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "July 25 was the day to remember this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "July 25 was the day to remember this",
+       "at": 0,
+       "note": "July 25 is St James's Day, when London children built little shell shrines in the street and begged pennies to 'remember' them"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "On St James's Day London children built small caves of oyster shells and begged passers-by for pennies, asking them to remember the structure.",
+     "definitionFit": "Children's cry on St James's Day asked people to remember their little oyster-shell cave."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "remember"
+    }
+   }
   },
   {
    "number": 19,
@@ -358,10 +973,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "This egg is a' chestnut",
+    "text": "This egg is a chestnut",
     "enumeration": "7"
    },
-   "solution": "CURATES"
+   "solution": "CURATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This egg is a chestnut",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This egg is a chestnut",
+       "at": 0,
+       "note": "a chestnut is a stale old joke; here it is the one about the timid young clergyman whose breakfast was good in parts"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A chestnut is a stale joke. In an 1895 Punch cartoon a timid junior clergyman, served a bad egg by his bishop, says parts of it are excellent.",
+     "definitionFit": "The proverbial egg that is 'good in parts' belongs to a junior clergyman in an old Punch joke."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "chestnut"
+    }
+   }
   },
   {
    "number": 20,
@@ -375,7 +1017,34 @@
     "text": "The sheep gets it in the neck",
     "enumeration": "5"
    },
-   "solution": "SCRAG"
+   "solution": "SCRAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sheep gets it in the neck",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The sheep gets it in the neck",
+       "at": 0,
+       "note": "to get it in the neck is to be punished severely, but here it is where a cheap, bony cut of mutton is found"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Gets it in the neck' is British slang for being punished; here it says literally where a sheep has this cut of meat.",
+     "definitionFit": "It is the butcher's word for the bony end of a sheep's neck."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "neck"
+    }
+   }
   },
   {
    "number": 21,
@@ -389,7 +1058,28 @@
     "text": "An exquisite selection",
     "enumeration": "6"
    },
-   "solution": "CHOICE"
+   "solution": "CHOICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "exquisite",
+      "at": 3,
+      "meaning": "an adjective: of specially fine quality, as of fruit or cuts of meat"
+     },
+     {
+      "text": "selection",
+      "at": 13,
+      "meaning": "a noun: the act of picking, or the thing picked"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two words look like one phrase, but each defines the answer by itself, first as an adjective and then as a noun.",
+     "definitionFit": "As an adjective it means of fine quality; as a noun it is the thing one picks."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -403,7 +1093,36 @@
     "text": "Excel at a picnic ?",
     "enumeration": "5"
    },
-   "solution": "OUTDO"
+   "solution": "OUTDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Excel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "OUT DO",
+     "parts": [
+      {
+       "words": "at a picnic",
+       "at": 6,
+       "note": "a picnic is a party held in the open air, so it can be called by two short words, one for outdoors and one for a party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone shines at an outdoor meal.",
+     "walkthrough": "A 'do' is British slang for a party, and a picnic is one held outdoors; the question mark owns up to the whimsy.",
+     "definitionFit": "To excel someone is to surpass them in what they do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "picnic"
+    }
+   }
   },
   {
    "number": 23,
@@ -416,6 +1135,46 @@
    "clue": {
     "text": "O come up Neddy!",
     "enumeration": "4"
+   },
+   "solution": "OSSA",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "O",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "come up",
+         "at": 2,
+         "note": "in a down clue, coming up means being read from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Neddy",
+         "at": 10,
+         "gives": "ASS",
+         "note": "Neddy is a pet name for a donkey"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rider coaxes a reluctant donkey up a slope.",
+     "walkthrough": "'come up' turns ASS into SSA. There is no definition: the result is the Greek mountain that giants piled on Pelion to reach the gods."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -430,7 +1189,35 @@
     "text": "Centre. I maybe",
     "enumeration": "7"
    },
-   "solution": "ENTICER"
+   "solution": "ENTICER",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "maybe",
+       "at": 10,
+       "note": "maybe suggests another possible version, so the letters can be put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Centre. I",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether they are in the middle.",
+     "walkthrough": "'maybe' is the anagram signal, and there is no definition: the result is a person who lures others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Centre"
+    }
+   }
   },
   {
    "number": 25,
@@ -444,7 +1231,48 @@
     "text": "Father's not in his tent — quite the contrary",
     "enumeration": "7"
    },
-   "solution": "PATENTS"
+   "solution": "PATENTS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "not in his",
+       "at": 9,
+       "note": "this says that the first thing is not placed inside the second"
+      },
+      {
+       "text": "quite the contrary",
+       "at": 27,
+       "note": "this flips the statement round, so the second thing sits inside the first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Father's",
+       "at": 0,
+       "gives": "PAS",
+       "note": "Pa is father, and the possessive adds an S"
+      },
+      {
+       "words": "tent",
+       "at": 20,
+       "gives": "TENT",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dad on a camping trip is certainly not under canvas.",
+     "walkthrough": "The dash matters: 'quite the contrary' overturns 'not in his', so it is the canvas that is inside the parent. There is no definition; the result is legal protections for inventions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "contrary"
+    }
+   }
   },
   {
    "number": 26,
@@ -464,7 +1292,34 @@
      }
     ]
    },
-   "solution": "MOONLIGHTSONATA"
+   "solution": "MOONLIGHTSONATA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shining example of Beethoven's composition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shining example of Beethoven's composition",
+       "at": 0,
+       "note": "a shining example is usually an outstanding one; here the piano piece's nickname is about something that shines, at night"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Shining example' reads as 'outstanding specimen', but 'Shining' is meant literally, for the light in the piece's nickname.",
+     "definitionFit": "Beethoven's Piano Sonata No 14 is popularly named after a glow in the night sky."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Shining"
+    }
+   }
   }
  ]
 }
