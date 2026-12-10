@@ -392,6 +392,10 @@ def should_wake(rows, since_commit, state, now, no_lever=None):
     if cur_wall is not None and best_wall:
         noise = noise_band(wall_rolls)
         if regressed(cur_wall, best_wall, noise):
+            told = state.get("wall")
+            if told and state.get("commit") == since_commit and cur_wall <= told * (1 + REGRESS):
+                return None, (f"{cur_wall:.1f} s/clue: the room was already told of {told:.1f} s/clue "
+                              f"since this annotate-code commit; {pay} - not worth a fix")
             return (f"latest {cur_wall:.1f} s/clue is {cur_wall / best_wall - 1:+.0%} over the best level "
                     f"{best_wall:.1f} since the last annotate-code commit (run-to-run noise ±{noise:.1f}); {pay}"), facts
         return None, (f"{cur_wall:.1f} s/clue is {cur_wall / best_wall - 1:+.0%} over best {best_wall:.1f} but "
@@ -630,7 +634,8 @@ def decide(dry_run=False, now=None):
     top = (since[-1].get("top_causes") or [{}])[0].get("key")
     STATE.parent.mkdir(parents=True, exist_ok=True)
     STATE.write_text(json.dumps({"woken": now.isoformat(timespec="seconds"), "top": top,
-                                 "reason": reason, "commit": commit[1]}, indent=1) + "\n")
+                                 "reason": reason, "commit": commit[1],
+                                 "wall": facts["cur_wall"]}, indent=1) + "\n")
     print(f"annotate ledger: woke the room ({reason})")
     return 0
 

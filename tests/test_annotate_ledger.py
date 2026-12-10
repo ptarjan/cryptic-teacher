@@ -241,6 +241,9 @@ check(("s/clue after check" in reason, "agent-min fix" in reason, "$" in reason.
 wbad = wflat[:5] + [wrow(6, 200.0)]
 left(100)   # payback too small to wake on its own, so the wall regression decides
 check(L.should_wake(wflat, None, quiet, now)[0], None, "flat wall time, small backlog: quiet")
+told = L.should_wake(wbad, None, quiet, now)[1]["cur_wall"]
+check(L.should_wake(wbad, None, dict(quiet, commit=None, wall=told), now)[0], None, "same slow level already told: quiet")
+check(L.should_wake(wbad, None, dict(quiet, commit=None, wall=told / 1.2), now)[0] is not None, True, "20% slower than told: wake")
 check("s/clue is +" in (L.should_wake(wbad, None, quiet, now)[0] or ""), True,
       "wall s/clue 10%+ over the best wakes even with $/clue flat")
 left(10 ** 6)
