@@ -258,6 +258,43 @@ try:
     check("a restored blank clue is no longer missing",
           blank["entries"][0]["clue"] == {"text": "Restored words"})
 
+    # A correction filed again in other words reaches a file that holds the first one
+    # (times-15948 4-down: "nothern", then "northern"; refused whatever the run filed).
+    served, first, second = ("Pearl's dn from nothern port?", "Pearl's 1 dn from nothern port?",
+                             "Pearl's 1 dn from northern port?")
+    F.SOURCE_CLUE_WRONG[("times-18749", "4-down")] = (served, second, "test")
+    was_entries, was_row = A.committed_entries, A.committed_clue_row
+
+    def mended_from(text, head, head_row, **extra):
+        A.committed_entries = lambda p: {"4-down": {"clue": {"text": head}}}
+        A.committed_clue_row = lambda p, e: head_row
+        puzzle = {"id": "times-18749", "entries": [
+            {"number": 4, "direction": "down", "clue": {"text": text}, **extra}]}
+        try:
+            A.mend_clues(puzzle, path=path)
+        finally:
+            A.committed_entries, A.committed_clue_row = was_entries, was_row
+        return puzzle["entries"][0]["clue"]["text"]
+    check("a run's second correction replaces its first in the file", mended_from(first, served, None) == second)
+    check("and so does a correction of a committed one",
+          mended_from(first, first, [served, first, "test"]) == second)
+    check("a clue HEAD and no earlier row account for is left alone",
+          mended_from("Other words", "Other words", None) == "Other words")
+    check("a hint this run does not rewrite keeps the correction it quotes",
+          mended_from(first, served, None, annotation={"definitions": [{"text": "nothern", "at": 18}]}) == first)
+    del F.SOURCE_CLUE_WRONG[("times-18749", "4-down")]
+
+    # printedClue given with the light's own count: the file keeps that apart (times-4649).
+    path = tmp / "times-18749.json"
+    pending = A.default_input(path)
+    eid, count = next((entry_id(x), x["clue"]["enumeration"]) for x in F.read_puzzle_file(path)["entries"]
+                      if x["clue"].get("enumeration"))
+    pending.write_text(json.dumps({eid: {"printedClue": [f"Printed words ({count})", "why"]}}))
+    check("a printedClue's own count is cut off it", AC.cut_printed_counts(path, pending) == [eid]
+          and json.loads(pending.read_text())[eid]["printedClue"] == ["Printed words", "why"])
+    pending.write_text(json.dumps({eid: {"printedClue": ["Printed words (99)", "why"]}}))
+    check("another figure in brackets is the clue's own", AC.cut_printed_counts(path, pending) == [])
+
     # A correction supersedes the asPrinted tokens of the text it replaces:
     # the misprints it mended are gone, the ones it kept stay.
     stale = {"id": "times-18749", "entries": [

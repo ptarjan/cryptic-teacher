@@ -769,6 +769,34 @@ def clue_as_shown(held, entry, committed):
     return text
 
 
+def cut_printed_counts(path, pending):
+    """Cut the light's own count off each `printedClue` that ends in it ("... senseless pun"
+    (7)); the ids changed. The file keeps the count apart from the words, so a row with it
+    prints a clue the file never holds, and the check refused the correction it had just
+    filed (times-4649, 12-08). Another bracketed figure is the clue's own and stays."""
+    try:
+        ann = json.loads(pending.read_text(encoding="utf-8"))
+    except ValueError:
+        return []
+    if not isinstance(ann, dict) or not any(
+            isinstance(a, dict) and "printedClue" in a for a in ann.values()):
+        return []
+    import enumeration
+    by_id = {entry_id(e): e for e in read_puzzle_file(path)["entries"]}
+    cut = []
+    for eid, a in ann.items():
+        v = a.get("printedClue") if isinstance(a, dict) else None
+        if not (isinstance(v, list) and v and isinstance(v[0], str) and eid in by_id):
+            continue
+        text, count = enumeration.split(v[0])
+        if text and count and count == by_id[eid]["clue"].get("enumeration"):
+            a["printedClue"] = [text, *v[1:]]
+            cut.append(eid)
+    if cut:
+        write_pending(pending, ann)
+    return cut
+
+
 def drop_noop_printed_clue(path, pending, data=DATA):
     """Drop each `printedClue` whose corrected clue is the clue as shown; the
     ids dropped. It corrects nothing, so removing it is unambiguous: the run
@@ -2029,6 +2057,10 @@ def main(argv):
         if refusal:
             print(f"annotate_check {stem}: STOPPED — {refusal}")
             return 2
+        counted = cut_printed_counts(path, pending)
+        if counted:
+            print(f"printedClue that ended in its light's count, cut to the clue's words in "
+                  f"{pending.name}: {', '.join(counted)}\n")
         misprint = mend_misprinted_clues(path, pending)
         if misprint:
             print(f"quotes of a clue word the OCR misspelt (the quote a word, the clue's not), "

@@ -14,6 +14,7 @@ import groups
 import heading_words
 import label_words
 import provenance
+import sharded_table
 from fetch_puzzle import clue_words, corrected_clue, has_words, leaders_named, source_clue, SOURCE_CLUE_WRONG
 from groups import entry_id
 
@@ -297,6 +298,13 @@ def committed_top(path):
     shown = subprocess.run(["git", "show", f"HEAD:{rel.as_posix()}"], cwd=ROOT,
                            capture_output=True, text=True, check=False)
     return None if shown.returncode else json.loads(shown.stdout)
+
+
+def committed_clue_row(pid, eid):
+    """Light `eid`'s source_clue_wrong row [served, printed, why] as HEAD has it, or None."""
+    shown = subprocess.run(["git", "show", f"HEAD:tools/data/source_clue_wrong/{sharded_table.shard_of(pid)}.json"],
+                           cwd=ROOT, capture_output=True, text=True, check=False)
+    return None if shown.returncode else json.loads(shown.stdout).get(f"{pid}/{eid}")
 
 
 def check_hand_filed_unchanged(puzzle, path, errors):

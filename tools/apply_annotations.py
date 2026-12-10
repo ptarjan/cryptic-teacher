@@ -58,8 +58,10 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+import dashes
 import provenance
 import puzzle_integrity
+import quotes
 import see_clue
 import shape_queue
 import definitions
@@ -73,6 +75,7 @@ import validate_annotations as V
 from validate_shape_ops import puzzle_solutions, stamp_device_ops
 import wordplay
 from validate_annotations import committed_entries
+from validate_committed import committed_clue_row
 from fetch_puzzle import (WITHHELD, corrected_clue, read_puzzle_file, reconstructed_clue, resolve_puzzle,
                           source_clue, withheld_stands, write_puzzle_file)
 
@@ -441,8 +444,29 @@ def refusal(path, puzzle, err):
             f"the _ann file:\n" + "\n".join(lines))
 
 
-def mend_clues(puzzle, rewriting=()):
-    """Write each source_clue_wrong row into `puzzle`'s clues. A row that
+def superseded_clue(pid, eid, text, path):
+    """The clue light `eid`'s source_clue_wrong row prints, when `text`, the file's, is an
+    earlier correction of the same clue; else `text`. source_clue() mends only the text the
+    source served, so a correction filed again in other words never reached a file that
+    held the first: the check said "clue changed under an annotation" whatever the run
+    filed (times-15948 4-down, 12-10; seven more runs since 12-02). `text` is an earlier
+    correction when HEAD's clue is what the row corrects (the file's is this run's own), or
+    when HEAD's row printed it."""
+    def house(t):
+        return dashes.normal(quotes.straight(" ".join((t or "").split())))
+    printed = corrected_clue(pid, eid)
+    if printed is None or house(printed) == house(text):
+        return text
+    was = ((committed_entries(path) or {}).get(eid) or {}).get("clue")
+    if was is not None and was.get("text") != text and source_clue(pid, eid, was.get("text")) == printed:
+        return printed
+    row = committed_clue_row(pid, eid)
+    return printed if row and house(row[1]) == house(text) else text
+
+
+def mend_clues(puzzle, rewriting=(), path=None):
+    """Write each source_clue_wrong row into `puzzle`'s clues, over an earlier correction
+    too where `path`, its file, is given (superseded_clue). A row that
     gives a blank clue its printed words makes it a clue with words, so it
     stops being marked missing; one whose words are a reconstruction
     (fetch_puzzle.RECONSTRUCTED) marks the clue `reconstructed`.
@@ -460,12 +484,17 @@ def mend_clues(puzzle, rewriting=()):
     for entry in puzzle["entries"]:
         text = entry["clue"].get("text")
         printed = source_clue(puzzle["id"], entry_id(entry), text)
+        again = printed == text and path is not None
+        if again:
+            printed = superseded_clue(puzzle["id"], entry_id(entry), text, path)
         if printed != text:
             was = copy.deepcopy((entry["clue"], entry.get("annotation")))
             try:
                 definitions.set_clue_text(entry, printed, f"{puzzle['id']} {entry_id(entry)}")
             except ValueError:
                 if entry_id(entry) not in rewriting or not entry.get("annotation"):
+                    if again:
+                        continue   # the correction the hint was written for stands
                     raise
                 del entry["annotation"]
                 definitions.set_clue_text(entry, printed, f"{puzzle['id']} {entry_id(entry)}")
@@ -736,7 +765,7 @@ def apply(path, annotations, by=None, only=None, partial=False):
     # in the _ann file's terms (a traceback here left the alert with no reason to print).
     try:
         displaced = mend_clues(puzzle, {k for k, v in annotations.items()
-                                        if isinstance(v, dict) and (only is None or k in only)})
+                                        if isinstance(v, dict) and (only is None or k in only)}, path)
     except ValueError as err:
         raise SystemExit(
             f"apply_annotations: {path.name}: refused to write, fix these in the _ann "
