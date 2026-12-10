@@ -4,6 +4,7 @@
     python3 tools/nation_key.py report [N...]  # what each key gives, nothing written
     python3 tools/nation_key.py file [N...]    # file the puzzles the keys place
     python3 tools/nation_key.py braze          # fetch Braze's solution posts
+    python3 tools/nation_key.py grade [--apply] [N...]  # grade the filed 1946-69 puzzles against the printed key
 
 From about No 3243 every page of The Nation's cryptic (tools/fetch_nation.py)
 prints "SOLUTION TO PUZZLE NO. <n>", Kosman and Picciotto's wordplay for the
@@ -33,6 +34,7 @@ prints them as the paper's own and the backfill solves the rest around them.
 """
 import itertools
 import re
+from pathlib import Path
 import sys
 import time
 
@@ -562,11 +564,272 @@ def notes_for(puzzle):
     return out
 
 
+# --- 1946-69: the key printed in the paper itself, read off archive.org's text ---
+#
+# archive.org holds the bound half-years as nation<vol><jan|jul>newy (vol 164 =
+# 1947 Jan; two a year to 1969) and, for 1948-49, one item per issue
+# (sim_nation_<date>_<vol>_<no>). Their djvu text prints "SOLUTION TO PUZZLE NO.
+# N" with "ACROSS: 1 Gamecocks; 6 Scalp; ... DOWN: 1 and 13 Goings on; ..." a
+# week or two after the puzzle. Linked entries ("1 and 13") run the answer over
+# the lights in turn, split by their lengths. The text is OCR: a word of the
+# wrong length is dropped, and one that breaks a crossing is the noise, not our
+# answer (prune).
+CACHE = None
+KEY_HEAD = re.compile(r"SOLUTION\s+TO\s+PUZZLE\s+N[O0]\.?\s*(\d{2,4})", re.I)
+KEY_ITEM = re.compile(r"^(\d{1,2})(?:\s+and\s+(\d{1,2})(?:\s+(across|down)\b)?)?\s+(.+)$", re.I | re.S)
+WINDOW_DAYS = 35
+
+
+def fetch_text(ident):
+    """The djvu text of archive.org item `ident`, cached on disk, '' when absent."""
+    import urllib.error
+    import urllib.request
+    from pathlib import Path
+    global CACHE
+    CACHE = CACHE or Path.home() / ".cache" / "nation_key"
+    CACHE.mkdir(parents=True, exist_ok=True)
+    path = CACHE / f"{ident}.txt"
+    if not path.exists():
+        url = f"https://archive.org/download/{ident}/{ident}_djvu.txt"
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (crossword archive reader)"})
+        try:
+            path.write_bytes(urllib.request.urlopen(req, timeout=600).read())
+        except urllib.error.HTTPError:
+            path.write_bytes(b"")
+    return path.read_text(errors="replace")
+
+
+def issue_ids():
+    """{date: item id} of archive.org's per-issue sim_nation items of 1948-49."""
+    import json
+    import urllib.request
+    from pathlib import Path
+    cache = Path.home() / ".cache" / "nation_key"
+    cache.mkdir(parents=True, exist_ok=True)
+    path = cache / "issues.json"
+    if not path.exists():
+        url = ("https://archive.org/advancedsearch.php?q=identifier%3Asim_nation_194*"
+               "&fl%5B%5D=identifier&rows=1000&output=json")
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (crossword archive reader)"})
+        path.write_bytes(urllib.request.urlopen(req, timeout=120).read())
+    docs = json.loads(path.read_text())["response"]["docs"]
+    out = {}
+    for d in docs:
+        m = re.match(r"sim_nation_(\d{4}-\d\d-\d\d)_", d["identifier"])
+        if m:
+            out.setdefault(m[1], []).append(d["identifier"])
+    return out
+
+
+def item_ids(date):
+    """The archive.org items that may print the key of a puzzle dated `date`
+    (YYYY-MM-DD): the bound half-years around it, or the per-issue items of 1948-49."""
+    import datetime
+    d0 = datetime.date.fromisoformat(date)
+    out = []
+    if "1948" <= date[:4] <= "1949":
+        for day, ids in sorted(issue_ids().items()):
+            if 0 <= (datetime.date.fromisoformat(day) - d0).days <= WINDOW_DAYS:
+                out += ids
+    for off in (0, WINDOW_DAYS):
+        d = d0 + datetime.timedelta(days=off)
+        vol = 164 + 2 * (d.year - 1947) + (d.month >= 7)
+        ident = f"nation{vol}{'jul' if d.month >= 7 else 'jan'}newy"
+        if ident not in out:
+            out.append(ident)
+    return out
+
+
+def printed_keys(date):
+    """[(printed number, (ACROSS text, DOWN text), item id)] of every key the items
+    around `date` print (OCR'd numbers may be wrong: the caller matches by answers)."""
+    out = []
+    for ident in item_ids(date):
+        text = fetch_text(ident)
+        for m in KEY_HEAD.finditer(text):
+            body = text[m.end():m.end() + 2200]
+            a = re.search(r"ACROSS\s*[:;.,—-]", body)
+            d = re.search(r"DOWN\s*[:;.,—-]", body)
+            if not d or (a and a.end() > d.start()):
+                continue  # the OCR may have lost "ACROSS:"; "DOWN:" it needs
+            tail = body[d.end():]
+            end = tail.find(".")
+            out.append((int(m[1]), (body[a.end() if a else 0:d.start()], tail[:end] if end > 0 else tail), ident))
+    return out
+
+
+_LEXICON = set()
+
+
+def known(word):
+    """Whether `word` is in the Lufz lexicon (tools/data/lexicon.tsv)."""
+    if not _LEXICON:
+        for line in (Path(__file__).resolve().parent / "data" / "lexicon.tsv").read_text(encoding="utf-8").splitlines()[1:]:
+            _LEXICON.add(line.split("\t", 1)[0].upper())
+    return word in _LEXICON
+
+
+def key_items(section, direction):
+    """[(first number, second number or None, its direction, letters)] of one half of a key."""
+    out = []
+    text = re.sub(r"-\s*\n\s*", "", section)
+    text = re.sub(r"(?<=[a-z])-\s+(?=[a-z])", "", text)
+    # An item starts at a number followed by a word, but not at the "16" of "1 and 16 down".
+    for raw in re.split(r"(?<!\band)\s+(?=\d{1,2}\s+(?:and\s+\d{1,2}\s+)?[A-Za-z])", text):
+        raw = " ".join(raw.split()).strip(" .;:,—-")
+        m = KEY_ITEM.match(raw)
+        if not m:
+            continue
+        other = None
+        if m[2]:
+            other = m[3].lower() if m[3] else None  # else key_answers tries both
+        letters = re.sub(r"[^A-Z]", "", m[4].upper())
+        out.append((int(m[1]), int(m[2]) if m[2] else None, other, letters))
+    return out
+
+
+def key_answers(puzzle, sections):
+    """{light id: letters} of the key's words that are their light's length."""
+    lights = {(e["number"], e["direction"]): e for e in puzzle["entries"]}
+    got = {}
+    for direction, section in zip(("across", "down"), sections):
+        for n1, n2, d2, letters in key_items(section, direction):
+            first = lights.get((n1, direction))
+            if n2 is None:
+                if first and first["length"] == len(letters):
+                    got[f"{n1}-{direction}"] = letters
+                continue
+            second = None
+            for d in ([d2] if d2 else ["down" if direction == "across" else "across", direction]):
+                cand = lights.get((n2, d))
+                if cand and first and first["length"] + cand["length"] == len(letters):
+                    second = cand
+                    break
+            if first and second:
+                got[f"{n1}-{direction}"] = letters[:first["length"]]
+                got[f"{second['number']}-{second['direction']}"] = letters[first["length"]:]
+    return got
+
+
+def prune(puzzle, key):
+    """(taken, noise): the key's words that may be filed, and those a crossing
+    refuses. A word that agrees with the held answer is taken; one that differs
+    is taken only when it crosses cleanly the held answers and the other new
+    words, the one with most clashes dropped until none clash."""
+    import hand_answers as ha
+    lights = {f"{e['number']}-{e['direction']}": e for e in puzzle["entries"]}
+    held = {k: (lights[k].get("solution") or "").upper() for k in lights}
+    same = {k: v for k, v in key.items() if v == held.get(k)}
+    new = {k: v for k, v in key.items() if k in lights and v != held.get(k)}
+    noise = []
+    # OCR garbles a letter and a word one letter out is no correction: a single word
+    # that is in the lexicon only on one side takes that side; with neither or both known
+    # the crossings must hold every differing cell (below), else the word is left.
+    while new:
+        cells = {}
+        for k, e in lights.items():
+            word = new.get(k) or (held[k] if len(held[k]) == e["length"] else "")
+            for rc, ch in zip(ha.cells(e), word):
+                cells.setdefault(rc, []).append((k, ch))
+        bad = {}
+        for who in cells.values():
+            if len({ch for _, ch in who}) > 1:
+                for k, _ in who:
+                    if k in new:
+                        bad[k] = bad.get(k, 0) + 1
+        if not bad:
+            break
+        worst = max(bad, key=bad.get)
+        noise.append(worst)
+        del new[worst]
+    # A differing word the lexicon does not vouch for is taken only where each cell that
+    # differs is crossed by another light (which then agrees with it).
+    crossed = {}
+    for e in lights.values():
+        for rc in ha.cells(e):
+            crossed[rc] = crossed.get(rc, 0) + 1
+    unsure = []
+    for k in list(new):
+        e = lights[k]
+        diff = [rc for rc, a, b in zip(ha.cells(e), new[k], held[k]) if a != b]
+        if all(crossed[rc] > 1 for rc in diff) or (known(new[k]) and not known(held[k])):
+            continue
+        (noise if known(held[k]) and not known(new[k]) else unsure).append(k)
+        del new[k]
+    return {**same, **new}, noise, set(new), unsure
+
+
+def grade(numbers, apply=False):
+    """Print, and with `apply` file through hand_answers, every filed pre-1970
+    puzzle's key: agreeing answers confirmed as printed, wrong ones corrected."""
+    import copy
+    import glob
+    from carry_reprint_answers import write_carried
+    from fetch_puzzle import read_puzzle_file
+    from file_archive_org_puzzles import sync_printed
+    totals = {"puzzles": 0, "confirmed": 0, "corrected": 0, "noise": 0, "nokey": []}
+    root = Path(__file__).resolve().parent.parent / "puzzles" / "nation"
+    for path in sorted(glob.glob(str(root / "*" / "nation-*.json"))):
+        puzzle = read_puzzle_file(Path(path))
+        if puzzle["date"] >= "1970" or (numbers and puzzle["number"] not in numbers):
+            continue
+        if "model" not in (puzzle.get("solutions") or {}) :
+            continue
+        held = {f"{e['number']}-{e['direction']}": (e.get("solution") or "").upper() for e in puzzle["entries"]}
+        # The OCR misreads a heading's number (415 for 475): the key is the one whose words
+        # agree most with the held answers (a wrong key agrees with none), a printed number
+        # that is the puzzle's breaking a tie.
+        best = None
+        for number, sections, ident in printed_keys(puzzle["date"]):
+            key = key_answers(puzzle, sections)
+            agree = sum(held.get(k) == v for k, v in key.items())
+            score = (agree, number == puzzle["number"])
+            if best is None or score > best[0]:
+                best = (score, key, ident)
+        if best is None or best[0][0] * 4 < len(puzzle["entries"]):
+            totals["nokey"].append(puzzle["number"])
+            print(f"nation-{puzzle['number']}: no key found"
+                  + (f" (best agrees on {best[0][0]} of {len(puzzle['entries'])} in {best[2]})" if best else ""), flush=True)
+            continue
+        key, ident = best[1], best[2]
+        taken, noise, changed, unsure = prune(puzzle, key)
+        new = copy.deepcopy(puzzle)
+        for e in new["entries"]:
+            lid = f"{e['number']}-{e['direction']}"
+            if lid in taken:
+                e["solution"] = taken[lid]
+        for field in ("looked", "reopened", "partial"):
+            held = new["solutions"].get(field)
+            if isinstance(held, dict):
+                for lid in taken:
+                    held.pop(lid, None)
+                if not held:
+                    del new["solutions"][field]
+            elif isinstance(held, list):
+                new["solutions"][field] = [i for i in held if i not in taken] or None
+                if new["solutions"][field] is None:
+                    del new["solutions"][field]
+        sync_printed(new, taken)
+        if not write_carried(puzzle["id"], f"the printed key in {ident}", new, Path(path), dry_run=not apply):
+            print(f"nation-{puzzle['number']}: write left (see above)", flush=True)
+            continue
+        totals["puzzles"] += 1
+        totals["confirmed"] += len(taken) - len(changed)
+        totals["corrected"] += len(changed)
+        totals["noise"] += len(noise)
+        print(f"nation-{puzzle['number']}: {ident}: {len(taken) - len(changed)} confirmed, "
+              f"corrected {sorted(changed)}, noise {noise}, unsure {unsure}, key reads {len(key)}/{len(puzzle['entries'])}", flush=True)
+    print(totals)
+
+
 def main(argv):
-    if not argv or argv[0] not in ("report", "file", "braze"):
+    if not argv or argv[0] not in ("report", "file", "braze", "grade"):
         raise SystemExit(__doc__)
     if argv[0] == "braze":
         return braze_download()
+    if argv[0] == "grade":
+        rest = [a for a in argv[1:] if a != "--apply"]
+        return grade({int(a) for a in rest}, apply="--apply" in argv)
     keys, known, braze = solutions(), fn.original_dates(), braze_keys()
     numbers = [int(a) for a in argv[1:]] or sorted(set(keys[0]) | set(braze))
     for n in numbers:
