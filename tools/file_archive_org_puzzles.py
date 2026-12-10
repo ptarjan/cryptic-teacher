@@ -6236,6 +6236,11 @@ def rapid_lines(img, grid, which, cache_path, third=None, margin=40, above=None,
         box = (gx1 + 5, max(0, gy0 - rise_of(right)), right[0], min(img.height, right[1]))
     cached = read_cache(cache_path)
     others = []
+    if GROW.get() and isinstance(cached, dict):
+        box = grown_window(box, cached, (img.width, img.height), GROW.get())
+        for o in [cached, *(cached.get("more") or ())]:
+            if tuple(o.get("box") or ()) == box:
+                grow_note(which, box, [tuple(w) for w in o.get("words") or ()], (img.width, img.height))
     if cached is not None:
         if isinstance(cached, list):
             return [[tuple(w)] for w in cached]
@@ -6269,7 +6274,125 @@ def rapid_lines(img, grid, which, cache_path, third=None, margin=40, above=None,
     words = [(x0 + box[0], y0 + box[1], x1 + box[0], y1 + box[1], t)
              for x0, y0, x1, y1, t in read_words(crop, which)]
     write_cache(cache_path, {"box": box, "words": words, **({"more": others} if others else {})})
+    if GROW.get():
+        grow_note(which, box, words, (img.width, img.height))
     return [[w] for w in words]
+
+
+#: GROW_EDGE (every paper, read-time only: no scan, solution or key reads it). A window whose print runs to its own edge was cut
+#: there: the page's clue lists go on past it (a DOWN list read to the window's foot, 16-20 lights "no reading laid a clue on it":
+#: Gale Telegraph 1941-10-01, 1941-02-25, 1953-04-25; a first column's clue numbers lost to the left edge, 1930-12-17 and most
+#: 1930-36 pages). Measured on 45 unfiled Gale Telegraph 1930-58 pages (cached words of the window the lists were read from): print
+#: touches an edge of it on 42 of 45 pages (the left edge on 22, the foot on 21), while a neighbouring column's clue number glued
+#: mid-line (the gutter cause) shows on about one blank light in ten. A page read with a light blank, a cached window of which
+#: holds print touching its edge (window_touch: no room for another character beside it, or another line under it), is read
+#: again from that window moved out at those edges by the window's own measure (window_grown: the print's height under, a clue
+#: number's width and its space left, a line's width right, `step` times), kept only if _read_best scores it better. A grown
+#: window that still touches an edge the page has room beyond is read once more, a step further (GROWN says so).
+GROW = contextvars.ContextVar("GROW", default=0)
+GROWN = {}
+
+
+def window_measure(words):
+    """(line, char, number, column, extent) in px of a window's `words` ((x0, y0, x1, y1, text) lines): the median line height, the
+    median width of a character of a line of four or more, the median width of a bare clue number (twice a character when none),
+    the median line width, and the print's height."""
+    def median(xs, default):
+        xs = sorted(xs)
+        return xs[len(xs) // 2] if xs else default
+    line = max(1, median([w[3] - w[1] for w in words], 1))
+    long = [(w[2] - w[0]) / len(str(w[4]).strip()) for w in words if len(str(w[4]).strip()) >= 4]
+    char = max(1, median(long, line / 2))
+    number = median([w[2] - w[0] for w in words if re.fullmatch(r"\d{1,2}", str(w[4]).strip())], 2 * char)
+    column = median([w[2] - w[0] for w in words], 0)
+    extent = max([w[3] for w in words], default=0) - min([w[1] for w in words], default=0)
+    return line, char, number, column, extent
+
+
+def window_touch(box, words):
+    """The edges ("L", "R", "B") of window `box` that its `words` run to, no room beside or under them for one more character
+    (window_measure's) or line: the window cut the print there."""
+    words = [w for w in words if len(w) >= 5]
+    if len(words) < 2:
+        return set()
+    line, char, _, _, _ = window_measure(words)
+    out = set()
+    if min(w[0] for w in words) - box[0] < char:
+        out.add("L")
+    if box[2] - max(w[2] for w in words) < char:
+        out.add("R")
+    if box[3] - max(w[3] for w in words) < line:
+        out.add("B")
+    return out
+
+
+def window_grown(box, words, size, step):
+    """(box moved out `step` measures at each edge window_touch says the print runs to, clamped to the image `size`; the edges
+    that still touch with page beyond them): left by a clue number and its space, right by a line's width, under by the print's
+    height."""
+    touch = window_touch(box, words)
+    if not touch:
+        return tuple(box), set()
+    line, char, number, column, extent = window_measure([w for w in words if len(w) >= 5])
+    x0, y0, x1, y1 = box
+    if "L" in touch:
+        x0 = max(0, int(x0 - step * (number + char)))
+    if "R" in touch:
+        x1 = min(size[0], int(x1 + step * max(column, line)))
+    if "B" in touch:
+        y1 = min(size[1], int(y1 + step * max(extent, line)))
+    room = {e for e, ok in (("L", x0 > 0), ("R", x1 < size[0]), ("B", y1 < size[1])) if e in touch and ok}
+    return (x0, y0, x1, y1), room
+
+
+def grown_window(box, cached, size, step):
+    """`box` grown (window_grown) from the words the cache file `cached` holds for that window; `box` where it holds none."""
+    for o in [cached, *(cached.get("more") or ())]:
+        try:
+            if tuple(o["box"]) == tuple(box):
+                return window_grown(box, [tuple(w) for w in o["words"]], size, step)[0]
+        except (KeyError, TypeError, IndexError):
+            continue
+    return tuple(box)
+
+
+def grow_note(which, box, words, size):
+    """GROWN[which]: the edges of window `box` its `words` still run to with page beyond them (the grown read's own check)."""
+    GROWN[which] = window_grown(box, words, size, 1)[1]
+
+
+def grow_windows(d, hit):
+    """[(box, words)] of every window the page's cached readings hold (both readers) whose print runs to an edge (window_touch)
+    and that no wider window of the same top left corner holds already (that one is the grown read, kept)."""
+    out = []
+    for which in READERS:
+        try:
+            held = json.loads((CROPS / "rapid" / f"{d.name}_{hit['number']}.{reader_key(which)}.json").read_text())
+            wins = [(tuple(o["box"]), [tuple(w) for w in o.get("words") or ()]) for o in [held, *(held.get("more") or ())]]
+        except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError):
+            continue
+        for box, words in wins:
+            if window_touch(box, words) and not any(
+                    b != box and b[:2] == box[:2] and b[2] >= box[2] and b[3] >= box[3] for b, _ in wins):
+                out.append((box, words))
+    return out
+
+
+def grow_alts(d, hit):
+    """[("grow", 1)] when a cached window of the page holds print running to its edge (grow_windows), else []; [] with no
+    edition dir `d` or no number."""
+    if d is None or not hit or hit.get("number") is None:
+        return []
+    return [("grow", 1)] if grow_windows(d, hit) else []
+
+
+def grow_blank(verdict, d, hit):
+    """Whether `verdict` of page `d` left a light "no reading laid a clue on it" while a cached window shows print cut at its edge
+    (grow_alts); False with a refusal, no blank, no edition dir `d` or no cached window."""
+    if d is None or not isinstance(verdict, dict) or verdict.get("refused") or not isinstance(verdict.get("blank"), dict):
+        return False
+    return any(str(why).startswith("no reading laid a clue on it") for why in verdict["blank"].values()) \
+        and bool(grow_alts(d, hit))
 
 
 #: How many other windows' readings a reader's cache file keeps besides the last.
@@ -20329,7 +20452,7 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
         # HANG_BLANK: so has a page with a light blank whose cached window shows numbers cut off its first column (the default
         # read only; the windows after it are judged as before, so one measured hang costs one more window read).
         return crop_window.poor(v, image_ok=vlm_for is not False) or quarter_plain_short(v, d) or first_clue_cut(v, d) \
-            or indy_blank_clue(v, d) or (hang and hang_blank(v, d, hit)) or glue_suspect(v) \
+            or indy_blank_clue(v, d) or (hang and (hang_blank(v, d, hit) or grow_blank(v, d, hit))) or glue_suspect(v) \
             or v.get("clipped")
     # A window that left an ask for the VLM's drainer (vlm_reader.unanswered) is judged by
     # blanks that are only unanswered: another window is not read (each costs a full page of
@@ -20358,7 +20481,8 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
     furniture = furniture_runs(puzzle)
     if not (weak(verdict) or furniture) or vlm.unanswered() != waiting:
         alts.clear()
-    if not (alts_any(alts) or hang_blank(verdict, d, hit)) or not (weak(verdict) or furniture) or vlm.unanswered() != waiting:
+    if not (alts_any(alts) or hang_blank(verdict, d, hit) or grow_blank(verdict, d, hit)) \
+            or not (weak(verdict) or furniture) or vlm.unanswered() != waiting:
         verdict.pop("_laid", None)
         verdict.pop("_deferred", None)
         carry_preamble(verdict, puzzle, seen)
@@ -20382,6 +20506,10 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
         for a in reversed(hang_alts(d, hit)):
             if a not in alts:
                 alts.insert(0, a)
+    # GROW_EDGE: every paper: a page read with a light blank whose cached window shows print cut at its edge reads that window grown
+    # there, after the windows the layout offered (the cheap gutter alternatives first).
+    if d is not None and grow_blank(verdict, d, hit):
+        alts.extend(a for a in grow_alts(d, hit) if a not in alts)
     for i, alt in alts_reached(alts):
         if alt == first:
             continue
@@ -20420,6 +20548,11 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
             wider = ft_hang_edge(d, hit, alt[1])
             if wider is not None and ("lead", wider) not in alts:
                 alts.insert(i + 1, ("lead", wider))
+        if alt[0] == "grow" and p is not None and any(GROWN.values()) and any(
+                str(why).startswith("no reading laid a clue on it") for why in (v.get("blank") or {}).values()):
+            # GROW_EDGE: the grown window still runs to an edge the page has room beyond, a light still blank: one step further.
+            if ("grow", alt[1] + 1) not in alts:
+                alts.insert(i + 1, ("grow", alt[1] + 1))
         if vlm_for is False and not (v.get("agreed") or 0) and d is not None and paper_of(d).key == "ft":
             gone.append(alt)
         # COLUMN_GLUE: a tie in score goes to the window a scan reader's own list parsed in and fitted (glue_suspect).
@@ -22919,8 +23052,16 @@ def sunday_times_beside(paper, side):
 
 
 def _read_window(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=False):
-    with prize_route(d, hit):
-        return _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent, defer)
+    # GROW_EDGE: a ("grow", step) window is the layout's own, its box moved out step measures where its print ran to an edge.
+    step = alt[1] if alt and alt[0] == "grow" else 0
+    if step:
+        GROWN.clear()
+    token = GROW.set(step)
+    try:
+        with prize_route(d, hit):
+            return _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent, defer)
+    finally:
+        GROW.reset(token)
 
 
 def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=False):
@@ -22941,6 +23082,7 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
     # CENTRED_WORDS: the layout's own window, its words assigned to the clue columns by their centres (centred_lines).
     centred = kind == "centred"
     tidied = kind == "tidied"
+    grown = kind == "grow"  # GROW_EDGE: the layout's own window, read from a box grown at its cut edges (rapid_lines)
     # HEAD_OVER: the same window with a list heading centred over two columns kept in the first (columns(); the alternates
     # "heads", "titleheads", "titlequartersheads"), tried after the same window read poor, kept only if _read_best scores it better.
     heads = kind in ("heads", "titleheads", "titlequartersheads")
@@ -22951,7 +23093,7 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
     # lists under it. The window is read as that layout, the clue lists of a clues_above paper under the grid like the Times's.
     titlequarters = kind == "titlequarters"
     titleover = kind in ("titleover", "titlequarters")
-    if centred or tidied or titleover or heads:
+    if centred or tidied or grown or titleover or heads:
         kind = None
     n, leaf = hit["number"], hit["leaf"]
     paper = paper_of(d)
