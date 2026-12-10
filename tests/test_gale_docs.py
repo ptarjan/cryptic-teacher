@@ -390,6 +390,13 @@ for prod, line in (("TGRH", "Quick Crossword 123"), ("FTHA", "Crossword fans gat
 check("the Telegraph's masthead is a bare title", True, bool(gd.MASTHEAD.search("The Daily Telegraph")))
 check("the Independent is searched by title only", False, "INDA" in gd.TEXT_PRODUCTS)
 
+back = issue([("Births", 28, 1), ("Across", 28, 1), ("City", 2, 1), ("Sport", 26, 1)], 28)
+e = gd.page_guess("TGRH", D(1964, 2, 26), [back], {"TGRH/1964-02-19": {"doc": "X", "page": 26}})
+check("an untitled Telegraph puzzle: the back page, then the weekday's usual one", (28, [26]),
+      (e["page"], [o["page"] for o in e["others"]]))
+check("no page is guessed for the Times", None, gd.page_guess("TTDA", D(1964, 2, 26), [back], {}))
+check("nor for a Sunday", None, gd.page_guess("TGRH", D(1964, 2, 23), [back], {}))
+
 sat = issue([("Football", 30, 1), ("The Saturday Times", 31, 1), ("No Title", 31, 1), ("Weather", 32, 1),
              ("The Saturday Times", 32, 1), ("Cricket", 32, 1)], 40)
 arts = list(gd.articles(sat["originalDocument"]["articleTableOfContents"]))

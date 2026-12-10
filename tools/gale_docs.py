@@ -802,6 +802,39 @@ def text_entry(prod, day, dvis, gale, docs=None):
     return None
 
 
+#: A Telegraph puzzle article titled by a scrap of its clue heading: "Across" alone (1964-02-26 p.28), the number
+#: alone ("No. 15,694", 1976-06-10 p.36).
+CLUE_SCRAP = re.compile(r"^\W*(?:across|[nm]o\W{0,2}\s?\d{1,2}[,.]?\s?\d{3})\W*$", re.IGNORECASE)
+#: The last year the Telegraph's weekday crossword ran on the back page.
+BACK_PAGE_TO = 1986
+GUESSES = 2
+
+
+def page_guess(prod, day, dvis, docs=None):
+    """The entry of the page the day's crossword should be on, when no title or text names it: for the
+    Telegraph an article titled by a scrap of the clue heading (CLUE_SCRAP), then (to BACK_PAGE_TO) the back page; for it and
+    the FT the pages of the nearest issues on that weekday (near_pages). The rest of the first GUESSES + 1 are its
+    "others"; the fetcher keeps the one whose page holds a grid. None for another paper, or a Sunday."""
+    if prod not in ("TGRH", "FTHA") or day.weekday() == 6:
+        return None
+    near = near_pages(prod, day, load() if docs is None else docs)
+    found = []
+    for dvi in dvis:
+        arts = [a for a in articles(dvi["originalDocument"].get("articleTableOfContents"))
+                if str(a["docId"]).upper() not in REJECTED_DOCS]
+        by_page = {int(p["pageNumber"]): p["mediaRecordId"] for p in dvi.get("pageDocuments") or ()}
+        pages = [int(a["startingPage"]) for a in arts if prod == "TGRH" and CLUE_SCRAP.search(a["docTitle"] or "")]
+        if prod == "TGRH" and day.year <= BACK_PAGE_TO and by_page:
+            pages.append(max(by_page))
+        for page in dict.fromkeys(pages + near):
+            a = next((a for a in arts if int(a["startingPage"]) == page), None)
+            if a and page in by_page:
+                found.append({"doc": a["docId"], "title": "Crossword", "page": page, "records": [by_page[page]],
+                              "how": "page guess"})
+    found = found[:GUESSES + 1]
+    return {**found[0], **({"others": found[1:]} if found[1:] else {})} if found else None
+
+
 def jumbo_solution_window(prod, day, gale):
     """The entry of the "Solution to Jumbo N" article, N the Jumbo printed on
     `day`, in the SOLUTION_WEEKS issues after it (1997-2003: the solution
@@ -817,6 +850,9 @@ def jumbo_solution_window(prod, day, gale):
             if e and named(number).search(e.get("title") or ""):
                 return {**e, "kind": JUMBO_SOLUTION_KIND, "how": f"solution window +{w}w"}
     return None
+
+
+NO_CROSSWORD = "no crossword in the issue's contents"
 
 
 def lookup(prod, day, gale, number=None, kind=None, docs=None):
@@ -839,7 +875,7 @@ def lookup(prod, day, gale, number=None, kind=None, docs=None):
             return e
         titles += [a["docTitle"] for a in articles(dvi["originalDocument"].get("articleTableOfContents"))]
     if kind not in KINDS:
-        e = text_entry(prod, day, dvis, gale, docs)
+        e = text_entry(prod, day, dvis, gale, docs) or page_guess(prod, day, dvis, docs)
         if e:
             return e
     if kind == JUMBO_SOLUTION_KIND and day < SOLUTION_WINDOW_END:
@@ -850,7 +886,7 @@ def lookup(prod, day, gale, number=None, kind=None, docs=None):
         e = jumbo_answers_entry(prod, dvis, gale)
         if e:
             return {**e, "kind": kind}
-    return {"why": "no crossword in the issue's contents", "crosswordish": [t for t in titles if "ross" in t.lower()]}
+    return {"why": NO_CROSSWORD, "guessed": True, "crosswordish": [t for t in titles if "ross" in t.lower()]}
 
 
 def lookup_report(prod, day, gale, number):

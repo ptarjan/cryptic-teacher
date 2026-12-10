@@ -29,6 +29,9 @@ got = gs.solution_days(laid, D(2026, 12, 6), item, years)
 # The Saturday Telegraph is wanted though it is laid for no puzzle of its own; a laid Times Monday is not; the FT
 # fortnight page and its next-day page both are; the Sunday paper's is the date a week on.
 assert got == [("TGRH", D(1970, 6, 20)), ("FTHA", D(2003, 5, 13)), ("FTHA", D(2003, 5, 26)), ("TGRH", D(1966, 7, 10))], got
+# A holiday's solution is in the next issue.
+shut = {D(1970, 6, 20), D(1970, 6, 21)}
+assert ("TGRH", D(1970, 6, 22)) in gs.solution_days(laid, D(2026, 12, 6), item, years, no_issue=lambda p, d: d in shut)
 # Nothing in the future, nothing outside Gale's years.
 assert [r for r in gs.solution_days(set(), D(1970, 6, 19), item, years) if r[1] > D(1970, 6, 19)] == []
 assert gs.solution_days(set(), D(2026, 12, 6), item, lambda p, d: range(1980, 1990)) == []

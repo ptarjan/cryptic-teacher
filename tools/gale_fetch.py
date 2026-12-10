@@ -537,7 +537,7 @@ def solution_rows(got, docs=None, prods=None, years=None):
     out = []
     for prod, day in gale_solutions.wanted():
         if (not prods or prod in prods) and (not years or years[0] <= day.year <= years[1]):
-            out += want(prod, day, docs, got)
+            out += want(prod, day, docs, got, guess=True)
     return out
 
 
@@ -609,15 +609,17 @@ def key(prod, day, number=None, report=False, kind=None):
     return f"{prod}/report/{number}" if report else f"{prod}/{day.isoformat()}"
 
 
-def want(prod, day, docs, got, number=None, report=False, kind=None):
+def want(prod, day, docs, got, number=None, report=False, kind=None, guess=False):
     """[(prod, day, its cache entry or None, *ask)], or [] when Gale has no
     crossword that day (no report on `number`) or its document is in `got`.
     ask: (number, report), given a number (the Listener's rows), plus kind
     for the Times' Listener article. None: not looked up yet, or looked up
-    by an older matcher (gale_docs.stale)."""
+    by an older matcher (gale_docs.stale). `guess`: a miss looked up before gale_docs.page_guess is
+    looked up again."""
     ask = (number, report, kind) if kind else () if number is None else (number, report)
     e = docs.get(key(prod, day, number, report, kind))
-    if e is None or gale_docs.stale(prod, e):
+    if e is None or gale_docs.stale(prod, e) or (
+            guess and prod in ("TGRH", "FTHA") and e.get("why") == gale_docs.NO_CROSSWORD and not e.get("guessed")):
         return [(prod, day, None, *ask)]
     return [(prod, day, e, *ask)] if "doc" in e and e["doc"].upper() not in got else []
 

@@ -589,12 +589,16 @@ gf.put, gale_inbox.lay_out_fetched = real_put, gale_inbox_lay
 # The solution editions of unanswered puzzles come ahead of the Times' backlog and every generic row,
 # whether or not that date's own puzzle is filed; a date in `got` or known absent is left out.
 gale_solutions.wanted = lambda: [("TGRH", D(1970, 6, 20)), ("FTHA", D(2003, 5, 26)), ("TGRH", D(1970, 6, 27))]
-docs["TGRH/1970-06-27"] = {"why": "no crossword in the issue's contents", "matcher": gale_docs.MATCHER["TGRH"]}
+docs["TGRH/1970-06-27"] = {"why": gale_docs.NO_CROSSWORD, "guessed": True, "matcher": gale_docs.MATCHER["TGRH"]}
 docs["FTHA/2003-05-26"] = {"doc": "HS2", "matcher": gale_docs.MATCHER["FTHA"]}
 _sol = gf.plan(set(), 0)
 assert _sol[:2] == [("TGRH", D(1970, 6, 20), None), ("FTHA", D(2003, 5, 26), docs["FTHA/2003-05-26"])], _sol[:3]
 assert ("TGRH", D(1970, 6, 27), None) not in _sol
 assert ("FTHA", D(2003, 5, 26), docs["FTHA/2003-05-26"]) not in gf.plan({"HS2"}, 0)
+# A miss from before the page guess is asked again for a solution, and by no other plan.
+_old = {"TGRH/1970-06-27": {"why": gale_docs.NO_CROSSWORD, "matcher": gale_docs.MATCHER["TGRH"]}}
+assert gf.want("TGRH", D(1970, 6, 27), _old, set()) == []
+assert gf.want("TGRH", D(1970, 6, 27), _old, set(), guess=True) == [("TGRH", D(1970, 6, 27), None)]
 # --solutions narrows them to one product or period.
 assert [r[:2] for r in gf.solution_rows(set(), docs, {"TGRH"})] == [("TGRH", D(1970, 6, 20))]
 assert [r[:2] for r in gf.solution_rows(set(), docs, None, (2003, 2003))] == [("FTHA", D(2003, 5, 26))]
