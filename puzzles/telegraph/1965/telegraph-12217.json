@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 16 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 16 answers the paper printed",
   "printed": {
    "4-down": "INTENT",
    "5-down": "EVEREST",
@@ -36,8 +36,43 @@
    "22-down": "COUNTER",
    "24-down": "PARROT",
    "31-across": "PROTESTED"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "PARASITES",
+    "sure": 97,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "ANNUAL",
+    "sure": 97,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "SOVEREIGN",
+    "sure": 97,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "AMENITIES",
+    "sure": 93,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "ARGUES",
+    "sure": 80,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "STARTURNS",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -50,6 +85,34 @@
    "clue": {
     "text": "Non-contributing members of a society",
     "enumeration": "9"
+   },
+   "solution": "PARASITES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Non-contributing members of a society",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Non-contributing members of a society",
+       "at": 0,
+       "note": "not club members behind with their fees, but people who live off everyone else and give nothing back"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people on a club's roll have failed to pay their subscriptions.",
+     "walkthrough": "'Society' suggests a club with subscriptions to pay; read it as the community at large, and the members as people who sponge on it.",
+     "definitionFit": "Spongers live at the expense of the community and put nothing into it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "society"
+    }
    }
   },
   {
@@ -63,6 +126,40 @@
    "clue": {
     "text": "A miser disposed to create large fighting formations",
     "enumeration": "6"
+   },
+   "solution": "ARMIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "large fighting formations",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disposed to create",
+       "at": 8,
+       "note": "disposed means set out or arranged, so the letters are arranged to make something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A miser",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A skinflint is inclined to raise huge bodies of troops.",
+     "walkthrough": "'Disposed' looks like 'inclined'; it means arranged, and signals the anagram of A MISER.",
+     "definitionFit": "These are the big bodies of soldiers organised to wage war on land."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disposed"
+    }
    }
   },
   {
@@ -74,8 +171,32 @@
    },
    "length": 6,
    "clue": {
-    "text": "Type of plant bound to be given as a Christmas. present",
+    "text": "Type of plant bound to be given as a Christmas present",
     "enumeration": "6"
+   },
+   "solution": "ANNUAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Type of plant",
+      "at": 0,
+      "meaning": "one that grows, flowers and dies within a single season, such as a marigold"
+     },
+     {
+      "text": "bound to be given as a Christmas present",
+      "at": 14,
+      "meaning": "bound as a book is: a yearly children's volume often given in Britain at Christmas"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Bound to be given' sounds like 'certain to be given', but 'bound' means having covers: it is a book.",
+     "definitionFit": "One sense is a plant living for a single year; the other is a yearly children's book, a traditional British Christmas gift."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bound"
+    }
    }
   },
   {
@@ -87,10 +208,39 @@
    },
    "length": 6,
    "clue": {
-    "text": "Purpose of the bedouin lat home?",
+    "text": "Purpose of the bedouin at home?",
     "enumeration": "6"
    },
-   "solution": "INTENT"
+   "solution": "INTENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Purpose",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN TENT",
+     "parts": [
+      {
+       "words": "the bedouin at home",
+       "at": 11,
+       "note": "the Bedouin are desert nomads, so say where one of them is when at home"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders what a desert nomad means to do at home.",
+     "walkthrough": "A nomad of the desert lives under canvas, so 'at home' means inside that dwelling.",
+     "definitionFit": "Both words name the aim someone has in mind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "home"
+    }
+   }
   },
   {
    "number": 5,
@@ -104,7 +254,41 @@
     "text": "It is extremely difficult to climb the day before a holiday!",
     "enumeration": "7"
    },
-   "solution": "EVEREST"
+   "solution": "EVEREST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is extremely difficult to climb",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the day before",
+       "at": 35,
+       "gives": "EVE",
+       "note": "the day before an event is its eve, as with Christmas"
+      },
+      {
+       "words": "a holiday",
+       "at": 50,
+       "gives": "REST",
+       "note": "a holiday is a break from work, a rest"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Getting up a hill is very hard when your holiday starts tomorrow.",
+     "walkthrough": "'The day before a holiday' looks like one phrase, but it splits into two pieces.",
+     "definitionFit": "The world's highest mountain is a very hard ascent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "climb"
+    }
+   }
   },
   {
    "number": 6,
@@ -118,7 +302,29 @@
     "text": "Highly efficacious ruler",
     "enumeration": "9"
    },
-   "solution": "SOVEREIGN"
+   "solution": "SOVEREIGN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Highly efficacious",
+      "at": 0,
+      "meaning": "an old-fashioned description of a remedy that works supremely well"
+     },
+     {
+      "text": "ruler",
+      "at": 19,
+      "meaning": "a monarch, a king or queen"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The medical sense is dated and survives mainly before 'remedy' or 'cure'.",
+     "definitionFit": "A cure that always works is called this kind of remedy, and a monarch is a ruler."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ruler"
+    }
+   }
   },
   {
    "number": 7,
@@ -132,7 +338,35 @@
     "text": "He pays for others but doesn't consider it a treat!",
     "enumeration": "9"
    },
-   "solution": "SCAPEGOAT"
+   "solution": "SCAPEGOAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He pays for others but doesn't consider it a treat!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He pays for others but doesn't consider it a treat!",
+       "at": 0,
+       "note": "he pays in the sense of being punished, for what other people did wrong"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man settles the bill for his friends and gets no pleasure from it.",
+     "walkthrough": "'Pays' and 'treat' suggest standing friends a meal; he is really taking the punishment for their misdeeds.",
+     "definitionFit": "Someone who takes the blame for other people's wrongs pays the penalty in their place."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pays"
+    }
+   }
   },
   {
    "number": 8,
@@ -146,7 +380,35 @@
     "text": "They are kept within bounds in times of national emergency",
     "enumeration": "9"
    },
-   "solution": "INTERNEES"
+   "solution": "INTERNEES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are kept within bounds in times of national emergency",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are kept within bounds in times of national emergency",
+       "at": 0,
+       "note": "the bounds are real fences: these are people locked up in camps during a war"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something, such as prices, is held to reasonable limits during a crisis.",
+     "walkthrough": "'Kept within bounds' sounds like moderation; take the bounds as the wire round a wartime camp.",
+     "definitionFit": "Enemy aliens and suspects are confined in camps when a country is at war."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bounds"
+    }
+   }
   },
   {
    "number": 9,
@@ -160,7 +422,35 @@
     "text": "A flier with a huge bill to face",
     "enumeration": "6"
    },
-   "solution": "TOUCAN"
+   "solution": "TOUCAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A flier with a huge bill to face",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A flier with a huge bill to face",
+       "at": 0,
+       "note": "the flier has feathers, and the bill is on the front of its head rather than in an envelope"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An air passenger, or perhaps a pilot, is about to be handed an enormous invoice.",
+     "walkthrough": "'Bill to face' sounds like a debt; it is a beak, worn on the face of a bird.",
+     "definitionFit": "This tropical American bird is known for its enormous, brightly coloured beak."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bill"
+    }
+   }
   },
   {
    "number": 10,
@@ -173,6 +463,34 @@
    "clue": {
     "text": "They give innocent pleasures, often at the ratepayer's expense!",
     "enumeration": "9"
+   },
+   "solution": "AMENITIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They give innocent pleasures, often at the ratepayer's expense!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They give innocent pleasures, often at the ratepayer's expense!",
+       "at": 0,
+       "note": "think of the parks, baths and libraries a British town council pays for out of the rates, its local property tax"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people are having harmless fun and sending the bill to the taxpayer.",
+     "walkthrough": "'At the ratepayer's expense' hints at a scandal, but it is only how local councils fund parks and libraries: rates were Britain's local property tax.",
+     "definitionFit": "Public facilities such as parks and swimming baths bring enjoyment and are paid for by local taxes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "They"
+    }
    }
   },
   {
@@ -184,10 +502,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "The are the masters (Burke)",
+    "text": "The ---- are the masters (Burke)",
     "enumeration": "6"
    },
-   "solution": "PEOPLE"
+   "solution": "PEOPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The ---- are the masters (Burke)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The ---- are the masters (Burke)",
+       "at": 0,
+       "note": "a quotation with one word missing: the politician Edmund Burke says that ordinary citizens as a body are in charge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The statesman Edmund Burke says who is really in charge.",
+     "walkthrough": "A quotation to complete, with no wordplay. Edmund Burke, the 18th-century parliamentarian, said it in a speech to the House of Commons in 1780.",
+     "definitionFit": "Burke's remark in Parliament makes the public the masters, with politicians as their servants."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -200,6 +544,46 @@
    "clue": {
     "text": "A further letter about a job lot of books offered at bargain prices?",
     "enumeration": "9"
+   },
+   "solution": "REMAINDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "job lot of books offered at bargain prices",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 17,
+       "note": "about can mean around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A further letter",
+       "at": 0,
+       "gives": "REMINDER",
+       "note": "a second letter, sent when the first got no reply, is a reminder"
+      },
+      {
+       "words": "a",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone writes again to ask after some cheap books in a sale.",
+     "walkthrough": "'About' looks like the subject of the letter; it sets REMINDER around A.",
+     "definitionFit": "Publishers sell off their unsold copies cheaply, and such leftover stock has this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -214,7 +598,42 @@
     "text": "In Norway it's sighted in December generally",
     "enumeration": "6"
    },
-   "solution": "BERGEN"
+   "solution": "BERGEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In Norway it's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "sighted in",
+       "at": 15,
+       "note": "sighted in says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "December generally",
+       "at": 26,
+       "gives": "BERGEN",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is usually spotted in Norway towards the end of the year.",
+     "walkthrough": "'Sighted in' suggests the northern lights or a winter bird; it says where to look in the clue.",
+     "definitionFit": "It is a port city on the south-west coast of Norway."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sighted"
+    }
+   }
   },
   {
    "number": 14,
@@ -227,6 +646,46 @@
    "clue": {
     "text": "I'm left with a busy worker of some consequence",
     "enumeration": "9"
+   },
+   "solution": "IMPORTANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of some consequence",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I'm",
+       "at": 0,
+       "gives": "IM"
+      },
+      {
+       "words": "left",
+       "at": 4,
+       "gives": "PORT",
+       "note": "port is the left side of a ship"
+      },
+      {
+       "words": "a busy worker",
+       "at": 14,
+       "gives": "ANT",
+       "note": "the ant is the proverbial industrious insect"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everyone else has gone, leaving the speaker with one busy and rather grand employee.",
+     "walkthrough": "'I'm left' reads as 'I remain'; it splits, and 'left' is a ship's side.",
+     "definitionFit": "A matter of consequence is one that carries weight and matters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -240,6 +699,41 @@
    "clue": {
     "text": "Narrow-minded enough to conceal a spring",
     "enumeration": "9"
+   },
+   "solution": "HIDEBOUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Narrow-minded enough",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "conceal",
+       "at": 24,
+       "gives": "HIDE",
+       "note": "to conceal something is to hide it"
+      },
+      {
+       "words": "a spring",
+       "at": 32,
+       "gives": "BOUND",
+       "note": "a spring can be a leap, a bound"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is mean-spirited enough to keep a source of water secret.",
+     "walkthrough": "'Spring' suggests water or the season; it is a jump.",
+     "definitionFit": "Someone rigidly set in old opinions has a closed, narrow mind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spring"
+    }
    }
   },
   {
@@ -254,7 +748,34 @@
     "text": "Good advocates ?",
     "enumeration": "9"
    },
-   "solution": "MORALISTS"
+   "solution": "MORALISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Good advocates ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Good advocates ?",
+       "at": 0,
+       "note": "read good as a noun: these people speak up for virtue, rather than being skilled lawyers"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Good' looks like an adjective for able barristers; it is the thing they advocate.",
+     "definitionFit": "People who preach right conduct are advocates of what is good."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Good"
+    }
+   }
   },
   {
    "number": 17,
@@ -268,7 +789,44 @@
     "text": "Stay without a pen",
     "enumeration": "3"
    },
-   "solution": "STY"
+   "solution": "STY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pen",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 5,
+       "note": "to be without something is to lack it, so a letter is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Stay",
+       "at": 0
+      },
+      {
+       "words": "a",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone must remain with nothing to write with.",
+     "walkthrough": "'A pen' reads as one phrase, but it splits: 'a' is the letter that STAY is 'without', and the pen holds pigs.",
+     "definitionFit": "A pigs' enclosure is one kind of pen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pen"
+    }
+   }
   },
   {
    "number": 17,
@@ -282,7 +840,35 @@
     "text": "The main reason for ships!",
     "enumeration": "3"
    },
-   "solution": "SEA"
+   "solution": "SEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The main reason for ships!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The main reason for ships!",
+       "at": 0,
+       "note": "main is also an old noun for the ocean, as in the Spanish Main, and without it there would be no ships"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody explains the chief purpose of having ships.",
+     "walkthrough": "'Main' looks like 'chief'; it is also a poetic noun for the ocean.",
+     "definitionFit": "The main, in poetry, is the ocean, and it is why ships exist."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "main"
+    }
+   }
   },
   {
    "number": 18,
@@ -296,7 +882,40 @@
     "text": "Still found in many etchings",
     "enumeration": "3"
    },
-   "solution": "YET"
+   "solution": "YET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Still",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 6,
+       "note": "found in says to look for a run of letters inside the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "many etchings",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A motionless scene turns up in plenty of prints.",
+     "walkthrough": "'Still' suggests a still life in the prints; it is the adverb of time.",
+     "definitionFit": "Both are adverbs meaning up to now, or even so."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Still"
+    }
+   }
   },
   {
    "number": 19,
@@ -309,6 +928,46 @@
    "clue": {
     "text": "I do in Sir Thomas for a piece of old gold !",
     "enumeration": "7"
+   },
+   "solution": "MOIDORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a piece of old gold",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in says that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sir Thomas",
+       "at": 8,
+       "gives": "MORE",
+       "note": "Sir Thomas More was Henry VIII's Lord Chancellor, author of Utopia"
+      },
+      {
+       "words": "I do",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A swindler admits to cheating Sir Thomas to get an antique gold treasure.",
+     "walkthrough": "'I do in' sounds like murder or fraud, but only 'I do' gives letters; 'in' puts them inside MORE.",
+     "definitionFit": "It was a gold coin of Portugal, also used in 18th-century England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "do"
+    }
    }
   },
   {
@@ -323,7 +982,35 @@
     "text": "Impress deeply as a designer",
     "enumeration": "7"
    },
-   "solution": "ENGRAVE"
+   "solution": "ENGRAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Impress deeply as a designer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Impress deeply as a designer",
+       "at": 0,
+       "note": "the designer makes a mark that goes well below the surface, pressing into metal or wood rather than winning admirers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A designer's talent makes everybody admire the work.",
+     "walkthrough": "'Impress' looks like winning admiration; take it literally, as pressing a design into a surface.",
+     "definitionFit": "A designer who cuts a pattern into metal or wood is pressing marks deep into it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Impress"
+    }
+   }
   },
   {
    "number": 21,
@@ -337,7 +1024,35 @@
     "text": "A bit of variety, perhaps",
     "enumeration": "3"
    },
-   "solution": "ACT"
+   "solution": "ACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bit of variety, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A bit of variety, perhaps",
+       "at": 0,
+       "note": "variety is the kind of theatre show made up of separate turns by singers, comics and jugglers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody would like a small change from routine.",
+     "walkthrough": "'Variety' is not diversity but the stage entertainment, the British name for vaudeville.",
+     "definitionFit": "A variety show is a string of performances, and each one is a bit of it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "variety"
+    }
+   }
   },
   {
    "number": 22,
@@ -351,7 +1066,30 @@
     "text": "It's a bar, he reckons!",
     "enumeration": "7"
    },
-   "solution": "COUNTER"
+   "solution": "COUNTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's a bar",
+      "at": 0,
+      "meaning": "the long flat surface in a pub or shop across which customers are served"
+     },
+     {
+      "text": "he reckons",
+      "at": 12,
+      "meaning": "someone who adds up numbers"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'He reckons' looks like 'in his opinion'; it describes a man who does sums.",
+     "definitionFit": "A bar is a surface customers are served across; a person who reckons is one who works out totals."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "reckons"
+    }
+   }
   },
   {
    "number": 23,
@@ -364,6 +1102,41 @@
    "clue": {
     "text": "A prose composition appealing to music-lovers",
     "enumeration": "6"
+   },
+   "solution": "OPERAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "appealing to music-lovers",
+      "at": 20,
+      "note": "a description standing for the things it describes: works that music-lovers enjoy"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "composition",
+       "at": 8,
+       "note": "a composition is something put together, so the letters are put together afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A prose",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of writing is so melodious that musical people like it.",
+     "walkthrough": "'Composition' looks like an essay; it is the anagram signal, remaking the letters of A PROSE.",
+     "definitionFit": "Works by Verdi or Mozart sung on stage are things that attract lovers of music."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "composition"
+    }
    }
   },
   {
@@ -378,7 +1151,48 @@
     "text": "It may be taught to repeat a short paragraph on decay",
     "enumeration": "6"
    },
-   "solution": "PARROT"
+   "solution": "PARROT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may be taught to repeat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 45,
+       "note": "on sets one piece next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a short paragraph",
+       "at": 27,
+       "gives": "PAR",
+       "note": "par is a shortened form of paragraph, used by journalists"
+      },
+      {
+       "words": "decay",
+       "at": 48,
+       "gives": "ROT",
+       "note": "to decay is to rot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A class may learn by heart a few lines about things going bad.",
+     "walkthrough": "'To repeat a short paragraph' reads as one task, but the definition stops at 'repeat'. 'On' looks like 'about'; it only joins the pieces.",
+     "definitionFit": "This bird can be trained to copy human speech."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
+   }
   },
   {
    "number": 25,
@@ -391,6 +1205,34 @@
    "clue": {
     "text": "Advances with some reason ?",
     "enumeration": "6"
+   },
+   "solution": "ARGUES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Advances with some reason ?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Advances with some reason ?",
+       "at": 0,
+       "note": "advances is a verb here: puts forward a case, with reasons to back it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone moves forward, and has good cause to do so.",
+     "walkthrough": "'Advances' looks like moving forward or lending money; it means putting forward a case, and 'reason' is the logic behind it.",
+     "definitionFit": "Someone who puts forward a case using reasons is making a point in debate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Advances"
+    }
    }
   },
   {
@@ -404,6 +1246,40 @@
    "clue": {
     "text": "Can use amended time to pay foreign bills",
     "enumeration": "6"
+   },
+   "solution": "USANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "time to pay foreign bills",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "amended",
+       "at": 8,
+       "note": "something amended is altered, so the letters are put in a changed order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Can use",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trader may take a revised deadline for settling overseas invoices.",
+     "walkthrough": "'Amended time' reads as one phrase, but 'amended' belongs to CAN USE, whose letters it rearranges.",
+     "definitionFit": "In banking it is the customary period allowed for payment of bills of exchange drawn abroad."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "amended"
+    }
    }
   },
   {
@@ -423,6 +1299,36 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PUTACROSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Successfully propounded",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "PUT A CROSS",
+     "parts": [
+      {
+       "words": "the way to vote",
+       "at": 24,
+       "note": "how a British voter marks a ballot paper: with an X beside the candidate's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has convinced the public which candidate to choose.",
+     "walkthrough": "'The way to vote' is not which party to choose but what you do with the pencil: in Britain you mark an X on the ballot paper.",
+     "definitionFit": "To get an idea over to an audience so that they grasp it is to propound it with success."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "way"
+    }
    }
   },
   {
@@ -436,6 +1342,47 @@
    "clue": {
     "text": "Cancer, perhaps, right in the subject under discussion",
     "enumeration": "6"
+   },
+   "solution": "TROPIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cancer, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in says that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the subject under discussion",
+       "at": 26,
+       "gives": "TOPIC",
+       "note": "what is being talked about is the topic"
+      },
+      {
+       "words": "right",
+       "at": 17,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grave illness may be what people are talking about.",
+     "walkthrough": "'Cancer' is neither the disease nor the star sign but a line on the map; 'in' puts R inside TOPIC.",
+     "definitionFit": "Cancer names one of two such lines of latitude, the other being Capricorn."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cancer"
+    }
    }
   },
   {
@@ -455,6 +1402,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "STARTURNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Music-hall bill-heads?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Music-hall bill-heads?",
+       "at": 0,
+       "note": "the bill is the poster listing the performers, and those at its head are the big names"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A bill-head is a printed heading for invoices; here the bill is a theatre poster, and its heads are the names at the top. Music hall was the British form of vaudeville.",
+     "definitionFit": "The leading performers in a music-hall show had their names at the top of the poster."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bill-heads"
+    }
    }
   },
   {
@@ -468,6 +1443,40 @@
    "clue": {
     "text": "A number embraced by definition in etymology",
     "enumeration": "6"
+   },
+   "solution": "NINETY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A number",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "embraced by",
+       "at": 9,
+       "note": "what is embraced is held within, so look for a run of letters held inside the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "definition in etymology",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Word scholars have several things covered by the term they are defining.",
+     "walkthrough": "'Embraced by' is the signal to look inside the three words that follow it.",
+     "definitionFit": "It is a numeral, ten short of a hundred."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
    }
   },
   {
@@ -482,7 +1491,41 @@
     "text": "No amateur tried and demurred",
     "enumeration": "9"
    },
-   "solution": "PROTESTED"
+   "solution": "PROTESTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "demurred",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "No amateur",
+       "at": 0,
+       "gives": "PRO",
+       "note": "someone who is not an amateur is a professional, or pro for short"
+      },
+      {
+       "words": "tried",
+       "at": 11,
+       "gives": "TESTED",
+       "note": "something tried out has been tested"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Not one amateur had a go; they all raised objections.",
+     "walkthrough": "'No amateur' reads as 'not a single amateur'; take it as a description of someone who is paid.",
+     "definitionFit": "To demur is to raise an objection, so someone who did so spoke out against something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tried"
+    }
+   }
   }
  ]
 }
