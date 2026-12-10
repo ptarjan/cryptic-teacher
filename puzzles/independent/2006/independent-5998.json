@@ -16,8 +16,34 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 6 answers the paper printed",
+  "printed": {
+   "1-across": "GRAVER",
+   "1-down": "GRUESOME",
+   "2-down": "ACCOUNTS",
+   "3-down": "ENOCH",
+   "9-across": "UNCOOL",
+   "21-across": "LIEIN"
+  },
+  "looked": {
+   "8-down": {
+    "answer": "TENDER",
+    "sure": 93,
+    "flag": false
+   },
+   "11-down": {
+    "answer": "COLOURSCHEME",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +57,58 @@
     "text": "After end of evening, reveller becomes more sober",
     "enumeration": "6"
    },
-   "solution": "GRAVER"
+   "solution": "GRAVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "more sober",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "one piece comes later than the other, so this sets their order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end of",
+         "at": 6,
+         "note": "the end of a word is its closing letter, so only that is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "evening",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "words": "reveller",
+       "at": 22,
+       "gives": "RAVER",
+       "note": "a raver is someone who parties hard"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Once the party night is over, the merrymaker sobers up.",
+     "walkthrough": "'After' tells you the reveller follows the single letter taken by 'end of'. 'Sober' looks like the opposite of drunk, but here it means serious.",
+     "definitionFit": "Both describe someone or something with a more serious, solemn manner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sober"
+    }
+   }
   },
   {
    "number": 1,
@@ -45,7 +122,44 @@
     "text": "Got quite a bit taller, you say? That's horrific",
     "enumeration": "8"
    },
-   "solution": "GRUESOME"
+   "solution": "GRUESOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "horrific",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "GRUESOME",
+     "indicators": [
+      {
+       "text": "you say",
+       "at": 24,
+       "note": "the words are taken as they are spoken, not as they are spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Got quite a bit taller",
+       "at": 0,
+       "gives": "GREWSOME",
+       "note": "two words, 'grew' and 'some', for adding a fair amount of height"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is appalled to hear of a growth spurt.",
+     "walkthrough": "'You say' reads as a surprised reply, but it is the homophone signal: 'grew some' is what you hear.",
+     "definitionFit": "Both describe something so ghastly or grisly that it makes you shudder."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "say"
+    }
+   }
   },
   {
    "number": 2,
@@ -59,7 +173,43 @@
     "text": "Reports a nobleman's given orally",
     "enumeration": "8"
    },
-   "solution": "ACCOUNTS"
+   "solution": "ACCOUNTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reports",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ACCOUNTS",
+     "indicators": [
+      {
+       "text": "given orally",
+       "at": 21,
+       "note": "given by mouth, so this is about how it is spoken, not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a nobleman's",
+       "at": 8,
+       "gives": "ACOUNTS",
+       "note": "a European nobleman with this title is the equal of an earl, here with the article and possessive"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lord's spoken statements are mentioned.",
+     "walkthrough": "'Given orally' is the homophone signal: 'a count's' is what you hear.",
+     "definitionFit": "Both are descriptions of what happened, such as a witness gives."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Reports"
+    }
+   }
   },
   {
    "number": 3,
@@ -73,7 +223,63 @@
     "text": "Topless maid keeps ring for a man",
     "enumeration": "5"
    },
-   "solution": "ENOCH"
+   "solution": "ENOCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a man",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "keeps",
+       "at": 13,
+       "note": "to keep is to hold, so one piece has another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Topless",
+         "at": 0,
+         "note": "without its top, which in a down clue is the first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "maid",
+         "at": 8,
+         "gives": "WENCH",
+         "note": "a wench is an old word for a girl or servant"
+        },
+        {
+         "gives": "W"
+        }
+       ]
+      },
+      {
+       "words": "ring",
+       "at": 19,
+       "gives": "O",
+       "note": "a ring is the shape of the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A half-dressed servant hangs on to jewellery meant for a fellow.",
+     "walkthrough": "'Topless' takes the W off WENCH to leave ENCH, and 'keeps' puts the O inside it.",
+     "definitionFit": "It is a male first name, borne by a figure in Genesis and by the politician Powell."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Topless"
+    }
+   }
   },
   {
    "number": 4,
@@ -86,6 +292,40 @@
    "clue": {
     "text": "Pal hasn't fashioned walking stick from young tree",
     "enumeration": "8"
+   },
+   "solution": "ASHPLANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "walking stick from young tree",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "fashioned",
+       "at": 11,
+       "note": "fashioned means shaped or worked into a new form, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pal hasn't",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A friend has not carved a cane out of a sapling.",
+     "walkthrough": "'Fashioned' reads as the verb after 'hasn't', but it is the anagram signal, and 'hasn't' is part of the letters it works on.",
+     "definitionFit": "It is a cane cut from a sapling of the ash, a tree with tough, springy wood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fashioned"
+    }
    }
   },
   {
@@ -99,6 +339,54 @@
    "clue": {
     "text": "Examine uproar over one strain of flu from part of Europe",
     "enumeration": "12"
+   },
+   "solution": "SCANDINAVIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from part of Europe",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 15,
+       "note": "in a down clue, a piece that is over another is written above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Examine",
+       "at": 0,
+       "gives": "SCAN",
+       "note": "to scan something is to look it over closely"
+      },
+      {
+       "words": "uproar",
+       "at": 8,
+       "gives": "DIN",
+       "note": "a din is a loud racket"
+      },
+      {
+       "words": "one strain of flu",
+       "at": 20,
+       "gives": "AVIAN",
+       "note": "bird flu's formal name begins with this word, meaning 'of birds'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone investigates the panic about a European flu virus.",
+     "walkthrough": "'Over' reads as 'about', but in a down clue it stacks one piece above the next.",
+     "definitionFit": "Someone or something from Denmark, Norway or Sweden comes from that northern part of Europe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -112,6 +400,49 @@
    "clue": {
     "text": "Lawman's family taken in by parish priest",
     "enumeration": "9"
+   },
+   "solution": "PARKINSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lawman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taken in by",
+       "at": 16,
+       "note": "to be taken in is to be given shelter, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "parish priest",
+       "at": 28,
+       "gives": "PARSON",
+       "note": "a parson is a member of the parish clergy"
+      },
+      {
+       "words": "family",
+       "at": 9,
+       "gives": "KIN",
+       "note": "kin are your relatives"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman gives a home to a sheriff's relatives.",
+     "walkthrough": "The lawman is no sheriff: this one is famous for a law bearing the name. 'Taken in by' is the container signal.",
+     "definitionFit": "C. Northcote Parkinson gave his name to the law that work expands to fill the time available."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Lawman"
+    }
    }
   },
   {
@@ -125,6 +456,40 @@
    "clue": {
     "text": "Fleet of warships invading far Madagascar",
     "enumeration": "6"
+   },
+   "solution": "ARMADA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fleet of warships",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "invading",
+       "at": 18,
+       "note": "to invade is to go into territory, so look within the words it points at"
+      }
+     ],
+     "parts": [
+      {
+       "words": "far Madagascar",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A navy attacks a distant African island.",
+     "walkthrough": "'Invading' signals that the answer lies inside 'far Madagascar', across the gap between the words.",
+     "definitionFit": "It is a large naval force, like the one Spain sent against England in 1588."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "invading"
+    }
    }
   },
   {
@@ -138,6 +503,29 @@
    "clue": {
     "text": "Nurse is sensitive",
     "enumeration": "6"
+   },
+   "solution": "TENDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nurse",
+      "at": 0,
+      "meaning": "a person who looks after the sick"
+     },
+     {
+      "text": "sensitive",
+      "at": 9,
+      "meaning": "sore to the touch, or easily hurt"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first sense is an agent noun you rarely meet: a person who tends.",
+     "definitionFit": "A nurse is one who tends patients, and a sensitive spot hurts when touched."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Nurse"
+    }
    }
   },
   {
@@ -152,7 +540,30 @@
     "text": "Hot, perhaps, though not fashionable",
     "enumeration": "6"
    },
-   "solution": "UNCOOL"
+   "solution": "UNCOOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hot, perhaps",
+      "at": 0,
+      "meaning": "having a high temperature, so the opposite of chilly"
+     },
+     {
+      "text": "not fashionable",
+      "at": 21,
+      "meaning": "out of style, the slang sense of lacking trendiness"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Hot' can mean trendy, which would clash with 'not fashionable'; here it is just temperature.",
+     "definitionFit": "Anything with a high temperature is literally not cool, and in slang so is anything untrendy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Hot"
+    }
+   }
   },
   {
    "number": 10,
@@ -165,6 +576,58 @@
    "clue": {
     "text": "Great amount brought back by an employee delivering milk?",
     "enumeration": "8"
+   },
+   "solution": "DAIRYMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "employee delivering milk?",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 26,
+       "note": "by means next to, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "brought back",
+         "at": 13,
+         "note": "something brought back comes in the opposite direction, so it is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Great amount",
+         "at": 0,
+         "gives": "MYRIAD",
+         "note": "a myriad is a countless number"
+        }
+       ]
+      },
+      {
+       "words": "an",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A milk roundsman returns with a huge quantity of something.",
+     "walkthrough": "'Brought back' makes DAIRYM; 'by' just joins. The next word looks like part of the definition but supplies letters.",
+     "definitionFit": "This worker's job is with milk, whether on a farm or on the delivery round."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -184,6 +647,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "COLOURSCHEME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shady arrangement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shady arrangement",
+       "at": 0,
+       "note": "shady suggests a crooked deal, but shades are also hues, and these have been chosen to go together"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Shady' sounds like something crooked, but it means 'of shades', as on a paint chart.",
+     "definitionFit": "It is a planned combination of shades, such as a decorator picks for a room."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Shady"
+    }
    }
   },
   {
@@ -197,6 +688,40 @@
    "clue": {
     "text": "Two should get resettled in Suffolk town",
     "enumeration": "9"
+   },
+   "solution": "SOUTHWOLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suffolk town",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "get resettled",
+       "at": 11,
+       "note": "to be resettled is to be moved to new places, so the letters change positions"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Two should",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A couple ought to be rehoused in East Anglia.",
+     "walkthrough": "'Get resettled' is the anagram signal. Suffolk is a county on England's east coast.",
+     "definitionFit": "It is a seaside resort on the Suffolk coast of England, known for its lighthouse and brewery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "resettled"
+    }
    }
   },
   {
@@ -210,6 +735,40 @@
    "clue": {
     "text": "Film company binned video, ignoring the odds",
     "enumeration": "5"
+   },
+   "solution": "INDIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Film company",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "alternate",
+     "indicators": [
+      {
+       "text": "ignoring the odds",
+       "at": 27,
+       "note": "odds are the odd-numbered positions, so those letters are skipped and the even ones kept"
+      }
+     ],
+     "parts": [
+      {
+       "words": "binned video",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A movie studio recklessly threw away a recording.",
+     "walkthrough": "'Ignoring the odds' sounds like taking a gamble, but the odds are the odd-numbered letters.",
+     "definitionFit": "Short for an independent studio, one outside the big Hollywood corporations."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "odds"
+    }
    }
   },
   {
@@ -229,6 +788,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MATCHPOINTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "secure victory with these",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Excited",
+       "at": 0,
+       "note": "excited means stirred up or agitated, so the letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "TT champions",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Thrilled motorcycle racers clinch a win using something.",
+     "walkthrough": "'Excited' is the anagram signal. TT suggests the Isle of Man motorcycle races or table tennis, but it is just letters.",
+     "definitionFit": "In tennis, a player who converts one of these wins the whole contest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Excited"
+    }
    }
   },
   {
@@ -242,6 +835,40 @@
    "clue": {
     "text": "East London journalist lacking originality",
     "enumeration": "9"
+   },
+   "solution": "HACKNEYED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lacking originality",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "East London",
+       "at": 0,
+       "gives": "HACKNEY",
+       "note": "a borough in this part of the British capital"
+      },
+      {
+       "words": "journalist",
+       "at": 12,
+       "gives": "ED",
+       "note": "ed is short for editor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reporter from the capital has no fresh ideas.",
+     "walkthrough": "Hackney is a borough in the east of London.",
+     "definitionFit": "A phrase like this has been used so often that it is trite and stale."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -255,6 +882,35 @@
    "clue": {
     "text": "Parish assistant, a team player?",
     "enumeration": "8"
+   },
+   "solution": "SIDESMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Parish assistant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SIDES MAN",
+     "parts": [
+      {
+       "words": "a team player?",
+       "at": 18,
+       "note": "a male member of a sports team belongs to that eleven or fifteen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A church helper is asked whether they work well with others.",
+     "walkthrough": "A side is a team, so a player is the side's man.",
+     "definitionFit": "In the Church of England this person helps the churchwardens, greeting worshippers and taking the collection."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -268,6 +924,40 @@
    "clue": {
     "text": "Topical programme showing wild swans, etc",
     "enumeration": "8"
+   },
+   "solution": "NEWSCAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Topical programme",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wild",
+       "at": 26,
+       "note": "wild means out of control, so the letters run about in disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "swans, etc",
+       "at": 31
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A current-affairs show features birds in their natural habitat.",
+     "walkthrough": "'Wild' seems to describe the swans, but it is the anagram signal, and 'etc' is part of the letters.",
+     "definitionFit": "It is a broadcast bulletin reporting the day's events."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wild"
+    }
    }
   },
   {
@@ -287,6 +977,46 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CARAVANSITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "holiday spot",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "With outbreak of",
+       "at": 0,
+       "note": "an outbreak is a sudden eruption of disorder, so the letters are thrown about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rain",
+       "at": 17,
+       "note": "taken as written"
+      },
+      {
+       "words": "vacates",
+       "at": 23,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "When it starts to pour, someone leaves their vacation place.",
+     "walkthrough": "'With outbreak of' is the anagram signal, though it reads as a weather forecast; it works on both 'rain' and 'vacates'.",
+     "definitionFit": "It is a park where people stay in trailers or mobile homes, a popular British break."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outbreak"
+    }
    }
   },
   {
@@ -300,6 +1030,41 @@
    "clue": {
     "text": "Northern team's ex-player?",
     "enumeration": "6"
+   },
+   "solution": "OLDHAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Northern team",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "ex",
+       "at": 16,
+       "gives": "OLD",
+       "note": "an ex is a former one, as in someone's former school"
+      },
+      {
+       "words": "player",
+       "at": 19,
+       "gives": "HAM",
+       "note": "a player is an actor, and a ham is one who overacts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone once played football for a club in the north.",
+     "walkthrough": "The player is on stage, not on the pitch. Oldham Athletic are a football club from Greater Manchester, in the north of England.",
+     "definitionFit": "Oldham Athletic are a football club based near Manchester."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "player"
+    }
    }
   },
   {
@@ -313,6 +1078,47 @@
    "clue": {
     "text": "Sailors housed in part of ship, central part",
     "enumeration": "6"
+   },
+   "solution": "KERNEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "central part",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "housed in",
+       "at": 8,
+       "note": "to be housed is to be given a place inside something"
+      }
+     ],
+     "parts": [
+      {
+       "words": "part of ship",
+       "at": 18,
+       "gives": "KEEL",
+       "note": "the keel runs along the bottom of a ship's hull"
+      },
+      {
+       "words": "Sailors",
+       "at": 0,
+       "gives": "RN",
+       "note": "RN is the Royal Navy, Britain's seagoing force"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The crew have their quarters amidships.",
+     "walkthrough": "'Housed in' is the container signal. The clue says 'part' twice, but only the second belongs to the definition.",
+     "definitionFit": "The core of a nut, or of an argument, is its central part."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -333,7 +1139,41 @@
      }
     ]
    },
-   "solution": "LIEIN"
+   "solution": "LIEIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "weekend activity?",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Tell stories",
+       "at": 0,
+       "gives": "LIE",
+       "note": "to tell stories is to say things that are untrue"
+      },
+      {
+       "words": "popular",
+       "at": 15,
+       "gives": "IN",
+       "note": "something in is fashionable or well liked"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is storytelling a favourite pastime on Saturdays and Sundays?",
+     "walkthrough": "'Popular' seems to describe the weekend activity, but it gives its own letters. The question mark admits that this activity involves doing nothing.",
+     "definitionFit": "Staying in bed late is what many people do on Saturday or Sunday morning."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "stories"
+    }
+   }
   },
   {
    "number": 22,
@@ -346,6 +1186,55 @@
    "clue": {
     "text": "Unappealing clubs, hard to join and short of members",
     "enumeration": "9"
+   },
+   "solution": "CHARMLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unappealing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to join",
+       "at": 24,
+       "note": "to join is to connect, so the pieces are put together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "clubs",
+       "at": 12,
+       "gives": "C",
+       "note": "C is the abbreviation for clubs in card games"
+      },
+      {
+       "words": "hard",
+       "at": 19,
+       "gives": "H",
+       "note": "H marks a hard pencil"
+      },
+      {
+       "words": "short of members",
+       "at": 36,
+       "gives": "ARMLESS",
+       "note": "members are limbs, and the upper ones are missing here"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dreary, exclusive societies struggle to recruit anyone.",
+     "walkthrough": "The clubs are a card suit and the members are limbs. 'To join' puts the pieces together.",
+     "definitionFit": "Someone lacking any charm has nothing attractive or winning about them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "members"
+    }
    }
   },
   {
@@ -359,6 +1248,47 @@
    "clue": {
     "text": "Male leading song, one from West Side Story",
     "enumeration": "5"
+   },
+   "solution": "MARIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one from West Side Story",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "leading",
+       "at": 5,
+       "note": "what leads goes in front, so this sets the order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Male",
+       "at": 0,
+       "gives": "M"
+      },
+      {
+       "words": "song",
+       "at": 13,
+       "gives": "ARIA",
+       "note": "an aria is a solo song in an opera"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The leading man sings a number from a Bernstein musical.",
+     "walkthrough": "'Leading' puts M in front. 'One' seems to mean a song from the show, but it is a character (and, as it happens, a song as well).",
+     "definitionFit": "She is the heroine of the musical, and a song in it bears her name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leading"
+    }
    }
   },
   {
@@ -372,6 +1302,53 @@
    "clue": {
     "text": "Darling, we'd rejected fruit",
     "enumeration": "8"
+   },
+   "solution": "HONEYDEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fruit",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Darling",
+       "at": 0,
+       "gives": "HONEY",
+       "note": "both are terms of endearment for a loved one"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rejected",
+         "at": 14,
+         "note": "something rejected is sent back, so it is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "we'd",
+         "at": 9,
+         "gives": "WED",
+         "note": "taken as written, without the apostrophe"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tells a sweetheart that they both turned down the fruit.",
+     "walkthrough": "'Rejected' turns WED into DEW. It reads as a verb with 'we'd', but 'we'd' is only letters.",
+     "definitionFit": "It is a variety of melon with pale skin and sweet green flesh."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rejected"
+    }
    }
   },
   {
@@ -385,6 +1362,51 @@
    "clue": {
     "text": "Cold and frost associated with a region in the Ukraine",
     "enumeration": "6"
+   },
+   "solution": "CRIMEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "region in the Ukraine",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "associated with",
+       "at": 15,
+       "note": "associated means linked together, so one piece is joined to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cold",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the abbreviation for cold, as on a tap"
+      },
+      {
+       "words": "frost",
+       "at": 9,
+       "gives": "RIME",
+       "note": "rime is frost formed from frozen fog"
+      },
+      {
+       "words": "a",
+       "at": 31
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wintry weather is typical of one part of eastern Europe.",
+     "walkthrough": "'Associated with' joins on the A, which looks like part of 'a region' but supplies a letter.",
+     "definitionFit": "It is the peninsula on the Black Sea, internationally recognised as Ukrainian."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -398,6 +1420,41 @@
    "clue": {
     "text": "Complaints made by mother and other women",
     "enumeration": "8"
+   },
+   "solution": "MALADIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Complaints",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "mother",
+       "at": 19,
+       "gives": "MA",
+       "note": "ma is a familiar word for mother"
+      },
+      {
+       "words": "other women",
+       "at": 30,
+       "gives": "LADIES",
+       "note": "ladies are women, and 'other' adds them to the one already mentioned"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mum and several more women have been grumbling.",
+     "walkthrough": "'Complaints' suggests grumbles, but these are the medical kind.",
+     "definitionFit": "A complaint can be an illness, as in a chest complaint."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Complaints"
+    }
    }
   },
   {
@@ -411,6 +1468,53 @@
    "clue": {
     "text": "Is unable to accommodate girl in small bed",
     "enumeration": "6"
+   },
+   "solution": "CANNOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is unable to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "accommodate",
+       "at": 13,
+       "note": "to accommodate is to give room to, so one piece holds another"
+      },
+      {
+       "text": "in",
+       "at": 30,
+       "note": "in marks the piece that does the surrounding"
+      }
+     ],
+     "parts": [
+      {
+       "words": "small bed",
+       "at": 33,
+       "gives": "COT",
+       "note": "a cot is a small bed, especially a baby's"
+      },
+      {
+       "words": "girl",
+       "at": 25,
+       "gives": "ANN",
+       "note": "Ann is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is not enough space for a girl in the cot.",
+     "walkthrough": "'Unable to accommodate' reads as one phrase, but the definition stops after 'to': 'accommodate' and 'in' signal a container.",
+     "definitionFit": "Someone who lacks the power or permission for something can't do it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "accommodate"
+    }
    }
   }
  ]
