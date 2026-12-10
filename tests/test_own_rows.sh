@@ -165,9 +165,24 @@ check "a puzzle with no rows commits the tables as HEAD had them" "" \
 check "and the sibling's row stays in the tree" "1" \
   "$(git diff -U0 -- $D | grep -c "^+.*\"$B/")"
 
+# A row ships only with an entry its puzzle's file changed
+# (own_rows.hold_unchanged), so each row below comes with one.
+add_entry() {  # add_entry <number>: that across entry, in both puzzles' files
+  python3 - "$1" "puzzles/times/1984/$A.json" "puzzles/times/1984/$B.json" <<'PY'
+import json, sys
+from pathlib import Path
+for path in map(Path, sys.argv[2:]):
+    puzzle = json.loads(path.read_text())
+    puzzle["entries"].append({"number": int(sys.argv[1]), "direction": "across",
+                              "clue": {"text": "Printed"}})
+    path.write_text(json.dumps(puzzle, indent=2) + "\n")
+PY
+}
+
 # A batch commit stages several puzzles' rows in one call: the second id's
 # splice builds on the first's, so both rows land (and a third id's, filed but
 # not named, stays out).
+add_entry 98
 python3 - "$A" "$B" <<'PY'
 import json, sys
 sys.path.insert(0, "tools")
@@ -186,8 +201,6 @@ check "and no unnamed puzzle's" "0" "$(git diff --cached -U0 -- $D | grep -c '"t
 
 # The whole batch commit: one commit, one subject naming both puzzles.
 git reset -q
-printf '\n' >>"puzzles/times/1984/$A.json"
-printf '\n' >>"puzzles/times/1984/$B.json"
 eval "$(sed -n '/^stage_puzzles() {/,/^}/p' "$REPO/tools/puzzle_worker.sh")"
 eval "$(sed -n '/^worker_commit_batch() {/,/^}/p' "$REPO/tools/puzzle_worker.sh")"
 # shellcheck disable=SC2329  # called by the eval'd worker_commit_batch
@@ -217,7 +230,7 @@ for pid in sys.argv[1:]:
     rows[f"{pid}/97-across"] = ["Served", "Printed", "simulated"]
 sharded_table.save("source_clue_wrong", rows)
 PY
-for id in "$A" "$B"; do printf '\n' >>"puzzles/times/1984/$id.json"; done
+add_entry 97
 stage_puzzle "$A" && worker_commit "Annotate $A (shared table)" "puzzles/times/1984/$A.json" $(python3 tools/own_rows.py paths)
 check "worker_commit: A's commit carries A's row" "1" "$(shown HEAD "$A" | head -1)"
 check "worker_commit: and none of B's" "0" "$(git show HEAD -U0 -- $D | grep -c "^+.*\"$B/97-across")"
