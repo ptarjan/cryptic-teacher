@@ -1393,6 +1393,19 @@ def check_theme_clue(puzzle, flags):
                       f"to state a theme"))
 
 
+def check_quick_for_cryptic(puzzle, flags):
+    """A daily Telegraph file on a 13-wide grid whose clues average under 3 words is the Quick crossword filed
+    under the cryptic's number (12-10 measured: all 48 13-wide telegraph files, 1965-76 and 1999-2000, average
+    1.2-2.8 words; every 15-wide telegraph file of 20000+ is clear)."""
+    if not str(puzzle.get("id", "")).startswith("telegraph-") or (puzzle.get("dimensions") or {}).get("cols") != 13:
+        return
+    texts = [t for e in puzzle.get("entries", []) if isinstance(e.get("clue"), dict)
+             and (t := e["clue"].get("text") or "").strip()]
+    if len(texts) >= 16 and sum(len(t.split()) for t in texts) < 3 * len(texts):
+        flags.append(("SHAPE", puzzle.get("id"), "a 13-wide Telegraph grid with Quick-length clues (under 3 words "
+                      "a clue): the Quick crossword, not the cryptic"))
+
+
 def check_puzzle(puzzle, today, flags):
     """Every check that one puzzle file answers on its own. audit() runs it on
     the corpus and fetch_puzzle.write_puzzle_file on every write, so a fetcher
@@ -1403,6 +1416,7 @@ def check_puzzle(puzzle, today, flags):
                       "cols and rows are what every light is placed in"))
         return
     checkable = check_shape(puzzle, today, flags)
+    check_quick_for_cryptic(puzzle, flags)
     check_setter(puzzle, flags)
     check_provenance(puzzle, flags)
     check_grid(puzzle, flags)
