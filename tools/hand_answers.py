@@ -78,6 +78,8 @@ def fill(puzzle, number, direction, word, replace=False, today=None, together=()
         light.pop("annotation", None)
     solutions = puzzle.setdefault("solutions", {})
     solutions.setdefault("hand", {})[lid] = today or datetime.date.today().isoformat()
+    if solutions.get("origin") == "unsolved":
+        solutions["origin"] = "published"  # the print's answers are now the file's first
     listed = solutions.get("partial")
     if isinstance(listed, list):
         left = [i for i in listed if i != lid]
