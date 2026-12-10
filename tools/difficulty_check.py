@@ -8,8 +8,8 @@ The held-out test tools/difficulty.py's docstring states for a candidate
 component, run on the index as it ships:
 
   annotated    the annotated Times dailies, full index (score()).
-  unannotated  the rated Times dailies with no annotation, scored by the
-               components that need none (difficulty.PORTABLE).
+  portable     every rated Times daily, scored by the
+               components that need no annotation (difficulty.PORTABLE).
   sunday       the annotated Sunday Times, full index, against the raw NITCH
                (one day a week, so no weekday to remove).
 
@@ -133,7 +133,7 @@ def with_blend(rows, key, sel):
 #: name -> (base key, row filter, series). The three held-out sets.
 SETS = {
     "annotated": ("index", lambda r: r["index"] is not None, "times"),
-    "unannotated": ("portable", lambda r: not r["annotated"], "times"),
+    "portable": ("portable", lambda r: True, "times"),
     "sunday": ("index", lambda r: r["index"] is not None, "sundaytimes"),
 }
 

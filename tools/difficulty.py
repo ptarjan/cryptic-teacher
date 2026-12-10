@@ -20,8 +20,8 @@ external rating joined to puzzles we hold, and --validate prints the agreement.
 The SNITCH chooses components and never sets weights. A component joins the
 index, or replaces one, only when the index with it beats the index without
 it held out, on two sets: the annotated Times dailies under the full index,
-and the rated Times dailies with no annotation under the components that
-need none (PORTABLE). Each set splits into its own date thirds,
+and every rated Times daily under the components that
+need no annotation (PORTABLE). Each set splits into its own date thirds,
 each third scored against the NITCH minus the weekday mean of the rated
 puzzles outside it, and the candidate must win in at least two of the three and on the mean
 in both, with the Sunday Times not falling and --validate's SERIES ORDER
@@ -257,7 +257,7 @@ PAIRING_SCALE = 10000
 WEIGHTS = {"checking": 0.45, "rarity": 0.30, "device": 0.25, "machinery": 0.25,
            "answer_novelty": 0.25, "pairing_novelty": 0.25, "question_marks": 0.25,
            "definition_unrelated": 0.25, "clue_count": 0.25}
-#: The components an unannotated puzzle has: the index the unannotated held-out
+#: The components an unannotated puzzle has: the index the portable held-out
 #: set is scored by (tools/difficulty_check.py).
 PORTABLE = ("rarity", "answer_novelty", "pairing_novelty", "question_marks",
             "definition_unrelated", "clue_count")

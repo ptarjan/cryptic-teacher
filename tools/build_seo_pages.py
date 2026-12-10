@@ -1686,7 +1686,7 @@ def difficulty_page(idx):
         checks = ("<table><tr><th>Puzzles tested</th><th>Number</th><th>Clue rating</th>"
                   "<th>With posted times</th></tr>"
                   + row("Times, with our hints", "annotated")
-                  + row("Times, not yet explained (measures that need no hints)", "unannotated")
+                  + row("Times, using only the measures that need no hints", "portable")
                   + row("Sunday Times, with our hints (plain NITCH)", "sunday")
                   + "</table>"
                   f'<p class="muted">Each figure is the average over the three periods. Measured '

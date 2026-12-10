@@ -281,7 +281,7 @@ def fmt(h):
 
 SETS = {
     "annotated": ("index", full_w, lambda r: r["index"] is not None),
-    "fresh": ("portable", port_w, lambda r: not r["annotated"]),
+    "fresh": ("portable", port_w, lambda r: True),
 }
 
 
