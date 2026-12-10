@@ -44,6 +44,33 @@ def state_path():
     """The release state's file, beside archive_coverage's derived state."""
     import archive_coverage
     return archive_coverage.STATE / "cold_release.json"
+
+
+def full_corpus(root=None):
+    """Whether the tree at `root` (this repo) holds the whole corpus: not a sparse checkout. A pool tree is
+    sparse and sees only the series added to it; a state built from its index is not the burn's."""
+    import subprocess
+    root = root or Path(__file__).resolve().parent.parent
+    try:
+        out = subprocess.run(["git", "config", "--get", "core.sparseCheckout"], cwd=root, capture_output=True,
+                             text=True, timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        return False  # a check that fails refuses
+    return out.returncode in (0, 1) and out.stdout.strip().lower() != "true"
+
+
+def require_full_corpus(path=None, root=None):
+    """Raise unless the live release state may be written from this tree. A run from a sparse tree once
+    overwrote the live state with the 161 ids that tree could see, so every other puzzle's day count began
+    again; only a run that sees the full corpus (the main checkout, where the burn's refresh runs) writes it.
+    A state file somewhere else (a test's) is not the live one."""
+    if path is not None and Path(path) != state_path():
+        return
+    if not full_corpus(root):
+        raise RuntimeError("refusing to write the live cold release state from a sparse checkout: it sees only "
+                           "part of the corpus. Run it from the main checkout (the burn's refresh does).")
+
+
 HOLD_SINCE = datetime.date(2026, 12, 10)
 C_DAYS, B_DAYS, A_DAYS = 7, 21, 45
 C_NOT_BEFORE = HOLD_SINCE + datetime.timedelta(days=7)
@@ -243,6 +270,7 @@ def releasable(status, since, today, pending=False):
 def refresh(rows, pending=(), today=None, state=None, classified=None, fx=None, trove=None):
     """Classify the held `rows` (unless `classified`), count the days each has stood in its status, write the
     release state and return the classification."""
+    require_full_corpus(state)
     today = today or datetime.date.today()
     prev = _load(state).get("since", {})
     if classified is None:
@@ -306,6 +334,20 @@ def self_test():
             bad.append("a status change restarts the count")
         if released([{"id": "times-9", "date": datetime.date.today().isoformat()}], state=st) != {"times-9"}:
             bad.append("a recent prize puzzle stays cold-solvable")
+    import subprocess
+    with tempfile.TemporaryDirectory() as t:
+        subprocess.run(["git", "init", "-q", t], check=True)
+        if not full_corpus(t):
+            bad.append("a plain repo is the full corpus")
+        subprocess.run(["git", "config", "core.sparseCheckout", "true"], cwd=t, check=True)
+        if full_corpus(t):
+            bad.append("a sparse checkout is not")
+        try:
+            require_full_corpus(None, t)
+            bad.append("a sparse tree wrote the live state")
+        except RuntimeError:
+            pass
+        require_full_corpus(Path(t) / "s.json", t)   # a state elsewhere is not the live one
     if family("GaleFT1972UKEnglish") != "ftcryptic" or family("GaleSundayTimes1990UKEnglish") != "sundaytimes":
         bad.append("family")
     fx = {"laid": set(), "read": {("times", "1975-01-02")}, "docs": {"TTDA/1975-01-01": "Gale has no issue that day",
@@ -322,6 +364,7 @@ def main():
     if "--self-test" in sys.argv:
         return 1 if self_test() else 0
     if "--tsv" in sys.argv:
+        require_full_corpus()
         import prereset_plan
         rows = prereset_plan.held_rows()
         classified = refresh(rows, pending=prereset_plan.reread_pending_ids(rows))
