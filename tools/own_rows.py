@@ -298,6 +298,66 @@ def drop_pruned(text, rel):
     return shape_queue.dump([r for r in rows if r["id"] not in gone])
 
 
+#: The tables whose row is a claim about its entry's own text, answer or annotation
+#: (validate_annotations checks the two together): a row ships only with an entry
+#: that changed. blog_disagree is left out: it records that a kept, unchanged
+#: annotation was checked against a blog.
+BOUND_TABLES = ("setter_error", "source_answer_wrong", "source_clue_wrong")
+
+
+def _bound_rel(rel):
+    return not is_list(rel) and rel != REL and any(f"/{n}" in rel for n in BOUND_TABLES)
+
+
+def changed_entries(pid):
+    """The entry ids ("9-across") of puzzle `pid` whose entry (clue, solution,
+    annotation) in this tree differs from HEAD's; None when the tree or HEAD
+    holds no such puzzle file, so nothing can be said."""
+    import puzzle_paths
+    try:
+        path = puzzle_paths.find(pid)
+        if path is None:
+            return None
+        now = json.loads(path.read_text(encoding="utf-8")).get("entries") or []
+        rel = path.resolve().relative_to(TOOLS.parent.resolve()).as_posix()
+        was = subprocess.run(["git", "-C", str(TOOLS.parent), "show", f"HEAD:{rel}"],
+                             capture_output=True, text=True)
+        if was.returncode:
+            return None
+        before = json.loads(was.stdout).get("entries") or []
+    except (OSError, ValueError, SystemExit):
+        return None
+    key = lambda e: f"{e.get('number')}-{e.get('direction')}"
+    held = {key(e): e for e in before}
+    return {key(e) for e in now if held.get(key(e)) != e}
+
+
+def hold_unchanged(base, new, pid):
+    """`new` (a keyed-JSON table text with pid's rows from the tree) with the rows
+    of entries this tree did not change put back as `base` has them. A session's
+    row lands in the tree when it is filed, but a bag run whose annotation of
+    that entry was refused keeps the old annotation: shipped, the row broke the
+    puzzle's validation (canberra-850505 9-across, 12-10: HESITATE became
+    TIEHATES over an annotation of TIETHESA)."""
+    changed = changed_entries(pid)
+    if changed is None:
+        return new
+    b, n = json.loads(base), json.loads(new)
+    out = dict(n)
+    for k in set(b) | set(n):
+        pid_, _, eid = k.partition("/")
+        if pid_ != pid or eid in changed or b.get(k) == n.get(k):
+            continue
+        if k in b:
+            out[k] = b[k]
+        else:
+            out.pop(k, None)
+    if out == n:
+        return new
+    from json_merge import dump_lines
+    return dump_lines(out)
+
+
 def stage(*pids):
     """Several ids chain onto one another's result, so a batch commit holds every
     one's rows (staged one at a time, each would rebuild from HEAD and undo the last)."""
@@ -313,7 +373,10 @@ def stage(*pids):
             donor = _tree_text(rel)
         text = head
         for pid in pids:
-            text = _merger(rel)(text, donor, pid)
+            new = _merger(rel)(text, donor, pid)
+            if _bound_rel(rel):
+                new = hold_unchanged(text, new, pid)
+            text = new
         if is_list(rel):
             text = drop_pruned(text, rel)
             text = keep_unlanded(head, text, set(pids))   # after the drop: a pid's unsettled row stays
