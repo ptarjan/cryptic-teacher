@@ -55,8 +55,8 @@ assert window([("t1", D(1985, 11, 12), G), ("t2", D(1985, 11, 14), G), ("host", 
               D(1985, 11, 7), D(1985, 11, 15))[1]
 
 import file_trove_puzzles as ftp
-row = {"id": "canberra-880916", "inputs": "x", "zoneAt": "2026-12-10T20:00:00+00:00", "zonePair": ""}
+row = {"id": "canberra-880916", "inputs": "x", "zonePair": ""}
 assert ftp.due_reason(row, "x", None, short=True) == ftp.SOLUTION_ZONE_READ
-row["zoneAt"] = "2999-01-01T00:00:00+00:00"
+row["zoneAt"] = "2026-12-10T20:00:00+00:00"  # tried once: no blanket reread
 assert ftp.due_reason(row, "x", None, short=True) is None
 print("ok")
