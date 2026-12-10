@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-08",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 10 answers the paper printed; printed-crossing fills: 20-across",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "28 entries, 58 crossings, 0 conflicts, agrees with the 10 answers the paper printed",
   "printed": {
    "1-across": "VALISE",
    "2-down": "AEROPLANE",
@@ -30,8 +30,28 @@
    "19-down": "BOTHER",
    "21-down": "SWAMI",
    "25-across": "BINDER"
+  },
+  "looked": {
+   "8-across": {
+    "answer": "GARDENINGGLOVES",
+    "sure": 97,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "STAGEFRIGHT",
+    "sure": 93,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "POSER",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -45,7 +65,48 @@
     "text": "Bag one carried during dance",
     "enumeration": "6"
    },
-   "solution": "VALISE"
+   "solution": "VALISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bag",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "carried during",
+       "at": 8,
+       "note": "something carried during an event is held in the middle of it, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dance",
+       "at": 23,
+       "gives": "VALSE",
+       "note": "valse is the French word for a waltz, also used in English"
+      },
+      {
+       "words": "one",
+       "at": 4,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody brings a handbag onto the dance floor.",
+     "walkthrough": "'carried during' puts the I inside VALSE, the French name for the waltz.",
+     "definitionFit": "It is a small piece of hand luggage for an overnight trip."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 2,
@@ -59,7 +120,76 @@
     "text": "High-flier's work supports queen in a way",
     "enumeration": "9"
    },
-   "solution": "AEROPLANE"
+   "solution": "AEROPLANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "High-flier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 33,
+       "note": "some of the letters are placed within others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 36
+        },
+        {
+         "words": "way",
+         "at": 38,
+         "gives": "LANE",
+         "note": "a lane is a road or path"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "supports",
+         "at": 18,
+         "note": "in a down answer, what supports something stands underneath it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "queen",
+         "at": 27,
+         "gives": "ER",
+         "note": "ER stands for Elizabeth Regina, the queen when this clue was set"
+        },
+        {
+         "words": "work",
+         "at": 13,
+         "gives": "OP",
+         "note": "op is short for opus, a musical work"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ambitious courtier's efforts are of some help to the monarch.",
+     "walkthrough": "'supports' puts OP beneath ER in this down answer, and 'in' puts both inside A LANE. The high-flier sounds like an ambitious person but literally flies.",
+     "definitionFit": "This machine travels far above the ground, so it literally flies high."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "High-flier"
+    }
+   }
   },
   {
    "number": 3,
@@ -73,7 +203,51 @@
     "text": "Warriors turned up in City area",
     "enumeration": "5"
    },
-   "solution": "ICENI"
+   "solution": "ICENI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Warriors",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turned up",
+       "at": 9,
+       "note": "in a down answer, letters turned upwards read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "in",
+         "at": 19
+        },
+        {
+         "words": "City area",
+         "at": 22,
+         "gives": "ECI",
+         "note": "EC1 is a postal district by the City of London, its figure written as the Roman numeral I"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A band of fighters arrived in an urban district.",
+     "walkthrough": "'turned up' reads IN + EC1 from the bottom. The capital on 'City' points to the City of London, the financial district, with its EC postcodes.",
+     "definitionFit": "Boudicca's ancient British tribe fought a famous revolt against the Romans."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "City"
+    }
+   }
   },
   {
    "number": 4,
@@ -87,7 +261,53 @@
     "text": "Motorway charges introduced by European countries",
     "enumeration": "8"
    },
-   "solution": "EMIRATES"
+   "solution": "EMIRATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "countries",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "introduced by",
+       "at": 17,
+       "note": "what introduces something comes ahead of it, so one piece goes at the front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "European",
+       "at": 31,
+       "gives": "E"
+      },
+      {
+       "words": "Motorway",
+       "at": 0,
+       "gives": "MI",
+       "note": "the M1 is the main motorway from London to northern England; its figure is written as I"
+      },
+      {
+       "words": "charges",
+       "at": 9,
+       "gives": "RATES",
+       "note": "rates are charges or prices, as in 'hourly rates'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "European nations have brought in road tolls.",
+     "walkthrough": "'introduced by' puts the E before M1 and RATES. 'European countries' looks like a unit, but 'European' is only a letter and the countries are elsewhere.",
+     "definitionFit": "They are states ruled by emirs, such as Abu Dhabi and Dubai."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "European"
+    }
+   }
   },
   {
    "number": 5,
@@ -100,6 +320,58 @@
    "clue": {
     "text": "Garbo surprisingly having little time for famous actor",
     "enumeration": "6"
+   },
+   "solution": "BOGART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "famous actor",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "having",
+       "at": 19,
+       "note": "having something means it is attached, so another piece follows on"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "surprisingly",
+         "at": 6,
+         "note": "in a surprising way, so the letters turn up in an unexpected order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Garbo",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "little time",
+       "at": 26,
+       "gives": "T",
+       "note": "T is a short form of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Greta Garbo unexpectedly cannot spare a moment for a male star.",
+     "walkthrough": "'surprisingly' rearranges GARBO into BOGAR, and 'having' adds the T. One Hollywood star's name very nearly makes another's.",
+     "definitionFit": "Humphrey, star of Casablanca and The Maltese Falcon, was one of Hollywood's leading men."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "little"
+    }
    }
   },
   {
@@ -113,6 +385,46 @@
    "clue": {
     "text": "Got trapped by dangerous creature in foreign city",
     "enumeration": "6"
+   },
+   "solution": "BOGOTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "foreign city",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "trapped by",
+       "at": 4,
+       "note": "a thing trapped is held inside whatever caught it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dangerous creature",
+       "at": 15,
+       "gives": "BOA",
+       "note": "a boa is a large snake that crushes its prey"
+      },
+      {
+       "words": "Got",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller abroad is cornered by a savage animal.",
+     "walkthrough": "'trapped by' puts GOT inside BOA. 'Got trapped' reads as a single verb, but 'Got' supplies its own letters.",
+     "definitionFit": "It is the capital of Colombia, foreign to a British solver."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Got"
+    }
    }
   },
   {
@@ -126,6 +438,66 @@
    "clue": {
     "text": "Girl accompanies Russian lieutenant outside to gad about",
     "enumeration": "9"
+   },
+   "solution": "GALLIVANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gad about",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "accompanies",
+       "at": 5,
+       "note": "to accompany is to go along with, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Girl",
+       "at": 0,
+       "gives": "GAL",
+       "note": "gal is an informal word for a girl"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "outside",
+         "at": 36,
+         "note": "one piece goes on the outside of another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lieutenant",
+         "at": 25,
+         "gives": "LT",
+         "note": "Lt is the abbreviation of the rank lieutenant"
+        },
+        {
+         "words": "Russian",
+         "at": 17,
+         "gives": "IVAN",
+         "note": "Ivan is a typical Russian man's name, used for any Russian"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman goes out on the town with an officer from Moscow.",
+     "walkthrough": "'outside' puts LT around IVAN, and 'accompanies' sets GAL beside that. 'Russian lieutenant' looks like one man but is two separate pieces.",
+     "definitionFit": "Both mean to roam around in search of fun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outside"
+    }
    }
   },
   {
@@ -139,6 +511,48 @@
    "clue": {
     "text": "Had wild party but wanted cocaine banned",
     "enumeration": "5"
+   },
+   "solution": "RAVED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Had wild party",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "banned",
+       "at": 34,
+       "note": "something banned is not allowed, so it has to be taken out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wanted",
+       "at": 19,
+       "gives": "CRAVED",
+       "note": "craved means wanted badly"
+      },
+      {
+       "words": "cocaine",
+       "at": 26,
+       "gives": "C",
+       "note": "C is a slang abbreviation for cocaine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The hosts threw a riotous bash but wished for no drugs there.",
+     "walkthrough": "'banned' removes the C from CRAVED.",
+     "definitionFit": "To rave is to party noisily to loud dance music, and this is the past tense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wanted"
+    }
    }
   },
   {
@@ -158,6 +572,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GARDENINGGLOVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Protective covers soiled in the nursery",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Protective covers soiled in the nursery",
+       "at": 0,
+       "note": "this nursery raises plants rather than babies, and to be soiled is to have earth on you; the covers are for hands"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The picture is of dirty nappies or bedding. The nursery grows plants, and 'soiled' means literally covered in soil.",
+     "definitionFit": "Workers at a plant nursery wear them to keep their hands clean, so they end up covered in earth."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "nursery"
+    }
    }
   },
   {
@@ -172,7 +614,57 @@
     "text": "Tiny jumper as bagged by Greek customer",
     "enumeration": "11"
    },
-   "solution": "GRASSHOPPER"
+   "solution": "GRASSHOPPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tiny jumper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "bagged by",
+       "at": 15,
+       "note": "a thing bagged has been put inside something else"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Greek",
+         "at": 25,
+         "gives": "GR"
+        },
+        {
+         "words": "customer",
+         "at": 31,
+         "gives": "SHOPPER",
+         "note": "a shopper is a customer in a store"
+        }
+       ]
+      },
+      {
+       "words": "as",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A very small sweater is snapped up by a buyer from Athens.",
+     "walkthrough": "'bagged by' puts AS inside GR + SHOPPER. A jumper is a British sweater, so the clue seems to be about clothes shopping; this one leaps.",
+     "definitionFit": "It is a small insect that leaps with its long back legs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "jumper"
+    }
+   }
   },
   {
    "number": 9,
@@ -191,6 +683,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "STAGEFRIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nervousness, in part",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Nervousness, in part",
+       "at": 0,
+       "note": "a part can be a role in a play, so these are the nerves of somebody acting"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'in part' looks like 'to some extent', but the part is an actor's role.",
+     "definitionFit": "Actors suffer this attack of nerves when they have a role to perform."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "part"
+    }
    }
   },
   {
@@ -205,7 +725,63 @@
     "text": "One seeking job on behalf of another in Spanish port, briefly",
     "enumeration": "9"
    },
-   "solution": "APPLICANT"
+   "solution": "APPLICANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One seeking job",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 37,
+       "note": "one piece is placed within the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "briefly",
+         "at": 54,
+         "note": "to put something briefly is to cut it short, so the final letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Spanish port",
+         "at": 40,
+         "gives": "ALICANTE",
+         "note": "Alicante is a port on Spain's Mediterranean coast"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "on behalf of another",
+       "at": 16,
+       "gives": "PP",
+       "note": "pp (per procurationem) is written when signing a letter for someone else"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody spends a short time in a Spanish harbour looking for work for a friend.",
+     "walkthrough": "'briefly' trims ALICANTE to ALICANT, and 'in' puts PP inside it. The clue reads as though the job is for someone else, but the definition stops after 'job'.",
+     "definitionFit": "A person who puts in for a vacancy is hoping to be hired."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "briefly"
+    }
+   }
   },
   {
    "number": 11,
@@ -218,6 +794,40 @@
    "clue": {
     "text": "Plain diagram covering large area of land",
     "enumeration": "5"
+   },
+   "solution": "INDIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "large area of land",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "covering",
+       "at": 14,
+       "note": "what covers something conceals it, so look within the letters of neighbouring words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Plain diagram",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A simple map shows a big stretch of territory.",
+     "walkthrough": "'covering' says the letters lie across the join of 'Plain diagram'. It seems to mean that the map extends over the land.",
+     "definitionFit": "The country is so big that it is called a subcontinent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "covering"
+    }
    }
   },
   {
@@ -231,6 +841,48 @@
    "clue": {
     "text": "More stylish individual captured by photographer?",
     "enumeration": "8"
+   },
+   "solution": "SNAPPIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More stylish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "captured by",
+       "at": 24,
+       "note": "a thing captured is held inside whatever caught it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "photographer",
+       "at": 36,
+       "gives": "SNAPPER",
+       "note": "a snapper is an informal word for someone who takes pictures"
+      },
+      {
+       "words": "individual",
+       "at": 13,
+       "gives": "I",
+       "note": "an individual is one, and I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A better-dressed person has been caught on camera.",
+     "walkthrough": "'captured by' puts the I inside SNAPPER. It seems to mean caught on film.",
+     "definitionFit": "To be a snappy dresser is to look smart, and this is the comparative."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "captured"
+    }
    }
   },
   {
@@ -245,7 +897,40 @@
     "text": "Real iPods manufactured with magnetic properties?",
     "enumeration": "9"
    },
-   "solution": "POLARISED"
+   "solution": "POLARISED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with magnetic properties",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "manufactured",
+       "at": 11,
+       "note": "manufactured means made out of raw material, so something new is built from these letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Real iPods",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Genuine music players are produced that can attract metal.",
+     "walkthrough": "'manufactured' rearranges REAL IPODS.",
+     "definitionFit": "A thing given north and south poles behaves like a magnet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "manufactured"
+    }
+   }
   },
   {
    "number": 14,
@@ -258,6 +943,51 @@
    "clue": {
     "text": "Tiny portion of spice, enough to taste",
     "enumeration": "6"
+   },
+   "solution": "SAMPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "taste",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Tiny portion of",
+         "at": 0,
+         "note": "only a very small part of the word is wanted, here its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "spice",
+         "at": 16
+        }
+       ]
+      },
+      {
+       "words": "enough",
+       "at": 23,
+       "gives": "AMPLE",
+       "note": "ample means plenty, or quite sufficient"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pinch of spice is sufficient to be noticed on the tongue.",
+     "walkthrough": "'Tiny portion of' takes just the S of 'spice'. 'Enough to taste' runs together as a phrase, but 'taste' alone is the definition.",
+     "definitionFit": "Both verbs mean to try a little of some food or drink."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "portion"
+    }
    }
   },
   {
@@ -271,6 +1001,57 @@
    "clue": {
     "text": "Part of sentence I created showing some originality on bottom of page",
     "enumeration": "9"
+   },
+   "solution": "PREDICATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of sentence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on bottom of",
+       "at": 52,
+       "note": "in a down answer, what is on the bottom comes below the other piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "page",
+       "at": 65,
+       "gives": "P"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "showing some originality",
+         "at": 27,
+         "note": "originality means doing things in a new way, so the letters take a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I created",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer is proud of an inventive phrase at the foot of the sheet.",
+     "walkthrough": "'showing some originality' rearranges I CREATED into REDICATE, and 'on bottom of' places that below P in this down answer.",
+     "definitionFit": "In grammar it is what is said about the subject, such as 'went home' in 'Jill went home'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sentence"
+    }
    }
   },
   {
@@ -290,6 +1071,63 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CARFERRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Transport conveying French and English, right?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "conveying",
+       "at": 10,
+       "note": "a thing that conveys others has them on board, so they go inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Transport",
+       "at": 0,
+       "gives": "CARRY",
+       "note": "as a verb, to transport is to carry"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "French",
+         "at": 20,
+         "gives": "F"
+        },
+        {
+         "words": "English",
+         "at": 31,
+         "gives": "E"
+        },
+        {
+         "words": "right",
+         "at": 40,
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Somebody checks that a vehicle takes passengers from both sides of the Channel.",
+     "walkthrough": "'conveying' puts F, E and R inside CARRY. The whole clue is also the definition, because such ships cross the Channel between England and France.",
+     "definitionFit": "Boats between Dover and Calais take drivers of both nations across the Channel."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -303,6 +1141,42 @@
    "clue": {
     "text": "Playwright's singular misfortune",
     "enumeration": "6"
+   },
+   "solution": "ONEILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Playwright",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "singular",
+       "at": 13,
+       "gives": "ONE",
+       "note": "singular, as opposed to plural, means one"
+      },
+      {
+       "words": "misfortune",
+       "at": 22,
+       "gives": "ILL",
+       "note": "an ill is a trouble or misfortune, as in 'social ills'"
+      }
+     ]
+    },
+    "spelling": "O'NEILL",
+    "explanation": {
+     "surface": "A dramatist suffers one remarkable piece of bad luck.",
+     "walkthrough": "'singular' reads as 'remarkable', but it is the grammatical sense, just one. The apostrophe in the name disappears in the grid.",
+     "definitionFit": "Eugene, the American dramatist, wrote Long Day's Journey into Night."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "singular"
+    }
    }
   },
   {
@@ -322,6 +1196,57 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LASTYEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in 2005",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "written about",
+       "at": 26,
+       "note": "about can mean around, so one piece is written around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "poet",
+       "at": 19,
+       "gives": "LEAR",
+       "note": "Edward Lear wrote nonsense verse such as The Owl and the Pussycat"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "beastly location",
+         "at": 2,
+         "gives": "STY",
+         "note": "a sty is where pigs, which are beasts, are kept"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In 2005 a poet wrote about some horrible place.",
+     "walkthrough": "'written about' puts LEAR around A STY; 'beastly' means 'of beasts', not 'nasty'. The date only works because this puzzle appeared in 2006.",
+     "definitionFit": "The puzzle was published during 2006, so 2005 was the previous twelve months."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "beastly"
+    }
    }
   },
   {
@@ -336,7 +1261,49 @@
     "text": "Rats making monk run off",
     "enumeration": "6"
    },
-   "solution": "BOTHER"
+   "solution": "BOTHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rats",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "off",
+       "at": 21,
+       "note": "off means away or gone, so something is taken out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "monk",
+       "at": 12,
+       "gives": "BROTHER",
+       "note": "a monk is addressed as Brother"
+      },
+      {
+       "words": "run",
+       "at": 17,
+       "gives": "R",
+       "note": "R is the cricket abbreviation for run"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rodents scare a holy man into fleeing.",
+     "walkthrough": "'off' removes the R from BROTHER. 'run off' reads as 'flee', and the rats are no rodents but a mild oath.",
+     "definitionFit": "Both are mild exclamations of annoyance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Rats"
+    }
+   }
   },
   {
    "number": 20,
@@ -350,7 +1317,30 @@
     "text": "Who might try to get noticed? That's a difficult question",
     "enumeration": "5"
    },
-   "solution": "POSER"
+   "solution": "POSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Who might try to get noticed?",
+      "at": 0,
+      "meaning": "a person who strikes attitudes, or a model in front of an artist, wants to be looked at"
+     },
+     {
+      "text": "a difficult question",
+      "at": 37,
+      "meaning": "a puzzling problem, hard to answer"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'That's' seems to comment on the question just asked, but the second sentence is a definition of its own.",
+     "definitionFit": "A show-off who strikes attitudes wants attention; the same word means a baffling problem."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "question"
+    }
+   }
   },
   {
    "number": 21,
@@ -364,7 +1354,67 @@
     "text": "Religious teacher is upset with America invading",
     "enumeration": "5"
    },
-   "solution": "SWAMI"
+   "solution": "SWAMI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Religious teacher",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "invading",
+       "at": 40,
+       "note": "to invade is to go into, so one piece enters another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 21,
+         "note": "in a down answer, what is upset is turned bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "is",
+         "at": 18
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "with",
+         "at": 27,
+         "gives": "W"
+        },
+        {
+         "words": "America",
+         "at": 32,
+         "gives": "AM"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spiritual leader is distressed by a United States military attack.",
+     "walkthrough": "'upset' turns IS into SI, and 'invading' puts W and AM inside it.",
+     "definitionFit": "It is the title of a Hindu guide or holy man."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 22,
@@ -377,6 +1427,48 @@
    "clue": {
     "text": "Children slightly poorly at first, then well",
     "enumeration": "9"
+   },
+   "solution": "OFFSPRING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Children",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at first, then",
+       "at": 25,
+       "note": "this gives the order, one piece at the start and the other after it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "slightly poorly",
+       "at": 9,
+       "gives": "OFF",
+       "note": "to feel off, or off colour, is to be a little unwell"
+      },
+      {
+       "words": "well",
+       "at": 40,
+       "gives": "SPRING",
+       "note": "a well is a source of water, as a spring is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some youngsters are a bit ill to begin with but soon recover.",
+     "walkthrough": "'well' looks like the recovery from being 'poorly', a British word for ill, but it is a source of water. 'at first, then' sets the order.",
+     "definitionFit": "A couple's sons and daughters, or an animal's young, go by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "well"
+    }
    }
   },
   {
@@ -390,6 +1482,40 @@
    "clue": {
     "text": "Racing driver abandoned sport",
     "enumeration": "5"
+   },
+   "solution": "PROST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Racing driver",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "abandoned",
+       "at": 14,
+       "note": "abandoned can mean wild and unrestrained, so the letters run loose"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sport",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A motor racing star gave up competing.",
+     "walkthrough": "'abandoned' looks like 'gave up', but as an adjective it means wild, and it rearranges SPORT.",
+     "definitionFit": "Alain, the Frenchman, was Formula One world champion four times."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "abandoned"
+    }
    }
   },
   {
@@ -417,6 +1543,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "READSTHERIOTACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reprimands severely",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "having composed",
+       "at": 21,
+       "note": "to compose is to put together or arrange, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a short tirade etc",
+       "at": 37
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An angry boss gives somebody a ticking-off, after writing a brief rant and so on.",
+     "walkthrough": "'having composed' rearranges all fifteen letters of 'a short tirade etc'. The idiom comes from a 1715 British law, proclaimed aloud to order rowdy crowds to disperse.",
+     "definitionFit": "The idiom, from a law proclaimed to unruly crowds, means gives someone a stern telling-off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "composed"
+    }
    }
   },
   {
@@ -431,7 +1591,42 @@
     "text": "Stationery item: retractable part of red pen?",
     "enumeration": "6"
    },
-   "solution": "BINDER"
+   "solution": "BINDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stationery item",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "retractable",
+       "at": 17,
+       "note": "able to be drawn back, so what it points at runs backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "part of red pen",
+       "at": 29,
+       "gives": "REDNIB",
+       "note": "a pen has a nib, so a red pen might have a red nib"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of office equipment is a ballpoint with a push-button tip.",
+     "walkthrough": "'retractable' turns RED NIB backwards. It seems to describe a click-top pen, so you look for a kind of pen.",
+     "definitionFit": "It is a cover or folder that holds loose papers together, sold with office supplies."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "retractable"
+    }
+   }
   },
   {
    "number": 26,
@@ -444,6 +1639,40 @@
    "clue": {
     "text": "Keep talking, formulating treaty",
     "enumeration": "6"
+   },
+   "solution": "YATTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Keep talking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "formulating",
+       "at": 14,
+       "note": "to formulate is to devise or put together, so the letters are put together afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "treaty",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Diplomats are urged to carry on negotiating while they draft an agreement.",
+     "walkthrough": "'formulating' rearranges TREATY. 'Keep talking' sounds like advice to the diplomats, but it just means to chatter on.",
+     "definitionFit": "It is an informal verb for chattering on and on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "formulating"
+    }
    }
   }
  ]
