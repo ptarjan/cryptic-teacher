@@ -17,6 +17,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,7 +39,29 @@
      }
     ]
    },
-   "solution": "TESTPAPER"
+   "solution": "TESTPAPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Preliminary examination",
+      "at": 0,
+      "meaning": "a practice set of questions sat before the real exam"
+     },
+     {
+      "text": "held in chemical laboratory",
+      "at": 24,
+      "meaning": "strips such as litmus, kept by chemists to detect acid or alkali"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Held' suggests the exam takes place in the lab; it really means a thing the lab keeps in stock.",
+     "definitionFit": "A trial set of exam questions, and also the litmus strips that chemists keep to hand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "held"
+    }
+   }
   },
   {
    "number": 1,
@@ -50,7 +75,30 @@
     "text": "Note for medicine?",
     "enumeration": "5"
    },
-   "solution": "TONIC"
+   "solution": "TONIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Note",
+      "at": 0,
+      "meaning": "in music, the first degree or keynote of a scale"
+     },
+     {
+      "text": "medicine",
+      "at": 9,
+      "meaning": "a pick-me-up taken to restore health"
+     }
+    ],
+    "explanation": {
+     "surface": "A doctor's or parent's written message about medicine.",
+     "walkthrough": "The note is musical, not written.",
+     "definitionFit": "The keynote of a musical scale, and also a pick-me-up taken for health."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Note"
+    }
+   }
   },
   {
    "number": 2,
@@ -64,7 +112,49 @@
     "text": "Irritation in insect bite could require work with needle",
     "enumeration": "9"
    },
-   "solution": "STITCHING"
+   "solution": "STITCHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "could require work with needle",
+      "at": 26,
+      "note": "a loose description of the sewing itself, a job that calls for a needle"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "one piece is placed within another, splitting it open"
+      }
+     ],
+     "parts": [
+      {
+       "words": "insect bite",
+       "at": 14,
+       "gives": "STING",
+       "note": "a wasp or bee leaves a sting"
+      },
+      {
+       "words": "Irritation",
+       "at": 0,
+       "gives": "ITCH",
+       "note": "an irritation of the skin is an itch"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An infected insect bite may need treatment with a syringe or sutures.",
+     "walkthrough": "'In' puts the irritation inside the insect bite; the needle is for sewing, not injections.",
+     "definitionFit": "Sewing is the job for which a needle is needed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "needle"
+    }
+   }
   },
   {
    "number": 3,
@@ -78,7 +168,70 @@
     "text": "Putting a rising artist in costly surroundings may be risky",
     "enumeration": "10"
    },
-   "solution": "PRECARIOUS"
+   "solution": "PRECARIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "risky",
+      "at": 54
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Putting",
+       "at": 0,
+       "note": "placing one thing somewhere, which helps signal an insertion"
+      },
+      {
+       "text": "in",
+       "at": 24,
+       "note": "one piece goes within another, splitting it open"
+      },
+      {
+       "text": "surroundings",
+       "at": 34,
+       "note": "what surrounds a thing stands on both sides of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "costly",
+       "at": 27,
+       "gives": "PRECIOUS",
+       "note": "costly means precious"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 10,
+         "note": "in a down clue, going up the grid means reading backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "artist",
+         "at": 17,
+         "gives": "RA",
+         "note": "RA is a Royal Academician, a member of Britain's Royal Academy of Arts"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Housing an up-and-coming painter somewhere expensive is a gamble.",
+     "walkthrough": "The artist's rise is up the grid in a down clue, not up the career ladder: 'rising' gives AR, and 'Putting', 'in' and 'surroundings' all point to its container.",
+     "definitionFit": "A risky position is an insecure one, liable to collapse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rising"
+    }
+   }
   },
   {
    "number": 4,
@@ -92,7 +245,48 @@
     "text": "Describe the fish following the wine",
     "enumeration": "7"
    },
-   "solution": "PORTRAY"
+   "solution": "PORTRAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Describe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 18,
+       "note": "this piece comes after the other one in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wine",
+       "at": 32,
+       "gives": "PORT",
+       "note": "port is a fortified wine from Portugal"
+      },
+      {
+       "words": "fish",
+       "at": 13,
+       "gives": "RAY",
+       "note": "a ray is a flat sea fish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Talk about the fish course that comes after the wine at dinner.",
+     "walkthrough": "'Following' puts the fish second, though the clue mentions it first.",
+     "definitionFit": "To depict someone in words is to describe them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "following"
+    }
+   }
   },
   {
    "number": 5,
@@ -106,7 +300,41 @@
     "text": "Little root I'd clear out.",
     "enumeration": "7"
    },
-   "solution": "RADICLE"
+   "solution": "RADICLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Little root",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 22,
+       "note": "out can mean dislocated or wrong, so the letters must be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I'd clear",
+       "at": 12,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener talks of removing a small root.",
+     "walkthrough": "'Clear out' reads as one phrase, but 'out' is the anagram signal and 'clear' is fodder.",
+     "definitionFit": "In botany it is the part of a seed embryo that grows into the main root; the Latin word is a diminutive."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 6,
@@ -120,7 +348,48 @@
     "text": "Silent airman embraced by bird",
     "enumeration": "5"
    },
-   "solution": "TACIT"
+   "solution": "TACIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Silent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embraced by",
+       "at": 14,
+       "note": "something embraced has arms round it, so it is held inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bird",
+       "at": 26,
+       "gives": "TIT",
+       "note": "a tit is a small garden bird"
+      },
+      {
+       "words": "airman",
+       "at": 7,
+       "gives": "AC",
+       "note": "AC is short for aircraftman, the lowest rank in Britain's Royal Air Force"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speechless pilot is hugged by a bird, or perhaps a girlfriend.",
+     "walkthrough": "'Embraced by' puts the airman, an RAF aircraftman, inside the bird.",
+     "definitionFit": "A silent agreement is one understood without being spoken."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "embraced"
+    }
+   }
   },
   {
    "number": 6,
@@ -134,7 +403,39 @@
     "text": "Contemptuous person to notice",
     "enumeration": "4"
    },
-   "solution": "TOAD"
+   "solution": "TOAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Contemptuous person",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to",
+       "at": 20
+      },
+      {
+       "words": "notice",
+       "at": 23,
+       "gives": "AD",
+       "note": "a public notice can be an ad, short for advertisement"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Look out for a scornful individual.",
+     "walkthrough": "'Notice' reads as a verb but is a noun. 'Contemptuous' strictly means showing contempt; the sense needed is 'contemptible'.",
+     "definitionFit": "As an insult, it names a loathsome individual who is held in contempt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "notice"
+    }
+   }
   },
   {
    "number": 7,
@@ -148,7 +449,41 @@
     "text": "Joint at centre of machinery",
     "enumeration": "5"
    },
-   "solution": "CHINE"
+   "solution": "CHINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Joint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "at centre of",
+       "at": 6,
+       "note": "take the letters from the middle, leaving some off both ends"
+      }
+     ],
+     "parts": [
+      {
+       "words": "machinery",
+       "at": 19,
+       "note": "the needed letters run through the word's middle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A connecting part lies in the heart of some equipment.",
+     "walkthrough": "The joint is a butcher's cut, not a mechanical coupling; 'at centre of' drops two letters from each end.",
+     "definitionFit": "It is a butcher's cut of meat including part of the backbone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Joint"
+    }
+   }
   },
   {
    "number": 8,
@@ -162,7 +497,52 @@
     "text": "Provided with feelers in shelter wrongly laced",
     "enumeration": "9"
    },
-   "solution": "TENTACLED"
+   "solution": "TENTACLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Provided with feelers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "shelter",
+       "at": 25,
+       "gives": "TENT",
+       "note": "a tent is a portable shelter"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wrongly",
+         "at": 33,
+         "note": "wrongly means not in the right order, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "laced",
+         "at": 41,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has insect-like antennae while in a badly fastened tent.",
+     "walkthrough": "'Wrongly' makes ACLED from 'laced'; 'in' merely links the definition to the wordplay.",
+     "definitionFit": "An octopus, for example, has long flexible limbs that it feels with."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "laced"
+    }
+   }
   },
   {
    "number": 9,
@@ -176,7 +556,46 @@
     "text": "I pry around in row",
     "enumeration": "5"
    },
-   "solution": "NOISE"
+   "solution": "NOISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "row",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 6,
+       "note": "one piece goes on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pry",
+       "at": 2,
+       "gives": "NOSE",
+       "note": "to nose is to pry into other people's affairs"
+      },
+      {
+       "words": "I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone confesses to snooping during an argument.",
+     "walkthrough": "'Pry around' reads as one phrase, but 'around' wraps the snooping verb about I.",
+     "definitionFit": "A row, rhyming with cow, is a din or racket."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "row"
+    }
+   }
   },
   {
    "number": 10,
@@ -190,7 +609,61 @@
     "text": "Help to turn in restricted supply of food in diffusion",
     "enumeration": "9"
    },
-   "solution": "RADIATION"
+   "solution": "RADIATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "diffusion",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "pick": 1,
+       "note": "one piece goes within another, splitting it open"
+      }
+     ],
+     "parts": [
+      {
+       "words": "restricted supply of food",
+       "at": 16,
+       "gives": "RATION",
+       "note": "a ration is a fixed allowance of food in times of shortage"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to turn",
+         "at": 5,
+         "note": "to turn round is to face the other way, so read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Help",
+         "at": 0,
+         "gives": "AID",
+         "note": "aid means help"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Assistance in handing over scarce food so that it is widely distributed.",
+     "walkthrough": "'To turn in' looks like one phrase, but 'to turn' makes DIA and the first 'in' starts a container. The second 'in' only links to the definition.",
+     "definitionFit": "Both words can mean a spreading outwards from a source."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 11,
@@ -204,7 +677,45 @@
     "text": "Monster bird getting at grain",
     "enumeration": "10"
    },
-   "solution": "COCKATRICE"
+   "solution": "COCKATRICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Monster",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "bird",
+       "at": 8,
+       "gives": "COCK",
+       "note": "a cock is a male bird"
+      },
+      {
+       "words": "at",
+       "at": 21
+      },
+      {
+       "words": "grain",
+       "at": 24,
+       "gives": "RICE",
+       "note": "rice is a cereal grain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A huge bird is raiding the corn.",
+     "walkthrough": "'Monster' reads as an adjective meaning huge, but it is a noun and the definition.",
+     "definitionFit": "It is a fabulous beast, part serpent and part fowl, whose glance could kill."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Monster"
+    }
+   }
   },
   {
    "number": 12,
@@ -218,7 +729,48 @@
     "text": "Wager article will follow in letter",
     "enumeration": "4"
    },
-   "solution": "BETA"
+   "solution": "BETA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "letter",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "will follow",
+       "at": 14,
+       "note": "this piece comes after the other one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wager",
+       "at": 0,
+       "gives": "BET",
+       "note": "a wager is a bet"
+      },
+      {
+       "words": "article",
+       "at": 6,
+       "gives": "A",
+       "note": "a is the indefinite article in grammar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone bets that a piece of writing will arrive by post.",
+     "walkthrough": "The letter is Greek, not posted; 'will follow' puts the article last.",
+     "definitionFit": "It is the second character of the Greek alphabet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
+   }
   },
   {
    "number": 13,
@@ -238,7 +790,45 @@
      }
     ]
    },
-   "solution": "CHAINSTORE"
+   "solution": "CHAINSTORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Multiple shop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "tea",
+       "at": 19,
+       "gives": "CHA",
+       "note": "cha is an informal British word for tea"
+      },
+      {
+       "words": "in",
+       "at": 23
+      },
+      {
+       "words": "stock",
+       "at": 26,
+       "gives": "STORE",
+       "note": "a stock is a store of goods"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A retailer has tea for sale.",
+     "walkthrough": "'In stock' reads as one phrase, but 'in' gives its own letters.",
+     "definitionFit": "It is one of many branches under the same ownership; 'multiple' is a British retail term for such a business."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stock"
+    }
+   }
   },
   {
    "number": 14,
@@ -252,7 +842,41 @@
     "text": "Try it in revised term",
     "enumeration": "7"
    },
-   "solution": "TRINITY"
+   "solution": "TRINITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "term",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "revised",
+       "at": 10,
+       "note": "revised means changed or reworked, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Try it in",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A suggestion to have a go at it in a changed school session.",
+     "walkthrough": "'Revised' seems to describe the term, but it works on the three words before it. Some British universities name their terms from the church calendar.",
+     "definitionFit": "It is the name of the summer teaching period at Oxford."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "revised"
+    }
+   }
   },
   {
    "number": 14,
@@ -263,7 +887,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Spet on boundary within which something has to be done",
+    "text": "Spell on boundary within which something has to be done",
     "enumeration": "4-5",
     "separators": [
      {
@@ -272,7 +896,42 @@
      }
     ]
    },
-   "solution": "TIMELIMIT"
+   "solution": "TIMELIMIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "within which something has to be done",
+      "at": 18,
+      "note": "describes the period allowed for a task"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Spell",
+       "at": 0,
+       "gives": "TIME",
+       "note": "a spell is a period of time"
+      },
+      {
+       "words": "boundary",
+       "at": 9,
+       "gives": "LIMIT",
+       "note": "a boundary is a limit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stint at the edge of a field where some job is waiting.",
+     "walkthrough": "'Spell' is a period, sitting on top of the boundary in this down clue.",
+     "definitionFit": "A deadline sets the period allowed for completing a task."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "boundary"
+    }
+   }
   },
   {
    "number": 15,
@@ -286,7 +945,42 @@
     "text": "Part of Lambeth I call moral",
     "enumeration": "7"
    },
-   "solution": "ETHICAL"
+   "solution": "ETHICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "moral",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Part of",
+       "at": 0,
+       "note": "Part of says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lambeth I call",
+       "at": 8,
+       "gives": "ETHICAL",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speaker judges one area of a London borough to be virtuous.",
+     "walkthrough": "Lambeth is a London borough, home of the Archbishop of Canterbury's palace, which helps 'moral' sound natural.",
+     "definitionFit": "Both describe conduct that follows principles of right and wrong."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Part"
+    }
+   }
   },
   {
    "number": 16,
@@ -300,7 +994,41 @@
     "text": "Study track in open space at railway station",
     "enumeration": "9"
    },
-   "solution": "CONCOURSE"
+   "solution": "CONCOURSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "open space at railway station",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Study",
+       "at": 0,
+       "gives": "CON",
+       "note": "con is an old verb meaning to study or learn by heart"
+      },
+      {
+       "words": "track",
+       "at": 6,
+       "gives": "COURSE",
+       "note": "a course is a track, as for racing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Examine the rails in the clear area at the station.",
+     "walkthrough": "The track is for racing, not for trains.",
+     "definitionFit": "It is the large hall where passengers gather before going to the platforms."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "track"
+    }
+   }
   },
   {
    "number": 17,
@@ -314,7 +1042,28 @@
     "text": "Smug Independent member is an Indian chief",
     "enumeration": "7"
    },
-   "solution": "MUGWUMP"
+   "solution": "MUGWUMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Smug Independent member",
+      "at": 0,
+      "meaning": "a politician who holds aloof from party, thought self-important"
+     },
+     {
+      "text": "an Indian chief",
+      "at": 27,
+      "meaning": "the original Native American sense, a great leader"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The word comes from Algonquian for a great chief; in 1884 it was applied to US Republicans who refused to back their party's candidate.",
+     "definitionFit": "A US politician aloof from party, from an Algonquian word for a great leader."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -328,7 +1077,40 @@
     "text": "Vegetable and fish to cut up",
     "enumeration": "7"
    },
-   "solution": "PARSNIP"
+   "solution": "PARSNIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vegetable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fish",
+       "at": 14,
+       "gives": "PAR",
+       "note": "par is an old variant spelling of parr, a young salmon"
+      },
+      {
+       "words": "cut up",
+       "at": 22,
+       "gives": "SNIP",
+       "note": "to snip is to cut with scissors"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ingredients are ready for chopping by the cook.",
+     "walkthrough": "The young salmon is usually spelt parr; the wordplay needs its variant with one R.",
+     "definitionFit": "It is a pale sweet root, often served roasted."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -342,7 +1124,48 @@
     "text": "Climbed up outhouse outside pub",
     "enumeration": "7"
    },
-   "solution": "SHINNED"
+   "solution": "SHINNED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Climbed up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 20,
+       "note": "one piece stands on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "outhouse",
+       "at": 11,
+       "gives": "SHED",
+       "note": "a shed is an outbuilding"
+      },
+      {
+       "words": "pub",
+       "at": 28,
+       "gives": "INN",
+       "note": "an inn is a pub"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone scaled the outbuilding behind a bar.",
+     "walkthrough": "'Outside' seems to say where the outhouse stands, but it wraps that word round the pub.",
+     "definitionFit": "To go up a tree or rope by gripping with arms and legs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outside"
+    }
+   }
   },
   {
    "number": 19,
@@ -356,7 +1179,58 @@
     "text": "Fraud or twist left in the south-east",
     "enumeration": "7"
    },
-   "solution": "SWINDLE"
+   "solution": "SWINDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fraud",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "one piece goes within another, splitting it open"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the south-east",
+       "at": 23,
+       "gives": "SE",
+       "note": "SE is the compass abbreviation for south-east"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "twist",
+         "at": 9,
+         "gives": "WIND",
+         "note": "to wind is to twist or coil"
+        },
+        {
+         "words": "left",
+         "at": 15,
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A con trick has been abandoned somewhere around London.",
+     "walkthrough": "'In' splits the compass letters S and E, with the other two pieces going between them.",
+     "definitionFit": "Both are nouns for a dishonest scheme to get money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 20,
@@ -370,7 +1244,46 @@
     "text": "Left one member drooping",
     "enumeration": "4"
    },
-   "solution": "LIMP"
+   "solution": "LIMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drooping",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Left",
+       "at": 0,
+       "gives": "L"
+      },
+      {
+       "words": "one",
+       "at": 5,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "member",
+       "at": 9,
+       "gives": "MP",
+       "note": "an MP is a Member of Parliament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's arm or leg was left hanging.",
+     "walkthrough": "The member sits in Parliament and is not part of a body.",
+     "definitionFit": "Both describe something slack that lacks stiffness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "member"
+    }
+   }
   },
   {
    "number": 21,
@@ -384,7 +1297,39 @@
     "text": "Soldier with heraldic gold in nobleman's land.",
     "enumeration": "5"
    },
-   "solution": "MANOR"
+   "solution": "MANOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "nobleman's land",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Soldier",
+       "at": 0,
+       "gives": "MAN",
+       "note": "a man can be a private soldier, as in officers and men"
+      },
+      {
+       "words": "heraldic gold",
+       "at": 13,
+       "gives": "OR",
+       "note": "or is the name for gold in heraldry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier bearing golden insignia is on an aristocrat's estate.",
+     "definitionFit": "It was the estate held by a feudal lord."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -398,7 +1343,45 @@
     "text": "Supporter in tempest has sudden inspiration",
     "enumeration": "10"
    },
-   "solution": "BRAINSTORM"
+   "solution": "BRAINSTORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sudden inspiration",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Supporter",
+       "at": 0,
+       "gives": "BRA",
+       "note": "a bra is a garment that gives support"
+      },
+      {
+       "words": "in",
+       "at": 10
+      },
+      {
+       "words": "tempest",
+       "at": 13,
+       "gives": "STORM",
+       "note": "a tempest is a storm"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A loyal fan caught in foul weather has a bright idea.",
+     "walkthrough": "The supporter is underwear, not a fan, and 'in' is spelt out rather than signalling insertion.",
+     "definitionFit": "Chiefly in American use, it is a bright idea that comes all at once."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Supporter"
+    }
+   }
   },
   {
    "number": 23,
@@ -412,7 +1395,41 @@
     "text": "Mannequin having fashion direction",
     "enumeration": "5"
    },
-   "solution": "MODEL"
+   "solution": "MODEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mannequin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fashion",
+       "at": 17,
+       "gives": "MODE",
+       "note": "a mode is a fashion or style"
+      },
+      {
+       "words": "direction",
+       "at": 25,
+       "gives": "L",
+       "note": "L is left, one of the directions"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A catwalk figure is told how to dress.",
+     "walkthrough": "'Fashion direction' reads as one idea but splits into two pieces.",
+     "definitionFit": "Either a person or a dummy that displays clothes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "direction"
+    }
+   }
   },
   {
    "number": 24,
@@ -426,7 +1443,47 @@
     "text": "Religious Instruction on church is ample",
     "enumeration": "4"
    },
-   "solution": "RICH"
+   "solution": "RICH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ample",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 22,
+       "note": "in a down clue, one piece sits above another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Religious Instruction",
+       "at": 0,
+       "gives": "RI",
+       "note": "RI is the abbreviation for this old school subject in Britain"
+      },
+      {
+       "words": "church",
+       "at": 25,
+       "gives": "CH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pupils are taught plenty about the church.",
+     "walkthrough": "'On' means above in this down clue, so the school subject comes first.",
+     "definitionFit": "Both can describe an abundant supply, as of a harvest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
+   }
   },
   {
    "number": 25,
@@ -440,7 +1497,39 @@
     "text": "Referred to citation to editor",
     "enumeration": "9"
    },
-   "solution": "MENTIONED"
+   "solution": "MENTIONED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Referred to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "citation",
+       "at": 12,
+       "gives": "MENTION",
+       "note": "a citation is a mention, as of a soldier for bravery"
+      },
+      {
+       "words": "editor",
+       "at": 24,
+       "gives": "ED"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone passed a quotation on to the newspaper's boss.",
+     "walkthrough": "The second 'to' only joins the two pieces.",
+     "definitionFit": "Both are past-tense verbs for having spoken of something."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -454,7 +1543,43 @@
     "text": "Adore to change and be implicated by rowing",
     "enumeration": "5"
    },
-   "solution": "OARED"
+   "solution": "OARED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "be implicated by rowing",
+      "at": 20,
+      "note": "a loose way to say fitted with the blades that rowers use"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to change",
+       "at": 6,
+       "note": "to change is to become different, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Adore",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone loves variety and gets mixed up in quarrels.",
+     "walkthrough": "'Rowing' suggests quarrelling, but it happens in a boat; 'to change' marks the anagram.",
+     "definitionFit": "A boat fitted with blades is one that depends on rowers to move."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rowing"
+    }
+   }
   },
   {
    "number": 27,
@@ -468,7 +1593,47 @@
     "text": "Large candle from church beyond hill",
     "enumeration": "5"
    },
-   "solution": "TORCH"
+   "solution": "TORCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Large candle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "beyond",
+       "at": 25,
+       "note": "this piece comes after the other one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hill",
+       "at": 32,
+       "gives": "TOR",
+       "note": "a tor is a rocky hill, as found on Dartmoor in England"
+      },
+      {
+       "words": "church",
+       "at": 18,
+       "gives": "CH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A big altar light was brought from a chapel over the hill.",
+     "walkthrough": "'Beyond' puts the church after the hill.",
+     "definitionFit": "Like a candle, it is a light with a flame, carried in the hand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "beyond"
+    }
+   }
   },
   {
    "number": 28,
@@ -482,7 +1647,41 @@
     "text": "Separate part of grain bit by bit",
     "enumeration": "9"
    },
-   "solution": "PIECEMEAL"
+   "solution": "PIECEMEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bit by bit",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Separate part",
+       "at": 0,
+       "gives": "PIECE",
+       "note": "a piece is a part separated from the whole"
+      },
+      {
+       "words": "grain",
+       "at": 17,
+       "gives": "MEAL",
+       "note": "meal is ground grain, as in oatmeal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody sorts through the corn a little at a time.",
+     "walkthrough": "'Separate' looks like an instruction, but it is an adjective describing 'part'.",
+     "definitionFit": "Both are adverbs for doing something gradually, in small portions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Separate"
+    }
+   }
   }
  ]
 }
