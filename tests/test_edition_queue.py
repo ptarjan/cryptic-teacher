@@ -4321,6 +4321,11 @@ check("a Guardian run reloads for its read path and the queue's code, not for th
       tuple(("tools/" + n in _guardian) for n in ("edition_queue.py", "file_archive_org_puzzles.py", "fetch_puzzle.py", "ocr_full_pass.sh",
                                                    "fetch_globeandmail.py", "fix_shape_notes.py", "gale_mephisto_read.py",
                                                    "prereset_backfill.sh", "file_trove_puzzles.py")) + ("tools/gale_mephisto_read.py" in _all,))
+check("a push to the enjoyment ratings, provenance, the annotation checks, the progress counts or the reprint index reloads nothing, "
+      "and the read path and the planner's own helpers still do",
+      (False,) * len(eq.NO_RELOAD) + (True, True, True, True),
+      tuple(("tools/" + n + ".py") in _all for n in eq.NO_RELOAD) + tuple(("tools/" + n) in _all for n in ("fetch_puzzle.py", "scan_queue.py", "plan_saved.py", "file_archive_org_puzzles.py")))
+check("the six are the ones the owner named", ("annotate_check", "clue_index", "enjoyment", "find_renarration", "progress", "provenance"), tuple(sorted(eq.NO_RELOAD)))
 push_file(seed, "tools/b.py", "1\n", "unrelated tool")
 irrelevant =hr.Watcher(mine, closure={"tools/a.py"})
 import contextlib, io

@@ -4472,6 +4472,13 @@ PAPER_ONLY = {"listener": ("gale_mephisto_read", "gale_jumbo_read", "gale_tls_re
 #: Modules the queue reaches only through a lazy import and no read runs: the Globe and Mail fetcher
 #: (cross_validate's lazy import) and the shape-repair tools (wordplay's lazy import of fix_shape_suspects).
 NEVER_RUN = ("fetch_globeandmail", "fix_shape_suspects", "fix_shape_notes")
+#: Modules the queue and its units may load that decide no page's reading and nothing of what is planned: the enjoyment
+#: ratings, the provenance stamps a filed puzzle carries, the annotation checks and the one that finds re-narrations, the
+#: progress page's counts, the filing gate's reprint index. 12-10: each push to one of them reloaded the queue and made the
+#: whole plan again (53 min). Their change takes effect at the next reload, which any push to the read path or the planner
+#: brings, or a restart. Taken out of the closure once it is built, so what only they reach (the annotation helpers) still
+#: counts.
+NO_RELOAD = ("enjoyment", "provenance", "annotate_check", "find_renarration", "progress", "clue_index")
 
 
 def reload_skip(papers=None):
@@ -4487,7 +4494,7 @@ def queue_closure(papers=None):
     skip = reload_skip(papers)
     reach = hot_reload.import_reach(TOOLS, "edition_queue", skip)
     mine = {f"tools/{f.name}" for f in code_files() if f.stem in reach or f.stem == "edition_queue"}
-    return hot_reload.queue_code(TOOLS, exclude=skip) | mine
+    return {p for p in hot_reload.queue_code(TOOLS, exclude=skip) | mine if Path(p).stem not in NO_RELOAD}
 
 
 def digest(path):
