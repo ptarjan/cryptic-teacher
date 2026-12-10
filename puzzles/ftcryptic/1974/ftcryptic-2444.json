@@ -15,8 +15,41 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "28 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "TICK",
+    "sure": 88,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "HALFCROWN",
+    "sure": 97,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "ROSEWATER",
+    "sure": 96,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "QUICKONTHEDRAW",
+    "sure": 98,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "SATANIC",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +62,53 @@
    "clue": {
     "text": "Backward in skill bashful and worthless",
     "enumeration": "6"
+   },
+   "solution": "TRASHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "worthless",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Backward in",
+         "at": 0,
+         "note": "backward means facing the wrong way, so what it points at is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "skill",
+         "at": 12,
+         "gives": "ART",
+         "note": "a skill is an art"
+        }
+       ]
+      },
+      {
+       "words": "bashful",
+       "at": 18,
+       "gives": "SHY",
+       "note": "bashful means shy, easily embarrassed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone slow to learn, timid and no use to anybody.",
+     "walkthrough": "The clue reads as a list of three insults, but only the last is the definition; 'Backward in' is an instruction about 'skill', not a comment on ability.",
+     "definitionFit": "Both describe something cheap and of no value, like rubbish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Backward"
+    }
    }
   },
   {
@@ -42,6 +122,29 @@
    "clue": {
     "text": "Second correct sign",
     "enumeration": "4"
+   },
+   "solution": "TICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Second",
+      "at": 0,
+      "meaning": "a moment, as in 'wait a second'"
+     },
+     {
+      "text": "correct sign",
+      "at": 7,
+      "meaning": "the mark a teacher puts beside a right answer"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Second' is the noun for a moment, not the one after first. The British call the mark for a right answer a tick, where Americans say check.",
+     "definitionFit": "A tick is informal British for a moment, and also the mark beside a right answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Second"
+    }
    }
   },
   {
@@ -55,6 +158,41 @@
    "clue": {
     "text": "… and to us correction comes as shock",
     "enumeration": "7"
+   },
+   "solution": "ASTOUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shock",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "correction",
+       "at": 12,
+       "note": "a correction puts wrong things right, so letters out of order are put in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "and to us",
+       "at": 2,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being set right gives us a nasty surprise too.",
+     "walkthrough": "'Correction' rearranges AND TO US. 'Shock' seems to be a noun but is a verb here; the dots only tie the clue to the one before.",
+     "definitionFit": "As verbs, both mean to amaze someone with something unexpected."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shock"
+    }
    }
   },
   {
@@ -74,6 +212,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HALFCROWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Money",
+      "at": 0,
+      "meaning": "an old British coin worth two shillings and sixpence"
+     },
+     {
+      "text": "to which William and Mary respectively entitled",
+      "at": 6,
+      "meaning": "William III and Mary II ruled jointly, so each had an equal share of the royal headgear"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "William III and Mary II were joint rulers of England from 1689, so each was entitled to fifty per cent of the throne.",
+     "definitionFit": "The half-crown was a British coin, withdrawn in 1970; joint monarchs could each claim half of the crown."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Money"
+    }
    }
   },
   {
@@ -87,6 +249,41 @@
    "clue": {
     "text": "Bully gets across a speculator",
     "enumeration": "8"
+   },
+   "solution": "OVERBEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bully",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "across",
+       "at": 11,
+       "gives": "OVER",
+       "note": "across means over, as in a bridge across a river"
+      },
+      {
+       "words": "a speculator",
+       "at": 18,
+       "gives": "BEAR",
+       "note": "on the stock exchange, a bear speculates on prices falling"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thug makes his point to somebody gambling on the markets.",
+     "walkthrough": "'Gets across' reads as one phrase, meaning communicates to, but only 'across' gives letters. 'Bully' is a verb.",
+     "definitionFit": "As verbs, both mean to dominate someone by force of manner; the adjective 'overbearing' is the commoner form."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bully"
+    }
    }
   },
   {
@@ -106,6 +303,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "VENETIANBLIND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shady window dressing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "gondolier",
+       "at": 28,
+       "gives": "VENETIAN",
+       "note": "a gondolier rows on the canals of Venice, so is a person from that city"
+      },
+      {
+       "words": "drunk",
+       "at": 38,
+       "gives": "BLIND",
+       "note": "blind is slang for very drunk"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dubious shop-window displays drive a boatman to drink.",
+     "walkthrough": "'Shady' is literal: the thing gives shade. 'Blind' is slang for drunk, as in 'blind drunk'.",
+     "definitionFit": "It is a slatted screen that dresses a window and keeps the sun out."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Shady"
+    }
    }
   },
   {
@@ -119,6 +352,53 @@
    "clue": {
     "text": "Free for example to come up to roof top",
     "enumeration": "5"
+   },
+   "solution": "RIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "roof top",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Free",
+       "at": 0,
+       "gives": "RID",
+       "note": "to free someone of something is to rid them of it"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to come up",
+         "at": 17,
+         "note": "in a down entry, coming up means reading from the bottom"
+        }
+       ],
+       "parts": [
+        {
+         "words": "for example",
+         "at": 5,
+         "gives": "EG",
+         "note": "for example is e.g."
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is at liberty, say, to climb onto the roof.",
+     "walkthrough": "'To come up' works because this is a down clue: EG read upwards is GE.",
+     "definitionFit": "The two slopes of a roof meet along this line at the top."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Free"
+    }
    }
   },
   {
@@ -132,6 +412,41 @@
    "clue": {
     "text": "Mixed up paste or grass",
     "enumeration": "7"
+   },
+   "solution": "ESPARTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "grass",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Mixed up",
+       "at": 0,
+       "note": "mixed up means jumbled, so the letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "paste or",
+       "at": 9,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A choice between some blended paste and some grass.",
+     "walkthrough": "'Or' looks like a link between two things but its letters are needed: 'Mixed up' rearranges PASTE OR.",
+     "definitionFit": "It is a tough Spanish and North African plant used for making paper and rope."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
    }
   },
   {
@@ -151,6 +466,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ROSEWATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scent",
+      "at": 0,
+      "meaning": "a fragrant liquid made from petals"
+     },
+     {
+      "text": "dispensed from garden sprinkler",
+      "at": 6,
+      "meaning": "what comes through the perforated nozzle of a watering can"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The nozzle with holes on a watering can is called a rose, so what comes out of it could share the perfume's name.",
+     "definitionFit": "Rose-water is a perfume made from petals; a watering can's nozzle is a rose, and water comes out of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Scent"
+    }
    }
   },
   {
@@ -170,6 +509,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CATTLEPEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "low-sounding enclosure",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Neat",
+       "at": 0,
+       "gives": "CATTLE",
+       "note": "neat is an old word for cows and oxen"
+      },
+      {
+       "words": "writer",
+       "at": 5,
+       "gives": "PEN",
+       "note": "a thing that writes is a pen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tidy author turns up in a place with a deep, quiet sound.",
+     "walkthrough": "Both ends of the clue are about cows: 'neat' is an old noun for them, and 'low' is the noise they make.",
+     "definitionFit": "Cows low, or moo, so a fenced space full of them is an enclosure that sounds of lowing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "low-sounding"
+    }
    }
   },
   {
@@ -181,7 +556,7 @@
    },
    "length": 13,
    "clue": {
-    "text": "He's made to look a fool py respectable comedian",
+    "text": "He's made to look a fool by respectable comedian",
     "enumeration": "6,7",
     "separators": [
      {
@@ -189,6 +564,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PROPERCHARLIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's made to look a fool",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "respectable",
+       "at": 28,
+       "gives": "PROPER",
+       "note": "respectable means proper, as in proper behaviour"
+      },
+      {
+       "words": "comedian",
+       "at": 40,
+       "gives": "CHARLIE",
+       "note": "Charlie Chaplin was the comedian of the silent films"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A decent comic humiliates a member of the audience.",
+     "walkthrough": "The comedian is Charlie Chaplin, by first name only. British slang calls a fool 'a Charlie', and an utter one gets 'proper' in front.",
+     "definitionFit": "British slang for a complete idiot, as in 'I felt a right one' after being shown up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "respectable"
+    }
    }
   },
   {
@@ -202,6 +612,51 @@
    "clue": {
     "text": "Fools to give inside information to Socialist leader",
     "enumeration": "5"
+   },
+   "solution": "DOPES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fools",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "give inside information",
+       "at": 9,
+       "gives": "DOPE",
+       "note": "dope is inside information, and as a verb it can mean to pass it on"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 46,
+         "note": "the leader is the one at the front, so take the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Socialist",
+         "at": 36
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Idiots are about to leak secrets to the head of a left-wing party.",
+     "walkthrough": "'Socialist leader' is not a politician: 'leader' takes the S that begins Socialist.",
+     "definitionFit": "Both are informal plural nouns for stupid people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leader"
+    }
    }
   },
   {
@@ -229,6 +684,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "QUICKONTHEDRAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trigger happy",
+      "at": 0,
+      "meaning": "ready to shoot, like a gunfighter who reaches for a pistol at once"
+     },
+     {
+      "text": "quality of instant dentist",
+      "at": 14,
+      "meaning": "a dentist who pulls teeth out without delay would have this quality"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The joke is in the last word: a gunfighter draws a pistol, and a dentist draws teeth.",
+     "definitionFit": "A gunslinger eager to fire pulls the pistol fast; a speedy dentist pulls teeth just as fast."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "instant"
+    }
    }
   },
   {
@@ -242,6 +721,42 @@
    "clue": {
     "text": "To plead oddly enough for a future croaker",
     "enumeration": "7"
+   },
+   "solution": "TADPOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a future croaker",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "oddly enough",
+       "at": 9,
+       "note": "oddly means in a strange way, so the letters fall in a strange order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "To plead",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Strangely, somebody is begging on behalf of a person about to die.",
+     "walkthrough": "'Croaker' suggests someone about to die, but the croaking here is a frog's. 'Oddly enough' rearranges TO PLEAD.",
+     "definitionFit": "It grows into a frog or toad, and those croak."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "croaker"
+    }
    }
   },
   {
@@ -261,6 +776,46 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TOSSABOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A restless sleeper is likely to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "throw",
+       "at": 32,
+       "gives": "TOSS",
+       "note": "to throw is to toss"
+      },
+      {
+       "words": "a",
+       "at": 38,
+       "gives": "A"
+      },
+      {
+       "words": "fight",
+       "at": 40,
+       "gives": "BOUT",
+       "note": "a boxing fight is a bout"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An uneasy sleeper may deliberately lose a boxing match.",
+     "walkthrough": "'Throw a fight' means lose on purpose, but here each word is taken separately.",
+     "definitionFit": "It completes the sentence: someone who cannot settle in bed keeps rolling from side to side."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "throw"
+    }
    }
   },
   {
@@ -274,6 +829,56 @@
    "clue": {
     "text": "Insult a fathead has to face",
     "enumeration": "7"
+   },
+   "solution": "AFFRONT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Insult",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 7,
+       "gives": "A"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 12,
+         "note": "split into 'fat head', it means the first letter of fat"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fat",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "to face",
+       "at": 21,
+       "gives": "FRONT",
+       "note": "to front is to face, as a house fronts the street"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An idiot must put up with a rude remark.",
+     "walkthrough": "'Fathead' must be split in two: the head of 'fat' is F.",
+     "definitionFit": "Either word, as noun or verb, is for offending someone openly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fathead"
+    }
    }
   },
   {
@@ -287,6 +892,41 @@
    "clue": {
     "text": "Bird provides the runners with food",
     "enumeration": "9"
+   },
+   "solution": "FIELDFARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the runners",
+       "at": 14,
+       "gives": "FIELD",
+       "note": "all the runners in a race make up the field"
+      },
+      {
+       "words": "food",
+       "at": 31,
+       "gives": "FARE",
+       "note": "food served is fare, as in simple fare"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird feeds people out for a run.",
+     "walkthrough": "'Runners' are the competitors in a race, known together as the field.",
+     "definitionFit": "It is a species of thrush that winters in Britain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "runners"
+    }
    }
   },
   {
@@ -300,6 +940,29 @@
    "clue": {
     "text": "Diabolical state of mills in Jerusalem",
     "enumeration": "7"
+   },
+   "solution": "SATANIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Diabolical",
+      "at": 0,
+      "meaning": "devilish, belonging to the Devil"
+     },
+     {
+      "text": "state of mills in Jerusalem",
+      "at": 11,
+      "meaning": "William Blake's hymn Jerusalem calls the mills 'dark' and one other adjective"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Jerusalem' is not the city but the English hymn with words by William Blake, which asks whether Jerusalem was built among 'these dark Satanic mills'.",
+     "definitionFit": "Diabolical means of the Devil, who is Satan; Blake's hymn uses the same adjective for England's mills."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Jerusalem"
+    }
    }
   },
   {
@@ -313,6 +976,41 @@
    "clue": {
     "text": "Space for driving off pottery is abundantly stocked",
     "enumeration": "7"
+   },
+   "solution": "TEEMING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "abundantly stocked",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Space for driving off",
+       "at": 0,
+       "gives": "TEE",
+       "note": "a golfer drives off from the tee"
+      },
+      {
+       "words": "pottery",
+       "at": 22,
+       "gives": "MING",
+       "note": "Ming is prized Chinese porcelain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lot where cars pull away is full of pots.",
+     "walkthrough": "'Driving off' suggests cars, but it is golf: the first stroke at a hole is a drive, played from the tee.",
+     "definitionFit": "A river full of fish is described by either."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "driving"
+    }
    }
   },
   {
@@ -326,6 +1024,39 @@
    "clue": {
     "text": "B — loaner mixer",
     "enumeration": "7"
+   },
+   "solution": "BLENDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mixer",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "B",
+       "at": 0,
+       "gives": "B",
+       "note": "taken as written"
+      },
+      {
+       "words": "loaner",
+       "at": 4,
+       "gives": "LENDER",
+       "note": "a loaner is one who lends"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The dash makes the B look like the start of a censored word, but it is simply the first letter.",
+     "definitionFit": "Both name a kitchen machine that combines ingredients."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -339,6 +1070,45 @@
    "clue": {
     "text": "Called up doctor behind editor",
     "enumeration": "7"
+   },
+   "solution": "DRAFTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Called up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "doctor",
+       "at": 10,
+       "gives": "DR"
+      },
+      {
+       "words": "behind",
+       "at": 17,
+       "gives": "AFT",
+       "note": "aft is the sailor's word for behind, towards the stern"
+      },
+      {
+       "words": "editor",
+       "at": 24,
+       "gives": "ED"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody rang the doctor without the editor knowing.",
+     "walkthrough": "'Behind' looks like an instruction about order, but it gives letters itself.",
+     "definitionFit": "Both mean conscripted into the armed forces."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "behind"
+    }
    }
   },
   {
@@ -358,6 +1128,49 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "AMERICANINDIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "redskin",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "joins",
+       "at": 10,
+       "note": "joining means one part is fixed next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Statesman",
+       "at": 0,
+       "gives": "AMERICAN",
+       "note": "split into 'States man', it is someone from the United States"
+      },
+      {
+       "words": "Bombay type",
+       "at": 16,
+       "gives": "INDIAN",
+       "note": "someone from Bombay, now Mumbai, is an Indian"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician becomes a member of some Bombay group.",
+     "walkthrough": "'Statesman' is no politician but a man from the States. 'Joins' puts the two parts together.",
+     "definitionFit": "The clue word is an old slang name, now considered offensive, for a Native person of the United States."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Statesman"
+    }
    }
   },
   {
@@ -371,6 +1184,40 @@
    "clue": {
     "text": "Sluggish part of action trainer takes",
     "enumeration": "5"
+   },
+   "solution": "INERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sluggish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "part of",
+       "at": 9,
+       "note": "only a part of the words that follow is wanted, taken as an unbroken run"
+      }
+     ],
+     "parts": [
+      {
+       "words": "action trainer takes",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A coach is slow in some of the steps taken.",
+     "walkthrough": "'Part of' points to a run of letters beginning in 'trainer' and ending in 'takes'.",
+     "definitionFit": "Both describe something that has no energy and hardly moves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
    }
   },
   {
@@ -384,6 +1231,48 @@
    "clue": {
     "text": "Roughage made to flourish without dish",
     "enumeration": "4"
+   },
+   "solution": "BRAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Roughage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 26,
+       "note": "without means lacking, so some letters are left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to flourish",
+       "at": 14,
+       "gives": "BRANDISH",
+       "note": "to flourish a sword is to brandish it, wave it about"
+      },
+      {
+       "words": "dish",
+       "at": 34,
+       "gives": "DISH",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fibre does well even when it is not served on a plate.",
+     "walkthrough": "'Flourish' means wave about, not thrive. 'Without' takes DISH away from BRANDISH.",
+     "definitionFit": "These grain husks are a food eaten for their fibre."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flourish"
+    }
    }
   },
   {
@@ -397,6 +1286,41 @@
    "clue": {
     "text": "Girl with ring not recorded",
     "enumeration": "5"
+   },
+   "solution": "OLIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "ring",
+       "at": 10,
+       "gives": "O",
+       "note": "a ring is the shape of the letter O"
+      },
+      {
+       "words": "not recorded",
+       "at": 15,
+       "gives": "LIVE",
+       "note": "a broadcast that is not recorded goes out live"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An engaged young woman has left no trace in the records.",
+     "walkthrough": "'Recorded' is the broadcasting sense: a programme that is not recorded is live.",
+     "definitionFit": "It is a female first name, as with Popeye's girlfriend."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "recorded"
+    }
    }
   },
   {
@@ -416,6 +1340,54 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LADYALTAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of chapel",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Not the common type of woman",
+       "at": 0,
+       "gives": "LADY",
+       "note": "a woman of rank or refinement, the opposite of common, is a lady"
+      },
+      {
+       "op": "homophone",
+       "spelt": "ALTAR",
+       "indicators": [
+        {
+         "text": "sound",
+         "at": 39,
+         "note": "sound tells you to go by how a word is heard, not how it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to change",
+         "at": 29,
+         "gives": "ALTER",
+         "note": "to change is to alter"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A refined woman intends to alter the noise coming from a chapel.",
+     "walkthrough": "'Sound' makes ALTER, to change, into ALTAR. A Lady chapel is a church chapel dedicated to the Virgin Mary.",
+     "definitionFit": "It is the holy table standing in a Lady chapel, the one dedicated to the Virgin Mary."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
    }
   },
   {
@@ -429,6 +1401,46 @@
    "clue": {
     "text": "United to capture female",
     "enumeration": "8"
+   },
+   "solution": "TOGETHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "United",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to",
+       "at": 7,
+       "gives": "TO"
+      },
+      {
+       "words": "capture",
+       "at": 10,
+       "gives": "GET",
+       "note": "to capture something is to get it"
+      },
+      {
+       "words": "female",
+       "at": 18,
+       "gives": "HER",
+       "note": "her is the pronoun for a female"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A football club plans to seize a woman.",
+     "walkthrough": "'United' looks like a football team such as Manchester United, but it is a plain adjective.",
+     "definitionFit": "People who are joined as one, or act as one, are described by either word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "United"
+    }
    }
   },
   {
@@ -448,6 +1460,48 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "HEADON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "face to face",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to meet",
+       "at": 13,
+       "note": "meeting means coming up against each other, so two parts touch"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Boss",
+       "at": 0,
+       "gives": "HEAD",
+       "note": "the boss is the head of a firm"
+      },
+      {
+       "words": "willing",
+       "at": 5,
+       "gives": "ON",
+       "note": "someone willing to take part says 'I'm on'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The manager is happy to see you in person.",
+     "walkthrough": "'To meet' brings the two parts together, though it seems to belong with 'willing'.",
+     "definitionFit": "In a collision of this kind the two vehicles hit each other front to front."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "willing"
+    }
    }
   }
  ]
