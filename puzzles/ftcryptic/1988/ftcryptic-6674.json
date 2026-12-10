@@ -15,8 +15,31 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "28 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "3-down": {
+    "answer": "LUMBERED",
+    "sure": 97,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "LEPIDOPTERIST",
+    "sure": 98,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "FRENCHPOLISH",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +52,11 @@
    "clue": {
     "text": "HRH to mail piano to band",
     "enumeration": "12"
+   },
+   "solution": "PHILHARMONIA",
+   "annotationWithheld": {
+    "why": "'HRH to mail piano to band', as the scan prints it: HRH + MAIL + PIANO rearrange to the answer, with 'band' the definition, but no clue word signals an anagram and the first 'to' has no job",
+    "clue": "HRH to mail piano to band"
    }
   },
   {
@@ -42,6 +70,11 @@
    "clue": {
     "text": "A devotee of Hamlet's first unfinished speech",
     "enumeration": "7"
+   },
+   "solution": "HORATIO",
+   "annotationWithheld": {
+    "why": "'A devotee of Hamlet's first unfinished speech': the wordplay is H (Hamlet's first) + ORATIO(n), but the definition 'a devotee of Hamlet's' needs 'Hamlet's' too, so that word does two jobs",
+    "clue": "A devotee of Hamlet's first unfinished speech"
    }
   },
   {
@@ -55,6 +88,30 @@
    "clue": {
     "text": "Travelled clumsily, being loaded",
     "enumeration": "8"
+   },
+   "solution": "LUMBERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Travelled clumsily",
+      "at": 0,
+      "meaning": "moved along in a slow, heavy, awkward way"
+     },
+     {
+      "text": "loaded",
+      "at": 26,
+      "meaning": "burdened with something unwanted"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone staggers along under a heavy burden.",
+     "walkthrough": "Both senses fit one picture, so the clue looks like a single description.",
+     "definitionFit": "To lumber is to move heavily; to be lumbered with a task, in British slang, is to be burdened with it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "loaded"
+    }
    }
   },
   {
@@ -68,6 +125,52 @@
    "clue": {
     "text": "Flower painter's rising number",
     "enumeration": "4"
+   },
+   "solution": "ARNO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 17,
+         "note": "in a down entry, rising means reading upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "painter's",
+         "at": 7,
+         "gives": "RA",
+         "note": "an RA is a Royal Academician, a member of Britain's academy of artists"
+        }
+       ]
+      },
+      {
+       "words": "number",
+       "at": 24,
+       "gives": "NO"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The output of a floral artist is going up.",
+     "walkthrough": "'Flower' is not a bloom but something that flows. 'rising' turns RA into AR.",
+     "definitionFit": "It is the river through Florence, and a river flows."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Flower"
+    }
    }
   },
   {
@@ -81,6 +184,59 @@
    "clue": {
     "text": "Friars and bishops, for instance, are impotent in hell",
     "enumeration": "10"
+   },
+   "solution": "MENDICANTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Friars",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "bishops, for instance",
+       "at": 11,
+       "gives": "MEN",
+       "note": "bishops are examples of chess pieces, called men"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 47,
+         "note": "in says that one piece sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hell",
+         "at": 50,
+         "gives": "DIS",
+         "note": "Dis is a name for the underworld"
+        },
+        {
+         "words": "are impotent",
+         "at": 34,
+         "gives": "CANT",
+         "note": "those who are powerless can't, with the apostrophe dropped"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Clergymen of every rank have no power among the damned.",
+     "walkthrough": "The bishops are on a chessboard, not in church. 'in' puts CANT inside DIS.",
+     "definitionFit": "Friars such as the Franciscans lived by begging, so their orders take this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bishops"
+    }
    }
   },
   {
@@ -94,6 +250,48 @@
    "clue": {
     "text": "One in part of church green",
     "enumeration": "5"
+   },
+   "solution": "NAIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "green",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 4,
+       "note": "in says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "part of church",
+       "at": 7,
+       "gives": "NAVE",
+       "note": "the nave is the main body of a church"
+      },
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is standing on a lawn belonging to a church.",
+     "walkthrough": "'church green' looks like a lawn, but 'green' stands alone; 'in' puts I inside NAVE.",
+     "definitionFit": "Someone green is inexperienced and easily taken in."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "green"
+    }
    }
   },
   {
@@ -107,6 +305,70 @@
    "clue": {
     "text": "Irregularity? Ms Lisa turns it out of Italy",
     "enumeration": "7"
+   },
+   "solution": "ANOMALY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Irregularity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns",
+         "at": 22,
+         "note": "to turn is to face the other way, so a piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ms Lisa",
+         "at": 14,
+         "gives": "MONA",
+         "note": "Lisa of the famous painting has the first name Mona"
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "out of",
+         "at": 31,
+         "note": "out of means taken away from something"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Italy",
+         "at": 38,
+         "note": "taken as written"
+        },
+        {
+         "words": "it",
+         "at": 28,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is amiss: a woman throws an object out of a country.",
+     "walkthrough": "'Ms Lisa' is Leonardo's sitter. 'turns' makes ANOM from MONA; 'out of' takes IT from ITALY, leaving ALY.",
+     "definitionFit": "Something that departs from the normal pattern is irregular."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Ms"
+    }
    }
   },
   {
@@ -126,6 +388,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FOOLSPARADISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's not as good as it looks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "badly",
+       "at": 46,
+       "note": "badly done means out of order, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "so Pardoe fails",
+       "at": 30,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "spelling": "FOOL'S PARADISE",
+    "explanation": {
+     "surface": "A task proves harder than it seems, and someone called Pardoe comes to grief.",
+     "walkthrough": "'so' looks like a joining word, but its letters are needed along with PARDOE FAILS.",
+     "definitionFit": "It is happiness resting on an illusion, so things are worse than they appear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "so"
+    }
    }
   },
   {
@@ -139,6 +437,35 @@
    "clue": {
     "text": "The Mother of Science",
     "enumeration": "13"
+   },
+   "solution": "LEPIDOPTERIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Mother of Science",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The Mother of Science",
+       "at": 0,
+       "note": "split the second word as moth-er: one who deals scientifically with moths"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grand title for a woman who founded all scientific study.",
+     "walkthrough": "'Mother' has nothing to do with parents: add -er to 'moth' and you have a person concerned with moths.",
+     "definitionFit": "This scientist studies butterflies and moths, so might be called a 'moth-er'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Mother"
+    }
    }
   },
   {
@@ -150,8 +477,45 @@
    },
    "length": 7,
    "clue": {
-    "text": "A Roman's boat pro pell or?",
+    "text": "A Roman's boat propellor?",
     "enumeration": "7"
+   },
+   "solution": "OARSMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A Roman's boat propellor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "boat propellor",
+       "at": 10,
+       "note": "something that propels sets things in motion, so letters are driven into new places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A Roman's",
+       "at": 0,
+       "note": "taken as written, without the apostrophe"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "An ancient Roman vessel seems to be fitted with a screw.",
+     "walkthrough": "The whole clue describes the answer: 'propellor' suggests an engine part, but here it is a person. 'boat propellor' also has to set A ROMANS moving, a loose anagram signal.",
+     "definitionFit": "A Roman galley was driven by people rowing, so one of its rowers propelled the boat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "propellor"
+    }
    }
   },
   {
@@ -165,6 +529,53 @@
    "clue": {
     "text": "Stinking racket, but there's order in it",
     "enumeration": "7"
+   },
+   "solution": "NOISOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stinking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "there's",
+       "at": 21,
+       "note": "says that something is present, as part of the phrase placing one piece within another"
+      },
+      {
+       "text": "in it",
+       "at": 35,
+       "note": "in it says that one piece sits inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "racket",
+       "at": 9,
+       "gives": "NOISE",
+       "note": "a racket is a loud din, a noise"
+      },
+      {
+       "words": "order",
+       "at": 29,
+       "gives": "OM",
+       "note": "OM is the Order of Merit, a British honour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dreadful swindle turns out to be surprisingly well organised.",
+     "walkthrough": "'Stinking' seems to describe the racket, but it stands alone as the definition. 'there's ... in it' puts OM inside NOISE.",
+     "definitionFit": "The word means foul-smelling; despite its look it has nothing to do with sound."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
    }
   },
   {
@@ -178,6 +589,41 @@
    "clue": {
     "text": "Graceful, if tipsy, male",
     "enumeration": "5"
+   },
+   "solution": "LITHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Graceful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "tipsy",
+       "at": 13,
+       "gives": "LIT",
+       "note": "lit is slang for drunk"
+      },
+      {
+       "words": "male",
+       "at": 20,
+       "gives": "HE",
+       "note": "a male is a he"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drunk man still carries himself elegantly.",
+     "walkthrough": "The 'if' only smooths the surface.",
+     "definitionFit": "Someone supple moves with easy grace."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "male"
+    }
    }
   },
   {
@@ -191,6 +637,41 @@
    "clue": {
     "text": "Might they specialise in alliteration?",
     "enumeration": "8"
+   },
+   "solution": "LITERATI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Might they specialise in alliteration",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Might they specialise in",
+       "at": 0,
+       "note": "those who specialise in a thing are found within it, so look inside what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "alliteration",
+       "at": 25
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone wonders whether a group are experts in repeated initial sounds.",
+     "walkthrough": "The whole clue describes the answer, and 'in' says where to find it: within a single word.",
+     "definitionFit": "Well-read, bookish people might well be experts in a poetic device."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -204,6 +685,59 @@
    "clue": {
     "text": "Very quick (just like that!) to surround posh individual",
     "enumeration": "10"
+   },
+   "solution": "SUPERSONIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very quick",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to surround",
+       "at": 29,
+       "note": "to surround is to go round, so one piece encloses others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "just like that",
+       "at": 12,
+       "gives": "SIC",
+       "note": "sic is Latin for thus, just like that"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "posh",
+         "at": 41,
+         "gives": "U",
+         "note": "U means upper-class, so posh"
+        },
+        {
+         "words": "individual",
+         "at": 46,
+         "gives": "PERSON",
+         "note": "an individual is a person"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In no time at all, a crowd has ringed some toff.",
+     "walkthrough": "'just like that' seems to say how quickly, but it is the Latin SIC. 'to surround' puts U and PERSON inside it.",
+     "definitionFit": "Anything travelling faster than sound is very quick indeed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "just"
+    }
    }
   },
   {
@@ -217,6 +751,59 @@
    "clue": {
     "text": "Regarding the modus operandi for a month's return to the mountains",
     "enumeration": "10"
+   },
+   "solution": "PROCEDURAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Regarding the modus operandi",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "for",
+       "at": 29,
+       "gives": "PRO",
+       "note": "pro means in favour of, for"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return",
+         "at": 43,
+         "note": "to return is to go back, so a piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a month's",
+         "at": 33,
+         "gives": "DEC",
+         "note": "Dec is short for December"
+        }
+       ]
+      },
+      {
+       "words": "the mountains",
+       "at": 53,
+       "gives": "URAL",
+       "note": "the Ural Mountains divide Europe from Asia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Planning how to spend a month back in the hills.",
+     "walkthrough": "The surface runs 'for a month' together, but 'for' is a separate piece. 'return' turns DEC into CED.",
+     "definitionFit": "A modus operandi is a way of working, and this adjective describes the steps of a method."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "for"
+    }
    }
   },
   {
@@ -230,6 +817,40 @@
    "clue": {
     "text": "One beginning some pretty rough stuff",
     "enumeration": "4"
+   },
+   "solution": "TYRO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One beginning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some",
+       "at": 14,
+       "note": "some means only part of what follows is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pretty rough stuff",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person starts on some fairly crude material.",
+     "walkthrough": "'some' takes a run from 'pretty rough', crossing the gap between the words.",
+     "definitionFit": "A novice is a person just starting to learn something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "some"
+    }
    }
   },
   {
@@ -243,6 +864,47 @@
    "clue": {
     "text": "Amusement that's a quarter authentic is dreary",
     "enumeration": "8"
+   },
+   "solution": "FUNEREAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dreary",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Amusement",
+       "at": 0,
+       "gives": "FUN",
+       "note": "amusement is fun"
+      },
+      {
+       "words": "a quarter",
+       "at": 17,
+       "gives": "E",
+       "note": "E is east, one quarter of the compass"
+      },
+      {
+       "words": "authentic",
+       "at": 27,
+       "gives": "REAL",
+       "note": "authentic means real"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Entertainment that is mostly fake makes for a dull time.",
+     "walkthrough": "'a quarter' is not a fraction but a compass direction.",
+     "definitionFit": "Something gloomy enough for a burial is dismal and dreary."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quarter"
+    }
    }
   },
   {
@@ -256,6 +918,60 @@
    "clue": {
     "text": "Attentive sailor's turn to keep quiet",
     "enumeration": "4"
+   },
+   "solution": "RAPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Attentive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to keep",
+       "at": 24,
+       "note": "to keep is to hold within, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 19,
+         "note": "to turn is to face the other way, so a piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sailor's",
+         "at": 10,
+         "gives": "TAR",
+         "note": "tar is old slang for a sailor"
+        }
+       ]
+      },
+      {
+       "words": "quiet",
+       "at": 32,
+       "gives": "P",
+       "note": "P stands for piano, the musical term for quiet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is an alert seaman's go at staying silent.",
+     "walkthrough": "'turn' makes RAT from TAR, and 'to keep' wraps it round P. In the surface 'keep quiet' is one phrase; here it splits.",
+     "definitionFit": "A wholly absorbed audience is giving all its attention."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -269,6 +985,57 @@
    "clue": {
     "text": "Peg-head's on to fight the bishop",
     "enumeration": "7"
+   },
+   "solution": "PONTIFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the bishop",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head's",
+         "at": 4,
+         "note": "the head of something is its front, so take an opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Peg",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "on",
+       "at": 11,
+       "note": "taken as written"
+      },
+      {
+       "words": "fight",
+       "at": 17,
+       "gives": "TIFF",
+       "note": "a tiff is a minor quarrel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Peg-head is about to have a bout with a clergyman.",
+     "walkthrough": "'Peg-head's' is simply P, the head of 'Peg'.",
+     "definitionFit": "The Pope is the Bishop of Rome, hence 'the' bishop above all others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "fight"
+    }
    }
   },
   {
@@ -282,6 +1049,60 @@
    "clue": {
     "text": "Food here's gold: the others rave about it!",
     "enumeration": "10"
+   },
+   "solution": "RESTAURANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Food here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about it",
+       "at": 34,
+       "note": "about can mean around, so other pieces surround this one"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "the others",
+         "at": 18,
+         "gives": "REST",
+         "note": "the others are the rest"
+        },
+        {
+         "words": "rave",
+         "at": 29,
+         "gives": "RANT",
+         "note": "to rave is to rant, talk wildly"
+        }
+       ]
+      },
+      {
+       "words": "gold",
+       "at": 12,
+       "gives": "AU",
+       "note": "Au is the chemical symbol for gold"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The cooking is superb and everyone else is enthusing over it.",
+     "walkthrough": "'rave about it' sounds like praise, but 'about it' sets REST and RANT on either side of AU.",
+     "definitionFit": "It is a place where meals are served, so you find food here."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -295,6 +1116,46 @@
    "clue": {
     "text": "Topless (having nothing on top) and stuffy",
     "enumeration": "7"
+   },
+   "solution": "AIRLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stuffy",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Topless",
+       "at": 0,
+       "note": "topless means lacking the top, so an opening letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "having nothing on top",
+       "at": 9,
+       "gives": "HAIRLESS",
+       "note": "someone bald has no hair on the head, so is hairless"
+      },
+      {
+       "gives": "H"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone bare-chested is nonetheless prim.",
+     "walkthrough": "The brackets seem to explain 'Topless', but they mean bald. 'Topless' takes the H off HAIRLESS.",
+     "definitionFit": "A stuffy room lacks fresh ventilation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Topless"
+    }
    }
   },
   {
@@ -308,6 +1169,41 @@
    "clue": {
     "text": "My man Sid Vicious has energy",
     "enumeration": "8"
+   },
+   "solution": "DYNAMISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "energy",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Vicious",
+       "at": 11,
+       "note": "vicious means savage, so the letters are roughly treated"
+      }
+     ],
+     "parts": [
+      {
+       "words": "My man Sid",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fan admires the vigour of the Sex Pistols' bass player.",
+     "walkthrough": "Sid Vicious played bass in the British punk band the Sex Pistols; splitting the name leaves 'Vicious' to rearrange MY MAN SID.",
+     "definitionFit": "A person full of drive and vigour has this quality."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Vicious"
+    }
    }
   },
   {
@@ -321,6 +1217,48 @@
    "clue": {
     "text": "Mud all round model's headgear",
     "enumeration": "5"
+   },
+   "solution": "MITRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "headgear",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "all round",
+       "at": 4,
+       "note": "all round means on every side, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mud",
+       "at": 0,
+       "gives": "MIRE",
+       "note": "mire is mud or boggy ground"
+      },
+      {
+       "words": "model's",
+       "at": 14,
+       "gives": "T",
+       "note": "T is the Model T, Ford's early car"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fashion model's hat has been spattered with dirt.",
+     "walkthrough": "The model is a Ford car, not a person. 'all round' puts T inside MIRE.",
+     "definitionFit": "It is the tall pointed hat a bishop wears."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "model's"
+    }
    }
   },
   {
@@ -334,6 +1272,45 @@
    "clue": {
     "text": "Fear non-starter could make slip",
     "enumeration": "5"
+   },
+   "solution": "ERROR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "slip",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "non-starter",
+       "at": 5,
+       "note": "a non-starter lacks its start, so an opening letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fear",
+       "at": 0,
+       "gives": "TERROR",
+       "note": "extreme fear is terror"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who dreads never getting going might lose their footing.",
+     "walkthrough": "'non-starter' takes the opening T off TERROR.",
+     "definitionFit": "A slip is a small mistake, as in a slip of the pen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "non-starter"
+    }
    }
   },
   {
@@ -347,6 +1324,40 @@
    "clue": {
     "text": "Holding highest position at work",
     "enumeration": "4"
+   },
+   "solution": "ATOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Holding highest position",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "at",
+       "at": 25,
+       "note": "taken as written"
+      },
+      {
+       "words": "work",
+       "at": 28,
+       "gives": "OP",
+       "note": "op. is short for opus, a work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is the boss in the office.",
+     "walkthrough": "'at work' reads as one phrase, but splits into two pieces.",
+     "definitionFit": "Being on the summit of something means occupying its uppermost place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "work"
+    }
    }
   },
   {
@@ -360,6 +1371,48 @@
    "clue": {
     "text": "Boy holding list of cheese",
     "enumeration": "7"
+   },
+   "solution": "STILTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cheese",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 4,
+       "note": "holding means having within, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Boy",
+       "at": 0,
+       "gives": "SON",
+       "note": "a boy is a son"
+      },
+      {
+       "words": "list",
+       "at": 12,
+       "gives": "TILT",
+       "note": "to list is to lean over, as a ship does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lad stands at the counter reading out the cheeses available.",
+     "walkthrough": "'list' is not an inventory but a ship's lean. 'holding' puts TILT inside SON.",
+     "definitionFit": "It is a famous English blue cheese."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "list"
+    }
    }
   },
   {
@@ -373,6 +1426,58 @@
    "clue": {
     "text": "University head entering papers on ancient Greek",
     "enumeration": "7"
+   },
+   "solution": "THESEUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ancient Greek",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "entering",
+       "at": 16,
+       "note": "entering means going in, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "papers",
+       "at": 25,
+       "gives": "THESES",
+       "note": "theses are long academic papers"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 11,
+         "note": "the head of something is its front, so take an opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "University",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vice-chancellor walks in on exams about a classical language.",
+     "walkthrough": "'University head' is not a person but the letter U, and 'entering' puts it inside THESES.",
+     "definitionFit": "He is the legendary hero of Athens who killed the Minotaur."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -392,6 +1497,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FRENCHPOLISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bilingual",
+      "at": 0,
+      "meaning": "two languages are named one after the other"
+     },
+     {
+      "text": "veneer",
+      "at": 10,
+      "meaning": "a glossy finish put on wooden furniture"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first reading takes the two words as a pair of nationalities' languages; capital P changes how the second is said.",
+     "definitionFit": "Someone who speaks French and Polish is bilingual; shellac varnish gives furniture a thin shiny surface."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bilingual"
+    }
    }
   }
  ]
