@@ -23,7 +23,7 @@ git config --global --get init.defaultBranch >/dev/null 2>&1 || true
 git init -q --bare "$tmp/origin.git"
 git init -q "$tmp/main"
 mkdir -p "$tmp/main/tools"
-cp "$ROOT/tools/nightly_worktree.sh" "$ROOT/tools/same_history.sh" "$ROOT/tools/unstage_unparsable.sh" "$ROOT/tools/commit_puzzles.sh" "$ROOT/tools/drop_clues_only_twin.py" "$ROOT/tools/commit_subject.py" "$ROOT/tools/renamed_ids.py" "$ROOT/tools/gitlog_cache.py" "$ROOT/tools/alert.sh" "$ROOT/tools/puzzle_worker.sh" "$ROOT/tools/index_lock.sh" "$ROOT/tools/low_cpu.sh" "$ROOT/tools/puzzle_schema.py" "$tmp/main/tools/"
+cp "$ROOT/tools/nightly_worktree.sh" "$ROOT/tools/same_history.sh" "$ROOT/tools/unstage_unparsable.sh" "$ROOT/tools/commit_puzzles.sh" "$ROOT/tools/drop_clues_only_twin.py" "$ROOT/tools/commit_subject.py" "$ROOT/tools/renamed_ids.py" "$ROOT/tools/gitlog_cache.py" "$ROOT/tools/alert.sh" "$ROOT/tools/puzzle_worker.sh" "$ROOT/tools/index_lock.sh" "$ROOT/tools/low_cpu.sh" "$ROOT/tools/puzzle_schema.py" "$ROOT/tools/push_puzzle_commit.sh" "$ROOT/tools/yield_cpu.sh" "$tmp/main/tools/"
 mkdir -p "$tmp/main/tools/data" && cp "$ROOT/tools/data/puzzle.schema.json" "$tmp/main/tools/data/"
 for stub in fetch_puzzle build_abbreviations; do
   printf '%s\n' '#!/usr/bin/env python3' 'import os, sys' \
@@ -329,6 +329,49 @@ check "a start reuses the existing tree" "$(cat "$tmp/trees/faketask/reuse.senti
 check "and moves it to the new origin/master" \
   "$(git -C "$tmp/trees/faketask" rev-parse HEAD)" "$(git -C "$tmp/main" rev-parse origin/master)"
 rm -f "$tmp/trees/faketask/reuse.sentinel"
+
+# 7. A job that salvages (the burn) hands its unpushed commits to tools/push_puzzle_commit.sh, which holds
+#    them in its batch (refs/push-batch/tip) until the window opens: they are not on origin/master yet.
+#    The next start must put the tree on the batch, not on origin/master alone. 12-10: the burn restarted
+#    with 187 puzzles it had annotated minutes before sitting in the batch, the reset dropped their
+#    files from the tree, the plan read them as un-annotated and the burn paid for each a second time.
+cat > "$tmp/main/tools/salvagetask.sh" <<'JOB'
+#!/bin/bash
+CT_SALVAGE_PATHS=""
+. "$(dirname "$0")/../tools/nightly_worktree.sh"
+echo "RAN IN $(cd "$(dirname "$0")/.." && pwd)"
+JOB
+chmod +x "$tmp/main/tools/salvagetask.sh"
+git -C "$tmp/main" add -A
+git -C "$tmp/main" -c user.email=t@t -c user.name=t commit -qm "salvage task"
+git -C "$tmp/main" push -q origin HEAD:master
+srun() { ALERT_ENV_FILE=/nonexistent CT_WORKTREE_ROOT="$1" bash "$tmp/main/tools/salvagetask.sh" 2>&1; }
+out="$(srun "$tmp/trees")"
+check "setup: the salvaging job has its tree" "$(echo "$out" | grep -c '^RAN IN ')" 1
+st="$tmp/trees/salvagetask"
+mkdir -p "$st/puzzles/s"
+echo '{"annotated": true}' > "$st/puzzles/s/batched-1.json"
+git -C "$st" add -- puzzles/s/batched-1.json
+git -C "$st" -c user.email=t@t -c user.name=t commit -qm "Annotate batched-1" -- puzzles/s/batched-1.json
+# What push_puzzle_commit.sh leaves when its window is closed: the replayed commit on the batch ref.
+git -C "$st" update-ref refs/push-batch/tip HEAD
+git -C "$st" reset -q --hard origin/master
+check "setup: the batch holds a puzzle origin/master lacks" \
+  "$(git -C "$st" cat-file -e origin/master:puzzles/s/batched-1.json 2>/dev/null && echo on || echo off)" off
+out="$(srun "$tmp/trees")"
+check "a salvaging job's tree starts on the batch" "$(git -C "$st" rev-parse HEAD)" "$(git -C "$st" rev-parse refs/push-batch/tip)"
+check "so the puzzle the last run annotated is still in it" "$(test -f "$st/puzzles/s/batched-1.json" && echo yes || echo no)" yes
+check "and the job runs" "$(echo "$out" | grep -c '^RAN IN ')" 1
+# A job that does not salvage is unchanged: origin/master.
+out="$(run "$tmp/trees")"
+check "a job that salvages nothing starts on origin/master" \
+  "$(git -C "$tmp/trees/faketask" rev-parse HEAD)" "$(git -C "$tmp/main" rev-parse origin/master)"
+# A batch origin has moved under falls back to origin/master (the first offer replays it).
+git -C "$tmp/main" -c user.email=t@t -c user.name=t commit -q --allow-empty -m "moved again"
+git -C "$tmp/main" push -q origin HEAD:master
+out="$(srun "$tmp/trees")"
+check "a batch that origin/master has moved past is not used as it stands" \
+  "$(git -C "$st" rev-parse HEAD)" "$(git -C "$tmp/main" rev-parse origin/master)"
 
 [ "$fails" = 0 ] && echo "NIGHTLY WORKTREE PASSED" || echo "$fails check(s) failed"
 exit $((fails > 0))

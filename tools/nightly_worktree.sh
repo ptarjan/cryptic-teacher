@@ -442,14 +442,27 @@ if [ "${CT_IN_WORKTREE:-0}" != 1 ] && [ "${CT_NO_WORKTREE:-0}" != 1 ]; then
         _ct_tree=""
       }
     fi
+    # What the tree is reset to. A job that salvages (CT_SALVAGE_PATHS: the burn) has just handed its
+    # commits to tools/push_puzzle_commit.sh, which holds them in its batch (refs/push-batch/tip) until
+    # the window opens, up to PUSH_BATCH_SECS later: they are not on origin/master yet. Reset to
+    # origin/master alone, the tree lost every puzzle the last burn had annotated and not yet pushed,
+    # read them as un-annotated, queued them and paid for each a second time (12-10: 187 of the 189
+    # puzzles the burn started twice had been salvaged into the batch at the previous burn's end;
+    # tools/durable.sh and the burn's sync_tree move onto the same --sync-target mid-run).
+    _ct_onto=origin/master
+    if [ -n "${CT_SALVAGE_PATHS+set}" ] && [ -n "$_ct_tree" ]; then
+      _ct_pp="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/push_puzzle_commit.sh"
+      _ct_onto=$(cd "$_ct_tree" && bash "$_ct_pp" --sync-target 2>/dev/null) || _ct_onto=origin/master
+      [ -n "$_ct_onto" ] || _ct_onto=origin/master
+    fi
     # Tracked files back to the branch, untracked state left alone. A leftover
     # from a crashed run is discarded here rather than committed tonight.
     # Already there and clean (the common case on a relaunch) is left alone:
     # the reset rewrites the index of a 57k-file tree, ~55 MB/min of reads.
-    if [ "$(git --no-optional-locks -C "$_ct_tree" rev-parse HEAD)" = "$(git --no-optional-locks -C "$_ct_tree" rev-parse origin/master)" ] &&
+    if [ "$(git --no-optional-locks -C "$_ct_tree" rev-parse HEAD)" = "$(git --no-optional-locks -C "$_ct_tree" rev-parse "$_ct_onto")" ] &&
       git --no-optional-locks -C "$_ct_tree" diff-index --quiet HEAD -- 2>/dev/null; then
       :
-    elif ! git -C "$_ct_tree" reset -q --hard origin/master; then
+    elif ! git -C "$_ct_tree" reset -q --hard "$_ct_onto"; then
       # git holds an index.lock for the length of one command, so one still
       # there minutes later belongs to a process that is gone. Nothing will
       # ever clear it on its own, and while it sits there every run of this job
@@ -459,7 +472,7 @@ if [ "${CT_IN_WORKTREE:-0}" != 1 ] && [ "${CT_NO_WORKTREE:-0}" != 1 ]; then
         echo "WORKTREE: clearing an index.lock from $(date -r "$_ct_lock" '+%H:%M') with no live git behind it" >&2
         rm -f "$_ct_lock"
       fi
-      git -C "$_ct_tree" reset -q --hard origin/master || {
+      git -C "$_ct_tree" reset -q --hard "$_ct_onto" || {
         echo "WORKTREE: cannot reset $_ct_tree" >&2
         _ct_tree=""
       }
