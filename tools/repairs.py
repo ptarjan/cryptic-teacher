@@ -507,6 +507,33 @@ MODEL_MENDS = (
 )
 
 
+_JOIN_WORDS = re.compile(r"\+\s*((?:<[^<>]*>\s*)+)")
+
+
+def _named(words):
+    """A span's or note key's words for comparing: no `#2`, case or punctuation."""
+    return W._fold(re.sub(r"#\d+$", "", words.strip()))
+
+
+def drop_join_notes(a, old):
+    """Drop from model-shape `a` the note on each `+<word>` of wordplay `old` that `a["wp"]`, its
+    mended form, no longer writes as a span of its own. Left behind, the note named no span and
+    failed the first check (27 of 29 such failures on 12-10 were a mend's own), or landed on the
+    leaf the word was folded into ("takes" on `[Doctor takes]MO`) in place of that leaf's note."""
+    notes, wp = a.get("notes"), a.get("wp")
+    if not isinstance(notes, dict) or not isinstance(wp, str) or wp == old:
+        return
+    joins = {_named(w) for m in _JOIN_WORDS.finditer(old) for w in re.findall(r"<([^<>]*)>", m[1])} - {""}
+    if not joins:
+        return
+    try:
+        joins -= {_named(str(s[k])) for s, k in W._spans(W.parse(wp), True)}
+    except W.WordplayError:
+        return
+    for key in [k for k in notes if _named(k) in joins]:
+        del notes[key]
+
+
 def mend_wp(a, clue, answer, only=None):
     """Rewrite model-shape annotation `a`'s `wp` in place with each MODEL_MENDS mend (or those named in
     `only`) in turn; the names of the mends that changed it."""
@@ -524,5 +551,6 @@ def mend_wp(a, clue, answer, only=None):
         if new is None or new == wp:
             continue
         a["wp"] = new
+        drop_join_notes(a, wp)
         done.append(m.name)
     return done

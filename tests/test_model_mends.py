@@ -128,5 +128,22 @@ for name, clue, ans, wp, want in [
 check("doubleIndicator: a phrase cut in two is left alone",
       not mend("doubleIndicator", {"wp": "hid<in><part>([hotel merchandise]ELMER)"}, "Gantry displaying hotel merchandise, in part", "ELMER"))
 
+# A `+<word>` a mend takes off the join takes its note along: left, it names no span (12-10).
+def settled(old, new, notes):
+    a = {"wp": new, "notes": dict(notes)}
+    R.drop_join_notes(a, old)
+    return a["notes"]
+
+
+check("join note: dropped when the word is folded into a leaf, the leaf's own kept",
+      settled("[Doctor]MO +<takes> [tea]CHA", "[Doctor takes]MO + [tea]CHA", {"Doctor": "d", "takes": "t", "tea": "c"})
+      == {"Doctor": "d", "tea": "c"})
+check("join note: kept when the word is still a span (moved onto an op)",
+      settled("[a]A +<back> rev([it])", "[a]A + rev<back>([it])", {"back": "b"}) == {"back": "b"})
+check("join note: a word the mend did not take off a join is left",
+      settled("rev<turn><over>([it])", "rev<over>([it])", {"turn": "t"}) == {"turn": "t"})
+check("join note: nothing changed, nothing dropped",
+      settled("[a]A +<on> [b]B", "[a]A +<on> [b]B", {"on": "o", "x": "y"}) == {"on": "o", "x": "y"})
+
 print("FAILED" if fails else "all ok")
 raise SystemExit(1 if fails else 0)

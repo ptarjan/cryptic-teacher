@@ -1378,6 +1378,7 @@ def mend_wp_syntax(path, pending):
         except wordplay.WordplayError:
             continue
         a["wp"] = mended
+        repairs.drop_join_notes(a, wp)
         changed.append(eid)
     if changed:
         write_pending(pending, ann)
@@ -1572,6 +1573,40 @@ def mend_wordplay_only(path, pending):
         clue = (by_id[eid].get("clue") or {}).get("text") or ""
         if not validate_annotations.wordplay_only_errors(eid, flagged, clue):
             a["wordplayOnly"] = True
+            changed.append(eid)
+    if changed:
+        write_pending(pending, ann)
+    return changed
+
+
+def mend_and_lit(path, pending):
+    """Set `"andLit": true` on each clue written in the model's shape whose one `def` is the whole clue
+    and whose wordplay uses some of those words, which the check refuses (inDefinition) unless the
+    clue is &lit; the entry ids changed. A definition of every word beside a parse of the same words
+    is what &lit means, and the flag's place in a clue's array is the optional object after it: 0 of
+    1,792 first checks failed so before the arrays, 9 of 454 after (12-10), each mended with this flag.
+    A leaf that is itself the whole clue (a rebus, "HIJKLMNO") is no &lit and is left."""
+    try:
+        ann = json.loads(pending.read_text(encoding="utf-8"))
+        entries = read_puzzle_file(path)["entries"]
+    except (ValueError, OSError, KeyError):
+        return []
+    by_id = {entry_id(e): e for e in entries}
+    changed = []
+    for eid, a in (ann.items() if isinstance(ann, dict) else ()):
+        if not (annotation.is_model(a) and eid in by_id and isinstance(a.get("wp"), str) and isinstance(a.get("def"), str)
+                and not any(k in a for k in ("wordplayOnly", "definedByPreamble", "andLit", "wordplaySource"))):
+            continue
+        whole = letters((by_id[eid].get("clue") or {}).get("text") or "")
+        if not whole or letters(a["def"]) != whole:
+            continue
+        try:
+            seen = normalize(a, by_id[eid], entries)
+            spans = [letters(str(s[k])) for s, k in wordplay._spans(wordplay.parse(a["wp"]))]
+        except (ValueError, KeyError, TypeError, AttributeError):
+            continue
+        if whole not in spans and validate_annotations.in_definition(seen):
+            a["andLit"] = True
             changed.append(eid)
     if changed:
         write_pending(pending, ann)
@@ -2157,6 +2192,10 @@ def main(argv):
         if wpo:
             print(f"clues with no `def` whose wordplay covers every clue word, flagged "
                   f"wordplayOnly in {pending.name}: {', '.join(wpo)}\n")
+        lit = mend_and_lit(path, pending)
+        if lit:
+            print(f"clues whose `def` is the whole clue the wordplay is built from, flagged "
+                  f"andLit in {pending.name}: {', '.join(lit)}\n")
         ff = mend_flag_features(pending)
         if ff:
             print(f"flagged clues with no features block, given an empty one (no flag set) in "

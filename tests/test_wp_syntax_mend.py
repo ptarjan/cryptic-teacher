@@ -99,7 +99,8 @@ entries = [{"id": "1-across", "clue": {"text": "Vessel sealed in bistro theoreti
 with tempfile.TemporaryDirectory() as d:
     p = Path(d) / "pending.json"
     ann = {"1-across": {"def": "Vessel", "wp": "hid<sealed in>([bistro], [theoretically])", "surface": "s"},
-           "2-across": {"def": "Mixed", "wp": "ana<in confusion>([Poets] +<join> [the fleet]RN)", "surface": "s"},
+           "2-across": {"def": "Mixed", "wp": "ana<in confusion>([Poets] +<join> [the fleet]RN)", "surface": "s",
+                        "notes": {"join": "j", "the fleet": "f", "in confusion": "c"}},
            "3-across": {"def": "Fine", "wp": "ana<>([Large])", "surface": "s"}}
     p.write_text(json.dumps(ann), encoding="utf-8")
     with mock.patch.object(C, "read_puzzle_file", return_value={"entries": entries}), \
@@ -109,6 +110,8 @@ with tempfile.TemporaryDirectory() as d:
     check("mend_wp_syntax names the entries it changed", changed == ["1-across", "2-across"], changed)
     check("hid merged", after["1-across"]["wp"] == "hid<sealed in>([bistro theoretically])", after["1-across"])
     check("link word dropped", after["2-across"]["wp"] == "ana<in confusion>([Poets] + [the fleet]RN)", after["2-across"])
+    check("its note goes with it, the others stay",
+          after["2-across"]["notes"] == {"the fleet": "f", "in confusion": "c"}, after["2-across"])
     check("an unmendable wp is left", after["3-across"]["wp"] == "ana<>([Large])")
 
 # annotate_check --patch: an _ann or patch file whose objects were shut early is mended before
