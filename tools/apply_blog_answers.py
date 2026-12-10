@@ -386,9 +386,13 @@ def cache_records(puzzle, read=None):
             if good:
                 found.append(good[0])
                 break
-        else:
-            found += recs[:1]
+        else:       # a post none of the readings finds a line in is still a post
+            found += recs[:1] or [{"number": puzzle["number"], "link": row["link"],
+                                   "date": row["date"][:10], "rows": [], "blog": "fifteensquared"}]
     return found
+
+
+GENIUS_AFTER = datetime.timedelta(days=35)
 
 
 def post_posts(puzzle, read=None):
@@ -396,22 +400,53 @@ def post_posts(puzzle, read=None):
     import blog_prefetch
     series = puzzle["id"].rsplit("-", 1)[0]
     when = datetime.date.fromisoformat(puzzle["date"])
+    # blog_prefetch's window, except that a monthly Genius is written up up to five weeks on
+    # (Genius 185 of 5 Nov 2018 is posted 2 Dec, No 274 of 6 Apr 2026 on 3 May).
+    after = GENIUS_AFTER if series == "genius" else blog_prefetch.AFTER
     return [(row, (read(row["id"]) if read else read_cached_post(row["id"]))["content"]["rendered"])
             for row in cache_index().get((series, int(puzzle["number"])), ())
-            if blog_prefetch.in_window(row, when)]
+            if when - blog_prefetch.BEFORE <= datetime.date.fromisoformat(row["date"][:10]) <= when + after]
 
 
-REVISED = re.compile(r"\b(?:update[d]?|correction|corrected|amended)\b|\bcomment\s*#?\d|see\s+\S+['’]s\s+comment", re.I)
+#: Words by which a blogger says the answer on a line is revised or doubted ("(On edit) the
+#: correct answer is...", "SCALLOP(?)", "the best fit I can think of").
+REVISED = re.compile(
+    r"\b(?:update[d]?|correction|corrected|amended|edit(?:ed)?|correct answer|not sure|unsure|"
+    r"best fit|should be|wrong)\b|\(\?\)|\?\?|\bcomment\s*#?\d|see\s+\S+['’]s\s+comment", re.I)
+
+
+def unchecked_dissent(puzzle, fill, cells, sure=90):
+    """The lights whose answer the post gives differently from ours only in cells no
+    other light crosses, where our solver was sure of ours (solutions.looked, `sure`
+    or more): nothing at a crossing can tell which is right, so they are read by hand."""
+    looked = (puzzle.get("solutions") or {}).get("looked") or {}
+    out = []
+    for e in puzzle["entries"]:
+        eid, mine = entry_id(e), (e.get("solution") or "").strip()
+        theirs = fill.get(eid)
+        if not (mine and theirs and mine != theirs and len(mine) == len(theirs)):
+            continue
+        rec = looked.get(eid) or {}
+        if rec.get("answer") != mine or rec.get("sure", 0) < sure:
+            continue
+        x, y = e["position"]["x"], e["position"]["y"]
+        spots = [(x + i, y) if e["direction"] == "across" else (x, y + i) for i in range(len(mine))]
+        if all(len(cells.get(spot, {})) < 2 for spot, m, t in zip(spots, mine, theirs) if m != t):
+            out.append(eid)
+    return out
 
 
 def fitting_fill(puzzle, read=None):
     """(outcome, fill, link): how a puzzle's own answers stand against its cached post.
-    A post is taken only when one reading of it gives every light an answer of the right
-    length that agrees at every crossing; it then answers the puzzle when at least half
-    the lights equal ours (outcome "confirmed" when all do, else "changed", the fill
-    then holding the post's answers), and is "conflicting" when fewer do: a post for
-    another puzzle, or a misread one, whose differences are not taken. "unreadable"
-    is a post no reading of which fits; "no post" the lack of one."""
+    A post is taken only when one reading of it gives more than half the lights an answer
+    of the right length that agrees at every crossing (the lights it leaves out are left
+    ungraded); it then answers the puzzle when at least half the lights it gives equal ours
+    (outcome "confirmed" when all do, else "changed", the fill then holding the post's
+    answers), and is "conflicting" when fewer do: a post for another puzzle, or a misread
+    one, whose differences are not taken. "hand" is a post that differs from an answer our
+    solver was sure of in cells no crossing checks (unchecked_dissent), left for a reader
+    (the fill is returned). "unreadable" is a post no reading of which fits; "no post"
+    the lack of one."""
     import apply_solution
     posts = post_posts(puzzle, read)
     if not posts:
@@ -420,8 +455,8 @@ def fitting_fill(puzzle, read=None):
     seen = None
     for row, body in posts:
         for rows in post_rows(body):
-            fill, problems = blog_fill(puzzle, {"rows": rows, "blog": "fifteensquared"}, True)
-            if problems or len(fill) < size:
+            fill, _problems = blog_fill(puzzle, {"rows": rows, "blog": "fifteensquared"}, True)
+            if len(fill) * 2 <= size:
                 continue
             # A line that also prints our answer as a word of its own ("CLOUD CROWD Not sure
             # about this"), or that says its answer was revised in the comments ("Update: See
@@ -432,21 +467,26 @@ def fitting_fill(puzzle, read=None):
             for e in puzzle["entries"]:
                 mine = (e.get("solution") or "").strip()
                 lines = text.get(entry_key(e["number"], e["direction"]), ())
-                if mine and (any(re.search(rf"\b{mine}\b", t) for t in lines)
-                             or any(REVISED.search(t) for t in lines)):
+                if mine and entry_id(e) in fill and (any(re.search(rf"\b{mine}\b", t) for t in lines)
+                                                     or any(REVISED.search(t) for t in lines)):
                     fill[entry_id(e)] = mine
-            if apply_solution.check_fill(puzzle, fill)[2] or apply_solution.check_off_grid(puzzle, fill):
+            cells, _crossings, bad = apply_solution.check_fill(puzzle, fill)
+            bad = [b for b in bad if not b.endswith("no answer given")]
+            bad += [b for b in apply_solution.check_off_grid(puzzle, fill) if b.split(":")[0] in fill]
+            if bad:
                 continue
-            same = sum(fill[entry_id(e)] == (e.get("solution") or "").strip() for e in puzzle["entries"])
+            given = [e for e in puzzle["entries"] if entry_id(e) in fill]
+            same = sum(fill[entry_id(e)] == (e.get("solution") or "").strip() for e in given)
             # A blogger's typo in a cell no other light crosses cannot show at a crossing: a
             # differing answer must also be a word (or the whole post is not taken).
-            typo = [entry_id(e) for e in puzzle["entries"]
-                    if (e.get("solution") or "").strip() != fill[entry_id(e)]
+            typo = [entry_id(e) for e in given if (e.get("solution") or "").strip() != fill[entry_id(e)]
                     and fill[entry_id(e)] not in lexicon()]
-            if same * 2 < size or typo:
-                seen = seen or ("conflicting", None, row["link"])
+            if same * 2 < len(given) or typo:
+                seen = seen or ("conflicting", fill, row["link"])
                 continue
-            return ("confirmed" if same == size else "changed"), fill, row["link"]
+            if unchecked_dissent(puzzle, fill, cells):
+                return "hand", fill, row["link"]
+            return ("confirmed" if same == len(given) else "changed"), fill, row["link"]
     return seen or ("unreadable", None, posts[0][0]["link"])
 
 

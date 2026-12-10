@@ -517,15 +517,18 @@ class FifteenSquared(Adapter):
     def ft_said(self, ours):
         """{(number, direction): answer} the cached post gives a Financial Times puzzle
         we solved ourselves (its titles are not corroborate.BLOG_SERIES'), only when
-        apply_blog_answers.fitting_fill takes it: one reading of the post fills every
-        light to its length and every crossing, and at least half the lights are ours."""
+        apply_blog_answers.fitting_fill takes it: one reading of the post gives over half
+        the lights an answer of its length that agrees at every crossing, and at least half
+        of those are ours; a post that differs from a sure answer of ours in unchecked cells
+        only is left for a reader."""
         if not provenance.model_answers(ours):
             return {}
         import apply_blog_answers
         outcome, fill, _link = apply_blog_answers.fitting_fill(ours)
         if outcome not in ("confirmed", "changed"):
             return {}
-        return {(e["number"], e["direction"]): fill[groups.entry_id(e)] for e in ours["entries"]}
+        return {(e["number"], e["direction"]): fill[groups.entry_id(e)] for e in ours["entries"]
+                if groups.entry_id(e) in fill}
 
     def puzzle(self, path):
         import copy

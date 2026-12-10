@@ -179,6 +179,14 @@ def main():
             assert outcome == want, (outcome, want)
         assert a.fitting_fill(mine, read=lambda post_id: post("CAT", "COW", " Update: see comment 3"))[0] == "confirmed"
         assert a.fitting_fill({**mine, "number": 78}, read=lambda post_id: body)[0] == "no post"
+        # A post differing from an answer our solver was sure of, in a cell no light crosses,
+        # is left for a reader; where the solver was not sure it stands.
+        sure = {**mine, "solutions": {"looked": {"1-across": {"answer": "COT", "sure": 95, "flag": False}}}}
+        assert a.fitting_fill(sure, read=lambda post_id: post("CAT", "COW"))[0] == "hand"
+        unsure = {**mine, "solutions": {"looked": {"1-across": {"answer": "COT", "sure": 35, "flag": True}}}}
+        assert a.fitting_fill(unsure, read=lambda post_id: post("CAT", "COW"))[0] == "changed"
+        # A post that doubts its own answer ("(?)") does not dissent.
+        assert a.fitting_fill(unsure, read=lambda post_id: post("CAT", "COW", " (?)"))[0] == "confirmed"
     finally:
         a._index.clear()
         a._index.update(held)
