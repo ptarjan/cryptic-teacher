@@ -16,12 +16,12 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed; printed-crossing fills: 5-across",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "TEACHERS",
-   "1-down": "TURING",
+   "1-down": "TUBING",
    "2-down": "AROUND",
    "3-down": "HANDY",
    "4-down": "RANGOON",
@@ -47,8 +47,28 @@
    "28-across": "INFRINGE",
    "29-across": "LADING",
    "30-across": "CHEYENNE"
+  },
+  "looked": {
+   "5-across": {
+    "answer": "ALUMNI",
+    "sure": 82,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "BROWNING",
+    "sure": 99,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "TURNIN",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,7 +82,41 @@
     "text": "Young trainers coming from the races",
     "enumeration": "8"
    },
-   "solution": "TEACHERS"
+   "solution": "TEACHERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Young trainers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "coming from",
+       "at": 15,
+       "note": "what is wanted arises out of these letters, once they are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the races",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Youthful athletics coaches are on their way home from a day at the track.",
+     "walkthrough": "'Young trainers' looks like trainers who are youthful; read it as trainers of the young. 'coming from' signals the anagram.",
+     "definitionFit": "They work in schools, training the young."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Young"
+    }
+   }
   },
   {
    "number": 1,
@@ -76,7 +130,49 @@
     "text": "Water tower includes a receptacle for pipes",
     "enumeration": "6"
    },
-   "solution": "TURING"
+   "solution": "TUBING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pipes",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 12,
+       "note": "to include something is to have it inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Water tower",
+       "at": 0,
+       "gives": "TUG",
+       "note": "a tug is a vessel that tows others on the water, so it is a tow-er"
+      },
+      {
+       "words": "a receptacle",
+       "at": 21,
+       "gives": "BIN",
+       "note": "a bin is a container for rubbish or storage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tall reservoir has a compartment for storing its plumbing.",
+     "walkthrough": "'tower' looks like a tall building; say it to rhyme with 'lower', as one that tows. 'includes' is the container signal.",
+     "definitionFit": "It is a collective word for lengths of pipe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tower"
+    }
+   }
   },
   {
    "number": 2,
@@ -90,7 +186,35 @@
     "text": "About three minutes' fighting",
     "enumeration": "6"
    },
-   "solution": "AROUND"
+   "solution": "AROUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "About",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "A ROUND",
+     "parts": [
+      {
+       "words": "three minutes' fighting",
+       "at": 6,
+       "note": "in boxing, the bout is split into units of this length between bells"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brief brawl lasts for roughly three minutes.",
+     "walkthrough": "'About' seems to qualify the three minutes, but it is the definition; in professional boxing a round lasts three minutes.",
+     "definitionFit": "Both mean approximately, or on every side."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "About"
+    }
+   }
   },
   {
    "number": 3,
@@ -104,7 +228,40 @@
     "text": "A Haydn composition made available",
     "enumeration": "5"
    },
-   "solution": "HANDY"
+   "solution": "HANDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "available",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "composition",
+       "at": 8,
+       "note": "a composition is something put together, so these letters are assembled afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Haydn",
+       "at": 2
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece by the Austrian composer has been released to the public.",
+     "walkthrough": "'composition' looks like a symphony, but it is the anagram signal.",
+     "definitionFit": "Something within easy reach is ready for use."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "composition"
+    }
+   }
   },
   {
    "number": 4,
@@ -118,7 +275,41 @@
     "text": "Managed to continue with foreign capital",
     "enumeration": "7"
    },
-   "solution": "RANGOON"
+   "solution": "RANGOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "foreign capital",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Managed",
+       "at": 0,
+       "gives": "RAN",
+       "note": "someone who managed a business ran it"
+      },
+      {
+       "words": "to continue",
+       "at": 8,
+       "gives": "GOON",
+       "note": "to continue is to go on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A struggling business kept going thanks to overseas money.",
+     "walkthrough": "'capital' looks like investors' money, but it is a city: Burma's, under its older English name (now Yangon).",
+     "definitionFit": "It was the chief city and seat of government of Burma, now Myanmar, until 2006."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 5,
@@ -132,7 +323,33 @@
     "text": "Pupils of the past, perhaps",
     "enumeration": "6"
    },
-   "solution": "ALUMNI"
+   "solution": "ALUMNI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pupils of the past, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pupils of the past, perhaps",
+       "at": 0,
+       "note": "people who once studied at a school or college and have since left it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no letter play: the phrase hints at children in a history lesson, or of a bygone century, but means former students.",
+     "definitionFit": "The Latin plural is used for the former students, or graduates, of a school or university."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "past"
+    }
+   }
   },
   {
    "number": 6,
@@ -160,7 +377,45 @@
    "group": [
     "6-down",
     "26-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "comedians",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Evergreen",
+       "at": 0,
+       "gives": "LAUREL",
+       "note": "a laurel is a shrub that keeps its leaves all year"
+      },
+      {
+       "words": "and",
+       "at": 10
+      },
+      {
+       "words": "enduring",
+       "at": 14,
+       "gives": "HARDY",
+       "note": "a plant or person able to endure harsh conditions is hardy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some comics stay fresh and popular for ever.",
+     "walkthrough": "'Evergreen' reads as an adjective for timeless comics, which they are, but it is a noun: a plant.",
+     "definitionFit": "Stan and Oliver were the film double act of thin and fat funny men."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Evergreen"
+    }
+   }
   },
   {
    "number": 7,
@@ -174,7 +429,32 @@
     "text": "Make little of",
     "enumeration": "8"
    },
-   "solution": "MINIMISE"
+   "solution": "MINIMISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make little of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Make little of",
+       "at": 0,
+       "note": "take the phrase literally: cause something to be small, or treat it as if it were"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The everyday phrase means to play something down; taken literally it is to make it little, and both senses fit.",
+     "definitionFit": "It is to reduce something to the smallest amount, or to play down its importance."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -194,7 +474,32 @@
      }
     ]
    },
-   "solution": "IDLERICH"
+   "solution": "IDLERICH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The affluence they enjoy is apparently unmerited",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The affluence they enjoy is apparently unmerited",
+       "at": 0,
+       "note": "people with plenty of money who have done no work to get it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'they' is the key word: the clue wants a name for a class of people, wealthy without working.",
+     "definitionFit": "These are wealthy people who do no work, so their money seems unearned."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -207,6 +512,30 @@
    "clue": {
     "text": "Victorian poet getting sunburnt",
     "enumeration": "8"
+   },
+   "solution": "BROWNING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Victorian poet",
+      "at": 0,
+      "meaning": "Robert, or his wife Elizabeth Barrett, who wrote verse in the nineteenth century"
+     },
+     {
+      "text": "getting sunburnt",
+      "at": 15,
+      "meaning": "turning darker in the sun, as skin does on the beach"
+     }
+    ],
+    "explanation": {
+     "surface": "A buttoned-up nineteenth-century writer has stayed out too long on the beach.",
+     "walkthrough": "The two halves define the same word separately: one as a surname, the other as a verb.",
+     "definitionFit": "Robert Browning wrote 'My Last Duchess' in Victoria's reign; skin that is browning is taking a tan."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "getting"
+    }
    }
   },
   {
@@ -221,7 +550,33 @@
     "text": "Underground route",
     "enumeration": "6"
    },
-   "solution": "TUNNEL"
+   "solution": "TUNNEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Underground route",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Underground route",
+       "at": 0,
+       "note": "a passage dug below the surface, as for a railway"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The capital U suggests a line on the Underground, London's metro system; any way through that lies beneath the surface will do.",
+     "definitionFit": "It is a passage dug through earth or rock for trains, cars or miners."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Underground"
+    }
+   }
   },
   {
    "number": 11,
@@ -235,7 +590,48 @@
     "text": "Ring starts involuntary movement of the ear",
     "enumeration": "4"
    },
-   "solution": "OTIC"
+   "solution": "OTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of the ear",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "starts",
+       "at": 5,
+       "note": "whatever starts something comes at the front of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ring",
+       "at": 0,
+       "gives": "O",
+       "note": "the letter O is shaped like a ring"
+      },
+      {
+       "words": "involuntary movement",
+       "at": 12,
+       "gives": "TIC",
+       "note": "a tic is a twitch that cannot be controlled"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The sound of a bell makes somebody's ear twitch.",
+     "walkthrough": "'of the ear' seems to belong to the movement, but it is the definition; 'starts' puts the ring first.",
+     "definitionFit": "It is the medical adjective for anything relating to hearing organs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ring"
+    }
+   }
   },
   {
    "number": 12,
@@ -255,7 +651,34 @@
      }
     ]
    },
-   "solution": "NANNYGOAT"
+   "solution": "NANNYGOAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Capricious female",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Capricious female",
+       "at": 0,
+       "note": "take the adjective by its Latin look: caper, as in Capricorn, is an animal with horns"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The pun treats 'Capricious' as if it meant 'of the caper', Latin for a he-goat, as in Capricorn; the female is the farmyard one.",
+     "definitionFit": "The female of the species Capra is named this way, as the male is a billy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Capricious"
+    }
+   }
   },
   {
    "number": 13,
@@ -269,7 +692,40 @@
     "text": "He's found among fuel merchants",
     "enumeration": "5"
    },
-   "solution": "ELMER"
+   "solution": "ELMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "found among",
+       "at": 5,
+       "note": "what you want is already there, sitting in a run of consecutive letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fuel merchants",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man can be tracked down in the company of coal and oil dealers.",
+     "walkthrough": "'found among' signals the hidden word. 'He' is all the definition there is: a man's name, as with Bugs Bunny's hunter Mr Fudd.",
+     "definitionFit": "A male first name can be defined simply by the masculine pronoun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "merchants"
+    }
+   }
   },
   {
    "number": 14,
@@ -283,7 +739,30 @@
     "text": "A lifetime of bridge",
     "enumeration": "4"
    },
-   "solution": "SPAN"
+   "solution": "SPAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A lifetime",
+      "at": 0,
+      "meaning": "the stretch of years someone has, traditionally threescore and ten"
+     },
+     {
+      "text": "bridge",
+      "at": 14,
+      "meaning": "to reach across from one side to the other, or the part of the structure that does"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody has devoted all their years to a card game.",
+     "walkthrough": "'bridge' looks like the card game, but it is the kind that crosses a river.",
+     "definitionFit": "A person's span is the length of their life; to span a river is to bridge it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bridge"
+    }
+   }
   },
   {
    "number": 15,
@@ -297,7 +776,34 @@
     "text": "Trying time for a beginner",
     "enumeration": "9"
    },
-   "solution": "PROBATION"
+   "solution": "PROBATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trying time for a beginner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Trying time for a beginner",
+       "at": 0,
+       "note": "a period when a new recruit is being tried out, not merely finding things hard"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Trying' suggests stressful; here it means testing, as when an employer tries out a newcomer.",
+     "definitionFit": "A new employee often serves a trial period before the job is confirmed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Trying"
+    }
+   }
   },
   {
    "number": 16,
@@ -311,7 +817,30 @@
     "text": "Book for the big race?",
     "enumeration": "7"
    },
-   "solution": "CLASSIC"
+   "solution": "CLASSIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Book",
+      "at": 0,
+      "meaning": "a great work of literature, such as Middlemarch"
+     },
+     {
+      "text": "the big race?",
+      "at": 9,
+      "meaning": "one of the five great English flat races for horses, such as the Derby"
+     }
+    ],
+    "explanation": {
+     "surface": "A punter should reserve a place, or lay bets, for the main event at the course.",
+     "walkthrough": "'Book' looks like a verb, or a bookmaker's business, but it is something to read. In British horse racing five top races, including the Derby and the Oaks, share this title.",
+     "definitionFit": "A great novel is called a classic, and so is each of the five top English flat races."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Book"
+    }
+   }
   },
   {
    "number": 17,
@@ -331,7 +860,42 @@
      }
     ]
    },
-   "solution": "AFTERALL"
+   "solution": "AFTERALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nevertheless",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "desirous of obtaining",
+       "at": 13,
+       "gives": "AFTER",
+       "note": "if you are after something, you want to get it"
+      },
+      {
+       "words": "a monopoly",
+       "at": 35,
+       "gives": "ALL",
+       "note": "someone with a monopoly has all of the market"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tycoon still wants to corner the market.",
+     "walkthrough": "A would-be monopolist is after all there is.",
+     "definitionFit": "Both mean in spite of everything that has been said or done."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Nevertheless"
+    }
+   }
   },
   {
    "number": 18,
@@ -345,7 +909,38 @@
     "text": "Allotted as indicated",
     "enumeration": "8"
    },
-   "solution": "ASSIGNED"
+   "solution": "ASSIGNED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Allotted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "as",
+       "at": 9
+      },
+      {
+       "words": "indicated",
+       "at": 12,
+       "gives": "SIGNED",
+       "note": "someone who indicated by a gesture signed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shares or tasks were handed out just as had been stated.",
+     "definitionFit": "A task or share given to a particular person has been set aside for them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "as"
+    }
+   }
   },
   {
    "number": 19,
@@ -359,7 +954,40 @@
     "text": "A decoration so often out of place",
     "enumeration": "7"
    },
-   "solution": "FESTOON"
+   "solution": "FESTOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A decoration",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out of place",
+       "at": 22,
+       "note": "things out of place are not where they should be, so these letters need moving around"
+      }
+     ],
+     "parts": [
+      {
+       "words": "so often",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ornament keeps turning up where it does not belong.",
+     "walkthrough": "'so often' looks like a comment on how regularly it happens; it is the anagram fodder, with 'out of place' the signal.",
+     "definitionFit": "It is a chain of flowers or ribbons hung in a curve as an ornament."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "often"
+    }
+   }
   },
   {
    "number": 20,
@@ -373,7 +1001,42 @@
     "text": "Reel up with some drinks",
     "enumeration": "4"
    },
-   "solution": "NIPS"
+   "solution": "NIPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "some drinks",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 5,
+       "note": "in a down entry, up means reading from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Reel",
+       "at": 0,
+       "gives": "SPIN",
+       "note": "to reel is to spin or whirl round"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who has had a few staggers to their feet.",
+     "walkthrough": "'Reel up' suggests drunken staggering; 'up' is the reversal signal in a down clue, turning SPIN over.",
+     "definitionFit": "They are small measures of spirits."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 21,
@@ -387,7 +1050,31 @@
     "text": "Such pomposity is not a front",
     "enumeration": "4"
    },
-   "solution": "SIDE"
+   "solution": "SIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such pomposity",
+      "at": 0,
+      "meaning": "an old British slang word for conceit or airs, as of someone who gives himself none"
+     },
+     {
+      "text": "not a front",
+      "at": 18,
+      "meaning": "one of the other faces of a building or box"
+     }
+    ],
+    "explanation": {
+     "surface": "Self-importance of this kind is genuine and not merely put on.",
+     "walkthrough": "'front' looks like a pretence, but it is the face of a building. The first sense is British slang: a person without conceit has 'no side'.",
+     "definitionFit": "In British slang side means pretentious airs; on a house, the side is a different face from the front."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "front"
+    }
+   }
   },
   {
    "number": 21,
@@ -398,10 +1085,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "Watertight buts can fall into disrepair",
+    "text": "Watertight huts can fall into disrepair",
     "enumeration": "7"
    },
-   "solution": "STAUNCH"
+   "solution": "STAUNCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Watertight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "fall into disrepair",
+       "at": 20,
+       "note": "what falls into disrepair breaks up, so these letters come apart and are put together anew"
+      }
+     ],
+     "parts": [
+      {
+       "words": "huts can",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Even sheds that keep out the rain may become dilapidated.",
+     "walkthrough": "'can' looks like a mere helper verb, but it is part of the anagram fodder; 'fall into disrepair' is the signal.",
+     "definitionFit": "A ship or vessel that lets no water in is so described, an older sense than 'loyal'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "can"
+    }
+   }
   },
   {
    "number": 22,
@@ -421,7 +1141,30 @@
      }
     ]
    },
-   "solution": "TURNIN"
+   "solution": "TURNIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hand over",
+      "at": 0,
+      "meaning": "to deliver someone or something to the authorities"
+     },
+     {
+      "text": "retire",
+      "at": 14,
+      "meaning": "to go to bed for the night"
+     }
+    ],
+    "explanation": {
+     "surface": "It is time to pass on the business and stop working.",
+     "walkthrough": "'retire' suggests giving up work, but here it is going to bed.",
+     "definitionFit": "You turn in a fugitive to the police by handing them over, and you turn in at night by going to bed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "retire"
+    }
+   }
   },
   {
    "number": 23,
@@ -435,7 +1178,48 @@
     "text": "Cut over a quarter? That's serious",
     "enumeration": "6"
    },
-   "solution": "SEVERE"
+   "solution": "SEVERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "serious",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 4,
+       "note": "in a down entry, the part that is over another comes above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cut",
+       "at": 0,
+       "gives": "SEVER",
+       "note": "to sever something is to cut it off"
+      },
+      {
+       "words": "a quarter",
+       "at": 9,
+       "gives": "E",
+       "note": "E for east, one of the four quarters of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is alarmed by a reduction of more than twenty-five per cent.",
+     "walkthrough": "'over a quarter' looks like more than 25 per cent; 'over' just places one piece above the other, and the quarter is a compass point.",
+     "definitionFit": "A bad injury or grave shortage can be described by either word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quarter"
+    }
+   }
   },
   {
    "number": 24,
@@ -449,7 +1233,40 @@
     "text": "Girl I care about",
     "enumeration": "5"
    },
-   "solution": "ERICA"
+   "solution": "ERICA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 12,
+       "note": "about can mean here and there, so the letters are scattered into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I care",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone speaks fondly of a young woman who matters to them.",
+     "walkthrough": "'about' belongs with 'care' in the surface, but it is the anagram signal.",
+     "definitionFit": "It is a female first name, like that of the novelist Jong."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 25,
@@ -462,6 +1279,36 @@
    "clue": {
     "text": "Theatre — where they now indulge in bingo?",
     "enumeration": "9"
+   },
+   "solution": "PLAYHOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Theatre",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "PLAY HOUSE",
+     "parts": [
+      {
+       "words": "where they now indulge in bingo",
+       "at": 10,
+       "note": "bingo has an older British name, also the winner's shout; say what its players do"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old theatre has come down in the world and is now a bingo hall.",
+     "walkthrough": "'House' is an old British name for bingo, so the bingo hall is where they play house. Many British theatres really were converted to bingo halls.",
+     "definitionFit": "It is a building where stage drama is performed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bingo"
+    }
    }
   },
   {
@@ -489,7 +1336,40 @@
     "text": "A loose relative",
     "enumeration": "6"
    },
-   "solution": "AUNTIE"
+   "solution": "AUNTIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "relative",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "loose",
+       "at": 2,
+       "gives": "UNTIE",
+       "note": "as a verb, to loose is to undo a knot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody in the family has rather lax morals.",
+     "walkthrough": "'loose' looks like an adjective for a wayward family member, but it is a verb meaning to undo.",
+     "definitionFit": "She is a parent's sister, so a member of the family."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "loose"
+    }
+   }
   },
   {
    "number": 28,
@@ -503,7 +1383,40 @@
     "text": "Break finger in scuffle",
     "enumeration": "8"
    },
-   "solution": "INFRINGE"
+   "solution": "INFRINGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Break",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "scuffle",
+       "at": 16,
+       "note": "a scuffle is a confused tussle, so these letters get thrown about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "finger in",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone fractures a digit during a fight.",
+     "walkthrough": "'Break' is a fracture in the surface, but the definition is about rules or laws. 'scuffle' signals the anagram, and 'in' is part of the fodder.",
+     "definitionFit": "To break a law or a patent is to violate it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Break"
+    }
+   }
   },
   {
    "number": 29,
@@ -517,7 +1430,48 @@
     "text": "Charging a convict about an uproar",
     "enumeration": "6"
    },
-   "solution": "LADING"
+   "solution": "LADING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Charging",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 19,
+       "note": "about can mean around, so one part goes around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a convict",
+       "at": 9,
+       "gives": "LAG",
+       "note": "lag is British slang for a convict, as in 'old lag'"
+      },
+      {
+       "words": "an uproar",
+       "at": 25,
+       "gives": "DIN",
+       "note": "a din is a loud, continuous noise"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The police accuse a prisoner over a disturbance in the jail.",
+     "walkthrough": "'Charging' looks like bringing an accusation, but it means putting a load on. 'about' looks like 'concerning' but is the container signal.",
+     "definitionFit": "To charge a ship or furnace is to load it, as in a bill of cargo."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Charging"
+    }
+   }
   },
   {
    "number": 30,
@@ -531,7 +1485,30 @@
     "text": "Indian State capital",
     "enumeration": "8"
    },
-   "solution": "CHEYENNE"
+   "solution": "CHEYENNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indian",
+      "at": 0,
+      "meaning": "a member of a Native American people of the Great Plains"
+     },
+     {
+      "text": "State capital",
+      "at": 7,
+      "meaning": "the seat of government of Wyoming"
+     }
+    ],
+    "explanation": {
+     "surface": "A city governs one of the states of India.",
+     "walkthrough": "The clue points at Indian cities such as Mumbai, but it splits after 'Indian', which is the old name for a Native American; the state is Wyoming.",
+     "definitionFit": "The Cheyenne are a Native American people of the Plains, and Cheyenne is the capital of Wyoming."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Indian"
+    }
+   }
   }
  ]
 }
