@@ -3746,6 +3746,9 @@ check("low_yield_cap: a low-yield reason runs at a third of the cap, at least 1;
 check("low_yield_cap: with the VLM backlogged a low-yield reason starts none; other reasons keep their cap",
       (0, 6, 2), (eq.low_yield_cap("never read (Gale fetch)", 6, True), eq.low_yield_cap("never read", 6, True),
                   eq.low_yield_cap("never read (Gale fetch)", 6, False)))
+_yc = [[0, "new", "never read", 90, 36000], [0, "fix", "asked", 0, 36000]]
+check("yield_cap: a reason's cap is its yield over the never-read one's, at least 1; unmeasured and cap 0 unchanged",
+      (1, 8, 8, 0), tuple(eq.yield_cap(_yc, r, c, 60) for r, c in (("asked", 8), ("never read", 8), ("other", 8), ("asked", 0))))
 _rc = [eq.reason_cap_for(20), eq.reason_cap_for(3)]
 os.environ["CT_REASON_CAP"] = "0"
 _rc.append(eq.reason_cap_for(20))

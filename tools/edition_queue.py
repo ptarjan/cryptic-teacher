@@ -2812,6 +2812,23 @@ def fill_may_pass_cap(rows, reason, now, unmeasured=True):
     return wrote / max(hrs, 1e-6) >= class_rate(rows, "new", now)
 
 
+def yield_cap(rows, reason, cap, now):
+    """`cap` (the most units of one reason at once; 0 = off) scaled down to `reason`'s new puzzles per unit-hour
+    over the "new" class's, at least 1, both with class_rate's prior. 12-10: "annotation asked" rereads (~500 s
+    each) held 2.4 of 12.7 unit-hours for no new puzzle while never-read pages gave 11 a unit-hour. A reason with
+    no measured row keeps `cap`; a solution read is not capped at all (solution_unit)."""
+    if not cap:
+        return cap
+    wrote, hrs, seen = CLASS_PRIOR_RATE, 1.0, False
+    for when, _c, r, w, secs in rows:
+        if r == reason and now - when <= CLASS_HOURS * 3600:
+            wrote, hrs, seen = wrote + w, hrs + secs / 3600.0, True
+    new = class_rate(rows, "new", now)
+    if not seen or new <= 0:
+        return cap
+    return max(1, int(round(cap * min(1.0, wrote / hrs / new))))
+
+
 def fix_quota(fix_rate, new_rate, ceiling):
     """Slots fix rereads may hold at once while never-read reads wait: the ceiling in proportion to the two
     classes' writes per unit-hour, at least 1 and (with 2+ slots) at most ceiling - 1 so each class keeps one."""
@@ -2981,6 +2998,12 @@ class ClassYield:
         with self.lock:
             self.load()
             return fill_may_pass_cap(self.rows, reason, self.clock(), unmeasured)
+
+    def cap_of(self, reason, cap):
+        """The per-reason `cap` as `reason`'s measured yield earns it (yield_cap)."""
+        with self.lock:
+            self.load()
+            return yield_cap(self.rows, reason, cap, self.clock())
 
     def first_reads_done(self, unit):
         with self.lock:
@@ -6017,6 +6040,7 @@ class _SlotBalancer:
         # 10-29: one fix-reread reason (~100 untitled 1939 pages) took every unit slot with ~18 min of OCR each
         # and the VLM got no asks. While other reads wait, units of one reason run at most reason_cap at once.
         self.reason_cap = reason_cap_for(mem_gate.unit_ceiling())
+        self.yield_caps = {}
         self.fill_pass = {}  # (reason, is a gpu_fill pick) -> whether its reads pass the reason cap
         self.reason_live = {}
         if self.reason_cap:
@@ -6143,7 +6167,7 @@ class _SlotBalancer:
             reason_hit = tuple(sorted(set(self.reason_capped))) or None
             if reason_hit and reason_hit != self.reason_cap_logged[0]:
                 for running, reason in reason_hit:
-                    log(f"reason cap: {running} running of '{reason[:60]}' (cap {low_yield_cap(reason, self.reason_cap, self.vlm_busy())}); other work starts")
+                    log(f"reason cap: {running} running of '{reason[:60]}' (cap {self.cap_for(reason)}); other work starts")
             self.reason_cap_logged[0] = reason_hit
             self.log_idle_slots()
 
@@ -6472,7 +6496,7 @@ class _RankPicker:
                 and not self.feeder_scan(v) and not (self.listener_wide and slot_of(v) == "listener")):
             return True
         if (self.reason_cap and v.get("reason") and not self.fill_bypass(v)
-                and self.reason_live.get(v["reason"], 0) >= low_yield_cap(v["reason"], self.reason_cap, self.vlm_busy())):
+                and self.reason_live.get(v["reason"], 0) >= self.cap_for(v["reason"])):
             return True
         return False
 
@@ -6526,6 +6550,13 @@ class _RankPicker:
                      and self.gates_again(self.idle_walk[0][-1]) == self.idle_walk[0][-1])
         if self.skip_walk:
             self.held_back, self.desk_held, self.cpu_held, self.idle_held, self.vlm_deferred = self.idle_walk[1]
+
+    def cap_for(self, reason):
+        """The most units of `reason` at once while other work waits: low_yield_cap of what its yield earns."""
+        caps = self.yield_caps  # worked out once a pass
+        if reason not in caps:
+            caps[reason] = CLASS_YIELD.cap_of(reason, self.reason_cap)
+        return low_yield_cap(reason, caps[reason], self.vlm_busy())
 
     def walk(self):
         # The walk ends past the last unit of any pool with a free slot: no later unit can start.
@@ -6583,7 +6614,7 @@ class _RankPicker:
                 self.gate_hits["cpu-only cap"] = self.gate_hits.get("cpu-only cap", 0) + 1
                 continue
             if (self.reason_cap and u["kind"] != "fetch" and u.get("reason") and not solution_unit(u) and not self.fill_bypass(u)
-                    and self.reason_live.get(u["reason"], 0) >= low_yield_cap(u["reason"], self.reason_cap, self.vlm_busy()) and self.others_wait(u["reason"])):
+                    and self.reason_live.get(u["reason"], 0) >= self.cap_for(u["reason"]) and self.others_wait(u["reason"])):
                 self.reason_capped.append((self.reason_live.get(u["reason"], 0), u["reason"]))
                 self.gate_hits["reason cap"] = self.gate_hits.get("reason cap", 0) + 1
                 continue  # waits (not dropped): other work starts first
