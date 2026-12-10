@@ -888,7 +888,7 @@ def drain_gap(now=None):
             m = re.match(r"(\d\d):(\d\d):(\d\d) vlm ask ", line)
             if m:
                 at.append(int(m[1]) * 3600 + int(m[2]) * 60 + int(m[3]))
-        gaps = sorted(g for g in ((b - a) % 86400 for a, b in zip(at, at[1:])) if g <= GAP_MAX)
+        gaps = sorted(g for g in ((b - a) % 86400 for a, b in zip(at, at[1:])) if g < GAP_MAX)
         if len(gaps) >= 4:
             _GAP[1] = max(1.0, float(gaps[len(gaps) // 2]))
     except OSError:
