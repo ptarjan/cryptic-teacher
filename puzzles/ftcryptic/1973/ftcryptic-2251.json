@@ -15,8 +15,76 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "28 entries, 62 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "PRESCRIBE",
+    "sure": 97,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "EQUAL",
+    "sure": 96,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "CUTTINGUPROUGH",
+    "sure": 98,
+    "flag": false
+   },
+   "6-across": {
+    "answer": "DUFF",
+    "sure": 98,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "FORGE",
+    "sure": 98,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "UPPER",
+    "sure": 97,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "FILLINGANOFFICE",
+    "sure": 95,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "OVERDRAWN",
+    "sure": 97,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "ROBIN",
+    "sure": 98,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "STEEP",
+    "sure": 96,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "RADIOBROADCASTS",
+    "sure": 90,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "SPIRO",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +97,27 @@
    "clue": {
     "text": "Lay down rules as doctors often do",
     "enumeration": "9"
+   },
+   "solution": "PRESCRIBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lay down rules",
+      "at": 0,
+      "meaning": "to dictate with authority what must be done"
+     },
+     {
+      "text": "as doctors often do",
+      "at": 15,
+      "meaning": "what a GP does when ordering a medicine for a patient"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "To dictate what must be done is one sense; ordering medicine for a patient is the medical one."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -42,6 +131,60 @@
    "clue": {
     "text": "Cap raised, I put down fists, they won't fight",
     "enumeration": "9"
+   },
+   "solution": "PACIFISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "they won't fight",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "put down",
+       "at": 14,
+       "note": "put down sets the next part lower, which in a down entry means after"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "raised",
+         "at": 4,
+         "note": "raised means lifted, so in a down clue the letters are read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Cap",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "I",
+       "at": 12
+      },
+      {
+       "words": "fists",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man doffs his cap and lowers his fists, and the brawl is off.",
+     "walkthrough": "Both 'raised' and 'put down' work because this is a down entry: 'raised' turns CAP to PAC, and 'put down' sets FISTS lower in the column.",
+     "definitionFit": "People opposed to all war and violence refuse to take up arms."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cap"
+    }
    }
   },
   {
@@ -55,6 +198,27 @@
    "clue": {
     "text": "Just evenly balanced and identical",
     "enumeration": "5"
+   },
+   "solution": "EQUAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just evenly balanced",
+      "at": 0,
+      "meaning": "having the same weight or force on each side, as fair scales do"
+     },
+     {
+      "text": "identical",
+      "at": 25,
+      "meaning": "exactly the same in amount or value"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Two sides in perfect balance are level with each other, and things of the same value are alike."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -78,6 +242,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CUTTINGUPROUGH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poor golfer off the fairway",
+      "at": 0,
+      "meaning": "a bad player whose ball is in the long grass will hack divots out of it"
+     },
+     {
+      "text": "showing signs of temper",
+      "at": 28,
+      "meaning": "becoming angry and difficult, in an informal British phrase"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The long grass beside a golf fairway has its own name, and the poor golfer is busy hacking lumps out of it. The same words are a British idiom for turning nasty.",
+     "definitionFit": "To cut up rough is British for turning angry; a bad golfer hacks at the long grass called the rough."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Poor"
+    }
    }
   },
   {
@@ -91,6 +279,48 @@
    "clue": {
     "text": "Whole number for example to bury in Bury",
     "enumeration": "7"
+   },
+   "solution": "INTEGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whole number",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to bury in",
+       "at": 25,
+       "note": "to bury one thing in another is to put it inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bury",
+       "at": 36,
+       "gives": "INTER",
+       "note": "to bury a body is to inter it"
+      },
+      {
+       "words": "for example",
+       "at": 13,
+       "gives": "EG",
+       "note": "e.g. is short for the Latin for 'for example'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The full count of people, say, to be laid to rest in a Lancashire town.",
+     "walkthrough": "Bury, with its capital, looks like the town near Manchester in England; it is just the verb, used a second time.",
+     "definitionFit": "In mathematics it is a number with no fraction, such as 7."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bury"
+    }
    }
   },
   {
@@ -102,8 +332,40 @@
    },
    "length": 7,
    "clue": {
-    "text": "Terminations in lending 11. schemes",
+    "text": "Terminations in lending schemes",
     "enumeration": "7"
+   },
+   "solution": "ENDINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Terminations",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in says the letters are to be found within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lending schemes",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Loan programmes are being brought to a close.",
+     "definitionFit": "Both are plural nouns for the points at which things finish."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -117,6 +379,28 @@
    "clue": {
     "text": "Useless type of pudding",
     "enumeration": "4"
+   },
+   "solution": "DUFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Useless",
+      "at": 0,
+      "meaning": "British slang for no good or not working"
+     },
+     {
+      "text": "type of pudding",
+      "at": 8,
+      "meaning": "a boiled suet dish with currants, often called 'plum'"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The slang sense is British, and so is the pudding: a heavy boiled one of flour, suet and dried fruit.",
+     "definitionFit": "British slang calls a broken or worthless thing this, and plum duff is a boiled fruit dessert."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -130,6 +414,56 @@
    "clue": {
     "text": "Inflexible and unable to accept atrocious lip",
     "enumeration": "9"
+   },
+   "solution": "UNPLIABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inflexible",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to accept",
+       "at": 22,
+       "note": "to accept something is to take it in, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "unable",
+       "at": 15
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "atrocious",
+         "at": 32,
+         "note": "atrocious means very bad, so the letters are in bad order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lip",
+         "at": 42
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strict person cannot put up with dreadful cheek.",
+     "walkthrough": "'To accept' puts PLI (the anagram of LIP, from 'atrocious') inside UNABLE.",
+     "definitionFit": "Something that cannot be bent or persuaded is stiff."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "accept"
+    }
    }
   },
   {
@@ -143,6 +477,29 @@
    "clue": {
     "text": "Produce counterfeit papers at Smith's place",
     "enumeration": "5"
+   },
+   "solution": "FORGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Produce counterfeit papers",
+      "at": 0,
+      "meaning": "to fake documents or banknotes"
+     },
+     {
+      "text": "Smith's place",
+      "at": 30,
+      "meaning": "the workshop where a blacksmith heats and hammers iron"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The capital makes Smith a surname, but any blacksmith will do.",
+     "definitionFit": "To fake documents, and the workshop where a blacksmith hammers iron."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Smith's"
+    }
    }
   },
   {
@@ -170,6 +527,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "OUTFORTHECOUNT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not up at ten",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "intending to get",
+       "at": 18,
+       "gives": "OUTFOR",
+       "note": "someone out for a thing is set on getting it"
+      },
+      {
+       "words": "His Lordship",
+       "at": 35,
+       "gives": "THECOUNT",
+       "note": "a nobleman of a certain rank is the count"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone still in bed mid-morning has plans to fetch, or finish off, a nobleman.",
+     "walkthrough": "'Ten' looks like ten in the morning, but it is where a boxing referee stops.",
+     "definitionFit": "A boxer still on the canvas when the referee reaches ten has been knocked out."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ten"
+    }
    }
   },
   {
@@ -183,6 +576,64 @@
    "clue": {
     "text": "Like a pie may be with top taken in before start of dinner",
     "enumeration": "9"
+   },
+   "solution": "CRUSTATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like a pie may be",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 36,
+       "note": "before says that what comes earlier stands in front of what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "top",
+       "at": 23,
+       "gives": "CRUST",
+       "note": "the top of a pie is its crust"
+      },
+      {
+       "words": "taken in",
+       "at": 27,
+       "gives": "ATE",
+       "note": "food taken in was eaten: someone ate it"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start of",
+         "at": 43,
+         "note": "the start of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dinner",
+         "at": 52
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sneaks the lid off a pie before the meal has begun.",
+     "walkthrough": "The pie is both the definition and the clue to its own 'top'. The answer is a rare word.",
+     "definitionFit": "A rare adjective for something covered with a hard baked shell, as pastry covers a filling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "top"
+    }
    }
   },
   {
@@ -196,6 +647,34 @@
    "clue": {
     "text": "In this case letters are capital",
     "enumeration": "5"
+   },
+   "solution": "UPPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In this case letters are capital",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In this case letters are capital",
+       "at": 0,
+       "note": "'case' is the printer's word for the two forms of a letter, large and small"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'In this case' sounds like 'on this occasion', and 'capital' like praise; both are the printer's terms.",
+     "definitionFit": "Printers call big letters this case, because the type for them was kept in the higher tray."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "case"
+    }
    }
   },
   {
@@ -219,6 +698,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FILLINGANOFFICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Holding a post",
+      "at": 0,
+      "meaning": "occupying an official position"
+     },
+     {
+      "text": "leaving little room in which to work",
+      "at": 19,
+      "meaning": "taking up nearly all the space in the workplace"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half takes the phrase literally: someone or something so big that the workroom is packed.",
+     "definitionFit": "An official occupies a position; taken literally, something bulky takes up the whole workroom."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "post"
+    }
    }
   },
   {
@@ -232,6 +735,42 @@
    "clue": {
     "text": "Explain to young ladies the misses on stage",
     "enumeration": "9"
+   },
+   "solution": "SHOWGIRLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the misses on stage",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Explain",
+       "at": 0,
+       "gives": "SHOW",
+       "note": "to explain to someone how a thing works is to show them"
+      },
+      {
+       "words": "young ladies",
+       "at": 11,
+       "gives": "GIRLS",
+       "note": "young ladies are girls"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drama teacher goes over the mistakes made in the performance with some young women.",
+     "walkthrough": "'Misses' reads as errors, but they are unmarried women.",
+     "definitionFit": "Misses are young women, and these ones sing and dance in a revue."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "misses"
+    }
    }
   },
   {
@@ -245,6 +784,30 @@
    "clue": {
     "text": "Exaggerated pictorially in red?",
     "enumeration": "9"
+   },
+   "solution": "OVERDRAWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exaggerated pictorially",
+      "at": 0,
+      "meaning": "sketched or portrayed with too much emphasis"
+     },
+     {
+      "text": "in red",
+      "at": 24,
+      "meaning": "owing the bank money, since debts were written in that ink"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'In red' looks like the colour of the picture, but it points to a bank account in debt.",
+     "definitionFit": "A picture may be sketched with too much emphasis; an account in the red owes the bank."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "red"
+    }
    }
   },
   {
@@ -258,6 +821,29 @@
    "clue": {
     "text": "Bird to follow round for a petition",
     "enumeration": "5"
+   },
+   "solution": "ROBIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0,
+      "meaning": "a small garden songbird with a red breast"
+     },
+     {
+      "text": "to follow round for a petition",
+      "at": 5,
+      "meaning": "the word that comes after 'round' in the name of a petition signed in a circle"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Follow round' is not walking after someone: put the answer after the word 'round' and you have a petition.",
+     "definitionFit": "The redbreast is one; a round robin is a petition whose signatures run in a circle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -277,6 +863,46 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NETASSETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "their worth when charges are paid",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 23,
+       "note": "in says that one part is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nets",
+       "at": 26
+      },
+      {
+       "words": "Something worth having",
+       "at": 0,
+       "gives": "ASSET",
+       "note": "a thing worth having is an asset"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fishing gear is worth owning, and is valued after the costs.",
+     "walkthrough": "The nets look like fishing tackle; they also hint at the accountant's sense.",
+     "definitionFit": "In accounting, it is what a firm owns once all its debts are taken off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nets"
+    }
    }
   },
   {
@@ -290,6 +916,30 @@
    "clue": {
     "text": "Having a great inclination to soak",
     "enumeration": "5"
+   },
+   "solution": "STEEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having a great inclination",
+      "at": 0,
+      "meaning": "sloping sharply, as a hillside may"
+     },
+     {
+      "text": "soak",
+      "at": 30,
+      "meaning": "to leave in liquid for a long time"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Inclination' suggests a fondness for drink, but it is a slope.",
+     "definitionFit": "A hillside with a sharp slope is this; so is the verb for leaving tea leaves in water."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "inclination"
+    }
    }
   },
   {
@@ -303,6 +953,64 @@
    "clue": {
     "text": "Snare people before start of the area where water is collected",
     "enumeration": "9"
+   },
+   "solution": "CATCHMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "area where water is collected",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 13,
+       "note": "before says that what comes earlier stands in front of what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Snare",
+       "at": 0,
+       "gives": "CATCH",
+       "note": "to snare something is to catch it"
+      },
+      {
+       "words": "people",
+       "at": 6,
+       "gives": "MEN",
+       "note": "people in general are men, in older usage"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start of",
+         "at": 20,
+         "note": "the start of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trap is set for people on the edge of a reservoir.",
+     "walkthrough": "'The' looks like part of the definition, but it supplies the last letter.",
+     "definitionFit": "It is the land from which rainfall drains into a river or reservoir."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "start"
+    }
    }
   },
   {
@@ -316,6 +1024,11 @@
    "clue": {
     "text": "Old king admits motoring ton.5. organisation in boat",
     "enumeration": "7"
+   },
+   "solution": "CORACLE",
+   "annotationWithheld": {
+    "why": "Held as: Old king admits motoring ton.5. organisation in boat. The stray ton.5. is run in from another column, inside the phrase motoring organisation (RAC in COLE), and there is no scan crop.",
+    "clue": "Old king admits motoring ton.5. organisation in boat"
    }
   },
   {
@@ -329,6 +1042,42 @@
    "clue": {
     "text": "Rain splitting tee for novice",
     "enumeration": "7"
+   },
+   "solution": "TRAINEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "novice",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "splitting",
+       "at": 5,
+       "note": "to split something is to come between its parts"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tee",
+       "at": 15
+      },
+      {
+       "words": "Rain",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bad weather breaks up a golf tee for a beginner.",
+     "definitionFit": "Both are people still learning a job."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -348,6 +1097,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "RADIOBROADCASTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They go out daily by air",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They go out daily by air",
+       "at": 0,
+       "note": "'go out' and 'air' are both words used of transmitting a programme"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like flights or airmail, but a programme 'goes out' when it is transmitted, over the air.",
+     "definitionFit": "Programmes are transmitted over the airwaves every day, and are said to go out."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "air"
+    }
    }
   },
   {
@@ -361,6 +1138,40 @@
    "clue": {
     "text": "Up and about and need rinse badly",
     "enumeration": "5"
+   },
+   "solution": "RISEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Up and about",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "badly",
+       "at": 28,
+       "note": "badly means in a poor state, so the letters are out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rinse",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone just out of bed is desperate for a wash.",
+     "walkthrough": "'Need badly' reads as one idea, but 'badly' alone is the anagram signal.",
+     "definitionFit": "Someone who has got out of bed is up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "badly"
+    }
    }
   },
   {
@@ -374,6 +1185,33 @@
    "clue": {
     "text": "Agnew's first",
     "enumeration": "5"
+   },
+   "solution": "SPIRO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Agnew's first",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Agnew's first",
+       "at": 0,
+       "note": "'first' is short for first name, and Agnew was the US Vice-President under Nixon"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'First' is the first name of Agnew, Richard Nixon's Vice-President until October 1973, not an initial letter.",
+     "definitionFit": "It was the given name of Nixon's Vice-President, who resigned in 1973."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "first"
+    }
    }
   },
   {
@@ -387,6 +1225,46 @@
    "clue": {
     "text": "Sang about novice in Jargon",
     "enumeration": "5"
+   },
+   "solution": "SLANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jargon",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 5,
+       "note": "about can mean around, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sang",
+       "at": 0
+      },
+      {
+       "words": "novice",
+       "at": 11,
+       "gives": "L",
+       "note": "L is the plate shown on a British learner driver's car"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sang of a beginner in technical language.",
+     "walkthrough": "'About' reads as the subject of the song, but it means around. British learner drivers display an L.",
+     "definitionFit": "Both are the special vocabulary used within a particular group."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -400,6 +1278,57 @@
    "clue": {
     "text": "Copper bin in cone may be seen in the harem",
     "enumeration": "9"
+   },
+   "solution": "CONCUBINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "may be seen in the harem",
+      "at": 19,
+      "note": "the phrase describes someone by where she is found, so it stands for the woman herself"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "pick": 1,
+       "note": "in says that one part is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cone",
+       "at": 14
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Copper",
+         "at": 0,
+         "gives": "CU",
+         "note": "Cu is the chemical symbol for copper"
+        },
+        {
+         "words": "bin",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A metal container of odd shape turns up in the sultan's women's quarters.",
+     "walkthrough": "The definition has no noun: it describes a person by where she might be found.",
+     "definitionFit": "A sultan's secondary wife or mistress lived in the women's quarters of his palace."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Copper"
+    }
    }
   },
   {
@@ -413,6 +1342,44 @@
    "clue": {
     "text": "Number no German hears",
     "enumeration": "4"
+   },
+   "solution": "NINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Number",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "NINE",
+     "indicators": [
+      {
+       "text": "hears",
+       "at": 17,
+       "note": "hears means a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "no German",
+       "at": 7,
+       "gives": "NEIN",
+       "note": "the German for 'no' is nein"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A figure that not one German ever gets to hear.",
+     "walkthrough": "'No German' reads as 'not any German', but it is the German word for 'no', caught by the ear.",
+     "definitionFit": "It is an example of a figure, one short of ten."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "no"
+    }
    }
   },
   {
@@ -426,6 +1393,40 @@
    "clue": {
     "text": "Endeavours to arrange six on tree",
     "enumeration": "9"
+   },
+   "solution": "EXERTIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Endeavours",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to arrange",
+       "at": 11,
+       "note": "to arrange things is to put them in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "six on tree",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tries to set out half a dozen things on a tree.",
+     "walkthrough": "'Endeavours' reads as a verb, 'tries', but it is a plural noun.",
+     "definitionFit": "Both are plural nouns for strenuous efforts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Endeavours"
+    }
    }
   }
  ]
