@@ -574,7 +574,9 @@ def check_hidden(puzzle, fill, defs, cells, rejects=None, skip=()):
     """Answers that a word hidden in the clue would displace, as problems: the clue, outside the definition,
     hides across a word break a lexicon word of the answer's length that fits every crossing, so the two differ
     only in unchecked cells (SUIT for "Pursuit from which untold arguments spring", which is HUNT). Over a
-    sample of 658 puzzles it fires on 5 of 18,424 correct answers; `rejects`, entry id -> the hidden word
+    sample of 658 puzzles it fires on 5 of 18,424 correct answers. A definition that is the whole clue is
+    searched too, as an &lit hides its answer there (SIMP for "One responsible for some foolish moments?", which is
+    SHMO): 6 firings on 87,680 correct answers of 3,000 puzzles. `rejects`, entry id -> the hidden word
     (the fill's "notHidden"), lets such an answer stand. `skip`: entry ids whose answer is already known."""
     problems, lexicon = [], None
     for entry in puzzle["entries"]:
@@ -587,7 +589,8 @@ def check_hidden(puzzle, fill, defs, cells, rejects=None, skip=()):
         x, y = entry["position"]["x"], entry["position"]["y"]
         across = entry["direction"] == "across"
         checked = [len(cells.get((x + i, y) if across else (x, y + i), ())) > 1 for i in range(size)]
-        for part in (text[:at], text[at + len(d):]):
+        outside = (text[:at], text[at + len(d):])
+        for part in (text,) if all(map(_only_links, outside)) else outside:
             words = re.findall(r"[a-z]+", part.replace("'", ""))
             run, starts, n = "".join(words).upper(), set(), 0
             for w in words:

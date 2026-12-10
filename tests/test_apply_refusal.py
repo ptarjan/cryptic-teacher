@@ -71,6 +71,14 @@ check("a rival hidden word fitting the crossings is refused, named", "hides HUNT
 check("the hidden word itself passes", not hides("HUNT"))
 check("a rival the crossings rule out does not fire", not hides("RACE"))
 check("notHidden lets the answer stand", not hides("SUIT", rejects={"15-across": "HUNT"}))
+# ftcryptic-13143 SHMO, answered SIMP: an &lit hides its answer inside the definition, which is the whole clue.
+shmo = {**hw, "entries": [{**hunt["entries"][0], "clue": {"text": "One responsible for some foolish moments?"}}]}
+shmo_cells = {(i, 0): {"a": 1, "b": 1} if i % 2 == 0 else {"a": 1} for i in range(4)}
+lit = lambda ans, d: apply_solution.check_hidden(shmo, {"15-across": ans}, {"15-across": d}, shmo_cells)
+check("a rival hidden in a whole-clue definition is refused",
+      "hides SHMO" in "".join(lit("SIMP", "One responsible for some foolish moments")))
+check("the &lit's own hidden answer passes", not lit("SHMO", "One responsible for some foolish moments"))
+check("a rival inside a definition that is not the whole clue does not fire", not lit("SIMP", "foolish moments"))
 # cyclops-72 PRIVATES, answered PRIMATES: the word before the letter swap, differing in an unchecked cell.
 priv = {**hw, "entries": [{**hw["entries"][0], "length": 8, "position": {"x": 0, "y": 0}, "direction": "across",
                            "clue": {"text": "Churchmen against replacing first of medieval organs"}}]}
