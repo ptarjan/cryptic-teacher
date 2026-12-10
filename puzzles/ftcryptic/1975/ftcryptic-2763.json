@@ -15,8 +15,61 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "28 entries, 62 crossings, 0 conflicts",
+  "looked": {
+   "3-down": {
+    "answer": "LETTERFORLETTER",
+    "sure": 93,
+    "flag": false
+   },
+   "4-across": {
+    "answer": "SCALLOPED",
+    "sure": 98,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "LADIESINWAITING",
+    "sure": 98,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "SCOFFS",
+    "sure": 99,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "DRIFTER",
+    "sure": 98,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "TRINKET",
+    "sure": 97,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "CREATED",
+    "sure": 98,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "EXECUTE",
+    "sure": 97,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "GREEK",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +82,59 @@
    "clue": {
     "text": "Treat over-indulgently and return lips with love at heart",
     "enumeration": "5"
+   },
+   "solution": "SPOIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Treat over-indulgently",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "at heart",
+       "at": 49,
+       "note": "at heart means in the middle, so one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return",
+         "at": 27,
+         "note": "to return is to go back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lips",
+         "at": 34,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "love",
+       "at": 44,
+       "gives": "O",
+       "note": "love is a score of nil in tennis, written O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pamper someone and give a loving kiss back.",
+     "walkthrough": "'return' turns LIPS into SPIL, and 'at heart' puts the O in its middle.",
+     "definitionFit": "Parents who pamper a child too much are said to ruin it this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
    }
   },
   {
@@ -42,6 +148,40 @@
    "clue": {
     "text": "Undress oriental and lash",
     "enumeration": "6"
+   },
+   "solution": "STRIPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lash",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Undress",
+       "at": 0,
+       "gives": "STRIP",
+       "note": "to undress is to strip"
+      },
+      {
+       "words": "oriental",
+       "at": 8,
+       "gives": "E",
+       "note": "oriental means eastern, shortened to E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone from the East is to be stripped and whipped.",
+     "definitionFit": "An old word for a stroke of the whip, or the mark it leaves on the skin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "oriental"
+    }
    }
   },
   {
@@ -55,6 +195,40 @@
    "clue": {
     "text": "Member in charge is vital",
     "enumeration": "7"
+   },
+   "solution": "ORGANIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vital",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Member",
+       "at": 0,
+       "gives": "ORGAN",
+       "note": "a member is a part of the body, so an organ"
+      },
+      {
+       "words": "in charge",
+       "at": 7,
+       "gives": "IC"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is crucial to have one of the members running things.",
+     "walkthrough": "'Member' suggests someone in a club, but it is a part of the body.",
+     "definitionFit": "Both words can mean belonging to living things, from the Latin for life and the working parts of a body."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Member"
+    }
    }
   },
   {
@@ -78,6 +252,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LETTERFORLETTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The way to correspond",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The way to correspond",
+       "at": 0,
+       "note": "correspond can mean to match exactly or to exchange post, and both senses are in play"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'correspond' works twice: penfriends swap one letter for another, and two texts that correspond exactly match in every character.",
+     "definitionFit": "Penfriends reply to each piece of post with another, and exact copies agree in every character."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "correspond"
+    }
    }
   },
   {
@@ -91,6 +293,28 @@
    "clue": {
     "text": "Cooked in a shell and cut the edges",
     "enumeration": "9"
+   },
+   "solution": "SCALLOPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cooked in a shell",
+      "at": 0,
+      "meaning": "seafood may be baked and served in a half shell"
+     },
+     {
+      "text": "cut the edges",
+      "at": 22,
+      "meaning": "shaped a border into a row of curves, as on a pie crust or a hem"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Seafood baked in a shell is described this way, and so is trimming a border into shell-like curves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shell"
+    }
    }
   },
   {
@@ -102,7 +326,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Sailor's pet trapped in the mains",
+    "text": "Sailors pet trapped in the mains",
     "enumeration": "3-4",
     "separators": [
      {
@@ -110,6 +334,48 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SEADOGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sailors",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "trapped in",
+       "at": 12,
+       "note": "trapped in means held inside, so one piece is enclosed by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the mains",
+       "at": 23,
+       "gives": "SEAS",
+       "note": "the main is an old word for the open sea, so several are seas"
+      },
+      {
+       "words": "pet",
+       "at": 8,
+       "gives": "DOG",
+       "note": "a dog is a common household pet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship's animal is caught in the pipes or the electrics.",
+     "walkthrough": "'mains' suggests water pipes or electricity supply, but the main is the ocean, as in the Spanish Main.",
+     "definitionFit": "Old, experienced mariners are nicknamed this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mains"
+    }
    }
   },
   {
@@ -123,6 +389,41 @@
    "clue": {
     "text": "Some of the fraud I tediously checked financially",
     "enumeration": "7"
+   },
+   "solution": "AUDITED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "checked financially",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some of",
+       "at": 0,
+       "note": "Some of says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fraud I tediously",
+       "at": 12,
+       "gives": "AUDITED",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bored accountant examined part of a swindle.",
+     "definitionFit": "Accountants who inspect a company's books do this to them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fraud"
+    }
    }
   },
   {
@@ -146,6 +447,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LADIESINWAITING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Court attendants serving meals?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Court attendants serving meals?",
+       "at": 0,
+       "note": "the court is royal, and the attendants' title uses a verb that also describes what restaurant staff do"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'serving meals' plays on 'waiting': a queen's attendants wait on her, but not at table.",
+     "definitionFit": "Women who attend a queen have a title that sounds as if they work in a restaurant."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "serving"
+    }
    }
   },
   {
@@ -159,6 +488,41 @@
    "clue": {
     "text": "Support rubbish provided by entertainer",
     "enumeration": "7"
+   },
+   "solution": "PIERROT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "entertainer",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Support",
+       "at": 0,
+       "gives": "PIER",
+       "note": "a pier is a pillar holding up a bridge or arch"
+      },
+      {
+       "words": "rubbish",
+       "at": 8,
+       "gives": "ROT",
+       "note": "rot is nonsense, or rubbish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A performer asks the audience to back a terrible act.",
+     "walkthrough": "'Support' reads as a verb, but it is a pillar.",
+     "definitionFit": "The white-faced French pantomime clown gave his name to British seaside performers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Support"
+    }
    }
   },
   {
@@ -172,6 +536,41 @@
    "clue": {
     "text": "Remove the trimmings and Doris gets changed",
     "enumeration": "8"
+   },
+   "solution": "DISADORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Remove the trimmings",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "gets changed",
+       "at": 31,
+       "note": "to get changed is to be altered, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "and Doris",
+       "at": 21,
+       "note": "these words supply all the letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Once the decorations are down, Doris puts on different clothes.",
+     "walkthrough": "The 'and' looks like a joining word, but 'gets changed' rearranges it together with DORIS.",
+     "definitionFit": "To adorn is to decorate, and the negative prefix undoes that."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "changed"
+    }
    }
   },
   {
@@ -191,6 +590,47 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "RIGHTHANDEDNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dexterity",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Just",
+       "at": 0,
+       "gives": "RIGHT",
+       "note": "what is just is morally correct, or right"
+      },
+      {
+       "words": "passed",
+       "at": 5,
+       "gives": "HANDED",
+       "note": "passed something to someone, as in handed it over"
+      },
+      {
+       "words": "the point",
+       "at": 12,
+       "gives": "NESS",
+       "note": "a ness is a headland, a point of land jutting into the sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nimble driver has only now gone by a landmark.",
+     "walkthrough": "'Just passed' sounds like 'only now went by', but 'Just' means fair. A ness is a headland, as in Dungeness on the English coast.",
+     "definitionFit": "Latin dexter means 'on the right', so favouring that side is dexterity in its oldest sense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Just"
+    }
    }
   },
   {
@@ -204,6 +644,47 @@
    "clue": {
     "text": "Write a note with price of feast",
     "enumeration": "9"
+   },
+   "solution": "PENTECOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "feast",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Write",
+       "at": 0,
+       "gives": "PEN",
+       "note": "to write something is to pen it"
+      },
+      {
+       "words": "a note",
+       "at": 6,
+       "gives": "TE",
+       "note": "te is a note of the sol-fa scale"
+      },
+      {
+       "words": "price",
+       "at": 18,
+       "gives": "COST",
+       "note": "the price of something is its cost"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone jots down what a banquet will set them back.",
+     "walkthrough": "The 'note' is musical rather than written, and the 'feast' is a church festival rather than a meal.",
+     "definitionFit": "The Christian festival of Whitsun, seven weeks after Easter, is one of the Church's feasts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
    }
   },
   {
@@ -217,6 +698,39 @@
    "clue": {
     "text": "Made a mistake in further redundancy",
     "enumeration": "5"
+   },
+   "solution": "ERRED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Made a mistake",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in says to look inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "further redundancy",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A firm blundered when it laid off yet more staff.",
+     "definitionFit": "To err is to go wrong, and this is its past tense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "redundancy"
+    }
    }
   },
   {
@@ -230,6 +744,28 @@
    "clue": {
     "text": "Gobbles and jeers",
     "enumeration": "6"
+   },
+   "solution": "SCOFFS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gobbles",
+      "at": 0,
+      "meaning": "eats greedily, in British slang"
+     },
+     {
+      "text": "jeers",
+      "at": 12,
+      "meaning": "mocks with contempt"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One verb covers wolfing down food, in British slang, and mocking someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Gobbles"
+    }
    }
   },
   {
@@ -243,6 +779,28 @@
    "clue": {
     "text": "An aimless shiftless person could be a fisherman",
     "enumeration": "7"
+   },
+   "solution": "DRIFTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An aimless shiftless person",
+      "at": 0,
+      "meaning": "someone who wanders from place to place or job to job"
+     },
+     {
+      "text": "could be a fisherman",
+      "at": 28,
+      "meaning": "a person who fishes with a net left to float on the tide"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'could be' joins the two senses, since a fisherman is only one kind of person the word can name.",
+     "definitionFit": "It names a person with no settled purpose, and also one who fishes with nets floating on the tide."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -256,6 +814,41 @@
    "clue": {
     "text": "Familiarise 'airman with tax",
     "enumeration": "8"
+   },
+   "solution": "ACCUSTOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Familiarise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "airman",
+       "at": 13,
+       "gives": "AC",
+       "note": "AC is short for aircraftman, the lowest rank in Britain's Royal Air Force"
+      },
+      {
+       "words": "tax",
+       "at": 25,
+       "gives": "CUSTOM",
+       "note": "a custom is a duty or toll charged on goods, usually met in the plural"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone must teach a pilot about paying duties.",
+     "walkthrough": "AC is aircraftman, the lowest rank in Britain's Royal Air Force. The apostrophe before 'airman' is a stray mark.",
+     "definitionFit": "To get someone used to a thing is to make it familiar to them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tax"
+    }
    }
   },
   {
@@ -269,6 +862,47 @@
    "clue": {
     "text": "Cared about note and provided food",
     "enumeration": "7"
+   },
+   "solution": "CATERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "provided food",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cared",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "note",
+       "at": 12,
+       "gives": "TE",
+       "note": "te is a note of the sol-fa scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thoughtful host took a message to heart and fed everyone.",
+     "walkthrough": "'Cared about' reads as one phrase meaning 'minded', but 'about' is a separate signal meaning 'around'; the 'note' is musical, not written.",
+     "definitionFit": "Supplying meals at an event is what a caterer does, here in the past tense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -282,6 +916,32 @@
    "clue": {
     "text": "A paltry piece of jewellery",
     "enumeration": "7"
+   },
+   "solution": "TRINKET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A paltry piece of jewellery",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A paltry piece of jewellery",
+       "at": 0,
+       "note": "a straight description: a small ornament worth very little"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no trick here: the whole clue is a straightforward description.",
+     "definitionFit": "A small ornament or bauble of little value."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -295,6 +955,48 @@
    "clue": {
     "text": "Prepare, to accept record and cast a gloom over",
     "enumeration": "7"
+   },
+   "solution": "DEPRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cast a gloom over",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to accept",
+       "at": 9,
+       "note": "to accept is to take in, so one piece takes another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Prepare",
+       "at": 0,
+       "gives": "DRESS",
+       "note": "to dress food, such as a crab or salad, is to prepare it"
+      },
+      {
+       "words": "record",
+       "at": 19,
+       "gives": "EP",
+       "note": "an EP is an extended-play record"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Be ready to receive an award for best result, and spoil everyone's mood.",
+     "walkthrough": "'record' is a vinyl disc, the EP (extended play), which DRESS takes in.",
+     "definitionFit": "To make someone sad is to lower their spirits."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "record"
+    }
    }
   },
   {
@@ -308,6 +1010,47 @@
    "clue": {
     "text": "Left in depressed condition wearing a hat",
     "enumeration": "6"
+   },
+   "solution": "COWLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wearing a hat",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "depressed condition",
+       "at": 8,
+       "gives": "COWED",
+       "note": "someone cowed has had their spirits beaten down"
+      },
+      {
+       "words": "Left",
+       "at": 0,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone abandoned and miserable still has their hat on.",
+     "walkthrough": "'Left in' sounds like 'abandoned in', but it is simply L going inside COWED.",
+     "definitionFit": "A cowl is a hood, such as a monk's, so a person with one on has the head covered."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Left"
+    }
    }
   },
   {
@@ -321,6 +1064,29 @@
    "clue": {
     "text": "Was the first to act a part and made a fuss",
     "enumeration": "7"
+   },
+   "solution": "CREATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Was the first to act a part",
+      "at": 0,
+      "meaning": "said of the actor who originally plays a role on stage"
+     },
+     {
+      "text": "made a fuss",
+      "at": 32,
+      "meaning": "complained loudly, in British slang"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "In British slang, to create is to kick up a fuss; in the theatre, the actor who first plays a role creates it.",
+     "definitionFit": "The original performer of a role is said to do this, and so, in British slang, is anyone complaining loudly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "act"
+    }
    }
   },
   {
@@ -334,6 +1100,29 @@
    "clue": {
     "text": "Perform and put to sleep",
     "enumeration": "7"
+   },
+   "solution": "EXECUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perform",
+      "at": 0,
+      "meaning": "carry out, as with a plan or an order"
+     },
+     {
+      "text": "put to sleep",
+      "at": 12,
+      "meaning": "kill, said gently, as of a sick animal at the vet's"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'put to sleep' is the euphemism for killing.",
+     "definitionFit": "It means to carry out a task, and also to put to death."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sleep"
+    }
    }
   },
   {
@@ -347,6 +1136,46 @@
    "clue": {
     "text": "Striation right in the beef",
     "enumeration": "6"
+   },
+   "solution": "STREAK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Striation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the beef",
+       "at": 19,
+       "gives": "STEAK",
+       "note": "a steak is a cut of beef"
+      },
+      {
+       "words": "right",
+       "at": 10,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook spots a line of fat running through the joint.",
+     "definitionFit": "Both words mean a narrow line or band of colour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -360,6 +1189,47 @@
    "clue": {
     "text": "Combine it in one of the French",
     "enumeration": "5"
+   },
+   "solution": "UNITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Combine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one of the French",
+       "at": 14,
+       "gives": "UNE",
+       "note": "the French word for one, in the feminine, is une"
+      },
+      {
+       "words": "it",
+       "at": 8,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is to be mixed into one of the French people.",
+     "walkthrough": "'one of the French' looks like a person, but it is the word the French use for 'one'.",
+     "definitionFit": "Bringing separate things together into a single whole is a plain synonym."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   },
   {
@@ -373,6 +1243,48 @@
    "clue": {
     "text": "I'd go in now and become chairman of American company",
     "enumeration": "9"
+   },
+   "solution": "PRESIDENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "chairman of American company",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "go in",
+       "at": 4,
+       "note": "to go in is to enter, so one piece enters another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "now",
+       "at": 10,
+       "gives": "PRESENT",
+       "note": "now is the present"
+      },
+      {
+       "words": "I'd",
+       "at": 0,
+       "gives": "ID",
+       "note": "taken as written, without the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ambitious executive would stride in today to take over a US firm.",
+     "walkthrough": "'now' seems to say when, but it is PRESENT, which the letters of 'I'd' enter at 'go in'.",
+     "definitionFit": "Americans use this title for the head of a corporation, where the British would say chairman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "now"
+    }
    }
   },
   {
@@ -396,6 +1308,46 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TAKETHEATTITUDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "look at it a certain way",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Photograph",
+       "at": 0,
+       "gives": "TAKE",
+       "note": "to photograph something is to take it"
+      },
+      {
+       "words": "the",
+       "at": 11,
+       "note": "taken as written"
+      },
+      {
+       "words": "posture",
+       "at": 15,
+       "gives": "ATTITUDE",
+       "note": "an attitude is a way of holding the body"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A photographer snaps a pose and then studies the picture.",
+     "walkthrough": "'Photograph' is a verb here: you take a picture.",
+     "definitionFit": "Adopting a particular opinion or stance on a matter means viewing it from that angle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "look"
+    }
    }
   },
   {
@@ -409,6 +1361,41 @@
    "clue": {
     "text": "Provided with an engine I rode most awkwardly",
     "enumeration": "9"
+   },
+   "solution": "MOTORISED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Provided with an engine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "awkwardly",
+       "at": 36,
+       "note": "awkwardly means clumsily, so the letters end up out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I rode most",
+       "at": 24,
+       "note": "these words supply all the letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clumsy rider struggles on a powered bike.",
+     "walkthrough": "'awkwardly' rearranges the letters of I RODE MOST.",
+     "definitionFit": "Fitting a vehicle with a motor gives it an engine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rode"
+    }
    }
   },
   {
@@ -422,6 +1409,30 @@
    "clue": {
     "text": "Language which is unintelligible to the British",
     "enumeration": "5"
+   },
+   "solution": "GREEK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Language",
+      "at": 0,
+      "meaning": "a tongue, here one spoken in Athens"
+     },
+     {
+      "text": "which is unintelligible to the British",
+      "at": 9,
+      "meaning": "from the saying 'it's all ... to me', used of something that makes no sense"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The English saying 'it's all Greek to me' means 'I can't understand a word'.",
+     "definitionFit": "It is the tongue spoken in Athens, and the English idiom for anything incomprehensible."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "unintelligible"
+    }
    }
   }
  ]
