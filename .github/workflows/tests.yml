@@ -165,6 +165,15 @@ jobs:
           python3 tools/puzzle_integrity.py --quiet || rc=$?
           echo "(puzzle integrity: $((SECONDS - t0))s, exit $rc)"
           exit "$rc"
+      # The save below is 2GB of the repo's 10GB of caches. Under a key per commit
+      # two or three sat there between pages.yml's prunes, and GitHub evicted the
+      # deploy's git store to fit them: a 4.5 minute checkout for a 15 second one,
+      # three times on 2026-12-10. So one save an hour, or when the check's code moves
+      # (a save whose key is taken is skipped).
+      - name: Name the hour for the cache
+        id: hour
+        if: ${{ always() }}
+        run: echo "hour=$(date -u +%Y%m%d%H)" >> "$GITHUB_OUTPUT"
       - name: Save the integrity row cache
         # always(), not !cancelled(): a timeout counts as cancelled, and a cut-off
         # run's partial cache still saves the next run the rows it read. check.yml
@@ -173,7 +182,8 @@ jobs:
         uses: actions/cache/save@v5
         with:
           path: ~/.cache/cryptic-teacher/integrity-rows-*.sqlite*
-          key: integrity-rows-g-${{ github.sha }}
+          # prune_caches.family cuts a key at its hash, so these are one family
+          key: integrity-rows-g-${{ hashFiles('tools/puzzle_integrity.py') }}-${{ steps.hour.outputs.hour }}
 
   smoke:
     name: smoke test and pages
