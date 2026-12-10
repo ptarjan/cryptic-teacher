@@ -14616,6 +14616,22 @@ def mended_digit(n, day, expected, held, lost=False):
     return near.pop() if len(near) == 1 else None
 
 
+def bracketed_number(day, held, paper, sols=()):
+    """The number `day`'s page has when its title was read as no number near the date's (a figure lost to its first digit:
+    "No 224" for 1962, "No 2", "No 0", Independent 1993-01..02), or None: the filed neighbours either side run unbroken
+    (implied) so the one number they leave `day`; no filed puzzle holds that number for another day, nor holds `day` under
+    another number; and no solution heading `sols` read on the page that stands within the paper's slack of the date's
+    count names another puzzle than the day before's (SOLUTION_LAGS). Anything less is refused as before."""
+    fixed = implied(day, held)
+    held = Held.of(held)
+    if fixed is None or held.get(fixed, day) != day or any(m != fixed for m in held.on_day.get(day, ())):
+        return None
+    for h in sols:
+        if abs(h - paper.expected(day)) <= paper.slack and h not in {fixed - lag for lag in SOLUTION_LAGS}:
+            return None
+    return fixed
+
+
 def solution_title(day, sols, held):
     """(number, None) of `day`'s puzzle known only by the solution headings
     `sols` its page prints, or (None, why): the number a count of issues
@@ -15461,6 +15477,8 @@ def _filed_number(d, found, hit):
         n = next((m for m in sols if abs(m - paper.expected(day)) <= paper.slack), n)
     if abs(n - paper.expected(day)) > paper.slack:
         n = mended_digit(n, day, paper.expected(day), held, lost=paper is FT) or n
+    if abs(n - paper.expected(day)) > paper.slack:
+        n = bracketed_number(day, held, paper, [s["number"] for s in found["solutions"] if s["leaf"] == hit["leaf"]]) or n
     run_fixed = False
     if abs(n - paper.expected(day)) > paper.slack:
         return None, day, (f"No {n} is not near the {paper.expected(day)} the date "
