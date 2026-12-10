@@ -3502,6 +3502,13 @@ def zone_gray(path, n):
 _ZONE_RIVALS = {}
 
 
+def zone_grid(image):
+    """The grid read from the puzzle image file `image` (trove_grid.read_grid), once a process; None when unread."""
+    if image not in _ZONE_RIVALS:
+        _ZONE_RIVALS[image] = trove_grid.read_grid(image)[0]
+    return _ZONE_RIVALS[image]
+
+
 def zone_fits(gray, grid, rivals):
     """((block agreement of the framed solution image `gray` with `grid`, whether the lattice is surely `grid`'s
     (blocks_sure), [(the same pair for each rival image's grid)])), or None when no frame is found. The lattice is
@@ -3522,9 +3529,7 @@ def zone_fits(gray, grid, rivals):
         return None
     rival = []
     for image in rivals:
-        if image not in _ZONE_RIVALS:
-            _ZONE_RIVALS[image] = trove_grid.read_grid(image)[0]
-        g = _ZONE_RIVALS[image]
+        g = zone_grid(image)
         if g and len(g) == len(grid) and g != list(grid):
             got = fit(g)
             if got is not None:
@@ -3555,10 +3560,29 @@ def zone_names(heading, title):
     return all(w in low for w in heading)
 
 
+def zone_window(articles, puzzle_dir, grid, day, sday):
+    """([grid image files of the puzzles whose solution a zone printed in the article of day `sday` might be, instead of
+    puzzle `puzzle_dir`'s of day `day`], whether the zone cannot be told to be its by its grid: another puzzle has the very
+    grid). The host prints "Yesterday's solution": a puzzle printed the day before it, so when that is `day` (a lag of one)
+    only the puzzles of `day` are rivals (zone_fits asks whether one fits as surely), and one of them with the same grid
+    (the other series, on its own day) leaves the zone anybody's of the two. At a longer lag the paper printed another day's
+    solution than `puzzle_dir`'s, the one of the day before the host, if the grid were not the puzzle's; the paper repeats
+    a grid shape over days (canberra-841129 of 11-29 took the grid of the 12-06 article, the solution of the 12-05
+    puzzle: answers that fit none of its clues; 8 more filed so, 12-10), so any puzzle in the window with the same grid, the host's own day's among them,
+    leaves it unsettled, and one with another grid that fits as surely is a rival, as before."""
+    window = [(pday, p / "grid.jpg") for pday, p, p_sol in articles
+              if not (p_sol or p == puzzle_dir or not 0 <= (sday - pday).days <= ZONE_WINDOW)]
+    twins = [pday for pday, image in window if zone_grid(image) == list(grid)]
+    if (sday - day).days == 1:
+        return [image for pday, image in window if pday == day], day in twins
+    return [image for _, image in window], bool(twins)
+
+
 def find_solution_zone(puzzle_dir, grid, day, cache=CACHE, articles=None, puzzle_id=None):
     """((zone image path, host article dir), None, missing) for a puzzle article whose solution is a grid printed in
     a later crossword article (solution_zones) whose framed lattice is surely its blocks' (zone_fits: blocks_sure) while no other
-    puzzle printed in the host's window is (a Solution article's pairing, find_solution, asks PAIR_MIN and PAIR_MARGIN of loose fits); else
+    puzzle printed in the host's window is (a Solution article's pairing, find_solution, asks PAIR_MIN and PAIR_MARGIN of loose fits)
+    and no other puzzle has its very grid where that leaves the zone unsettled (zone_window); else
     (None, why, how many zone images the hosts in the window lack). A puzzle with a row in pairs.tsv (solution_pairs,
     `puzzle_id`) is looked for in that article alone, at whatever lag, its listed images the zones; the same
     checks (blocks_sure, filled, no rival as sure) stand. Else the search above."""
@@ -3569,7 +3593,7 @@ def find_solution_zone(puzzle_dir, grid, day, cache=CACHE, articles=None, puzzle
         title = json.loads((puzzle_dir / "meta.json").read_text()).get("title", "")
     except (OSError, ValueError):
         title = ""
-    tried, missing = [], 0
+    tried, missing, shared = [], 0, 0
     for sday, d, is_solution in sorted(articles, key=lambda a: a[0]):
         lag = (sday - day).days
         if pair:
@@ -3591,14 +3615,18 @@ def find_solution_zone(puzzle_dir, grid, day, cache=CACHE, articles=None, puzzle
             tried.append(fit[0][0])
             if not fit[0][1] or not zone_filled(gray, grid):
                 continue
-            window = [p / "grid.jpg" for pday, p, p_sol in articles
-                      if not (p_sol or p == puzzle_dir or not 0 <= (sday - pday).days <= ZONE_WINDOW)]
+            window, twin = zone_window(articles, puzzle_dir, grid, day, sday)
+            if twin:
+                shared += 1
+                continue
             mine, rivals = zone_fits(gray, grid, window)
             if not any(sure for _, sure in rivals):
                 return (path, d), None, missing
     if not tried:
         return None, (f"its paired article {pair} holds no listed solution image" if pair
                       else "no solution zone in the cache for it"), missing
+    if shared:
+        return None, f"a solution zone fits its blocks, but another puzzle in the window has its grid ({shared} zone(s))", missing
     return None, f"no solution zone matches its blocks (best {max(tried):.2f})", missing
 
 
