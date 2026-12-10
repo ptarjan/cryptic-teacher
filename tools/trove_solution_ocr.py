@@ -3346,11 +3346,11 @@ def find_solution(puzzle_dir, grid, day, cache=CACHE, articles=None):
 
 # ------------------------------------------------------------ the next page's printed solution
 
-#: How far a solution zone is enlarged before it is read. tools/fetch_trove.py cuts a page's text zones at
-#: ZONE_WIDTH (~220 px): a 15x15 solution grid is ~16 px a cell, where the grid images the reader was built on
-#: are ~40+. The first zone read (12-10, Canberra Times 27 Dec 1985, article 118181561) gave 19 of 30 lights
-#: at 3x, 12 at 2x. It is the cached zone alone that is enlarged: no page is fetched again.
-ZONE_UPSCALE = 3
+#: The pixels a cell is enlarged to before a solution zone is read: the grid images the reader was built on are
+#: ~40 px a cell (fetch_trove's --grid-width 600 on a 15x15). tools/fetch_trove.py cuts a page's text zones at
+#: ZONE_WIDTH (~220 px: ~16 px a cell); the first zone read (12-10, article 118181561, 15x15) gave 19 of 30 lights
+#: at 3x (50 px), 12 at 2x. A zone_full.png (a bigger cut, ~30-40 px) is enlarged only as far as it needs.
+ZONE_CELL = 40
 #: "Yesterday's solution", "Yesterday's Australian cryptic": the Canberra Times from 1982 prints one under a grid in
 #: the next day's crossword article; the words between "Yesterday's" and the noun are what names the puzzle.
 YESTERDAY_HEADING = re.compile(r"yesterday.?s\s+((?:[a-z]+\s+){0,3}?)(solutions?|cryptic|crossword|quick|puzzle)\b", re.I)
@@ -3370,12 +3370,26 @@ def zone_heading(ocr):
     return tuple(w for w in words if w not in HEADING_PLAIN)
 
 
+def full_zone(path):
+    """The bigger cut of zone image `path` (<stem>_full.png, fetch_trove's second pass) when there is one and
+    the dir's solution_full.json lists it (or cannot be read: the pairing's block check still stands), else None."""
+    path = Path(path)
+    full = path.with_name(path.stem + "_full.png")
+    if not full.exists():
+        return None
+    try:
+        listed = json.loads(path.with_name("solution_full.json").read_text()).get("images") or ()
+    except (OSError, ValueError):
+        return full
+    return full if full.name in listed else None
+
+
 def solution_zones(d, cache=CACHE):
     """([(zone image path, the heading's naming words)], how many such zones' images are not cached) of article
     dir `d`: its square zones other than the puzzle's own grid (the solution grid a crossword article prints under
     "Yesterday's solution"), cut by fetch_trove.fetch_zones into <cache>-clues/<id>/zone<N>.png (N the zone's place
-    in meta.json), when the article prints such a heading. Square as fetch_trove.grid_zone takes a grid: 300 px
-    wide, 3:4 to 4:3."""
+    in meta.json), when the article prints such a heading; the bigger cut (full_zone) stands in for the zone's image
+    when it has one (and for a missing one). Square as fetch_trove.grid_zone takes a grid: 300 px wide, 3:4 to 4:3."""
     try:
         meta = json.loads((d / "meta.json").read_text())
         heading = zone_heading((d / "ocr.txt").read_text(encoding="utf-8", errors="replace"))
@@ -3388,17 +3402,23 @@ def solution_zones(d, cache=CACHE):
     for i, z in enumerate(meta.get("zones") or ()):
         if z == meta.get("grid") or z["w"] < 300 or not 0.75 <= z["w"] / z["h"] <= 1.33:
             continue
-        if (where / f"zone{i}.png").exists():
-            found.append((where / f"zone{i}.png", heading))
+        small = where / f"zone{i}.png"
+        got = full_zone(small) or (small if small.exists() else None)
+        if got:
+            found.append((got, heading))
         else:
             missing += 1
     return found, missing
 
 
-def zone_gray(path):
-    """The zone image at ZONE_UPSCALE, as the gray array the readers take."""
+def zone_gray(path, n):
+    """The zone image enlarged to ZONE_CELL px a cell of an n x n grid (never made smaller), as the gray array the
+    readers take."""
     im = Image.open(path).convert("L")
-    return np.asarray(im.resize((im.width * ZONE_UPSCALE, im.height * ZONE_UPSCALE), Image.LANCZOS))
+    f = max(1.0, ZONE_CELL * n / im.width)
+    if f > 1:
+        im = im.resize((round(im.width * f), round(im.height * f)), Image.LANCZOS)
+    return np.asarray(im)
 
 
 _ZONE_RIVALS = {}
@@ -3457,7 +3477,7 @@ def find_solution_zone(puzzle_dir, grid, day, cache=CACHE, articles=None):
         for path, heading in zones:
             if not zone_names(heading, title):
                 continue
-            gray = zone_gray(path)
+            gray = zone_gray(path, len(grid))
             fit = zone_fits(gray, grid, [])
             if fit is None:
                 continue
@@ -3475,13 +3495,13 @@ def find_solution_zone(puzzle_dir, grid, day, cache=CACHE, articles=None):
 
 
 def read_zone_answers(path, grid):
-    """(accepted {(number, direction): word}, stats) of the solution zone image at `path`, read at ZONE_UPSCALE on
+    """(accepted {(number, direction): word}, stats) of the solution zone image at `path`, read at ZONE_CELL px a cell on
     the framed lattice (read_answers' `tight`): on the desktop when tools/ocr_remote.py can (one of older code
     refuses the keyword, so it is read here), else here in a local_slot(): read_answers_anywhere's route."""
     import io
     import ocr_remote
     buf = io.BytesIO()
-    Image.fromarray(zone_gray(path)).save(buf, format="PNG")
+    Image.fromarray(zone_gray(path, len(grid))).save(buf, format="PNG")
     data = buf.getvalue()
     corpus = "\n".join(sorted(corpus_words()))
     key = hashlib.sha1(corpus.encode()).hexdigest()
@@ -3513,7 +3533,7 @@ def answers_for(puzzle_dir, grid, day, cache=CACHE, articles=None):
             return {}, {"ocr": why, "zone": zwhy, **({"zoneMissing": missing} if missing else {})}
         accepted, stats = read_zone_answers(zone[0], grid)
         return ({f"{n}-{d}": a for (n, d), a in accepted.items()},
-                {"ocr": f"solution zone of article {zone[1].name}", "zoneHost": zone[1].name, **stats})
+                {"ocr": f"solution zone of article {zone[1].name}", "zoneHost": zone[1].name, "zoneImage": str(zone[0]), **stats})
     accepted, stats = read_answers_anywhere(sol / "grid.jpg", grid)
     return ({f"{n}-{d}": a for (n, d), a in accepted.items()},
             {"ocr": f"solution article {sol.name}", **stats})

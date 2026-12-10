@@ -1893,8 +1893,29 @@ REREAD_CAUSES = {"clues-dont-parse": "2026-10-06T13:33:44+00:00",
 #: A filed puzzle still short of answers is read again for the solution the paper prints as a grid in the NEXT day's
 #: crossword article ("Yesterday's solution": trove_solution_ocr.find_solution_zone), which find_solution, pairing only
 #: separate Solution articles, never looked at: answers only (zone_unit), no clue vote and no VLM. A read that tried
-#: it (a full read's consider, or zone_unit) leaves `zoneAt` on its ledger row, so the reason is given once.
+#: it (a full read's consider, or zone_unit) leaves `zoneAt` on its ledger row, so the reason is given once, except that
+#: a row read from the small zone image (`zoneFull` unset) is due again once the bigger cut (<zone>_full.png,
+#: trove_solution_ocr.full_zone) exists beside it: zone_marks.
 SOLUTION_ZONE_READ = "solution printed in the next crossword page's grid, read since"
+
+
+def zone_marks(info):
+    """The ledger fields a read of the next page's solution zone leaves (answers_for's `info`): when it read, the host,
+    the image and whether the bigger cut was read or stood beside it."""
+    out = {"zoneAt": scan_queue.now()}
+    for k in ("zoneHost", "zoneImage", "zone", "zoneMissing"):
+        if info.get(k):
+            out[k] = info[k]
+    image = info.get("zoneImage")
+    if image:
+        out["zoneFull"] = Path(image).stem.endswith("_full") or trove_solution_ocr.full_zone(image) is not None
+    return out
+
+
+def bigger_zone_arrived(row):
+    """Whether the zone image `row` was read from is the small cut and its bigger cut (full_zone) exists now."""
+    image = row.get("zoneImage")
+    return bool(image) and not row.get("zoneFull") and trove_solution_ocr.full_zone(image) is not None
 
 
 def answers_short(puzzle):
@@ -1932,7 +1953,7 @@ def due_reason(row, inputs, vlm_up, reread=None, zones=None, short=False):
         return f"{row['cause']} cured since"
     if reread and scan_queue.read_before(row, reread):
         return "--reread"
-    if short and row.get("id") and "zoneAt" not in row:
+    if short and row.get("id") and ("zoneAt" not in row or bigger_zone_arrived(row)):
         return SOLUTION_ZONE_READ
     return None
 
@@ -2016,7 +2037,7 @@ def consider(d, taken):
     answers, info = trove_solution_ocr.answers_for(d, grid, day, d.parent)
     verdict["answersRead"] = trove_solution_ocr.fill(puzzle, answers)
     verdict["answersFrom"] = info.get("ocr")
-    verdict["zoneAt"] = scan_queue.now()
+    verdict.update(zone_marks(info))
     if puzzle["id"] in taken and taken[puzzle["id"]] != meta["id"]:
         refuse(verdict, "id-taken", f"{puzzle['id']} is article {taken[puzzle['id']]}'s")
         return verdict, None, None
@@ -2236,10 +2257,10 @@ def zone_unit(d, row, path, ledger):
         raise
     except Exception as e:  # one bad zone is a verdict, not a crash (consider_article)
         verdict["zoneError"] = f"{type(e).__name__}: {e}"[:200]
-    got = {"answersRead": n, "answersFrom": info.get("ocr"), "zoneAt": scan_queue.now()}
-    for k in ("zoneHost", "zone", "zoneMissing"):
-        if info.get(k):
-            got[k] = info[k]
+    got = {"answersRead": n, "answersFrom": info.get("ocr"), **zone_marks(info)}
+    for k in ("zoneHost", "zoneImage", "zone", "zoneMissing", "zoneFull"):
+        if k not in got:
+            row.pop(k, None)  # a read that found no zone leaves no earlier read's
     scan_queue.append(ledger, [{**row, **got, **{k: v for k, v in verdict.items() if k.startswith(("zone", "refused", "wrote"))}}])
     print(f"{time.strftime('%H:%M:%S')} zone {d.name}: {n} answers; {info.get('ocr')}", file=sys.stderr, flush=True)
     return "read"
