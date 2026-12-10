@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 17 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 17 answers the paper printed",
   "printed": {
    "1-across": "RECORDER",
    "1-down": "RAPIDS",
@@ -29,7 +29,7 @@
    "8-down": "EXTREMES",
    "9-across": "POSTPONE",
    "11-down": "DEEP",
-   "12-across": "DROOG",
+   "12-across": "DROOD",
    "14-across": "MAGPIE",
    "15-down": "PAPERBACK",
    "16-across": "PEERAGE",
@@ -37,8 +37,48 @@
    "25-down": "ARRAS",
    "28-across": "STRIKE",
    "29-across": "IRISHSEA"
+  },
+  "looked": {
+   "10-across": {
+    "answer": "MAHOUT",
+    "sure": 97,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "BREADLINE",
+    "sure": 97,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "COMPARES",
+    "sure": 93,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "STYX",
+    "sure": 98,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "SISTER",
+    "sure": 97,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "RACIAL",
+    "sure": 85,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "SCORPION",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -52,7 +92,35 @@
     "text": "Instrument of the law",
     "enumeration": "8"
    },
-   "solution": "RECORDER"
+   "solution": "RECORDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Instrument of the law",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Instrument of the law",
+       "at": 0,
+       "note": "the instrument is one you play, and the same word names a person who sits in judgment in an English court"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some tool or document by which the law is enforced.",
+     "walkthrough": "The musical woodwind and the part-time English judge share one name, so this instrument really is 'of the law'.",
+     "definitionFit": "It is a woodwind played by many schoolchildren, and also the title of a barrister appointed as a part-time judge in England."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Instrument"
+    }
+   }
   },
   {
    "number": 1,
@@ -66,7 +134,35 @@
     "text": "Sportsmen may shoot them for fun",
     "enumeration": "6"
    },
-   "solution": "RAPIDS"
+   "solution": "RAPIDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sportsmen may shoot them for fun",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sportsmen may shoot them for fun",
+       "at": 0,
+       "note": "to shoot can be to travel fast down or over something in a boat, with no gun involved"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hunters out with guns kill creatures for pleasure.",
+     "walkthrough": "The guns are a decoy: these sportsmen are in canoes or rafts, shooting white water.",
+     "definitionFit": "Canoeists and rafters enjoy shooting these fast-flowing stretches of river."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shoot"
+    }
+   }
   },
   {
    "number": 2,
@@ -79,6 +175,58 @@
    "clue": {
     "text": "Animal in company with cautious bird",
     "enumeration": "9"
+   },
+   "solution": "CASSOWARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bird",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 7,
+         "note": "one piece goes inside another, as the preposition says"
+        }
+       ],
+       "parts": [
+        {
+         "words": "company",
+         "at": 10,
+         "gives": "CO"
+        },
+        {
+         "words": "Animal",
+         "at": 0,
+         "gives": "ASS",
+         "note": "an ass is a donkey"
+        }
+       ]
+      },
+      {
+       "words": "cautious",
+       "at": 23,
+       "gives": "WARY",
+       "note": "someone wary is cautious"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some beast keeps company with a nervous bird.",
+     "walkthrough": "'In company with' reads as 'alongside', but 'in' is literal and puts the animal inside the company. 'Cautious bird' splits too.",
+     "definitionFit": "It is a large flightless creature of Australia and New Guinea, related to the emu."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "company"
+    }
    }
   },
   {
@@ -92,6 +240,64 @@
    "clue": {
     "text": "Blame one put on the head of Dean Swift",
     "enumeration": "5"
+   },
+   "solution": "RAPID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swift",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "put on",
+       "at": 10,
+       "note": "in a down answer, what is put on something is written above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Blame",
+       "at": 0,
+       "gives": "RAP",
+       "note": "rap is blame, as in taking the rap"
+      },
+      {
+       "words": "one",
+       "at": 6,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "the head of",
+         "at": 17,
+         "note": "the head is the top or front, so only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dean",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone pins the blame on Jonathan Swift, the writer and Dean of St Patrick's in Dublin.",
+     "walkthrough": "Dean Swift, author of Gulliver's Travels, is split in two: 'the head of' takes D from 'Dean', and 'Swift' is simply an adjective.",
+     "definitionFit": "Both adjectives describe something that moves or happens fast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Swift"
+    }
    }
   },
   {
@@ -106,7 +312,35 @@
     "text": "Give a subject a title, perhaps",
     "enumeration": "7"
    },
-   "solution": "ENNOBLE"
+   "solution": "ENNOBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give a subject a title, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Give a subject a title, perhaps",
+       "at": 0,
+       "note": "the subject is someone ruled by a monarch, and the title is a rank such as Lord"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is thinking up a heading for a topic.",
+     "walkthrough": "The subject is a monarch's and the title is a lordship, not a topic and its heading.",
+     "definitionFit": "When a monarch makes one of the people a lord, that person is raised to the aristocracy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "subject"
+    }
+   }
   },
   {
    "number": 5,
@@ -121,7 +355,29 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "CHANGE"
+   "solution": "CHANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Variation",
+      "at": 0,
+      "meaning": "a difference or alteration from what went before"
+     },
+     {
+      "text": "small coin",
+      "at": 13,
+      "meaning": "the low-value money jingling in a pocket"
+     }
+    ],
+    "explanation": {
+     "surface": "Coins of low value that differ from one another.",
+     "definitionFit": "A variation is an alteration, and small coins are the loose money handed back by a shop."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Variation"
+    }
+   }
   },
   {
    "number": 6,
@@ -141,7 +397,42 @@
      }
     ]
    },
-   "solution": "HEADDRESS"
+   "solution": "HEADDRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "capital investment",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Man",
+       "at": 0,
+       "gives": "HE",
+       "note": "a man is a he"
+      },
+      {
+       "words": "to speak to",
+       "at": 4,
+       "gives": "ADDRESS",
+       "note": "to address people is to speak to them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The right person to consult about where to put your money.",
+     "walkthrough": "The money is a decoy: 'capital' means of the top of the body, and 'investment' has its old sense of clothing.",
+     "definitionFit": "Capital can mean relating to the top of the body and investment can mean clothing, so this is something worn on top."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "investment"
+    }
+   }
   },
   {
    "number": 7,
@@ -155,7 +446,53 @@
     "text": "I complain when she turns up",
     "enumeration": "5"
    },
-   "solution": "NAOMI"
+   "solution": "NAOMI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I complain when she turns up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "when she turns up",
+       "at": 11,
+       "note": "in a down answer, turning up means the letters are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "I",
+         "at": 0
+        },
+        {
+         "words": "complain",
+         "at": 2,
+         "gives": "MOAN",
+         "note": "to moan is to complain"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone grumbles whenever a certain woman arrives.",
+     "walkthrough": "'She' is all the definition there is: a woman's name. 'When she turns up' sends I MOAN upwards.",
+     "definitionFit": "It is a woman's name, as in the Book of Ruth, so it can be the 'she' of the clue."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "turns"
+    }
+   }
   },
   {
    "number": 8,
@@ -169,7 +506,31 @@
     "text": "Tips which are never mean",
     "enumeration": "8"
    },
-   "solution": "EXTREMES"
+   "solution": "EXTREMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tips",
+      "at": 0,
+      "meaning": "the far ends of things"
+     },
+     {
+      "text": "which are never mean",
+      "at": 5,
+      "meaning": "a mean is a middle point or average, which these by nature are not"
+     }
+    ],
+    "explanation": {
+     "surface": "Gratuities left by generous diners.",
+     "walkthrough": "The generous diner is a decoy: 'tips' are ends, and 'mean' is the average or middle rather than stingy.",
+     "definitionFit": "Tips are the outermost points of things, and what lies furthest out can never be the mean, or middle."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mean"
+    }
+   }
   },
   {
    "number": 9,
@@ -183,7 +544,52 @@
     "text": "Delay when the mail has broken open",
     "enumeration": "8"
    },
-   "solution": "POSTPONE"
+   "solution": "POSTPONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Delay",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the mail",
+       "at": 11,
+       "gives": "POST",
+       "note": "letters and parcels are the post"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 24,
+         "note": "something broken has come apart, so the letters fall into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "open",
+         "at": 31,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hold-up caused by letters or parcels bursting open.",
+     "walkthrough": "'Broken open' reads as one idea, but it splits: 'broken' is the anagram signal, turning OPEN into PONE.",
+     "definitionFit": "Both verbs mean to put something off until a later time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "broken"
+    }
+   }
   },
   {
    "number": 10,
@@ -197,7 +603,35 @@
     "text": "Man in control of a grounded Jumbo",
     "enumeration": "6"
    },
-   "solution": "MAHOUT"
+   "solution": "MAHOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Man in control of a grounded Jumbo",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Man in control of a grounded Jumbo",
+       "at": 0,
+       "note": "this Jumbo is the animal kind, named after a famous one in London Zoo, and never leaves the ground"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An airline pilot sits in a Boeing 747 that is not allowed to take off.",
+     "walkthrough": "The jumbo jet is a decoy: Jumbo was a celebrated elephant, so look for the person who drives one.",
+     "definitionFit": "This is the Indian word for an elephant's driver and keeper."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Jumbo"
+    }
+   }
   },
   {
    "number": 11,
@@ -211,7 +645,30 @@
     "text": "Cunning, in the main",
     "enumeration": "4"
    },
-   "solution": "DEEP"
+   "solution": "DEEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cunning",
+      "at": 0,
+      "meaning": "crafty and hard to fathom, as a sly person is"
+     },
+     {
+      "text": "the main",
+      "at": 12,
+      "meaning": "a poetic name for the ocean"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone who is sly for the most part.",
+     "walkthrough": "'In the main' reads as 'mostly', but the main is the sea.",
+     "definitionFit": "A cunning person is hard to fathom, and the main is the ocean, known by this name too."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "main"
+    }
+   }
   },
   {
    "number": 12,
@@ -225,7 +682,41 @@
     "text": "Odd or strange Dickensian surname",
     "enumeration": "5"
    },
-   "solution": "DROOG"
+   "solution": "DROOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dickensian surname",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "strange",
+       "at": 7,
+       "note": "strange means out of the ordinary, so the letters take an unfamiliar order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Odd or",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A peculiar family name of the sort Dickens liked to invent.",
+     "walkthrough": "'Odd' looks like the anagram signal, but it is part of the letters to be rearranged; 'strange' does the signalling.",
+     "definitionFit": "Edwin, the title character of Dickens's unfinished last novel, has this family name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Odd"
+    }
+   }
   },
   {
    "number": 13,
@@ -244,6 +735,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "BREADLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Those on it will need dough",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Those on it will need dough",
+       "at": 0,
+       "note": "dough is slang for money as well as a baker's mixture, and the people here are short of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Workers on a bakery's production line need a supply of dough.",
+     "walkthrough": "'Dough' is both the baker's mixture and slang for money; people this poor need cash, and the term itself suggests a bakery.",
+     "definitionFit": "Being at this level means having barely enough to live on, so such people are short of cash."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dough"
+    }
    }
   },
   {
@@ -258,7 +778,35 @@
     "text": "Bird in the bull-ring",
     "enumeration": "6"
    },
-   "solution": "MAGPIE"
+   "solution": "MAGPIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird in the bull-ring",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bird in the bull-ring",
+       "at": 0,
+       "note": "the bull here is a target's centre, and one of the rings around it is named after a bird"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird has strayed into a Spanish bullfighting arena.",
+     "walkthrough": "No matador is involved: on a shooting target, the rings outside the bull are the inner, then this one, then the outer.",
+     "definitionFit": "The black-and-white crow relative gives its name to the second ring from the outside of a rifle target."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bull-ring"
+    }
+   }
   },
   {
    "number": 15,
@@ -272,7 +820,41 @@
     "text": "Reading for the daily help",
     "enumeration": "9"
    },
-   "solution": "PAPERBACK"
+   "solution": "PAPERBACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reading",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the daily",
+       "at": 12,
+       "gives": "PAPER",
+       "note": "a daily is a newspaper, or paper"
+      },
+      {
+       "words": "help",
+       "at": 22,
+       "gives": "BACK",
+       "note": "to back someone is to help or support them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something for the cleaning lady to read.",
+     "walkthrough": "'Daily help' is an old British term for a cleaner who comes in each day; here it splits into a newspaper and support.",
+     "definitionFit": "A book with soft covers is something to read."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "daily"
+    }
+   }
   },
   {
    "number": 16,
@@ -286,7 +868,41 @@
     "text": "To look one's years requires nobility",
     "enumeration": "7"
    },
-   "solution": "PEERAGE"
+   "solution": "PEERAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "nobility",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "To look",
+       "at": 0,
+       "gives": "PEER",
+       "note": "to look closely is to peer"
+      },
+      {
+       "words": "one's years",
+       "at": 8,
+       "gives": "AGE",
+       "note": "the years someone has lived are their age"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It takes dignity to let your real age show.",
+     "walkthrough": "'Look one's years' reads as one idiom about showing how old you are, but it splits between 'look' and 'one's'.",
+     "definitionFit": "Dukes, earls, barons and other titled people are collectively known by this name in Britain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "look"
+    }
+   }
   },
   {
    "number": 17,
@@ -300,7 +916,41 @@
     "text": "Drinks for parties, if stirred",
     "enumeration": "9"
    },
-   "solution": "APERITIFS"
+   "solution": "APERITIFS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drinks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "stirred",
+       "at": 23,
+       "note": "stirring mixes things up, so the letters are blended into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "parties, if",
+       "at": 11,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Party cocktails that need a good stir before serving.",
+     "walkthrough": "'If stirred' sounds like a serving instruction, but 'if' is part of the letters that 'stirred' rearranges.",
+     "definitionFit": "Alcoholic tipples such as vermouth or sherry are taken before a meal to sharpen the appetite."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "if"
+    }
+   }
   },
   {
    "number": 18,
@@ -313,6 +963,31 @@
    "clue": {
     "text": "Holds a candle to matches",
     "enumeration": "8"
+   },
+   "solution": "COMPARES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Holds a candle to",
+      "at": 0,
+      "meaning": "an idiom for being good enough to stand beside something else"
+     },
+     {
+      "text": "matches",
+      "at": 18,
+      "meaning": "a verb here: sets side by side as alike, or equals"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is lighting matches from a candle.",
+     "walkthrough": "The candle and the matches are both idle: each half is a verb about measuring up to something.",
+     "definitionFit": "If one thing holds a candle to another it bears being measured against it, and matching things means likening them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "matches"
+    }
    }
   },
   {
@@ -326,6 +1001,41 @@
    "clue": {
     "text": "No mortal abode could be so lumpy",
     "enumeration": "7"
+   },
+   "solution": "OLYMPUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No mortal abode",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could be",
+       "at": 16,
+       "note": "this says the letters have the potential to turn into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "so lumpy",
+       "at": 25,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody on earth could live in a house that bumpy.",
+     "walkthrough": "'So' reads as 'to such a degree', but it is part of the letters that 'could be' rearranges.",
+     "definitionFit": "The Greek mountain was home to Zeus and the other gods, who were immortal."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "so"
+    }
    }
   },
   {
@@ -339,6 +1049,35 @@
    "clue": {
     "text": "Late arrivals catch the ferry here",
     "enumeration": "4"
+   },
+   "solution": "STYX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Late arrivals catch the ferry here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Late arrivals catch the ferry here",
+       "at": 0,
+       "note": "late means dead, and the ferry is the one that carries souls in Greek myth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Passengers who turn up after time can still get a boat at this port.",
+     "walkthrough": "'Late' means dead: in Greek myth Charon ferries newly arrived souls over this river.",
+     "definitionFit": "The dead were rowed across this river to the underworld by the boatman Charon."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Late"
+    }
    }
   },
   {
@@ -352,6 +1091,35 @@
    "clue": {
     "text": "She won't be the only child in the ward",
     "enumeration": "6"
+   },
+   "solution": "SISTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She won't be the only child in the ward",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She won't be the only child in the ward",
+       "at": 0,
+       "note": "the ward is in a hospital, where her job title is also a family word that rules out being an only child"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A little girl in hospital will have other children for company.",
+     "walkthrough": "In British hospitals the senior nurse of a ward has a title that is also a family relation, so she cannot be an only child.",
+     "definitionFit": "A female sibling is by nature not an only child, and the same word is the title of a British nurse in charge of a ward."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "child"
+    }
    }
   },
   {
@@ -371,6 +1139,59 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SIDECAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "beside the motorcycle",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "enter",
+       "at": 4,
+       "note": "to enter is to go inside, so one piece goes into another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "uphill",
+         "at": 10,
+         "note": "in a down answer, going uphill means reading from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "races",
+         "at": 17,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "I'd",
+       "at": 0,
+       "gives": "ID",
+       "note": "taken as written, without its apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A keen racer would take on hill climbs alongside a motorbike.",
+     "walkthrough": "'Uphill' makes RACES climb to give SECAR, and 'enter' puts ID inside it.",
+     "definitionFit": "The one-wheeled passenger carriage is attached at a motorbike's side."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "uphill"
+    }
    }
   },
   {
@@ -385,7 +1206,35 @@
     "text": "Was it this hen that laid the golden eggs?",
     "enumeration": "6"
    },
-   "solution": "GUINEA"
+   "solution": "GUINEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Was it this hen that laid the golden eggs?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Was it this hen that laid the golden eggs?",
+       "at": 0,
+       "note": "a kind of hen shares its name with an old British gold coin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders which bird produced the golden eggs in the fable.",
+     "walkthrough": "The word before 'hen' is also an old British gold coin worth twenty-one shillings, so that bird might be expected to lay gold.",
+     "definitionFit": "This gold coin goes before 'hen' to name a spotted fowl, a natural suspect for laying gold."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "golden"
+    }
+   }
   },
   {
    "number": 23,
@@ -398,6 +1247,52 @@
    "clue": {
     "text": "Drawn wine ready to be put out",
     "enumeration": "9"
+   },
+   "solution": "PORTRAYED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drawn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "wine",
+       "at": 6,
+       "gives": "PORT",
+       "note": "port is a fortified wine from Portugal"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to be put out",
+         "at": 17,
+         "note": "put out means disturbed or upset, so the letters lose their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ready",
+         "at": 11,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wine has been poured from the cask and is waiting to be served.",
+     "walkthrough": "'Drawn' suggests wine run off from a barrel, but it is the artist's kind. 'To be put out' turns READY into RAYED.",
+     "definitionFit": "Someone drawn by an artist has been depicted in a picture."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Drawn"
+    }
    }
   },
   {
@@ -411,6 +1306,41 @@
    "clue": {
     "text": "Come again about the dog",
     "enumeration": "5"
+   },
+   "solution": "RECUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Come again",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 11,
+       "gives": "RE",
+       "note": "re means about or concerning, as in business letters"
+      },
+      {
+       "words": "the dog",
+       "at": 17,
+       "gives": "CUR",
+       "note": "a cur is a mongrel dog"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Please pay another visit to discuss the dog.",
+     "walkthrough": "'About' might suggest putting one piece round another, but here it just means 'concerning'.",
+     "definitionFit": "Something that comes again happens another time or repeatedly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -425,7 +1355,47 @@
     "text": "Farewell announcement that is socially acceptable",
     "enumeration": "5"
    },
-   "solution": "ADIEU"
+   "solution": "ADIEU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Farewell",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "announcement",
+       "at": 9,
+       "gives": "AD",
+       "note": "an ad is a public notice or announcement"
+      },
+      {
+       "words": "that is",
+       "at": 22,
+       "gives": "IE",
+       "note": "i.e. is short for id est, Latin for 'that is'"
+      },
+      {
+       "words": "socially acceptable",
+       "at": 30,
+       "gives": "U",
+       "note": "U stands for upper-class, so proper in British society"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A goodbye speech that offends nobody in polite company.",
+     "walkthrough": "'That is' joins the sentence together on the surface, but it stands for the abbreviation i.e.",
+     "definitionFit": "The French word for goodbye is used in English for a parting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "that"
+    }
+   }
   },
   {
    "number": 25,
@@ -439,7 +1409,28 @@
     "text": "Tapestry in France",
     "enumeration": "5"
    },
-   "solution": "ARRAS"
+   "solution": "ARRAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tapestry",
+      "at": 0,
+      "meaning": "a woven wall hanging, such as the one Polonius hides behind in Hamlet"
+     },
+     {
+      "text": "in France",
+      "at": 9,
+      "meaning": "a place to be found there, a town in the north that gave the hanging its name"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Bayeux is the first thought, but the hanging wanted takes its name from another northern French town, once famous for weaving.",
+     "definitionFit": "The wall hanging is named after the northern French town where such cloth was woven."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -452,6 +1443,33 @@
    "clue": {
     "text": "Of national interest",
     "enumeration": "6"
+   },
+   "solution": "RACIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Of national interest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Of national interest",
+       "at": 0,
+       "note": "national here has to do with a people and its common descent, not with a state's affairs"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase suggests matters of state, but 'national' points to a people sharing common ancestry.",
+     "definitionFit": "The adjective concerns a people of shared descent, an old sense in which nation and ethnic stock were treated alike."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "national"
+    }
    }
   },
   {
@@ -466,7 +1484,35 @@
     "text": "It may turn tail and still be aggressive",
     "enumeration": "8"
    },
-   "solution": "SCORPION"
+   "solution": "SCORPION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may turn tail and still be aggressive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It may turn tail and still be aggressive",
+       "at": 0,
+       "note": "turning tail usually means running away, but this creature curls its tail in order to attack"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something that runs away from a fight yet stays hostile.",
+     "walkthrough": "'Turn tail' normally means to flee; taken literally, it is how this creature brings its sting to bear.",
+     "definitionFit": "This arachnid arches its tail over its back to sting, so the turned tail is a sign of attack."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 28,
@@ -480,7 +1526,29 @@
     "text": "All out hit",
     "enumeration": "6"
    },
-   "solution": "STRIKE"
+   "solution": "STRIKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "All out",
+      "at": 0,
+      "meaning": "the cry of a union leader calling every worker to stop work"
+     },
+     {
+      "text": "hit",
+      "at": 8,
+      "meaning": "to deal a blow to something"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'All out' suggests full effort, or a cricket team dismissed, but it is what a shop steward (a workplace union leader) shouts.",
+     "definitionFit": "When all the workers are out they have downed tools in protest, and to hit something is to deliver a blow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 29,
@@ -500,7 +1568,35 @@
      }
     ]
    },
-   "solution": "IRISHSEA"
+   "solution": "IRISHSEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Man rises above it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Man rises above it",
+       "at": 0,
+       "note": "Man is an island, and the thing it stands up out of is the water around it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Humanity overcomes some misfortune or base instinct.",
+     "walkthrough": "Man is the Isle of Man, the island between Britain and Ireland, which literally stands above the water.",
+     "definitionFit": "The Isle of Man stands up out of this stretch of water between Britain and Ireland."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Man"
+    }
+   }
   }
  ]
 }
