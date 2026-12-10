@@ -39,7 +39,8 @@ reads with tools/ocr_clues.py's readers and the VLM.
 that grid at the top pyramid level (~40+ px a cell) as downloads.TROVE_CLUES/<id>/zone<N>_full.png
 (N its place in meta.json's zones), fetching the article first when it is not cached; --limit
 counts grids made. An article with none is marked <id>/solution_grid.none. The nightly unit of a
-new article does the same. These are not clue zones: media_manifest.zone_number tells them apart.
+new article does the same. Trust only <id>/solution_full.json (its "images" are paths relative to <id>/, possibly
+into a sibling article of the date): other zone*_full.png files are rejected crops. These are not clue zones: media_manifest.zone_number tells them apart.
 `zones`: given ids it fetches those; given none it fetches the articles whose filing
 ledger row (<out>/filed.jsonl) is pending and that have no zones yet, oldest
 first. Filers only read caches, so this is how a pending article gets its
@@ -65,6 +66,7 @@ No account and no API key. Three anonymous mechanisms, all plain HTTP:
 """
 import argparse
 import contextlib
+import datetime
 import glob
 import hashlib
 import html
@@ -387,34 +389,33 @@ SOLUTION_JSON = "solution_full.json"
 
 
 def solution_zones(meta, ocr):
-    """[(index in meta["zones"], zone)] that may be the solution grid article `meta` prints, largest first.
+    """[(index in meta["zones"], zone)] that may be the solution grid article `meta` prints, smallest first (the solution is a thumbnail beside the puzzle).
     The article's OCR says "Yesterday's solution/cryptic/..." and a square zone at least 300px wide
     other than the puzzle's own grid (meta["grid"], the largest square one) holds it. A "Solution"
     article that is the grid alone (1968-81) has that grid as the solution."""
     grid = meta.get("grid")
-    if YESTERDAY_RE.search(ocr):
-        sq = [(i, z) for i, z in enumerate(meta["zones"])
-              if z != grid and z["w"] >= 300 and 0.75 <= z["w"] / z["h"] <= 1.33]
-        return sorted(sq, key=lambda iz: -iz[1]["w"] * iz[1]["h"])
-    if grid and "solution" in (meta.get("title") or "").lower():
+    if not YESTERDAY_RE.search(ocr) and grid and "solution" in (meta.get("title") or "").lower():
         return [(meta["zones"].index(grid), grid)]
-    return []
+    # Without "Yesterday's" in the OCR (the scan's text is often cut or misread: 1985) the geometry
+    # alone nominates the zones and looks_like_grid() tests each one.
+    sq = [(i, z) for i, z in enumerate(meta["zones"])
+          if z != grid and z["w"] >= 300 and 0.75 <= z["w"] / z["h"] <= 1.33]
+    return sorted(sq, key=lambda iz: iz[1]["w"] * iz[1]["h"])
 
 
-def looks_like_grid(img, rules=6):
+def looks_like_grid(img, rules=9):
     """Whether grey image `img` is a ruled grid, not a column of text: at least `rules` separate
     dark rows and columns lying across most of its width and height (a square zone of clue text
     is as square as a grid and the OCR says "yesterday" for both)."""
     import numpy
     dark = numpy.asarray(img.convert("L")) < 110
 
-    def lines(frac):
-        # Runs of dark rows (or columns); a filled grid's rules merge into the letters at one
-        # threshold and stand out at the other, so the better of the two counts.
-        def runs(on):
-            return int(on[0]) + int((on[1:] & ~on[:-1]).sum())
-        return max(runs(frac > 0.5), runs(frac > 0.3))
-    return lines(dark.mean(axis=1)) >= rules and lines(dark.mean(axis=0)) >= rules
+    def runs(frac, t):
+        on = numpy.concatenate(([False], frac > t, [False]))
+        return int((on[1:] & ~on[:-1]).sum())
+    # A filled grid's rules merge into its letters at one threshold and stand out at another, so the
+    # best of three counts, the lesser axis (measured on 14 grids, 9+ on every one; 4 text zones, 7 at most).
+    return max(min(runs(dark.mean(axis=0), t), runs(dark.mean(axis=1), t)) for t in (0.5, 0.4, 0.3)) >= rules
 
 
 def solution_images(zones, aid):
@@ -432,44 +433,124 @@ def fetch_solution(tv, out, zones, aid):
     (fetching the article first when it is not cached). Returns a line for the log, None when the
     article is already done; one with no such zone is marked (NO_SOLUTION) and not asked again."""
     d = os.path.join(zones, str(aid))
-    if solution_images(zones, aid) or os.path.exists(os.path.join(d, NO_SOLUTION)):
+    if solution_images(zones, aid) or none_marked(d):
         return None
+    got = grid_from(tv, out, zones, aid)
+    tried = got[3]
+    # The solution may sit in another crossword article of the page's date.
+    for sib in () if got[0] else siblings(out, aid)[:4]:
+        got = grid_from(tv, out, zones, sib)
+        tried += got[3]
+        if got[0]:
+            got = (os.path.join("..", sib, got[0]),) + got[1:3] + (tried,)
+            break
+    os.makedirs(d, exist_ok=True)
+    if not got[0]:
+        with atomic(os.path.join(d, NO_SOLUTION)) as f:
+            f.write(f"{NONE_VERSION}: no solution grid, {tried} zone(s) tried\n")
+        return f"{aid}: no solution zone ({tried} tried)"
+    with atomic(os.path.join(d, SOLUTION_JSON)) as f:
+        json.dump({"images": [got[0]], "sizes": [got[1]], "level": got[2]}, f)
+    return f"{aid}: {got[0]} {got[1][0]}x{got[1][1]} (level {got[2]})"
+
+
+#: A marker written by an older rule (NONE_VERSION differs) is asked again and rewritten.
+NONE_VERSION = "v2"
+
+
+def none_marked(d):
+    try:
+        with open(os.path.join(d, NO_SOLUTION)) as f:
+            return f.read().startswith(NONE_VERSION)
+    except OSError:
+        return False
+
+
+def grid_from(tv, out, zones, aid):
+    """(image name, size, level, zones tried) of the solution grid article `aid` prints, saved under
+    <zones>/<aid>/ (the article fetched first when not cached); name None when it prints none."""
     if not os.path.exists(os.path.join(out, str(aid), "meta.json")):
         tv.fetch_article(aid)
     with open(os.path.join(out, str(aid), "meta.json")) as f:
         meta = json.load(f)
     with open(os.path.join(out, str(aid), "ocr.txt")) as f:
         ocr = f.read()
-    os.makedirs(d, exist_ok=True)
-    names, sizes, tried = [], [], 0
+    tried = 0
     for i, z in solution_zones(meta, ocr):
         img, level = tv.crop(z["page"], z, pad=6, min_width=FULL_WIDTH)
         tried += 1
         if looks_like_grid(img):
-            names.append(f"zone{i}_full.png")
-            sizes.append(list(img.size))
-            with atomic(os.path.join(d, names[-1]), "wb") as f:
+            name = f"zone{i}_full.png"
+            os.makedirs(os.path.join(zones, str(aid)), exist_ok=True)
+            with atomic(os.path.join(zones, str(aid), name), "wb") as f:
                 img.save(f, format="PNG")
-            break   # the largest zone that is ruled is the solution; a smaller one is a puzzle in the page
-    if not names:
-        with atomic(os.path.join(d, NO_SOLUTION)) as f:
-            f.write(f"no solution grid: {tried} square zone(s) tried\n")
-        return f"{aid}: no solution zone ({tried} tried)"
-    with atomic(os.path.join(d, SOLUTION_JSON)) as f:
-        json.dump({"images": names, "sizes": sizes, "level": level}, f)
-    return f"{aid}: {names[0]} {sizes[0][0]}x{sizes[0][1]} (level {level}) {meta.get('title', '')}"
+            # the smallest ruled zone is the solution, a larger one the page's own puzzle
+            return name, list(img.size), level, tried
+    return None, None, None, tried
 
 
-def wanted_articles(want, year=None):
-    """[(article id, date)] of the Canberra rows of the want-list tsv (solutions_wanted.py --tsv) whose
-    edition is trove/<article>/<date>, oldest first, those of `year` only when given."""
+_INDEX = {}
+
+
+def index_by_date(out, year):
+    """{date: [(id, title, snippet)]} of the Canberra index's hits of `year`."""
+    if year not in _INDEX:
+        by = {}
+        try:
+            with open(os.path.join(out, "index", f"{year}.jsonl"), encoding="utf-8") as f:
+                for h in map(json.loads, f):
+                    try:
+                        day = datetime.datetime.strptime(h["date"], "%A %d %B %Y").date()
+                    except (KeyError, TypeError, ValueError):
+                        continue
+                    by.setdefault(day, []).append((str(h["id"]), h.get("title") or "", h.get("snippet") or ""))
+        except OSError:
+            pass
+        _INDEX[year] = by
+    return _INDEX[year]
+
+
+CROSSWORDISH = re.compile(r"crossword|cryptic|quick|solution", re.IGNORECASE)
+
+
+def day_hits(out, day):
+    """The ids of the index's crossword-looking articles of `day` (a date)."""
+    return [a for a, t, s in index_by_date(out, day.year).get(day, ())
+            if CROSSWORDISH.search(t) and not re.search(r"quiz", t, re.IGNORECASE)]
+
+
+def siblings(out, aid):
+    """The other crossword articles of article `aid`'s date, off the index and its meta.json title
+    ("07 Jan 1985 - ...")."""
+    try:
+        with open(os.path.join(out, str(aid), "meta.json")) as f:
+            title = json.load(f).get("title") or ""
+        day = datetime.datetime.strptime(title[:11], "%d %b %Y").date()
+    except (OSError, ValueError):
+        return []
+    return [a for a in day_hits(out, day) if a != str(aid)]
+
+
+def wanted_articles(want, year=None, out=None):
+    """[(article id, date)] of the Canberra rows of the want-list tsv (solutions_wanted.py --tsv),
+    oldest first, those of `year` only when given. The edition is trove/<article>/<date>; a row whose
+    edition is trove/<date> (no article in the index when the list was made) is looked up in the
+    index (`out`) for the crossword-looking articles of that date and the two after."""
     rows = []
     with open(want, encoding="utf-8") as f:
         for line in f:
             cols = line.rstrip("\n").split("\t")
-            m = re.fullmatch(r"trove/(\d+)/(\d{4}-\d\d-\d\d)", cols[1]) if len(cols) > 1 else None
-            if cols[0].startswith("canberra-") and m and (year is None or m.group(2).startswith(f"{year}-")):
+            if not cols[0].startswith("canberra-") or len(cols) < 2:
+                continue
+            m = re.fullmatch(r"trove/(?:(\d+)/)?(\d{4}-\d\d-\d\d)", cols[1])
+            if not m or (year is not None and not m.group(2).startswith(f"{year}-")):
+                continue
+            if m.group(1):
                 rows.append((m.group(1), m.group(2)))
+            elif out:
+                day = datetime.date.fromisoformat(m.group(2))
+                rows += [(a, m.group(2)) for k in range(3)
+                         for a in day_hits(out, day + datetime.timedelta(days=k))]
     return sorted(dict.fromkeys(rows), key=lambda r: r[1])
 
 
@@ -638,10 +719,10 @@ def main():
     t0 = time.time()
     failed, stopped = 0, False
     if a.cmd == "solutions":
-        rows = wanted_articles(a.want, a.year) if a.want else []
+        rows = wanted_articles(a.want, a.year, a.out) if a.want else []
         ids = a.args or [aid for aid, _ in rows
                          if not solution_images(a.zones_out, aid)
-                         and not os.path.exists(os.path.join(a.zones_out, aid, NO_SOLUTION))]
+                         and not none_marked(os.path.join(a.zones_out, aid))]
         print(f"{len(ids)} article(s) to look for a solution grid in", flush=True)
         made = []
 
