@@ -336,7 +336,7 @@ ACQUIRED_BY = {
                 "the grid read from its pixels and the clues by OCR, filed unsolved"},
     "tools/ft_pdf_puzzles.py": {
         "channel": "publisher",
-        "what": "the FT's printable crossword PDF on media.ft.com, its grid read "
+        "what": "the FT's printable crossword PDF on media.ft.com (later im.ft-static.com, prod-upp-image-read.ft.com), its grid read "
                 "from the vector art, answers from a fifteensquared write-up"},
     "tools/ft_pdf_puzzles.py --wayback": {
         "channel": "wayback",
@@ -404,6 +404,11 @@ ACQUISITION_BY_SOURCE = {
     # The FT's printable PDFs of 2006-2012, before fifteensquared printed clues.
     ("ftcryptic", "media.ft.com"): ("tools/ft_pdf_puzzles.py",
                                     "tools/ft_pdf_puzzles.py --wayback"),
+    # From 2013 the same PDFs sit on im.ft-static.com, from 2018 on prod-upp-image-read.ft.com.
+    ("ftcryptic", "im.ft-static.com"): ("tools/ft_pdf_puzzles.py",
+                                        "tools/ft_pdf_puzzles.py --wayback"),
+    ("ftcryptic", "prod-upp-image-read.ft.com"): ("tools/ft_pdf_puzzles.py",
+                                                  "tools/ft_pdf_puzzles.py --wayback"),
     # A second series off fifteensquared, which BLOG_FILER names the FT's filer for.
     ("azed", "fifteensquared.net"): ("tools/azed_puzzles.py",),
     ("azed", "archive.org"): ("tools/azed_scans.py",),
