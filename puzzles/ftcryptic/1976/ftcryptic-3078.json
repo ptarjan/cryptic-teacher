@@ -15,8 +15,46 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
+  "printed": {
+   "1-across": "SLINGERS",
+   "1-down": "SECOND",
+   "2-down": "INTHEWELL",
+   "3-down": "GULES",
+   "4-down": "RUNDOWN",
+   "5-across": "BUSTLE",
+   "6-down": "UNCLEPAUL",
+   "7-down": "THEME",
+   "8-down": "ESTIMATE",
+   "10-across": "ACCENT",
+   "11-down": "ETON",
+   "12-across": "NEEDS",
+   "13-across": "ONTHEBEAM",
+   "14-across": "LESSON",
+   "15-down": "SPINDRIFT",
+   "16-across": "NEAREST",
+   "17-down": "EVOLUTION",
+   "18-down": "BRASSHAT",
+   "19-across": "ROLLING",
+   "20-down": "GOON",
+   "21-across": "IGLOOS",
+   "21-down": "INFERNO",
+   "22-down": "BONNIE",
+   "23-across": "SOUNDSOFF",
+   "24-down": "UMBRA",
+   "25-across": "DOURO",
+   "25-down": "DRAFT",
+   "26-across": "HYBRID",
+   "27-across": "ARCADIAN",
+   "28-across": "TRAITS"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +68,11 @@
     "text": "Wait aboard for the old artillery",
     "enumeration": "8"
    },
-   "solution": "SLINGERS"
+   "solution": "SLINGERS",
+   "annotationWithheld": {
+    "why": "Wait aboard for the old artillery: LINGER (wait) goes inside SS (a ship), but 'aboard' alone must both give SS and signal the insertion, so one word does two jobs",
+    "clue": "Wait aboard for the old artillery"
+   }
   },
   {
    "number": 1,
@@ -44,7 +86,29 @@
     "text": "Support of inferior quality",
     "enumeration": "6"
    },
-   "solution": "SECOND"
+   "solution": "SECOND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Support",
+      "at": 0,
+      "meaning": "to back a proposal formally in a debate"
+     },
+     {
+      "text": "of inferior quality",
+      "at": 8,
+      "meaning": "not of the top grade, as goods with a flaw"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Support' is a verb from formal debate, where a motion needs a backer.",
+     "definitionFit": "To back a motion is the verb; goods below the top grade are the adjective."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Support"
+    }
+   }
   },
   {
    "number": 2,
@@ -68,7 +132,53 @@
      }
     ]
    },
-   "solution": "INTHEWELL"
+   "solution": "INTHEWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pussy's whereabouts",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "A strange",
+         "at": 0,
+         "note": "strange means odd or unfamiliar, so letters take a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hint",
+         "at": 10,
+         "note": "taken as written, the letters to rearrange"
+        }
+       ]
+      },
+      {
+       "words": "Surrey town",
+       "at": 18,
+       "gives": "EWELL",
+       "note": "Ewell is a town in Surrey, the county south-west of London"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A curious clue found in an English town shows where the missing cat is.",
+     "walkthrough": "'A strange' makes INTH from HINT. The nursery rhyme runs 'Ding dong bell, pussy's...'.",
+     "definitionFit": "The nursery rhyme 'Ding Dong Bell' says the cat has fallen down there."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hint"
+    }
+   }
   },
   {
    "number": 3,
@@ -79,10 +189,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "And threw warm Madeline's fair breast (Keats)",
+    "text": "And threw warm — on Madeline's fair breast (Keats)",
     "enumeration": "5"
    },
-   "solution": "GULES"
+   "solution": "GULES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "And threw warm — on Madeline's fair breast (Keats)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "And threw warm — on Madeline's fair breast (Keats)",
+       "at": 0,
+       "note": "a line of Keats with one word left out: a heraldic term for the red cast by stained glass"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line is from 'The Eve of St Agnes', where moonlight shines through a stained-glass window.",
+     "definitionFit": "The missing word is heraldry's name for red, the colour the moonlit window throws on Madeline."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -93,7 +228,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Recapitulation for une in poor health",
+    "text": "Recapitulation for one in poor health",
     "enumeration": "3,4",
     "separators": [
      {
@@ -102,7 +237,28 @@
      }
     ]
    },
-   "solution": "RUNDOWN"
+   "solution": "RUNDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Recapitulation",
+      "at": 0,
+      "meaning": "a quick summary of the main points"
+     },
+     {
+      "text": "one in poor health",
+      "at": 19,
+      "meaning": "describes a person who is tired and unwell, so it gives an adjective"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The summary is usually written as one word; the adjective for a sickly person is the two-word form.",
+     "definitionFit": "A brief summary is the noun; someone exhausted and weak is described by the adjective."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -116,7 +272,29 @@
     "text": "Hurry behind a woman's skirts",
     "enumeration": "6"
    },
-   "solution": "BUSTLE"
+   "solution": "BUSTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hurry",
+      "at": 0,
+      "meaning": "to rush about busily"
+     },
+     {
+      "text": "behind a woman's skirts",
+      "at": 6,
+      "meaning": "a frame or pad once worn at the back to puff out a dress"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Behind' says where the Victorian dress frame sat; it is not telling you to place letters.",
+     "definitionFit": "To rush around busily is the verb; the Victorian frame padding out the back of a dress is the noun."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "behind"
+    }
+   }
   },
   {
    "number": 6,
@@ -136,7 +314,49 @@
      }
     ]
    },
-   "solution": "UNCLEPAUL"
+   "solution": "UNCLEPAUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from South Africa",
+      "at": 27,
+      "note": "points to a person from that country, a Boer leader known by a nickname"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "accompanies",
+       "at": 6,
+       "note": "accompanies means goes along with, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "relative",
+       "at": 18,
+       "gives": "UNCLE",
+       "note": "an uncle is a member of one's family"
+      },
+      {
+       "words": "Saint",
+       "at": 0,
+       "gives": "PAUL",
+       "note": "St Paul, the apostle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holy man travels with a family member from the Cape.",
+     "walkthrough": "The definition points to Paul Kruger, the Boer president of the Transvaal, known by this nickname ('Oom Paul' in Afrikaans).",
+     "definitionFit": "It was the affectionate nickname of the Boer statesman Kruger, president of the Transvaal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "relative"
+    }
+   }
   },
   {
    "number": 7,
@@ -150,7 +370,61 @@
     "text": "You'll find me up in the subject",
     "enumeration": "5"
    },
-   "solution": "THEME"
+   "solution": "THEME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "subject",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "You'll find",
+       "at": 0,
+       "note": "tells you something is to be discovered inside another thing"
+      },
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in means one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the",
+       "at": 21
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 15,
+         "note": "in a down answer, up means written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "me",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone says they are well versed in their field of study.",
+     "walkthrough": "'Up in' suggests being knowledgeable about a topic, but the two words do separate jobs: 'up' gives EM, and 'in' says where it goes.",
+     "definitionFit": "The topic that a talk or a piece of writing deals with."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 8,
@@ -164,7 +438,11 @@
     "text": "Set a time for the forecast",
     "enumeration": "8"
    },
-   "solution": "ESTIMATE"
+   "solution": "ESTIMATE",
+   "annotationWithheld": {
+    "why": "Set a time for the forecast: the answer is an anagram of SET A TIME defined by 'forecast', but every letter of 'Set a time' is fodder and the clue has no anagram indicator",
+    "clue": "Set a time for the forecast"
+   }
   },
   {
    "number": 9,
@@ -177,6 +455,42 @@
    "clue": {
     "text": "A client I upset in a famous conspiracy",
     "enumeration": "8"
+   },
+   "solution": "CATILINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in a famous conspiracy",
+      "at": 17,
+      "note": "describes a person by the plot that made them notorious"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 11,
+       "note": "upset means knocked over or disordered, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A client I",
+       "at": 0,
+       "note": "taken as written, eight letters of fodder"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A professional has offended a customer caught up in a notorious plot.",
+     "walkthrough": "The plot is the one against the Roman Republic in 63 BC, exposed by Cicero; the answer is its leader.",
+     "definitionFit": "This Roman senator led the plot to overthrow the Republic that Cicero denounced in 63 BC."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -191,7 +505,29 @@
     "text": "Stress characteristic utterance",
     "enumeration": "6"
    },
-   "solution": "ACCENT"
+   "solution": "ACCENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stress",
+      "at": 0,
+      "meaning": "emphasis laid on a syllable or a point"
+     },
+     {
+      "text": "characteristic utterance",
+      "at": 7,
+      "meaning": "the way of speaking that marks a region or group"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Stress' suggests strain, but it is emphasis in speech.",
+     "definitionFit": "Emphasis on a syllable is one sense; the other is a regional or personal way of pronouncing words."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stress"
+    }
+   }
   },
   {
    "number": 11,
@@ -205,7 +541,51 @@
     "text": "Oriental not up to college",
     "enumeration": "4"
    },
-   "solution": "ETON"
+   "solution": "ETON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "college",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Oriental",
+       "at": 0,
+       "gives": "E",
+       "note": "Oriental means eastern, abbreviated to E"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 13,
+         "note": "in a down answer, up means written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "not",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student from the East is not academically fit for higher education.",
+     "walkthrough": "'Not up to' reads as 'not good enough for', but 'up' turns NOT into TON and 'to' just links.",
+     "definitionFit": "The famous English boys' boarding school near Windsor has that word in its full name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 12,
@@ -219,7 +599,32 @@
     "text": "\"What fates impose, that men must — abide\" (Henry VII)",
     "enumeration": "5"
    },
-   "solution": "NEEDS"
+   "solution": "NEEDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"What fates impose, that men must — abide\" (Henry VII)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"What fates impose, that men must — abide\" (Henry VII)",
+       "at": 0,
+       "note": "a Shakespeare quotation with one word left out; the dash wants an old adverb meaning 'of necessity'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Shakespeare wrote no Henry VII: the line is spoken by King Edward in Henry VI, Part 3.",
+     "definitionFit": "The missing word is an old adverb meaning necessarily, often paired with 'must'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -243,7 +648,29 @@
      }
     ]
    },
-   "solution": "ONTHEBEAM"
+   "solution": "ONTHEBEAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Getting the message",
+      "at": 0,
+      "meaning": "understanding correctly, as a pilot does who is following a radio signal"
+     },
+     {
+      "text": "in naval direction",
+      "at": 20,
+      "meaning": "at right angles to a ship's length, straight out from its side"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first sense comes from aircraft steering by a radio signal; the second is a sailor's bearing.",
+     "definitionFit": "Slang for being on the right track comes from radio guidance; at sea it means directly out from the ship's side."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "message"
+    }
+   }
   },
   {
    "number": 14,
@@ -257,7 +684,36 @@
     "text": "With not so much to do, there is still something to learn",
     "enumeration": "6"
    },
-   "solution": "LESSON"
+   "solution": "LESSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "still something to learn",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "LESS ON",
+     "parts": [
+      {
+       "words": "With not so much to do",
+       "at": 0,
+       "note": "having a lighter programme than usual, with fewer engagements in the diary"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Even when you are not busy, life can teach you something.",
+     "walkthrough": "Someone busy has a lot on, so someone with a thinner diary has the opposite.",
+     "definitionFit": "A unit of teaching, or a moral drawn from experience, is a thing one studies and takes in."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "With"
+    }
+   }
   },
   {
    "number": 15,
@@ -271,7 +727,48 @@
     "text": "Spray gives meaning to the trip",
     "enumeration": "9"
    },
-   "solution": "SPINDRIFT"
+   "solution": "SPINDRIFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spray",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 20,
+       "note": "to here means added on to, so one piece is attached to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the trip",
+       "at": 23,
+       "gives": "SPIN",
+       "note": "a spin is a short pleasure trip, as in a car"
+      },
+      {
+       "words": "meaning",
+       "at": 12,
+       "gives": "DRIFT",
+       "note": "to get someone's drift is to catch their meaning"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sea foam makes a voyage worthwhile.",
+     "walkthrough": "'Gives meaning to the trip' also tells the order: the meaning is attached to the trip.",
+     "definitionFit": "Sea foam blown from the wave tops by the wind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "meaning"
+    }
+   }
   },
   {
    "number": 16,
@@ -285,7 +782,47 @@
     "text": "Those very close are in the home",
     "enumeration": "7"
    },
-   "solution": "NEAREST"
+   "solution": "NEAREST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Those very close",
+      "at": 0,
+      "note": "a plural phrase for the people most intimate with one, as in the saying that ends 'and dearest'"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in means one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the home",
+       "at": 24,
+       "gives": "NEST",
+       "note": "a nest is a bird's home"
+      },
+      {
+       "words": "are",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One's dearest relations are at the family house.",
+     "walkthrough": "The definition leans on the set phrase that pairs the answer with 'dearest', meaning close family.",
+     "definitionFit": "Paired with 'dearest', it names one's immediate family as a group, hence 'those'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "are"
+    }
+   }
   },
   {
    "number": 17,
@@ -299,7 +836,41 @@
     "text": "Outlive no strange development",
     "enumeration": "9"
    },
-   "solution": "EVOLUTION"
+   "solution": "EVOLUTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "development",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "strange",
+       "at": 11,
+       "note": "strange means odd or unfamiliar, so letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Outlive no",
+       "at": 0,
+       "note": "taken as written, nine letters of fodder"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice not to survive past any odd turn of events.",
+     "walkthrough": "'Strange development' wants to stay together, but the first word is the anagram signal and the second the definition.",
+     "definitionFit": "Gradual change into a more advanced form, as of species."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "strange"
+    }
+   }
   },
   {
    "number": 18,
@@ -310,7 +881,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Impudence the German has fur one of high rank",
+    "text": "Impudence the German has for one of high rank",
     "enumeration": "5,3",
     "separators": [
      {
@@ -319,7 +890,41 @@
      }
     ]
    },
-   "solution": "BRASSHAT"
+   "solution": "BRASSHAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one of high rank",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Impudence",
+       "at": 0,
+       "gives": "BRASS",
+       "note": "brass is cheek or effrontery"
+      },
+      {
+       "words": "the German has",
+       "at": 10,
+       "gives": "HAT",
+       "note": "'has' in the German language is 'hat'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A German is cheeky to a superior officer.",
+     "walkthrough": "'The German has' is not a person owning something: it asks for the German word for 'has'.",
+     "definitionFit": "Slang for a senior army officer, from the gilt decoration on the cap."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "has"
+    }
+   }
   },
   {
    "number": 19,
@@ -333,7 +938,29 @@
     "text": "Wealthy stock for rail travel",
     "enumeration": "7"
    },
-   "solution": "ROLLING"
+   "solution": "ROLLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wealthy",
+      "at": 0,
+      "meaning": "slang for very rich, short for having money to wallow in"
+     },
+     {
+      "text": "stock for rail travel",
+      "at": 8,
+      "meaning": "the kind of stock made up of railway engines and carriages"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Wealthy stock' suggests shares; the stock is railway vehicles, and the answer is the word that goes before it.",
+     "definitionFit": "Someone very rich is said to be so 'in it'; railway vehicles are called this kind of stock."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stock"
+    }
+   }
   },
   {
    "number": 20,
@@ -347,7 +974,48 @@
     "text": "The silly fellow ran off from the Burmese city",
     "enumeration": "4"
    },
-   "solution": "GOON"
+   "solution": "GOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The silly fellow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "off from",
+       "at": 21,
+       "note": "off from means gone away out of, so letters are taken from a longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Burmese city",
+       "at": 30,
+       "gives": "RANGOON",
+       "note": "Rangoon, now Yangon, was the capital of Burma"
+      },
+      {
+       "words": "ran",
+       "at": 17,
+       "note": "taken as written, the letters to remove"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A foolish chap fled from a town in Burma.",
+     "walkthrough": "'Ran off' looks like one verb, but it means that the letters RAN come off.",
+     "definitionFit": "A foolish or clownish person, as in Britain's radio comedy team led by Spike Milligan."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ran"
+    }
+   }
   },
   {
    "number": 21,
@@ -361,7 +1029,48 @@
     "text": "Cold accommodation for a pair in an Austrian resort",
     "enumeration": "6"
    },
-   "solution": "IGLOOS"
+   "solution": "IGLOOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cold accommodation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 30,
+       "note": "in means one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an Austrian resort",
+       "at": 33,
+       "gives": "IGLS",
+       "note": "Igls is a ski resort near Innsbruck"
+      },
+      {
+       "words": "a pair",
+       "at": 23,
+       "gives": "OO",
+       "note": "in cricket a pair is two scores of nought, written as two Os"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A couple on a skiing holiday get a chilly hotel room.",
+     "walkthrough": "In cricket, a batter out for nought in both innings gets 'a pair', hence two Os.",
+     "definitionFit": "Domed shelters built from blocks of snow house people in the Arctic."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "pair"
+    }
+   }
   },
   {
    "number": 21,
@@ -375,7 +1084,41 @@
     "text": "It is purgatory to deduce a refusal",
     "enumeration": "7"
    },
-   "solution": "INFERNO"
+   "solution": "INFERNO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is purgatory",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "deduce",
+       "at": 19,
+       "gives": "INFER",
+       "note": "to infer is to deduce"
+      },
+      {
+       "words": "a refusal",
+       "at": 26,
+       "gives": "NO",
+       "note": "no is the word of refusal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Having to work out that you have been turned down is torment.",
+     "walkthrough": "'Purgatory' is used loosely for a place of fiery torment; in Dante, Hell and Purgatory are separate books.",
+     "definitionFit": "Dante's name for Hell, a place of fiery suffering, loosely equated with the other place of punishment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "purgatory"
+    }
+   }
   },
   {
    "number": 22,
@@ -389,7 +1132,41 @@
     "text": "European capital that is fine in Scotland",
     "enumeration": "6"
    },
-   "solution": "BONNIE"
+   "solution": "BONNIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fine in Scotland",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "European capital",
+       "at": 0,
+       "gives": "BONN",
+       "note": "Bonn was the capital of West Germany when this clue appeared"
+      },
+      {
+       "words": "that is",
+       "at": 17,
+       "gives": "IE",
+       "note": "i.e. (id est) is Latin for 'that is'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A city on the Continent is pleasant when seen in Scotland.",
+     "walkthrough": "The puzzle dates from 1976, when Bonn was the West German capital.",
+     "definitionFit": "The Scots word for attractive or pleasing, as in a lovely lass."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "that"
+    }
+   }
   },
   {
    "number": 23,
@@ -409,7 +1186,30 @@
      }
     ]
    },
-   "solution": "SOUNDSOFF"
+   "solution": "SOUNDSOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blows his top",
+      "at": 0,
+      "meaning": "gives loud vent to anger"
+     },
+     {
+      "text": "backstage effects",
+      "at": 17,
+      "meaning": "noises made out of the audience's sight in a theatre"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "In a play script, a noise from the wings is marked 'off', which gives the theatrical reading.",
+     "definitionFit": "Someone ranting loudly does this; theatre noises made from the wings are the second sense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "effects"
+    }
+   }
   },
   {
    "number": 24,
@@ -423,7 +1223,29 @@
     "text": "In the dark spot the ghost",
     "enumeration": "5"
    },
-   "solution": "UMBRA"
+   "solution": "UMBRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In the dark spot",
+      "at": 0,
+      "meaning": "the darkest inner part of a shadow or of a sunspot"
+     },
+     {
+      "text": "the ghost",
+      "at": 17,
+      "meaning": "a shade or phantom, a sense from Latin"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Spot' reads as a verb meaning notice, but it belongs with 'dark' as a noun.",
+     "definitionFit": "Astronomers use it for the darkest part of a sunspot or shadow; from Latin 'shade' it also means a phantom."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spot"
+    }
+   }
   },
   {
    "number": 25,
@@ -437,7 +1259,48 @@
     "text": "River party includes what belongs to us",
     "enumeration": "5"
    },
-   "solution": "DOURO"
+   "solution": "DOURO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "River",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 12,
+       "note": "includes means holds within, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "party",
+       "at": 6,
+       "gives": "DO",
+       "note": "a do is a party"
+      },
+      {
+       "words": "what belongs to us",
+       "at": 21,
+       "gives": "OUR",
+       "note": "something belonging to us is our own"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Guests on a boating trip have our belongings with them.",
+     "walkthrough": "'River party' reads as one outing, but 'River' alone is the definition.",
+     "definitionFit": "It flows through Spain and Portugal to Oporto, passing the port-wine vineyards."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "party"
+    }
+   }
   },
   {
    "number": 25,
@@ -451,7 +1314,48 @@
     "text": "Crazy about the right money order",
     "enumeration": "5"
    },
-   "solution": "DRAFT"
+   "solution": "DRAFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "money order",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Crazy",
+       "at": 0,
+       "gives": "DAFT",
+       "note": "daft means silly or mad"
+      },
+      {
+       "words": "the right",
+       "at": 12,
+       "gives": "R",
+       "note": "R is the abbreviation for right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is very keen on getting the correct postal payment.",
+     "walkthrough": "'Crazy about' reads as 'very fond of', but the words work apart: 'about' wraps DAFT round R.",
+     "definitionFit": "A written instruction to a bank to pay out a sum."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 26,
@@ -465,7 +1369,34 @@
     "text": "Cross, but not necessarily angry",
     "enumeration": "6"
    },
-   "solution": "HYBRID"
+   "solution": "HYBRID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cross, but not necessarily angry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cross, but not necessarily angry",
+       "at": 0,
+       "note": "cross is not bad-tempered here but a noun from breeding: a mixture of two kinds"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Not necessarily angry' warns you off the usual sense of 'cross'; think of plant and animal breeding.",
+     "definitionFit": "The offspring of two different species or varieties is the result of interbreeding."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Cross"
+    }
+   }
   },
   {
    "number": 27,
@@ -479,7 +1410,48 @@
     "text": "Innocent magistrate in Irish island",
     "enumeration": "8"
    },
-   "solution": "ARCADIAN"
+   "solution": "ARCADIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Innocent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in means one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Irish island",
+       "at": 23,
+       "gives": "ARAN",
+       "note": "Aran is an island off the west of Ireland"
+      },
+      {
+       "words": "magistrate",
+       "at": 9,
+       "gives": "CADI",
+       "note": "a cadi is a judge in a Muslim country"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A blameless judge lives on an island off Ireland.",
+     "walkthrough": "'Innocent' seems to describe the magistrate, but it is the definition: the simple rural life of Arcadia.",
+     "definitionFit": "Arcadia was the poets' ideal of simple country life, so its people are unspoilt and guileless."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Innocent"
+    }
+   }
   },
   {
    "number": 28,
@@ -493,7 +1465,48 @@
     "text": "Features birds about the artist",
     "enumeration": "6"
    },
-   "solution": "TRAITS"
+   "solution": "TRAITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Features",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 15,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "birds",
+       "at": 9,
+       "gives": "TITS",
+       "note": "tits are small garden birds"
+      },
+      {
+       "words": "the artist",
+       "at": 21,
+       "gives": "RA",
+       "note": "RA is a Royal Academician, a member of Britain's Royal Academy of Arts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A show displays birds flying around a painter.",
+     "walkthrough": "'Features' reads as a verb but is a plural noun.",
+     "definitionFit": "Distinguishing qualities of a person or thing are its characteristics."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Features"
+    }
+   }
   },
   {
    "number": 29,
@@ -506,6 +1519,46 @@
    "clue": {
     "text": "The girl has a mount about ten",
     "enumeration": "8"
+   },
+   "solution": "HORTENSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 21,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a mount",
+       "at": 13,
+       "gives": "HORSE",
+       "note": "a horse is an animal for riding"
+      },
+      {
+       "words": "ten",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young rider goes out on a pony at roughly ten o'clock.",
+     "walkthrough": "'About ten' looks like a rough time or number, but 'about' wraps the mount round the word itself.",
+     "definitionFit": "It is a French female given name, so it can stand for a girl."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   }
  ]
