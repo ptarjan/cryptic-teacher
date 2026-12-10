@@ -321,7 +321,7 @@ barred = [".b..", "....", "....", "...."]   # agrees 15/16 with OPEN: REPORT_AGR
 loose = ["bb..", "b...", "....", "...."]    # 13/16: REPORT_NEAR only
 word_read = lambda report, lts: {"letters": sure, "full": full}
 none_read = lambda report, lts: {"letters": {}, "full": {}}
-near = lambda m: [{"grid": {"rows": loose}, "page": "near.pdf", "number": m}]
+near = lambda m: [{"grid": {"rows": loose, "lattice": [list(range(5)), list(range(5))]}, "page": "near.pdf", "number": m}]
 check("a filled grid under REPORT_AGREE two issues on, whose letters read as words, is the report",
       {"page": "near.pdf", "agrees": 0.812}, f.report_join(OPEN, near(3), word_read, number=1)[0].get("report"))
 check("nine issues on it is not (mirror)", True,
