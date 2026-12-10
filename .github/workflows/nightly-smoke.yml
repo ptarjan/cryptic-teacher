@@ -44,8 +44,8 @@ jobs:
       - uses: actions/cache/restore@v5
         with:
           path: og
-          key: og-cards-${{ github.sha }}
-          restore-keys: og-cards-
+          key: og-all-${{ github.sha }}
+          restore-keys: og-all-
       - uses: actions/cache/restore@v5
         with:
           path: .page-cache.tar

@@ -234,11 +234,13 @@ jobs:
       # The cards (~570MB of PNGs) change a few files a night, so the cache
       # carries them and their manifest and make_og.sh draws only the ones whose
       # inputs moved. Per-commit key so every run saves; restore-keys takes the
-      # newest.
+      # newest. The family is og-all-, not og-cards-: the og-cards- caches held
+      # only a year of cards (the rest were pruned), and og-all- was seeded from
+      # the full site's artifact (96,000 cards, 2.1GB) so they are not drawn again.
       - name: Restore the social cards
         env:
-          CB_KEY: og-cards-${{ github.sha }}
-          CB_RESTORE_KEYS: og-cards-
+          CB_KEY: og-all-${{ github.sha }}
+          CB_RESTORE_KEYS: og-all-
           CB_PATH: og
         run: bash tools/cache_bg.sh bg restore cards
       # The pages this deploy changes, for IndexNow once it is live. A cold cache
@@ -427,7 +429,7 @@ jobs:
       - name: Save the social cards
         if: ${{ fromJSON(steps.cards_drawn.outputs.drawn || '0') >= 25 || fromJSON(steps.cards_drawn.outputs.pruned || '0') >= 500 }}
         env:
-          CB_KEY: og-cards-${{ github.sha }}
+          CB_KEY: og-all-${{ github.sha }}
           CB_GATE: "1"
           CB_PATH: og
         run: bash tools/cache_bg.sh bg save cards
