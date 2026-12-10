@@ -3518,8 +3518,9 @@ def index_row(path):
         # What a puzzle page is made from (build_seo_pages.page_key): the view
         # of the puzzle with its blog's facts, hashed. The page cache keys on
         # this instead of the solver's code, so a solver commit re-renders the
-        # pages whose view it changed. Build-only: index_idx leaves it out.
-        "pageView": view_hash(browser),
+        # pages whose view it changed; likewise what the page says of answers that
+        # are ours (provenance.unverified). Build-only: index_idx leaves it out.
+        "pageView": view_hash([browser, provenance.unverified(browser)]),
         # Annotated clues per clue family (tools/clue_types.py family_hits),
         # written only where there are any. Build-only: write_index sums the
         # rows into each family's `n` in the index's clueTypes.
@@ -3590,7 +3591,7 @@ def index_row(path):
 
 
 def view_hash(view):
-    """A short hash of a puzzle view's full content (build-only `pageView`)."""
+    """A short hash of what a puzzle page is made from (build-only `pageView`)."""
     return hashlib.sha256(json.dumps(view, sort_keys=True, ensure_ascii=False, default=str)
                           .encode("utf-8", "surrogateescape")).hexdigest()[:16]
 

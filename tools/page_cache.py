@@ -99,6 +99,9 @@ OPAQUE = ("stamp_assets.asset_url", "annotation.abbreviation_pairs",
           # puzzles it changed and no other page's key. annotation.whole_answer
           # and whole_anagram are called by the page itself and stay code.
           "fetch_puzzle.read_puzzle_view", "fetch_puzzle.with_blog_facts", "annotation.view_puzzle",
+          # Hashed into pageView with the view. It reaches the correction tables and the code
+          # that stores them, whose edits re-rendered every page twice on 2026-12-10.
+          "provenance.unverified",
           # Matched again, not rendered again, when its code moves (the stored
           # lexicon hash, build_seo_pages.indicator_lexicon_hash).
           "indicator_keys.clue_pairs",
