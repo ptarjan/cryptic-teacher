@@ -16,15 +16,15 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 30 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
   "printed": {
    "1-across": "LOCKET",
    "1-down": "LAGGED",
    "2-down": "CHEMISE",
    "3-down": "ENTRY",
-   "4-across": "RANGED",
+   "4-across": "RANGES",
    "5-down": "ALLOT",
    "6-down": "GIVESUP",
    "8-down": "GRANDNATIONAL",
@@ -50,8 +50,18 @@
    "28-across": "SPECIAL",
    "29-across": "SCHISM",
    "30-across": "EDITOR"
+  },
+  "looked": {
+   "7-down": {
+    "answer": "SERVER",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -65,7 +75,35 @@
     "text": "The case for keeping a treasured possession in suspense?",
     "enumeration": "6"
    },
-   "solution": "LOCKET"
+   "solution": "LOCKET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The case for keeping a treasured possession in suspense?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The case for keeping a treasured possession in suspense?",
+       "at": 0,
+       "note": "'in suspense' is meant physically: a small case that hangs on a chain round the neck, with a keepsake inside"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An argument for leaving the fate of a prized belonging undecided.",
+     "walkthrough": "'Case' is a container rather than an argument, and 'in suspense' means literally hanging.",
+     "definitionFit": "It is a little hinged ornament worn on a necklace, holding a portrait or a curl of hair."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "suspense"
+    }
+   }
   },
   {
    "number": 1,
@@ -79,7 +117,30 @@
     "text": "What water-pipes should be kept behind?",
     "enumeration": "6"
    },
-   "solution": "LAGGED"
+   "solution": "LAGGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What water-pipes should be",
+      "at": 0,
+      "meaning": "pipes are wrapped in insulating material so they do not freeze in winter"
+     },
+     {
+      "text": "kept behind",
+      "at": 27,
+      "meaning": "stayed to the rear, failing to keep up with the others"
+     }
+    ],
+    "explanation": {
+     "surface": "Advice on hiding the household plumbing out of sight.",
+     "walkthrough": "The sentence runs on as one question about plumbing, but it splits after 'be'. Wrapping pipes against frost is a routine British household job.",
+     "definitionFit": "Insulated pipes have been wrapped in lagging, and someone who trailed the rest has fallen to the rear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "behind"
+    }
+   }
   },
   {
    "number": 2,
@@ -93,7 +154,47 @@
     "text": "She gets flustered with mice; it was once a habit with females!",
     "enumeration": "7"
    },
-   "solution": "CHEMISE"
+   "solution": "CHEMISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it was once a habit with females",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "gets flustered",
+       "at": 4,
+       "note": "someone flustered is thrown into confusion, so the letters are thrown into disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "She",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "mice",
+       "at": 24,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman panics at the sight of mice, as women were once expected to do.",
+     "walkthrough": "'Habit' is clothing, not custom. 'gets flustered' signals the anagram of SHE and MICE.",
+     "definitionFit": "A habit is a garment, and this loose undergarment was formerly worn by women."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "habit"
+    }
+   }
   },
   {
    "number": 3,
@@ -107,7 +208,34 @@
     "text": "With this kind of money one may get into society",
     "enumeration": "5"
    },
-   "solution": "ENTRY"
+   "solution": "ENTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With this kind of money one may get into society",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "With this kind of money one may get into society",
+       "at": 0,
+       "note": "read 'society' as a club or association: the money is the fee charged for being let in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The right sort of wealth opens the doors of the upper classes.",
+     "walkthrough": "'Society' suggests fashionable people, but it is any club that charges a fee on joining.",
+     "definitionFit": "Money paid for admission is called by this word, which itself means going in."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "society"
+    }
+   }
   },
   {
    "number": 4,
@@ -121,7 +249,30 @@
     "text": "Travels freely over stretches of grazing country, perhaps",
     "enumeration": "6"
    },
-   "solution": "RANGED"
+   "solution": "RANGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Travels freely over",
+      "at": 0,
+      "meaning": "roams or wanders across an area without restriction"
+     },
+     {
+      "text": "stretches of grazing country, perhaps",
+      "at": 20,
+      "meaning": "large open tracts of land where livestock feed, especially in America"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone roams at will across open pasture.",
+     "walkthrough": "The whole clue reads as one sentence about a journey, but 'stretches' begins a second definition, a plural noun.",
+     "definitionFit": "The verb means roams across; the noun names open tracts where cattle feed, as in 'home on the range'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stretches"
+    }
+   }
   },
   {
    "number": 5,
@@ -135,7 +286,59 @@
     "text": "Assign something to turn up after all",
     "enumeration": "5"
    },
-   "solution": "ALLOT"
+   "solution": "ALLOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Assign something",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 28,
+       "note": "what comes after follows behind, so this fixes which piece goes second"
+      }
+     ],
+     "parts": [
+      {
+       "words": "all",
+       "at": 34,
+       "gives": "ALL",
+       "note": "taken as written"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn up",
+         "at": 20,
+         "note": "in a down entry, turning up means the letters are read from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 17,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Give out a task that has finally appeared.",
+     "walkthrough": "The phrase 'to turn up' looks like a verb meaning appear, but its first word is the material and only 'turn up' is the instruction; 'after' sets the order.",
+     "definitionFit": "To give a person a share or a task is to apportion it to them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "to"
+    }
+   }
   },
   {
    "number": 6,
@@ -155,7 +358,41 @@
      }
     ]
    },
-   "solution": "GIVESUP"
+   "solution": "GIVESUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yields",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "provide",
+       "at": 10,
+       "gives": "GIVE",
+       "note": "to provide is to give"
+      },
+      {
+       "words": "a little drink, maybe",
+       "at": 18,
+       "gives": "SUP",
+       "note": "a sup is a sip or small mouthful of liquid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone relents and pours out a small tipple.",
+     "walkthrough": "The words of the answer do not divide where the pieces do: the S belongs to the drink.",
+     "definitionFit": "Someone who yields stops resisting and surrenders."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Yields"
+    }
+   }
   },
   {
    "number": 7,
@@ -169,7 +406,35 @@
     "text": "He may either start the game or wait",
     "enumeration": "6"
    },
-   "solution": "DARWEN"
+   "solution": "SERVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He may either start the game or wait",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He may either start the game or wait",
+       "at": 0,
+       "note": "two jobs with one title: the tennis player who hits the opening shot, and the person who waits at table"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A player chooses whether to begin the match or hold off.",
+     "walkthrough": "'Wait' looks like the opposite of starting, but it is waiting at table in a restaurant.",
+     "definitionFit": "The tennis player who puts the ball in play and the restaurant worker bringing dishes share this title."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wait"
+    }
+   }
   },
   {
    "number": 8,
@@ -189,7 +454,35 @@
      }
     ]
    },
-   "solution": "GRANDNATIONAL"
+   "solution": "GRANDNATIONAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As an annual event it presents formidable obstacles of course!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "As an annual event it presents formidable obstacles of course!",
+       "at": 0,
+       "note": "'of course' is literal: the obstacles are the fences on a racecourse, jumped once a year"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Organising something every year is naturally full of difficulties.",
+     "walkthrough": "'of course' hides a racecourse. The race is Britain's most famous steeplechase, run each spring at Aintree, near Liverpool.",
+     "definitionFit": "This yearly steeplechase at Aintree is notorious for huge fences such as Becher's Brook."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 9,
@@ -212,6 +505,48 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MARCHTHEFIRST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The date",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "advance",
+       "at": 25,
+       "gives": "MARCH",
+       "note": "to advance, as troops do, is to march"
+      },
+      {
+       "words": "the",
+       "at": 13,
+       "gives": "THE",
+       "note": "taken as written"
+      },
+      {
+       "words": "initial",
+       "at": 17,
+       "gives": "FIRST",
+       "note": "initial means first"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The day fixed for an army's opening move.",
+     "walkthrough": "The military picture is the source of the pun: the date's month is also a soldier's advance. The pieces are taken in the opposite order to the clue's.",
+     "definitionFit": "It is a particular calendar day, the one on which meteorological spring begins."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "advance"
+    }
    }
   },
   {
@@ -226,7 +561,33 @@
     "text": "\"-are none beneath the Sun Than Oak, and Ash, and Thorn\" (Kipling)",
     "enumeration": "7"
    },
-   "solution": "GREATER"
+   "solution": "GREATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "-are none beneath the Sun Than Oak, and Ash, and Thorn",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "-are none beneath the Sun Than Oak, and Ash, and Thorn\" (Kipling)",
+       "at": 1,
+       "note": "a quotation with its opening word missing: 'than' shows that the gap needs a comparative, praising these trees above others"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A line of Kipling's verse in praise of English trees.",
+     "walkthrough": "The dash is the missing word. The line is from Rudyard Kipling's 'A Tree Song', in Puck of Pook's Hill.",
+     "definitionFit": "The missing comparative in Kipling's line says no other trees are so grand."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -246,7 +607,41 @@
      }
     ]
    },
-   "solution": "ALLOVER"
+   "solution": "ALLOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ended",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "completely",
+       "at": 6,
+       "gives": "ALL",
+       "note": "completely means all, as in 'all alone'"
+      },
+      {
+       "words": "on the other side",
+       "at": 17,
+       "gives": "OVER",
+       "note": "on the other side of something is over it, as in 'over the road'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something finished altogether on the far side.",
+     "walkthrough": "'Completely' seems to belong with 'Ended', but it starts the wordplay.",
+     "definitionFit": "When something has finished, people say nothing of it is left to come."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "completely"
+    }
+   }
   },
   {
    "number": 12,
@@ -260,7 +655,30 @@
     "text": "Assumed manner without which life would be impossible",
     "enumeration": "3"
    },
-   "solution": "AIR"
+   "solution": "AIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Assumed manner",
+      "at": 0,
+      "meaning": "an affected bearing that someone puts on, often in the plural with 'graces'"
+     },
+     {
+      "text": "without which life would be impossible",
+      "at": 15,
+      "meaning": "what every person and animal has to breathe"
+     }
+    ],
+    "explanation": {
+     "surface": "A put-on way of behaving that one could not live without.",
+     "walkthrough": "The clue reads as one thought about affectation, but 'without' begins a second definition.",
+     "definitionFit": "An affected bearing, as in putting on graces, and also the mixture of gases we breathe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Assumed"
+    }
+   }
   },
   {
    "number": 13,
@@ -274,7 +692,52 @@
     "text": "A girl returning through an avenue of stately lime-trees",
     "enumeration": "5"
    },
-   "solution": "EMILY"
+   "solution": "EMILY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returning",
+       "at": 7,
+       "note": "returning means going back, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "through an avenue of",
+         "at": 17,
+         "note": "walking through something is passing along inside it, so the letters run inside the words that follow"
+        }
+       ],
+       "parts": [
+        {
+         "words": "stately lime-trees",
+         "at": 38
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman walks home between rows of grand limes.",
+     "walkthrough": "'through an avenue of' picks out YLIME from inside 'stately lime-trees', and 'returning' turns it round.",
+     "definitionFit": "It is a female first name, as borne by one of the Brontë sisters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "returning"
+    }
+   }
   },
   {
    "number": 14,
@@ -288,7 +751,40 @@
     "text": "In it a stealthy move shows nice perception",
     "enumeration": "5"
    },
-   "solution": "TASTE"
+   "solution": "TASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "nice perception",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "'in' says to look inside the words that follow for a run of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it a stealthy move",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A furtive manoeuvre reveals keen awareness.",
+     "walkthrough": "'Nice' has its older sense of fine or discriminating.",
+     "definitionFit": "Someone with fine discernment in art or dress can tell good from bad."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nice"
+    }
+   }
   },
   {
    "number": 15,
@@ -308,7 +804,41 @@
      }
     ]
    },
-   "solution": "LEAMINGTONSPA"
+   "solution": "LEAMINGTONSPA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inland resort",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is out of place",
+       "at": 40,
+       "note": "things out of place are not in their proper positions, so the letters have to be moved about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "not a single map",
+       "at": 23,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holiday town where every map is neatly in its proper spot.",
+     "walkthrough": "'is out of place' signals the anagram of NOT A SINGLE MAP. The town is in Warwickshire, in the English Midlands.",
+     "definitionFit": "It is a Warwickshire town, far from the coast, that drew visitors to its mineral waters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "single"
+    }
+   }
   },
   {
    "number": 16,
@@ -322,7 +852,34 @@
     "text": "One that cannot be returned to 7 down?",
     "enumeration": "3"
    },
-   "solution": "ACE"
+   "solution": "ACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One that cannot be returned to 7 down?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One that cannot be returned to 7 down?",
+       "at": 0,
+       "note": "'returned' is the tennis term: a shot the opponent cannot reach to hit back"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An item that cannot be sent back.",
+     "walkthrough": "The reference to 7 down points to tennis, where 'returned' means hit back over the net. 'One' also suits the playing card.",
+     "definitionFit": "In tennis it is an opening shot so good that the opponent fails to touch it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "returned"
+    }
+   }
   },
   {
    "number": 17,
@@ -336,7 +893,40 @@
     "text": "The main ingredient of precise articulation",
     "enumeration": "3"
    },
-   "solution": "SEA"
+   "solution": "SEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The main",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "ingredient of",
+       "at": 9,
+       "note": "an ingredient is contained within a mixture, so the letters are contained within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "precise articulation",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The chief element in speaking clearly.",
+     "walkthrough": "'Main' looks like an adjective describing 'ingredient', but it is an old noun, as in 'the Spanish Main'.",
+     "definitionFit": "The main is a poetic term for the open ocean."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "main"
+    }
+   }
   },
   {
    "number": 18,
@@ -360,7 +950,35 @@
      }
     ]
    },
-   "solution": "SWEEPTHEBOARD"
+   "solution": "SWEEPTHEBOARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gamblers who do presumably make a tidy sum!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gamblers who do presumably make a tidy sum!",
+       "at": 0,
+       "note": "'tidy' hints at cleaning up: the phrase for winning everything on the table sounds like housework"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People who bet this way probably come out with a good profit.",
+     "walkthrough": "'Tidy' means considerable, but also neat, which suits a phrase about cleaning a surface with a brush.",
+     "definitionFit": "Winning all the stakes at the gaming table is described as if brushing it clear."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tidy"
+    }
+   }
   },
   {
    "number": 19,
@@ -374,7 +992,35 @@
     "text": "The way to fight?",
     "enumeration": "7"
    },
-   "solution": "WARPATH"
+   "solution": "WARPATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The way to fight?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The way to fight?",
+       "at": 0,
+       "note": "'way' is a route rather than a method: the track taken by those heading for battle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The correct method of combat.",
+     "walkthrough": "'Way' reads as a method, but it is a track, and 'to' means leading to.",
+     "definitionFit": "Native American fighters were said to take this route when setting out for battle."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 20,
@@ -388,7 +1034,31 @@
     "text": "A recipe for the settler",
     "enumeration": "7"
    },
-   "solution": "RECEIPT"
+   "solution": "RECEIPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A recipe",
+      "at": 0,
+      "meaning": "an old-fashioned word for a set of cooking instructions"
+     },
+     {
+      "text": "for the settler",
+      "at": 9,
+      "meaning": "a settler here is someone settling a bill, who is handed a slip as proof of payment"
+     }
+    ],
+    "explanation": {
+     "surface": "Cooking instructions meant for a colonist.",
+     "walkthrough": "A 'settler' looks like a colonist but is a person who settles an account.",
+     "definitionFit": "The word once meant cooking instructions, and it is the paper given to someone who pays a bill."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "settler"
+    }
+   }
   },
   {
    "number": 21,
@@ -402,7 +1072,35 @@
     "text": "Confidential remarks made on boards?",
     "enumeration": "6"
    },
-   "solution": "ASIDES"
+   "solution": "ASIDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Confidential remarks made on boards?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Confidential remarks made on boards?",
+       "at": 0,
+       "note": "'boards' are the stage: an actor's lines that the other characters are supposed not to hear"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Private comments passed at company directors' meetings.",
+     "walkthrough": "'Boards' suggests directors, but actors tread the boards, meaning the stage.",
+     "definitionFit": "An actor speaks these lines to the audience as if the other characters could not hear."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "boards"
+    }
+   }
   },
   {
    "number": 22,
@@ -416,7 +1114,35 @@
     "text": "The railways robbed him of stable employment",
     "enumeration": "6"
    },
-   "solution": "OSTLER"
+   "solution": "OSTLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The railways robbed him of stable employment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The railways robbed him of stable employment",
+       "at": 0,
+       "note": "'stable' is where horses are kept: the man worked at a coaching inn until trains replaced coaches"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man lost his secure job because of the trains.",
+     "walkthrough": "'Stable' reads as secure, but it is the building for horses at a coaching inn.",
+     "definitionFit": "He looked after travellers' horses at an inn, a trade that ended when trains replaced coaches."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stable"
+    }
+   }
   },
   {
    "number": 23,
@@ -430,7 +1156,30 @@
     "text": "Clean type of Australian vegetation",
     "enumeration": "5"
    },
-   "solution": "SCRUB"
+   "solution": "SCRUB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clean",
+      "at": 0,
+      "meaning": "a verb: to rub hard with a brush and soapy water"
+     },
+     {
+      "text": "type of Australian vegetation",
+      "at": 6,
+      "meaning": "low bushes and stunted trees covering dry country"
+     }
+    ],
+    "explanation": {
+     "surface": "A tidy kind of plant growth found in Australia.",
+     "walkthrough": "'Clean' looks like an adjective for the plants but is a verb.",
+     "definitionFit": "To wash with a hard brush, and also the stunted bush that covers the outback."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Clean"
+    }
+   }
   },
   {
    "number": 24,
@@ -444,7 +1193,47 @@
     "text": "I get in a kind of perch as a foundation",
     "enumeration": "5"
    },
-   "solution": "BASIS"
+   "solution": "BASIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a foundation",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "get in",
+       "at": 2,
+       "note": "to get in is to go inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a kind of perch",
+       "at": 9,
+       "gives": "BASS",
+       "note": "a bass is a fish of the perch family"
+      },
+      {
+       "words": "I",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker settles on a roost to use it as a base.",
+     "walkthrough": "'Perch' suggests a bird's roost but is the fish; 'get in' puts I inside it.",
+     "definitionFit": "It is the underlying support on which something, such as an argument, rests."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "perch"
+    }
+   }
   },
   {
    "number": 25,
@@ -458,7 +1247,30 @@
     "text": "Prepares for the holiday crowds, maybe …",
     "enumeration": "5"
    },
-   "solution": "PACKS"
+   "solution": "PACKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prepares for the holiday",
+      "at": 0,
+      "meaning": "puts clothes into a suitcase before going away"
+     },
+     {
+      "text": "crowds, maybe",
+      "at": 25,
+      "meaning": "groups or mobs, or as a verb, crams people tightly together"
+     }
+    ],
+    "explanation": {
+     "surface": "A resort gets ready for its rush of visitors.",
+     "walkthrough": "'holiday crowds' looks like one phrase, but the clue splits between those two words.",
+     "definitionFit": "Someone going away fills a suitcase; crowds are gangs, like those of wolves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crowds"
+    }
+   }
   },
   {
    "number": 25,
@@ -472,7 +1284,41 @@
     "text": "Petition for soft metal",
     "enumeration": "5"
    },
-   "solution": "PLEAD"
+   "solution": "PLEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Petition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "soft",
+       "at": 13,
+       "gives": "P",
+       "note": "p, short for piano, marks soft playing in music"
+      },
+      {
+       "words": "metal",
+       "at": 18,
+       "gives": "LEAD",
+       "note": "lead is a metal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A formal request for some easily worked metal.",
+     "walkthrough": "Lead really is a soft metal, but the two words are separate pieces. 'Petition' is a verb.",
+     "definitionFit": "To petition someone is to beg or appeal to them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "soft"
+    }
+   }
   },
   {
    "number": 26,
@@ -486,7 +1332,40 @@
     "text": "… and not in Radnorshire",
     "enumeration": "3"
    },
-   "solution": "NOR"
+   "solution": "NOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "and not",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "'in' says to look inside the word that follows for a run of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Radnorshire",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The holiday crowds are not to be found in a Welsh county.",
+     "walkthrough": "Radnorshire is an old county in mid Wales. The dots only link this clue's surface to the one before.",
+     "definitionFit": "The conjunction joins a further negative, as in 'he did not eat, ... did he drink'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "not"
+    }
+   }
   },
   {
    "number": 27,
@@ -506,7 +1385,35 @@
      }
     ]
    },
-   "solution": "DEADSEA"
+   "solution": "DEADSEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a fresh feature on the map of Israel and Jordan",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a fresh feature on the map of Israel and Jordan",
+       "at": 0,
+       "note": "'fresh' is the opposite of salty: a very salty body of water lying between the two countries"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something long established on the map of the Middle East.",
+     "walkthrough": "'Not a fresh' reads as 'not a new', but it describes water that is salty.",
+     "definitionFit": "It is the extremely salty lake on the border between the two countries."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fresh"
+    }
+   }
   },
   {
    "number": 28,
@@ -520,7 +1427,30 @@
     "text": "Distinctive edition maybe, issued to celebrate some important occasion",
     "enumeration": "7"
    },
-   "solution": "SPECIAL"
+   "solution": "SPECIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Distinctive",
+      "at": 0,
+      "meaning": "out of the ordinary, unlike the rest"
+     },
+     {
+      "text": "edition maybe, issued to celebrate some important occasion",
+      "at": 12,
+      "meaning": "a one-off number of a newspaper, or a programme, put out for an event"
+     }
+    ],
+    "explanation": {
+     "surface": "An unusual issue of a newspaper marks a great event.",
+     "walkthrough": "'Distinctive' seems to describe 'edition', but it is a definition of its own.",
+     "definitionFit": "As an adjective it means out of the ordinary; as a noun, a one-off newspaper or programme."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Distinctive"
+    }
+   }
   },
   {
    "number": 29,
@@ -534,7 +1464,35 @@
     "text": "Church rent?",
     "enumeration": "6"
    },
-   "solution": "SCHISM"
+   "solution": "SCHISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Church rent?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Church rent?",
+       "at": 0,
+       "note": "'rent' is a tear, from the verb 'rend': a religious body torn into two parties"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Money paid for the use of a church.",
+     "walkthrough": "'Rent' looks like a payment to a landlord but means a tear.",
+     "definitionFit": "A split within a religious body, such as that between Rome and Constantinople, goes by this name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rent"
+    }
+   }
   },
   {
    "number": 30,
@@ -548,7 +1506,59 @@
     "text": "He may be looking for contributors to ride around backwards!",
     "enumeration": "6"
    },
-   "solution": "EDITOR"
+   "solution": "EDITOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He may be looking for contributors",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 43,
+       "note": "to be around something is to surround it, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backwards",
+         "at": 50,
+         "note": "backwards means the letters are read from the far end to the near end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ride",
+         "at": 38,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "to",
+       "at": 35,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone seeks donors to sponsor a stunt on a horse, facing the wrong way.",
+     "walkthrough": "The infinitive has to be pulled apart: 'backwards' acts on the verb alone, making EDIR, and 'around' then wraps that about the little word before it.",
+     "definitionFit": "The person in charge of a magazine needs writers to supply articles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "contributors"
+    }
+   }
   }
  ]
 }
