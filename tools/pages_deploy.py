@@ -1,21 +1,20 @@
 #!/usr/bin/env python3
-"""Deploy an uploaded github-pages artifact to GitHub Pages, as a retry.
+"""Deploy an uploaded github-pages artifact to GitHub Pages, starting over when it stalls.
 
-    pages_deploy.py ARTIFACT_ID VERSION
+    pages_deploy.py ARTIFACT_ID TRIES
 
-What actions/deploy-pages does, with two differences it has no setting for:
+What actions/deploy-pages does, up to TRIES times, with the clock on the sync.
+GitHub unpacks the site (50-100s at 5 GB), then syncs it, and it is the sync
+(syncing_files) that stalls. At this size one that works is quick: 90% of 141
+took 67s or less (2026-11-29, 4.95 GB), while a stalled one ends at some 5% per
+20s. So an attempt is given SYNC_LIMIT in the sync and then cancelled, where the
+action's one timeout for both phases cost six minutes a stall. If the site grows
+back past 7 GB, 90% took 146s: raise SYNC_LIMIT with it.
 
-  - VERSION names the deployment. The action names each after the commit, so a
-    retry carries the name of the attempt it just cancelled, and did worse than
-    a first attempt made soon after another run's stall (84 of 170 against 46 of
-    77, 2026-12-07 to 12-10).
-  - The clock that gives up is the sync's. GitHub unpacks the site first
-    (60-190s); it is syncing_files that stalls, and one past SYNC_LIMIT is no
-    likelier to finish than a fresh attempt.
-
-Exit 0 only when GitHub says the deployment succeeded; otherwise it is
-cancelled and the exit is 1. Run in a workflow step of a job with pages: write,
-id-token: write and the github-pages environment; needs GH_TOKEN.
+Exit 0 only when GitHub says a deployment succeeded, else 1. Run in a workflow
+step of a job with pages: write, id-token: write and the github-pages
+environment; needs GH_TOKEN. Every attempt is named after the commit: GitHub
+refuses another name.
 """
 import json
 import os
@@ -24,8 +23,8 @@ import time
 import urllib.error
 import urllib.request
 
-SYNC_LIMIT = 200    # seconds in syncing_files
-LIMIT = 480         # seconds in all
+SYNC_LIMIT = 110    # seconds in syncing_files
+LIMIT = 360         # seconds in all
 POLL = 6
 SUCCEEDED = "succeed"
 FAILED = {"deployment_failed", "deployment_perms_error", "deployment_content_failed",
@@ -68,34 +67,35 @@ def follow(status, clock=time.monotonic, sleep=time.sleep, say=print):
         sleep(POLL)
 
 
+def attempt(base, token, artifact):
+    """One deployment, followed to its end and cancelled if that was not success."""
+    env = os.environ
+    oidc = call(env["ACTIONS_ID_TOKEN_REQUEST_URL"], env["ACTIONS_ID_TOKEN_REQUEST_TOKEN"])["value"]
+    made = call(base, token, {"artifact_id": int(artifact), "pages_build_version": env["GITHUB_SHA"],
+                              "oidc_token": oidc})
+    one = f"{base}/{made.get('id') or env['GITHUB_SHA']}"
+    if follow(lambda: call(one, token).get("status")):
+        return True
+    call(f"{one}/cancel", token, {}, "POST")
+    return False
+
+
 def main(argv):
     if len(argv) != 3:
         print(__doc__, file=sys.stderr)
         return 2
-    artifact, version = argv[1:]
     env = os.environ
-    token = env["GH_TOKEN"]
     base = f"{env.get('GITHUB_API_URL', 'https://api.github.com')}/repos/{env['GITHUB_REPOSITORY']}/pages/deployments"
-    # A refused VERSION is asked for again under the commit, the name the action uses.
-    made = None
-    for version in (version, env["GITHUB_SHA"]):
-        oidc = call(env["ACTIONS_ID_TOKEN_REQUEST_URL"], env["ACTIONS_ID_TOKEN_REQUEST_TOKEN"])["value"]
+    for n in range(1, int(argv[2]) + 1):
+        print(f"attempt {n} of {argv[2]}", flush=True)
         try:
-            made = call(base, token, {"artifact_id": int(artifact), "pages_build_version": version,
-                                      "oidc_token": oidc})
-            break
+            if attempt(base, env["GH_TOKEN"], argv[1]):
+                return 0
         except urllib.error.HTTPError as err:
-            print(f"GitHub refused {version}: HTTP {err.code} {err.read()[:500].decode(errors='replace')}")
-    if made is None:
-        return 1
-    ident = made.get("id") or version
-    print(f"deployment {ident}", flush=True)
-    if follow(lambda: call(f"{base}/{ident}", token).get("status")):
-        return 0
-    try:
-        call(f"{base}/{ident}/cancel", token, {}, "POST")
-    except OSError as err:
-        print(f"could not cancel it: {err}")
+            print(f"GitHub refused: HTTP {err.code} {err.read()[:500].decode(errors='replace')}", flush=True)
+        except OSError as err:
+            print(f"GitHub could not be reached: {err}", flush=True)
+        time.sleep(POLL)
     return 1
 
 

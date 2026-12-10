@@ -37,7 +37,7 @@ check("success is success", run([(0, busy), (60, sync), (120, "succeed")])[0] is
 check("a failed deployment is a failure", run([(0, busy), (30, "deployment_failed")])[0] is False)
 ok, at = run([(0, busy), (60, sync)])
 check("a stalled sync is given up by its own clock", not ok and abs(at - 60 - D.SYNC_LIMIT) < 3 * D.POLL)
-check("a slow unpack leaves the sync its time", run([(0, busy), (200, sync), (380, "succeed")])[0] is True)
+check("a slow unpack leaves the sync its time", run([(0, busy), (200, sync), (290, "succeed")])[0] is True)
 ok, at = run([(0, busy)])
 check("one that never syncs is given up too", not ok and abs(at - D.LIMIT) < 3 * D.POLL)
 check("an unreadable status is asked for again",
