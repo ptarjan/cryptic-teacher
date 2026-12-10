@@ -16,8 +16,66 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "32 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "2-down": {
+    "answer": "FROZEN",
+    "sure": 96,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "RECOUNT",
+    "sure": 98,
+    "flag": false
+   },
+   "5-across": {
+    "answer": "PARCEL",
+    "sure": 88,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "AMBIGUOUS",
+    "sure": 96,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "FOOTRACE",
+    "sure": 92,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "OBJECT",
+    "sure": 98,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "EXCURSION",
+    "sure": 93,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "WOODWORM",
+    "sure": 98,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "SNOWCAP",
+    "sure": 97,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "LORDSHIPS",
+    "sure": 94,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +88,40 @@
    "clue": {
     "text": "Minor railway for troops",
     "enumeration": "8"
+   },
+   "solution": "INFANTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "troops",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Minor",
+       "at": 0,
+       "gives": "INFANT",
+       "note": "a minor is a young child, an infant"
+      },
+      {
+       "words": "railway",
+       "at": 6,
+       "gives": "RY"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small branch line has been laid to carry soldiers.",
+     "walkthrough": "'Minor' looks like an adjective for the railway, but it is a noun, a child.",
+     "definitionFit": "Soldiers who fight on foot are an army's infantry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Minor"
+    }
    }
   },
   {
@@ -43,6 +135,53 @@
    "clue": {
     "text": "Don't show hesitation at the end of blooming flood!",
     "enumeration": "6"
+   },
+   "solution": "INFLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flood",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Don't show",
+       "at": 0,
+       "note": "what is not shown is left out"
+      },
+      {
+       "text": "at the end of",
+       "at": 22,
+       "note": "this says where the letters to lose are found: at the tail"
+      }
+     ],
+     "parts": [
+      {
+       "words": "blooming",
+       "at": 36,
+       "gives": "INFLOWER",
+       "note": "a plant that is blooming is in flower"
+      },
+      {
+       "words": "hesitation",
+       "at": 11,
+       "gives": "ER",
+       "note": "er is the sound a hesitant speaker makes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An exasperated voice tells someone not to dither once a wretched deluge is over.",
+     "walkthrough": "'blooming' sounds like a mild British swear word, but it is literal: IN FLOWER. 'Don't show' and 'at the end of' take ER off its tail.",
+     "definitionFit": "Water, or people, coming in as a flood are an inward stream."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "blooming"
+    }
    }
   },
   {
@@ -56,6 +195,29 @@
    "clue": {
     "text": "Still very cold … :",
     "enumeration": "6"
+   },
+   "solution": "FROZEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Still",
+      "at": 0,
+      "meaning": "not moving at all, as if fixed to the spot"
+     },
+     {
+      "text": "very cold",
+      "at": 6,
+      "meaning": "chilled through, as fingers are on a winter day"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Still' reads as 'even now', but it means motionless. The dots only lead into the next clue.",
+     "definitionFit": "Someone frozen to the spot does not move, and frozen fingers are icy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Still"
+    }
    }
   },
   {
@@ -76,10 +238,38 @@
      }
     ]
    },
+   "solution": "NORTH",
    "group": [
     "3-down",
     "20-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in this situation, moving to 26 is inevitable",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "in this situation, moving to 26 is inevitable",
+       "at": 1,
+       "note": "'situation' means location: find the place on Earth where every possible step takes you the same way, named at 26 down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Circumstances have left someone with no choice but to relocate.",
+     "walkthrough": "26 down is SOUTH. 'situation' means a geographical spot, and at the top of the world every direction is south.",
+     "definitionFit": "From the top of the globe, any step you take must be southward."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "situation"
+    }
+   }
   },
   {
    "number": 4,
@@ -92,6 +282,30 @@
    "clue": {
     "text": "Tell the tale of typical election drama",
     "enumeration": "7"
+   },
+   "solution": "RECOUNT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tell the tale of",
+      "at": 0,
+      "meaning": "to narrate, as one does an adventure"
+     },
+     {
+      "text": "typical election drama",
+      "at": 17,
+      "meaning": "what a losing candidate demands when the result is very close"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is asked to narrate the usual excitement of polling night.",
+     "walkthrough": "The verb is stressed on its second syllable; the election noun is the same letters, with a hard prefix meaning 'again'.",
+     "definitionFit": "To recount a story is to narrate it, and a recount of votes is the drama of a close election."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tell"
+    }
    }
   },
   {
@@ -105,6 +319,34 @@
    "clue": {
     "text": "The bulk of the Christmas post",
     "enumeration": "6"
+   },
+   "solution": "PARCEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The bulk of the Christmas post",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The bulk of the Christmas post",
+       "at": 0,
+       "note": "'bulk' suggests the greater part of the mail, but think of physical bulk: the large item among all those flat cards"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Most of the mail that arrives in December.",
+     "walkthrough": "The greatest number of items would be cards; 'bulk' is about size, and this is the bulky thing the postman brings.",
+     "definitionFit": "At Christmas, presents sent by mail arrive as wrapped packages, far bulkier than the cards."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bulk"
+    }
    }
   },
   {
@@ -118,6 +360,35 @@
    "clue": {
     "text": "Uncertain with regard to meaningful relationships?",
     "enumeration": "9"
+   },
+   "solution": "AMBIGUOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Uncertain with regard to meaningful relationships?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Uncertain with regard to meaningful relationships?",
+       "at": 0,
+       "note": "not romance: 'meaningful' is literal here, so it is the link between words and their meanings that is in doubt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is hesitant about committing to a serious partner.",
+     "walkthrough": "A 'meaningful relationship' is usually a love affair. Here it is the relation between an expression and what it means.",
+     "definitionFit": "An expression with more than one possible sense leaves its meaning in doubt."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "meaningful"
+    }
    }
   },
   {
@@ -131,6 +402,58 @@
    "clue": {
     "text": "One owed money having inaccurate record about it",
     "enumeration": "8"
+   },
+   "solution": "CREDITOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One owed money",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 40,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "inaccurate",
+         "at": 22,
+         "note": "something inaccurate is wrong, so these letters are not in their right order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "record",
+         "at": 33,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "it",
+       "at": 46,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lender has kept poor accounts of the debt.",
+     "walkthrough": "'about' seems to mean 'concerning', but it is the container sign; 'inaccurate' scrambles to CREDOR first.",
+     "definitionFit": "A lender still waiting for repayment is the debtor's opposite number."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -144,6 +467,48 @@
    "clue": {
     "text": "Go into action, having descended on one set of supporters",
     "enumeration": "8"
+   },
+   "solution": "LITIGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go into action",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "descended on",
+       "at": 23,
+       "gives": "LIT",
+       "note": "to light on something is to come down on it, with the past tense lit"
+      },
+      {
+       "words": "one",
+       "at": 36,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "set of supporters",
+       "at": 40,
+       "gives": "GATE",
+       "note": "the gate is the crowd that pays to see a sports match"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fighting gang piles in after swooping on some rival fans.",
+     "walkthrough": "The 'action' is a legal one, fought in court. A 'gate' is the number attending a football match.",
+     "definitionFit": "A legal action is a lawsuit, so going into one means going to court."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "action"
+    }
    }
   },
   {
@@ -163,6 +528,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "FOOTRACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The general run of athletes?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The general run of athletes?",
+       "at": 0,
+       "note": "'general run' usually means the ordinary sort; take 'run' literally, as something athletes generally do against each other"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The average, unremarkable kind of sportsperson.",
+     "walkthrough": "'The general run' is an idiom for the ordinary kind. Here the run is a real one: a general name for any contest between runners.",
+     "definitionFit": "Any contest between runners, from sprint to marathon, can be called this."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "run"
+    }
    }
   },
   {
@@ -176,6 +570,29 @@
    "clue": {
     "text": "Aim to show opposition",
     "enumeration": "6"
+   },
+   "solution": "OBJECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Aim",
+      "at": 0,
+      "meaning": "a noun: a goal or purpose"
+     },
+     {
+      "text": "show opposition",
+      "at": 7,
+      "meaning": "a verb: to protest or say that one disagrees"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The stress shifts: the noun is stressed on its first syllable, the verb on its second.",
+     "definitionFit": "The object of an exercise is its purpose, and to object is to voice disagreement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Aim"
+    }
    }
   },
   {
@@ -196,10 +613,45 @@
      }
     ]
    },
+   "solution": "DEEP",
    "group": [
     "11-down",
     "26-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "some Gulf states?",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 12,
+       "note": "out can mean wrong or out of place, so these letters need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Does he put",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody asks whether a man is issuing a list of Middle Eastern countries.",
+     "walkthrough": "The Gulf seems to be the Persian one, but it is the Gulf of Mexico, and the states are American.",
+     "definitionFit": "Alabama, Mississippi and Louisiana, on the Gulf of Mexico, belong to this region of America."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Gulf"
+    }
+   }
   },
   {
    "number": 12,
@@ -218,6 +670,47 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "OPENHOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unreserved welcome",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "being given",
+       "at": 20,
+       "note": "one part is handed the other, so the two stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Start",
+       "at": 0,
+       "gives": "OPEN",
+       "note": "to start something, such as a meeting, is to open it"
+      },
+      {
+       "words": "audience",
+       "at": 11,
+       "gives": "HOUSE",
+       "note": "the people filling a theatre are the house, as in a full house"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A performer begins by getting a very warm reception from the crowd.",
+     "definitionFit": "Keeping open house means receiving any visitor at any time, with nobody turned away."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unreserved"
+    }
    }
   },
   {
@@ -238,10 +731,35 @@
      }
     ]
    },
+   "solution": "GOING",
    "group": [
     "13-across",
     "14-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coming to grief",
+      "at": 0,
+      "meaning": "an idiom for dying, or being lost or ruined"
+     },
+     {
+      "text": "on the way to California?",
+      "at": 16,
+      "meaning": "the direction in which most Americans travel to reach that state"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone meets with disaster while travelling across America.",
+     "walkthrough": "The question mark admits that California is only an example of a place in that direction.",
+     "definitionFit": "To go west is slang for to die or be ruined, and California lies on America's Pacific side."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Coming"
+    }
+   }
   },
   {
    "number": 14,
@@ -253,7 +771,8 @@
    "length": 4,
    "clue": {
     "text": "See 13"
-   }
+   },
+   "solution": "WEST"
   },
   {
    "number": 15,
@@ -266,6 +785,35 @@
    "clue": {
     "text": "Trip, sustaining a minor break",
     "enumeration": "9"
+   },
+   "solution": "EXCURSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trip, sustaining a minor break",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Trip, sustaining a minor break",
+       "at": 0,
+       "note": "not a fall and a fracture: the trip is a journey and the break is a short holiday"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone stumbles and suffers a small fracture.",
+     "walkthrough": "'Trip' and 'break' look like an accident and its injury, but both belong to leisure travel: an outing that gives a little time off.",
+     "definitionFit": "A short pleasure outing is a trip that provides a brief holiday."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "break"
+    }
    }
   },
   {
@@ -279,6 +827,59 @@
    "clue": {
     "text": "Head of college has five put in quiet sleeping quarters",
     "enumeration": "7"
+   },
+   "solution": "PROVOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Head of college",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "quiet",
+       "at": 32,
+       "gives": "P",
+       "note": "P is piano, the musical instruction to play quietly"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "put in",
+         "at": 25,
+         "note": "what is put in something goes inside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sleeping quarters",
+         "at": 38,
+         "gives": "ROOST",
+         "note": "a roost is where birds settle to sleep"
+        },
+        {
+         "words": "five",
+         "at": 20,
+         "gives": "V",
+         "note": "V is the Roman numeral for five"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The principal has housed five students in a peaceful dormitory.",
+     "walkthrough": "'quiet' seems to describe the sleeping quarters, but it stands apart as a musical P.",
+     "definitionFit": "Some Oxford and Cambridge colleges, and Eton, give this title to the person in charge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quiet"
+    }
    }
   },
   {
@@ -292,6 +893,42 @@
    "clue": {
     "text": "To some extent, quizmaster is known as a minor star",
     "enumeration": "8"
+   },
+   "solution": "ASTERISK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "as a minor star",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "To some extent",
+       "at": 0,
+       "note": "only a part of what follows is wanted, a run of letters within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "quizmaster is known",
+       "at": 16,
+       "gives": "ASTERISK",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quiz show host is a celebrity, though not one of the big names.",
+     "walkthrough": "'star' suggests a celebrity, but this one is a printed mark: *.",
+     "definitionFit": "The little star-shaped printing mark takes its name from the Greek for 'small star'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "star"
+    }
    }
   },
   {
@@ -305,6 +942,35 @@
    "clue": {
     "text": "Is this boring old furniture?",
     "enumeration": "8"
+   },
+   "solution": "WOODWORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is this boring old furniture?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is this boring old furniture?",
+       "at": 0,
+       "note": "'boring' is not 'dull' but a verb: something is making holes in the antique chairs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether the antique tables and chairs are dull.",
+     "walkthrough": "'boring' looks like an adjective describing the furniture; read it as drilling, and 'this' is the creature at work.",
+     "definitionFit": "The beetle larva known by this name drills holes in old timber."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "boring"
+    }
    }
   },
   {
@@ -318,6 +984,35 @@
    "clue": {
     "text": "A winter blanket for Ben?",
     "enumeration": "7"
+   },
+   "solution": "SNOWCAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A winter blanket for Ben?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A winter blanket for Ben?",
+       "at": 0,
+       "note": "Ben is not a boy: a ben is a Scottish mountain, such as Ben Nevis, so think what covers one in the cold months"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody wants warm bedding for a boy called Ben.",
+     "walkthrough": "The capital B hides the Scottish word for a mountain peak, as in Ben Nevis; its blanket is white and cold.",
+     "definitionFit": "In winter the top of a mountain is covered in a white layer of frozen flakes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Ben"
+    }
    }
   },
   {
@@ -330,7 +1025,8 @@
    "length": 4,
    "clue": {
     "text": "See 3"
-   }
+   },
+   "solution": "POLE"
   },
   {
    "number": 21,
@@ -350,10 +1046,62 @@
      }
     ]
    },
+   "solution": "EAST",
    "group": [
     "21-across",
     "24-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "role in soap opera",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Ignoring lead parts",
+         "at": 0,
+         "note": "a lead part is a word's opening letter, and ignoring it means dropping it from each word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "he has",
+         "at": 21,
+         "note": "taken as written, as two separate words"
+        },
+        {
+         "gives": "H"
+        },
+        {
+         "gives": "H"
+        }
+       ]
+      },
+      {
+       "words": "offer",
+       "at": 28,
+       "gives": "TENDER",
+       "note": "to tender is to make a formal offer, such as a resignation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor passing over starring parts is offered work in a television serial.",
+     "walkthrough": "'Ignoring lead parts' takes the first letter off both 'he' and 'has', leaving E and AS.",
+     "definitionFit": "EastEnders is the BBC's long-running London soap, so any character in it is one of these."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lead"
+    }
+   }
   },
   {
    "number": 21,
@@ -366,6 +1114,69 @@
    "clue": {
     "text": "Desperately care about a man in pain",
     "enumeration": "7"
+   },
+   "solution": "EARACHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pain",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 17,
+         "note": "about can mean around, so one part surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "Desperately",
+           "at": 0,
+           "note": "a desperate state is wild and disordered, so the letters are thrown about"
+          }
+         ],
+         "parts": [
+          {
+           "words": "care",
+           "at": 12,
+           "note": "taken as written"
+          }
+         ]
+        },
+        {
+         "words": "a",
+         "at": 23,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "man",
+       "at": 25,
+       "gives": "HE",
+       "note": "he is the pronoun for a man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is deeply worried for a man who is suffering.",
+     "walkthrough": "'Desperately' turns CARE into EARC, and 'about' puts that around A.",
+     "definitionFit": "It is one particular kind of pain, felt in the organ of hearing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -379,6 +1190,54 @@
    "clue": {
     "text": "One supporting Liberal party shows special energy",
     "enumeration": "6"
+   },
+   "solution": "LIBIDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "special energy",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "supporting",
+       "at": 4,
+       "note": "in a down clue, what supports something stands beneath it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Liberal",
+       "at": 15,
+       "gives": "LIB",
+       "note": "LIB is the usual short form of Liberal, a British political party"
+      },
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "party",
+       "at": 23,
+       "gives": "DO",
+       "note": "a do is an informal word for a party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A keen political activist campaigns with unusual vigour.",
+     "walkthrough": "The Liberal party looks like one political body, but the two words work separately; 'supporting' relies on this being a down clue.",
+     "definitionFit": "Freud's term for the sexual drive, a special kind of psychic energy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "party"
+    }
    }
   },
   {
@@ -392,6 +1251,53 @@
    "clue": {
     "text": "Dodgy set — twice as fly!",
     "enumeration": "6"
+   },
+   "solution": "TSETSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fly",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "repeat",
+     "indicators": [
+      {
+       "text": "twice",
+       "at": 12,
+       "note": "twice means the result is written two times over"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Dodgy",
+         "at": 0,
+         "note": "something dodgy is unreliable, so the letters cannot be trusted to stay in order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "set",
+         "at": 6,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shady group of people is doubly cunning.",
+     "walkthrough": "'fly' looks like the British slang for cunning, to match 'Dodgy', but it is an insect; 'Dodgy' turns SET into TSE.",
+     "definitionFit": "This African biting insect spreads sleeping sickness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fly"
+    }
    }
   },
   {
@@ -404,7 +1310,8 @@
    "length": 5,
    "clue": {
     "text": "See 21"
-   }
+   },
+   "solution": "ENDER"
   },
   {
    "number": 25,
@@ -417,6 +1324,33 @@
    "clue": {
     "text": "Judges, perhaps, who may hold the high honours",
     "enumeration": "9"
+   },
+   "solution": "LORDSHIPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Judges, perhaps, who may hold the high honours",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Judges, perhaps, who may hold the high honours",
+       "at": 0,
+       "note": "think of the formal way senior judges, and others with high titles, are addressed as a group"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Members of the bench who might be given top awards.",
+     "walkthrough": "In British courts senior judges are referred to by this courtesy title; 'perhaps' is there because peers and bishops share it.",
+     "definitionFit": "British judges and peers, holders of high rank, are formally spoken of as 'their Lordships'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -429,7 +1363,8 @@
    "length": 5,
    "clue": {
     "text": "See 11"
-   }
+   },
+   "solution": "SOUTH"
   },
   {
    "number": 27,
@@ -440,8 +1375,56 @@
    },
    "length": 6,
    "clue": {
-    "text": "Press, 1 see, reported using sarcasm",
+    "text": "Press, I see, reported using sarcasm",
     "enumeration": "6"
+   },
+   "solution": "IRONIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "using sarcasm",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Press",
+       "at": 0,
+       "gives": "IRON",
+       "note": "to press clothes is to iron them"
+      },
+      {
+       "op": "homophone",
+       "spelt": "IC",
+       "indicators": [
+        {
+         "text": "reported",
+         "at": 14,
+         "note": "what is reported is spoken, so go by sound and not by spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I see",
+         "at": 7,
+         "gives": "ISEE",
+         "note": "spoken, these two words are just the names of two letters"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The newspapers, the speaker notes, covered something with a sneer.",
+     "walkthrough": "'Press' and 'reported' suggest journalism, but the press is for clothes, and 'reported' has you hear 'I see' as I, C.",
+     "definitionFit": "A sarcastic speaker says the opposite of what is meant, which is being ironic."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Press"
+    }
    }
   },
   {
@@ -455,6 +1438,41 @@
    "clue": {
     "text": "Familiarise Bill with what's old-fashioned",
     "enumeration": "8"
+   },
+   "solution": "ACQUAINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Familiarise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bill",
+       "at": 12,
+       "gives": "AC",
+       "note": "AC is short for account, a bill to be paid"
+      },
+      {
+       "words": "what's old-fashioned",
+       "at": 22,
+       "gives": "QUAINT",
+       "note": "something charmingly old-fashioned is quaint"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Bill must be introduced to dated ways.",
+     "walkthrough": "Bill looks like a man's name because it has a capital; it is an account.",
+     "definitionFit": "To make someone familiar with a thing is to get them to know it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bill"
+    }
    }
   },
   {
@@ -468,6 +1486,47 @@
    "clue": {
     "text": "Basinger meets Yoko in her typical outfit",
     "enumeration": "6"
+   },
+   "solution": "KIMONO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "her typical outfit",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "meets",
+       "at": 9,
+       "note": "two things that meet come together, end to end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Basinger",
+       "at": 0,
+       "gives": "KIM",
+       "note": "Kim Basinger is the American film star of Batman and L.A. Confidential"
+      },
+      {
+       "words": "Yoko",
+       "at": 15,
+       "gives": "ONO",
+       "note": "Yoko Ono is the Japanese artist who married John Lennon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A film star encounters John Lennon's widow in her usual clothes.",
+     "walkthrough": "'her' points to Yoko, as a Japanese woman; the garment is the traditional one of her country.",
+     "definitionFit": "This loose, sashed robe is the traditional dress of Japan, Yoko's home country."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -481,6 +1540,47 @@
    "clue": {
     "text": "Bring down hot 24 when cooked",
     "enumeration": "8"
+   },
+   "solution": "DETHRONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bring down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "when cooked",
+       "at": 18,
+       "note": "cooking changes the ingredients, so these letters are mixed into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hot",
+       "at": 11,
+       "note": "taken as written"
+      },
+      {
+       "words": "24",
+       "at": 15,
+       "gives": "ENDER",
+       "note": "the number points to the word entered at 24 across"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is to carry a hot dish downstairs once it is ready.",
+     "walkthrough": "The 24 stands for the grid entry there, ENDER, the second part of EAST ENDER; 'when cooked' mixes it with HOT.",
+     "definitionFit": "To bring down a king or queen is to remove them from power."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cooked"
+    }
    }
   }
  ]
