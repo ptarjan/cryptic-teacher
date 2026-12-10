@@ -13,6 +13,7 @@ from fix_reasons import Reason
 TEXT = ("Page whose first filing was refused whole because one clue kept a lost count ('()' or '(0)') on its words: the writer now cuts it "
         "before the SHAPE gate looks, for every paper")
 REREAD = "2026-12-10T21:41:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-31T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 WORDS = ("left on its words; cut it (fetch_puzzle.mend_left_counts)", "ends in its enumeration; enumeration.split()")
 
 
