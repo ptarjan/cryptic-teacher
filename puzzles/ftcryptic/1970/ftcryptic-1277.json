@@ -15,8 +15,71 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "28 entries, 52 crossings, 0 conflicts",
+  "looked": {
+   "2-down": {
+    "answer": "ONHAND",
+    "sure": 96,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "NOTACHANCE",
+    "sure": 96,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "TRIPPERS",
+    "sure": 95,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "NINEDAYS",
+    "sure": 96,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "TENPENCE",
+    "sure": 97,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "CANTERBURY",
+    "sure": 98,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "UNCLES",
+    "sure": 95,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "SPONGE",
+    "sure": 95,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "STANDPAT",
+    "sure": 97,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "VIOLENCE",
+    "sure": 98,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "GLISTERS",
+    "sure": 91,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +92,11 @@
    "clue": {
     "text": "Not quite the answer",
     "enumeration": "8"
+   },
+   "solution": "QUOTIENT",
+   "annotationWithheld": {
+    "why": "'Not quite the answer': QUOTIENT is an anagram of NOT QUITE with 'the answer' as definition, but the clue prints no anagram indicator",
+    "clue": "Not quite the answer"
    }
   },
   {
@@ -42,6 +110,48 @@
    "clue": {
     "text": "The size of a book is nothing after a couple of pints",
     "enumeration": "6"
+   },
+   "solution": "QUARTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The size of a book",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 30,
+       "note": "after says which piece comes second"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a couple of pints",
+       "at": 36,
+       "gives": "QUART",
+       "note": "two pints make a quart"
+      },
+      {
+       "words": "nothing",
+       "at": 22,
+       "gives": "O",
+       "note": "nothing is zero, written as the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "After two beers, a thick volume no longer seems daunting.",
+     "walkthrough": "'nothing after' places the O at the end.",
+     "definitionFit": "A page size made by folding a sheet twice into four leaves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pints"
+    }
    }
   },
   {
@@ -61,6 +171,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ONHAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Available",
+      "at": 0,
+      "meaning": "within reach and ready for use"
+     },
+     {
+      "text": "like a glove",
+      "at": 10,
+      "meaning": "where a glove sits when it is being worn"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'like a glove' calls up the phrase 'fits like a glove', but here it asks where a glove is worn.",
+     "definitionFit": "Something on hand is ready for use, and a worn glove is literally on a hand."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "like"
+    }
    }
   },
   {
@@ -74,6 +208,48 @@
    "clue": {
     "text": "I'm about to stay in the same place",
     "enumeration": "6"
+   },
+   "solution": "IBIDEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the same place",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 4,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I'm",
+       "at": 0,
+       "gives": "IM",
+       "note": "the letters as written, without the apostrophe"
+      },
+      {
+       "words": "to stay",
+       "at": 10,
+       "gives": "BIDE",
+       "note": "to bide is to stay or remain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is on the point of settling down and not moving.",
+     "walkthrough": "'about to' reads as 'on the point of', but 'about' alone puts IM around BIDE.",
+     "definitionFit": "Latin for this phrase, used in footnotes (often as 'ibid.') to cite a source again."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -97,6 +273,32 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NOTACHANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You just can't win",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You just can't win",
+       "at": 0,
+       "note": "what you would be told when you have no hope at all of success"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue sounds like a sigh of despair, but it describes the odds: no prospect whatever of winning.",
+     "definitionFit": "Both are dismissive ways to tell somebody success is impossible."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -110,6 +312,41 @@
    "clue": {
     "text": "Declare direction of the island",
     "enumeration": "6"
+   },
+   "solution": "STATEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "island",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Declare",
+       "at": 0,
+       "gives": "STATE",
+       "note": "to declare something is to state it"
+      },
+      {
+       "words": "direction",
+       "at": 8,
+       "gives": "N",
+       "note": "N is the abbreviation for north, a compass direction"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor is told to announce which way the island lies.",
+     "walkthrough": "The definition wants the name that goes before 'Island': the New York borough.",
+     "definitionFit": "Staten Island is one of the five boroughs of New York City."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Declare"
+    }
    }
   },
   {
@@ -123,6 +360,34 @@
    "clue": {
     "text": "Holiday-makers that get upset",
     "enumeration": "8"
+   },
+   "solution": "TRIPPERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Holiday-makers that get upset",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Holiday-makers that get upset",
+       "at": 0,
+       "note": "upset can mean knocked over, so the same word serves for people on an outing and people who stumble"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'upset' looks like an emotion, but it means overturned, as someone is who catches a foot.",
+     "definitionFit": "Trippers are people on a day's outing, and also people who trip up and fall."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -134,8 +399,49 @@
    },
    "length": 8,
    "clue": {
-    "text": "Ancient city finds a cleft the stomach",
+    "text": "Ancient city finds a cleft in the stomach",
     "enumeration": "8"
+   },
+   "solution": "TARENTUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ancient city",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 27,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the stomach",
+       "at": 30,
+       "gives": "TUM",
+       "note": "tum is a childish word for the stomach"
+      },
+      {
+       "words": "a cleft",
+       "at": 19,
+       "gives": "ARENT",
+       "note": "a rent is a tear or split, taken with its article"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old town discovers a gash in somebody's belly.",
+     "walkthrough": "'in' puts A RENT inside TUM.",
+     "definitionFit": "Tarentum was the Greek and Roman city in southern Italy now called Taranto."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -155,6 +461,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NINEDAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Duration of a phenomenon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Duration of a phenomenon",
+       "at": 0,
+       "note": "a phenomenon is a wonder, and a proverbial phrase says how long a wonder lasts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scientist times how long some natural event lasts.",
+     "walkthrough": "'phenomenon' sounds scientific, but it stands for 'wonder', as in the saying about a passing sensation.",
+     "definitionFit": "A nine days' wonder is a sensation that is soon forgotten."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "phenomenon"
+    }
    }
   },
   {
@@ -168,6 +502,40 @@
    "clue": {
     "text": "Different thesis at unbelievers",
     "enumeration": "8"
+   },
+   "solution": "ATHEISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unbelievers",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Different",
+       "at": 0,
+       "note": "different means not the same as before, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "thesis at",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fresh dissertation is aimed at people without faith.",
+     "walkthrough": "'Different' seems to describe the thesis, but it signals an anagram of THESIS AT.",
+     "definitionFit": "People who hold that there is no God lack religious faith."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Different"
+    }
    }
   },
   {
@@ -181,6 +549,57 @@
    "clue": {
     "text": "Fruit with ground corn about it",
     "enumeration": "6"
+   },
+   "solution": "CITRON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 23,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "ground",
+         "at": 11,
+         "note": "ground means crushed up in a mill, so the letters are broken up and rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "corn",
+         "at": 18
+        }
+       ]
+      },
+      {
+       "words": "it",
+       "at": 29,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of fruit is served with a coating of milled corn.",
+     "walkthrough": "'ground' turns CORN into CRON, and 'about' wraps that round IT.",
+     "definitionFit": "A large, thick-skinned citrus like a lemon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ground"
+    }
    }
   },
   {
@@ -200,6 +619,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TENPENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A florin if new",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A florin if new",
+       "at": 0,
+       "note": "a florin was a British coin worth two shillings; 'new' points to its value in the decimal money brought in around 1970"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is wondering about a freshly minted coin.",
+     "walkthrough": "'new' suggests a shiny coin, but it means Britain's new decimal money, in which a pound of twenty shillings became a hundred new pence.",
+     "definitionFit": "A two-shilling florin was a tenth of a pound, so in decimal currency it became ten pence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "new"
+    }
    }
   },
   {
@@ -213,6 +660,60 @@
    "clue": {
     "text": "Thought to waste away in the returning party",
     "enumeration": "6"
+   },
+   "solution": "OPINED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thought",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returning",
+         "at": 29,
+         "note": "returning means going back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "party",
+         "at": 39,
+         "gives": "DO",
+         "note": "do is an informal word for a party"
+        }
+       ]
+      },
+      {
+       "words": "to waste away",
+       "at": 8,
+       "gives": "PINE",
+       "note": "to pine is to waste away through grief or longing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An idea is left to wither among a group on its way home.",
+     "walkthrough": "'returning' turns DO into OD, and 'in' puts PINE inside it. 'Thought' looks like a noun but is a past-tense verb.",
+     "definitionFit": "To opine is to hold a view, so the past tense means believed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Thought"
+    }
    }
   },
   {
@@ -224,7 +725,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Stolid rota altered for one the dock",
+    "text": "Stolid rota altered for one in the dock",
     "enumeration": "5,5",
     "separators": [
      {
@@ -232,6 +733,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "STOODTRIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one in the dock",
+      "at": 24,
+      "note": "a loose definition: it names the accused, where the answer is what the accused did in court"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "altered",
+       "at": 12,
+       "note": "altered means changed, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Stolid rota",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dull work schedule is rearranged to suit a docker.",
+     "walkthrough": "'dock' suggests ships, but it is the enclosure for the accused in court. 'altered' signals an anagram of STOLID ROTA.",
+     "definitionFit": "The accused in a court case is somebody who stood trial there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dock"
+    }
    }
   },
   {
@@ -245,6 +781,33 @@
    "clue": {
     "text": "These tales are not from New Zealand",
     "enumeration": "10"
+   },
+   "solution": "CANTERBURY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These tales are not from New Zealand",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "These tales are not from New Zealand",
+       "at": 0,
+       "note": "a region of New Zealand shares its name with an English cathedral city, the one in the title of a famous medieval set of stories"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reader is warned that some stories do not come from the Antipodes.",
+     "walkthrough": "New Zealand's South Island has a region of the same name, but Chaucer's pilgrims told their stories on the way to the city in Kent, in south-east England.",
+     "definitionFit": "Chaucer's Canterbury Tales are named after the English city, not the New Zealand region."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -258,6 +821,39 @@
    "clue": {
     "text": "Deferred payments on a West Country place",
     "enumeration": "8"
+   },
+   "solution": "CREDITON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a West Country place",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Deferred payments",
+       "at": 0,
+       "gives": "CREDIT",
+       "note": "credit is an arrangement to pay later"
+      },
+      {
+       "words": "on",
+       "at": 18,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A buyer is paying in instalments for a house in south-west England.",
+     "walkthrough": "'West Country' is the south-west of England, including Devon.",
+     "definitionFit": "Crediton is a town in Devon, in south-west England."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -271,6 +867,11 @@
    "clue": {
     "text": "A squid aboard sinks the ship",
     "enumeration": "8"
+   },
+   "solution": "SCUTTLES",
+   "annotationWithheld": {
+    "why": "'A squid aboard sinks the ship': SCUTTLES is CUTTLE (squid) inside SS (ship), but 'the ship' must give SS and also complete the definition 'sinks the ship', so it does two jobs",
+    "clue": "A squid aboard sinks the ship"
    }
   },
   {
@@ -284,6 +885,41 @@
    "clue": {
     "text": "The stuff that makes a news paper disappear",
     "enumeration": "8"
+   },
+   "solution": "ORGANDIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The stuff",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a news paper",
+       "at": 21,
+       "gives": "ORGAN",
+       "note": "an organ is a newspaper, especially one that voices a party's views"
+      },
+      {
+       "words": "disappear",
+       "at": 34,
+       "gives": "DIE",
+       "note": "to die is to disappear, as a sound or custom does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scandalous substance puts a daily out of business.",
+     "walkthrough": "'stuff' is used in its old sense of cloth.",
+     "definitionFit": "Stuff is an old word for fabric, and this is a fine, stiffened cotton one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stuff"
+    }
    }
   },
   {
@@ -303,6 +939,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "RECORDCROP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bumper harvest",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Tape",
+       "at": 0,
+       "gives": "RECORD",
+       "note": "to tape something is to record it"
+      },
+      {
+       "words": "the whip",
+       "at": 5,
+       "gives": "CROP",
+       "note": "a crop is a short whip used by a rider"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is told to bind up a whip to bring in plenty of grain.",
+     "walkthrough": "'Tape' suggests sticky tape, but it means to capture sound.",
+     "definitionFit": "A harvest bigger than any before it breaks the previous best yield."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tape"
+    }
    }
   },
   {
@@ -316,6 +987,35 @@
    "clue": {
     "text": "Relatively the place to pop any time",
     "enumeration": "6"
+   },
+   "solution": "UNCLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Relatively the place to pop any time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Relatively the place to pop any time",
+       "at": 0,
+       "note": "to pop something is to pawn it, and 'Relatively' hints that the pawnbroker's shop goes by the name of a family member"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fairly handy house is one you can call in at whenever you like.",
+     "walkthrough": "'pop' looks like a quick visit, but it is British slang for pawning. 'Relatively' is the nudge to a relative.",
+     "definitionFit": "A pawnbroker is 'uncle' in British slang, so you pop your watch at uncle's."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pop"
+    }
    }
   },
   {
@@ -329,6 +1029,29 @@
    "clue": {
     "text": "As a cadger takes the cake",
     "enumeration": "6"
+   },
+   "solution": "SPONGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As a cadger takes",
+      "at": 0,
+      "meaning": "to live off other people, as a scrounger does"
+     },
+     {
+      "text": "the cake",
+      "at": 18,
+      "meaning": "a light, airy bake"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'takes the cake' reads as one idiom, but the clue breaks between 'takes' and 'the cake'.",
+     "definitionFit": "To sponge is to scrounge from others, as a cadger does; a sponge is also a light cake."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "takes"
+    }
    }
   },
   {
@@ -340,8 +1063,50 @@
    },
    "length": 6,
    "clue": {
-    "text": "City for a bird in one of th Women's Services",
+    "text": "City for a bird in one of the Women's Services",
     "enumeration": "6"
+   },
+   "solution": "ATHENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "City",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one of the Women's Services",
+       "at": 19,
+       "gives": "ATS",
+       "note": "the ATS was the Auxiliary Territorial Service, the women's branch of the British Army in the Second World War"
+      },
+      {
+       "words": "a bird",
+       "at": 9,
+       "gives": "HEN",
+       "note": "a hen is a female bird"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman in uniform finds a town to suit her.",
+     "walkthrough": "'bird' is dated British slang for a young woman, but here it has feathers. 'in' puts HEN inside ATS.",
+     "definitionFit": "Athens is the capital of Greece."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bird"
+    }
    }
   },
   {
@@ -355,6 +1120,40 @@
    "clue": {
     "text": "This Bible place had not changed",
     "enumeration": "6"
+   },
+   "solution": "DOTHAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This Bible place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changed",
+       "at": 25,
+       "note": "changed means altered, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "had not",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scriptural site looks just as it always did.",
+     "walkthrough": "'had not changed' reads as 'stayed the same', but 'changed' signals an anagram of HAD NOT.",
+     "definitionFit": "Dothan is the town in Genesis where Joseph's brothers threw him into a pit and sold him."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "had"
+    }
    }
   },
   {
@@ -374,6 +1173,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "STANDPAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give the Irishman a drink",
+      "at": 0,
+      "meaning": "to treat someone is to buy the drink for them, and the Irishman is the usual short form of Patrick"
+     },
+     {
+      "text": "do not ask for change",
+      "at": 30,
+      "meaning": "in draw poker, to keep the cards you were dealt and take no new ones"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'change' looks like coins back from the barman, but it is the poker player's exchange of cards.",
+     "definitionFit": "Buying Patrick a drink is to stand Pat one; a poker player who stands pat keeps the hand as dealt."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "change"
+    }
    }
   },
   {
@@ -387,6 +1210,53 @@
    "clue": {
     "text": "The Spanish city gets the Frenchman in to act",
     "enumeration": "6"
+   },
+   "solution": "TOLEDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Spanish city",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 17,
+       "note": "to get something is to take it in, so one piece receives another"
+      },
+      {
+       "text": "in",
+       "at": 36,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to act",
+       "at": 39,
+       "gives": "TODO",
+       "note": "to act is to do something"
+      },
+      {
+       "words": "the Frenchman",
+       "at": 22,
+       "gives": "LE",
+       "note": "le is the French word for 'the', as a Frenchman would say it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A theatre in Spain hires an actor from France.",
+     "walkthrough": "'gets' and 'in' put LE inside TO DO.",
+     "definitionFit": "Toledo is a historic city in central Spain, south of Madrid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "act"
+    }
    }
   },
   {
@@ -400,6 +1270,32 @@
    "clue": {
     "text": "\"And blown with restless — about the pendant world\" (M. for M.)",
     "enumeration": "8"
+   },
+   "solution": "VIOLENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"And blown with restless — about the pendant world\" (M. for M.)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "And blown with restless — about the pendant world\" (M. for M.)",
+       "at": 1,
+       "note": "a Shakespeare quotation with a word left out; M. for M. is Measure for Measure, where Claudio pictures what may follow death"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Claudio, condemned to die, imagines being imprisoned 'in the viewless winds' and blown about the world; the dash stands for the missing noun.",
+     "definitionFit": "Claudio's line in Shakespeare runs 'blown with restless violence round about the pendent world'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -413,6 +1309,48 @@
    "clue": {
     "text": "Made a home for a good man in distress",
     "enumeration": "6"
+   },
+   "solution": "NESTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Made a home",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 27,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "distress",
+       "at": 30,
+       "gives": "NEED",
+       "note": "need is a state of distress or hardship"
+      },
+      {
+       "words": "a good man",
+       "at": 16,
+       "gives": "ST",
+       "note": "a good man is a saint, abbreviated ST"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone kindly housed a decent fellow who had fallen on hard times.",
+     "walkthrough": "'in' puts ST inside NEED.",
+     "definitionFit": "A bird that has nested has built itself somewhere to live."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "good"
+    }
    }
   },
   {
@@ -426,6 +1364,33 @@
    "clue": {
     "text": "Not necessarily Au although it does this",
     "enumeration": "8"
+   },
+   "solution": "GLISTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not necessarily Au although it does this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not necessarily Au although it does this",
+       "at": 0,
+       "note": "Au is the chemical symbol for gold, and the clue recalls the proverb warning that a shine does not prove the metal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chemist doubts whether a sample really is what its behaviour suggests.",
+     "walkthrough": "The proverb is used in the old form found in Shakespeare's Merchant of Venice: 'All that glisters is not gold.'",
+     "definitionFit": "The proverb says all that glisters is not gold, so a thing may shine without being the metal."
+    },
+    "features": {
+     "aptDefinition": true
+    }
    }
   }
  ]
