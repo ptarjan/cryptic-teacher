@@ -4707,6 +4707,43 @@ _ord = eq.share_local(_ents, {"listener": 0, "trove": 0}, tried={("l", 0)})
 check("share_local: tried units take no turn", ("l", 1), [e[1] for e in _ord if e[2] == "listener"][0])
 check("share_local: one pool alone unchanged", _ents[:5], eq.share_local(_ents[:5], {}))
 
+
+# 12-10: the scans never-read reads wait on. 710 of 769 never-read Telegraph 1960s pages waited on "scan stale" scans that
+# no walk started: the non-Times cap held them (a stale scan is no first-read work, its read is), and fed() held every scan
+# for a pool of "ready" reads that the fix share refused.
+_nr = lambda rel, **kw: {"kind": "read", "paper": "telegraph", "rel": rel, "reason": "never read", "needs": [rel], "rank": 2, **kw}
+_ss = lambda rel, **kw: {"kind": "scan", "paper": "telegraph", "rel": rel, "reason": "scan stale", "needs": [], "rank": 2, **kw}
+check("first_read_pages: own page and needs of never-read reads only",
+      {("telegraph", "a"), ("telegraph", "a2")},
+      eq.first_read_pages([_nr("a", needs=["a", "a2"]), {**_nr("b"), "reason": "inputs changed"}]))
+_ns = types.SimpleNamespace(idle_relax=0, times_papers={"times"}, times_due=True, non_times_live=2, fix_live=5, fix_quota=5,
+                            never_live=1, never_floor=1, scan_better=lambda v: None, first_scans=None, tried=set(), busy=set(),
+                            read_cands=[(_nr("a"), eq.key_of(_nr("a")))])
+_ns.feeds_first_read = lambda v: eq._SlotBalancer.feeds_first_read(_ns, v)
+check("non-Times cap: a stale scan a never-read read waits on passes it (fix share full)", False,
+      eq._SlotBalancer.non_times_gate(_ns, _ss("a")))
+_ns.first_scans = None
+check("non-Times cap: a stale scan no never-read read waits on is held", True,
+      eq._SlotBalancer.non_times_gate(_ns, _ss("z")))
+_ns.fix_live, _ns.never_live = 0, 1
+check("non-Times cap: nor does it pass while the fix share has room and the never-read floor is met", True,
+      eq._SlotBalancer.non_times_gate(_ns, _ss("a")))
+_ns.first_scans = None
+_ns.tried = {eq.key_of(_nr("a"))}
+_ns.fix_live = 5
+check("non-Times cap: a read already tried waits on nothing", True, eq._SlotBalancer.non_times_gate(_ns, _ss("a")))
+_rr = types.SimpleNamespace(read_cands=[(_nr("held"), "k1"), (_nr("go"), "k2"), (_nr("busy"), "k3")], tried=set(), busy={"k3"},
+                            waits=lambda v: False, vlm_waits=lambda v: False, gate_refuses=lambda v: v["rel"] == "held")
+check("ready_reads: a read a gate of the walk refuses (the fix share) is not ready", ["go"],
+      [v["rel"] for v in eq._RankPicker.ready_reads(_rr)])
+_sc = [_ss("old1"), {**_ss("n"), "reason": "never scanned"}, _ss("old2"), _ss("scout", scout=True), _ss("w2"), _ss("w1"), _ss("fx", fix=True)]
+_got = eq.scans_by_first_reads(_sc, [_nr("w1"), _nr("x"), _nr("w2", needs=["w2", "old2"])])
+check("scans_by_first_reads: stale rescans a never-read read waits on lead, in the reads' order, in stale places only",
+      ["w1", "n", "old2", "scout", "w2", "old1", "fx"], [u["rel"] for u in _got])
+check("scans_by_first_reads: never-scanned, scout and fix scans keep their places",
+      [(1, "n"), (3, "scout"), (6, "fx")], [(i, u["rel"]) for i, u in enumerate(_got) if i in (1, 3, 6)])
+check("scans_by_first_reads: no waiting read leaves the order", _sc, eq.scans_by_first_reads(_sc, []))
+
 # ci-part-end
 print("FAILS", fails)
 
