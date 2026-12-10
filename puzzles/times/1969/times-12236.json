@@ -17,6 +17,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +33,11 @@
     "text": "Local fish ?",
     "enumeration": "6"
    },
-   "solution": "PLAICE"
+   "solution": "PLAICE",
+   "annotationWithheld": {
+    "why": "'Local fish ?' printed so on the scan: 'fish' defines PLAICE, which sounds like 'place' (local), but no word of the clue signals a homophone.",
+    "clue": "Local fish ?"
+   }
   },
   {
    "number": 1,
@@ -44,7 +51,29 @@
     "text": "Mine host was once in the tax department",
     "enumeration": "8"
    },
-   "solution": "PUBLICAN"
+   "solution": "PUBLICAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mine host",
+      "at": 0,
+      "meaning": "an old jovial name for the keeper of an inn"
+     },
+     {
+      "text": "was once in the tax department",
+      "at": 10,
+      "meaning": "in Roman times, and in the Bible, the word meant a collector of taxes"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second sense is the one in the Gospels, where Matthew holds the job for the Romans.",
+     "definitionFit": "'Mine host' is an old name for a pub landlord, and in the Bible the same word is used of Roman tax collectors."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mine"
+    }
+   }
   },
   {
    "number": 2,
@@ -55,10 +84,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "If. one has a row it may be colourful",
+    "text": "If one has a row it may be colourful",
     "enumeration": "7"
    },
-   "solution": "ANILINE"
+   "solution": "ANILINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it may be colourful",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "If",
+       "at": 0,
+       "gives": "AN",
+       "note": "'an' is an archaic word for if, found in Shakespeare"
+      },
+      {
+       "words": "one",
+       "at": 3,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "a row",
+       "at": 11,
+       "gives": "LINE",
+       "note": "a row of things is a line"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quarrel may well involve some colourful language.",
+     "walkthrough": "'If' looks like mere grammar but supplies two letters through an old conjunction. The 'row' is not a quarrel.",
+     "definitionFit": "Aniline is the oily chemical from which many synthetic dyes are made, so it can end up brightly coloured."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "row"
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +141,63 @@
     "text": "Monarch gives up points for a colour from one kind of quack…",
     "enumeration": "9"
    },
-   "solution": "CHARLATAN"
+   "solution": "CHARLATAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one kind of quack",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "gives up",
+         "at": 8,
+         "note": "to give something up is to surrender it, so some letters are lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Monarch",
+         "at": 0,
+         "gives": "CHARLES",
+         "note": "Charles is the name of several English kings"
+        },
+        {
+         "words": "points",
+         "at": 17,
+         "gives": "ES",
+         "note": "E and S are compass points, east and south"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 28
+      },
+      {
+       "words": "colour",
+       "at": 30,
+       "gives": "TAN",
+       "note": "tan is a light brown colour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A king concedes points in exchange for a colour supplied by a fraudulent doctor.",
+     "walkthrough": "The 'points' are compass points. The trailing dots lead into the next clue, which takes up another kind of quack.",
+     "definitionFit": "A quack is a fake doctor, someone falsely claiming skill, which is what a charlatan does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "points"
+    }
+   }
   },
   {
    "number": 4,
@@ -86,7 +211,60 @@
     "text": "Brought up old gold in the turn of the river",
     "enumeration": "8"
    },
-   "solution": "EDUCATED"
+   "solution": "EDUCATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brought up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "one piece sits inside another, as a thing lies in its container"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn of",
+         "at": 27,
+         "note": "a turn is a change of direction, so what follows is read the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the river",
+         "at": 35,
+         "gives": "DEE",
+         "note": "the Dee is a river in Britain"
+        }
+       ]
+      },
+      {
+       "words": "old gold",
+       "at": 11,
+       "gives": "DUCAT",
+       "note": "a ducat is an old European gold coin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ancient treasure is dredged from a bend in the river.",
+     "walkthrough": "'Brought up' looks like dredging but is about raising children.",
+     "definitionFit": "Bringing up a child includes schooling, so someone brought up has been taught and trained."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Brought"
+    }
+   }
   },
   {
    "number": 5,
@@ -97,6 +275,7 @@
    },
    "length": 14,
    "clue": {
+    "text": "… others coming from this game for stony spendthrifts",
     "enumeration": "5,3,6",
     "separators": [
      {
@@ -107,10 +286,36 @@
       "at": 8,
       "mark": ","
      }
-    ],
-    "missing": true
+    ]
    },
-   "solution": "DUCKSANDDRAKES"
+   "solution": "DUCKSANDDRAKES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "others coming from this game for stony spendthrifts",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "others coming from this game for stony spendthrifts",
+       "at": 2,
+       "note": "the clue runs on from the quack of the one before: these are farmyard quacks, the game skims stones on water, and spendthrifts play it with their money"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Stony' does two things: the game needs flat stones, and 'stony broke' is British slang for penniless. The birds would provide the other kind of quack.",
+     "definitionFit": "Ducks and drakes is skimming stones over water, and to play it with money is to squander it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stony"
+    }
+   }
   },
   {
    "number": 6,
@@ -124,7 +329,43 @@
     "text": "A sound partisan drink ?",
     "enumeration": "5"
    },
-   "solution": "CIDER"
+   "solution": "CIDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drink",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CIDER",
+     "indicators": [
+      {
+       "text": "A sound",
+       "at": 0,
+       "note": "a sound is something heard, so a word is taken by ear and not by spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "partisan",
+       "at": 8,
+       "gives": "SIDER",
+       "note": "a partisan takes one side, so is a sider"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether a drink is a dependable supporter of the cause.",
+     "walkthrough": "'Sound' reads as 'reliable' but it is there to send you to the ear.",
+     "definitionFit": "Cider is an alcoholic beverage made from apples."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 7,
@@ -138,7 +379,34 @@
     "text": "Saint Simon",
     "enumeration": "7"
    },
-   "solution": "TEMPLAR"
+   "solution": "TEMPLAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Saint Simon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Saint Simon",
+       "at": 0,
+       "note": "not a holy man: The Saint is the thriller hero created by Leslie Charteris, first name Simon, and his surname is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The apostle Simon is the obvious thought; this one was played on television by Roger Moore.",
+     "definitionFit": "Simon Templar is the hero of Leslie Charteris's books and the TV series The Saint."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Saint"
+    }
+   }
   },
   {
    "number": 8,
@@ -152,7 +420,51 @@
     "text": "Return Brand Y—it makes one somnolent",
     "enumeration": "6"
    },
-   "solution": "DROWSY"
+   "solution": "DROWSY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "somnolent",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Return",
+         "at": 0,
+         "note": "to return is to go back, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Brand",
+         "at": 7,
+         "gives": "SWORD",
+         "note": "a brand is a poetic word for a sword"
+        }
+       ]
+      },
+      {
+       "words": "Y",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Take that product back to the shop: it sends people to sleep.",
+     "walkthrough": "'Brand Y' looks like the unnamed rival in an advertisement; 'brand' is the old poetic weapon.",
+     "definitionFit": "Both words describe a person who is sleepy and about to nod off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Brand"
+    }
+   }
   },
   {
    "number": 9,
@@ -172,7 +484,34 @@
      }
     ]
    },
-   "solution": "CRASHPROGRAMME"
+   "solution": "CRASHPROGRAMME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An accelerated course, not for motorists we hope",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An accelerated course, not for motorists we hope",
+       "at": 0,
+       "note": "a course of study done at speed, whose name also suggests a collision on the road"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Accelerated course' suggests a fast route for cars; it is intensive teaching, and the name would alarm any driver.",
+     "definitionFit": "A crash programme is an intensive, hurried scheme of training, and drivers hope to avoid any crash."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 10,
@@ -196,7 +535,65 @@
      }
     ]
    },
-   "solution": "BRICABRAC"
+   "solution": "BRICABRAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Odds and ends",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "national transport",
+       "at": 17,
+       "gives": "BR",
+       "note": "BR is British Rail, the former state railway of Britain"
+      },
+      {
+       "words": "one",
+       "at": 41,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "vehicle",
+       "at": 45,
+       "gives": "CAB",
+       "note": "a cab is a taxi"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backing",
+         "at": 53,
+         "note": "backing is going in reverse, so the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "another",
+         "at": 61,
+         "gives": "CAR",
+         "note": "another vehicle, this time a car"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Scraps of the public transport system lie about while one vehicle reverses into another.",
+     "walkthrough": "'Another' stands for a second vehicle, and it alone is turned round.",
+     "definitionFit": "Bric-a-brac is a jumble of assorted minor objects and trinkets."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "backing"
+    }
+   }
   },
   {
    "number": 11,
@@ -210,7 +607,48 @@
     "text": "One elephant doctor in two",
     "enumeration": "5"
    },
-   "solution": "DUMBO"
+   "solution": "DUMBO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One elephant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "one piece goes inside another, as a thing sits in a box"
+      }
+     ],
+     "parts": [
+      {
+       "words": "two",
+       "at": 23,
+       "gives": "DUO",
+       "note": "a duo is a pair"
+      },
+      {
+       "words": "doctor",
+       "at": 13,
+       "gives": "MB",
+       "note": "MB is Bachelor of Medicine, a British doctor's degree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Of every two medics, one specialises in treating elephants.",
+     "definitionFit": "Dumbo is the flying elephant with huge ears in the Disney cartoon film."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "doctor"
+    }
+   }
   },
   {
    "number": 12,
@@ -224,7 +662,34 @@
     "text": "Some like it hot, but not these hangers-on",
     "enumeration": "7"
    },
-   "solution": "ICICLES"
+   "solution": "ICICLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some like it hot, but not these hangers-on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Some like it hot, but not these hangers-on",
+       "at": 0,
+       "note": "things that literally hang, from gutters for instance, and are destroyed by warmth"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Some Like It Hot' is the Marilyn Monroe film, and 'hangers-on' sounds like a star's followers; both must be taken literally.",
+     "definitionFit": "Icicles hang from eaves in freezing weather and melt away in heat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hangers-on"
+    }
+   }
   },
   {
    "number": 13,
@@ -238,7 +703,32 @@
     "text": "It's more than enough",
     "enumeration": "7"
    },
-   "solution": "SURPLUS"
+   "solution": "SURPLUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's more than enough",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's more than enough",
+       "at": 0,
+       "note": "an almost straight description: an amount left over when every need is met"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The everyday phrase is usually a complaint; here it is simply a description of an excess.",
+     "definitionFit": "A surplus is the amount remaining beyond what is needed."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -252,7 +742,40 @@
     "text": "About to open an entertainment",
     "enumeration": "5"
    },
-   "solution": "ANENT"
+   "solution": "ANENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "About",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "to open",
+       "at": 6,
+       "note": "what opens something comes at its start, so only the beginning of the text is taken"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an entertainment",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is on the point of launching a show.",
+     "walkthrough": "'About to' belongs together in the story, but the break comes between the two words.",
+     "definitionFit": "Anent is an old, chiefly Scottish preposition meaning concerning."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "About"
+    }
+   }
   },
   {
    "number": 15,
@@ -266,7 +789,56 @@
     "text": "Slightly shady way to compose a piano number",
     "enumeration": "8"
    },
-   "solution": "PENUMBRA"
+   "solution": "PENUMBRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slightly shady",
+      "at": 0,
+      "note": "an adjective standing loosely for a noun, an area only partly in shade"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "piano",
+       "at": 32,
+       "gives": "P",
+       "note": "p is the musical abbreviation for piano, soft"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "way to compose",
+         "at": 15,
+         "note": "to compose is to put together in an arrangement, so letters are newly ordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "number",
+         "at": 38
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A songwriter is turning out piano pieces by not quite honest means.",
+     "walkthrough": "'Shady' suggests dishonesty; here it is literally about shadow.",
+     "definitionFit": "A penumbra is the partial shadow round the full shadow in an eclipse."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "shady"
+    }
+   }
   },
   {
    "number": 16,
@@ -280,7 +852,48 @@
     "text": "Bird supplies the short answer in a City get-together",
     "enumeration": "9"
    },
-   "solution": "MERGANSER"
+   "solution": "MERGANSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 31,
+       "note": "one piece is placed inside another, as a thing lies in a container"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a City get-together",
+       "at": 34,
+       "gives": "MERGER",
+       "note": "the City is London's financial district, where companies come together in a merger"
+      },
+      {
+       "words": "the short answer",
+       "at": 14,
+       "gives": "ANS",
+       "note": "ans is the abbreviation of answer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At a gathering in town a bird gives a curt reply.",
+     "walkthrough": "'City' with a capital is London's financial district, so the get-together is between companies.",
+     "definitionFit": "A merganser is a fish-eating diving duck with a thin hooked beak."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "get-together"
+    }
+   }
   },
   {
    "number": 17,
@@ -294,7 +907,41 @@
     "text": "At the sale they make one scrum for these goods",
     "enumeration": "8"
    },
-   "solution": "CONSUMER"
+   "solution": "CONSUMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for these goods",
+      "at": 32,
+      "note": "a word put before 'goods' to say what kind they are"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "At the sale they make",
+       "at": 0,
+       "note": "making something means forming it out of materials, so letters are formed into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one scrum",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bargain hunters pile in like rugby forwards to grab what is on offer.",
+     "walkthrough": "The wanted word goes in front of 'goods' to name things sold to the public. A scrum is rugby's pushing pack, so the whole clue pictures shoppers.",
+     "definitionFit": "Consumer goods are products bought by the public for personal use."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "make"
+    }
+   }
   },
   {
    "number": 18,
@@ -305,7 +952,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Scholar leads 'the raid on the highway",
+    "text": "Scholar leads the raid on the highway",
     "enumeration": "4,4",
     "separators": [
      {
@@ -314,7 +961,48 @@
      }
     ]
    },
-   "solution": "MAINROAD"
+   "solution": "MAINROAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the highway",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "leads",
+       "at": 8,
+       "note": "to lead is to go first, so one piece stands in front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Scholar",
+       "at": 0,
+       "gives": "MA",
+       "note": "MA is Master of Arts, a scholar's degree"
+      },
+      {
+       "words": "the raid on",
+       "at": 14,
+       "gives": "INROAD",
+       "note": "an inroad is a hostile raid on someone's territory"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An academic turns highwayman and heads an ambush.",
+     "walkthrough": "'Raid on' looks like anagram material, but it is simply a synonym.",
+     "definitionFit": "A highway is a principal public route, as opposed to a side street."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leads"
+    }
+   }
   },
   {
    "number": 19,
@@ -328,7 +1016,37 @@
     "text": "A mutiny is on the up and up",
     "enumeration": "7"
    },
-   "solution": "ARISING"
+   "solution": "ARISING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the up and up",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "mutiny",
+       "at": 2,
+       "gives": "RISING",
+       "note": "a rising is a revolt against authority"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A revolt is gathering strength.",
+     "definitionFit": "Something on the up and up is steadily ascending."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -342,7 +1060,45 @@
     "text": "Relation that finished Hamlet's friend",
     "enumeration": "5"
    },
-   "solution": "RATIO"
+   "solution": "RATIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Relation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "that finished",
+       "at": 9,
+       "note": "only the part that finishes the word is kept, so its opening goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hamlet's friend",
+       "at": 23,
+       "gives": "HORATIO",
+       "note": "Horatio is Hamlet's loyal friend in Shakespeare's play"
+      },
+      {
+       "gives": "HO"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A family member was the death of the prince's companion.",
+     "walkthrough": "'Relation' hints at Uncle Claudius, but it is a mathematical relation.",
+     "definitionFit": "A ratio is the relationship in size between two quantities."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Relation"
+    }
+   }
   },
   {
    "number": 21,
@@ -353,10 +1109,55 @@
    },
    "length": 7,
    "clue": {
-    "text": "Some proposition---it's the gold that gets 'em-!",
+    "text": "Some proposition — it's the gold that gets 'em !",
     "enumeration": "7"
    },
-   "solution": "THEOREM"
+   "solution": "THEOREM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some proposition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "that gets",
+       "at": 33,
+       "note": "to get something is to acquire it, so another piece is added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the",
+       "at": 24
+      },
+      {
+       "words": "gold",
+       "at": 28,
+       "gives": "OR",
+       "note": "or is gold in heraldry"
+      },
+      {
+       "words": "'em",
+       "at": 43,
+       "gives": "EM",
+       "note": "taken as written, without the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "What a tempting offer: it is the promise of riches that wins people over.",
+     "walkthrough": "'Some proposition' sounds like an admired business offer; it is one in mathematics.",
+     "definitionFit": "In mathematics a theorem is a statement to be proved from axioms."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "proposition"
+    }
+   }
   },
   {
    "number": 22,
@@ -370,7 +1171,41 @@
     "text": "Refuge for lads in trouble",
     "enumeration": "6"
    },
-   "solution": "ISLAND"
+   "solution": "ISLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Refuge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "trouble",
+       "at": 19,
+       "note": "trouble is disturbance, so the letters are unsettled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lads in",
+       "at": 11,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hostel takes in boys who have fallen foul of the law.",
+     "walkthrough": "'In' seems to belong with 'trouble' but is needed for its letters. In Britain a refuge is also the raised place for pedestrians mid-road.",
+     "definitionFit": "A traffic refuge is the raised spot in mid-road where pedestrians wait safely."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 23,
@@ -384,7 +1219,30 @@
     "text": "Team boss seems a bit jumpy",
     "enumeration": "7"
    },
-   "solution": "SKIPPER"
+   "solution": "SKIPPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Team boss",
+      "at": 0,
+      "meaning": "an informal name for a captain, in cricket especially"
+     },
+     {
+      "text": "seems a bit jumpy",
+      "at": 10,
+      "meaning": "describes someone who keeps hopping, with a rope for instance"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Jumpy' suggests nerves, but here it is literal jumping.",
+     "definitionFit": "A skipper captains a side, and is also one who skips, making little jumps."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "jumpy"
+    }
+   }
   },
   {
    "number": 24,
@@ -398,7 +1256,30 @@
     "text": "A bit for that nosey character at Cambridge",
     "enumeration": "5"
    },
-   "solution": "PIECE"
+   "solution": "PIECE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bit",
+      "at": 0,
+      "meaning": "a portion of something larger"
+     },
+     {
+      "text": "that nosey character at Cambridge",
+      "at": 10,
+      "meaning": "a nosey person is a Nosey Parker in Britain, and Cambridge has an open green named after a Parker, whose second word is wanted"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The Cambridge green is called Parker's, with this word following; 'Nosey Parker' is British for a busybody.",
+     "definitionFit": "A piece is a portion, and Parker's Piece is a famous green in Cambridge."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "nosey"
+    }
+   }
   },
   {
    "number": 25,
@@ -412,7 +1293,34 @@
     "text": "Disenchants with a kiss perhaps",
     "enumeration": "7"
    },
-   "solution": "AWAKENS"
+   "solution": "AWAKENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disenchants with a kiss perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Disenchants with a kiss perhaps",
+       "at": 0,
+       "note": "to disenchant is literally to lift a spell, as the prince does for Sleeping Beauty"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Disenchants' usually means disappoints; here it is the fairy-tale breaking of a spell.",
+     "definitionFit": "The prince awakens Sleeping Beauty, ending her enchanted sleep, by kissing her."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Disenchants"
+    }
+   }
   },
   {
    "number": 26,
@@ -423,10 +1331,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "\" Others our question \" (Arnold)",
+    "text": "\"Others —— our question\" (Arnold)",
     "enumeration": "5"
    },
-   "solution": "ABIDE"
+   "solution": "ABIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Others —— our question\" (Arnold)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Others —— our question\" (Arnold)",
+       "at": 0,
+       "note": "a quotation with one word left out: the opening of Matthew Arnold's sonnet 'Shakespeare'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A pure quotation clue: the line opens Arnold's sonnet to Shakespeare and continues 'Thou art free'.",
+     "definitionFit": "Matthew Arnold's sonnet 'Shakespeare' begins 'Others abide our question', meaning they submit to it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -440,7 +1373,32 @@
     "text": "Scandinavian Charybdis",
     "enumeration": "9"
    },
-   "solution": "MAELSTROM"
+   "solution": "MAELSTROM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scandinavian Charybdis",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Scandinavian Charybdis",
+       "at": 0,
+       "note": "Charybdis was the whirlpool of Greek myth, so think of the one off Norway"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Charybdis swallowed ships opposite the monster Scylla; the northern counterpart lies among Norway's Lofoten Islands.",
+     "definitionFit": "The Maelstrom is the notorious whirlpool off Norway, as Charybdis was the whirlpool of Greek legend."
+    },
+    "features": {
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 28,
@@ -454,7 +1412,42 @@
     "text": "Making e.g. lodger rhyme with Roger ?",
     "enumeration": "8"
    },
-   "solution": "DOGGEREL"
+   "solution": "DOGGEREL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rhyme with Roger",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Making",
+       "at": 0,
+       "note": "making is forming something from materials, so letters are formed into a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "e.g. lodger",
+       "at": 7,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet is coupling words such as 'lodger' and 'Roger'.",
+     "walkthrough": "'E.g.' looks like an aside but its letters are needed. The whole clue also gives a fair sample of such verse.",
+     "definitionFit": "Doggerel is crude, trivial verse, the sort that would end its lines on 'lodger' and 'Roger'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "Making"
+    }
+   }
   },
   {
    "number": 29,
@@ -465,10 +1458,43 @@
    },
    "length": 6,
    "clue": {
-    "text": "First right for your 'coat",
+    "text": "First right for your coat",
     "enumeration": "6"
    },
-   "solution": "PRIMER"
+   "solution": "PRIMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "your coat",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "First",
+       "at": 0,
+       "gives": "PRIME",
+       "note": "prime means first, as in prime minister"
+      },
+      {
+       "words": "right",
+       "at": 6,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Directions to a cloakroom: take the first turning on the right.",
+     "walkthrough": "The 'coat' is not clothing but a layer of paint.",
+     "definitionFit": "Primer is the undercoat of paint applied to a bare surface."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "coat"
+    }
+   }
   }
  ]
 }
