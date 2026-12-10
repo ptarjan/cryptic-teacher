@@ -15,8 +15,49 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "34 entries, 61 crossings, 0 conflicts, agrees with the 33 answers the paper printed",
+  "printed": {
+   "1-across": "REWARD",
+   "1-down": "REPUBLIC",
+   "2-down": "WONTWASH",
+   "3-down": "RAMPAGES",
+   "4-across": "SEASONED",
+   "5-down": "ELYSEE",
+   "6-down": "SHINDY",
+   "7-down": "NOGGIN",
+   "8-down": "DUSTER",
+   "9-across": "PANAMA",
+   "10-across": "SYRINGES",
+   "11-across": "BOWMAN",
+   "12-across": "HEADLINE",
+   "12-down": "HENCOOP",
+   "13-across": "WEE",
+   "14-across": "INSTEP",
+   "15-down": "PAL",
+   "16-down": "LET",
+   "17-across": "SATCHEL",
+   "18-down": "LIVEWIRE",
+   "19-down": "ABETTING",
+   "20-down": "ALDERMAN",
+   "21-across": "TIMBAL",
+   "22-down": "AFFRAY",
+   "23-down": "PLAICE",
+   "24-down": "NODDED",
+   "25-across": "DON",
+   "26-across": "FOLLOWUP",
+   "27-across": "SETTLE",
+   "28-across": "RAINDROP",
+   "29-across": "MINIUM",
+   "30-across": "YIELDING",
+   "31-across": "BERGEN"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +71,42 @@
     "text": "Recompense one who fetches ale when he returns",
     "enumeration": "6"
    },
-   "solution": "REWARD"
+   "solution": "REWARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Recompense",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "when he returns",
+       "at": 31,
+       "note": "to return is to come back, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one who fetches ale",
+       "at": 11,
+       "gives": "DRAWER",
+       "note": "a drawer is an old word for a tapster, who draws beer for customers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grateful drinker tips the person who has gone to the bar for beer.",
+     "walkthrough": "A drawer here is a tapster, the person drawing beer in an old inn; 'when he returns' sends the word backwards.",
+     "definitionFit": "Both words mean to repay someone for a service, or the payment itself."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "returns"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +120,11 @@
     "text": "State of souvenir outside local the local",
     "enumeration": "8"
    },
-   "solution": "REPUBLIC"
+   "solution": "REPUBLIC",
+   "annotationWithheld": {
+    "why": "Held as 'State of souvenir outside local the local': the wordplay is PUB (the local) in RELIC (souvenir), so the first 'local' is a stray word run in by the scan; dropping it changes five letters.",
+    "clue": "State of souvenir outside local the local"
+   }
   },
   {
    "number": 2,
@@ -55,7 +135,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Will nut bear investigation like a dirty schoolboy",
+    "text": "Will not bear investigation like a dirty schoolboy",
     "enumeration": "4,4",
     "separators": [
      {
@@ -64,7 +144,32 @@
      }
     ]
    },
-   "solution": "WONTWASH"
+   "solution": "WONTWASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Will not bear investigation",
+      "at": 0,
+      "meaning": "said of an excuse or story that nobody can believe once it is looked into"
+     },
+     {
+      "text": "like a dirty schoolboy",
+      "at": 28,
+      "meaning": "describes a grubby child who refuses soap and water"
+     }
+    ],
+    "spelling": "WON'T WASH",
+    "explanation": {
+     "surface": "Something fails under scrutiny, as a mucky pupil would.",
+     "walkthrough": "The same two words, once as an idiom about a weak excuse and once taken literally.",
+     "definitionFit": "An implausible story won't wash, meaning it fails to convince; a grubby boy won't wash because he shuns soap."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dirty"
+    }
+   }
   },
   {
    "number": 3,
@@ -75,10 +180,59 @@
    },
    "length": 8,
    "clue": {
-    "text": "Goes berserk with a politician in-fits of anger",
+    "text": "Goes berserk with a politician in fits of anger",
     "enumeration": "8"
    },
-   "solution": "RAMPAGES"
+   "solution": "RAMPAGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Goes berserk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 31,
+       "note": "what is in something sits within it, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fits of anger",
+       "at": 34,
+       "gives": "RAGES",
+       "note": "rages are outbursts of fury"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 18
+        },
+        {
+         "words": "politician",
+         "at": 20,
+         "gives": "MP",
+         "note": "an MP is a Member of Parliament"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone loses control furiously in the company of a politician.",
+     "definitionFit": "One who rampages rushes about wildly and violently, as a berserk person does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 4,
@@ -92,7 +246,30 @@
     "text": "Added relish for one mature",
     "enumeration": "8"
    },
-   "solution": "SEASONED"
+   "solution": "SEASONED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Added relish",
+      "at": 0,
+      "meaning": "put salt, spices or other flavouring into food"
+     },
+     {
+      "text": "one mature",
+      "at": 17,
+      "meaning": "describes a person made experienced by time, such as an old campaigner"
+     }
+    ],
+    "explanation": {
+     "surface": "Extra enjoyment is laid on for a grown-up.",
+     "walkthrough": "'Relish' looks like pleasure, but it is flavouring put into food.",
+     "definitionFit": "Food that has had flavouring put in has been seasoned; a person long experienced, like a veteran, is seasoned too."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "relish"
+    }
+   }
   },
   {
    "number": 5,
@@ -103,10 +280,46 @@
    },
    "length": 6,
    "clue": {
-    "text": "Cathedral city diocese' bouse a president",
+    "text": "Cathedral city diocese houses a president",
     "enumeration": "6"
    },
-   "solution": "ELYSEE"
+   "solution": "ELYSEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "houses a president",
+      "at": 23,
+      "note": "the clue uses a verb phrase for the place that does it, in Paris"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cathedral city",
+       "at": 0,
+       "gives": "ELY",
+       "note": "Ely is a small English city near Cambridge with a great cathedral"
+      },
+      {
+       "words": "diocese",
+       "at": 15,
+       "gives": "SEE",
+       "note": "a see is the area under a bishop"
+      }
+     ]
+    },
+    "spelling": "ÉLYSÉE",
+    "explanation": {
+     "surface": "A bishop's district puts up a visiting head of state.",
+     "walkthrough": "Ely is a small cathedral city in eastern England. The president is the French one.",
+     "definitionFit": "The Élysée Palace in Paris is the official home of the French head of state."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "houses"
+    }
+   }
   },
   {
    "number": 6,
@@ -117,13 +330,51 @@
    },
    "length": 6,
    "clue": {
-    "text": "Chary about the state rumpu",
-    "enumeration": "6",
-    "asPrinted": [
-     "rumpu"
-    ]
+    "text": "Chary about the state rumpus",
+    "enumeration": "6"
    },
-   "solution": "SHINDY"
+   "solution": "SHINDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rumpus",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Chary",
+       "at": 0,
+       "gives": "SHY",
+       "note": "shy can mean wary, as in once bitten, twice shy"
+      },
+      {
+       "words": "state",
+       "at": 16,
+       "gives": "IND",
+       "note": "Ind. is an abbreviation of Indiana"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is wary of getting mixed up in a national uproar.",
+     "walkthrough": "'About' looks like 'concerning' but means 'around', and the state is Indiana.",
+     "definitionFit": "Both words mean a noisy commotion or row."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 7,
@@ -137,7 +388,48 @@
     "text": "Ale and spirit together? a mug",
     "enumeration": "6"
    },
-   "solution": "NOGGIN"
+   "solution": "NOGGIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a mug",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "together",
+       "at": 15,
+       "note": "things together stand side by side, so the pieces are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ale",
+       "at": 0,
+       "gives": "NOG",
+       "note": "nog is an old word for a strong beer once brewed in East Anglia"
+      },
+      {
+       "words": "spirit",
+       "at": 8,
+       "gives": "GIN",
+       "note": "gin is a strong distilled drink"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Only a fool would mix beer with something stronger.",
+     "walkthrough": "'Nog' is strong Norfolk ale. 'A mug' suggests a fool, British slang, but it is the drinking vessel.",
+     "definitionFit": "A noggin is a small cup for drink, or the measure it holds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mug"
+    }
+   }
   },
   {
    "number": 8,
@@ -148,10 +440,34 @@
    },
    "length": 6,
    "clue": {
-    "text": "A cleaner, if red, will aboard",
+    "text": "A cleaner, if red, will fly aboard",
     "enumeration": "6"
    },
-   "solution": "DUSTER"
+   "solution": "DUSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A cleaner",
+      "at": 0,
+      "meaning": "a cloth for wiping furniture"
+     },
+     {
+      "text": "if red, will fly aboard",
+      "at": 11,
+      "meaning": "with 'red' in front it is sailors' slang for the flag of British merchant ships"
+     }
+    ],
+    "explanation": {
+     "surface": "A blushing cleaning person rushes onto a ship.",
+     "walkthrough": "The Red Ensign, the flag flown by British merchant ships, is nicknamed with 'red' plus the answer.",
+     "definitionFit": "A cloth for cleaning shelves is a duster; the Red Duster is the nickname of the Red Ensign, the flag of British merchant ships."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fly"
+    }
+   }
   },
   {
    "number": 9,
@@ -165,7 +481,28 @@
     "text": "Something to wear from the Isthmus",
     "enumeration": "6"
    },
-   "solution": "PANAMA"
+   "solution": "PANAMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something to wear",
+      "at": 0,
+      "meaning": "a lightweight straw hat for sunny days"
+     },
+     {
+      "text": "the Isthmus",
+      "at": 23,
+      "meaning": "the narrow neck of land joining North and South America"
+     }
+    ],
+    "explanation": {
+     "surface": "A garment is brought home as a souvenir of Central America.",
+     "definitionFit": "The straw hat and the strip of land in Central America share one name."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -179,7 +516,35 @@
     "text": "They give patients the needle",
     "enumeration": "8"
    },
-   "solution": "SYRINGES"
+   "solution": "SYRINGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They give patients the needle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They give patients the needle",
+       "at": 0,
+       "note": "to give someone the needle is British slang for annoying them; here the needle is a real medical one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people keep annoying the sick.",
+     "walkthrough": "'Give the needle' is slang for irritate, but these patients are getting injections.",
+     "definitionFit": "The medical instruments used for injections push a real needle into a patient."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "needle"
+    }
+   }
   },
   {
    "number": 11,
@@ -190,10 +555,34 @@
    },
    "length": 6,
    "clue": {
-    "text": "Archer first past the post in the heat race",
+    "text": "Archer first past the post in the Boat Race",
     "enumeration": "6"
    },
-   "solution": "BOWMAN"
+   "solution": "BOWMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Archer",
+      "at": 0,
+      "meaning": "someone who shoots arrows"
+     },
+     {
+      "text": "first past the post in the Boat Race",
+      "at": 7,
+      "meaning": "the rower sitting nearest the front of the craft, who crosses the line before the rest of the crew"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone called Archer wins a famous race.",
+     "walkthrough": "The Boat Race is the yearly Oxford against Cambridge rowing contest. In each crew, the rower at the front end passes the finish before the others.",
+     "definitionFit": "One who shoots with a bow is a bowman, and so is the oarsman seated at the bow, the front of the boat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "first"
+    }
+   }
   },
   {
    "number": 12,
@@ -207,7 +596,45 @@
     "text": "Upsetting Daniel, he makes the news",
     "enumeration": "8"
    },
-   "solution": "HEADLINE"
+   "solution": "HEADLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "makes the news",
+      "at": 21,
+      "note": "the clue uses a verb phrase for the thing that does it: something that tops a story in the paper"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Upsetting",
+       "at": 0,
+       "note": "to upset something is to tip it into disorder, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Daniel",
+       "at": 10
+      },
+      {
+       "words": "he",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gets press coverage for distressing Daniel.",
+     "walkthrough": "'Upsetting' rearranges DANIEL and HE together.",
+     "definitionFit": "The large-print line above a story presents what is in the paper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Upsetting"
+    }
+   }
   },
   {
    "number": 12,
@@ -227,7 +654,49 @@
      }
     ]
    },
-   "solution": "HENCOOP"
+   "solution": "HENCOOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "keeps the birds in",
+      "at": 30,
+      "note": "the clue uses a verb phrase for the thing that does it"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 5,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Arch",
+       "at": 0,
+       "gives": "HOOP",
+       "note": "a hoop is an arch, as in the hoops of croquet"
+      },
+      {
+       "words": "enclosure",
+       "at": 15,
+       "gives": "ENC",
+       "note": "enc. at the foot of a letter marks an enclosure"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mischievous keeper is sly about the aviary but stops anything escaping.",
+     "walkthrough": "The enclosure is something put in with a letter, marked 'enc.', and the arch is a croquet hoop; 'about' sets one around the other.",
+     "definitionFit": "It is a cage or shed where poultry are shut up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "enclosure"
+    }
+   }
   },
   {
    "number": 13,
@@ -245,7 +714,42 @@
    "group": [
     "13-across",
     "25-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from Northants",
+      "at": 16,
+      "note": "Northants is the English county of Northamptonshire; the place wanted is a village from there"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A little",
+       "at": 0,
+       "gives": "WEE",
+       "note": "wee means little, especially in Scotland"
+      },
+      {
+       "words": "fellow",
+       "at": 9,
+       "gives": "DON",
+       "note": "a fellow of a university college is a don"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A short man hails from the English Midlands.",
+     "walkthrough": "The fellow is a college academic. Northants is short for Northamptonshire, an English county, and the answer is a village there.",
+     "definitionFit": "Weedon is a village in the English county of Northamptonshire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fellow"
+    }
+   }
   },
   {
    "number": 14,
@@ -265,7 +769,49 @@
      }
     ]
    },
-   "solution": "INSTEP"
+   "solution": "INSTEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shows conformity",
+      "at": 36,
+      "note": "the clue uses a verb phrase; the two-word answer describes someone who does this"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Starting",
+       "at": 0,
+       "note": "what is starting comes first, so this piece goes at the front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "this month",
+       "at": 9,
+       "gives": "INST",
+       "note": "inst., short for instant, means of the current month in old business letters"
+      },
+      {
+       "words": "a short epistle",
+       "at": 20,
+       "gives": "EP",
+       "note": "Ep. is the abbreviation of epistle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brief letter, beginning this month, reveals the writer toeing the line.",
+     "walkthrough": "Old business letters wrote 'inst.' for the current month. 'Starting' puts it first, and 'short' says the epistle is abbreviated.",
+     "definitionFit": "People marching in step all move alike, so the phrase means conforming with others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
+   }
   },
   {
    "number": 15,
@@ -283,7 +829,48 @@
    "group": [
     "15-down",
     "16-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 14,
+       "note": "here it means up against, so one piece is set next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "friend",
+       "at": 17,
+       "gives": "PAL",
+       "note": "a pal is a friend"
+      },
+      {
+       "words": "allowed",
+       "at": 6,
+       "gives": "LET",
+       "note": "let means allowed or permitted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A guest is given somewhere to sleep.",
+     "walkthrough": "'To' sets 'allowed' up against 'friend', so the friend comes first.",
+     "definitionFit": "A pallet is a straw mattress or a crude place to sleep."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "to"
+    }
+   }
   },
   {
    "number": 16,
@@ -310,7 +897,33 @@
     "text": "\"With his and shining morning face\" (AYLI)",
     "enumeration": "7"
    },
-   "solution": "SATCHEL"
+   "solution": "SATCHEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"With his and shining morning face\" (AYLI)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "With his and shining morning face\" (AYLI)",
+       "at": 1,
+       "note": "a line from Shakespeare's As You Like It about a schoolboy, with the thing he carries missing after 'his'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A line of Shakespeare describes somebody bright and early.",
+     "walkthrough": "A quotation with a gap after 'his'. AYLI is As You Like It; the line is from the speech on the seven ages of man, about the whining schoolboy.",
+     "definitionFit": "Shakespeare's schoolboy carries this bag: 'with his satchel and shining morning face'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -330,7 +943,31 @@
      }
     ]
    },
-   "solution": "LIVEWIRE"
+   "solution": "LIVEWIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He has tremendous energy",
+      "at": 0,
+      "meaning": "a very lively, vigorous person"
+     },
+     {
+      "text": "this may give you a shock",
+      "at": 25,
+      "meaning": "an electric cable carrying current, dangerous to touch"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody's vigour may take you by surprise.",
+     "walkthrough": "The shock is electric: one definition is the idiom for a person, the other the literal cable.",
+     "definitionFit": "A very energetic person is called a live wire, and a cable carrying current is literally one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shock"
+    }
+   }
   },
   {
    "number": 19,
@@ -344,7 +981,48 @@
     "text": "Supporting the race in person",
     "enumeration": "8"
    },
-   "solution": "ABETTING"
+   "solution": "ABETTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Supporting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "what is in something sits within it, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "person",
+       "at": 23,
+       "gives": "ABEING",
+       "note": "a person is a being, here with its article, a being"
+      },
+      {
+       "words": "the race",
+       "at": 11,
+       "gives": "TT",
+       "note": "the TT is the Tourist Trophy, the Isle of Man motorcycle race"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fan turns up at the track to cheer.",
+     "walkthrough": "'In person' looks like one phrase but splits: the TT, the Isle of Man motorcycle race, goes 'in' A BEING.",
+     "definitionFit": "To abet is to help or encourage someone, usually in wrongdoing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 20,
@@ -358,7 +1036,43 @@
     "text": "A tree feller on the council?",
     "enumeration": "8"
    },
-   "solution": "ALDERMAN"
+   "solution": "ALDERMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the council",
+      "at": 14,
+      "note": "the clue's phrase describes somebody sitting there"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A tree",
+       "at": 0,
+       "gives": "ALDER",
+       "note": "an alder is a tree that grows by water"
+      },
+      {
+       "words": "feller",
+       "at": 7,
+       "gives": "MAN",
+       "note": "feller is a casual form of fellow, a male person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Does a lumberjack sit on the local authority?",
+     "walkthrough": "The 'feller' seems to cut trees down, but it is the slang form of 'fellow'.",
+     "definitionFit": "An alderman was a senior member of an English town or county council."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "feller"
+    }
+   }
   },
   {
    "number": 21,
@@ -372,7 +1086,66 @@
     "text": "Most of the time the party returns the musical instrument",
     "enumeration": "6"
    },
-   "solution": "TIMBAL"
+   "solution": "TIMBAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "musical instrument",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Most of",
+         "at": 0,
+         "note": "most of a word is all but its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "time",
+         "at": 12
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returns",
+         "at": 27,
+         "note": "to return is to go back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "party",
+         "at": 21,
+         "gives": "LAB",
+         "note": "Lab is short for Labour, the British political party"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The hosts of a do usually give back the instrument they borrowed.",
+     "walkthrough": "'Most of' leaves TIM. The party is Labour, one of Britain's main political parties, and 'returns' makes it BAL.",
+     "definitionFit": "A timbal is a kettledrum."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "party"
+    }
+   }
   },
   {
    "number": 22,
@@ -386,7 +1159,45 @@
     "text": "A loud note may cause disturbance",
     "enumeration": "6"
    },
-   "solution": "AFFRAY"
+   "solution": "AFFRAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "disturbance",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "loud",
+       "at": 2,
+       "gives": "FF",
+       "note": "ff is the musical marking fortissimo, for very loud"
+      },
+      {
+       "words": "note",
+       "at": 7,
+       "gives": "RAY",
+       "note": "ray is the second note of the sol-fa scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A blast on an instrument could upset the neighbours.",
+     "walkthrough": "The music is real: ff is fortissimo, strictly 'very loud', and ray follows doh in the sung scale.",
+     "definitionFit": "An affray is a fight or brawl in public that disturbs the peace."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 23,
@@ -400,7 +1211,49 @@
     "text": "Something to set about -one with chips",
     "enumeration": "6"
    },
-   "solution": "PLAICE"
+   "solution": "PLAICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with chips",
+      "at": 28,
+      "note": "the phrase stands for the food commonly served that way"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 17,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Something to set",
+       "at": 0,
+       "gives": "PLACE",
+       "note": "you set a place at table for a guest"
+      },
+      {
+       "words": "one",
+       "at": 24,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody gets stuck into a meal that includes fried potatoes.",
+     "walkthrough": "'Set about' looks like 'tackle', but 'about' puts I within PLACE. Chips are British fries, served with fried fish.",
+     "definitionFit": "Plaice is a flatfish often served in British fish-and-chip shops."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 24,
@@ -414,7 +1267,29 @@
     "text": "Agreed with reference epicist's slip",
     "enumeration": "6"
    },
-   "solution": "NODDED"
+   "solution": "NODDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Agreed",
+      "at": 0,
+      "meaning": "gave a yes by moving the head"
+     },
+     {
+      "text": "reference epicist's slip",
+      "at": 12,
+      "meaning": "Homer, the Greek epic poet, is proverbially said to have dozed off at times, making mistakes"
+     }
+    ],
+    "explanation": {
+     "surface": "A scholar accepts a citation of an epic poet's error.",
+     "walkthrough": "The epicist is Homer: the proverb 'even Homer sometimes nods' says the best of us make drowsy mistakes.",
+     "definitionFit": "A silent yes is nodded; and Homer, according to the proverb, nodded when he made a drowsy mistake."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -440,6 +1315,68 @@
    "clue": {
     "text": "A Frenchman in the party gets on in Argyll",
     "enumeration": "6"
+   },
+   "solution": "DUNOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Argyll",
+      "at": 33,
+      "note": "Argyll is a district of western Scotland; the phrase stands for a town there"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 25,
+       "note": "to get something is to acquire it, so a further piece is added"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 12,
+         "pick": 1,
+         "note": "what is in something sits within it, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "party",
+         "at": 19,
+         "gives": "DO",
+         "note": "a do is a party"
+        },
+        {
+         "words": "A Frenchman",
+         "at": 0,
+         "gives": "UN",
+         "note": "un is how the French say a"
+        }
+       ]
+      },
+      {
+       "words": "on",
+       "at": 30,
+       "gives": "ON",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor from France among the guests makes progress in Scotland.",
+     "walkthrough": "'Gets on' looks like one phrase, but ON is added as it stands. Argyll is on Scotland's west coast.",
+     "definitionFit": "Dunoon is a seaside town in the Argyll district of Scotland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "party"
+    }
    }
   },
   {
@@ -460,7 +1397,30 @@
      }
     ]
    },
-   "solution": "FOLLOWUP"
+   "solution": "FOLLOWUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "School song advises",
+      "at": 0,
+      "meaning": "Harrow School's song 'Forty Years On' repeats this two-word urging in its chorus"
+     },
+     {
+      "text": "action after advertising campaign",
+      "at": 20,
+      "meaning": "further contact with possible customers once the first approach is made"
+     }
+    ],
+    "explanation": {
+     "surface": "A school anthem recommends doing something once the adverts have run.",
+     "walkthrough": "The song is 'Forty Years On', of Harrow, a famous English private school; its chorus repeats the answer as a football cry.",
+     "definitionFit": "Harrow's song urges players to 'Follow up!', and a follow-up is the next step once the publicity has gone out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "advises"
+    }
+   }
   },
   {
    "number": 27,
@@ -474,7 +1434,30 @@
     "text": "It is the Bench that makes one pay up",
     "enumeration": "6"
    },
-   "solution": "SETTLE"
+   "solution": "SETTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the Bench",
+      "at": 6,
+      "meaning": "a long wooden seat with a high back"
+     },
+     {
+      "text": "pay up",
+      "at": 31,
+      "meaning": "clear a debt or a bill"
+     }
+    ],
+    "explanation": {
+     "surface": "Magistrates are the ones who force people to hand over money.",
+     "walkthrough": "The capital on 'Bench' suggests magistrates, but it is a piece of furniture.",
+     "definitionFit": "A settle is a high-backed wooden seat, and to settle a bill is to hand over the money owed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bench"
+    }
+   }
   },
   {
    "number": 28,
@@ -494,7 +1477,45 @@
      }
     ]
    },
-   "solution": "RAINDROP"
+   "solution": "RAINDROP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heavenly refreshment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "gunner",
+       "at": 27,
+       "gives": "RA",
+       "note": "RA is the Royal Artillery, the British Army's gunners"
+      },
+      {
+       "words": "in",
+       "at": 34
+      },
+      {
+       "words": "parachute jump",
+       "at": 39,
+       "gives": "DROP",
+       "note": "troops landing by parachute make a drop"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier floating to earth gets a blissful drink.",
+     "walkthrough": "The Royal Artillery (RA) is the British Army's big-gun regiment. 'Heavenly' is literal: from the sky.",
+     "definitionFit": "It is a tiny bit of water falling from the heavens, the sky, refreshing the earth."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Heavenly"
+    }
+   }
   },
   {
    "number": 29,
@@ -508,7 +1529,48 @@
     "text": "Red note must include you",
     "enumeration": "6"
    },
-   "solution": "MINIUM"
+   "solution": "MINIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Red",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "must include",
+       "at": 9,
+       "note": "to include something is to hold it within, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "note",
+       "at": 4,
+       "gives": "MINIM",
+       "note": "a minim is a musical note, called a half note in America"
+      },
+      {
+       "words": "you",
+       "at": 22,
+       "gives": "U",
+       "note": "U is how you is written in text-style spelling"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A communist's message has to mention you.",
+     "walkthrough": "'Note' is a musical one, two beats long, and 'must include' puts U within it.",
+     "definitionFit": "Minium is red lead, a bright pigment, and also its colour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 30,
@@ -522,7 +1584,33 @@
     "text": "\"And metal flowed to human form \" (Pope)",
     "enumeration": "8"
    },
-   "solution": "YIELDING"
+   "solution": "YIELDING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"And metal flowed to human form \" (Pope)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "And metal flowed to human form \" (Pope)",
+       "at": 1,
+       "note": "a line by the poet Alexander Pope, with the adjective describing the metal missing after 'And'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Molten bronze becomes a statue in a line of verse.",
+     "walkthrough": "A quotation with a gap after 'And'. Pope is the poet Alexander Pope, writing about sculpture in An Essay on Criticism.",
+     "definitionFit": "Pope's line runs 'And yielding metal flowed to human form', of soft metal giving way to the sculptor."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 31,
@@ -533,10 +1621,51 @@
    },
    "length": 6,
    "clue": {
-    "text": "Work in big time Norwegiar city",
+    "text": "Work in big time Norwegian city",
     "enumeration": "6"
    },
-   "solution": "BERGEN"
+   "solution": "BERGEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Norwegian city",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "what is in something sits within it, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "big time",
+       "at": 8,
+       "gives": "BEN",
+       "note": "Big Ben is the great London clock bell, so a big timekeeper suggests its name"
+      },
+      {
+       "words": "Work",
+       "at": 0,
+       "gives": "ERG",
+       "note": "an erg is a unit of work in physics"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has landed a top job in Norway.",
+     "walkthrough": "'Big time' points to Big Ben, the bell of the clock at London's Parliament. The work is the physicist's kind.",
+     "definitionFit": "Bergen is a port on the west coast of Norway."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Work"
+    }
+   }
   }
  ]
 }
