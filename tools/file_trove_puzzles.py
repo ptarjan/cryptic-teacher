@@ -549,6 +549,27 @@ SEE_SPECKS = re.compile(r"(?:\s*[)\]}.,;:'\"~|*\u2022_\-])+(?=\s)")
 SEE_OWN_TEXT = 100
 
 
+#: GLUED_WORD (clues, see_own_text; any paper): a clue's number run into a first word that GLUED_NUMBER (3 letters or more)
+#: leaves out: a first-person contraction ("1I'm", "7I'll"; the I may be read l or |) or a word of one or two letters
+#: followed by a lower-case word ("5to a", "17A man"). Where a list stopped "cannot find a clue number" the reader lost
+#: the whole list, and the page's other reader had no second vote on any clue of it. Read only where nothing else takes
+#: the text and the number is the one after the clue before (clue_text.glued_number's `prev` rule).
+GLUED_CONTRACTION = re.compile(r"\s*(\d{1,2})(?=[Il|]['\u2019][a-z]{1,2}\b)")
+GLUED_SHORT = re.compile(r"\s*(\d{1,2})(?=[A-Za-z]{1,2}\s+[a-z])(?!(?:st|nd|rd|th)\b)")
+
+
+def glued_word(text, prev):
+    """(number, length of what to cut) when `text`, where a clue should open, opens on a clue number run into a
+    contraction or a short word (GLUED_WORD), else None. `prev`: the clue before's number (0 at a list's start)."""
+    for rx in (GLUED_CONTRACTION, GLUED_SHORT):
+        m = rx.match(text)
+        if m:
+            n = int(m.group(1))
+            if prev < n <= (prev + 12 if prev else 40):
+                return n, m.end()
+    return None
+
+
 def see_own_text(text, pos, start, tails=False, prev=0):
     """Whether the text at `pos`, after a "See N" tail the list's parse found no clue number behind, is that clue's own
     words and count ("27 See 1 across (two words) (4, 3)", "26 See 8; there is likewise a nominal association with 1
@@ -557,7 +578,7 @@ def see_own_text(text, pos, start, tails=False, prev=0):
     would otherwise stop "cannot find a clue number" (no number, no clue tail lost_opening takes, no number glued
     to its first word): a list that parses without it parses as it did."""
     if not text[pos:].strip() or start.match(text, pos) or lost_opening(text, pos, start, spaced=tails) \
-            or clue_text.glued_number(text[pos:], prev):
+            or clue_text.glued_number(text[pos:], prev) or glued_word(text[pos:], prev):
         return False
     for e in BRACKET.finditer(text, pos, pos + SEE_OWN_TEXT):
         if not enum_readings(next(g for g in e.groups() if g is not None)):
@@ -630,7 +651,7 @@ def clues(text, see=True, tails=False):
             if lost is None:
                 # A number run into its first word ("1.5Carolyn", "1,7Breach"): the next number in order, split.
                 prev = max(out[-1]["tokens"][0], default=0) if out and out[-1]["tokens"] else 0
-                glued = clue_text.glued_number(text[pos:], prev)
+                glued = clue_text.glued_number(text[pos:], prev) or glued_word(text[pos:], prev)
                 if glued:
                     text = text[:pos] + f" {glued[0]} " + text[pos + glued[1]:]
                     continue
