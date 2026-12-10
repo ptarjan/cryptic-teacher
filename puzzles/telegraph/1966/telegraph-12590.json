@@ -17,7 +17,7 @@
  "solutions": {
   "origin": "model",
   "model": "opus",
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "check": "32 entries, 60 crossings, 0 conflicts",
   "reopened": {
    "10-across": "EVICTED"
@@ -56,7 +56,8 @@
    "10-across": {
     "answer": "EVICTEE",
     "sure": 90,
-    "flag": true
+    "flag": true,
+    "now": "EVICTED"
    },
    "12-across": {
     "answer": "STUFF",
@@ -110,6 +111,9 @@
    }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -129,7 +133,34 @@
      }
     ]
    },
-   "solution": "THROATPASTILLES"
+   "solution": "THROATPASTILLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Only a sucker is likely to get any relief from them!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Only a sucker is likely to get any relief from them!",
+       "at": 0,
+       "note": "'sucker' is meant literally: the relief comes from medicated sweets that dissolve in the mouth"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A sucker sounds like a gullible person buying a useless cure; here it is simply someone sucking a medicated sweet.",
+     "definitionFit": "Medicated lozenges soothe soreness only when they are sucked."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sucker"
+    }
+   }
   },
   {
    "number": 2,
@@ -149,7 +180,30 @@
      }
     ]
    },
-   "solution": "WELLOFF"
+   "solution": "WELLOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Far removed",
+      "at": 0,
+      "meaning": "a long way away, as of a shot that misses its target"
+     },
+     {
+      "text": "what inhabitants of Mayfair are reputed to be",
+      "at": 17,
+      "meaning": "Mayfair is an expensive part of London, so its residents are thought rich"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone falls a long way short of the Mayfair image.",
+     "walkthrough": "'Far removed from' suggests an opposite, poor rather than rich; in fact 'from' only joins two definitions. Mayfair is a wealthy London district.",
+     "definitionFit": "A shot far wide of its target is this, and so is anyone rich enough for Mayfair."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "removed"
+    }
+   }
   },
   {
    "number": 3,
@@ -163,7 +217,30 @@
     "text": "Smooth and fast modern transport",
     "enumeration": "5"
    },
-   "solution": "PLANE"
+   "solution": "PLANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Smooth",
+      "at": 0,
+      "meaning": "as a verb, to level wood with a carpenter's tool"
+     },
+     {
+      "text": "fast modern transport",
+      "at": 11,
+      "meaning": "a craft that carries passengers through the air"
+     }
+    ],
+    "explanation": {
+     "surface": "Up-to-date travel is both comfortable and quick.",
+     "walkthrough": "'Smooth' looks like an adjective alongside 'fast', but it is a definition by itself.",
+     "definitionFit": "A carpenter does this to smooth wood; the same word names an aircraft, a quick way to travel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Smooth"
+    }
+   }
   },
   {
    "number": 4,
@@ -177,7 +254,30 @@
     "text": "Not to take time off?",
     "enumeration": "5"
    },
-   "solution": "LEAVE"
+   "solution": "LEAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not to take",
+      "at": 0,
+      "meaning": "to let something stay where it is"
+     },
+     {
+      "text": "time off",
+      "at": 12,
+      "meaning": "a holiday from work or military duty"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is declining a holiday.",
+     "walkthrough": "The clue reads as a single phrase about working on; it splits after 'take'.",
+     "definitionFit": "If you do not take a thing you let it remain; as a noun it is a holiday from work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "take"
+    }
+   }
   },
   {
    "number": 5,
@@ -191,7 +291,60 @@
     "text": "Mechanical farm vehicle and a horse-drawn one coming back over a hill",
     "enumeration": "7"
    },
-   "solution": "TRACTOR"
+   "solution": "TRACTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mechanical farm vehicle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 58,
+       "note": "in a down entry, what is over something stands above it and so comes first"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "coming back",
+         "at": 46,
+         "note": "coming back means returning, so what it points at is read in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a horse-drawn one",
+         "at": 28,
+         "gives": "CART",
+         "note": "'one' is a vehicle, and a cart is a vehicle pulled by a horse"
+        }
+       ]
+      },
+      {
+       "words": "a hill",
+       "at": 63,
+       "gives": "TOR",
+       "note": "a tor is a rocky hill, as on Dartmoor in south-west England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two farm vehicles, one modern and one pulled by a horse, are returning across a hill.",
+     "walkthrough": "'Coming back' turns CART into TRAC, and 'over' stands it on TOR in this down entry.",
+     "definitionFit": "The engine-driven machine that pulls ploughs and trailers on a farm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 6,
@@ -211,7 +364,34 @@
      }
     ]
    },
-   "solution": "SCIENTIFICBOXER"
+   "solution": "SCIENTIFICBOXER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A cleverly systematic fighter, not one of those wild-cat strikers!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A cleverly systematic fighter, not one of those wild-cat strikers!",
+       "at": 0,
+       "note": "'strikers' are people who hit, not workers on strike: this one fights in a ring by method and skill"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Wild-cat strikers are workers who walk out without union approval; here 'strikers' throw punches, and this one does so methodically.",
+     "definitionFit": "A pugilist who wins by technique and method rather than by swinging wildly."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "strikers"
+    }
+   }
   },
   {
    "number": 7,
@@ -235,7 +415,34 @@
      }
     ]
    },
-   "solution": "THREELEGGEDRACE"
+   "solution": "THREELEGGEDRACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There won't be a single runner in such a contest!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There won't be a single runner in such a contest!",
+       "at": 0,
+       "note": "'single' is meant as 'solitary': the competitors at this school sports day event run in pairs, tied together"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue seems to say nobody turns up; in fact nobody runs alone.",
+     "definitionFit": "Partners are tied together at the ankle for this sports-day event, so each competitor is one of a pair."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "single"
+    }
+   }
   },
   {
    "number": 8,
@@ -249,7 +456,49 @@
     "text": "Kind of green bird swallowed by a famous crooner!",
     "enumeration": "7"
    },
-   "solution": "BOWLING"
+   "solution": "BOWLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind of green",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "swallowed by",
+       "at": 19,
+       "note": "what is swallowed ends up inside the swallower, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a famous crooner",
+       "at": 32,
+       "gives": "BING",
+       "note": "Bing Crosby, the American singer, known by his first name"
+      },
+      {
+       "words": "bird",
+       "at": 14,
+       "gives": "OWL",
+       "note": "an owl is a bird of prey that hunts at night"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A green-feathered bird meets its end down the throat of a well-known singer.",
+     "walkthrough": "'Green' looks like the bird's colour, but it is a lawn. 'Swallowed by' puts OWL inside BING.",
+     "definitionFit": "The smooth lawn on which the game of bowls is played is named after the game."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "green"
+    }
+   }
   },
   {
    "number": 9,
@@ -263,7 +512,41 @@
     "text": "Pleased with a note, boy",
     "enumeration": "4"
    },
-   "solution": "GLAD"
+   "solution": "GLAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pleased",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a note",
+       "at": 13,
+       "gives": "G",
+       "note": "G is one of the seven lettered notes of music"
+      },
+      {
+       "words": "boy",
+       "at": 21,
+       "gives": "LAD",
+       "note": "a lad is a young male"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boy is being told of someone's delight at a message.",
+     "walkthrough": "The note is musical, not a message.",
+     "definitionFit": "Happy or delighted about something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 10,
@@ -276,6 +559,31 @@
    "clue": {
     "text": "Not allowed to remain in residence?",
     "enumeration": "7"
+   },
+   "solution": "EVICTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not allowed to remain in residence?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not allowed to remain in residence?",
+       "at": 0,
+       "note": "describes a tenant whom the landlord has had put out of the property"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A tenant thrown out by the landlord may no longer live in the home."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -290,7 +598,36 @@
     "text": "A place where lads are taught a sequence of ten letters",
     "enumeration": "4"
    },
-   "solution": "ETON"
+   "solution": "ETON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A place where lads are taught",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "E TO N",
+     "parts": [
+      {
+       "words": "a sequence of ten letters",
+       "at": 30,
+       "note": "a run of ten consecutive letters of the alphabet, named by its first and its last"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Boys at some school are drilled in part of the alphabet.",
+     "walkthrough": "The ten letters run from E as far as N, though only four are needed to say so.",
+     "definitionFit": "The famous English boarding school for boys, near Windsor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "letters"
+    }
+   }
   },
   {
    "number": 11,
@@ -304,7 +641,40 @@
     "text": "The best feature of Norse literature",
     "enumeration": "5"
    },
-   "solution": "ELITE"
+   "solution": "ELITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The best",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "feature of",
+       "at": 9,
+       "note": "a feature of something is a part found within it, so look inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Norse literature",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is picking out the finest quality of the Scandinavian sagas.",
+     "walkthrough": "'Best' seems to describe 'feature', but the definition stops before it; 'feature of' says the letters lie across Norse and literature.",
+     "definitionFit": "The choicest or most select members of a group, its cream."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "feature"
+    }
+   }
   },
   {
    "number": 12,
@@ -318,7 +688,28 @@
     "text": "Prepare poultry for the oven? Nonsense!",
     "enumeration": "5"
    },
-   "solution": "STUFF"
+   "solution": "STUFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prepare poultry for the oven",
+      "at": 0,
+      "meaning": "to fill a bird with sage and onion or the like before roasting"
+     },
+     {
+      "text": "Nonsense",
+      "at": 30,
+      "meaning": "rubbish, as in the phrase that pairs it with the same word"
+     }
+    ],
+    "explanation": {
+     "surface": "Asked to get the chicken ready for roasting, someone scoffs at the idea.",
+     "definitionFit": "A cook fills a bird with seasoning before roasting; as a noun the same word can mean rubbish, as in 'and nonsense'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -332,7 +723,40 @@
     "text": "Wild kind of flare",
     "enumeration": "5"
    },
-   "solution": "FERAL"
+   "solution": "FERAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wild",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "kind of",
+       "at": 5,
+       "note": "a kind of something is a version or variety of it, so the letters take another form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "flare",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A firework or signal light is burning out of control.",
+     "walkthrough": "'Wild' looks like the anagram signal, but it is the definition; 'kind of' rearranges FLARE.",
+     "definitionFit": "Untamed, as of a domestic animal that has gone back to nature."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wild"
+    }
+   }
   },
   {
    "number": 14,
@@ -346,7 +770,33 @@
     "text": "Evidently doesn't make steady progress",
     "enumeration": "5"
    },
-   "solution": "JOLTS"
+   "solution": "JOLTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Evidently doesn't make steady progress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Evidently doesn't make steady progress",
+       "at": 0,
+       "note": "'steady' is meant physically: the vehicle moves forward with bumps and jerks"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Steady progress' suggests a school report; it is really about a bumpy ride.",
+     "definitionFit": "A vehicle that bumps and jerks its way along is not moving smoothly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "progress"
+    }
+   }
   },
   {
    "number": 14,
@@ -360,7 +810,47 @@
     "text": "So in one short month he led a fabulous naval expedition!",
     "enumeration": "5"
    },
-   "solution": "JASON"
+   "solution": "JASON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he led a fabulous naval expedition",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 3,
+       "note": "one piece sits within another, as the ordinary sense of the word suggests"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one short month",
+       "at": 6,
+       "gives": "JAN",
+       "note": "'short' means abbreviated: Jan is the calendar form of January"
+      },
+      {
+       "words": "So",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A commander completed a wonderful sea voyage in barely a month.",
+     "walkthrough": "'Fabulous' means belonging to fable, not marvellous. 'In' puts SO inside JAN; the short month is an abbreviated one, not February.",
+     "definitionFit": "In Greek myth he captained the Argonauts on their voyage for the Golden Fleece."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "fabulous"
+    }
+   }
   },
   {
    "number": 15,
@@ -374,7 +864,30 @@
     "text": "Paid perhaps to give sustenance",
     "enumeration": "4"
    },
-   "solution": "FEED"
+   "solution": "FEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Paid perhaps",
+      "at": 0,
+      "meaning": "given a professional charge, as a lawyer is when engaged"
+     },
+     {
+      "text": "to give sustenance",
+      "at": 13,
+      "meaning": "to supply with something to eat"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone may have been given money to provide food.",
+     "walkthrough": "'Perhaps' warns of a fanciful past tense: 'fee' used as a verb, meaning to pay a professional.",
+     "definitionFit": "Someone engaged for a fee has been paid, and giving sustenance is supplying food."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Paid"
+    }
+   }
   },
   {
    "number": 16,
@@ -388,7 +901,30 @@
     "text": "Close to being mean?",
     "enumeration": "4"
    },
-   "solution": "NEAR"
+   "solution": "NEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Close to",
+      "at": 0,
+      "meaning": "not far from, in place or time"
+     },
+     {
+      "text": "mean",
+      "at": 15,
+      "meaning": "stingy, in an old-fashioned sense: tight with money"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is on the verge of unkindness.",
+     "walkthrough": "The second sense is dated: a miserly person was once described this way.",
+     "definitionFit": "Not far from something; also an old-fashioned word for stingy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mean"
+    }
+   }
   },
   {
    "number": 17,
@@ -402,7 +938,31 @@
     "text": "Secure a finger-plate",
     "enumeration": "4"
    },
-   "solution": "NAIL"
+   "solution": "NAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Secure",
+      "at": 0,
+      "meaning": "to fasten in place, as a carpenter might with a hammer"
+     },
+     {
+      "text": "a finger-plate",
+      "at": 7,
+      "meaning": "the hard horny covering at the end of a finger"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is fixing a protective panel to a door.",
+     "walkthrough": "A finger-plate is normally the panel that keeps finger marks off a door; here it grows on the finger itself.",
+     "definitionFit": "To fasten with a metal spike; also the horny plate that grows on a fingertip."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "finger-plate"
+    }
+   }
   },
   {
    "number": 17,
@@ -416,7 +976,34 @@
     "text": "Favourably disposed towards relative advancement?",
     "enumeration": "7"
    },
-   "solution": "NEPOTIC"
+   "solution": "NEPOTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Favourably disposed towards relative advancement?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Favourably disposed towards relative advancement?",
+       "at": 0,
+       "note": "'relative' is a noun, a member of the family: the phrase describes someone who hands jobs to their own kin"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Relative advancement' sounds like moderate progress; it is the promotion of relatives.",
+     "definitionFit": "Inclined to give jobs and promotion to members of one's own family."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "relative"
+    }
+   }
   },
   {
    "number": 18,
@@ -430,7 +1017,30 @@
     "text": "Charge to be borne",
     "enumeration": "4"
    },
-   "solution": "LOAD"
+   "solution": "LOAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Charge",
+      "at": 0,
+      "meaning": "to put ammunition in a gun, or the ammunition itself"
+     },
+     {
+      "text": "to be borne",
+      "at": 7,
+      "meaning": "something that has to be carried: a burden"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone has a bill they must put up with paying.",
+     "walkthrough": "The charge sounds like a fee, but it goes in a gun.",
+     "definitionFit": "The charge put in a gun, and a burden that has to be carried."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Charge"
+    }
+   }
   },
   {
    "number": 19,
@@ -444,7 +1054,30 @@
     "text": "Amphibious weapon-carrier?",
     "enumeration": "4"
    },
-   "solution": "FROG"
+   "solution": "FROG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Amphibious",
+      "at": 0,
+      "meaning": "an adjective standing for a creature that lives both in water and on land"
+     },
+     {
+      "text": "weapon-carrier",
+      "at": 11,
+      "meaning": "a loop on a soldier's belt that holds a sword or bayonet"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It sounds like a military landing craft; the carrier is only an attachment to a belt.",
+     "definitionFit": "The pond animal is amphibious, and the same word names the belt loop holding a sword or bayonet."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "weapon-carrier"
+    }
+   }
   },
   {
    "number": 19,
@@ -458,7 +1091,40 @@
     "text": "Certainly not a hit among the works of Lope de Vega!",
     "enumeration": "4"
    },
-   "solution": "FLOP"
+   "solution": "FLOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Certainly not a hit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 20,
+       "note": "among means in the midst of, so look inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the works of Lope de Vega",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One of the Spanish dramatist's plays was a failure.",
+     "walkthrough": "Lope de Vega was a prolific Spanish playwright; 'among' says the letters lie across 'of Lope'.",
+     "definitionFit": "A show that fails with the public is the opposite of a hit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "works"
+    }
+   }
   },
   {
    "number": 20,
@@ -469,10 +1135,62 @@
    },
    "length": 7,
    "clue": {
-    "text": "Mashed te and goes about making hirsute little male adornments!",
+    "text": "Mashed tea and goes about making hirsute little male adornments!",
     "enumeration": "7"
    },
-   "solution": "GOATEES"
+   "solution": "GOATEES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hirsute little male adornments",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 20,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "goes",
+       "at": 15,
+       "note": "taken as written"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Mashed",
+         "at": 0,
+         "note": "something mashed is broken up and mixed, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tea",
+         "at": 7,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone brews up and then sets to work making hairy trinkets for men.",
+     "walkthrough": "To mash tea is to brew it in northern England. 'Mashed' turns TEA into ATE, and 'about' wraps GOES around it.",
+     "definitionFit": "Small pointed beards on men's chins are hairy decorations."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "Mashed"
+    }
+   }
   },
   {
    "number": 21,
@@ -486,7 +1204,32 @@
     "text": "Grapple them to thy soul with hoops of (Hamlet)",
     "enumeration": "5"
    },
-   "solution": "STEEL"
+   "solution": "STEEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grapple them to thy soul with hoops of (Hamlet)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Grapple them to thy soul with hoops of (Hamlet)",
+       "at": 0,
+       "note": "a quotation to finish: Polonius advises his son Laertes to hold fast to proven friends, and the last word is a strong metal"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight quotation, with no wordplay: the line comes from Polonius's parting advice in Act 1 of Hamlet.",
+     "definitionFit": "This hard metal is the missing word in Polonius's advice to Laertes about keeping his friends."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -500,7 +1243,41 @@
     "text": "A V-shaped indentation, not a man who has been decorated!",
     "enumeration": "5"
    },
-   "solution": "NOTCH"
+   "solution": "NOTCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A V-shaped indentation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "not",
+       "at": 24,
+       "gives": "NOT",
+       "note": "taken as written"
+      },
+      {
+       "words": "a man who has been decorated",
+       "at": 28,
+       "gives": "CH",
+       "note": "CH is a Companion of Honour, holder of a British award"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A V-shaped mark is being distinguished from a medal-winner.",
+     "walkthrough": "'Not' looks like a contrast, but its letters are simply used.",
+     "definitionFit": "A nick cut in an edge is typically shaped like a V."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "not"
+    }
+   }
   },
   {
    "number": 23,
@@ -514,7 +1291,48 @@
     "text": "French wine company in a British isle",
     "enumeration": "5"
    },
-   "solution": "MACON"
+   "solution": "MACON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French wine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "one piece sits within another, as the ordinary sense of the word suggests"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a British isle",
+       "at": 23,
+       "gives": "MAN",
+       "note": "the Isle of Man, in the Irish Sea"
+      },
+      {
+       "words": "company",
+       "at": 12,
+       "gives": "CO",
+       "note": "Co is the business abbreviation for company"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A firm importing wine from France has set up on an island off Britain.",
+     "walkthrough": "'French wine company' reads as one firm, but the definition ends before 'company'. 'In' puts CO inside MAN.",
+     "definitionFit": "A Burgundy named after the town in eastern France around which it is made."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "company"
+    }
+   }
   },
   {
    "number": 23,
@@ -528,7 +1346,48 @@
     "text": "Improves the conclusion in the author's writing",
     "enumeration": "5"
    },
-   "solution": "MENDS"
+   "solution": "MENDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Improves",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "one piece sits within another, as the ordinary sense of the word suggests"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the author's writing",
+       "at": 27,
+       "gives": "MS",
+       "note": "MS is the abbreviation for manuscript"
+      },
+      {
+       "words": "the conclusion",
+       "at": 9,
+       "gives": "END",
+       "note": "the end is where something concludes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An editor makes the last chapter of a book better.",
+     "walkthrough": "'In' puts END inside MS.",
+     "definitionFit": "A patient who is getting better after a break or illness does this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "conclusion"
+    }
+   }
   },
   {
    "number": 24,
@@ -542,7 +1401,41 @@
     "text": "A sound North French department",
     "enumeration": "5"
    },
-   "solution": "NOISE"
+   "solution": "NOISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sound",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "North",
+       "at": 8,
+       "gives": "N",
+       "note": "N is the compass abbreviation for north"
+      },
+      {
+       "words": "French department",
+       "at": 14,
+       "gives": "OISE",
+       "note": "Oise is an administrative area of France, north of Paris"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reliable regional office is located in the north of France.",
+     "walkthrough": "'Sound' looks like an adjective meaning solid, but it is something heard.",
+     "definitionFit": "Anything heard, especially if loud."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 25,
@@ -556,7 +1449,58 @@
     "text": "After all, we do turn outside, given permission",
     "enumeration": "7"
    },
-   "solution": "ALLOWED"
+   "solution": "ALLOWED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "given permission",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "what follows in the clue's order is placed behind the next word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "all",
+       "at": 6,
+       "gives": "ALL",
+       "note": "taken as written"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "turn outside",
+         "at": 17,
+         "note": "to turn something out of its place is to disturb its order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "we do",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Having got leave, we go off outdoors.",
+     "walkthrough": "'After' sets OWED, which 'turn outside' makes from WE DO, behind ALL.",
+     "definitionFit": "Someone given permission to do a thing has been let do it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 26,
@@ -570,7 +1514,11 @@
     "text": "A piece of poor tin",
     "enumeration": "7"
    },
-   "solution": "PORTION"
+   "solution": "PORTION",
+   "annotationWithheld": {
+    "why": "'A piece of poor tin': PORTION is an anagram of POOR TIN defined by 'A piece', but the clue has no anagram indicator: 'poor' would have to be both fodder and indicator.",
+    "clue": "A piece of poor tin"
+   }
   },
   {
    "number": 27,
@@ -581,7 +1529,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "Where changes in appearance (and -attitude!) are often dramatica'ly swift",
+    "text": "Where changes in appearance (and attitude!) are often dramatically swift",
     "enumeration": "6,3,6",
     "separators": [
      {
@@ -594,7 +1542,34 @@
      }
     ]
    },
-   "solution": "BEHINDTHESCENES"
+   "solution": "BEHINDTHESCENES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where changes in appearance (and attitude!) are often dramatically swift",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where changes in appearance (and attitude!) are often dramatically swift",
+       "at": 0,
+       "note": "'dramatically' is meant literally: this is the part of a theatre where actors switch costume, out of the audience's sight"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Dramatically' points to the theatre: quick costume changes happen backstage, where tempers change fast as well.",
+     "definitionFit": "Backstage in a theatre is where actors make quick costume changes and drop their stage manners."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dramatically"
+    }
+   }
   }
  ]
 }
