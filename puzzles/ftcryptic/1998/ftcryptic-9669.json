@@ -15,8 +15,48 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "28 entries, 52 crossings, 0 conflicts, agrees with the 20 answers the paper printed",
+  "printed": {
+   "1-across": "PURCHASE",
+   "3-down": "HARASS",
+   "4-down": "SPOILSPORT",
+   "5-across": "NAPALM",
+   "6-down": "ADOPTION",
+   "7-down": "APPETITE",
+   "8-down": "MANICURE",
+   "10-across": "COUPON",
+   "12-across": "STATIC",
+   "13-down": "SNOWCAPPED",
+   "14-across": "SPINDOCTOR",
+   "17-down": "STARWARS",
+   "19-down": "HANSOM",
+   "20-down": "CICADA",
+   "21-down": "SEVERE",
+   "22-across": "FEDORA",
+   "23-across": "PARASITE",
+   "25-across": "APOSTATE",
+   "26-across": "BRAISE",
+   "27-across": "ADAMSALE"
+  },
+  "looked": {
+   "15-down": {
+    "answer": "GOLFCLUB",
+    "sure": 98,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "OVERTHROWS",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +70,30 @@
     "text": "To acquire, with money, a firm hold",
     "enumeration": "8"
    },
-   "solution": "PURCHASE"
+   "solution": "PURCHASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To acquire, with money",
+      "at": 0,
+      "meaning": "to get something by paying for it, as a shopper does"
+     },
+     {
+      "text": "a firm hold",
+      "at": 24,
+      "meaning": "a grip or leverage, such as a climber seeks on a rock face"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is using cash to gain a secure grip on something.",
+     "walkthrough": "The comma after 'money' marks where the first definition stops; the second is the climber's sense of a secure grip.",
+     "definitionFit": "Buying is acquiring with money, and a climber or a lever needs a secure grip, the word's other sense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "firm"
+    }
+   }
   },
   {
    "number": 1,
@@ -43,6 +106,46 @@
    "clue": {
     "text": "Two ducks, with spin being used? It's venomous",
     "enumeration": "6"
+   },
+   "solution": "POISON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's venomous",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "being used",
+       "at": 21,
+       "note": "something being used is worked or handled, so the letters are worked into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Two ducks",
+       "at": 0,
+       "gives": "OO",
+       "note": "a duck is a cricket score of nought, written O, so two of them are OO"
+      },
+      {
+       "words": "spin",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two batters are out for nothing as the spin bowling turns vicious.",
+     "walkthrough": "Cricket: a duck is a score of nought. 'being used' rearranges OO and SPIN.",
+     "definitionFit": "Venom is a toxic substance, so anything venomous carries it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ducks"
+    }
    }
   },
   {
@@ -56,6 +159,46 @@
    "clue": {
     "text": "Repairs appropriate to be held in reserve",
     "enumeration": "6"
+   },
+   "solution": "REFITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Repairs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to be held in",
+       "at": 20,
+       "note": "something held in is contained, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "reserve",
+       "at": 34,
+       "gives": "RES"
+      },
+      {
+       "words": "appropriate",
+       "at": 8,
+       "gives": "FIT",
+       "note": "fit can mean suitable, as in fit for the purpose"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Suitable maintenance work is kept back for later.",
+     "definitionFit": "A ship that is repaired and re-equipped is made ready for use again."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reserve"
+    }
    }
   },
   {
@@ -70,7 +213,60 @@
     "text": "Harry's girl turning up on the Sabbath",
     "enumeration": "6"
    },
-   "solution": "HARASS"
+   "solution": "HARASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Harry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 24,
+       "note": "on signals that one part is attached to another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning up",
+         "at": 13,
+         "note": "in a down answer, turning upwards means reading backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "girl",
+         "at": 8,
+         "gives": "SARAH",
+         "note": "Sarah is a girl's name"
+        }
+       ]
+      },
+      {
+       "words": "the Sabbath",
+       "at": 27,
+       "gives": "S",
+       "note": "S is the abbreviation for the Sabbath"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Harry's girlfriend arrives on a Sunday.",
+     "walkthrough": "'Harry' is a verb with a disguising capital, and its 's means 'is'. 'turning up' makes SARAH into HARAS; 'on' adds the S.",
+     "definitionFit": "To pester or trouble someone persistently."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Harry's"
+    }
+   }
   },
   {
    "number": 4,
@@ -84,7 +280,35 @@
     "text": "A meddler makes the wine unfit to drink?",
     "enumeration": "10"
    },
-   "solution": "SPOILSPORT"
+   "solution": "SPOILSPORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A meddler",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SPOILS PORT",
+     "parts": [
+      {
+       "words": "makes the wine unfit to drink?",
+       "at": 10,
+       "note": "ruins a fortified wine, the kind Portugal is known for"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An interfering person has tampered with the wine.",
+     "walkthrough": "Break the single word in an unexpected place: a verb meaning ruins, then a fortified Portuguese wine.",
+     "definitionFit": "A person who interferes with others' plans and ruins their fun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 5,
@@ -98,7 +322,41 @@
     "text": "Petroleum Jelly not applicable to part of hand",
     "enumeration": "6"
    },
-   "solution": "NAPALM"
+   "solution": "NAPALM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Petroleum Jelly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "not applicable",
+       "at": 16,
+       "gives": "NA",
+       "note": "N/A is what you write on a form when a question does not concern you"
+      },
+      {
+       "words": "part of hand",
+       "at": 34,
+       "gives": "PALM",
+       "note": "the palm is the inner surface of the hand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soothing ointment must not be rubbed on one area of the hand.",
+     "walkthrough": "'Petroleum Jelly' suggests Vaseline for the skin; it is something far nastier made from thickened petrol.",
+     "definitionFit": "The incendiary used in bombs and flamethrowers is petrol thickened into a gel."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "applicable"
+    }
+   }
   },
   {
    "number": 6,
@@ -112,7 +370,29 @@
     "text": "Fostering acceptance",
     "enumeration": "8"
    },
-   "solution": "ADOPTION"
+   "solution": "ADOPTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fostering",
+      "at": 0,
+      "meaning": "taking a child into your family"
+     },
+     {
+      "text": "acceptance",
+      "at": 10,
+      "meaning": "taking up a proposal or a report, as a committee does"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The surface reads as one phrase, encouraging tolerance, but each word defines the answer separately.",
+     "definitionFit": "Taking in someone else's child is like fostering, and a committee approving a proposal accepts it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fostering"
+    }
+   }
   },
   {
    "number": 7,
@@ -126,7 +406,55 @@
     "text": "The desire for a bit of palatable dainty",
     "enumeration": "8"
    },
-   "solution": "APPETITE"
+   "solution": "APPETITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The desire",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 15
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "bit of",
+         "at": 17,
+         "note": "a bit of a word is a small part, here its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "palatable",
+         "at": 24
+        }
+       ]
+      },
+      {
+       "words": "dainty",
+       "at": 34,
+       "gives": "PETITE",
+       "note": "petite means small and delicate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone longs for a morsel of something tasty.",
+     "walkthrough": "'dainty' reads as a noun, a tasty morsel, but is needed as an adjective. 'bit of' takes only the P.",
+     "definitionFit": "A craving, for food or for anything else."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dainty"
+    }
+   }
   },
   {
    "number": 8,
@@ -140,7 +468,34 @@
     "text": "Handiwork?",
     "enumeration": "8"
    },
-   "solution": "MANICURE"
+   "solution": "MANICURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Handiwork?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Handiwork?",
+       "at": 0,
+       "note": "read it literally, as work carried out on the hands"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Handiwork is normally work done by hand; here it is work done to the hands.",
+     "definitionFit": "A beauty treatment for the fingers and nails is literally work on the hands."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Handiwork"
+    }
+   }
   },
   {
    "number": 9,
@@ -153,6 +508,50 @@
    "clue": {
     "text": "Terrible fire on Rhode Island that's not so good",
     "enumeration": "8"
+   },
+   "solution": "INFERIOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not so good",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Terrible",
+       "at": 0,
+       "note": "something terrible is in a bad state, so the letters are in disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fire",
+       "at": 9
+      },
+      {
+       "words": "on",
+       "at": 14
+      },
+      {
+       "words": "Rhode Island",
+       "at": 17,
+       "gives": "RI",
+       "note": "RI is the postal abbreviation for the US state"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dreadful blaze in an American state is bad news.",
+     "walkthrough": "'Terrible' rearranges FIRE, ON and RI together.",
+     "definitionFit": "Something of lower quality than another is worse, so it compares badly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Terrible"
+    }
    }
   },
   {
@@ -167,7 +566,41 @@
     "text": "Check; a master stroke in progress",
     "enumeration": "6"
    },
-   "solution": "COUPON"
+   "solution": "COUPON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Check",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a master stroke",
+       "at": 7,
+       "gives": "COUP",
+       "note": "a coup is a brilliantly successful move"
+      },
+      {
+       "words": "in progress",
+       "at": 23,
+       "gives": "ON",
+       "note": "an event that is on is happening now"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chess player announces check, with a brilliant move under way.",
+     "walkthrough": "'Check' is not a chess call but a ticket or slip of paper.",
+     "definitionFit": "A check can be a ticket or token exchanged for goods, much like a detachable voucher."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Check"
+    }
+   }
   },
   {
    "number": 11,
@@ -180,6 +613,55 @@
    "clue": {
     "text": "Order bus to the city in a dull way",
     "enumeration": "8"
+   },
+   "solution": "OBTUSELY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in a dull way",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Order",
+         "at": 0,
+         "note": "to order things is to arrange them, so letters are put in a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bus",
+         "at": 6
+        },
+        {
+         "words": "to",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "words": "the city",
+       "at": 13,
+       "gives": "ELY",
+       "note": "Ely is a small cathedral city in Cambridgeshire, England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone books a coach into town without any excitement.",
+     "walkthrough": "'Order' rearranges BUS TO into OBTUS. Ely, an English cathedral city, is a crossword favourite.",
+     "definitionFit": "A dull-witted person is slow to understand, and the adverb describes acting like that."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Order"
+    }
    }
   },
   {
@@ -194,7 +676,30 @@
     "text": "Atmospheric disturbance in stable",
     "enumeration": "6"
    },
-   "solution": "STATIC"
+   "solution": "STATIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Atmospheric disturbance",
+      "at": 0,
+      "meaning": "electrical crackle in the air that interferes with radio reception"
+     },
+     {
+      "text": "stable",
+      "at": 27,
+      "meaning": "not moving or changing"
+     }
+    ],
+    "explanation": {
+     "surface": "Bad air is upsetting things where the horses are kept.",
+     "walkthrough": "'stable' looks like a home for horses, but it is the adjective.",
+     "definitionFit": "Electrical interference crackles on a radio; as an adjective the word means fixed and unmoving."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stable"
+    }
+   }
   },
   {
    "number": 13,
@@ -214,7 +719,58 @@
      }
     ]
    },
-   "solution": "SNOWCAPPED"
+   "solution": "SNOWCAPPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mountains often are",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taking in",
+       "at": 35,
+       "note": "taking something in means absorbing it, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "photographed",
+       "at": 20,
+       "gives": "SNAPPED",
+       "note": "to snap something is to take a picture of it"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "roaming",
+         "at": 45,
+         "note": "roaming means wandering about, so the letters move around"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cow",
+         "at": 53
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pictures of mountain scenery often include a wandering cow.",
+     "walkthrough": "The definition is a description, not a noun: what mountains often are. 'roaming' gives OWC, which goes inside because of 'taking in'.",
+     "definitionFit": "High peaks are frequently white at the top."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "photographed"
+    }
+   }
   },
   {
    "number": 14,
@@ -234,7 +790,35 @@
      }
     ]
    },
-   "solution": "SPINDOCTOR"
+   "solution": "SPINDOCTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One doing good turn for the party?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One doing good turn for the party?",
+       "at": 0,
+       "note": "the party is political, and the turn is a favourable twist given to the news"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A kind guest does a favour, or an act, at a celebration.",
+     "walkthrough": "The 'good turn' is neither a kindness nor a stage act: it is the flattering slant put on events for a political party.",
+     "definitionFit": "A political publicist twists news to make the party look good, so the turn is slanted presentation."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 15,
@@ -253,6 +837,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GOLFCLUB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One plays for it or with it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One plays for it or with it",
+       "at": 0,
+       "note": "'it' has two senses: an organisation you represent, or the equipment you swing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A riddle: something a player both represents and uses.",
+     "walkthrough": "The same two words name the society whose team you join and the implement you hit the ball with.",
+     "definitionFit": "A player may represent the society and also hits the ball with the implement of the same name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "it"
+    }
    }
   },
   {
@@ -266,6 +879,57 @@
    "clue": {
     "text": "Prolonged quarrel against the conclusion — Tate to be demolished",
     "enumeration": "8"
+   },
+   "solution": "VENDETTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prolonged quarrel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "against",
+       "at": 18,
+       "gives": "V",
+       "note": "V is short for versus"
+      },
+      {
+       "words": "the conclusion",
+       "at": 26,
+       "gives": "END",
+       "note": "the end is the conclusion"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to be demolished",
+         "at": 48,
+         "note": "something demolished is smashed up, so its letters are broken apart"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tate",
+         "at": 43
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A long row rages over a decision to knock down a London art gallery.",
+     "walkthrough": "The Tate is a British art gallery, but here it is only letters: 'to be demolished' turns TATE into ETTA.",
+     "definitionFit": "A feud, often between families, that carries on for years."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "conclusion"
+    }
    }
   },
   {
@@ -286,7 +950,35 @@
      }
     ]
    },
-   "solution": "STARWARS"
+   "solution": "STARWARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Defence initiative out of this world?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Defence initiative out of this world?",
+       "at": 0,
+       "note": "'out of this world' is literal: the military scheme was to operate in space"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A military scheme is being praised as wonderful.",
+     "walkthrough": "'out of this world' normally means marvellous; here it means in space, where President Reagan's 1980s missile shield was to be based.",
+     "definitionFit": "The nickname, from the film, of Reagan's Strategic Defense Initiative, a space-based missile shield."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "world"
+    }
+   }
   },
   {
    "number": 18,
@@ -299,6 +991,30 @@
    "clue": {
     "text": "Defeats — the result of bad fielding?",
     "enumeration": "10"
+   },
+   "solution": "OVERTHROWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Defeats",
+      "at": 0,
+      "meaning": "conquers or brings down, as rebels do to a government"
+     },
+     {
+      "text": "the result of bad fielding?",
+      "at": 10,
+      "meaning": "in cricket, returns of the ball that go past the stumps and give away extra runs"
+     }
+    ],
+    "explanation": {
+     "surface": "A cricket team keeps losing because it fields so poorly.",
+     "walkthrough": "'Defeats' looks like a plural noun for lost matches, but it is a verb. The second half is cricket: wild returns of the ball that allow extra runs.",
+     "definitionFit": "To topple a ruler is to defeat them; in cricket, fielders hurling the ball too far concede extra runs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Defeats"
+    }
    }
   },
   {
@@ -313,7 +1029,61 @@
     "text": "Workers, having day off, order a cab",
     "enumeration": "6"
    },
-   "solution": "HANSOM"
+   "solution": "HANSOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a cab",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "having",
+         "at": 9,
+         "note": "works together with 'off' to say that something is lost"
+        },
+        {
+         "text": "off",
+         "at": 20,
+         "note": "off means removed, so something is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Workers",
+         "at": 0,
+         "gives": "HANDS",
+         "note": "hands are manual workers, as on a farm or ship"
+        },
+        {
+         "gives": "D"
+        }
+       ]
+      },
+      {
+       "words": "order",
+       "at": 25,
+       "gives": "OM",
+       "note": "OM is the Order of Merit, a British honour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Employees on holiday ring for a taxi.",
+     "walkthrough": "'having ... off' takes the D out of HANDS, leaving HANS. 'order' is a British honour, the Order of Merit.",
+     "definitionFit": "A two-wheeled horse-drawn carriage for hire in Victorian cities."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 20,
@@ -327,7 +1097,47 @@
     "text": "The rat in the intelligence agency is a pest",
     "enumeration": "6"
    },
-   "solution": "CICADA"
+   "solution": "CICADA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a pest",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in shows that one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the intelligence agency",
+       "at": 11,
+       "gives": "CIA",
+       "note": "the CIA is America's foreign intelligence service"
+      },
+      {
+       "words": "The rat",
+       "at": 0,
+       "gives": "CAD",
+       "note": "a rat and a cad are both dishonourable people"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traitor among the spies is making a nuisance of himself.",
+     "definitionFit": "A loud, plant-sucking insect that can damage trees."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rat"
+    }
+   }
   },
   {
    "number": 21,
@@ -341,7 +1151,51 @@
     "text": "Harsh cut with edge of axe",
     "enumeration": "6"
    },
-   "solution": "SEVERE"
+   "solution": "SEVERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Harsh",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "cut",
+       "at": 6,
+       "gives": "SEVER",
+       "note": "to sever something is to cut it off"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "edge of",
+         "at": 15,
+         "note": "the edge of a word is a letter at one end of it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "axe",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody delivers a brutal chop with a sharp blade.",
+     "walkthrough": "An axe's edge would be its blade, but 'edge of' just picks the final E.",
+     "definitionFit": "Strict or stern, like a tough punishment or a bitter winter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "edge"
+    }
+   }
   },
   {
    "number": 22,
@@ -355,7 +1209,48 @@
     "text": "Trimming of a red hat",
     "enumeration": "6"
    },
-   "solution": "FEDORA"
+   "solution": "FEDORA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hat",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Trimming",
+       "at": 0,
+       "note": "to trim something is to arrange or adjust it, so the letters are restyled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "of",
+       "at": 9
+      },
+      {
+       "words": "a",
+       "at": 12
+      },
+      {
+       "words": "red",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A milliner is decorating scarlet headgear.",
+     "walkthrough": "'Trimming' suggests cutting letters off, but all of OF A RED is kept and rearranged.",
+     "definitionFit": "A soft felt headpiece with a creased crown and a curled brim."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Trimming"
+    }
+   }
   },
   {
    "number": 23,
@@ -369,7 +1264,60 @@
     "text": "A priest upset about a hanger-on",
     "enumeration": "8"
    },
-   "solution": "PARASITE"
+   "solution": "PARASITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hanger-on",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 15,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 9,
+         "note": "something upset is knocked over, so the letters are spilled into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "priest",
+         "at": 2
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman is distressed by someone who will not leave him alone.",
+     "walkthrough": "'upset' turns A PRIEST into PARSITE, and 'about' places that around A.",
+     "definitionFit": "Someone who lives off others, clinging to them for what can be got."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 24,
@@ -382,6 +1330,60 @@
    "clue": {
     "text": "Most of the river a beginner sees as dangerous",
     "enumeration": "6"
+   },
+   "solution": "LETHAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dangerous",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Most of",
+         "at": 0,
+         "note": "most of a word is all but a little of it, so the end is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the river",
+         "at": 8,
+         "gives": "LETHE",
+         "note": "Lethe is the river of forgetfulness in the Greek underworld"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 18
+      },
+      {
+       "words": "beginner",
+       "at": 20,
+       "gives": "L",
+       "note": "L is for learner, as on the L-plates of a British learner driver's car"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A novice swimmer or boater thinks nearly the whole river is unsafe.",
+     "walkthrough": "'Most of' leaves the last E off LETHE, giving LETH.",
+     "definitionFit": "Something that can kill is dangerous in the extreme."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "river"
+    }
    }
   },
   {
@@ -396,7 +1398,59 @@
     "text": "One giving up a job at the end of June",
     "enumeration": "8"
    },
-   "solution": "APOSTATE"
+   "solution": "APOSTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One giving up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 14
+      },
+      {
+       "words": "job",
+       "at": 16,
+       "gives": "POST",
+       "note": "a post is a position of employment"
+      },
+      {
+       "words": "at",
+       "at": 20
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "the end of",
+         "at": 23,
+         "note": "the end of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "June",
+         "at": 34
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worker resigns as the summer begins.",
+     "walkthrough": "The definition stops at 'up': what is given up is a faith or a cause, not the job.",
+     "definitionFit": "A person who abandons a religion or a cause."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "job"
+    }
+   }
   },
   {
    "number": 26,
@@ -410,7 +1464,47 @@
     "text": "Cook to promote by book",
     "enumeration": "6"
    },
-   "solution": "PRAISE"
+   "solution": "BRAISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cook",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 16,
+       "note": "by means next to, so the parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "book",
+       "at": 19,
+       "gives": "B"
+      },
+      {
+       "words": "to promote",
+       "at": 5,
+       "gives": "RAISE",
+       "note": "to raise someone is to lift them to a higher rank"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chef is to be publicised by means of a cookery book.",
+     "walkthrough": "'by' puts the two parts side by side, with B first.",
+     "definitionFit": "To fry food lightly and then stew it slowly in a closed pan is one way of cooking."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "promote"
+    }
+   }
   },
   {
    "number": 27,
@@ -430,7 +1524,42 @@
      }
     ]
    },
-   "solution": "ADAMSALE"
+   "solution": "ADAMSALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "non-alcoholic drink",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The first man",
+       "at": 0,
+       "gives": "ADAM",
+       "note": "Adam is the first man in the Bible"
+      },
+      {
+       "words": "market",
+       "at": 17,
+       "gives": "SALE",
+       "note": "a market and a sale can both mean the demand for goods, or an event for selling them"
+      }
+     ]
+    },
+    "spelling": "ADAM'S ALE",
+    "explanation": {
+     "surface": "A pioneering businessman launches the original soft drink.",
+     "walkthrough": "The old jocular name for water splits differently from the wordplay: the S belongs with the first man's name.",
+     "definitionFit": "A humorous old name for water, the only drink available in Eden."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "market"
+    }
+   }
   }
  ]
 }
