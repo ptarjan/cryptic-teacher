@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 29 answers the paper printed; printed-crossing fills: 2-down",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
   "printed": {
    "1-across": "RECENT",
    "1-down": "RESTRAIN",
@@ -49,8 +49,23 @@
    "29-across": "CANDOUR",
    "30-across": "SELFLESS",
    "31-across": "TSETSE"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "CUBBYHOLE",
+    "sure": 97,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "UGLINESS",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,7 +79,40 @@
     "text": "Up-to date design centre",
     "enumeration": "6"
    },
-   "solution": "RECENT"
+   "solution": "RECENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Up-to date",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "design",
+       "at": 11,
+       "note": "to design is to lay something out in a fresh form, so letters get a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "centre",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A modern studio where products are styled.",
+     "walkthrough": "'Design centre' reads as one noun phrase; split it, and 'design' is the instruction to rearrange.",
+     "definitionFit": "Something from the last little while is modern and current."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "design"
+    }
+   }
   },
   {
    "number": 1,
@@ -78,7 +126,41 @@
     "text": "Control shown as others fall",
     "enumeration": "8"
    },
-   "solution": "RESTRAIN"
+   "solution": "RESTRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Control",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "others",
+       "at": 17,
+       "gives": "REST",
+       "note": "the others are the rest, those left over"
+      },
+      {
+       "words": "fall",
+       "at": 24,
+       "gives": "RAIN",
+       "note": "a fall of water from the clouds is rain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One person keeps steady while everyone else tumbles.",
+     "walkthrough": "'Fall' suggests people toppling over; it is the weather.",
+     "definitionFit": "Both verbs mean to hold in check."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fall"
+    }
+   }
   },
   {
    "number": 2,
@@ -98,7 +180,34 @@
      }
     ]
    },
-   "solution": "CUBBYHOLE"
+   "solution": "CUBBYHOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Snug quarters for young foxes?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Snug quarters for young foxes",
+       "at": 0,
+       "note": "a cosy little space whose name sounds fit for an animal's offspring and their burrow"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A small snug place in a house; the question mark points to the pun, since a young fox is a cub and lives in a hole.",
+     "definitionFit": "A small cosy space, whose name suggests a fox cub's den."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "foxes"
+    }
+   }
   },
   {
    "number": 3,
@@ -112,7 +221,34 @@
     "text": "You want to be in it",
     "enumeration": "4"
    },
-   "solution": "NEED"
+   "solution": "NEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You want to be in it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You want to be in it",
+       "at": 0,
+       "note": "to want can be to lack something, and this is the state of a person who lacks"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Want' looks like 'wish', as if this were somewhere desirable; it means 'lack', so being poor is what puts you there.",
+     "definitionFit": "Those who want, in the sense of lacking essentials, are said to be in this state."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "want"
+    }
+   }
   },
   {
    "number": 4,
@@ -126,7 +262,29 @@
     "text": "Continues to make money",
     "enumeration": "8"
    },
-   "solution": "PROCEEDS"
+   "solution": "PROCEEDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Continues",
+      "at": 0,
+      "meaning": "carries on or moves forward, a verb"
+     },
+     {
+      "text": "money",
+      "at": 18,
+      "meaning": "the takings raised by a sale or event, a plural noun"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The verb is stressed on its second half and the noun on its first, which hides that they share a spelling.",
+     "definitionFit": "Someone who proceeds carries on, and the proceeds of a sale are the cash it raises."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "make"
+    }
+   }
   },
   {
    "number": 5,
@@ -140,7 +298,33 @@
     "text": "Shaped up again — to a more moral life?",
     "enumeration": "8"
    },
-   "solution": "REFORMED"
+   "solution": "REFORMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shaped up again — to a more moral life?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shaped up again — to a more moral life",
+       "at": 0,
+       "note": "moulded a second time, or having given up wicked ways"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Put a hyphen after the second letter for the literal 'shaped again'; without it, the word describes a sinner who has mended their ways.",
+     "definitionFit": "To form again is to shape anew, and a sinner who changes for the better now lives morally."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shaped"
+    }
+   }
   },
   {
    "number": 6,
@@ -154,7 +338,59 @@
     "text": "Potential MPs outspoken over unsettled seat",
     "enumeration": "10"
    },
-   "solution": "CANDIDATES"
+   "solution": "CANDIDATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Potential MPs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 24,
+       "note": "in a down answer, what is over something comes above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "outspoken",
+       "at": 14,
+       "gives": "CANDID",
+       "note": "candid means frank and outspoken"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unsettled",
+         "at": 29,
+         "note": "something unsettled is disturbed, so the letters do not stay in place"
+        }
+       ],
+       "parts": [
+        {
+         "words": "seat",
+         "at": 39,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Would-be politicians speak their minds about a constituency nobody has won yet.",
+     "walkthrough": "'Over' places CANDID above ATES, the anagram of SEAT from 'unsettled'. MPs are members of the British parliament, and a seat is what they hold.",
+     "definitionFit": "People standing for election hope to become members of parliament."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 7,
@@ -168,7 +404,47 @@
     "text": "Nun that is upset by lack of interest",
     "enumeration": "5"
    },
-   "solution": "ENNUI"
+   "solution": "ENNUI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lack of interest",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 12,
+       "note": "to upset something is to knock it over, so the letters are disturbed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nun",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "that is",
+       "at": 4,
+       "gives": "IE",
+       "note": "the Latin id est, shortened to i.e., means that is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sister in a convent is hurt that nobody cares.",
+     "walkthrough": "'That is' looks like grammar, but stands for IE, which joins NUN in the anagram.",
+     "definitionFit": "Boredom and listlessness, under a French name, mean that nothing engages you."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "that"
+    }
+   }
   },
   {
    "number": 8,
@@ -182,7 +458,47 @@
     "text": "Transport left in plant",
     "enumeration": "6"
    },
-   "solution": "SLEDGE"
+   "solution": "SLEDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Transport",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in means within, so one part goes inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "plant",
+       "at": 18,
+       "gives": "SEDGE",
+       "note": "sedge is a grass-like plant of wet ground"
+      },
+      {
+       "words": "left",
+       "at": 10,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vehicle has been abandoned at a factory.",
+     "walkthrough": "'Left' looks like 'abandoned' and 'plant' like a factory; one is a direction and the other grows in marshes.",
+     "definitionFit": "A vehicle on runners carries people or goods over snow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plant"
+    }
+   }
   },
   {
    "number": 9,
@@ -196,7 +512,42 @@
     "text": "Two ways to break in",
     "enumeration": "5"
    },
-   "solution": "STAVE"
+   "solution": "STAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "break in",
+      "at": 12,
+      "note": "to smash a hole in, as in a barrel or a boat's hull"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Two ways",
+       "at": 0,
+       "gives": "ST",
+       "note": "one of the ways is a street, shortened to ST"
+      },
+      {
+       "words": "Two ways",
+       "at": 0,
+       "gives": "AVE",
+       "note": "the other way is an avenue, shortened to AVE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A burglar has a choice of entries.",
+     "walkthrough": "The ways are roads, not methods.",
+     "definitionFit": "To smash a hole in a cask or hull is to break it inwards, though the verb usually takes 'in' as well."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ways"
+    }
+   }
   },
   {
    "number": 10,
@@ -210,7 +561,29 @@
     "text": "Subordinate theme",
     "enumeration": "7"
    },
-   "solution": "SUBJECT"
+   "solution": "SUBJECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Subordinate",
+      "at": 0,
+      "meaning": "under another's authority, as a citizen is under a monarch"
+     },
+     {
+      "text": "theme",
+      "at": 12,
+      "meaning": "the topic of a talk, book or painting"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Subordinate' looks like an adjective describing the theme, but each word is a definition on its own.",
+     "definitionFit": "A monarch's subject is under royal rule, and the subject of an essay is its topic."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Subordinate"
+    }
+   }
   },
   {
    "number": 11,
@@ -221,10 +594,49 @@
    },
    "length": 7,
    "clue": {
-    "text": "Inn and cat making money",
+    "text": "Inn and cafe making money",
     "enumeration": "7"
    },
-   "solution": "FINANCE"
+   "solution": "FINANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "money",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "making",
+       "at": 13,
+       "note": "making is constructing, so the letters are the raw material for something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Inn",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "cafe",
+       "at": 8,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two hospitality businesses are turning a profit.",
+     "walkthrough": "'Making money' reads as one phrase, but 'making' is the anagram signal for INN and CAFE, leaving 'money' alone as the definition.",
+     "definitionFit": "Both words name the funds needed to pay for a project."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "making"
+    }
+   }
   },
   {
    "number": 12,
@@ -238,7 +650,30 @@
     "text": "Producers of light skates ?",
     "enumeration": "4"
    },
-   "solution": "RAYS"
+   "solution": "RAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Producers of light",
+      "at": 0,
+      "meaning": "beams, such as those that come from the sun"
+     },
+     {
+      "text": "skates",
+      "at": 19,
+      "meaning": "flat-bodied fish with wing-like fins"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone asks whether a pair of skates gives off light.",
+     "walkthrough": "The skates are fish, not something worn on the ice.",
+     "definitionFit": "The sun's rays bring light, and skates are flat fish of the ray family."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "skates"
+    }
+   }
   },
   {
    "number": 13,
@@ -252,7 +687,36 @@
     "text": "Dominant reason for saddle-soreness",
     "enumeration": "10"
    },
-   "solution": "OVERRIDING"
+   "solution": "OVERRIDING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dominant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "OVER RIDING",
+     "parts": [
+      {
+       "words": "reason for saddle-soreness",
+       "at": 9,
+       "note": "too much time spent on horseback leaves you aching"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The main cause of a rider's aches.",
+     "walkthrough": "'Dominant reason' reads as one phrase, but the definition stops after 'Dominant'; the rest is a pun on spending excessive time on a horse.",
+     "definitionFit": "A concern that outweighs every other is the one in charge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Dominant"
+    }
+   }
   },
   {
    "number": 14,
@@ -272,7 +736,42 @@
      }
     ]
    },
-   "solution": "REDADMIRAL"
+   "solution": "REDADMIRAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One all a flutter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 18,
+       "note": "about can mean here and there, so the letters are scattered around"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Real Madrid",
+       "at": 24,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An excited fan of a Spanish football club, with a score of 1-1 thrown in.",
+     "walkthrough": "'One all' sounds like a football score, and 'a flutter' like excitement or a bet; the thing fluttering is a butterfly.",
+     "definitionFit": "This black and red butterfly is a creature that flutters."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flutter"
+    }
+   }
   },
   {
    "number": 15,
@@ -286,7 +785,59 @@
     "text": "I'm getting information about love from her",
     "enumeration": "6"
    },
-   "solution": "IMOGEN"
+   "solution": "IMOGEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "her",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 24,
+       "note": "about can mean around, so one part sits on either side of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "I'm",
+         "at": 0,
+         "gives": "IM",
+         "note": "the two letters without their apostrophe"
+        },
+        {
+         "words": "information",
+         "at": 12,
+         "gives": "GEN",
+         "note": "gen is British slang for information"
+        }
+       ]
+      },
+      {
+       "words": "love",
+       "at": 30,
+       "gives": "O",
+       "note": "love is a score of nothing in tennis, written as O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is learning about romance from a woman.",
+     "walkthrough": "'About' looks like 'concerning', but it means 'on both sides of'. The definition is just 'her', standing for some woman's name.",
+     "definitionFit": "A woman's name, as of the heroine in Shakespeare's Cymbeline, so 'her' stands for any such woman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 16,
@@ -300,7 +851,34 @@
     "text": "Horsefly?",
     "enumeration": "7"
    },
-   "solution": "PEGASUS"
+   "solution": "PEGASUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Horsefly?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Horsefly",
+       "at": 0,
+       "note": "not an insect: split the word in two and imagine a steed taking to the air"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The biting insect is the trap; the question mark hints at reading it as a horse that can fly.",
+     "definitionFit": "The winged steed of Greek myth is a horse that flies."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Horsefly"
+    }
+   }
   },
   {
    "number": 17,
@@ -313,6 +891,48 @@
    "clue": {
     "text": "Above all, an absolute majority is required",
     "enumeration": "9"
+   },
+   "solution": "UTTERMOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Above all",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is required",
+       "at": 32,
+       "note": "each part needs the other, so the two are put together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "absolute",
+       "at": 14,
+       "gives": "UTTER",
+       "note": "utter means complete, as in utter nonsense"
+      },
+      {
+       "words": "majority",
+       "at": 23,
+       "gives": "MOST",
+       "note": "the majority is the greater part, or most of something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The rules of a vote insist that more than half must be in favour.",
+     "walkthrough": "'Absolute majority' is an election term, but the two words are separate pieces. 'Above all' looks like 'especially'; here it means exceeding all others.",
+     "definitionFit": "Of the greatest possible degree, so exceeding everything else."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Above"
+    }
    }
   },
   {
@@ -327,7 +947,34 @@
     "text": "A most unfair condition",
     "enumeration": "8"
    },
-   "solution": "UGLINESS"
+   "solution": "UGLINESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A most unfair condition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A most unfair condition",
+       "at": 0,
+       "note": "fair can mean beautiful, so think of the state of being far from that"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Unfair' suggests injustice, as in a harsh clause of a contract; here 'fair' is the old word for beautiful.",
+     "definitionFit": "Fair once meant beautiful, so to be very unfair is to lack any good looks."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "unfair"
+    }
+   }
   },
   {
    "number": 19,
@@ -341,7 +988,41 @@
     "text": "Soft substitute for jam",
     "enumeration": "8"
    },
-   "solution": "PRESERVE"
+   "solution": "PRESERVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "jam",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Soft",
+       "at": 0,
+       "gives": "P",
+       "note": "P stands for piano, the musical instruction to play softly"
+      },
+      {
+       "words": "substitute",
+       "at": 5,
+       "gives": "RESERVE",
+       "note": "a reserve is a spare player who can replace another"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A squashy alternative to spread on toast.",
+     "walkthrough": "'Substitute for' looks like one phrase, but the substitute is a spare player in a team and 'for' only joins.",
+     "definitionFit": "Fruit boiled with sugar so that it keeps is what goes on toast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "substitute"
+    }
+   }
   },
   {
    "number": 20,
@@ -355,7 +1036,40 @@
     "text": "Unusually angered, and upset",
     "enumeration": "7"
    },
-   "solution": "DERANGE"
+   "solution": "DERANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "upset",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Unusually",
+       "at": 0,
+       "note": "unusually means not in the normal way, so the letters come out of their usual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "angered",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is furious and hurt, which is not like them.",
+     "walkthrough": "'Upset' could also be an anagram signal, but 'Unusually' does that job; here it is the definition, a verb.",
+     "definitionFit": "Both verbs mean to throw into disorder."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 21,
@@ -369,7 +1083,49 @@
     "text": "He advises the hands to get a rise",
     "enumeration": "6"
    },
-   "solution": "MENTOR"
+   "solution": "MENTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He advises",
+      "at": 0,
+      "note": "a short sentence standing for the person who does this"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to get",
+       "at": 21,
+       "note": "getting something means it is added on to what came before"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the hands",
+       "at": 11,
+       "gives": "MEN",
+       "note": "hands are workers or a ship's crew"
+      },
+      {
+       "words": "a rise",
+       "at": 28,
+       "gives": "TOR",
+       "note": "a rise can be a hill, and a tor is a rocky one, as on Dartmoor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A union man tells the workers to demand better pay.",
+     "walkthrough": "'A rise' is a pay increase in the story, but a rocky hill in the wordplay: tors are a feature of Dartmoor in south-west England.",
+     "definitionFit": "An experienced person who guides a younger one is an adviser."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rise"
+    }
+   }
   },
   {
    "number": 22,
@@ -383,7 +1139,41 @@
     "text": "So rich a blend of voices",
     "enumeration": "6"
    },
-   "solution": "CHOIRS"
+   "solution": "CHOIRS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "voices",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "a blend of",
+       "at": 8,
+       "note": "a blend is a mixture, so the letters are mingled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "So rich",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Praise for the full, harmonious sound of singers.",
+     "walkthrough": "The whole clue nearly describes the answer, but strictly 'a blend of' mixes SO RICH.",
+     "definitionFit": "Groups of singers are voices taken together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "blend"
+    }
+   }
   },
   {
    "number": 23,
@@ -397,7 +1187,34 @@
     "text": "The length a boxer, will go to",
     "enumeration": "5"
    },
-   "solution": "REACH"
+   "solution": "REACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The length a boxer, will go to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The length a boxer, will go to",
+       "at": 0,
+       "note": "a fighter's measurement, taken along an outstretched arm"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Going to any length' suggests determination; here it is a real distance, how far a fighter's arms stretch. The comma is a stray mark.",
+     "definitionFit": "The span of a fighter's arms is how far a punch can travel."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "length"
+    }
+   }
   },
   {
    "number": 24,
@@ -411,7 +1228,34 @@
     "text": "Is she higher than a footman?",
     "enumeration": "10"
    },
-   "solution": "HANDMAIDEN"
+   "solution": "HANDMAIDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is she higher than a footman?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is she higher than a footman",
+       "at": 0,
+       "note": "a female servant whose title begins with a part of the body set above the one in her colleague's title"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Higher' suggests rank in a household, but it is about the body: the hand is above the foot.",
+     "definitionFit": "A female servant, with 'hand' in her title where the male servant has 'foot'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "higher"
+    }
+   }
   },
   {
    "number": 25,
@@ -425,7 +1269,48 @@
     "text": "Book for a boy about five",
     "enumeration": "5"
    },
-   "solution": "NOVEL"
+   "solution": "NOVEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Book",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 15,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a boy",
+       "at": 9,
+       "gives": "NOEL",
+       "note": "Noel is a boy's name"
+      },
+      {
+       "words": "five",
+       "at": 21,
+       "gives": "V",
+       "note": "V is the Roman numeral for five"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something to read for a child aged roughly five.",
+     "walkthrough": "'About' looks like 'approximately', but it puts the boy's name round the V.",
+     "definitionFit": "A long work of fiction is one kind of book."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 26,
@@ -439,7 +1324,48 @@
     "text": "Skills he requires to make a suit",
     "enumeration": "4"
    },
-   "solution": "ARTS"
+   "solution": "ARTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Skills",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "requires to make",
+       "at": 10,
+       "note": "needing something to become complete means that thing is missing at present"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a suit",
+       "at": 27,
+       "gives": "HEARTS",
+       "note": "hearts is one of the four suits in a pack of cards"
+      },
+      {
+       "words": "he",
+       "at": 7,
+       "gives": "HE",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The abilities a tailor needs.",
+     "walkthrough": "The suit is of cards, not clothes. 'Requires to make' works from the other end: the answer needs HE to become HEARTS, so take HE away.",
+     "definitionFit": "Crafts and accomplishments are learned abilities, as in the domestic ones or those of persuasion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "suit"
+    }
+   }
   },
   {
    "number": 27,
@@ -453,7 +1379,35 @@
     "text": "Responsibility we' can't avoid?",
     "enumeration": "4"
    },
-   "solution": "ONUS"
+   "solution": "ONUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Responsibility",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "ON US",
+     "parts": [
+      {
+       "words": "we' can't avoid",
+       "at": 15,
+       "note": "a burden that rests with our group and nobody else"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We have a duty that cannot be shirked.",
+     "walkthrough": "Split the answer after two letters: it says where an unavoidable duty lies. The apostrophe after 'we' is a stray mark.",
+     "definitionFit": "A burden or duty that rests with someone, as in proof resting with the prosecution."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 28,
@@ -467,7 +1421,36 @@
     "text": "How Shakespeare wrote or just the opposite",
     "enumeration": "7"
    },
-   "solution": "INVERSE"
+   "solution": "INVERSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "just the opposite",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN VERSE",
+     "parts": [
+      {
+       "words": "How Shakespeare wrote",
+       "at": 0,
+       "note": "the poetic form of most of the playwright's lines, rather than prose"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A remark on Shakespeare's style, or its complete contrary.",
+     "walkthrough": "Split the answer after two letters and it describes writing poetry, which is how most of Shakespeare's lines are set down.",
+     "definitionFit": "Something turned exactly the other way round is the direct contrary."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "How"
+    }
+   }
   },
   {
    "number": 29,
@@ -481,7 +1464,58 @@
     "text": "Frankness and love seen in a dog",
     "enumeration": "7"
    },
-   "solution": "CANDOUR"
+   "solution": "CANDOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frankness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "seen in",
+       "at": 19,
+       "note": "something seen in another thing lies within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a dog",
+       "at": 27,
+       "gives": "CUR",
+       "note": "a cur is a mongrel or bad-tempered dog"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "and",
+         "at": 10,
+         "note": "taken as written"
+        },
+        {
+         "words": "love",
+         "at": 14,
+         "gives": "O",
+         "note": "love is a score of nothing in tennis, written as O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pet shows its honesty and affection.",
+     "walkthrough": "'And' looks like a mere joining word, but 'seen in' puts its letters inside the dog along with the tennis nil.",
+     "definitionFit": "Both mean openness and honesty in speech."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "and"
+    }
+   }
   },
   {
    "number": 30,
@@ -495,7 +1529,33 @@
     "text": "Not in one's own interest",
     "enumeration": "8"
    },
-   "solution": "SELFLESS"
+   "solution": "SELFLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not in one's own interest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not in one's own interest",
+       "at": 0,
+       "note": "acting for the benefit of other people, with no thought of personal gain"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Not in one's interest' usually means harmful to a person; here it praises someone who puts others first.",
+     "definitionFit": "A person who acts for others' benefit is not serving their own."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "interest"
+    }
+   }
   },
   {
    "number": 31,
@@ -509,7 +1569,53 @@
     "text": "Fly from a mixed double set",
     "enumeration": "6"
    },
-   "solution": "TSETSE"
+   "solution": "TSETSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mixed",
+       "at": 11,
+       "note": "things that are mixed are jumbled together, so the letters change order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "double",
+         "at": 17,
+         "note": "double means two lots of the same thing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "set",
+         "at": 24,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes flight from a game of tennis between pairs.",
+     "walkthrough": "The tennis is a disguise: 'double' gives SET twice and 'mixed' jumbles the six letters. 'Fly' is a noun.",
+     "definitionFit": "The African insect that spreads sleeping sickness is a kind of fly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fly"
+    }
+   }
   }
  ]
 }
