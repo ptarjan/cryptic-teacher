@@ -70,6 +70,7 @@ rest in round-robin order). The cover never reorders that tail.
     tools/prereset_plan.py --why  # the cap that set the last width, in words
     tools/prereset_plan.py --backlog "ANNOTATE_BLOCKED" "SOLVE_BLOCKED"  # the queue
     tools/prereset_plan.py --unsolved ID      # exit 0 when ID lacks any answer
+    ids | tools/prereset_plan.py --cold-held-many   # those of the ids the burn starts no cold solve of now (cold_hold)
     tools/prereset_plan.py --media-held ID    # exit 0 when ID's filing needs the media disk's blog posts and it is missing
     ids | tools/prereset_plan.py --cover-first "PINNED"   # the queue, cover first
     tools/prereset_plan.py --rush [MINUTES]   # burn flat out until the weekly meter hits 100% or its reset (MINUTES is optional, unused)
@@ -2502,6 +2503,14 @@ def cold_hold_self_test():
     if got != ["a-2"]:
         print(f"FAIL waiting_ids with cold {got} (want [a-2]: a-3 is a pin, a-6 a request, a-1 answered)", file=sys.stderr)
         bad += 1
+    # The launch's window (--cold-held-many): the same ids as the gate, a hand request let through, an id the
+    # rows do not name judged on its own file.
+    got = cold_held_many(["a-1", "a-2", "a-6", "a-7", "a-8"], rows, asked=("a-6",),
+                         unknown=lambda i: i == "a-7", solve=())
+    if got != ["a-2", "a-7"]:
+        print(f"FAIL cold_held_many {got} (want a-2 a-7: a-1 answered, a-6 asked, a-8 unknown but not held)",
+              file=sys.stderr)
+        bad += 1
     return bad
 
 
@@ -4132,15 +4141,35 @@ def cold_held_id(pid):
         return True
 
 
-def cold_waiting(given):
+def cold_waiting(given, rows=None, solve=None):
     """The ids of `given` that lack answers (cold_hold), read off the index and the files written since."""
     import failed_inputs
-    from fetch_puzzle import clue_index
-    rows = fresh_rows(index_rows())
-    rows = rows + clues_only_rows({r["id"] for r in rows}, index=clue_index())
-    solve = failed_inputs.skipped_all(failed_inputs.load())["solve"]
+    if rows is None:
+        rows = cold_rows()
+    if solve is None:
+        solve = failed_inputs.skipped_all(failed_inputs.load())["solve"]
     wanted = set(given)
     return cold_hold([r for r in rows if r["id"] in wanted], (), solve)
+
+
+def cold_rows():
+    """Every row the hold judges: the index and the files written since, and the promotable clues-only ones."""
+    from fetch_puzzle import clue_index
+    rows = fresh_rows(index_rows())
+    return rows + clues_only_rows({r["id"] for r in rows}, index=clue_index())
+
+
+def cold_held_many(given, rows=None, asked=None, unknown=None, solve=None):
+    """The ids of `given` the burn starts no cold solve of now, in one pass (the launch's window, where
+    --cold-held asked one id per python start). The same gate as the re-plan's (cold_hold, release included),
+    less the hand requests. An id no row names is judged on its own file (cold_held_id, which fails closed)."""
+    given = list(dict.fromkeys(given))
+    rows = cold_rows() if rows is None else rows
+    asked = set(requested([]) if asked is None else asked)
+    unknown = cold_held_id if unknown is None else unknown
+    known = {r["id"] for r in rows}
+    held = cold_waiting(given, rows, solve) - asked
+    return [i for i in given if i in held or (i not in known and i not in asked and unknown(i))]
 
 
 def reread_waiting(rows, asked=(), sources=None):
@@ -4586,6 +4615,10 @@ def main():
         pins = sys.argv[sys.argv.index("--waiting") + 1:]
         given = sys.stdin.read().split()
         for pid in waiting_ids(given, " ".join(pins).split(), cold=cold_waiting(given)):
+            print(pid)
+        return 0
+    if "--cold-held-many" in sys.argv:  # ids on stdin -> those the burn starts no cold solve of now
+        for pid in cold_held_many(sys.stdin.read().split()):
             print(pid)
         return 0
     if "--cold-held" in sys.argv:  # exit 0: the burn starts no cold solve of this id now

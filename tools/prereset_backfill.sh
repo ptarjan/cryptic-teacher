@@ -752,6 +752,8 @@ POOL_LAUNCHED_US=0
 POOL_DONE=0              # runs finished since the checkpoint
 POOL_FIXING=0            # 1 while commit_puzzle's fix run holds this shell
 POOL_REPLANNED_US=0      # when the queue was last re-read and re-ordered
+POOL_REPLAN_DUE=0        # 1 after a reload (reload_burn, reexec_load) or an abandoned re-plan: due again sooner
+POOL_REPLAN_MIN_SECS="${POOL_REPLAN_MIN_SECS:-600}"  # but not within this long of the last start
 POOL_POLL_SECS=5         # how often pool_reap looks for an adopted run's end
 POOL_RESUMING=0          # 1 when run_pool picks up a pool a re-exec carried over
 POOL_YIELD=0             # 1 when a tail pool stopped for the main queue (pool_yield_due)
@@ -791,6 +793,26 @@ pool_nothing_due() {
   [ "${NOTHING_DUE[$id]:-0}" = 1 ]
 }
 
+# Whether the burn starts no cold solve of $1 now (the hold, prereset_plan.cold_held_many): one python
+# start per window of the queue ahead, as pool_nothing_due, answers kept in COLD_HELD until the hold or
+# its release list changes (pool_held_tick clears them). Same gate as the re-plan's drop, release included.
+# A failed read asks the one id (--cold-held), which fails closed: a broken gate never starts a solve.
+declare -A COLD_HELD=()
+pool_cold_held() {
+  local id="$1" k out win
+  if [ -z "${COLD_HELD[$id]:-}" ]; then
+    win=("$id" "${queue[@]:$((at + 1)):399}")
+    if out=$(printf '%s\n' "${win[@]}" | tools/low_cpu.sh python3 tools/prereset_plan.py --cold-held-many 2>/dev/null); then
+      for k in "${win[@]}"; do COLD_HELD[$k]=0; done
+      while read -r k; do [ -n "$k" ] && COLD_HELD[$k]=1; done <<<"$out"
+    else
+      python3 tools/prereset_plan.py --cold-held "$id" 2>/dev/null
+      return
+    fi
+  fi
+  [ "${COLD_HELD[$id]:-1}" = 1 ]
+}
+
 # The commit prefix for $1: the pool's own, except in the shape sweep (shape_widen),
 # where each puzzle is named by the rule that listed it, not by the rule whose
 # pool happened to take the whole list, so "Backfill <rule> for" counts stay true.
@@ -809,6 +831,13 @@ pool_launch() {
   # A queued id whose file is gone from this tree (renamed or unfiled since the plan was read): no run, no alert.
   pfile=$(python3 tools/puzzle_paths.py "$id" 2>/dev/null)
   [ -f "$pfile" ] || { echo "  [$id] no puzzle file in this tree (renamed or unfiled), skipped"; return 1; }
+  # Cold solves are held (owner 12-10, prereset_plan.cold_hold): no run STARTS a solve of a puzzle
+  # without all its answers unless it is a hand request or the release rule lets it go. A conversation
+  # that began with a solve and a finished fill finish. First of the checks, and answered from a window
+  # (pool_cold_held): a held id costs no process, and pool_held_tick drops them from the queue at once.
+  [ "$WAVE_WHAT" = Annotate ] && [ "$DRY_RUN" != 1 ] && [ ! -s "$RUNS/$id.fill" ] &&
+    [ "$(worker_kind "$RUNS/$id.sid")" != solve ] && pool_cold_held "$id" &&
+    { echo "  [$id] skipped: no answers yet, so its solution is awaited (cold solves are held)"; return 1; }
   # The nightly's own unit for this puzzle is running (its lock is held): it
   # buys the annotation, so the burn does not buy it a second time (12-05
   # timesjumbo-445, annotated by both at once). The daily skips the burn's
@@ -844,13 +873,6 @@ pool_launch() {
     python3 tools/prereset_plan.py --media-held "$id" 2>/dev/null &&
     { [ "$(worker_kind "$RUNS/$id.sid")" = solve ] || needs_solve "$id"; } &&
     { echo "  [$id] skipped: its filing compares the answers with blog posts on the media disk, which is away"; return 1; }
-  # Cold solves are held (owner 12-10, prereset_plan.cold_hold): no run STARTS a solve of a puzzle
-  # without all its answers unless it is a hand request. A conversation that began with a solve and
-  # a finished fill finish (and the plan drops the other held ids at its next re-plan, --waiting).
-  [ "$WAVE_WHAT" = Annotate ] && [ "$DRY_RUN" != 1 ] && [ ! -s "$RUNS/$id.fill" ] &&
-    [ "$(worker_kind "$RUNS/$id.sid")" != solve ] &&
-    python3 tools/prereset_plan.py --cold-held "$id" 2>/dev/null &&
-    { echo "  [$id] skipped: no answers yet, so its solution is awaited (cold solves are held)"; return 1; }
   # Memory pressure gate: while the machine is refaulting file cache (PSI some
   # avg10 above 1) a new run only deepens it, so hold the launch. Bounded, so
   # a stuck reading cannot stall the burn: worker count is untouched, launches
@@ -1207,6 +1229,7 @@ pool_replan() {
     if [ "$RELOAD_ASKED" = 1 ] && [ "$POOL_HOLD" = 0 ]; then
       pool_kill_tree "$pid"
       echo "--- re-plan abandoned: a reload was asked, the queue keeps its order ---"
+      POOL_REPLAN_DUE=1   # the reload must not push the next one an hour off
       break
     fi
     pool_topup
@@ -1250,6 +1273,68 @@ pool_replan() {
   fi
   rm -f "$f" "$f.in" "$f.wait" "$f.new" "$f.out" "$f.done" "$f.rc" "$f.secs"
   POOL_PLAN_BUSY=""
+}
+# The held ids leave the queue in one go when the hold or its release list changes (owner 12-10: the
+# cold hold left ~3,000 held ids in the queue, which the launch skipped one at a time until the hourly
+# re-plan, and a reload, which abandons a re-plan, pushed that back another hour). The signature is the
+# release state file (solutions_wanted.refresh writes it) and the two files that hold the rules; a start
+# or a reload leaves it empty, so the first tick after either drops what the hold now keeps. The drop is
+# the re-plan's own (`prereset_plan.py --waiting`), run in the background beside the pool; the lockout's
+# requeued runs and the hand requests stay. The ids come back through --backlog when the hold lifts.
+POOL_HELD_SIG=""         # the hold's signature the queue was last cleaned for
+POOL_HELD_PID=""         # the background drop in flight
+POOL_HELD_F=""           # its files' prefix
+POOL_HELD_NEW_SIG=""     # the signature it was started for
+POOL_HELD_CHECK_US=0     # when the signature was last read
+POOL_HELD_SECS="${POOL_HELD_SECS:-20}"  # how often
+COLD_STATE_FILE=""       # solutions_wanted.STATE, read once
+pool_held_sig() {
+  [ -n "$COLD_STATE_FILE" ] || COLD_STATE_FILE=$(python3 -c 'import sys; sys.path.insert(0, "tools"); import solutions_wanted; print(solutions_wanted.STATE)' 2>/dev/null) || COLD_STATE_FILE=none
+  printf '%s:%s' "$(stat -c %Y:%s "$COLD_STATE_FILE" 2>/dev/null)" \
+    "$(git --no-optional-locks rev-parse HEAD:tools/solutions_wanted.py HEAD:tools/prereset_plan.py 2>/dev/null | tr '\n' :)"
+}
+pool_held_tick() {
+  [ "$DRY_RUN" = 1 ] && return 0
+  local now=${EPOCHREALTIME/[.,]/} sig id n gone_n rest=() ok=0
+  local -A gone=()
+  if [ -n "$POOL_HELD_PID" ]; then
+    kill -0 "$POOL_HELD_PID" 2>/dev/null && return 0
+    wait "$POOL_HELD_PID" 2>/dev/null && [ -e "$POOL_HELD_F.done" ] && ok=1
+    POOL_HELD_PID=""
+    POOL_HELD_SIG=$POOL_HELD_NEW_SIG
+    if [ "$ok" = 1 ]; then
+      # A conversation that began with a solve, or a finished fill, still finishes (pool_launch's guard).
+      while read -r id; do
+        [ -n "$id" ] || continue
+        [ -s "$RUNS/$id.fill" ] && continue
+        [ -s "$RUNS/$id.sid" ] && [ "$(worker_kind "$RUNS/$id.sid")" = solve ] && continue
+        gone[$id]=1
+      done <"$POOL_HELD_F.out"
+      if [ ${#gone[@]} -gt 0 ]; then
+        n=$(( ${#queue[@]} - at ))
+        for id in "${queue[@]:$at}"; do [ -n "${gone[$id]:-}" ] || rest+=("$id"); done
+        queue=("${queue[@]:0:$at}" ${rest[@]+"${rest[@]}"})
+        gone_n=$(( n - ${#rest[@]} ))
+        echo "--- the hold or its release list changed: $gone_n of $n queued ids dropped at once (held, or awaiting a reread), ${#rest[@]} left ---"
+      fi
+    else
+      echo "--- the held ids could not be listed; the launch skips them one at a time until the next change ---"
+    fi
+    rm -f "$POOL_HELD_F" "$POOL_HELD_F.in" "$POOL_HELD_F.out" "$POOL_HELD_F.done"
+    return 0
+  fi
+  [ "$at" -lt "${#queue[@]}" ] || return 0
+  [ $(( now - POOL_HELD_CHECK_US )) -ge $(( POOL_HELD_SECS * 1000000 )) ] || return 0
+  POOL_HELD_CHECK_US=$now
+  sig=$(pool_held_sig)
+  [ "$sig" != "$POOL_HELD_SIG" ] || return 0
+  COLD_HELD=()   # the launch's window answers were for the old list
+  POOL_HELD_F=$(mktemp "${TMPDIR:-/tmp}/ct-prereset-held.XXXXXX") || return 0
+  POOL_HELD_NEW_SIG=$sig
+  printf '%s\n' "${queue[@]:$at}" >"$POOL_HELD_F.in"
+  ( timeout -k 5 "$POOL_PLAN_SECS" python3 tools/prereset_plan.py --waiting "$requeued$resumed" \
+      <"$POOL_HELD_F.in" >"$POOL_HELD_F.out" 2>/dev/null && touch "$POOL_HELD_F.done" ) 9>&- &
+  POOL_HELD_PID=$!
 }
 # Why a re-plan's output cannot replace the queue, or nothing when it can:
 # the planner failed, or the ids out are not the ids in (each counted once).
@@ -1348,9 +1433,12 @@ pool_interval_start() {
   # not at every checkpoint, and bounded, the pool kept topped up meanwhile
   # (pool_replan).
   if [ "$POOL_REORDER" = 1 ] && [ "$at" -lt "${#queue[@]}" ] &&
-     [ $(( ${EPOCHREALTIME/[.,]/} - POOL_REPLANNED_US )) -ge $(( POOL_SYNC_SECS * 1000000 )) ] &&
+     { [ $(( ${EPOCHREALTIME/[.,]/} - POOL_REPLANNED_US )) -ge $(( POOL_SYNC_SECS * 1000000 )) ] ||
+       { [ "$POOL_REPLAN_DUE" = 1 ] &&
+         [ $(( ${EPOCHREALTIME/[.,]/} - POOL_REPLANNED_US )) -ge $(( POOL_REPLAN_MIN_SECS * 1000000 )) ]; }; } &&
      { [ "$DRY_RUN" = 0 ] || [ "$POOL_PLANNED" = 0 ]; }; then
     POOL_REPLANNED_US=${EPOCHREALTIME/[.,]/}
+    POOL_REPLAN_DUE=0
     pool_replan
     POOL_PLANNED=1
   fi
@@ -1624,7 +1712,8 @@ run_pool() {
     [ "$stop" = 0 ] && [ "$(shell_sum)" != "$SHELL_SUM" ] && reexec_self
     look_tick   # the second look's side lane: its batch committed, its jobs topped up
     reflag_tick   # the wit flags asked again
-    local launched=0
+    [ "$stop" = 0 ] && pool_held_tick   # the held ids, off the queue in one go when the hold changes
+    local launched=0 tried=0
     # The width bounds the runs RUNNING: a finished run waiting for pool_reap's serial commit
     # holds no claude session, so it does not hold a slot (12-03: 118 in flight, 23 running, 95
     # waiting on commits at ~15 a minute, the launcher idle). Up to twice the width may be held
@@ -1632,14 +1721,23 @@ run_pool() {
     while [ "$stop" = 0 ] && [ ${#POOL_RUNS[@]} -lt $((wide * 2)) ] && [ "$(pool_live)" -lt "$wide" ] &&
           [ "$at" -lt "${#queue[@]}" ] && ! pool_pressed; do
       # A pause made during the fill (each launch can wait minutes) stops it here.
-      [ "$launched" = 0 ] || ! past_deadline || break
-      pool_launch "${queue[$at]}"
-      at=$((at + 1))
-      # A run that has ended is committed between launches, not after the pool is full: at a
-      # width of 117 the fill took ~20 min with nothing committed, finished runs holding slots
-      # (12-03: 39 in flight, 14 running, no commit for 8 min).
-      launched=$((launched + 1))
-      [ "$launched" -lt 8 ] || [ -z "$(pool_finished)" ] || break
+      [ "$tried" = 0 ] || ! past_deadline || break
+      tried=$((tried + 1))
+      # A skip is no launch: it starts nothing, so it neither fills a slot nor counts toward the 8
+      # (12-10: with ~3,000 held ids in the queue, 294 skips and 8 starts in 7 minutes, each commit
+      # waiting behind 8 skips and each skip a python start). A run that finished meanwhile is
+      # committed at once, then the loop goes on past the skips.
+      if pool_launch "${queue[$at]}"; then
+        launched=$((launched + 1))
+        at=$((at + 1))
+        # A run that has ended is committed between launches, not after the pool is full: at a
+        # width of 117 the fill took ~20 min with nothing committed, finished runs holding slots
+        # (12-03: 39 in flight, 14 running, no commit for 8 min).
+        [ "$launched" -lt 8 ] || [ -z "$(pool_finished)" ] || break
+      else
+        at=$((at + 1))
+        [ -z "$(pool_finished)" ] || break
+      fi
     done
     if [ ${#POOL_RUNS[@]} -gt 0 ]; then
       pool_reap
@@ -1715,6 +1813,7 @@ reexec_self() {
   echo "=== shell code moved: re-execing onto $(git rev-parse --short HEAD), adopting ${#POOL_RUNS[@]} runs in flight ==="
   export CT_PRERESET_STATE="$state"
   [ -z "$WATCH_PID" ] || kill "$WATCH_PID" 2>/dev/null  # the new shell starts its own
+  [ -z "$POOL_HELD_PID" ] || { pool_kill_tree "$POOL_HELD_PID"; rm -f "$POOL_HELD_F" "$POOL_HELD_F.in" "$POOL_HELD_F.out" "$POOL_HELD_F.done"; POOL_HELD_PID=""; POOL_HELD_SIG=""; }  # the new shell drops the held ids afresh
   shopt -s execfail
   exec "$BASH" -c '. "$0"' "$PRERESET_SELF"
   shopt -u execfail
@@ -1744,6 +1843,10 @@ reload_burn() {
   sync_wave
   POOL_SYNCED_US=${EPOCHREALTIME/[.,]/}
   ledger_tick
+  # The hold's rules and the queue's order may have moved with the tree: the held ids are dropped again
+  # and the queue re-planned (pool_held_tick, pool_interval_start).
+  POOL_HELD_SIG=""
+  POOL_REPLAN_DUE=1
   reload_watch
 }
 reload_watch() {  # one watcher at a time, firing once; reload_burn starts the next
@@ -1764,6 +1867,7 @@ reexec_load() {
   local p
   eval "$(cat "$1")" || return 1
   rm -f "$1"
+  POOL_REPLAN_DUE=1   # onto new code: the held ids are dropped (POOL_HELD_SIG starts empty) and the queue re-planned
   for p in "${!POOL_RUNS[@]}"; do POOL_ADOPTED[$p]=1; done
   POOL_RESUMING=1
 }
