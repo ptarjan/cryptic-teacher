@@ -27045,7 +27045,7 @@ _SOLUTION_PINS = {# wordnet() inflects consonant + y by -ies, no possessive lemm
                 # due once as SECOND_VOTE (second_vote_stale reads a kept short reading again); every other reading stands.
                 "d923c6c5a48968cd": "432a5818529a9b11",
                 # squares() cuts a tall ink box down to its width however tall: only a grid every box was refused for is read, no kept reading moves (due once as the TALL_INK reason).
-                "61c1636713d983ab": "432a5818529a9b11",
+                "fabc2d3eb53e98d7": "432a5818529a9b11",
                 # NATION joins FILERS (paper_of reaches it): a new Paper, no paper's reading moves.
                 "3bf9664e2bb31cf2": "432a5818529a9b11",
                 # NATION_ANCHORS moved to nation_anchors.py and run to 1969-12: a Nation title's expected number, no paper's reading.
@@ -27655,7 +27655,7 @@ _SOLVED_PINS = {# wordnet() inflects consonant + y by -ies (softy_stale reads a 
                 # corroborated_reads, enum_split_word: only a short grid reads otherwise (second_vote_stale, SECOND_VOTE).
                 "5418ef30b2e78943": "7b8626d90cfd4f57",
                 # squares(): a tall ink box is cut to its width: a refused grid only, no kept reading moves.
-                "c9d647748a757af1": "7b8626d90cfd4f57",
+                "d2ac7adc8f66d2d3": "7b8626d90cfd4f57",
                 # NATION joins FILERS (paper_of reaches it): a new Paper, no paper's reading moves.
                 "6320a99751c063f0": "a3a5f0012035b095",
                 # NATION_ANCHORS moved to nation_anchors.py and run to 1969-12: a Nation title's expected number, no paper's reading.
