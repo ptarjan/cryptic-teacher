@@ -26,7 +26,7 @@ Release rule (released):
   * a, u: released after A_DAYS (45) in a or u: the fetch has had that long (a fetch that finds no issue or no
     crossword turns the host into n at once).
   Days are counted from the day the puzzle was first seen in its current status (a status change, a
-  fetch landing or a reread, starts the count again), kept in STATE. refresh() re-evaluates; the burn's
+  fetch landing or a reread, starts the count again), kept in state_path(). refresh() re-evaluates; the burn's
   run start and the nightly call it, and released() only reads what it left, so a launch guard is cheap.
 
     python3 tools/solutions_wanted.py --tsv PATH   # classify the held puzzles, refresh the release state, write PATH
@@ -40,7 +40,10 @@ import sys
 import time
 from pathlib import Path
 
-STATE = Path.home() / ".cache" / "cold_release.json"
+def state_path():
+    """The release state's file, beside archive_coverage's derived state."""
+    import archive_coverage
+    return archive_coverage.STATE / "cold_release.json"
 HOLD_SINCE = datetime.date(2026, 12, 10)
 C_DAYS, B_DAYS, A_DAYS = 7, 21, 45
 C_NOT_BEFORE = HOLD_SINCE + datetime.timedelta(days=7)
@@ -57,7 +60,6 @@ GALE = {"times": "TTDA", "telegraph": "TGRH", "ftcryptic": "FTHA", "independent"
         "sundaytel": "TGRH", "sundaytimes": "STHA", "beelzebub": "INDA", "indysunday": "INDA"}
 #: The ledger family of a series' editions (family()).
 FAMILY = {"beelzebub": "indysunday"}
-TROVE = Path("/Volumes/Media/cryptic-setter-data/trove")
 
 
 def family(item):
@@ -108,7 +110,8 @@ def trove_facts():
     12-10 on 1985's index), so that article, not a separate "Solution" one, is the solution's page."""
     import scan_queue
     sols = {}
-    for path in sorted((TROVE / "index").glob("*.jsonl")):
+    import downloads
+    for path in sorted((downloads.TROVE / "index").glob("*.jsonl")):
         for line in open(path, encoding="utf-8"):
             h = json.loads(line)
             if re.search(r"crossword|cryptic|quick|olution", h.get("title") or "", re.I) \
@@ -188,17 +191,14 @@ def released(rows, today=None, state=None):
     """The ids of `rows` the hold lets go to a cold solve: recent puzzles (the prize key is not out yet), and
     those refresh() found releasable. Reads the state file only."""
     today = today or datetime.date.today()
-    try:
-        from fetch_puzzle import still_worth_refreshing
-    except ImportError:
-        still_worth_refreshing = lambda r: False  # noqa: E731
+    from fetch_puzzle import still_worth_refreshing
     got = (_load(state) or {}).get("released", {})
     return {r["id"] for r in rows if r["id"] in got or still_worth_refreshing(r)}
 
 
 def _load(path=None):
     try:
-        return json.loads(Path(path or STATE).read_text())
+        return json.loads(Path(path or state_path()).read_text())
     except (OSError, ValueError):
         return {}
 
@@ -228,7 +228,7 @@ def refresh(rows, pending=(), today=None, state=None, classified=None, fx=None, 
         since[c["id"]] = was if was and was[0] == c["status"] else [c["status"], today.isoformat()]
         if releasable(c["status"], datetime.date.fromisoformat(since[c["id"]][1]), today, c["id"] in pending):
             rel[c["id"]] = c["status"]
-    path = Path(state or STATE)
+    path = Path(state or state_path())
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".tmp")
     tmp.write_text(json.dumps({"at": time.time(), "released": rel, "since": since}))
