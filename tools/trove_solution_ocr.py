@@ -3460,13 +3460,18 @@ def solution_zones(d, cache=CACHE):
 
 
 def zone_gray(path, n):
-    """The zone image enlarged to ZONE_CELL px a cell of an n x n grid (never made smaller), as the gray array the
-    readers take."""
+    """The zone image enlarged to ZONE_CELL px a cell of an n x n grid (never made smaller), cut to the grid's frame (its
+    largest patch of ink, when that spans half the image each way: a cut with a margin, or a column rule beside the grid,
+    has no frame of its own for lattice(tight=True) to find), as the gray array the readers take."""
     im = Image.open(path).convert("L")
     f = max(1.0, ZONE_CELL * n / im.width)
     if f > 1:
         im = im.resize((round(im.width * f), round(im.height * f)), Image.LANCZOS)
-    return np.asarray(im)
+    gray = np.asarray(im)
+    box = trove_grid.largest_component(gray < trove_grid.otsu(gray))
+    if box and 2 * (box[2] - box[0]) >= gray.shape[1] and 2 * (box[3] - box[1]) >= gray.shape[0]:
+        gray = gray[box[1]:box[3] + 1, box[0]:box[2] + 1]
+    return gray
 
 
 _ZONE_RIVALS = {}
