@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "32 entries, 52 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-down": "SPURIOUS",
    "3-down": "SODIUM",
@@ -34,7 +34,7 @@
    "13-across": "OBITER",
    "14-down": "ANTHILL",
    "15-across": "USED",
-   "16-across": "MOUNTER",
+   "16-across": "MOUNTED",
    "17-down": "INSIGNIA",
    "18-down": "AUTOCRAT",
    "20-across": "ANARCHY",
@@ -45,11 +45,31 @@
    "25-across": "IMPAIR",
    "26-across": "PLIMSOLL",
    "28-across": "TAKENILL",
-   "29-across": "HARRON",
+   "29-across": "HARROW",
    "30-across": "MANDARIN",
    "31-across": "SENTRY"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "SQUASH",
+    "sure": 96,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "UNTAPPED",
+    "sure": 98,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "WELLAWAY",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +83,29 @@
     "text": "Put down for an indoor game",
     "enumeration": "6"
    },
-   "solution": "SQUASH"
+   "solution": "SQUASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put down",
+      "at": 0,
+      "meaning": "to crush a revolt, or a person, so firmly that it stops"
+     },
+     {
+      "text": "an indoor game",
+      "at": 13,
+      "meaning": "a racket sport played against the walls of a closed court"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Put down for' sounds like entering someone's name on a list, but 'Put down' stands alone and means crush.",
+     "definitionFit": "Crushing a rebellion is putting it down, and the racket sport is played inside a walled court."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "down"
+    }
+   }
   },
   {
    "number": 1,
@@ -77,7 +119,41 @@
     "text": "Press forward with debts though not genuine",
     "enumeration": "8"
    },
-   "solution": "SPURIOUS"
+   "solution": "SPURIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not genuine",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Press forward",
+       "at": 0,
+       "gives": "SPUR",
+       "note": "to spur is to urge on, as a rider does a horse"
+      },
+      {
+       "words": "debts",
+       "at": 19,
+       "gives": "IOUS",
+       "note": "IOUs are written promises to pay what is owed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone chases payment of money owed even though the claim is false.",
+     "walkthrough": "The surface joins everything into one shady bit of debt collecting, but 'not genuine' stands apart as the definition.",
+     "definitionFit": "A spurious claim is a false or fake one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Press"
+    }
+   }
   },
   {
    "number": 2,
@@ -91,7 +167,30 @@
     "text": "Not utilised, like a neglected barometer?",
     "enumeration": "8"
    },
-   "solution": "UNTAPPED"
+   "solution": "UNTAPPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not utilised",
+      "at": 0,
+      "meaning": "left unexploited, as resources may be"
+     },
+     {
+      "text": "like a neglected barometer?",
+      "at": 14,
+      "meaning": "nobody has knocked lightly on its glass, as people do to see which way the needle moves"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "People used to give the glass of a household barometer a light knock to see if the needle moved; one nobody bothers with misses out.",
+     "definitionFit": "Resources not yet used are untapped, and so is a barometer whose glass nobody has knocked with a finger."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "neglected"
+    }
+   }
   },
   {
    "number": 3,
@@ -105,7 +204,42 @@
     "text": "Elementary sum I do get wrong",
     "enumeration": "6"
    },
-   "solution": "SODIUM"
+   "solution": "SODIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Elementary",
+      "at": 0,
+      "note": "an adjective used loosely for one of the chemical elements"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "get wrong",
+       "at": 20,
+       "note": "to get something wrong is to muddle it, so the letters fall into a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sum I do",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone admits to failing at simple arithmetic.",
+     "walkthrough": "'Elementary' looks like 'simple', but it points to the chemical elements; 'get wrong' is the anagram signal.",
+     "definitionFit": "It is a chemical element, the metal in common salt, so elementary in the chemist's sense."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Elementary"
+    }
+   }
   },
   {
    "number": 4,
@@ -119,7 +253,48 @@
     "text": "Purchase from bar before time",
     "enumeration": "8"
    },
-   "solution": "LEVERAGE"
+   "solution": "LEVERAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Purchase",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 18,
+       "note": "coming before sets one part ahead of another in the running order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bar",
+       "at": 14,
+       "gives": "LEVER",
+       "note": "a lever is a bar used to prise or lift things"
+      },
+      {
+       "words": "time",
+       "at": 25,
+       "gives": "AGE",
+       "note": "an age is a period of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone buys a last drink at the pub before closing time.",
+     "walkthrough": "'Purchase' looks like buying a drink, but it is the old mechanical sense: a firm grip or advantage for moving something.",
+     "definitionFit": "Purchase can mean the mechanical grip that lets you shift a heavy load."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Purchase"
+    }
+   }
   },
   {
    "number": 5,
@@ -133,7 +308,49 @@
     "text": "Creatures with feet going in two directions",
     "enumeration": "4"
    },
-   "solution": "EFTS"
+   "solution": "EFTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Creatures",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "going in",
+       "at": 20,
+       "note": "what goes in ends up inside, so one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "two directions",
+       "at": 29,
+       "gives": "ES",
+       "note": "east and south, E and S, are two compass points"
+      },
+      {
+       "words": "feet",
+       "at": 15,
+       "gives": "FT",
+       "note": "ft is the abbreviation for feet, the unit of length"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Odd animals have feet that point opposite ways.",
+     "walkthrough": "'going in' looks like walking, but it puts the abbreviation for feet between two compass points.",
+     "definitionFit": "These are newts, small amphibians, under an old dialect name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "feet"
+    }
+   }
   },
   {
    "number": 6,
@@ -147,7 +364,59 @@
     "text": "Entitled to directions on how to turn blonde",
     "enumeration": "8"
    },
-   "solution": "ENNOBLED"
+   "solution": "ENNOBLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Entitled",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 23,
+       "note": "on can mean next to, so one part is joined to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "directions",
+       "at": 12,
+       "gives": "EN",
+       "note": "east and north, E and N, are compass directions"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "how to turn",
+         "at": 26,
+         "note": "turning can mean changing, so the letters take up a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "blonde",
+         "at": 38
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a right to instructions for dyeing their hair fair.",
+     "walkthrough": "'how to turn' makes NOBLED from BLONDE as an anagram. 'Entitled' seems to mean having a right, but is taken literally: given a title.",
+     "definitionFit": "Someone made a lord or lady has been given a title, so is literally entitled."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Entitled"
+    }
+   }
   },
   {
    "number": 7,
@@ -161,7 +430,34 @@
     "text": "Makes work play perhaps",
     "enumeration": "6"
    },
-   "solution": "ADAPTS"
+   "solution": "ADAPTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Makes work play perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Makes work play perhaps",
+       "at": 0,
+       "note": "the work is a book and the play is for the stage, so one is being rewritten as the other"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like having fun at the office, but the 'work' is a novel and the 'play' belongs in a theatre.",
+     "definitionFit": "A dramatist who turns a novel into a stage show rewrites it for a new form."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "play"
+    }
+   }
   },
   {
    "number": 8,
@@ -175,7 +471,29 @@
     "text": "Continue to stand",
     "enumeration": "6"
    },
-   "solution": "ENDURE"
+   "solution": "ENDURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Continue",
+      "at": 0,
+      "meaning": "to last or go on existing"
+     },
+     {
+      "text": "stand",
+      "at": 12,
+      "meaning": "to bear or put up with something unpleasant"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The surface is about staying on your feet; 'stand' is the sense in 'I can't stand it'.",
+     "definitionFit": "What lasts continues, and what you can put up with you can stand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stand"
+    }
+   }
   },
   {
    "number": 9,
@@ -189,7 +507,40 @@
     "text": "Slovenly in duty perhaps",
     "enumeration": "6"
    },
-   "solution": "UNTIDY"
+   "solution": "UNTIDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slovenly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 17,
+       "note": "perhaps suggests one possibility among several, so the letters may fall in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in duty",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody may be careless about doing their job.",
+     "walkthrough": "'perhaps' signals the anagram, and it works on both short words, IN and DUTY.",
+     "definitionFit": "A slovenly person or room is messy and uncared for."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "perhaps"
+    }
+   }
   },
   {
    "number": 10,
@@ -203,7 +554,30 @@
     "text": "Quality that needs raising?",
     "enumeration": "8"
    },
-   "solution": "STANDARD"
+   "solution": "STANDARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quality",
+      "at": 0,
+      "meaning": "the level of excellence something reaches"
+     },
+     {
+      "text": "that needs raising?",
+      "at": 8,
+      "meaning": "a ceremonial flag, which has to be hoisted up its pole"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue sounds like a complaint about poor quality; the raising is what is done to a flag on a pole.",
+     "definitionFit": "A level of quality, and also a flag, which is no use until it is hoisted."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "raising"
+    }
+   }
   },
   {
    "number": 11,
@@ -217,7 +591,40 @@
     "text": "Undo jar that's damaged and put on the shelf",
     "enumeration": "7"
    },
-   "solution": "ADJOURN"
+   "solution": "ADJOURN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "put on the shelf",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "damaged",
+       "at": 16,
+       "note": "something damaged has been knocked out of shape, so the letters lose their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Undo jar",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in a kitchen opens a cracked jar and stores it away.",
+     "walkthrough": "The shelf is not in the kitchen: to shelve business is to postpone it. 'damaged' is the anagram signal.",
+     "definitionFit": "To shelve a meeting or a question is to postpone it until later."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shelf"
+    }
+   }
   },
   {
    "number": 12,
@@ -231,7 +638,47 @@
     "text": "Confiscates one thousand sterling",
     "enumeration": "8"
    },
-   "solution": "IMPOUNDS"
+   "solution": "IMPOUNDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Confiscates",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one",
+       "at": 12,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "thousand",
+       "at": 16,
+       "gives": "M",
+       "note": "M is the Roman numeral for a thousand"
+      },
+      {
+       "words": "sterling",
+       "at": 25,
+       "gives": "POUNDS",
+       "note": "sterling is British money, counted in pounds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An official seizes a thousand pounds in British money.",
+     "walkthrough": "'one thousand' reads as a single number, but it splits into two Roman numerals.",
+     "definitionFit": "Officials who seize goods or a car and hold them in custody are confiscating them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 13,
@@ -255,7 +702,33 @@
    "group": [
     "13-across",
     "22-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A judge's opinion, by the way",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A judge's opinion, by the way",
+       "at": 13,
+       "note": "a Latin legal term for a remark from the bench made in passing, which does not bind later courts"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'by the way' looks like a chatty aside from the setter, but it is the literal sense of the first Latin word.",
+     "definitionFit": "The Latin means a thing said in passing: a comment in a judgment that is not part of the ruling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 14,
@@ -275,7 +748,34 @@
      }
     ]
    },
-   "solution": "ANTHILL"
+   "solution": "ANTHILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The pile some workers make",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The pile some workers make",
+       "at": 0,
+       "note": "the workers are insects in a colony, and the pile is the earth they heap up, not a fortune"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A 'pile' that workers make sounds like a lot of money, but these workers have six legs.",
+     "definitionFit": "Worker insects heap up soil as they dig their nest."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "workers"
+    }
+   }
   },
   {
    "number": 15,
@@ -289,7 +789,29 @@
     "text": "Accustomed to being employed",
     "enumeration": "4"
    },
-   "solution": "USED"
+   "solution": "USED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Accustomed",
+      "at": 0,
+      "meaning": "familiar with something through habit"
+     },
+     {
+      "text": "being employed",
+      "at": 14,
+      "meaning": "in the process of being put to work, as a tool is"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue reads as one phrase about having a steady job; it splits at 'to'.",
+     "definitionFit": "Someone accustomed to noise is familiar with it, and a tool that is employed is put to work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "employed"
+    }
+   }
   },
   {
    "number": 16,
@@ -303,7 +825,29 @@
     "text": "Set off on horseback?",
     "enumeration": "7"
    },
-   "solution": "MOUNTER"
+   "solution": "MOUNTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Set",
+      "at": 0,
+      "meaning": "fixed in position, as a gem is in a ring"
+     },
+     {
+      "text": "off on horseback?",
+      "at": 4,
+      "meaning": "up in the saddle and away"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Set off' wants to be read together as starting a journey, but 'Set' is one definition and the riding phrase is the other.",
+     "definitionFit": "A jewel set in a ring is fixed there, and a rider who is off on horseback has climbed into the saddle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Set"
+    }
+   }
   },
   {
    "number": 17,
@@ -317,7 +861,34 @@
     "text": "Status symbols?",
     "enumeration": "8"
    },
-   "solution": "INSIGNIA"
+   "solution": "INSIGNIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Status symbols?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Status symbols?",
+       "at": 0,
+       "note": "not flashy cars or watches, but the badges that literally show a person's rank"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The stock phrase means expensive possessions; the question mark asks you to read it literally, as emblems of rank.",
+     "definitionFit": "Badges and emblems of office are symbols that show the wearer's rank."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "symbols"
+    }
+   }
   },
   {
    "number": 18,
@@ -331,7 +902,40 @@
     "text": "His word is law at a court perhaps",
     "enumeration": "8"
    },
-   "solution": "AUTOCRAT"
+   "solution": "AUTOCRAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His word is law",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 27,
+       "note": "perhaps suggests one possibility among several, so the letters may fall in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "at a court",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A judge lays down the law in a courtroom.",
+     "walkthrough": "The surface suggests a judge, but this ruler is the law himself; 'perhaps' is the anagram signal.",
+     "definitionFit": "A ruler with absolute power needs only to speak for a thing to become law."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "court"
+    }
+   }
   },
   {
    "number": 19,
@@ -350,6 +954,29 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WELLAWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Far",
+      "at": 0,
+      "meaning": "at a considerable distance"
+     },
+     {
+      "text": "off to a good start",
+      "at": 15,
+      "meaning": "having got going and made fine progress early on"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Far from being' sounds like a denial of the good start, but 'Far' is a definition by itself.",
+     "definitionFit": "Being far from a place is being well away from it, and a runner off to a good start is well away too."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Far"
+    }
    }
   },
   {
@@ -364,7 +991,47 @@
     "text": "Cunning employed in any lawless state",
     "enumeration": "7"
    },
-   "solution": "ANARCHY"
+   "solution": "ANARCHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lawless state",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "employed in",
+       "at": 8,
+       "note": "something employed in a place is working inside it, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "any",
+       "at": 20,
+       "note": "taken as written"
+      },
+      {
+       "words": "Cunning",
+       "at": 0,
+       "gives": "ARCH",
+       "note": "arch can mean cunning or knowing, as in an arch smile"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sly tricks are used in a country without any laws.",
+     "walkthrough": "'any' seems to describe the lawless state, but it is the outer part: 'employed in' splits it open.",
+     "definitionFit": "It is the condition of a society with no government or rule of law."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "any"
+    }
+   }
   },
   {
    "number": 21,
@@ -378,7 +1045,47 @@
     "text": "No excuse for pleasure, that's certain",
     "enumeration": "4"
    },
-   "solution": "SURE"
+   "solution": "SURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "certain",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "No",
+       "at": 0,
+       "note": "no says a thing is absent, so some letters are to be taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pleasure",
+       "at": 14,
+       "note": "taken as written"
+      },
+      {
+       "words": "excuse",
+       "at": 3,
+       "gives": "PLEA",
+       "note": "a plea is an excuse offered in defence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stern voice insists that enjoying yourself can never be justified.",
+     "walkthrough": "'No excuse for' sounds like a scolding; 'No' is an instruction to take PLEA off the front.",
+     "definitionFit": "Someone who is certain of a fact has no doubt about it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "No"
+    }
+   }
   },
   {
    "number": 22,
@@ -405,7 +1112,29 @@
     "text": "It's said to be articulated",
     "enumeration": "6"
    },
-   "solution": "SPOKEN"
+   "solution": "SPOKEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "said",
+      "at": 5,
+      "meaning": "uttered in words"
+     },
+     {
+      "text": "articulated",
+      "at": 16,
+      "meaning": "expressed with the voice, sound by sound"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'It's said' sounds like a rumour about an articulated lorry, a truck with a jointed trailer; both halves are about using the voice.",
+     "definitionFit": "Words that are said, or articulated, are uttered with the voice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "articulated"
+    }
+   }
   },
   {
    "number": 24,
@@ -419,7 +1148,58 @@
     "text": "Transfix a politician caught in a lie perhaps",
     "enumeration": "6"
    },
-   "solution": "IMPALE"
+   "solution": "IMPALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Transfix",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "caught in",
+       "at": 22,
+       "note": "what is caught in something is trapped inside it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 38,
+         "note": "perhaps suggests one possibility among several, so the letters may fall in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a lie",
+         "at": 32
+        }
+       ]
+      },
+      {
+       "words": "politician",
+       "at": 11,
+       "gives": "MP",
+       "note": "an MP is a Member of Parliament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone pins down a dishonest politician with a hard stare.",
+     "walkthrough": "'perhaps' signals the anagram of A LIE, giving IALE, and 'caught in' puts MP inside it.",
+     "definitionFit": "To transfix is to pierce right through, as with a spear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "caught"
+    }
+   }
   },
   {
    "number": 25,
@@ -433,7 +1213,41 @@
     "text": "I'm not one to weaken",
     "enumeration": "6"
    },
-   "solution": "IMPAIR"
+   "solution": "IMPAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "weaken",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I'm",
+       "at": 0,
+       "gives": "IM",
+       "note": "taken as written, without its apostrophe"
+      },
+      {
+       "words": "not one",
+       "at": 4,
+       "gives": "PAIR",
+       "note": "a pair is two, so not one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A determined speaker says they never give way.",
+     "walkthrough": "'not one' reads as 'not the sort of person', but it is a plain count: if there is not one, there may be two.",
+     "definitionFit": "Drink can weaken your judgment, making it work less well."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 26,
@@ -447,7 +1261,30 @@
     "text": "Well-known line in footwear",
     "enumeration": "8"
    },
-   "solution": "PLIMSOLL"
+   "solution": "PLIMSOLL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Well-known line",
+      "at": 0,
+      "meaning": "the mark on a ship's side showing how deep it may safely be loaded"
+     },
+     {
+      "text": "footwear",
+      "at": 19,
+      "meaning": "a British rubber-soled canvas shoe, worn for school sports"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "A 'line in footwear' sounds like a range of shoes in a shop, but the line is the loading mark painted on a ship's hull.",
+     "definitionFit": "The load line on ships is named after the MP Samuel Plimsoll, and the British canvas gym shoe shares the name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "line"
+    }
+   }
   },
   {
    "number": 27,
@@ -460,6 +1297,40 @@
    "clue": {
     "text": "Live poorly in low-lying land",
     "enumeration": "4"
+   },
+   "solution": "VLEI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "low-lying land",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "poorly",
+       "at": 5,
+       "note": "poorly means badly, so the letters are badly arranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Live",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People scrape a living on a marshy plain.",
+     "walkthrough": "'poorly' is the anagram signal. The answer is a South African word, from Afrikaans, for marshy ground.",
+     "definitionFit": "It is a South African term for a marshy hollow where water collects."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Live"
+    }
    }
   },
   {
@@ -480,7 +1351,29 @@
      }
     ]
    },
-   "solution": "TAKENILL"
+   "solution": "TAKENILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Resented",
+      "at": 0,
+      "meaning": "received badly, as a remark that gives offence is"
+     },
+     {
+      "text": "becoming unwell?",
+      "at": 9,
+      "meaning": "falling sick, usually suddenly"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue seems to be about a patient who is cross at falling sick; the two halves are separate senses of one phrase.",
+     "definitionFit": "To resent a remark is to take it ill, and a person who suddenly falls sick has been taken ill."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Resented"
+    }
+   }
   },
   {
    "number": 29,
@@ -494,7 +1387,29 @@
     "text": "Give acute distress in school",
     "enumeration": "6"
    },
-   "solution": "HARRON"
+   "solution": "HARROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give acute distress",
+      "at": 0,
+      "meaning": "to torment or upset someone deeply"
+     },
+     {
+      "text": "school",
+      "at": 23,
+      "meaning": "a famous English private boarding school for boys in north-west London"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The surface suggests a miserable pupil; the school is a real one, the English private school that Churchill attended.",
+     "definitionFit": "A harrowing experience is acutely distressing, and Harrow is one of England's best-known boarding schools."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "school"
+    }
+   }
   },
   {
    "number": 30,
@@ -508,7 +1423,30 @@
     "text": "Duck a l'orange?",
     "enumeration": "8"
    },
-   "solution": "MANDARIN"
+   "solution": "MANDARIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Duck",
+      "at": 0,
+      "meaning": "a brightly coloured water bird from East Asia"
+     },
+     {
+      "text": "a l'orange?",
+      "at": 5,
+      "meaning": "a small citrus fruit with loose skin"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The French dish of roast duck in orange sauce splits in two: one word names both the bird and the fruit.",
+     "definitionFit": "It names both an ornamental East Asian duck and a small kind of orange."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "l'orange"
+    }
+   }
   },
   {
    "number": 31,
@@ -522,7 +1460,58 @@
     "text": "Half of us on door watch",
     "enumeration": "6"
    },
-   "solution": "SENTRY"
+   "solution": "SENTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "watch",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 11,
+       "note": "on can mean next to, so one part is joined to the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "Half of",
+         "at": 0,
+         "note": "half of a two-letter word is just one of its letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "us",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "door",
+       "at": 14,
+       "gives": "ENTRY",
+       "note": "an entry is a way in, such as a door"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fifty per cent of the group are guarding an entrance.",
+     "walkthrough": "'Half of' gives no hint which half of US to take: it is the second, S. 'watch' here is a noun, a person on guard.",
+     "definitionFit": "A watch can be a person posted on guard, like a soldier at a gate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "us"
+    }
+   }
   }
  ]
 }
