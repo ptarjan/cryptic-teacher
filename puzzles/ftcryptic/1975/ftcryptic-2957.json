@@ -15,8 +15,71 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "29 entries, 52 crossings, 0 conflicts",
+  "looked": {
+   "3-down": {
+    "answer": "UNSPOTTED",
+    "sure": 96,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "MILER",
+    "sure": 88,
+    "flag": false
+   },
+   "8-across": {
+    "answer": "EYELESS",
+    "sure": 98,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "YOURHONOUR",
+    "sure": 98,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "LIFE",
+    "sure": 98,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "TWOFISTED",
+    "sure": 96,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "TIER",
+    "sure": 96,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "SLING",
+    "sure": 96,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "UNION",
+    "sure": 97,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "HAIRPIN",
+    "sure": 98,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "DELUGE",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -35,6 +98,53 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SLAPUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lavish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return",
+         "at": 15,
+         "note": "to return is to come back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "friends",
+         "at": 7,
+         "gives": "PALS",
+         "note": "friends are pals"
+        }
+       ]
+      },
+      {
+       "words": "in the air",
+       "at": 22,
+       "gives": "UP",
+       "note": "something in the air is up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Generous friends are flying home.",
+     "walkthrough": "'return' acts only on the friends, turning PALS into SLAP. The definition is British slang for a lavish meal.",
+     "definitionFit": "A slap-up dinner is a British phrase for a meal with no expense spared."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
    }
   },
   {
@@ -54,6 +164,40 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SAYSO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Authority",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to talk",
+       "at": 10,
+       "gives": "SAY",
+       "note": "to talk is to say something"
+      },
+      {
+       "words": "like this",
+       "at": 18,
+       "gives": "SO",
+       "note": "like this means in this way, or so"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has permission to speak in this manner.",
+     "walkthrough": "'to talk like this' seems to say what the authority allows, but it splits into two separate pieces.",
+     "definitionFit": "Doing a thing on the boss's word means having their permission."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -67,6 +211,51 @@
    "clue": {
     "text": "Adverse sensitivity to everything grey maybe",
     "enumeration": "7"
+   },
+   "solution": "ALLERGY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Adverse sensitivity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to everything",
+       "at": 20,
+       "gives": "ALL",
+       "note": "everything is all"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "maybe",
+         "at": 39,
+         "note": "maybe suggests another possibility, so the letters may fall in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "grey",
+         "at": 34
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a strong dislike of anything that might be grey.",
+     "walkthrough": "'maybe' rearranges GREY into ERGY.",
+     "definitionFit": "Hay fever is one example of the body reacting badly to something harmless."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "maybe"
+    }
    }
   },
   {
@@ -80,6 +269,30 @@
    "clue": {
     "text": "Clean out of sight",
     "enumeration": "9"
+   },
+   "solution": "UNSPOTTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clean",
+      "at": 0,
+      "meaning": "free from stains or marks"
+     },
+     {
+      "text": "out of sight",
+      "at": 6,
+      "meaning": "not noticed by anyone"
+     }
+    ],
+    "explanation": {
+     "surface": "Something has vanished completely from view.",
+     "walkthrough": "'Clean' reads as 'completely', but it means having no stains. Split the clue after it.",
+     "definitionFit": "With no stains a shirt is unspotted; with nobody noticing, a spy is unspotted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Clean"
+    }
    }
   },
   {
@@ -93,6 +306,46 @@
    "clue": {
     "text": "Better person beheaded by walker",
     "enumeration": "6"
+   },
+   "solution": "AMBLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "walker",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "beheaded",
+       "at": 14,
+       "note": "to behead is to cut off the top, so a word loses its first letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Better person",
+       "at": 0,
+       "gives": "GAMBLER",
+       "note": "a better is someone who bets, a gambler"
+      },
+      {
+       "gives": "G"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A superior human being has their head cut off by someone out for a stroll.",
+     "walkthrough": "A 'Better person' is not superior here but one who lays bets. 'beheaded' removes the G from GAMBLER.",
+     "definitionFit": "To amble is to stroll at an easy pace, so an ambler is someone going on foot."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Better"
+    }
    }
   },
   {
@@ -106,6 +359,35 @@
    "clue": {
     "text": "Runner between two stones",
     "enumeration": "5"
+   },
+   "solution": "MILER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Runner between two stones",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Runner between two stones",
+       "at": 0,
+       "note": "the stones are roadside distance markers, and the athlete's race is as long as the gap from one to the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stream flows between a pair of rocks.",
+     "walkthrough": "'Runner' suggests a river, as so often in crosswords, but this is an athlete. The stones are milestones.",
+     "definitionFit": "Milestones stand a fixed distance apart, and an athlete racing that distance covers just the gap."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stones"
+    }
    }
   },
   {
@@ -119,6 +401,40 @@
    "clue": {
     "text": "Tall MP I strangely illuminated like an urban street",
     "enumeration": "7"
+   },
+   "solution": "LAMPLIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "illuminated like an urban street",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "strangely",
+       "at": 10,
+       "note": "strangely means in an odd manner, so the letters take up an unusual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tall MP I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lofty politician glows oddly like a city road at night.",
+     "walkthrough": "'strangely' seems to go with 'illuminated', but it acts on the words before it.",
+     "definitionFit": "Streets in towns are lit by lamps after dark."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "MP"
+    }
    }
   },
   {
@@ -132,6 +448,48 @@
    "clue": {
     "text": "Strengthen check on police",
     "enumeration": "9"
+   },
+   "solution": "REINFORCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strengthen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 17,
+       "note": "in a down clue, one thing on another sits above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "check",
+       "at": 11,
+       "gives": "REIN",
+       "note": "to check is to restrain, or rein"
+      },
+      {
+       "words": "police",
+       "at": 20,
+       "gives": "FORCE",
+       "note": "the police are known as the force"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone calls for tighter supervision of the constabulary.",
+     "walkthrough": "'check' suggests an inspection, but it is a restraint, as on a horse. 'on' puts it above the police in this down entry.",
+     "definitionFit": "Adding extra troops or extra support makes a thing stronger."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "check"
+    }
    }
   },
   {
@@ -145,6 +503,29 @@
    "clue": {
     "text": "Blind as Samson in Gaza",
     "enumeration": "7"
+   },
+   "solution": "EYELESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blind",
+      "at": 0,
+      "meaning": "unable to see"
+     },
+     {
+      "text": "as Samson in Gaza",
+      "at": 6,
+      "meaning": "the Philistines put out Samson's sight and imprisoned him at Gaza"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone sees no better than the captive biblical strongman.",
+     "walkthrough": "Milton's Samson Agonistes describes its hero in Gaza with this word, and Aldous Huxley took the phrase as a novel's title.",
+     "definitionFit": "Having no eyes means being unable to see, the state in which Milton placed his captive hero."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -164,6 +545,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "OLDMAID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "card game",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Getting on",
+       "at": 0,
+       "gives": "OLD",
+       "note": "someone getting on is becoming old"
+      },
+      {
+       "words": "domestic",
+       "at": 11,
+       "gives": "MAID",
+       "note": "a domestic is a household servant, such as a maid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is making progress at a game of cards played at home.",
+     "walkthrough": "'domestic' looks like an adjective for the game, but it is a noun, a household servant.",
+     "definitionFit": "In this children's pastime players shed pairs and try not to be left with the odd queen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "domestic"
+    }
    }
   },
   {
@@ -183,6 +599,48 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "POWDERKEG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Explosive situation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 38,
+       "note": "in a down clue, one thing over another comes above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "female make-up",
+       "at": 23,
+       "gives": "POWDER",
+       "note": "powder is a cosmetic for the face"
+      },
+      {
+       "words": "draught beer",
+       "at": 43,
+       "gives": "KEG",
+       "note": "keg is beer served from a pressurised metal barrel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman's face paint spilt across a pint causes a furious row.",
+     "walkthrough": "'over' puts the cosmetic above the beer in this down entry. Keg is British pub shorthand for beer from a pressurised barrel.",
+     "definitionFit": "A barrel of gunpowder could blow at any moment, so the phrase describes a place ready to erupt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -202,6 +660,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "YOURHONOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Invitation to opponent to drive first",
+      "at": 0,
+      "meaning": "in golf, the right to tee off first is a courtesy a player acknowledges to a rival"
+     },
+     {
+      "text": "judge's address",
+      "at": 41,
+      "meaning": "the respectful title used when speaking to a judge"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone asks a rival to take the wheel for the trip to a judge's home.",
+     "walkthrough": "The driving is done on a golf tee, not in a car, and the address is a form of speech, not a house.",
+     "definitionFit": "In golf the honour is the privilege of teeing off first; in court it is the title given to the bench."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drive"
+    }
    }
   },
   {
@@ -215,6 +698,31 @@
    "clue": {
     "text": "Biography written in one long sentence",
     "enumeration": "4"
+   },
+   "solution": "LIFE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Biography",
+      "at": 0,
+      "meaning": "a written account of a person from birth onwards"
+     },
+     {
+      "text": "one long sentence",
+      "at": 21,
+      "meaning": "the longest prison term a judge can pass"
+     }
+    ],
+    "explanation": {
+     "surface": "An author tells someone's story without using a single full stop until the end.",
+     "walkthrough": "The 'sentence' is passed by a judge, not written by an author.",
+     "definitionFit": "A life of Nelson is a book about him; a murderer given life gets the longest prison term."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sentence"
+    }
    }
   },
   {
@@ -228,6 +736,41 @@
    "clue": {
     "text": "Have a go on way to appointment",
     "enumeration": "5"
+   },
+   "solution": "TRYST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "appointment",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Have a go",
+       "at": 0,
+       "gives": "TRY",
+       "note": "to have a go is to try"
+      },
+      {
+       "words": "way",
+       "at": 13,
+       "gives": "ST",
+       "note": "a way is a street, abbreviated ST, with 'on' placing it next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes an attempt at something while travelling to a meeting.",
+     "walkthrough": "'on way to' sounds like a journey, but the way is just a street.",
+     "definitionFit": "Lovers who arrange to meet have made a date of this kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
    }
   },
   {
@@ -247,6 +790,29 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "TWOFISTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Using left and right when boxing",
+      "at": 0,
+      "meaning": "punching with both hands"
+     },
+     {
+      "text": "seems clumsy",
+      "at": 33,
+      "meaning": "awkward in handling things, an old British colloquial sense"
+     }
+    ],
+    "explanation": {
+     "surface": "A boxer who punches with either hand looks awkward.",
+     "walkthrough": "The clumsy sense is an old British colloquialism, a cousin of 'ham-fisted'.",
+     "definitionFit": "A boxer punching with each hand is two-fisted, and dictionaries also give it as clumsy or awkward."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -266,6 +832,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "DOWNTURN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Decline",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "from London",
+       "at": 20,
+       "gives": "DOWN",
+       "note": "in British usage one goes up to London and down when leaving it"
+      },
+      {
+       "words": "variety act",
+       "at": 8,
+       "gives": "TURN",
+       "note": "a turn is a performance in a variety show"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone refuses to book a music-hall performer from the capital.",
+     "walkthrough": "'Decline' wants to be a verb meaning refuse, but it is a noun. British trains go 'up' to London and the other way on leaving it.",
+     "definitionFit": "An economy that slips into recession suffers a fall of this sort."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Decline"
+    }
    }
   },
   {
@@ -279,6 +880,54 @@
    "clue": {
     "text": "Revolutionary part taken by HQ in fixing car dimension",
     "enumeration": "9"
+   },
+   "solution": "WHEELBASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "car dimension",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taken by",
+       "at": 19,
+       "note": "something taken by another is brought alongside it"
+      },
+      {
+       "text": "in fixing",
+       "at": 31,
+       "note": "fixing means attaching, so one piece is fastened to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Revolutionary part",
+       "at": 0,
+       "gives": "WHEEL",
+       "note": "a wheel is a part that revolves"
+      },
+      {
+       "words": "HQ",
+       "at": 28,
+       "gives": "BASE",
+       "note": "headquarters are a base"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Head office plays a radical role in deciding how big a car should be.",
+     "walkthrough": "'Revolutionary' has nothing to do with rebels: the part goes round. 'taken by' and 'in fixing' only join it to the headquarters.",
+     "definitionFit": "It is the distance between a vehicle's front and rear axles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Revolutionary"
+    }
    }
   },
   {
@@ -292,6 +941,42 @@
    "clue": {
     "text": "Vessel taking strain for fellow countryman",
     "enumeration": "8"
+   },
+   "solution": "COLANDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vessel taking strain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fellow",
+       "at": 25,
+       "gives": "CO",
+       "note": "co- is the prefix meaning fellow or joint"
+      },
+      {
+       "words": "countryman",
+       "at": 32,
+       "gives": "LANDER",
+       "note": "a person from a land, as in Icelander or Highlander, whimsically on its own"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship bears the burden on behalf of a compatriot.",
+     "walkthrough": "The vessel is in the kitchen and the strain is straining. The fellow countryman is a whimsical coinage, someone who shares your land.",
+     "definitionFit": "It is a kitchen bowl with holes, used to strain the water from vegetables or pasta."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "strain"
+    }
    }
   },
   {
@@ -305,6 +990,46 @@
    "clue": {
     "text": "Coming to a right competitor",
     "enumeration": "7"
+   },
+   "solution": "ARRIVAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coming",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 10,
+       "gives": "A",
+       "note": "taken as written"
+      },
+      {
+       "words": "right",
+       "at": 12,
+       "gives": "R"
+      },
+      {
+       "words": "competitor",
+       "at": 18,
+       "gives": "RIVAL",
+       "note": "a competitor is a rival"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is on the way to meet a proper opponent.",
+     "walkthrough": "'Coming' reads as a verb but is a noun here, as in 'comings and goings'.",
+     "definitionFit": "The coming of spring is the moment it gets here."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Coming"
+    }
    }
   },
   {
@@ -318,6 +1043,51 @@
    "clue": {
     "text": "Bird goes to East Africa with broken leg",
     "enumeration": "5"
+   },
+   "solution": "EAGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "East Africa",
+       "at": 13,
+       "gives": "EA",
+       "note": "E for East and A for Africa"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 30,
+         "note": "something broken is in pieces, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "leg",
+         "at": 37
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An injured bird migrates to Kenya or thereabouts.",
+     "walkthrough": "'broken' rearranges LEG into GLE, and it follows the abbreviation for East Africa.",
+     "definitionFit": "It is a large bird of prey with a hooked beak."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "broken"
+    }
    }
   },
   {
@@ -331,6 +1101,41 @@
    "clue": {
     "text": "Information little by little boy applied to class",
     "enumeration": "7"
+   },
+   "solution": "GENERIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "applied to class",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Information",
+       "at": 0,
+       "gives": "GEN",
+       "note": "gen is British slang for information"
+      },
+      {
+       "words": "little by little boy",
+       "at": 12,
+       "gives": "ERIC",
+       "note": "Eric, or, Little by Little is F. W. Farrar's Victorian school novel, and its hero is a boy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pupil gradually feeds facts to his classmates.",
+     "walkthrough": "'little by little' is a book title: Farrar's 1858 school story is Eric, or, Little by Little.",
+     "definitionFit": "A term of this kind covers a whole group or genus, not one member of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "class"
+    }
    }
   },
   {
@@ -344,6 +1149,30 @@
    "clue": {
     "text": "Row made by fastener",
     "enumeration": "4"
+   },
+   "solution": "TIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Row",
+      "at": 0,
+      "meaning": "one of a set of levels of seats, rising in a theatre"
+     },
+     {
+      "text": "fastener",
+      "at": 12,
+      "meaning": "a person who binds or knots something"
+     }
+    ],
+    "explanation": {
+     "surface": "A zip or a button causes a quarrel.",
+     "walkthrough": "The row is a line of seats, not a quarrel. The second sense is one who ties, said to rhyme with 'higher'.",
+     "definitionFit": "A tier is a bank of theatre seats; a tier is also someone who knots things together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Row"
+    }
    }
   },
   {
@@ -363,6 +1192,48 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "STEALINGUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quietly approaching",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "an increase in something is attached to that thing, so it is joined on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "larceny",
+       "at": 12,
+       "gives": "STEALING",
+       "note": "larceny is theft, or stealing"
+      },
+      {
+       "words": "Increase",
+       "at": 0,
+       "gives": "UP",
+       "note": "to increase or put up, as in 'to up the price'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crime wave is creeping closer without anyone noticing.",
+     "walkthrough": "The 'Increase' comes first in the clue but goes last: 'in' attaches it to the larceny.",
+     "definitionFit": "Someone sneaking towards you without a sound is doing this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quietly"
+    }
    }
   },
   {
@@ -376,6 +1247,31 @@
    "clue": {
     "text": "Cast supporting injured member",
     "enumeration": "5"
+   },
+   "solution": "SLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cast",
+      "at": 0,
+      "meaning": "to throw or hurl"
+     },
+     {
+      "text": "supporting injured member",
+      "at": 5,
+      "meaning": "holding up a hurt arm, the member being a limb"
+     }
+    ],
+    "explanation": {
+     "surface": "The other actors rally round a colleague who has been hurt.",
+     "walkthrough": "'Cast' suggests actors or a plaster, but it means throw. The 'member' is a limb.",
+     "definitionFit": "To sling is to throw, and a sling is the bandage that holds up a hurt arm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "member"
+    }
    }
   },
   {
@@ -389,6 +1285,31 @@
    "clue": {
     "text": "Marriage making Jack flag",
     "enumeration": "5"
+   },
+   "solution": "UNION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Marriage",
+      "at": 0,
+      "meaning": "the joining of two people as a couple"
+     },
+     {
+      "text": "Jack flag",
+      "at": 16,
+      "meaning": "the word that goes before Jack in the name of Britain's national flag"
+     }
+    ],
+    "explanation": {
+     "surface": "Being a husband is wearing Jack out.",
+     "walkthrough": "'flag' looks like a verb, to tire, but with 'Jack' it points to the British national flag.",
+     "definitionFit": "A wedding joins two people in a union, and the Union Jack is the flag of the United Kingdom."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "flag"
+    }
    }
   },
   {
@@ -408,6 +1329,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "STOVEIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dented",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "cooker",
+       "at": 7,
+       "gives": "STOVE",
+       "note": "a cooker is a stove"
+      },
+      {
+       "words": "at home",
+       "at": 14,
+       "gives": "IN",
+       "note": "someone at home is in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The oven in someone's kitchen has been knocked about.",
+     "walkthrough": "'Dented' looks like a description of the cooker, but it is the definition.",
+     "definitionFit": "Stove is a past form of stave, so a hull that is stove in has been crushed inwards."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cooker"
+    }
    }
   },
   {
@@ -421,6 +1377,31 @@
    "clue": {
     "text": "Clip on the head gets motorist awkwardly cornered",
     "enumeration": "7"
+   },
+   "solution": "HAIRPIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clip on the head",
+      "at": 0,
+      "meaning": "a clip is a bent piece of wire that holds tresses in place"
+     },
+     {
+      "text": "gets motorist awkwardly cornered",
+      "at": 17,
+      "meaning": "a very sharp bend in a road is hard for a driver to get round"
+     }
+    ],
+    "explanation": {
+     "surface": "A driver is struck on the skull and left trapped.",
+     "walkthrough": "The 'Clip' is worn on the head, not a blow to it, and 'cornered' means taking a corner.",
+     "definitionFit": "A hairpin holds a style in place, and a hairpin bend is a very tight turn in the road."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Clip"
+    }
    }
   },
   {
@@ -434,6 +1415,31 @@
    "clue": {
     "text": "Torrent that was to follow Mme, de Pompadour",
     "enumeration": "6"
+   },
+   "solution": "DELUGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Torrent",
+      "at": 0,
+      "meaning": "a great rush of water"
+     },
+     {
+      "text": "that was to follow Mme, de Pompadour",
+      "at": 8,
+      "meaning": "she is said to have predicted what would come 'after us'"
+     }
+    ],
+    "spelling": "DÉLUGE",
+    "explanation": {
+     "surface": "A great rush of water was going to chase a king's mistress.",
+     "walkthrough": "Madame de Pompadour, mistress of Louis XV, is credited with 'Après nous, le déluge'.",
+     "definitionFit": "A deluge is a flood, and 'Après nous, le déluge' is the saying credited to Louis XV's mistress."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "follow"
+    }
    }
   },
   {
@@ -447,6 +1453,40 @@
    "clue": {
     "text": "Signal for old airline to study",
     "enumeration": "6"
+   },
+   "solution": "BEACON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Signal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "old airline",
+       "at": 11,
+       "gives": "BEA",
+       "note": "BEA was British European Airways, merged into British Airways in 1974"
+      },
+      {
+       "words": "to study",
+       "at": 23,
+       "gives": "CON",
+       "note": "to con is an old word for to study or learn"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vanished airline is sent a message to look into.",
+     "walkthrough": "BEA, British European Airways, is the airline crosswords call old.",
+     "definitionFit": "A fire lit on a hilltop or a flashing light serves as a warning or guide."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   }
  ]
