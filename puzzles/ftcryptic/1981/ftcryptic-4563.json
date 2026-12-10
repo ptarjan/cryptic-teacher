@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 21 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 21 answers the paper printed",
   "printed": {
    "1-across": "HANGTHEEXPENSE",
    "2-down": "ALLOTMENT",
@@ -41,8 +41,33 @@
    "25-across": "ENTICER",
    "26-down": "TRUSS",
    "28-across": "UNION"
+  },
+  "looked": {
+   "19-across": {
+    "answer": "ESTIMABLE",
+    "sure": 96,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "EXPLODE",
+    "sure": 97,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "DEGUM",
+    "sure": 96,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "EASYCOMEEASYGO",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -66,7 +91,63 @@
      }
     ]
    },
-   "solution": "HANGTHEEXPENSE"
+   "solution": "HANGTHEEXPENSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ignore the cost",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Stick",
+       "at": 0,
+       "gives": "HANG",
+       "note": "to stick something up on a wall is to hang it"
+      },
+      {
+       "words": "the",
+       "at": 6
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 16,
+         "note": "in tells you that one piece sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a river",
+         "at": 19,
+         "gives": "EXE",
+         "note": "the Exe is a river in Devon, in south-west England"
+        },
+        {
+         "words": "birds",
+         "at": 10,
+         "gives": "PENS",
+         "note": "pens are female swans"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone proposes to dump the birds in a river, whatever it costs.",
+     "walkthrough": "'in' puts PENS inside EXE. A pen is a female swan, which solvers may not know.",
+     "definitionFit": "It is what you say when you have decided to spend freely and not worry about the bill."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stick"
+    }
+   }
   },
   {
    "number": 2,
@@ -80,7 +161,29 @@
     "text": "Share a garden?",
     "enumeration": "9"
    },
-   "solution": "ALLOTMENT"
+   "solution": "ALLOTMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Share",
+      "at": 0,
+      "meaning": "a portion given out to someone"
+     },
+     {
+      "text": "a garden?",
+      "at": 6,
+      "meaning": "in Britain, a small rented plot for growing vegetables"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Share' reads as a verb, but it is a noun. In Britain the garden is a small plot rented for growing vegetables.",
+     "definitionFit": "It is a portion handed out, and also a British rented plot for growing vegetables."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Share"
+    }
+   }
   },
   {
    "number": 3,
@@ -94,7 +197,29 @@
     "text": "Drug animal food",
     "enumeration": "5"
    },
-   "solution": "GRASS"
+   "solution": "GRASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drug",
+      "at": 0,
+      "meaning": "a slang name for cannabis"
+     },
+     {
+      "text": "animal food",
+      "at": 5,
+      "meaning": "what cows and sheep graze on"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Drug' looks like a verb, as if someone were doping the feed; it is a noun.",
+     "definitionFit": "It is slang for cannabis, and it is what cattle graze on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Drug"
+    }
+   }
   },
   {
    "number": 4,
@@ -107,6 +232,42 @@
    "clue": {
     "text": "Word of endearment to hairdresser? It could be tripe!",
     "enumeration": "9"
+   },
+   "solution": "HONEYCOMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It could be tripe",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Word of endearment",
+       "at": 0,
+       "gives": "HONEY",
+       "note": "honey is what you might call a loved one"
+      },
+      {
+       "words": "hairdresser?",
+       "at": 22,
+       "gives": "COMB",
+       "note": "a comb is a thing that dresses, or tidies, hair"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sweet talk aimed at a hairdresser may be nonsense.",
+     "walkthrough": "The question mark warns that the hairdresser is a tool, not a person. Tripe here is the food, cow's stomach, not rubbish.",
+     "definitionFit": "One kind of tripe, from a cow's second stomach, is named after its pattern of cells."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tripe"
+    }
    }
   },
   {
@@ -121,7 +282,40 @@
     "text": "Young fish in complicated revel",
     "enumeration": "5"
    },
-   "solution": "ELVER"
+   "solution": "ELVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Young fish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "complicated",
+       "at": 14,
+       "note": "complicated means tangled, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "revel",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fish fry are having a riotous party.",
+     "walkthrough": "'complicated' is the instruction to rearrange REVEL.",
+     "definitionFit": "It is the name for a young eel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "complicated"
+    }
+   }
   },
   {
    "number": 6,
@@ -135,7 +329,48 @@
     "text": "Keep striving, always in dark blue",
     "enumeration": "9"
    },
-   "solution": "PERSEVERE"
+   "solution": "PERSEVERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Keep striving",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in tells you that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dark blue",
+       "at": 25,
+       "gives": "PERSE",
+       "note": "perse is an old word for a dark blue or purplish cloth colour"
+      },
+      {
+       "words": "always",
+       "at": 15,
+       "gives": "EVER",
+       "note": "always means ever, as in 'ever hopeful'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice to an Oxford sportsman in university colours: never give up.",
+     "walkthrough": "'in' puts EVER inside PERSE, a rare colour word. Dark blue suggests Oxford University's sports teams, but that leads nowhere.",
+     "definitionFit": "It means to carry on trying despite difficulty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "blue"
+    }
+   }
   },
   {
    "number": 7,
@@ -155,7 +390,51 @@
      }
     ]
    },
-   "solution": "NOONE"
+   "solution": "NOONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not a soul",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Midday",
+       "at": 0,
+       "gives": "NOON",
+       "note": "noon is twelve o'clock in the middle of the day"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "the start of",
+         "at": 10,
+         "note": "the start of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "evening",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "All afternoon the place is deserted.",
+     "walkthrough": "'the start of' picks only the first letter of 'evening'; the space then falls inside NOON.",
+     "definitionFit": "If there was not a soul about, nobody was there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "start"
+    }
+   }
   },
   {
    "number": 8,
@@ -169,7 +448,39 @@
     "text": "Chosen, or one who had the right to choose the German Emperor",
     "enumeration": "7"
    },
-   "solution": "ELECTOR"
+   "solution": "ELECTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one who had the right to choose the German Emperor",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Chosen",
+       "at": 0,
+       "gives": "ELECT",
+       "note": "elect means chosen, as in 'the president elect'"
+      },
+      {
+       "words": "or",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A historical figure was either picked or did the picking.",
+     "walkthrough": "The word 'or' seems to separate two definitions, but its letters are used.",
+     "definitionFit": "Certain German princes of the Holy Roman Empire held this title because they voted for the Emperor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
+   }
   },
   {
    "number": 9,
@@ -182,6 +493,41 @@
    "clue": {
     "text": "Took undue advantage of sailor employed",
     "enumeration": "6"
+   },
+   "solution": "ABUSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Took undue advantage of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "sailor",
+       "at": 24,
+       "gives": "AB",
+       "note": "AB stands for able-bodied seaman"
+      },
+      {
+       "words": "employed",
+       "at": 31,
+       "gives": "USED",
+       "note": "used means employed, as in employing a tool"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boss exploited the seaman on the payroll.",
+     "walkthrough": "'employed' seems to describe a sailor with a job, but it is a separate piece.",
+     "definitionFit": "To exploit someone's trust or kindness unfairly is to misuse it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "employed"
+    }
    }
   },
   {
@@ -196,7 +542,40 @@
     "text": "A slab put back in wood",
     "enumeration": "5"
    },
-   "solution": "BALSA"
+   "solution": "BALSA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wood",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "put back",
+       "at": 7,
+       "note": "put back means turned to face the other way, so the letters run from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A slab",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A block of timber or stone is returned to the forest.",
+     "walkthrough": "'put back' turns both words, the A included, as one run of letters.",
+     "definitionFit": "It is a very light timber, familiar from model aeroplanes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wood"
+    }
+   }
   },
   {
    "number": 11,
@@ -210,7 +589,54 @@
     "text": "Pole always taking root, but at no future time",
     "enumeration": "9"
    },
-   "solution": "NEVERMORE"
+   "solution": "NEVERMORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at no future time",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 12,
+       "note": "taking means gaining something, so a further piece is added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pole",
+       "at": 0,
+       "gives": "N",
+       "note": "N is the abbreviation for north, as in the North Pole"
+      },
+      {
+       "words": "always",
+       "at": 5,
+       "gives": "EVER",
+       "note": "always means ever, as in 'ever hopeful'"
+      },
+      {
+       "words": "root",
+       "at": 19,
+       "gives": "MORE",
+       "note": "'more' is an old dialect word for a root, still in large dictionaries"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Polish person keeps settling down somewhere, but never will again.",
+     "walkthrough": "The hard piece is MORE, a dialect word for a root. 'taking' simply adds it to the end.",
+     "definitionFit": "It means never again, as Poe's raven kept saying."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pole"
+    }
+   }
   },
   {
    "number": 12,
@@ -224,7 +650,29 @@
     "text": "Give enough to pay in full",
     "enumeration": "7"
    },
-   "solution": "SATISFY"
+   "solution": "SATISFY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give enough to",
+      "at": 0,
+      "meaning": "to meet someone's needs or appetite completely"
+     },
+     {
+      "text": "pay in full",
+      "at": 15,
+      "meaning": "to settle a debt completely, so that nothing is owed"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue reads as one instruction about a bill; split it after 'to'.",
+     "definitionFit": "Meeting a hunger and discharging a debt are two senses of the same verb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Give"
+    }
+   }
   },
   {
    "number": 13,
@@ -244,7 +692,51 @@
      }
     ]
    },
-   "solution": "REELECT"
+   "solution": "REELECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Choose again",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "whirl",
+       "at": 16,
+       "gives": "REEL",
+       "note": "to reel is to whirl or spin round"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wildly",
+         "at": 27,
+         "note": "wildly means in a disorderly way, so letters are thrown into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "etc",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone decides once more to spin madly about, and so on.",
+     "walkthrough": "'wildly' looks as if it describes the whirling, but it rearranges ETC into ECT.",
+     "definitionFit": "To vote the same person into office once more is to pick them a second time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "etc"
+    }
+   }
   },
   {
    "number": 14,
@@ -258,7 +750,30 @@
     "text": "Prepare a lady's gown",
     "enumeration": "5"
    },
-   "solution": "DRESS"
+   "solution": "DRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prepare",
+      "at": 0,
+      "meaning": "to get food such as a salad or a crab ready for the table"
+     },
+     {
+      "text": "a lady's gown",
+      "at": 8,
+      "meaning": "a one-piece garment for a woman"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is told to get a woman's outfit ready.",
+     "walkthrough": "The gown looks like the thing being prepared; split the clue after 'Prepare'.",
+     "definitionFit": "The verb covers getting a salad or crab ready; the noun is a woman's garment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Prepare"
+    }
+   }
   },
   {
    "number": 15,
@@ -269,10 +784,43 @@
    },
    "length": 9,
    "clue": {
-    "text": "My Chopin's terrible although like 2 great orchestral composition",
+    "text": "My Chopin's terrible although like a great orchestral composition",
     "enumeration": "9"
    },
-   "solution": "SYMPHONIC"
+   "solution": "SYMPHONIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like a great orchestral composition",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "terrible",
+       "at": 12,
+       "note": "terrible means in a bad state, so the letters are in disarray"
+      }
+     ],
+     "parts": [
+      {
+       "words": "My Chopin's",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pianist admits to playing Chopin badly, though with an orchestral grandeur.",
+     "walkthrough": "'terrible' rearranges MY CHOPIN'S, and the S after the apostrophe counts.",
+     "definitionFit": "It describes music written on the scale of a symphony, a major work for full orchestra."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "terrible"
+    }
+   }
   },
   {
    "number": 16,
@@ -286,7 +834,45 @@
     "text": "Work with newspapers or a tyrant",
     "enumeration": "9"
    },
-   "solution": "OPPRESSOR"
+   "solution": "OPPRESSOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a tyrant",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Work",
+       "at": 0,
+       "gives": "OP",
+       "note": "op is short for opus, a musical work"
+      },
+      {
+       "words": "newspapers",
+       "at": 10,
+       "gives": "PRESS",
+       "note": "newspapers as a body are the press"
+      },
+      {
+       "words": "or",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A career choice: journalism or serving a dictator.",
+     "walkthrough": "The little word 'or' looks like a conjunction offering a choice, but its letters go into the answer.",
+     "definitionFit": "A cruel ruler keeps people down by force."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
+   }
   },
   {
    "number": 17,
@@ -299,6 +885,48 @@
    "clue": {
     "text": "One who is introduced to a church living holding gift and two notes",
     "enumeration": "9"
+   },
+   "solution": "PRESENTEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who is introduced to a church living",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 41,
+       "note": "holding means having something attached, so the pieces are kept together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gift",
+       "at": 49,
+       "gives": "PRESENT",
+       "note": "a present is a gift"
+      },
+      {
+       "words": "two notes",
+       "at": 58,
+       "gives": "EE",
+       "note": "E is a note in music, and here it comes twice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A new vicar arrives carrying a present and a couple of letters or banknotes.",
+     "walkthrough": "A church living is a paid post as a parish priest. The notes are musical, the same one twice.",
+     "definitionFit": "A patron presents a clergyman to a benefice, so the clergyman put forward takes this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "living"
+    }
    }
   },
   {
@@ -313,7 +941,47 @@
     "text": "Making furrow around church that is burning",
     "enumeration": "9"
    },
-   "solution": "SCORCHING"
+   "solution": "SCORCHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "burning",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 14,
+       "note": "around tells you that one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Making furrow",
+       "at": 0,
+       "gives": "SCORING",
+       "note": "scoring a surface is cutting a groove in it"
+      },
+      {
+       "words": "church",
+       "at": 21,
+       "gives": "CH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone digs a trench round a church on fire.",
+     "walkthrough": "'around' wraps SCORING round CH. The church looks as if it is on fire, but 'burning' is the definition.",
+     "definitionFit": "Heat that singes a surface is searing it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "burning"
+    }
+   }
   },
   {
    "number": 19,
@@ -326,6 +994,30 @@
    "clue": {
     "text": "Praiseworthy, it could be calculated",
     "enumeration": "9"
+   },
+   "solution": "ESTIMABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Praiseworthy",
+      "at": 0,
+      "meaning": "deserving of respect and admiration"
+     },
+     {
+      "text": "it could be calculated",
+      "at": 14,
+      "meaning": "able to have its value roughly worked out"
+     }
+    ],
+    "explanation": {
+     "surface": "Something is admirable, and it may have been deliberate.",
+     "walkthrough": "The second sense is the rare one: able to be assessed or worked out.",
+     "definitionFit": "It usually means deserving esteem, and more rarely capable of being assessed as an amount."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "calculated"
+    }
    }
   },
   {
@@ -339,6 +1031,29 @@
    "clue": {
     "text": "Disprove and become angry",
     "enumeration": "7"
+   },
+   "solution": "EXPLODE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disprove",
+      "at": 0,
+      "meaning": "to show that a theory or myth is false"
+     },
+     {
+      "text": "become angry",
+      "at": 13,
+      "meaning": "to lose your temper suddenly"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone refutes an argument and loses their temper.",
+     "walkthrough": "The less common sense is the first: you can do this to a myth or a theory.",
+     "definitionFit": "A myth can be blown apart by evidence, and a person can blow up with rage."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -353,7 +1068,51 @@
     "text": "European leader travelled to eat away",
     "enumeration": "5"
    },
-   "solution": "ERODE"
+   "solution": "ERODE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "eat away",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 9,
+         "note": "the leader is the one at the front, so take the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "European",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "travelled",
+       "at": 16,
+       "gives": "RODE",
+       "note": "rode means travelled on a horse or bicycle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A continental statesman took a trip to dine out.",
+     "walkthrough": "'European leader' is no politician: 'leader' picks the first letter. 'eat away' suggests dining out, but it means wear down.",
+     "definitionFit": "The sea can gnaw at a cliff until it is worn down."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leader"
+    }
+   }
   },
   {
    "number": 21,
@@ -367,7 +1126,52 @@
     "text": "To be inaccurate over a book is quixotic",
     "enumeration": "6"
    },
-   "solution": "ERRANT"
+   "solution": "ERRANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quixotic",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 17,
+       "note": "in a down clue, over means one piece stands above the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "To be inaccurate",
+       "at": 0,
+       "gives": "ERR",
+       "note": "to err is to make a mistake"
+      },
+      {
+       "words": "a",
+       "at": 22
+      },
+      {
+       "words": "book",
+       "at": 24,
+       "gives": "NT",
+       "note": "NT is the New Testament, part of the Bible"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is foolishly idealistic to get things wrong about a book.",
+     "walkthrough": "'over' reads as 'about', but in a down entry it stacks ERR above the rest.",
+     "definitionFit": "Don Quixote was a wandering knight, and such knights were described by this word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 22,
@@ -378,10 +1182,34 @@
    },
    "length": 7,
    "clue": {
-    "text": "Taken illegally as an egg may he",
+    "text": "Taken illegally as an egg may be",
     "enumeration": "7"
    },
-   "solution": "POACHED"
+   "solution": "POACHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Taken illegally",
+      "at": 0,
+      "meaning": "stolen from someone's land, as game or fish are"
+     },
+     {
+      "text": "as an egg may be",
+      "at": 16,
+      "meaning": "cooked gently in simmering water without its shell"
+     }
+    ],
+    "explanation": {
+     "surface": "Something has been stolen, the way a collector robs a bird's nest.",
+     "walkthrough": "The surface suggests the crime of robbing nests; the egg is in fact at breakfast.",
+     "definitionFit": "Game is stolen by a trespassing hunter, and a breakfast egg is cooked in simmering water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "egg"
+    }
+   }
   },
   {
    "number": 23,
@@ -395,7 +1223,41 @@
     "text": "Hail poles in plant",
     "enumeration": "5"
    },
-   "solution": "AVENS"
+   "solution": "AVENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plant",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Hail",
+       "at": 0,
+       "gives": "AVE",
+       "note": "ave is Latin for hail, as in Ave Maria"
+      },
+      {
+       "words": "poles",
+       "at": 5,
+       "gives": "NS",
+       "note": "N and S are the north and south poles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ice pellets and rods turn up at a factory.",
+     "walkthrough": "'Hail' is the greeting, not the weather, and the poles are the Earth's.",
+     "definitionFit": "It is a wild flower of the rose family."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hail"
+    }
+   }
   },
   {
    "number": 24,
@@ -408,6 +1270,32 @@
    "clue": {
     "text": "Remove the sticky stuff from raw silk",
     "enumeration": "5"
+   },
+   "solution": "DEGUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Remove the sticky stuff from raw silk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Remove the sticky stuff from raw silk",
+       "at": 0,
+       "note": "a nearly straight description: think of another word for sticky stuff, with a prefix that means taking away"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no trick here: it is the textile trade's own word for the process.",
+     "definitionFit": "Raw silk is coated in sericin, a natural glue, which is boiled off before dyeing."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -422,7 +1310,40 @@
     "text": "Seducer in event I certified",
     "enumeration": "7"
    },
-   "solution": "ENTICER"
+   "solution": "ENTICER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seducer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in means the letters are to be found within the neighbouring words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "event I certified",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A philanderer turns up at an occasion that the speaker vouched for.",
+     "walkthrough": "The run starts in 'event', takes in 'I', and ends in 'certified'.",
+     "definitionFit": "A person who lures others on is a tempter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 26,
@@ -436,7 +1357,29 @@
     "text": "Tie up a bundle",
     "enumeration": "5"
    },
-   "solution": "TRUSS"
+   "solution": "TRUSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tie up",
+      "at": 0,
+      "meaning": "to bind tightly, as a cook does a chicken's legs"
+     },
+     {
+      "text": "a bundle",
+      "at": 7,
+      "meaning": "a bound sheaf of hay or straw"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is told to fasten a parcel.",
+     "walkthrough": "The bundle looks like the thing to be tied; split the clue after 'up'.",
+     "definitionFit": "The verb is what a cook does to a chicken with string; the noun is a bound quantity of hay."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -449,6 +1392,51 @@
    "clue": {
     "text": "Concerning thing changed between dusk and dawn",
     "enumeration": "9"
+   },
+   "solution": "OVERNIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "between dusk and dawn",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Concerning",
+       "at": 0,
+       "gives": "OVER",
+       "note": "over can mean about, as in 'an argument over money'"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "changed",
+         "at": 17,
+         "note": "changed means altered, so letters take up a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "thing",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something worrying altered during the hours of darkness.",
+     "walkthrough": "'Concerning' reads as worrying, but it is the preposition meaning about. 'changed' rearranges THING into NIGHT.",
+     "definitionFit": "It means during the hours of darkness, from sunset to sunrise."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Concerning"
+    }
    }
   },
   {
@@ -463,7 +1451,31 @@
     "text": "State of wedlock or, a single state",
     "enumeration": "5"
    },
-   "solution": "UNION"
+   "solution": "UNION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "State of wedlock",
+      "at": 0,
+      "meaning": "marriage, the joining of two people"
+     },
+     {
+      "text": "a single state",
+      "at": 21,
+      "meaning": "several countries or provinces joined as one nation"
+     }
+    ],
+    "explanation": {
+     "surface": "A person is either married or unmarried.",
+     "walkthrough": "'single' tempts you to think of the unmarried, the opposite of wedlock, but the second state is a country.",
+     "definitionFit": "A marriage is one, and so is a nation formed by joining several, such as Great Britain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "single"
+    }
+   }
   },
   {
    "number": 29,
@@ -490,6 +1502,32 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "EASYCOMEEASYGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lenient and unexcitable attitude of a prodigal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lenient and unexcitable attitude of a prodigal",
+       "at": 0,
+       "note": "a saying for a spendthrift who is relaxed about money arriving and just as relaxed about losing it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A prodigal is a wasteful spender. 'Lenient' and 'unexcitable' both point to the word that appears twice in the saying.",
+     "definitionFit": "It is the saying of a relaxed spendthrift, who lets money slip away as lightly as it arrived."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   }
  ]
