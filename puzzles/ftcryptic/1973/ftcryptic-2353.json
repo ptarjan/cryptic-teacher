@@ -15,8 +15,76 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "28 entries, 62 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "RIGHT",
+    "sure": 97,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "GREASER",
+    "sure": 95,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "THESECONDPERSON",
+    "sure": 98,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "TEENAGE",
+    "sure": 95,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "PREFERENCESHARE",
+    "sure": 98,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "NUDGE",
+    "sure": 97,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "ESSENCE",
+    "sure": 98,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "STICKER",
+    "sure": 92,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "DELIGHT",
+    "sure": 98,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "CREDIT",
+    "sure": 96,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "TAKESFORGRANTED",
+    "sure": 98,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "TREAT",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +97,27 @@
    "clue": {
     "text": "It's a privilege to be correct",
     "enumeration": "5"
+   },
+   "solution": "RIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a privilege",
+      "at": 5,
+      "meaning": "something you are entitled to have or do"
+     },
+     {
+      "text": "correct",
+      "at": 23,
+      "meaning": "accurate, not mistaken"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A legal entitlement is one sense, and being accurate or true is the other."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -42,6 +131,48 @@
    "clue": {
     "text": "Softly enters into attacks and shoots",
     "enumeration": "6"
+   },
+   "solution": "RAPIDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shoots",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "enters into",
+       "at": 7,
+       "note": "to enter is to go inside, so letters go within other letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "attacks",
+       "at": 19,
+       "gives": "RAIDS",
+       "note": "raids are sudden attacks"
+      },
+      {
+       "words": "Softly",
+       "at": 0,
+       "gives": "P",
+       "note": "p is the musical abbreviation for piano, meaning softly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gunman creeps quietly into the fighting and opens fire.",
+     "walkthrough": "'Shoots' looks like gunfire, but a shoot is also a fast stretch of river. 'Enters into' puts P inside RAIDS.",
+     "definitionFit": "A shoot is a place where a river rushes down steeply, so the plural means fast white water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shoots"
+    }
    }
   },
   {
@@ -55,6 +186,34 @@
    "clue": {
     "text": "One who bribes to make things go more smoothly",
     "enumeration": "7"
+   },
+   "solution": "GREASER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who bribes to make things go more smoothly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One who bribes to make things go more smoothly",
+       "at": 0,
+       "note": "bribing is lubricating a palm, and lubrication is what makes machinery run smoothly"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Smooth running applies both to the deals eased by bribes and to oiled machinery.",
+     "definitionFit": "Slipping someone money is 'oiling' a palm, and lubricating a machine makes it run smoothly too."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "smoothly"
+    }
    }
   },
   {
@@ -78,6 +237,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "THESECONDPERSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You",
+      "at": 0,
+      "meaning": "the grammatical label for the pronoun addressing the listener"
+     },
+     {
+      "text": "Eve",
+      "at": 7,
+      "meaning": "in Genesis she was created after Adam, so she was next in line among humans"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'You' is a pronoun to be labelled by grammar, not the solver.",
+     "definitionFit": "Grammar labels 'you' this way, after 'I'; and in Genesis Eve was created next after Adam."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "You"
+    }
    }
   },
   {
@@ -91,6 +274,11 @@
    "clue": {
     "text": "The duke's miniature picture holder?",
     "enumeration": "9"
+   },
+   "solution": "THUMBNAIL",
+   "annotationWithheld": {
+    "why": "The duke's miniature picture holder? (9): THUMBNAIL fits the crossings and 'miniature picture', and NAIL is a picture holder, but no sound parse accounts for 'The duke's'",
+    "clue": "The duke's miniature picture holder?"
    }
   },
   {
@@ -104,6 +292,33 @@
    "clue": {
     "text": "Description which is valid for seven years",
     "enumeration": "7"
+   },
+   "solution": "TEENAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Description which is valid for seven years",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Description which is valid for seven years",
+       "at": 0,
+       "note": "the seven years are a stretch of someone's life, from thirteen to nineteen"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Valid for seven years' suggests a licence or passport; the years are those of a person's age, thirteen to nineteen.",
+     "definitionFit": "The adjective fits a person from thirteen to nineteen inclusive, which is seven years."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "valid"
+    }
    }
   },
   {
@@ -117,6 +332,65 @@
    "clue": {
     "text": "Open but money-lender takes in nothing before Sunday",
     "enumeration": "7"
+   },
+   "solution": "UNCLOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Open",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "takes in",
+       "at": 22,
+       "note": "to take in is to absorb, so one set of letters holds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "money-lender",
+       "at": 9,
+       "gives": "UNCLE",
+       "note": "uncle is old slang for a pawnbroker"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "before",
+         "at": 39,
+         "note": "before gives the order in which the pieces stand"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nothing",
+         "at": 31,
+         "gives": "O",
+         "note": "nothing is zero, written as the letter O"
+        },
+        {
+         "words": "Sunday",
+         "at": 46,
+         "gives": "S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The lender's shop is open, but no money comes in until the weekend ends.",
+     "walkthrough": "The pawnbroker is called 'uncle' in old slang. 'Takes in' puts O and S inside it, and 'before' says which comes first.",
+     "definitionFit": "To undo the shutting of something is to open it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Open"
+    }
    }
   },
   {
@@ -136,6 +410,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BUSINESSCONTACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one who may be helpful in it",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Trade",
+       "at": 0,
+       "gives": "BUSINESS",
+       "note": "trade and business both mean commerce"
+      },
+      {
+       "words": "be in touch with",
+       "at": 10,
+       "gives": "CONTACT",
+       "note": "to contact people is to be in touch with them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice to do deals and keep up with a useful person in the field.",
+     "walkthrough": "The 'it' of the definition refers back to 'Trade'.",
+     "definitionFit": "Somebody you know in commerce may be helpful to you in trade, the 'it' of the clue."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Trade"
+    }
    }
   },
   {
@@ -149,6 +458,48 @@
    "clue": {
     "text": "An orchestra playing without restraint",
     "enumeration": "7"
+   },
+   "solution": "ABANDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "without restraint",
+      "at": 21,
+      "note": "the clue gives an adverbial phrase where the answer is the noun for that lack of control"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An",
+       "at": 0,
+       "gives": "A",
+       "note": "the indefinite article, in its other form a"
+      },
+      {
+       "words": "orchestra",
+       "at": 3,
+       "gives": "BAND",
+       "note": "an orchestra is a large band"
+      },
+      {
+       "words": "playing",
+       "at": 13,
+       "gives": "ON",
+       "note": "a show that is playing is on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Musicians let themselves go in a wild performance.",
+     "walkthrough": "The definition is loose: the answer is a noun for the state of being without restraint.",
+     "definitionFit": "As a noun it is the state of letting go completely, with no inhibition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "playing"
+    }
    }
   },
   {
@@ -160,8 +511,60 @@
    },
    "length": 8,
    "clue": {
-    "text": "Be untruthful to i-men about Eastern vassals",
+    "text": "Be untruthful to G-men about Eastern vassals",
     "enumeration": "8"
+   },
+   "solution": "LIEGEMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vassals",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Be untruthful",
+       "at": 0,
+       "gives": "LIE",
+       "note": "to lie is to say what is not true"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 23,
+         "note": "about can mean around, so one set of letters surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "G-men",
+         "at": 17,
+         "gives": "GMEN",
+         "note": "American slang for FBI agents, short for government men"
+        },
+        {
+         "words": "Eastern",
+         "at": 29,
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone deceives FBI agents on the subject of underlings from the East.",
+     "walkthrough": "'About' looks like 'concerning' but means 'around': GMEN goes round E.",
+     "definitionFit": "Feudal subjects who owed loyal service to a lord were vassals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -181,6 +584,33 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PREFERENCESHARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A priority for the investor?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A priority for the investor?",
+       "at": 0,
+       "note": "the priority is a place ahead of others in the queue when a company pays its dividends"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue sounds like an investor's chief concern; the priority is the holder's first claim on the company's dividends.",
+     "definitionFit": "This kind of stock pays its dividend before ordinary stock gets anything, so its owner has priority."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "priority"
+    }
    }
   },
   {
@@ -194,6 +624,57 @@
    "clue": {
     "text": "Villain of the French old penny opera-by arrangement",
     "enumeration": "9"
+   },
+   "solution": "DESPERADO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Villain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "of the French",
+       "at": 8,
+       "gives": "DES",
+       "note": "French for 'of the' in the plural is des"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "by arrangement",
+         "at": 38,
+         "note": "to arrange things is to put them in a new order, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "old penny",
+         "at": 22,
+         "gives": "D",
+         "note": "d was the symbol for a penny in pre-decimal British money, from Latin denarius"
+        },
+        {
+         "words": "opera",
+         "at": 32
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The bad character in a cheap old French opera, staged by special agreement.",
+     "walkthrough": "'Old penny opera' looks like one cheap show, but it is D plus OPERA, which 'by arrangement' turns into PERADO.",
+     "definitionFit": "A reckless outlaw, the bad man of a Western, is a villain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "arrangement"
+    }
    }
   },
   {
@@ -207,6 +688,28 @@
    "clue": {
     "text": "A touch to jog the memory",
     "enumeration": "5"
+   },
+   "solution": "NUDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A touch",
+      "at": 0,
+      "meaning": "a light push, as with the elbow"
+     },
+     {
+      "text": "to jog the memory",
+      "at": 8,
+      "meaning": "to give someone a gentle reminder"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue reads as one phrase about a reminder, but a physical touch and the act of reminding are separate senses.",
+     "definitionFit": "A light dig with the elbow is a touch, and gently reminding someone jogs the memory."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -220,6 +723,48 @@
    "clue": {
     "text": "There's nothing in the wood but a track",
     "enumeration": "6"
+   },
+   "solution": "GROOVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a track",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "one thing in another is placed within it, so letters go inside other letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the wood",
+       "at": 19,
+       "gives": "GROVE",
+       "note": "a small wood is a grove"
+      },
+      {
+       "words": "nothing",
+       "at": 8,
+       "gives": "O",
+       "note": "nothing is zero, written as the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The woodland is empty apart from a single path.",
+     "walkthrough": "'In' places O within GROVE. The track is not a woodland path but a channel, like the one on a record.",
+     "definitionFit": "A long narrow channel, such as the one a record needle follows, is a kind of track."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "track"
+    }
    }
   },
   {
@@ -233,6 +778,29 @@
    "clue": {
     "text": "The substance of a perfume",
     "enumeration": "7"
+   },
+   "solution": "ESSENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The substance",
+      "at": 0,
+      "meaning": "the fundamental nature or core of a thing"
+     },
+     {
+      "text": "a perfume",
+      "at": 17,
+      "meaning": "a concentrated scent"
+     }
+    ],
+    "explanation": {
+     "surface": "What a scent is made of.",
+     "definitionFit": "The core nature of a thing is its substance, and a concentrated scented extract is a perfume."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "substance"
+    }
    }
   },
   {
@@ -246,6 +814,48 @@
    "clue": {
     "text": "Goddesses of destiny accepting the sails for vessels",
     "enumeration": "8"
+   },
+   "solution": "FRIGATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vessels",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "accepting",
+       "at": 21,
+       "note": "to accept is to take in, so one set of letters holds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Goddesses of destiny",
+       "at": 0,
+       "gives": "FATES",
+       "note": "the Fates were the three goddesses who controlled human destiny"
+      },
+      {
+       "words": "the sails",
+       "at": 31,
+       "gives": "RIG",
+       "note": "a ship's rig is its arrangement of sails and masts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Divine beings receive canvas to fit out some ships.",
+     "walkthrough": "'Accepting' puts RIG inside FATES.",
+     "definitionFit": "These are warships, so they are an example of vessels."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "accepting"
+    }
    }
   },
   {
@@ -259,6 +869,48 @@
    "clue": {
     "text": "Lived with an affected air though in the red",
     "enumeration": "7"
+   },
+   "solution": "RESIDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lived",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "though in",
+       "at": 27,
+       "note": "being in something is being surrounded by it, so letters go inside other letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the red",
+       "at": 37,
+       "gives": "RED",
+       "note": "the colour word is used as it stands"
+      },
+      {
+       "words": "an affected air",
+       "at": 11,
+       "gives": "SIDE",
+       "note": "side is an old British word for pretentiousness or putting on airs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone kept up a grand manner despite being in debt.",
+     "walkthrough": "'In the red' suggests debt, but 'though in' puts SIDE inside RED. Side is dated British slang for a snobbish manner.",
+     "definitionFit": "Someone who dwelt at an address lived there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "red"
+    }
    }
   },
   {
@@ -272,6 +924,31 @@
    "clue": {
     "text": "A poster of a poser?",
     "enumeration": "7"
+   },
+   "solution": "STICKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A poster",
+      "at": 0,
+      "meaning": "someone who pastes up bills, or a notice with a gummed back"
+     },
+     {
+      "text": "a poser",
+      "at": 12,
+      "meaning": "a baffling problem, one that leaves you stumped"
+     }
+    ],
+    "explanation": {
+     "surface": "A picture of someone who strikes attitudes.",
+     "walkthrough": "The poser is not a pretentious person but a puzzle that leaves you stuck.",
+     "definitionFit": "Someone or something fixed up with glue is a poster, and a problem that leaves you stuck is a poser."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "poser"
+    }
    }
   },
   {
@@ -285,6 +962,11 @@
    "clue": {
     "text": "Arrange to sell 171 thing Turkish",
     "enumeration": "7"
+   },
+   "solution": "DISPOSE",
+   "annotationWithheld": {
+    "why": "Arrange to sell 171 thing Turkish (7): '171 thing Turkish' are stray words run in from 18-down's clue, and no scan crop gives the printed text",
+    "clue": "Arrange to sell 171 thing Turkish"
    }
   },
   {
@@ -298,6 +980,53 @@
    "clue": {
     "text": "Resolve to put investigators in the river",
     "enumeration": "6"
+   },
+   "solution": "DECIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Resolve",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to put",
+       "at": 8,
+       "note": "putting a thing somewhere is inserting it, so letters are placed inside others"
+      },
+      {
+       "text": "in",
+       "at": 29,
+       "note": "one thing in another is placed within it, so letters go inside other letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the river",
+       "at": 32,
+       "gives": "DEE",
+       "note": "the Dee is a river in Scotland, and another runs through Wales"
+      },
+      {
+       "words": "investigators",
+       "at": 15,
+       "gives": "CID",
+       "note": "the CID is the Criminal Investigation Department, the British police detectives"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes up their mind to throw detectives into the water.",
+     "walkthrough": "'To put' and 'in' together place CID, British police detectives, inside DEE, a British river.",
+     "definitionFit": "To make up your mind to do something is to resolve to do it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
    }
   },
   {
@@ -311,6 +1040,29 @@
    "clue": {
     "text": "Take great pleasure in something Turkish",
     "enumeration": "7"
+   },
+   "solution": "DELIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take great pleasure",
+      "at": 0,
+      "meaning": "to revel or rejoice in a thing"
+     },
+     {
+      "text": "something Turkish",
+      "at": 23,
+      "meaning": "the word that follows Turkish in the name of a jelly-like sweet"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone thoroughly enjoys a thing from Turkey.",
+     "walkthrough": "The something Turkish is a sweet: jelly cubes dusted with sugar.",
+     "definitionFit": "To revel in something is to take great pleasure in it, and the Turkish kind is a sugary jelly sweet."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -322,8 +1074,61 @@
    },
    "length": 7,
    "clue": {
-    "text": "Tried unsuccessfully to accept work specifying the power of tenses",
+    "text": "Tried unsuccessfully to accept work specifying the power of lenses",
     "enumeration": "7"
+   },
+   "solution": "DIOPTRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "specifying the power of lenses",
+      "at": 36,
+      "note": "the clue gives a describing phrase where the answer is the noun for a unit"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to accept",
+       "at": 21,
+       "note": "to accept is to take in, so one set of letters holds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unsuccessfully",
+         "at": 6,
+         "note": "without success means going wrong, so letters fall into a wrong order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tried",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "work",
+       "at": 31,
+       "gives": "OP",
+       "note": "op is short for opus, a work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone failed to take on a job measuring glasses.",
+     "walkthrough": "'Unsuccessfully' rearranges TRIED into DITRE, and 'to accept' makes that hold OP.",
+     "definitionFit": "It is the optician's unit, used for specifying how strongly a lens bends light."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tried"
+    }
    }
   },
   {
@@ -335,8 +1140,32 @@
    },
    "length": 6,
    "clue": {
-    "text": "Believe a good character with nuance",
+    "text": "Believe a good character with finance",
     "enumeration": "6"
+   },
+   "solution": "CREDIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Believe",
+      "at": 0,
+      "meaning": "to accept a statement as true"
+     },
+     {
+      "text": "a good character with finance",
+      "at": 8,
+      "meaning": "a reputation for paying debts, which lets someone borrow"
+     }
+    ],
+    "explanation": {
+     "surface": "Trust a decent person who handles money.",
+     "walkthrough": "The good character is not a person but a reputation: being trusted to pay what is owed.",
+     "definitionFit": "To accept as true is to believe, and a sound reputation for paying what is owed is good character in finance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "character"
+    }
    }
   },
   {
@@ -350,6 +1179,41 @@
    "clue": {
     "text": "Sullen oriental produces smut",
     "enumeration": "5"
+   },
+   "solution": "GRIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "smut",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sullen",
+       "at": 0,
+       "gives": "GRIM",
+       "note": "sullen and grim both describe a forbidding, unsmiling manner"
+      },
+      {
+       "words": "oriental",
+       "at": 7,
+       "gives": "E",
+       "note": "oriental means eastern, abbreviated to E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sulky person from the East makes obscene material.",
+     "walkthrough": "'Smut' suggests obscene writing, but here it is soot or dirt.",
+     "definitionFit": "Smut in its literal sense is soot or ingrained dirt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "smut"
+    }
    }
   },
   {
@@ -363,6 +1227,62 @@
    "clue": {
     "text": "Spend about a pound on our beauty",
     "enumeration": "9"
+   },
+   "solution": "SPLENDOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "beauty",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 20,
+       "note": "one thing on another is attached to it, so the pieces are joined"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 6,
+         "note": "about can mean around, so one set of letters surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Spend",
+         "at": 0
+        },
+        {
+         "words": "a pound",
+         "at": 12,
+         "gives": "L",
+         "note": "L, from Latin libra, stands for a pound"
+        }
+       ]
+      },
+      {
+       "words": "our",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We should lay out roughly one pound on cosmetics.",
+     "walkthrough": "'About' looks like 'roughly' but means 'around': SPEND goes round L. 'On' then joins OUR.",
+     "definitionFit": "Magnificence of appearance is great beauty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -386,6 +1306,32 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TAKESFORGRANTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Presupposes that it will be so",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Presupposes that it will be so",
+       "at": 0,
+       "note": "assumes a thing without question, as if permission had already been given"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is close to a straight definition: the phrase means assuming something without asking.",
+     "definitionFit": "Assuming a thing is certain without checking is presupposing that it will be so."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -399,6 +1345,58 @@
    "clue": {
     "text": "The most hale could be a goner in two ways",
     "enumeration": "9"
+   },
+   "solution": "STRONGEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The most hale",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 31,
+       "note": "one thing in another is placed within it, so letters go inside other letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "two ways",
+       "at": 34,
+       "gives": "STST",
+       "note": "a way is a street, ST, and there are two of them"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "could be a",
+         "at": 14,
+         "note": "could be suggests another possible form, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "goner",
+         "at": 25
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Even the healthiest person might die by either of two means.",
+     "walkthrough": "'Could be a' rearranges GONER into RONGE, and 'in' sets that between the two streets, ST and ST.",
+     "definitionFit": "Hale means robust and healthy, so the most hale person has the greatest vigour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ways"
+    }
    }
   },
   {
@@ -412,6 +1410,28 @@
    "clue": {
     "text": "Deal with an outing",
     "enumeration": "5"
+   },
+   "solution": "TREAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deal with",
+      "at": 0,
+      "meaning": "to handle, as a doctor handles an illness"
+     },
+     {
+      "text": "an outing",
+      "at": 10,
+      "meaning": "a pleasant trip laid on for someone's enjoyment"
+     }
+    ],
+    "explanation": {
+     "surface": "Handle the arrangements for a day trip.",
+     "definitionFit": "A doctor handling an illness deals with it, and a special excursion is an outing."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   }
  ]
