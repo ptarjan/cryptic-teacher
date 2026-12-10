@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 17 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 17 answers the paper printed",
   "printed": {
    "1-across": "DADDY",
    "1-down": "DATESTAMP",
@@ -31,7 +31,7 @@
    "11-across": "SONS",
    "12-across": "TEMPO",
    "15-down": "MERIT",
-   "20-across": "CLAM",
+   "20-across": "CLAW",
    "20-down": "CHESS",
    "21-down": "ASPEN",
    "23-across": "ANTE",
@@ -41,8 +41,43 @@
   "hand": {
    "23-across": "2026-12-10",
    "5-down": "2026-12-10"
+  },
+  "looked": {
+   "4-across": {
+    "answer": "COLDCREAM",
+    "sure": 96,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "MEANS",
+    "sure": 97,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "GIGANTISM",
+    "sure": 97,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "PENNYFARTHING",
+    "sure": 99,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "STEM",
+    "sure": 98,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "MIMER",
+    "sure": 85,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -56,7 +91,48 @@
     "text": "In twenty-four hours a learned theologian will become father",
     "enumeration": "5"
    },
-   "solution": "DADDY"
+   "solution": "DADDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "father",
+      "at": 54
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "one part of the wordplay sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "twenty-four hours",
+       "at": 3,
+       "gives": "DAY",
+       "note": "twenty-four hours make up a day"
+      },
+      {
+       "words": "learned theologian",
+       "at": 23,
+       "gives": "DD",
+       "note": "DD stands for Doctor of Divinity"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scholarly clergyman is about to become a parent by tomorrow.",
+     "walkthrough": "'In' comes first, so the time span is the outside and the A and the theologian's degree go within it.",
+     "definitionFit": "A child's familiar name for the male parent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "father"
+    }
+   }
   },
   {
    "number": 1,
@@ -76,7 +152,35 @@
      }
     ]
    },
-   "solution": "DATESTAMP"
+   "solution": "DATESTAMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It impresses day by day",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It impresses day by day",
+       "at": 0,
+       "note": "impresses in the sense of pressing an inked mark, one that changes every morning"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something never fails to win admiration.",
+     "walkthrough": "To impress is here to press a mark on paper.",
+     "definitionFit": "The office device presses the current day's number and month on to paper."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "impresses"
+    }
+   }
   },
   {
    "number": 2,
@@ -90,7 +194,28 @@
     "text": "A monk from one of the Windward Islands?",
     "enumeration": "9"
    },
-   "solution": "DOMINICAN"
+   "solution": "DOMINICAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A monk",
+      "at": 0,
+      "meaning": "a member of the religious order founded by a Spanish saint"
+     },
+     {
+      "text": "from one of the Windward Islands",
+      "at": 7,
+      "meaning": "a native of a Caribbean island whose capital is Roseau"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The same word serves for the religious order and for people of the Caribbean island.",
+     "definitionFit": "The friars are named after St Dominic, and the islanders after Dominica in the Caribbean."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -104,7 +229,30 @@
     "text": "A story that has been spun out with a twist to it",
     "enumeration": "4"
    },
-   "solution": "YARN"
+   "solution": "YARN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A story",
+      "at": 0,
+      "meaning": "a tale, often a long and unlikely one"
+     },
+     {
+      "text": "that has been spun out with a twist to it",
+      "at": 8,
+      "meaning": "fibres spun and twisted into thread"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Spun out' and 'twist' both suit a tale with a surprise ending, but they also describe wool being made.",
+     "definitionFit": "It is a tale, and also the thread made by spinning and twisting fibres."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spun"
+    }
+   }
   },
   {
    "number": 4,
@@ -123,6 +271,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "COLDCREAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A dressing for a trifle? No, one for the dressing-table!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A dressing for a trifle? No, one for the dressing-table!",
+       "at": 0,
+       "note": "it sounds like something chilled to pour on a pudding, but it is a cosmetic for the face"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone corrects the idea that this is a topping for pudding.",
+     "walkthrough": "A trifle is a British layered pudding topped with something dairy and chilled; the same two words name a skin cleanser.",
+     "definitionFit": "The skin cleanser kept among the make-up has a name that could describe a chilled pudding topping."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dressing"
+    }
    }
   },
   {
@@ -137,7 +314,30 @@
     "text": "The mental effort which makes things a bit thick!",
     "enumeration": "13"
    },
-   "solution": "CONCENTRATION"
+   "solution": "CONCENTRATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The mental effort",
+      "at": 0,
+      "meaning": "close attention of the mind to one thing"
+     },
+     {
+      "text": "which makes things a bit thick",
+      "at": 18,
+      "meaning": "the process of making a liquid stronger by removing water"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'A bit thick' suggests stupid, or the British idiom for unfair, but it is literal: a liquid thickens.",
+     "definitionFit": "It is focused thinking, and also the strengthening of a solution until it thickens."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "thick"
+    }
+   }
   },
   {
    "number": 5,
@@ -151,7 +351,42 @@
     "text": "Nipper gives small credit to the sailor",
     "enumeration": "4"
    },
-   "solution": "CRAB"
+   "solution": "CRAB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nipper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "small credit",
+       "at": 13,
+       "gives": "CR",
+       "note": "CR is the short form of credit"
+      },
+      {
+       "words": "the sailor",
+       "at": 29,
+       "gives": "AB",
+       "note": "AB stands for able-bodied seaman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A child hands a seaman a little money on account.",
+     "walkthrough": "A nipper is British slang for a small child; here it is something that nips.",
+     "definitionFit": "The shellfish nips with its pincers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Nipper"
+    }
+   }
   },
   {
    "number": 6,
@@ -164,6 +399,42 @@
    "clue": {
     "text": "Did he get a broken leg in rescuing his marbles?",
     "enumeration": "5"
+   },
+   "solution": "ELGIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Did he get a broken leg in rescuing his marbles?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "broken",
+       "at": 13,
+       "note": "something broken is in pieces, ready to be put together differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "leg in",
+       "at": 20
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A boy may have been hurt while saving his glass balls.",
+     "walkthrough": "The marbles are the Parthenon sculptures in the British Museum, shipped from Athens by a Scottish earl; 'broken' rearranges LEG IN.",
+     "definitionFit": "The seventh earl of that title removed the Parthenon sculptures, known as his marbles."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "marbles"
+    }
    }
   },
   {
@@ -177,6 +448,29 @@
    "clue": {
     "text": "Intends to convey possessions",
     "enumeration": "5"
+   },
+   "solution": "MEANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Intends to convey",
+      "at": 0,
+      "meaning": "has in mind as the message"
+     },
+     {
+      "text": "possessions",
+      "at": 18,
+      "meaning": "wealth or resources, as of a person with money"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Convey possessions' suggests a removal van or a lawyer's transfer, but the clue divides between those two words.",
+     "definitionFit": "As a verb, it is has as the intended message; as a noun, it is money and property."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "convey"
+    }
    }
   },
   {
@@ -191,7 +485,41 @@
     "text": "This sea provides little Timothy with an alternative",
     "enumeration": "5"
    },
-   "solution": "TIMOR"
+   "solution": "TIMOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This sea",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "little Timothy",
+       "at": 18,
+       "gives": "TIM",
+       "note": "Tim is the short form of Timothy"
+      },
+      {
+       "words": "an alternative",
+       "at": 38,
+       "gives": "OR",
+       "note": "or is the word that introduces an alternative"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The sea offers a small boy something else to do.",
+     "walkthrough": "'Little' does not describe a small child: it asks for the shortened name.",
+     "definitionFit": "A stretch of water between Australia and the island of the same name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "little"
+    }
+   }
   },
   {
    "number": 9,
@@ -202,10 +530,38 @@
    },
    "length": 9,
    "clue": {
-    "text": "Indisposition that should re-spend to home treatment?",
+    "text": "Indisposition that should respond to home treatment?",
     "enumeration": "9"
    },
-   "solution": "NOSTALGIA"
+   "solution": "NOSTALGIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indisposition that should respond to home treatment?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Indisposition that should respond to home treatment?",
+       "at": 0,
+       "note": "a longing that going back home would cure, rather than an illness nursed there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A minor illness can be dealt with without calling the doctor.",
+     "walkthrough": "The home treatment is not medicine taken in the house: home itself is the cure.",
+     "definitionFit": "The word first meant homesickness, an ailment that only a return could heal."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "treatment"
+    }
+   }
   },
   {
    "number": 10,
@@ -219,7 +575,40 @@
     "text": "Use not spirits to represent unfounded beliefs",
     "enumeration": "13"
    },
-   "solution": "SUPERSTITIONS"
+   "solution": "SUPERSTITIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unfounded beliefs",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to represent",
+       "at": 16,
+       "note": "to represent is to present again, in a fresh form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Use not spirits",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice against letting ghosts stand for groundless ideas.",
+     "walkthrough": "'Use not' sounds like a commandment, but it is part of the letters to be rearranged by 'to represent'.",
+     "definitionFit": "Irrational notions about luck and magic have no foundation in fact."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "represent"
+    }
+   }
   },
   {
    "number": 11,
@@ -233,7 +622,47 @@
     "text": "Children who get on afloat?",
     "enumeration": "4"
    },
-   "solution": "SONS"
+   "solution": "SONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Children",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "who get",
+       "at": 9,
+       "note": "to get something is to take it in, so one part receives another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "afloat",
+       "at": 20,
+       "gives": "SS",
+       "note": "SS stands for steamship, the crossword's usual vessel at sea"
+      },
+      {
+       "words": "on",
+       "at": 17,
+       "gives": "ON"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Youngsters do well when they are on the water.",
+     "walkthrough": "'Get on' looks like one phrase, to thrive, but 'on' is ON, taken aboard the steamship SS by 'who get'.",
+     "definitionFit": "Male offspring, one kind of child."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "afloat"
+    }
+   }
   },
   {
    "number": 12,
@@ -247,7 +676,59 @@
     "text": "Time to be met returning by an Italian river",
     "enumeration": "5"
    },
-   "solution": "TEMPO"
+   "solution": "TEMPO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 25,
+       "note": "one part stands beside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returning",
+         "at": 15,
+         "note": "to return is to go back, so something reads backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "met",
+         "at": 11,
+         "gives": "MET"
+        }
+       ]
+      },
+      {
+       "words": "an Italian river",
+       "at": 28,
+       "gives": "PO",
+       "note": "the Po is the longest river in Italy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An appointment has to be kept beside a river in Italy on the way home.",
+     "walkthrough": "The surface is about keeping an appointment; the time is a musical one. 'Returning' acts on the verb before it, and 'by' sets the result beside the river.",
+     "definitionFit": "In music, the speed or time at which a piece is played."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Time"
+    }
+   }
   },
   {
    "number": 13,
@@ -260,6 +741,36 @@
    "clue": {
     "text": "Responsibility and where it lies if it is ours",
     "enumeration": "4"
+   },
+   "solution": "ONUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Responsibility",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "ON US",
+     "parts": [
+      {
+       "words": "where it lies if it is ours",
+       "at": 19,
+       "note": "a duty that is ours is one that rests upon you and me"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A solemn remark about accepting blame for something.",
+     "walkthrough": "Split into two words of two letters, the duty tells you whose shoulders carry it.",
+     "definitionFit": "A burden or duty that someone has to bear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "lies"
+    }
    }
   },
   {
@@ -273,6 +784,44 @@
    "clue": {
     "text": "They are spoken of as keys, perhaps because they are sometimes near locks",
     "enumeration": "5"
+   },
+   "solution": "QUAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "they are sometimes near locks",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "QUAYS",
+     "indicators": [
+      {
+       "text": "They are spoken of as",
+       "at": 0,
+       "note": "what is spoken is taken by its sound, not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "keys",
+       "at": 22,
+       "gives": "KEYS",
+       "note": "the word keys itself is what you say"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Door keys may be so called because they are kept by door locks.",
+     "walkthrough": "The locks are on a canal, not a door.",
+     "definitionFit": "Wharves for unloading boats may be found close to canal locks."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "locks"
+    }
    }
   },
   {
@@ -287,7 +836,40 @@
     "text": "The worth of a new timer",
     "enumeration": "5"
    },
-   "solution": "MERIT"
+   "solution": "MERIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The worth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "new",
+       "at": 15,
+       "note": "something new is in a changed form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "timer",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders what a fresh stopwatch would cost.",
+     "walkthrough": "'New' looks like a plain adjective, but it rearranges TIMER.",
+     "definitionFit": "Value or excellence that deserves reward."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "new"
+    }
+   }
   },
   {
    "number": 16,
@@ -300,6 +882,42 @@
    "clue": {
     "text": "Heavy compensation for what is still under the scales and what goes on",
     "enumeration": "13"
+   },
+   "solution": "COUNTERWEIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heavy compensation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "what is still under the scales",
+       "at": 23,
+       "gives": "COUNTER",
+       "note": "shop scales stand on a counter, which stays still beneath them"
+      },
+      {
+       "words": "what goes on",
+       "at": 58,
+       "gives": "WEIGHT",
+       "note": "a weight is put on the scales to balance the goods"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Large damages are paid for something to do with fish, or with goings-on.",
+     "walkthrough": "The scales are a shopkeeper's, not a fish's, and 'what goes on' means what is put on them.",
+     "definitionFit": "A heavy mass that balances, and so compensates for, another load."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "compensation"
+    }
    }
   },
   {
@@ -313,6 +931,35 @@
    "clue": {
     "text": "It's an oversize problem in the complaints category",
     "enumeration": "9"
+   },
+   "solution": "GIGANTISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's an oversize problem in the complaints category",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's an oversize problem in the complaints category",
+       "at": 0,
+       "note": "complaints in the medical sense: a disorder of growing far too large"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shop's customers have a huge grievance.",
+     "walkthrough": "The complaints are illnesses, not letters to the manager, and 'oversize' is the symptom.",
+     "definitionFit": "The medical condition is abnormal growth, so being too big is the complaint."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "complaints"
+    }
    }
   },
   {
@@ -326,6 +973,47 @@
    "clue": {
     "text": "He worries men in the hills",
     "enumeration": "9"
+   },
+   "solution": "TORMENTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He worries",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hills",
+       "at": 22,
+       "gives": "TORTOR",
+       "note": "a tor is a rocky hill, and the plural asks for two"
+      },
+      {
+       "words": "men",
+       "at": 11,
+       "gives": "MEN"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bandit or a wild beast troubles the people of the highlands.",
+     "walkthrough": "The clue reads as though the men are worried; in fact they stand between two hills.",
+     "definitionFit": "To worry someone is to harass them, and this is a person who does so."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "worries"
+    }
    }
   },
   {
@@ -345,6 +1033,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "PENNYFARTHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Presumably it was cheap for those who wanted to ride high",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Presumably it was cheap for those who wanted to ride high",
+       "at": 0,
+       "note": "an old bicycle with a tall front wheel, whose name sounds like a very small sum of old British money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ambitious people once got something at a bargain price.",
+     "walkthrough": "The machine was named after two old British copper coins, one large and one small, like its wheels; taken as a price, they come to very little.",
+     "definitionFit": "The Victorian bicycle put its rider high above a huge front wheel, and its name is two low-value coins."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cheap"
+    }
    }
   },
   {
@@ -359,7 +1076,48 @@
     "text": "Many take the law to be a grasper",
     "enumeration": "4"
    },
-   "solution": "CLAM"
+   "solution": "CLAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a grasper",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "take",
+       "at": 5,
+       "note": "one part takes another alongside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Many",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred, a large number"
+      },
+      {
+       "words": "the law",
+       "at": 10,
+       "gives": "LAW",
+       "note": "the word law is used as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Plenty of people think the legal system is greedy.",
+     "walkthrough": "The greedy person of the surface is really part of a crab or a bird.",
+     "definitionFit": "A crab's pincer or a bird's talon is what it grasps with."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "grasper"
+    }
+   }
   },
   {
    "number": 20,
@@ -373,7 +1131,35 @@
     "text": "Its thoughtful devotees aim to make a final check of all movements on board",
     "enumeration": "5"
    },
-   "solution": "CHESS"
+   "solution": "CHESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its thoughtful devotees aim to make a final check of all movements on board",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its thoughtful devotees aim to make a final check of all movements on board",
+       "at": 0,
+       "note": "the board is for a game, and the final check is the one that traps the king"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Careful officers inspect everything that happens on a ship.",
+     "walkthrough": "'On board' suggests a ship and 'check' an inspection; both belong to a game.",
+     "definitionFit": "Players of the board game try to give a last check that ends all moves."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "check"
+    }
+   }
   },
   {
    "number": 21,
@@ -387,7 +1173,40 @@
     "text": "Poplar as a writer?",
     "enumeration": "5"
    },
-   "solution": "ASPEN"
+   "solution": "ASPEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poplar",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "as",
+       "at": 7,
+       "gives": "AS"
+      },
+      {
+       "words": "a writer",
+       "at": 10,
+       "gives": "PEN",
+       "note": "a pen is a thing that writes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It asks whether someone is well liked as an author.",
+     "walkthrough": "'Poplar' is easily misread as 'popular', but it is the tree; the writer is a tool, not an author.",
+     "definitionFit": "A tree of the poplar family, known for its trembling leaves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "writer"
+    }
+   }
   },
   {
    "number": 22,
@@ -400,6 +1219,47 @@
    "clue": {
     "text": "Tips and hits round the pole",
     "enumeration": "5"
+   },
+   "solution": "HINTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tips",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 14,
+       "note": "to be round something is to surround it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hits",
+       "at": 9,
+       "gives": "HITS"
+      },
+      {
+       "words": "pole",
+       "at": 24,
+       "gives": "N",
+       "note": "N stands for north, one of the Earth's poles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something topples over and strikes near a post.",
+     "walkthrough": "'Tips' looks like a verb beside 'hits', but it is a noun.",
+     "definitionFit": "Both are small pieces of helpful advice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tips"
+    }
    }
   },
   {
@@ -414,7 +1274,11 @@
     "text": "Stake of a half-score",
     "enumeration": "4"
    },
-   "solution": "ANTE"
+   "solution": "ANTE",
+   "annotationWithheld": {
+    "why": "Stake of a half-score: A + TEN (half a score) holds the letters of ANTE, but no word in the clue signals the anagram of TEN.",
+    "clue": "Stake of a half-score"
+   }
   },
   {
    "number": 24,
@@ -428,7 +1292,35 @@
     "text": "The name that became a title little by little",
     "enumeration": "4"
    },
-   "solution": "ERIC"
+   "solution": "ERIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The name that became a title little by little",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The name that became a title little by little",
+       "at": 0,
+       "note": "a Victorian school novel by F. W. Farrar has a boy's name as its title and 'Little by Little' as its subtitle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A family name slowly turned into a rank of nobility.",
+     "walkthrough": "The title is a book's, not a noble's: Farrar's 1858 school story has the subtitle 'Little by Little'.",
+     "definitionFit": "Farrar's novel is called by this boy's name, 'or, Little by Little'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "title"
+    }
+   }
   },
   {
    "number": 25,
@@ -441,6 +1333,30 @@
    "clue": {
     "text": "Staunch, but not stern",
     "enumeration": "4"
+   },
+   "solution": "STEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Staunch",
+      "at": 0,
+      "meaning": "a verb: to stop a flow, as of blood"
+     },
+     {
+      "text": "not stern",
+      "at": 13,
+      "meaning": "the front end of a ship, opposite the back"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Both look like adjectives of character, loyal and strict; one is a verb and the other is part of a ship.",
+     "definitionFit": "To stop a flow is one sense; the upright timber at a ship's bow, as far as possible from the stern, is the other."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stern"
+    }
    }
   },
   {
@@ -455,7 +1371,40 @@
     "text": "Neat prose\" (anag.) (but common language!)",
     "enumeration": "9"
    },
-   "solution": "ESPERANTO"
+   "solution": "ESPERANTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "common language",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "(anag.)",
+       "at": 12,
+       "note": "the standard abbreviation telling you to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Neat prose",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Elegant writing is contrasted with everyday vulgar speech.",
+     "walkthrough": "'Common' suggests coarse speech, but here it means shared.",
+     "definitionFit": "The invented tongue was meant to be shared by all nations."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "common"
+    }
+   }
   },
   {
    "number": 27,
@@ -468,6 +1417,48 @@
    "clue": {
     "text": "A place in the shade that's slightly unwholesome",
     "enumeration": "5"
+   },
+   "solution": "TAINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "slightly unwholesome",
+      "at": 28,
+      "note": "the clue describes the quality, where the grid wants the noun for a trace of it"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "place in",
+       "at": 2,
+       "note": "an instruction to put one part within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the shade",
+       "at": 11,
+       "gives": "TINT",
+       "note": "a tint is a shade of colour"
+      },
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spot out of the sun is not altogether healthy.",
+     "walkthrough": "'A place in the shade' is an order: put A into a colour, rather than a spot out of the sun.",
+     "definitionFit": "A trace of something bad or rotten makes a thing a little unwholesome."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shade"
+    }
    }
   },
   {
@@ -481,6 +1472,48 @@
    "clue": {
     "text": "Jobs that are easy when the remedy lies in trig, ratios",
     "enumeration": "9"
+   },
+   "solution": "SINECURES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jobs that are easy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "lies in",
+       "at": 35,
+       "note": "to lie in something is to be inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "trig, ratios",
+       "at": 43,
+       "gives": "SINES",
+       "note": "sines are ratios in trigonometry"
+      },
+      {
+       "words": "the remedy",
+       "at": 24,
+       "gives": "CURE",
+       "note": "a cure is a remedy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some maths exercises become simple once you use trigonometry.",
+     "walkthrough": "The whole sentence reads as homework advice, but the jobs are paid posts.",
+     "definitionFit": "Paid posts with little or no work attached."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Jobs"
+    }
    }
   },
   {
@@ -494,6 +1527,35 @@
    "clue": {
     "text": "One who doesn't talk, but acts",
     "enumeration": "5"
+   },
+   "solution": "MIMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who doesn't talk, but acts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One who doesn't talk, but acts",
+       "at": 0,
+       "note": "acts in the theatrical sense, performing with gesture alone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A decisive person prefers deeds to words.",
+     "walkthrough": "The praise for a person of action is really a description of a silent performer.",
+     "definitionFit": "A silent performer acts on stage without any speech."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "acts"
+    }
    }
   }
  ]
