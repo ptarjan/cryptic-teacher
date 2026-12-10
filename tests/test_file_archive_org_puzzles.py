@@ -7625,7 +7625,7 @@ try:
         return p
     vs_real = f.crop_cell_probs
     vs_out = []
-    for own, vlm_, corpus in ((0.3, {"1-across"}, {"BAT"}), (0.3, (), {"BAT"}), (0.1, {"1-across"}, {"BAT"}), (0.3, (), {"BIT"})):
+    for own, vlm_, corpus in ((0.3, {"1-across"}, {"BAT"}), (0.3, (), {"BAT"}), (0.1, {"1-across"}, {"BAT"}), (0.3, (), {"OPEN"})):
         tso.corpus_words = lambda corpus=corpus: corpus
         f.crop_cell_probs = lambda crop, grid, own=own: vs_probs(own)
         got, info, _ = f.checked_answers(vs_es, dict(uc_part), ht_grid, vs_en, {}, Path(__file__), vlm=vlm_)
@@ -7634,7 +7634,7 @@ try:
     check("checked_answers keeps the VLM's BAT that uncrossed would drop for BIT (I .6, A .3) where vlm_stands keeps it; "
           "the grid reader's own BAT (no VLM word) stands too where BAT is an attested answer and BIT is none (ATTESTED_LONE, "
           "no vlmStood); not a VLM word whose A the classifier reads at .1 (ATTESTED_LONE leaves the VLM's words to vlm_stands), "
-          "nor the reader's BAT when it is no attested answer",
+          "nor the reader's BAT when it is no attested answer (nor BIT, which would be filed for it)",
           [("BAT", ["1-across"]), ("BAT", None), (None, None), (None, None)], vs_out)
 finally:
     tso.corpus_words, tso.filed_words = vs_corpus, vs_filed
