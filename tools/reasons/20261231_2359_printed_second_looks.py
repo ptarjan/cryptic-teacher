@@ -11,7 +11,7 @@ from fix_reasons import Reason
 
 TEXT = ("Page whose reread was refused whole because a light the paper printed was still listed as second-solved or to be solved "
         "again: the writer now takes printed lights out of those lists, for every paper")
-REREAD = "2026-12-10T23:30:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-10T22:24:00+00:00"
 
 
 def refused(v):

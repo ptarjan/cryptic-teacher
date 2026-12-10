@@ -165,7 +165,9 @@ finally:
 check("a joined file's held clue with a neighbour's cut words takes the reread's", "1-across" in got, got)
 check("a held clue the reread merely drops a word of stays", "2-across" not in got, got)
 check("a held clue the reread replaces with another line stays", "3-across" not in got, got)
-check("outside a joined file the three-clue rule stands", not fa.glue_mended(clued(JOINED_OLD), clued(JOINED_NEW)))
+# CLAIMED_RUN: "in this establish" stands whole in 4 across's letters, so that one clue mends without the joined flag.
+got = fa.glue_mended(clued(JOINED_OLD), clued(JOINED_NEW))
+check("outside a joined file a run another clue claims is mended, the rest stay", got == {"1-across"}, got)
 # A held light with no clue text (Times 1938-06-21's file) is no neighbour to compare with, and no crash.
 blank = clued(JOINED_OLD)
 blank["entries"][3]["clue"]["text"] = None

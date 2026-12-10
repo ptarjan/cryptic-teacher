@@ -14,7 +14,7 @@ from fix_reasons import Reason
 
 TEXT = ("Page whose title was refused as no number near its date's, though the filed neighbours either side leave the day exactly "
         "one number: that number is taken (Independent 1993-01..02 and any paper)")
-REREAD = "2026-12-10T23:30:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-10T22:24:00+00:00"
 
 
 def day_of(row):
