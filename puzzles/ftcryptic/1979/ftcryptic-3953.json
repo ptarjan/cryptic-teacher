@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "29 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 18 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "29 entries, 52 crossings, 0 conflicts, agrees with the 18 answers the paper printed",
   "printed": {
    "1-across": "FORMBY",
    "2-down": "REPLETE",
@@ -38,8 +38,28 @@
    "24-across": "ASSUMED",
    "25-across": "TOTNES",
    "26-across": "USHERS"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "FROZE",
+    "sure": 95,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "TOSSINGUP",
+    "sure": 95,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "NEEDS",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -53,7 +73,48 @@
     "text": "Behaviour that gets by in ..Lancs",
     "enumeration": "6"
    },
-   "solution": "FORMBY"
+   "solution": "FORMBY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in ..Lancs",
+      "at": 23,
+      "note": "Lancs is short for Lancashire, an English county; the clue wants a place there"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "that gets",
+       "at": 10,
+       "note": "something that gets an extra has it attached, so one part follows the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Behaviour",
+       "at": 0,
+       "gives": "FORM",
+       "note": "form is conduct, as in 'it is bad form to boast'"
+      },
+      {
+       "words": "by",
+       "at": 20,
+       "gives": "BY"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A way of carrying on that just about passes muster in Lancashire.",
+     "walkthrough": "'gets by' reads as 'is just good enough', but 'by' is simply itself. Lancs is Lancashire, the north-west English county that this seaside town historically belonged to.",
+     "definitionFit": "It is a seaside town north of Liverpool, historically part of the county of Lancashire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "by"
+    }
+   }
   },
   {
    "number": 1,
@@ -66,6 +127,35 @@
    "clue": {
     "text": "Dried up — owing to the cold?",
     "enumeration": "5"
+   },
+   "solution": "FROZE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dried up — owing to the cold?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dried up — owing to the cold",
+       "at": 0,
+       "note": "an actor dries up when the lines will not come; the second half hints at a drop in temperature that would stop you too"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has lost its moisture because of cold weather.",
+     "walkthrough": "'Dried up' is theatre talk for forgetting your lines and standing there unable to go on; the cold is the literal sense of the same word.",
+     "definitionFit": "An actor who stopped dead, lines forgotten, did this, as does water in winter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Dried"
+    }
    }
   },
   {
@@ -80,7 +170,48 @@
     "text": "The French boy in 3 is confused and full up",
     "enumeration": "7"
    },
-   "solution": "REPLETE"
+   "solution": "REPLETE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "full up",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is confused",
+       "at": 20,
+       "note": "something confused is in a muddle, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The French",
+       "at": 0,
+       "gives": "LE",
+       "note": "le is French for 'the'"
+      },
+      {
+       "words": "boy in 3",
+       "at": 11,
+       "gives": "PETER",
+       "note": "a boy's name is the second word of the answer at 3 Down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bewildered young Frenchman has eaten all he can.",
+     "walkthrough": "'3' points at 3 Down, which contains the boy's name. 'French' is not his nationality: 'The French' is LE.",
+     "definitionFit": "Well filled, especially with food, so having no room for more."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 3,
@@ -91,7 +222,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Conservative disciple shows. ' signs of departure",
+    "text": "Conservative disciple shows signs of departure",
     "enumeration": "4,5",
     "separators": [
      {
@@ -100,7 +231,42 @@
      }
     ]
    },
-   "solution": "BLUEPETER"
+   "solution": "BLUEPETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "signs of departure",
+      "at": 28,
+      "note": "plural in the clue, but the answer is a single signal"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Conservative",
+       "at": 0,
+       "gives": "BLUE",
+       "note": "blue is the colour of Britain's Conservative Party"
+      },
+      {
+       "words": "disciple",
+       "at": 13,
+       "gives": "PETER",
+       "note": "Peter was one of the twelve disciples of Jesus"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A loyal Tory follower looks about to leave the party.",
+     "walkthrough": "The departure is a ship's: this flag is hoisted when a vessel is about to sail.",
+     "definitionFit": "The blue flag with a white square that a ship flies when ready to leave port."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "departure"
+    }
+   }
   },
   {
    "number": 4,
@@ -114,7 +280,41 @@
     "text": "Shows little interest with performance unimpaired",
     "enumeration": "6"
    },
-   "solution": "INTACT"
+   "solution": "INTACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unimpaired",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Shows little interest",
+       "at": 0,
+       "gives": "INT",
+       "note": "'little' asks for a shortened form: int. is the abbreviation of interest"
+      },
+      {
+       "words": "performance",
+       "at": 27,
+       "gives": "ACT",
+       "note": "an act is a performance on stage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is bored, yet performs as well as ever.",
+     "walkthrough": "'little interest' is not boredom: it is the word 'interest' made little, its abbreviation.",
+     "definitionFit": "Something left whole and undamaged has not been impaired."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "little"
+    }
+   }
   },
   {
    "number": 5,
@@ -128,7 +328,53 @@
     "text": "Engineer with trap turns up in the river",
     "enumeration": "5"
    },
-   "solution": "NIGER"
+   "solution": "NIGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the river",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turns up",
+       "at": 19,
+       "note": "in a down entry, turning upwards means reading from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Engineer",
+         "at": 0,
+         "gives": "RE",
+         "note": "RE is the Royal Engineers, the British army corps"
+        },
+        {
+         "words": "trap",
+         "at": 14,
+         "gives": "GIN",
+         "note": "a gin is a snare for catching animals"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A technician carrying a snare is found in the water.",
+     "walkthrough": "'turns up' does not mean arrives: it flips REGIN, both pieces together.",
+     "definitionFit": "The great West African waterway that reaches the sea in a delta."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
+   }
   },
   {
    "number": 6,
@@ -142,7 +388,36 @@
     "text": "Friendly, but questions my competence",
     "enumeration": "7"
    },
-   "solution": "AMIABLE"
+   "solution": "AMIABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Friendly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "AM I ABLE",
+     "parts": [
+      {
+       "words": "questions my competence",
+       "at": 14,
+       "note": "someone doubting their own ability would ask themselves this in three words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person is pleasant to me but doubts I can do the job.",
+     "walkthrough": "The questioner is not someone else: 'my' shows the speaker asking about their own ability.",
+     "definitionFit": "Good-natured and easy to get on with, as a friendly person is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "questions"
+    }
+   }
   },
   {
    "number": 7,
@@ -161,6 +436,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TOSSINGUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A spin before the match involves the captains",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A spin before the match involves the captains",
+       "at": 0,
+       "note": "the spin is a coin's, sent into the air to decide which side bats or kicks off first"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The team leaders go for a drive before the game.",
+     "walkthrough": "'spin' suggests a drive, or cricket bowling; it is the coin flipped by the two captains to settle who starts.",
+     "definitionFit": "Before a game the captains flip a coin to decide who starts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spin"
+    }
    }
   },
   {
@@ -175,7 +478,41 @@
     "text": "Cause perplexity in England, but no more in France",
     "enumeration": "7"
    },
-   "solution": "NONPLUS"
+   "solution": "NONPLUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cause perplexity in England",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "no",
+       "at": 33,
+       "gives": "NON",
+       "note": "the French for 'no'"
+      },
+      {
+       "words": "more in France",
+       "at": 36,
+       "gives": "PLUS",
+       "note": "plus is the French word for more"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something that baffles the English no longer troubles the French.",
+     "walkthrough": "'in England' and 'in France' name the languages: an English verb, spelt by two French words.",
+     "definitionFit": "To leave someone baffled, at a loss what to say or do, as an English verb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "France"
+    }
+   }
   },
   {
    "number": 9,
@@ -186,10 +523,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "Not 'in favour of a commander this month",
+    "text": "Not in favour of a commander this month",
     "enumeration": "7"
    },
-   "solution": "AGAINST"
+   "solution": "AGAINST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not in favour of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a commander",
+       "at": 17,
+       "gives": "AGA",
+       "note": "an aga was a commander in the Ottoman Empire"
+      },
+      {
+       "words": "this month",
+       "at": 29,
+       "gives": "INST",
+       "note": "inst., short for instant, means 'of this month' in old business letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has gone off a military leader for the time being.",
+     "walkthrough": "Old business letters wrote 'the 5th inst.' for the fifth of the present month.",
+     "definitionFit": "Someone opposed to a plan is not for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "month"
+    }
+   }
   },
   {
    "number": 10,
@@ -203,7 +574,47 @@
     "text": "Turns to spank -some representative",
     "enumeration": "9"
    },
-   "solution": "SPOKESMAN"
+   "solution": "SPOKESMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "representative",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Turns to",
+       "at": 0,
+       "note": "one thing turns to another by changing form, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "spank",
+       "at": 9,
+       "note": "taken as written"
+      },
+      {
+       "words": "some",
+       "at": 16,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone resorts to smacking an elected delegate.",
+     "walkthrough": "'some' seems to belong with 'representative', but it is part of the letters that 'Turns to' rearranges.",
+     "definitionFit": "A person who talks on behalf of a group represents it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Turns"
+    }
+   }
   },
   {
    "number": 11,
@@ -223,7 +634,35 @@
      }
     ]
    },
-   "solution": "PETERPIPER"
+   "solution": "PETERPIPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Alliterative collector of condiments",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Alliterative collector of condiments",
+       "at": 0,
+       "note": "think of a tongue-twister whose hero gathers something hot for the table, nearly every word starting with the same letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone whose hobby is salt cellars and mustard pots.",
+     "walkthrough": "The tongue-twister says this person picked a peck of pickled pepper; 'collector' means picker, not hobbyist.",
+     "definitionFit": "The tongue-twister's hero picked a peck of pickled pepper, all the words beginning with P."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "collector"
+    }
+   }
   },
   {
    "number": 12,
@@ -237,7 +676,48 @@
     "text": "You, must have direction in a great vessel",
     "enumeration": "4"
    },
-   "solution": "BRIG"
+   "solution": "BRIG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vessel",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "one part sits within the other, so it is placed inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a great",
+       "at": 28,
+       "gives": "BIG",
+       "note": "great means big, as in a great lump"
+      },
+      {
+       "words": "You, must have direction",
+       "at": 0,
+       "gives": "R",
+       "note": "the direction is right, shortened to R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice to a sailor: a large ship needs steering.",
+     "walkthrough": "'great vessel' reads as one phrase, but 'great' is wordplay and 'vessel' alone is the definition.",
+     "definitionFit": "A two-masted sailing ship, so one kind of vessel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "great"
+    }
+   }
   },
   {
    "number": 13,
@@ -250,6 +730,39 @@
    "clue": {
     "text": "Fold seen in stirrup-leathers",
     "enumeration": "5"
+   },
+   "solution": "PLEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fold",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "seen in",
+       "at": 5,
+       "note": "what you want is visible within the text that follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stirrup-leathers",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crease in the straps that hold a rider's stirrups.",
+     "walkthrough": "The run crosses the hyphen, taking the end of one half and the start of the other.",
+     "definitionFit": "A crease pressed or stitched into cloth, as in a skirt."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -269,6 +782,48 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "POORSTART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Insufficient advantage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 39,
+       "note": "one part is added on to the other, so they are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the hard-up",
+       "at": 42,
+       "gives": "POOR",
+       "note": "people who are hard-up are poor"
+      },
+      {
+       "words": "surprise",
+       "at": 30,
+       "gives": "START",
+       "note": "a start is a jump of surprise"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People short of money are startled to gain so little.",
+     "walkthrough": "'to' adds the surprise onto the hard-up, so the pieces run opposite to the clue's order.",
+     "definitionFit": "A start is an advantage given in a race; a poor one is too small."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hard-up"
+    }
    }
   },
   {
@@ -289,7 +844,42 @@
      }
     ]
    },
-   "solution": "KEENEDGE"
+   "solution": "KEENEDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of a sharp razor",
+      "at": 22,
+      "note": "the clue wants what belongs to such a razor"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Wake",
+       "at": 0,
+       "gives": "KEEN",
+       "note": "to wake the dead is to hold a vigil and lament, which is to keen"
+      },
+      {
+       "words": "advantage",
+       "at": 12,
+       "gives": "EDGE",
+       "note": "an edge is an advantage over a rival"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Getting up in the morning to enjoy a well-honed shave.",
+     "walkthrough": "'Wake' looks like getting up; it is the mourning at an Irish funeral.",
+     "definitionFit": "A razor that is sharp has a blade with a fine cutting side, so this belongs to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wake"
+    }
+   }
   },
   {
    "number": 15,
@@ -303,7 +893,48 @@
     "text": "Trains Fleet Street in expenses",
     "enumeration": "9"
    },
-   "solution": "EXPRESSES"
+   "solution": "EXPRESSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trains",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "one part is placed within the other, splitting it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "expenses",
+       "at": 23,
+       "gives": "EXES",
+       "note": "exes is informal for expenses"
+      },
+      {
+       "words": "Fleet Street",
+       "at": 7,
+       "gives": "PRESS",
+       "note": "the London street that was home to the national newspapers, so the press"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone teaches newspaper journalists how to fill in their claims.",
+     "walkthrough": "'Trains' looks like a verb, 'teaches', but is a plural noun. Fleet Street in London was the home of Britain's newspapers.",
+     "definitionFit": "Fast railway services that stop at few stations."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Trains"
+    }
+   }
   },
   {
    "number": 16,
@@ -317,7 +948,27 @@
     "text": "Anxieties' in businesses",
     "enumeration": "8"
    },
-   "solution": "CONCERNS"
+   "solution": "CONCERNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anxieties",
+      "at": 0,
+      "meaning": "worries, things that trouble the mind"
+     },
+     {
+      "text": "businesses",
+      "at": 14,
+      "meaning": "firms, as in a family-run going one"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Worries trouble you, and commercial firms are called by the same word, as in 'a going concern'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -328,10 +979,34 @@
    },
    "length": 7,
    "clue": {
-    "text": "An insect, if: not, itself, is unsporting",
+    "text": "An insect, if not itself, is unsporting",
     "enumeration": "7"
    },
-   "solution": "CRICKET"
+   "solution": "CRICKET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An insect",
+      "at": 0,
+      "meaning": "a chirping relative of the grasshopper"
+     },
+     {
+      "text": "if not itself, is unsporting",
+      "at": 11,
+      "meaning": "put 'not' before the word and you have a British idiom for unfair behaviour"
+     }
+    ],
+    "explanation": {
+     "surface": "A bug behaves badly when out of sorts.",
+     "walkthrough": "In British English, unfair conduct is said to be 'not' this, after the bat-and-ball game known for fair play.",
+     "definitionFit": "The chirping insect shares its name with the game, and 'not cricket' is the British idiom for unfair."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "itself"
+    }
+   }
   },
   {
    "number": 18,
@@ -350,6 +1025,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PUTUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get lodgings",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "whichever way you look at it",
+       "at": 13,
+       "note": "it reads the same from either end, forwards or backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Get lodgings",
+       "at": 0,
+       "gives": "PUTUP",
+       "note": "these definition words give the whole answer, and the answer is itself the palindrome: it reads the same from either end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "From every point of view, the thing to do is find a room.",
+     "walkthrough": "The idiom for 'however you consider the matter' is meant literally, as a direction of reading.",
+     "definitionFit": "To stay somewhere for the night, as in finding a room at an inn."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "look"
+    }
    }
   },
   {
@@ -364,7 +1075,48 @@
     "text": "Defame the armistice about this period",
     "enumeration": "7"
    },
-   "solution": "TRADUCE"
+   "solution": "TRADUCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Defame",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 21,
+       "note": "about means around, so one part surrounds the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the armistice",
+       "at": 7,
+       "gives": "TRUCE",
+       "note": "a truce is an agreement to stop fighting"
+      },
+      {
+       "words": "this period",
+       "at": 27,
+       "gives": "AD",
+       "note": "AD marks the present era of the calendar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An order to speak ill of a peace agreement from this time.",
+     "walkthrough": "'about this period' sounds like 'around now', but the period is the whole era since the birth of Christ.",
+     "definitionFit": "To speak ill of someone so as to damage their reputation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "period"
+    }
+   }
   },
   {
    "number": 20,
@@ -377,6 +1129,41 @@
    "clue": {
     "text": "It's a return to wine",
     "enumeration": "4"
+   },
+   "solution": "ASTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wine",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "return",
+       "at": 7,
+       "note": "to return is to come back, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It's a",
+       "at": 0,
+       "gives": "ITSA",
+       "note": "the letters as printed, without the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who gave up drinking is back on the bottle.",
+     "definitionFit": "A wine from the Italian town of that name in Piedmont, best known as sparkling spumante."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
    }
   },
   {
@@ -391,7 +1178,39 @@
     "text": "The lady of the manor has a talk with a girl",
     "enumeration": "10"
    },
-   "solution": "CHATELAINE"
+   "solution": "CHATELAINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The lady of the manor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a talk",
+       "at": 26,
+       "gives": "CHAT",
+       "note": "a chat is an informal talk"
+      },
+      {
+       "words": "a girl",
+       "at": 38,
+       "gives": "ELAINE",
+       "note": "Elaine is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The mistress of the big house has a word with a young woman.",
+     "definitionFit": "The French-derived word for the mistress of a castle or large country house."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -404,6 +1223,63 @@
    "clue": {
     "text": "Conservative for a start has gone wrong and got a dismissal",
     "enumeration": "5"
+   },
+   "solution": "CONGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a dismissal",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "for a start",
+         "at": 13,
+         "note": "only the beginning of the word is wanted, its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Conservative",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wrong",
+         "at": 34,
+         "note": "something wrong is out of order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gone",
+         "at": 29,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "spelling": "CONGÉ",
+    "explanation": {
+     "surface": "A Tory politician has slipped up and been sacked.",
+     "walkthrough": "'gone wrong' is fodder and signal, not a Tory's mistake: the letters of GONE make ONGE.",
+     "definitionFit": "A French loanword for leave to depart, and so for being sent away."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "start"
+    }
    }
   },
   {
@@ -417,6 +1293,32 @@
    "clue": {
     "text": "What fates impose, that men must — abide\" (Henry VI)",
     "enumeration": "5"
+   },
+   "solution": "NEEDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What fates impose, that men must — abide\" (Henry VI)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What fates impose, that men must — abide",
+       "at": 0,
+       "note": "a line from Shakespeare with a word missing: an old adverb meaning 'of necessity', common after 'must'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight quotation to complete, from Part Three of Shakespeare's Henry VI.",
+     "definitionFit": "The missing word is an adverb meaning 'of necessity', spoken by King Edward in Shakespeare's play."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -430,6 +1332,53 @@
    "clue": {
     "text": "Crooner takes refuge inside a London borough",
     "enumeration": "7"
+   },
+   "solution": "BARKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a London borough",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 8,
+       "note": "to take something is to hold it, so one part contains the other"
+      },
+      {
+       "text": "inside",
+       "at": 21,
+       "note": "one part goes within the other, between its letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Crooner",
+       "at": 0,
+       "gives": "BING",
+       "note": "Bing Crosby, the American crooner"
+      },
+      {
+       "words": "refuge",
+       "at": 14,
+       "gives": "ARK",
+       "note": "Noah's ark was a refuge from the Flood"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A singer of smooth ballads hides from fans somewhere in London.",
+     "walkthrough": "'takes refuge' reads as one phrase, but 'takes ... inside' says the singer holds the refuge. The place is in east London.",
+     "definitionFit": "An east London district, which gave its name to a borough (now paired with Dagenham)."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "takes"
+    }
    }
   },
   {
@@ -441,10 +1390,32 @@
    },
    "length": 7,
    "clue": {
-    "text": "The name'of some writers can'be taken for granted",
+    "text": "The name of some writers can be taken for granted",
     "enumeration": "7"
    },
-   "solution": "ASSUMED"
+   "solution": "ASSUMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The name of some writers",
+      "at": 0,
+      "meaning": "describes a pen-name such as George Eliot, adopted and not the writer's own"
+     },
+     {
+      "text": "taken for granted",
+      "at": 32,
+      "meaning": "supposed to be true without proof"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first definition describes the kind of name rather than giving a noun: a pen-name is a name taken on.",
+     "definitionFit": "A pseudonym is a name adopted for writing, and a fact supposed without proof is taken for granted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "taken"
+    }
+   }
   },
   {
    "number": 25,
@@ -455,10 +1426,56 @@
    },
    "length": 6,
    "clue": {
-    "text": "Despatched back to West ' Country town",
+    "text": "Despatched back to West Country town",
     "enumeration": "6"
    },
-   "solution": "TOTNES"
+   "solution": "TOTNES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "West Country town",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to",
+       "at": 16,
+       "gives": "TO",
+       "note": "taken as written"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 11,
+         "note": "going back, so what it points at is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Despatched",
+         "at": 0,
+         "gives": "SENT",
+         "note": "sent off, as with a parcel"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone or something is returned to a place in south-west England.",
+     "walkthrough": "'to' looks like a joining word but supplies the first two letters; 'back' turns SENT into TNES. The West Country is south-west England.",
+     "definitionFit": "A market town in Devon, in England's south-west."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "to"
+    }
+   }
   },
   {
    "number": 26,
@@ -469,10 +1486,61 @@
    },
    "length": 6,
    "clue": {
-    "text": "A female has the right in 'America to have 'escorts",
+    "text": "A female has the right in America to have escorts",
     "enumeration": "6"
    },
-   "solution": "USHERS"
+   "solution": "USHERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "escorts",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "one part is located within another, so it goes inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "America",
+       "at": 26,
+       "gives": "US",
+       "note": "US is the United States"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A female",
+         "at": 0,
+         "gives": "SHE",
+         "note": "she is a female, as in 'is it a he or a she?'"
+        },
+        {
+         "words": "the right",
+         "at": 13,
+         "gives": "R",
+         "note": "R is the abbreviation for right"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "American law entitles a woman to be accompanied.",
+     "definitionFit": "Shows people to their places, as those who escort guests or theatregoers do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   }
  ]
 }
