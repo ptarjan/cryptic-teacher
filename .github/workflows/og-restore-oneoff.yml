@@ -45,12 +45,15 @@ jobs:
           site="$RUNNER_TEMP/old-site"
           mkdir "$site"
           df -h / | tail -n 1
-          # The artifact is a zip around artifact.tar: streamed, never written whole.
+          # The artifact is a zip holding artifact.tar uncompressed ("stored", sizes in a
+          # trailing descriptor, which funzip cannot read): its data starts after the
+          # 30-byte local header and the 12-byte name "artifact.tar", at byte 43. It is
+          # streamed, never written whole; whatever follows the tar's end is drained.
           curl -sSL --fail --retry 3 \
             -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" \
-            | funzip \
-            | tar -x --wildcards --no-same-owner --no-same-permissions -C "$site" '*og/*'
+            | tail -c +43 \
+            | { tar -x --wildcards --no-same-owner --no-same-permissions -C "$site" '*og/*' || st=$?; cat > /dev/null; exit ${st:-0}; }
           ls -la "$site"
           find "$site" -type l | head -n 3
           echo "artifact holds $(find "$site/og" -maxdepth 1 -type f -name '*.png' | wc -l) puzzle card(s), $(find "$site/og" -type f | wc -l) file(s) under og/"
@@ -93,5 +96,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh cache list --key og- --sort created_at --json key,sizeInBytes,createdAt
+          gh cache list --repo "$GITHUB_REPOSITORY" --key og- --sort created_at --json key,sizeInBytes,createdAt
           gh api "repos/$GITHUB_REPOSITORY/actions/cache/usage" --jq '"cache total: \(.active_caches_size_in_bytes/1e9) GB"'
