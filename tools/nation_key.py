@@ -575,6 +575,16 @@ def notes_for(puzzle):
 # wrong length is dropped, and one that breaks a crossing is the noise, not our
 # answer (prune).
 CACHE = None
+#: Keys read off the page image by eye where the djvu text is too garbled to parse:
+#: {puzzle number: (ACROSS text, DOWN text, item id and leaf)}, as the paper prints them.
+MANUAL_KEYS = {
+    899: ("1 Gobbled; 5 Prepaid; 9 Imposts; 10 Earshot; 11 and 13 Loan sharks; 12 and 17 Rescue; "
+          "14 Dietary; 16 Dockers; 18 Suspend; 21, 24 and 6 The salt of the earth; 26 Sir; 27 Arena; "
+          "29 Uranium; 30 Dudgeon; 31 Humoral",
+          "1 Grilled; 2 Biplane; 3 Lasts; 4 Destroy; 5 and 28 Pressed for time; 7 Ash tree; 8 Detests; "
+          "15 Aye; 18 Scoffed; 19 Sutured; 20 Discern; 21 Through; 22 Atelier; 23 Trammel; 25 Exile; "
+          "27 Alarm", "nation192jannewy leaf n124"),
+}
 KEY_HEAD = re.compile(r"SOLUTION\s+TO\s+PUZZLE\s+N[O0]\.?\s*(\d{2,4})", re.I)
 KEY_ITEM = re.compile(r"^(\d{1,2})(?:\s+and\s+(\d{1,2})(?:\s+(across|down)\b)?)?\s+(.+)$", re.I | re.S)
 WINDOW_DAYS = 35
@@ -801,6 +811,12 @@ def grade(numbers, apply=False):
                 score = (agree, number == puzzle["number"])
                 if best is None or score > best[0]:
                     best = (score, key, ident)
+        if puzzle["number"] in MANUAL_KEYS:
+            across, down, where = MANUAL_KEYS[puzzle["number"]]
+            key = key_answers(puzzle, (across, down))
+            agree = sum(held.get(k) == v for k, v in key.items())
+            if best is None or agree >= best[0][0]:
+                best = ((agree, True), key, where)
         if best is None or best[0][0] * 4 < len(puzzle["entries"]):
             totals["nokey"].append(puzzle["number"])
             print(f"nation-{puzzle['number']}: no key found"
