@@ -20,7 +20,7 @@ assert gs.lags("independent", D(1996, 1, 24)) == (1,) and gs.lags("independent",
 assert gs.lags("sundaytel", D(1966, 7, 3)) == (7,) and gs.lags("sundaytimes", D(1960, 4, 24)) == (7,)
 
 unsolved = {"telegraph": ["1970-06-19"], "ftcryptic": ["2003-05-12"], "independent": [], "sundaytel": ["1966-07-03"],
-            "sundaytimes": [], "times": ["1977-05-28"]}
+            "sundaytimes": [], "times": ["1977-05-28"], "beelzebub": [], "indysunday": []}
 gs.unsolved = lambda series: unsolved[series]
 item = lambda prod, day: f"{prod}{day.year}"
 years = lambda prod, day: range(1925, 2011) if prod != "TTDA" else range(1930, 2015)

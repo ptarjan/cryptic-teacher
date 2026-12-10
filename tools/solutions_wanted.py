@@ -12,7 +12,8 @@ the Canberra Times' "Solution" article from Trove's index) and a status:
   b  downloaded, never read (no ledger row for that edition)
   c  read, and the puzzle still has no answers (the reader took none: #cryptic-desktop diagnoses)
   n  no source exists: a series no key is printed for, a date Gale holds no issue or crossword for, or
-     a year outside the archive. (A series with no host rule yet, e.g. the Listener, is "a", not "n".)
+     a year outside the archive, or a series we have no fetch for (books, TLS, Times Club and Quick).
+  u  a blog- or setter-keyed series (genius, toughie, ...) whose lack of a source is unproven: held like an "a".
 
 Release rule (released):
   * a recent puzzle (fetch_puzzle.still_worth_refreshing: inside the 90-day refresh window) is always
@@ -22,7 +23,7 @@ Release rule (released):
     request keeps it waiting: `pending`), it has stood in c for C_DAYS (7) and it is past C_NOT_BEFORE
     (12-17, a week after the hold began: #cryptic-desktop's reader fixes land first).
   * b: released after B_DAYS (21) in b: nobody has read the downloaded page by then.
-  * a: released after A_DAYS (45) in a: the fetch has had that long (a fetch that finds no issue or no
+  * a, u: released after A_DAYS (45) in a or u: the fetch has had that long (a fetch that finds no issue or no
     crossword turns the host into n at once).
   Days are counted from the day the puzzle was first seen in its current status (a status change, a
   fetch landing or a reread, starts the count again), kept in STATE. refresh() re-evaluates; the burn's
@@ -44,7 +45,13 @@ HOLD_SINCE = datetime.date(2026, 12, 10)
 C_DAYS, B_DAYS, A_DAYS = 7, 21, 45
 C_NOT_BEFORE = HOLD_SINCE + datetime.timedelta(days=7)
 #: Series no solution is printed for anywhere we could read (blog-keyed, book reprints, clues-only copies).
-SOURCELESS = {"book", "cryptic", "genius", "iosconcise", "toughie", "nation", "cyclops", "azed"}
+#: (Books, and series whose solution has no host rule and no fetch behind it: tls, the Times Club and Quick.)
+SOURCELESS = {"book", "tls", "timesclub", "timesquick"}
+#: Blog-keyed or setter-keyed series whose "no source" is NOT proven (12-10: the blog may hold the key and the parser
+#: have missed it, or an archive hold it): status u, held for A_DAYS like an unfetched page, then cold-solvable.
+UNVERIFIED = {"genius", "toughie", "iosconcise", "nation", "cyclops", "azed"}
+#: The old Guardian cryptic (series "cryptic", 1971-98): the next issue's archive.org scan prints the solution.
+GUARDIAN = {"cryptic": (1, 2)}
 #: series -> Gale product whose later issue prints its solution (solution_serving.host_dates gives the dates).
 GALE = {"times": "TTDA", "telegraph": "TGRH", "ftcryptic": "FTHA", "independent": "INDA",
         "sundaytel": "TGRH", "sundaytimes": "STHA", "beelzebub": "INDA", "indysunday": "INDA"}
@@ -59,7 +66,7 @@ def family(item):
     for key, fam in (("sundaytimes", "sundaytimes"), ("sundaytelegraph", "sundaytel"),
                      ("independentsunday", "indysunday"), ("independent", "independent"),
                      ("telegraph", "telegraph"), ("financialtimes", "ftcryptic"), ("galeft", "ftcryptic"),
-                     ("galetimes", "times"), ("newsuk", "times"), ("per_times", "times"), ("galetls", "tls")):
+                     ("theguardian", "cryptic"), ("galetimes", "times"), ("newsuk", "times"), ("per_times", "times"), ("galetls", "tls")):
         if key in s:
             return fam
     return None
@@ -96,13 +103,16 @@ def facts():
 
 
 def trove_facts():
-    """({date: [(article id, title)]} of the Canberra index's solution-titled hits, {article ids the Trove ledger holds})."""
+    """({date: [(article id, title)]} of the Canberra index's crossword-page hits, {article ids the Trove ledger holds}).
+    From 1982 the paper prints "Yesterday's solution" as a grid inside the NEXT day's crossword page article (measured
+    12-10 on 1985's index), so that article, not a separate "Solution" one, is the solution's page."""
     import scan_queue
     sols = {}
     for path in sorted((TROVE / "index").glob("*.jsonl")):
         for line in open(path, encoding="utf-8"):
             h = json.loads(line)
-            if re.search(r"olution", h.get("title") or "") and not re.search(r"quiz", h["title"], re.I):
+            if re.search(r"crossword|cryptic|quick|olution", h.get("title") or "", re.I) \
+                    and not re.search(r"quiz", h["title"], re.I):
                 day = datetime.datetime.strptime(h["date"], "%A %d %B %Y").date()
                 sols.setdefault(day, []).append((str(h["id"]), h["title"]))
     done = {str(a) for a in scan_queue._kept(scan_queue.LEDGERS["trove"], trove=True)}
@@ -143,14 +153,25 @@ def classify(row, fx, trove=None):
         out["how"] = "no solution is printed for this series (blog-keyed, a book or a copy of the clues)"
     elif ser == "canberra" and day:
         sols, done = trove
-        found = [(d, a, t) for k in (1, 2, 3) for d in [day + datetime.timedelta(days=k)] for a, t in sols.get(d, ())]
+        found = [(d, a, t) for k in (1, 2) for d in [day + datetime.timedelta(days=k)] for a, t in sols.get(d, ())]
         if not found:
             out.update(status="a", edition=f"trove/{(day + datetime.timedelta(days=1)).isoformat()}",
-                       how="Canberra prints 'Solution tomorrow'; Trove's index holds no solution article for the next days")
+                       how="Canberra prints 'Yesterday's solution' on the next crossword page; Trove's index holds no crossword article for the next 2 days")
         else:
-            d, a, t = found[0]
+            # Any of the next days' pages read counts; else one cached and not read.
+            d, a, t = next(((d, a, t) for d, a, t in found if a in done), found[0])
             out.update(status="c" if a in done else "b", edition=f"trove/{a}/{d.isoformat()}",
-                       how=f"Trove article '{t}' of {d}" + (" read by the Trove filer" if a in done else ", cached, not read"))
+                       how=f"next crossword page '{t}' of {d} prints the solution" + (", read by the Trove filer" if a in done else ", cached, not read"))
+    elif ser in GUARDIAN and day:
+        hosts = [day + datetime.timedelta(days=k) for k in GUARDIAN[ser]]
+        got = next((h for h in hosts if ("cryptic", h.isoformat()) in fx["read"]), None)
+        out.update(status="c" if got else "a", edition=f"TheGuardian/{(got or hosts[0]).isoformat()}",
+                   how="Guardian archive.org scan " + ("read, no solution taken" if got else "not read or not held: fetch_archive_org_editions"))
+    elif ser in UNVERIFIED:
+        out.update(status="u", how="blog- or setter-keyed: no source confirmed, none proven absent; held "
+                                   f"{A_DAYS} days for a blog/archive find")
+    elif ser in ("listener", "mephisto", "timesjumbo"):
+        out.update(status="a", how="Gale solution report/page via gale_fetch kinds (LISTENER/MEPHISTO/JUMBO solution kinds)")
     elif ser in GALE and day:
         hosts = [gale_status(ser, h, fx) for h in host_dates(ser, day)]
         live = [h for h in hosts if h[0] != "n"]
@@ -159,7 +180,7 @@ def classify(row, fx, trove=None):
     elif ser in GALE:
         out["how"] = "no date: no host edition can be named"
     else:
-        out.update(status="a", how="no host rule for this series yet (solution printed in a later issue or report)")
+        out["how"] = "no host rule and no fetch for this series: no source we can reach"
     return out
 
 
