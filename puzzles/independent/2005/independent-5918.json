@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 8 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 8 answers the paper printed",
   "printed": {
    "1-down": "SCALLOPED",
    "2-down": "SATCHEL",
@@ -28,8 +28,48 @@
    "21-down": "EXAMS",
    "23-across": "SMACKS",
    "25-across": "MISUSE"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "SESAME",
+    "sure": 98,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "CREASES",
+    "sure": 93,
+    "flag": false
+   },
+   "11-down": {
+    "answer": "CUTANDTHRUST",
+    "sure": 98,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "ORDER",
+    "sure": 94,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "LADDERED",
+    "sure": 96,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "EVENING",
+    "sure": 93,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "STAGES",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -42,6 +82,35 @@
    "clue": {
     "text": "Plant in opening statement?",
     "enumeration": "6"
+   },
+   "solution": "SESAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant in opening statement?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Plant in opening statement?",
+       "at": 0,
+       "note": "the statement is a magic command that opens a door, and one word of it is the name of a plant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has been slipped into a lawyer's or politician's first speech.",
+     "walkthrough": "Ali Baba says 'Open sesame' to unseal the thieves' cave, so the 'opening statement' is one that does the opening.",
+     "definitionFit": "It is a crop grown for its oily seeds, and the second word of Ali Baba's magic command to the cave door."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "opening"
+    }
    }
   },
   {
@@ -56,7 +125,39 @@
     "text": "Old places rebuilt with undulating borders",
     "enumeration": "9"
    },
-   "solution": "SCALLOPED"
+   "solution": "SCALLOPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with undulating borders",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "rebuilt",
+       "at": 11,
+       "note": "rebuilt means constructed afresh, so letters are put together in a new way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Old places",
+       "at": 0,
+       "note": "the letters to work with, as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ancient sites have been restored and given wavy edges.",
+     "definitionFit": "Such an edge is cut in a row of curves like a seashell's rim."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -70,7 +171,40 @@
     "text": "Bag has complicated latches",
     "enumeration": "7"
    },
-   "solution": "SATCHEL"
+   "solution": "SATCHEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bag",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "complicated",
+       "at": 8,
+       "note": "complicated means tangled up, so letters are twisted into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "latches",
+       "at": 20,
+       "note": "the letters to work with, as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of luggage has fiddly fastenings.",
+     "definitionFit": "It is a type of shoulder carrier, traditionally used for school books."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "complicated"
+    }
+   }
   },
   {
    "number": 3,
@@ -89,6 +223,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MORNINGGLORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "climber",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Early",
+       "at": 0,
+       "gives": "MORNING",
+       "note": "early can describe the first part of the day"
+      },
+      {
+       "words": "fame",
+       "at": 6,
+       "gives": "GLORY",
+       "note": "fame is great renown or honour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mountaineer becomes a celebrity at a young age.",
+     "walkthrough": "The 'climber' is a plant, not a mountaineer.",
+     "definitionFit": "It is a twining garden plant with trumpet-shaped flowers that scrambles up supports."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "climber"
+    }
    }
   },
   {
@@ -102,6 +271,58 @@
    "clue": {
     "text": "Father, perhaps, oddly cold before boy",
     "enumeration": "6"
+   },
+   "solution": "CLERIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Father, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 28,
+       "note": "before means what it follows is placed ahead of what comes next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "alternate",
+       "indicators": [
+        {
+         "text": "oddly",
+         "at": 17,
+         "note": "oddly points to the odd-numbered positions, so only every other letter is kept"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cold",
+         "at": 23
+        }
+       ]
+      },
+      {
+       "words": "boy",
+       "at": 35,
+       "gives": "ERIC",
+       "note": "Eric is a boy's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dad is strangely unfriendly in front of his son.",
+     "walkthrough": "'Father' suggests a parent; here it is the title of a priest.",
+     "definitionFit": "Father is the title of a priest, who is one kind of churchman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Father"
+    }
    }
   },
   {
@@ -115,6 +336,60 @@
    "clue": {
     "text": "Leaderless strike is hard, coarse and ill-mannered",
     "enumeration": "7"
+   },
+   "solution": "LOUTISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "coarse and ill-mannered",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Leaderless",
+         "at": 0,
+         "note": "without a leader means the letter at the front is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "strike",
+         "at": 11,
+         "gives": "CLOUT",
+         "note": "to clout is to strike"
+        },
+        {
+         "gives": "C"
+        }
+       ]
+      },
+      {
+       "words": "is",
+       "at": 18
+      },
+      {
+       "words": "hard",
+       "at": 21,
+       "gives": "H",
+       "note": "H is the abbreviation for hard, as on pencils"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A walkout with nobody in charge is tough, rough and rude.",
+     "walkthrough": "'strike' is a blow, not a walkout: CLOUT, 'Leaderless', leaves LOUT.",
+     "definitionFit": "A lout is a rough, rude young man, and this is how he behaves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "strike"
+    }
    }
   },
   {
@@ -128,6 +403,48 @@
    "clue": {
     "text": "Short animal, peculiar one with horn",
     "enumeration": "5"
+   },
+   "solution": "RHINO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Short animal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "peculiar",
+       "at": 14,
+       "note": "peculiar means odd, so letters appear in an unusual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 23,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "horn",
+       "at": 32,
+       "note": "letters to work with, as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small, odd-looking beast has a horn.",
+     "walkthrough": "'Short' describes the animal's name, not its legs, and 'peculiar' is the anagram signal. The words 'one with horn' also happen to describe the beast.",
+     "definitionFit": "The full name of this animal is rhinoceros, so this is its shortened form."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Short"
+    }
    }
   },
   {
@@ -141,6 +458,35 @@
    "clue": {
     "text": "They're sharp when pressed",
     "enumeration": "7"
+   },
+   "solution": "CREASES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They're sharp when pressed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They're sharp when pressed",
+       "at": 0,
+       "note": "the pressing is done with an iron, on trousers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people turn snappish when you put them under pressure.",
+     "walkthrough": "'pressed' means ironed, and 'sharp' means crisply defined.",
+     "definitionFit": "Ironing a pair of trousers gives the fold lines a crisp edge."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pressed"
+    }
    }
   },
   {
@@ -155,7 +501,42 @@
     "text": "Look up and down",
     "enumeration": "4"
    },
-   "solution": "PEEP"
+   "solution": "PEEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Look",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "up and down",
+       "at": 5,
+       "note": "in a column, the word reads the same from the bottom as from the top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Look",
+       "at": 0,
+       "gives": "PEEP",
+       "note": "these definition words give the whole answer, and the answer is itself the palindrome: it reads the same from either end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to cast their eyes in both directions.",
+     "walkthrough": "This is a down entry, so a palindrome reads alike both up and down.",
+     "definitionFit": "It means a quick or sly glance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 9,
@@ -168,6 +549,41 @@
    "clue": {
     "text": "Retired players can be demanding types",
     "enumeration": "8"
+   },
+   "solution": "EXACTORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "demanding types",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Retired",
+       "at": 0,
+       "gives": "EX",
+       "note": "someone retired from a job is an ex-holder of it"
+      },
+      {
+       "words": "players",
+       "at": 8,
+       "gives": "ACTORS",
+       "note": "players is an old word for people who perform on a stage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Former sports stars tend to be hard to please.",
+     "walkthrough": "The 'players' are on the stage, not the sports field.",
+     "definitionFit": "To exact a payment or tribute is to insist on it, so these people insist."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "players"
+    }
    }
   },
   {
@@ -181,6 +597,41 @@
    "clue": {
     "text": "Set out again in blue, ready for wedding",
     "enumeration": "6"
+   },
+   "solution": "NUBILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ready for wedding",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Set out again",
+       "at": 0,
+       "note": "set out again means laid out afresh, so letters are put in a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in blue",
+       "at": 14,
+       "note": "the letters to work with, as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bride dressed in blue sets off once more to get married.",
+     "walkthrough": "'Set out again' looks like starting a journey; it is the anagram signal for IN BLUE.",
+     "definitionFit": "Said of a young woman, it strictly means old enough to marry, from the Latin for taking a husband."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Set"
+    }
    }
   },
   {
@@ -204,6 +655,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CUTANDTHRUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spirited debate that originated among swordsmen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Spirited debate that originated among swordsmen",
+       "at": 0,
+       "note": "a lively exchange of arguments, whose name comes from two strokes made with a blade"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fencers began a lively argument.",
+     "walkthrough": "The debate did not begin with swordsmen; the phrase for it did, as slashing and stabbing became a metaphor for lively argument.",
+     "definitionFit": "The phrase names two sword strokes, slashing and stabbing, and now describes lively argument."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "originated"
+    }
    }
   },
   {
@@ -218,7 +697,41 @@
     "text": "Lurid cushion put out? It's beautiful!",
     "enumeration": "15"
    },
-   "solution": "PULCHRITUDINOUS"
+   "solution": "PULCHRITUDINOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's beautiful",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 18,
+       "note": "out can mean astray or in disorder, so letters lose their normal order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lurid cushion put",
+       "at": 0,
+       "note": "the letters to work with, as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gaudy cushion has been set out on display, and someone admires it.",
+     "walkthrough": "'put out' reads as one phrase, but 'put' is fodder and only 'out' is the anagram signal.",
+     "definitionFit": "A grand Latin-derived adjective for physically lovely; 'It's' just introduces the description."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 13,
@@ -231,6 +744,69 @@
    "clue": {
     "text": "A goal I scrambled, getting around left half in poor defence",
     "enumeration": "8"
+   },
+   "solution": "APOLOGIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "defence",
+      "at": 53
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "getting around",
+       "at": 20,
+       "note": "getting around something means surrounding it, so one part goes outside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "scrambled",
+         "at": 9,
+         "note": "scrambled means jumbled up, so letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A goal I",
+         "at": 0,
+         "note": "the letters to work with, as written"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "left half in",
+         "at": 35,
+         "note": "the left half of a word is its first two letters when it has four"
+        }
+       ],
+       "parts": [
+        {
+         "words": "poor",
+         "at": 48
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A footballer describes a scrappy goal scored by slipping past a weak back line.",
+     "walkthrough": "'poor defence' is split: 'poor' supplies PO, its 'left half'. 'getting around' wraps ALOGIA, the 'scrambled' A GOAL I, about it.",
+     "definitionFit": "It is a formal written justification of one's beliefs or conduct, not a row of footballers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "defence"
+    }
    }
   },
   {
@@ -244,6 +820,41 @@
    "clue": {
     "text": "House sanctions toward the left",
     "enumeration": "5"
+   },
+   "solution": "HOOKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "toward the left",
+      "at": 16,
+      "note": "loose as a phrase: it names the direction a golf shot or stroke takes, for a right-hander"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "House",
+       "at": 0,
+       "gives": "HO"
+      },
+      {
+       "words": "sanctions",
+       "at": 6,
+       "gives": "OKS",
+       "note": "to sanction something is to approve it, so sanctions means OKs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Parliament imposes penalties on the political left.",
+     "walkthrough": "'sanctions' suggests penalties but here means approves. 'toward the left' tempts you to look for a reversal; it is the definition, from golf.",
+     "definitionFit": "In golf, a right-handed player's shots of this kind curve off to that side."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sanctions"
+    }
    }
   },
   {
@@ -257,6 +868,46 @@
    "clue": {
     "text": "Rises above past arguments, infused with good",
     "enumeration": "9"
+   },
+   "solution": "OVERGROWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rises above",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "past",
+       "at": 12,
+       "gives": "OVER",
+       "note": "something past is finished, or over"
+      },
+      {
+       "words": "good",
+       "at": 41,
+       "gives": "G"
+      },
+      {
+       "words": "arguments",
+       "at": 17,
+       "gives": "ROWS",
+       "note": "rows are noisy arguments"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A virtuous person leaves old quarrels behind.",
+     "walkthrough": "'past arguments' reads as a phrase but splits in two; 'infused with' puts G inside ROWS.",
+     "definitionFit": "A plant does this when it gets taller than its neighbours or surroundings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rises"
+    }
    }
   },
   {
@@ -270,6 +921,34 @@
    "clue": {
     "text": "Religious community calling for a form of ceremony",
     "enumeration": "5"
+   },
+   "solution": "ORDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Religious community",
+      "at": 0,
+      "meaning": "a body of monks or nuns, such as the Benedictines"
+     },
+     {
+      "text": "calling for",
+      "at": 20,
+      "meaning": "a request for something, such as a meal in a restaurant"
+     },
+     {
+      "text": "a form of ceremony",
+      "at": 32,
+      "meaning": "the set pattern of a church service"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Three definitions run together as one phrase.",
+     "definitionFit": "The Benedictines are one; a request to a waiter is another; and the set pattern of a church service is the third."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "calling"
+    }
    }
   },
   {
@@ -284,7 +963,66 @@
     "text": "Marsupial gains nothing in surgery, on the whole",
     "enumeration": "7"
    },
-   "solution": "OPOSSUM"
+   "solution": "OPOSSUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Marsupial",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 36,
+       "note": "on means attached to, so one part adjoins the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 24,
+         "note": "in means one part sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "surgery",
+         "at": 27,
+         "gives": "OPS",
+         "note": "ops are surgical operations"
+        },
+        {
+         "words": "nothing",
+         "at": 16,
+         "gives": "O",
+         "note": "O looks like a zero, which is nothing"
+        }
+       ]
+      },
+      {
+       "words": "the whole",
+       "at": 39,
+       "gives": "SUM",
+       "note": "the sum of something is its whole amount"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An animal's operation has, by and large, done it no good.",
+     "walkthrough": "'on the whole' reads as 'generally', but 'on' joins the pieces and 'the whole' is SUM. 'in' puts O inside OPS.",
+     "definitionFit": "This American animal carries its young in a pouch, as kangaroos do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "whole"
+    }
+   }
   },
   {
    "number": 17,
@@ -298,7 +1036,11 @@
     "text": "Repeals — minister TEAMEDU ratifies about a quarter",
     "enumeration": "7"
    },
-   "solution": "REVOKES"
+   "solution": "REVOKES",
+   "annotationWithheld": {
+    "why": "Held as 'Repeals — minister TEAMEDU ratifies about a quarter': the stray 'TEAMEDU' was run into the clue and hides what the paper printed there (REV + OKS about E otherwise).",
+    "clue": "Repeals — minister TEAMEDU ratifies about a quarter"
+   }
   },
   {
    "number": 18,
@@ -311,6 +1053,35 @@
    "clue": {
     "text": "Having damage visible on leg following run?",
     "enumeration": "8"
+   },
+   "solution": "LADDERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having damage visible on leg following run?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Having damage visible on leg following run?",
+       "at": 0,
+       "note": "the run is a split in a pair of tights or stockings, not a jog"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A jogger comes home with an injured leg.",
+     "walkthrough": "A run in a pair of tights is what the British call a ladder.",
+     "definitionFit": "Tights with a run, called a ladder in Britain, show a torn strip down the leg."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "run"
+    }
    }
   },
   {
@@ -324,6 +1095,30 @@
    "clue": {
     "text": "Making uniform for E dinner time",
     "enumeration": "7"
+   },
+   "solution": "EVENING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Making uniform",
+      "at": 0,
+      "meaning": "getting rid of differences, as when levelling a score"
+     },
+     {
+      "text": "dinner time",
+      "at": 21,
+      "meaning": "the later part of the day, when the main meal is eaten"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is sewing an outfit to wear at the table.",
+     "walkthrough": "'uniform' looks like clothing; it means the same all over.",
+     "definitionFit": "Levelling things out is one sense; the hours after afternoon, when many people dine, are the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "uniform"
+    }
    }
   },
   {
@@ -351,6 +1146,47 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ONEOVERTHEEIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Merry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "individual",
+       "at": 6,
+       "gives": "ONE",
+       "note": "an individual is one person"
+      },
+      {
+       "words": "in charge of",
+       "at": 17,
+       "gives": "OVER",
+       "note": "someone in charge of others is over them"
+      },
+      {
+       "words": "crew",
+       "at": 30,
+       "gives": "THEEIGHT",
+       "note": "a rowing crew is often eight people, known as the eight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cheerful person is the captain of a ship.",
+     "walkthrough": "'Merry' is British understatement for drunk, and the answer is a British idiom for having had a drink too many.",
+     "definitionFit": "Both are British euphemisms for tipsy: the idiom suggests a drink beyond the eighth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Merry"
+    }
    }
   },
   {
@@ -365,7 +1201,53 @@
     "text": "Fire up with writing tests",
     "enumeration": "5"
    },
-   "solution": "EXAMS"
+   "solution": "EXAMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tests",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 5,
+         "note": "in a down entry, up means the letters climb from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Fire",
+         "at": 0,
+         "gives": "AXE",
+         "note": "to axe an employee is to dismiss them"
+        }
+       ]
+      },
+      {
+       "words": "writing",
+       "at": 13,
+       "gives": "MS",
+       "note": "MS is the abbreviation for manuscript, a piece of writing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Get people excited by setting them essay papers.",
+     "walkthrough": "'Fire up' reads as 'enthuse', but 'Fire' means dismiss and 'up' turns AXE into EXA.",
+     "definitionFit": "Both are formal checks of what a student knows."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fire"
+    }
+   }
   },
   {
    "number": 22,
@@ -378,6 +1260,42 @@
    "clue": {
     "text": "Occasion to gush over?",
     "enumeration": "4"
+   },
+   "solution": "TIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Occasion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 17,
+       "note": "over can mean turned over, so letters run the other way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gush",
+       "at": 12,
+       "gives": "EMIT",
+       "note": "to gush is to emit liquid in a stream"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An event so lovely that people rave about it.",
+     "walkthrough": "'gush over' reads as 'enthuse about', but 'over' is the reversal signal.",
+     "definitionFit": "Each is an instance when something happens, as in 'on that particular ...'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gush"
+    }
    }
   },
   {
@@ -392,7 +1310,30 @@
     "text": "Hints lead to kisses",
     "enumeration": "6"
    },
-   "solution": "SMACKS"
+   "solution": "SMACKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hints",
+      "at": 0,
+      "meaning": "slight traces or flavours of something"
+     },
+     {
+      "text": "kisses",
+      "at": 14,
+      "meaning": "loud ones, planted on the cheek"
+     }
+    ],
+    "explanation": {
+     "surface": "Dropping a few suggestions ends in romance.",
+     "walkthrough": "'lead to' simply joins the two definitions.",
+     "definitionFit": "A faint trace or flavour of something is one sense; a noisy peck on the cheek is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hints"
+    }
+   }
   },
   {
    "number": 24,
@@ -405,6 +1346,47 @@
    "clue": {
     "text": "Like a sugar lump, perhaps, or crumb of one when broken",
     "enumeration": "8"
+   },
+   "solution": "CUBIFORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like a sugar lump, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "when broken",
+       "at": 44,
+       "note": "something broken is in pieces, so letters are split up and put together differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "crumb of",
+       "at": 31,
+       "note": "letters to work with, as written"
+      },
+      {
+       "words": "one",
+       "at": 40,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Describing a lump of sugar, or a bit that has snapped off it.",
+     "walkthrough": "'one' looks like the sugar lump but is the Roman numeral I, which joins CRUMB OF in the anagram.",
+     "definitionFit": "Sugar lumps are typically little six-sided blocks, and this adjective describes that shape."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
    }
   },
   {
@@ -419,7 +1401,65 @@
     "text": "Prostitute, girl hanging around university, taking drug",
     "enumeration": "6"
    },
-   "solution": "MISUSE"
+   "solution": "MISUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prostitute",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 44,
+       "note": "taking means gaining something extra, so a further piece is added"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "hanging around",
+         "at": 17,
+         "note": "hanging around something means being on both sides of it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "girl",
+         "at": 12,
+         "gives": "MISS",
+         "note": "a girl may be addressed as miss"
+        },
+        {
+         "words": "university",
+         "at": 32,
+         "gives": "U"
+        }
+       ]
+      },
+      {
+       "words": "drug",
+       "at": 51,
+       "gives": "E",
+       "note": "E is the abbreviation for the drug ecstasy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sex worker loiters near a campus and does drugs.",
+     "walkthrough": "'Prostitute' looks like a noun, as the surface wants; it is a verb.",
+     "definitionFit": "As a verb, to prostitute a talent is to put it to an unworthy or wrong purpose."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Prostitute"
+    }
+   }
   },
   {
    "number": 26,
@@ -432,6 +1472,29 @@
    "clue": {
     "text": "Puts on old vehicles",
     "enumeration": "6"
+   },
+   "solution": "STAGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Puts on",
+      "at": 0,
+      "meaning": "presents a play or a show"
+     },
+     {
+      "text": "old vehicles",
+      "at": 8,
+      "meaning": "horse-drawn coaches that ran between stopping places"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Puts on' is theatrical, nothing to do with clothes.",
+     "definitionFit": "A theatre company does this with a play, and the horse-drawn coaches of old were called this for short."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Puts"
+    }
    }
   }
  ]
