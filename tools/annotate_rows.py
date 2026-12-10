@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+"""A clue an annotate run wrote as one array of values, opened into the object every later step reads.
+
+The array holds ROW's fields in that order with no key names, null for one that does not apply,
+and any other key (`andLit`, `printedClue`) in one object after them:
+
+    "3-down": ["ins<about>(...) + [right]R", "He heeds", {notes}, "<surface>", "<walkthrough>",
+               "<definitionFit>", "about", "none", false]
+
+The key names and their quotes were about 67 of the 330 output tokens a clue cost (550 sessions,
+2026-12-10). Every place is still written, so no question goes unasked (annotation.ASKED_FLAGS).
+`wp` is first because a double definition's `def` is itself an array: opening a clue
+`[["one", "two"]`, 2 of 28 trial runs shut the clue after the pair.
+
+A clue may still be an object: a patch's fields, `withheld`, a run from before this.
+"""
+import json
+import re
+
+import annotation
+
+ROW = ("wp", "def", "notes") + annotation.NESTED["explanation"] + annotation.NESTED["features"]
+# Where "none" is no answer but a null: it is one only where the run is asked for it
+# (annotation.NONE_KEYS, NO_JOKE).
+NULLED = ("wp", "def", "notes", "surface", "definitionFit")
+TYPES = {"wp": (str, list), "def": (str, list), "notes": dict, "definitionFit": (str, list), "aptDefinition": bool}
+ENTRY_ID = re.compile(r"\d+-(?:across|down)(?:/\d+)?")
+
+
+def from_row(row):
+    """The flat clue object array `row` stands for; ValueError says what is wrong with it."""
+    said = f"its array holds {', '.join(ROW)}, in that order, null for one that does not apply"
+    extra = row[len(ROW)] if len(row) == len(ROW) + 1 else {}
+    if not len(ROW) <= len(row) <= len(ROW) + 1 or not isinstance(extra, dict):
+        raise ValueError(f"{said}, then at most one object of other keys: {len(ROW)} values, not {len(row)}")
+    out = {k: v for k, v in zip(ROW, row) if v is not None and not (v == "none" and k in NULLED)}
+    wp, words = out.get("wp"), out.get("def")
+    if isinstance(wp, str) and isinstance(words, str) and "[" in words and not re.search(r"[\[(]", wp):
+        out["wp"], out["def"] = words, wp       # the two the other way round: clue words hold no bracket
+    for k, v in out.items():                    # a place skipped or doubled puts the wrong type in another
+        if not isinstance(v, TYPES.get(k, str)):
+            raise ValueError(f"{said}: the {k} place holds {json.dumps(v, ensure_ascii=False)[:60]}")
+    twice = sorted(set(out) & set(extra))
+    if twice:
+        raise ValueError(f"{said}: {', '.join(twice)} is given twice")
+    return {**out, **extra}
+
+
+def to_row(clue):
+    """from_row's array for the flat clue object `clue`."""
+    extra = {k: v for k, v in clue.items() if k not in ROW}
+    return [clue.get(k) for k in ROW] + ([extra] if extra else [])
+
+
+def from_rows(ann):
+    """(A run's {entry id: clue} with every array clue made its object, what is wrong with each
+    array left as it is)."""
+    out, bad = dict(ann), []
+    for eid, clue in ann.items():
+        if isinstance(clue, list) and ENTRY_ID.fullmatch(eid):
+            try:
+                out[eid] = from_row(clue)
+            except ValueError as e:
+                bad.append(f"{eid}: {e}")
+    return out, bad

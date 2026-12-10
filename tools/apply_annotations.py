@@ -50,6 +50,7 @@ session there is no model to read, so say who it was:
     python3 tools/apply_annotations.py 30098 ann.json --by claude-opus-5-5
 """
 import yield_cpu  # a nice-19 burn's session yields too
+import annotate_rows
 import copy
 import json
 import os
@@ -152,6 +153,9 @@ def load_annotations(spec):
     if not isinstance(data, dict):
         raise SystemExit(f"apply_annotations: {where} must be a JSON object keyed "
                          f"by entry id, got {type(data).__name__}")
+    data, bad = annotate_rows.from_rows(data)
+    if bad:
+        raise SystemExit(f"apply_annotations: {where}: fix these clues:\n" + "\n".join(bad))
     return data
 
 

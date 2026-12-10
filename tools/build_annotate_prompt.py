@@ -22,6 +22,7 @@ front of the model.
 import json
 import sys
 from pathlib import Path
+import annotate_rows
 import annotation
 import wordplay
 from fetch_puzzle import read_puzzle_file, resolve_puzzle
@@ -54,11 +55,13 @@ def examples():
     for pid, eid in EXAMPLES:
         puzzle = read_puzzle_file(resolve_puzzle(pid))
         entry = next(e for e in puzzle["entries"] if entry_id(e) == eid)
-        model = annotation.to_model(entry["annotation"])
+        model = annotation.flatten(annotation.to_model(entry["annotation"]))
+        # The prompt asks no note of a leaf that is its own letters; showing one, 5% of notes were this one.
+        model["notes"] = {k: v for k, v in model["notes"].items() if v != "taken as written"}
         clue = entry["clue"]
         out += [f"{pid} {eid}, \"{clue['text']}\" ({clue.get('enumeration', '')}), "
                 f"solution {entry['solution']}:", "",
-                "```json", "{" + json.dumps(eid) + ": " + json.dumps(model, ensure_ascii=False) + "}",
+                "```json", "{" + json.dumps(eid) + ": " + json.dumps(annotate_rows.to_row(model), ensure_ascii=False) + "}",
                 "```", ""]
     return out
 

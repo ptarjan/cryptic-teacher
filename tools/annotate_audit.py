@@ -353,7 +353,7 @@ def _text(content):
 
 BAG_PREFIX = "Annotate these crosswords"
 BAG_IDS = re.compile(r"^Annotate these crosswords[^:\n]*:\s*(.+?)\.(?:\s|$)", re.DOTALL)
-ENTRY_KEY = re.compile(r'^\s*"\d+-(?:across|down)"\s*:\s*\{', re.MULTILINE)
+ENTRY_KEY = re.compile(r'^\s*"\d+-(?:across|down)"\s*:\s*[{\[]', re.MULTILINE)
 
 
 def is_audited(first_user):

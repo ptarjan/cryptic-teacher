@@ -13,8 +13,9 @@ a clue not done yet, `{"withheld": "<why>"}` for one you cannot annotate honestl
 `group`), with wordplay for the whole answer; every other light in the group ("See 21") is `null`.
 
 ```json
-{"1-across": {...annotation...},
-"5-across": {...annotation...},
+{"1-across": [...the nine values of Schema...],
+"5-across": [...the nine values...],
+"8-down": {"withheld": "<why>"},
 "12-across": null}
 ```
 
@@ -72,14 +73,19 @@ no word list: `/usr/share/dict/words` is out of reach and other puzzles are not 
 
 ## Schema
 
-Each clue is one flat object, on one line in the file. `wp` is the parse as one line in the grammar of the Reference
+Each clue is one array of nine values, on one line in the file: the fields below in this order, without
+their names. Never leave a place out: one that does not apply is `null`. Any other key this prompt gives a clue (`andLit`, `wordplayOnly`,
+`printedClue`, `answer`...) goes in one object after the nine. `wp` is the parse as one line in the grammar of the Reference
 below; the check works out its letters at every step, and from it the clue type, link
 words, indicator operations and pieces, so you write none of those. Write `joke`,
-`aptDefinition` (The two flags, below), `misdirectedWord` and `walkthrough` on EVERY clue, a no as much as a yes; leave out any other key that is null or false.
+`aptDefinition` (The two flags, below), `misdirectedWord` and `walkthrough` on EVERY clue, a no as much as a yes (never `null`).
 
 ```
-def              exact clue words that define the answer; ["first", "second"] for a double definition
+"3-down": ["ins<about>([false statement]LIE, [gun]STEN) + [right]R", "He heeds", {"about": "about can mean surrounding, so one piece goes round another", "false statement": "a lie is an untrue statement", "gun": "a Sten is a British submachine gun of the Second World War", "right": "R is the abbreviation for right"}, "A man takes notice of an untrue claim concerning the right to bear arms.", "'Gun right' looks like one political phrase, and 'about' like 'concerning'; split the phrase, and the gun is a wartime British one.", "Someone who heeds is paying attention to what is said.", "about", "none", false],
+"16-down": [null, ["Playfully deceive", "child"], {"Playfully deceive": "to fool someone in fun", "child": "an informal word for a youngster"}, null, "It reads as one act, fooling a youngster; cut it in two and each half means the same word.", "Both are everyday senses: to joke with someone, and a young person.", "deceive", "none", false],
+
 wp               ins<in>([order]SORT, [Bird]TIT + [Chinese]CH + [woman]W)
+def              exact clue words that define the answer; ["first", "second"] for a double definition
 notes            {"<words as written in wp or def>": "why these words do this job here"}: every indicator and every leaf with letters
 surface          one sentence, 25 words max: what the clue pretends to be about
 walkthrough      1-2 sentences, 45 words max: what the parse cannot show; "none" if it shows everything
@@ -90,7 +96,7 @@ aptDefinition    true or false: is the definition itself witty? always written
 ```
 
 The check names these by where they are filed (`explanation.surface`, `features.joke`):
-that is your `surface`, your `joke`.
+that is your `surface`, your `joke`. A patch (Working here) names its fields.
 
 **Parsing.**
 - Every clue word has one job: in `def`, in a `[leaf]`, or in an `<indicator>` right
@@ -524,7 +530,7 @@ Rendered from the corpus in the shape you write; each passes every check.
 quiptic-619 11-across, "Fake folio made by a conservative is libellous" (10), solution DEFAMATORY:
 
 ```json
-{"11-across": {"def": "libellous", "wp": "ana<Fake>([folio]F + [made]) + [a] + [conservative]TORY", "notes": {"Fake": "something fake is invented or concocted, so these letters are reworked into a new arrangement", "made": "taken as written", "a": "taken as written", "conservative": "a Tory is a member of the UK Conservative Party"}, "surface": "A forged document produced by a Tory politician is defamatory.", "walkthrough": "'Fake' looks like an adjective describing the folio, but it is the anagram signal: F and 'made' rearrange to DEFAM. A Tory is a member of Britain's Conservative Party.", "definitionFit": "Libel is written defamation, so a libellous statement is one that damages a reputation falsely.", "aptDefinition": false, "misdirectedWord": "Fake", "joke": "none"}}
+{"11-across": ["ana<Fake>([folio]F + [made]) + [a] + [conservative]TORY", "libellous", {"Fake": "something fake is invented or concocted, so these letters are reworked into a new arrangement", "conservative": "a Tory is a member of the UK Conservative Party"}, "A forged document produced by a Tory politician is defamatory.", "'Fake' looks like an adjective describing the folio, but it is the anagram signal: F and 'made' rearrange to DEFAM. A Tory is a member of Britain's Conservative Party.", "Libel is written defamation, so a libellous statement is one that damages a reputation falsely.", "Fake", "none", false]}
 ```
 
 <!-- REFERENCE-END -->

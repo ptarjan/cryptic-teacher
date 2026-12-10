@@ -347,6 +347,8 @@ expression; none for a double definition), `notes` keyed by the words of any
 span as written (`#2` for a repeat), and `explanation`, `features`, `andLit`,
 `hiddenLetter`, `alteration`, `wordplaySource` as stored; `answer` only to correct a `(MODEL)`
 answer or to spell one with an apostrophe or accent (stored as `spelling`).
+A clue is written as one array of those values without their key names, which
+`tools/annotate_rows.py` opens into the object before anything else reads it.
 Both wit flags are answered on every clue (`joke` is `"none"` for no joke, stored as
 no key; `annotate_check.unflagged` asks for one left out).
 `annotation.from_model()` translates it to the stored annotation, evaluating the

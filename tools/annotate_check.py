@@ -83,6 +83,7 @@ from pathlib import Path
 from annotate_audit import rule_name, validator_templates
 import annotation
 import answer_typo
+import annotate_rows
 import apply_annotations
 import await_preamble
 import blog_post
@@ -704,6 +705,8 @@ def patch(pending, fix):
         if not isinstance(fields, dict):     # a whole annotation, or null
             ann[eid] = fields
             continue
+        if isinstance(ann[eid], list):       # an array open_rows could not read
+            return f"{eid}: give the whole clue in {fix.name}, as an array or an object, not some of its fields"
         if not ann[eid] or annotation.is_model(ann[eid]):
             # The run's shape: explanation and features flat in the clue, whichever
             # shape the file or the patch nests them in, so their keys merge one by one.
@@ -1140,6 +1143,19 @@ def _same_tail(first, rest):
     except ValueError:
         return False
     return again == first and not rest[end:].strip("}] \t\r\n`")
+
+
+def open_rows(pending):
+    """Write each clue `pending` gives as an array out as its object (annotate_rows), so
+    everything after this reads one shape; what is wrong with an array, or None."""
+    try:
+        ann = json.loads(pending.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None                # apply_annotations says where
+    opened, bad = annotate_rows.from_rows(ann) if isinstance(ann, dict) else (ann, [])
+    if opened != ann:
+        write_pending(pending, opened)
+    return f"write these clues of {pending.name} again (one --patch of whole clues):\n" + "\n".join(bad) if bad else None
 
 
 def two_values_refusal(pending):
@@ -2037,6 +2053,8 @@ def main(argv):
                 said = mend_json(each)
                 if said:
                     print(f"{each.name} did not parse; {said}\n")
+        # The _ann file's arrays only: one in the patch is that whole clue, replaced (as a bad one is).
+        open_rows(pending)
         err = patch(pending, Path(argv[2]) if len(argv) > 2 else None)
         if err:
             print(f"annotate_check {stem}: STOPPED — {err}")
@@ -2053,7 +2071,7 @@ def main(argv):
         mended = mend_json(pending)
         if mended:
             print(f"{pending.name} did not parse; {mended}\n")
-        refusal = two_values_refusal(pending)
+        refusal = two_values_refusal(pending) or open_rows(pending)
         if refusal:
             print(f"annotate_check {stem}: STOPPED — {refusal}")
             return 2

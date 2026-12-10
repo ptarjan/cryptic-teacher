@@ -217,6 +217,7 @@ def patch_bag(path, fix):
     file `path`; what is wrong, or None. A fix by Edit has to reproduce the
     file's bytes from memory and often misses; a patch names only fields."""
     import annotate_check
+    import annotate_rows
     try:
         bag, changes = json.loads(path.read_text(encoding="utf-8")), json.loads(fix.read_text(encoding="utf-8"))
     except (OSError, ValueError) as e:
@@ -226,7 +227,7 @@ def patch_bag(path, fix):
         return f"{fix.name} names puzzles {path.name} lacks: {', '.join(unknown)}"
     tmp, tmpfix = path.with_name("_patch_tmp_part.json"), path.with_name("_patch_tmp_fix.json")
     for pid, entries in changes.items():
-        tmp.write_text(json.dumps(bag[pid], ensure_ascii=False), encoding="utf-8")
+        tmp.write_text(json.dumps(annotate_rows.from_rows(bag[pid])[0], ensure_ascii=False), encoding="utf-8")
         tmpfix.write_text(json.dumps(entries, ensure_ascii=False), encoding="utf-8")
         err = annotate_check.patch(tmp, tmpfix)
         if err:
@@ -286,6 +287,7 @@ def field_left(pid):
 
 
 def check(path):
+    import annotate_rows
     path = Path(path)
     first = path.stem.removeprefix("_ann_bag_")
     try:
@@ -302,7 +304,12 @@ def check(path):
         if pid in done:
             continue
         check_slot.leave_if_orphaned()  # between puzzles: no file is half written
-        part = dict(part)
+        part, bad = annotate_rows.from_rows(part)
+        if bad:
+            print(f"--- {pid}\nwrite these clues again, whole:\n" + "\n".join(bad) + "\n")
+            failing.append(pid)
+            worst = max(worst, 2)
+            continue
         kept_msgs = file_keeps(pid, part.pop("_keep", None) or {})
         (TOOLS / f"_ann_{pid}.json").write_text(json.dumps(part, ensure_ascii=False, indent=1) + "\n",
                                                 encoding="utf-8")
