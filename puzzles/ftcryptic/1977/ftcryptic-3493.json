@@ -15,8 +15,50 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
+  "printed": {
+   "1-across": "LIFTOFF",
+   "1-down": "LOGICAL",
+   "2-down": "FLAKEDOUT",
+   "3-down": "OTTER",
+   "5-across": "SIDECAR",
+   "5-down": "STRIP",
+   "6-down": "DEADMARCH",
+   "7-down": "CLOUT",
+   "8-down": "RETREAT",
+   "9-across": "GRAFT",
+   "10-across": "LARKABOUT",
+   "11-across": "CLEARSOUP",
+   "12-across": "MITRE",
+   "13-across": "LIONS",
+   "14-down": "SNOWWHITE",
+   "15-across": "INFORMANT",
+   "16-down": "FITTODROP",
+   "18-across": "METHOUGHT",
+   "20-down": "SHEATHE",
+   "21-across": "STREW",
+   "22-down": "RAISE",
+   "23-across": "CLOGDANCE",
+   "23-down": "CITES",
+   "24-down": "DODGE",
+   "25-across": "INITIATOR",
+   "26-across": "DAUNT",
+   "27-across": "FEELERS"
+  },
+  "looked": {
+   "4-down": {
+    "answer": "FOLLOWING",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,7 +78,30 @@
      }
     ]
    },
-   "solution": "LIFTOFF"
+   "solution": "LIFTOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rocket launch",
+      "at": 0,
+      "meaning": "the moment a spacecraft leaves its pad"
+     },
+     {
+      "text": "necessitates taking the stairs",
+      "at": 14,
+      "meaning": "what an elevator out of service obliges people in a building to do"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half needs the answer split in two: in Britain an elevator is a lift, and when it is switched off you have to walk up.",
+     "definitionFit": "A spacecraft leaving the pad does this; and a British elevator that is not running forces people to walk up."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stairs"
+    }
+   }
   },
   {
    "number": 1,
@@ -50,7 +115,46 @@
     "text": "Traveller's diary one state finds reasonable",
     "enumeration": "7"
    },
-   "solution": "LOGICAL"
+   "solution": "LOGICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "reasonable",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Traveller's diary",
+       "at": 0,
+       "gives": "LOG",
+       "note": "a log is the record kept on a voyage"
+      },
+      {
+       "words": "one",
+       "at": 18,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "state",
+       "at": 22,
+       "gives": "CAL",
+       "note": "Cal. is short for California"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A country approves of what a tourist has written in a journal.",
+     "definitionFit": "Following sound reason, as a sensible argument does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "state"
+    }
+   }
   },
   {
    "number": 2,
@@ -70,7 +174,42 @@
      }
     ]
    },
-   "solution": "FLAKEDOUT"
+   "solution": "FLAKEDOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fainted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "when it snowed",
+       "at": 8,
+       "gives": "FLAKED",
+       "note": "flaked, taken whimsically as came down in flakes"
+      },
+      {
+       "words": "abroad",
+       "at": 23,
+       "gives": "OUT",
+       "note": "abroad in its old sense of out of doors"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone passed out at the sight of snow in a foreign country.",
+     "walkthrough": "'abroad' is not foreign parts but simply outdoors, and snow arrives in flakes.",
+     "definitionFit": "An informal phrase for collapsed or lost consciousness, often from exhaustion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "abroad"
+    }
+   }
   },
   {
    "number": 3,
@@ -84,7 +223,45 @@
     "text": "Animal more difficult to handle for Cockney",
     "enumeration": "5"
    },
-   "solution": "OTTER"
+   "solution": "OTTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Animal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "for Cockney",
+       "at": 32,
+       "note": "a Cockney, a working-class Londoner, drops the aitch at the start of words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "more difficult to handle",
+       "at": 7,
+       "gives": "HOTTER",
+       "note": "hotter, as of a hot potato that burns the hands"
+      },
+      {
+       "gives": "H"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Londoner struggles with an unruly beast.",
+     "walkthrough": "'for Cockney' removes the H from HOTTER: Cockneys, from London's East End, drop their aitches.",
+     "definitionFit": "A river-dwelling, fish-eating mammal is one example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "handle"
+    }
+   }
   },
   {
    "number": 4,
@@ -97,6 +274,28 @@
    "clue": {
     "text": "Lot of supporters now to be mentioned",
     "enumeration": "9"
+   },
+   "solution": "FOLLOWING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lot of supporters",
+      "at": 0,
+      "meaning": "the body of fans that a team or leader attracts"
+     },
+     {
+      "text": "now to be mentioned",
+      "at": 18,
+      "meaning": "about to be listed next, as of items on a page"
+     }
+    ],
+    "explanation": {
+     "surface": "It is time to name a large crowd of fans.",
+     "definitionFit": "A leader's fan base; and, as an adjective, coming next in a list or speech."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -111,7 +310,30 @@
     "text": "Part of combination wheeled in for cocktail",
     "enumeration": "7"
    },
-   "solution": "SIDECAR"
+   "solution": "SIDECAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of combination wheeled in",
+      "at": 0,
+      "meaning": "a motorcycle combination is a bike with a passenger compartment on its own wheel"
+     },
+     {
+      "text": "cocktail",
+      "at": 35,
+      "meaning": "a mixed drink of brandy, orange liqueur and lemon juice"
+     }
+    ],
+    "explanation": {
+     "surface": "A drink, one of a set, is brought in on a trolley.",
+     "walkthrough": "A 'combination' is the British term for a motorcycle with a passenger compartment fixed beside it.",
+     "definitionFit": "It is the passenger compartment attached to a motorbike, and also a brandy-based mixed drink."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "combination"
+    }
+   }
   },
   {
    "number": 5,
@@ -125,7 +347,11 @@
     "text": "Take off lets good man rest how good he is, in peace",
     "enumeration": "5"
    },
-   "solution": "STRIP"
+   "solution": "STRIP",
+   "annotationWithheld": {
+    "why": "Held as 'Take off lets good man rest how good he is, in peace': ST + RIP needs 'good man rest in peace', and the words 'how good he is,' look like stray text run into the clue; no scan crop to check.",
+    "clue": "Take off lets good man rest how good he is, in peace"
+   }
   },
   {
    "number": 6,
@@ -145,7 +371,41 @@
      }
     ]
    },
-   "solution": "DEADMARCH"
+   "solution": "DEADMARCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Solemn music composed in victory",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "past",
+       "at": 33,
+       "gives": "DEAD",
+       "note": "what is past is over and gone, dead"
+      },
+      {
+       "words": "month",
+       "at": 38,
+       "gives": "MARCH",
+       "note": "March is the third month"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grave piece was written to mark last month's triumph.",
+     "walkthrough": "'past month' looks like a date, but each word gives its own piece.",
+     "definitionFit": "Slow funeral music; the famous one is in Handel's Saul, an oratorio that opens with rejoicing after David's triumph over Goliath."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "past"
+    }
+   }
   },
   {
    "number": 7,
@@ -159,7 +419,30 @@
     "text": "Blow not for casting before end of May",
     "enumeration": "5"
    },
-   "solution": "CLOUT"
+   "solution": "CLOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blow",
+      "at": 0,
+      "meaning": "a heavy hit with the hand"
+     },
+     {
+      "text": "not for casting before end of May",
+      "at": 5,
+      "meaning": "a garment that the proverb warns against shedding too early in the year"
+     }
+    ],
+    "explanation": {
+     "surface": "It is a setback that actors cannot be chosen until June.",
+     "walkthrough": "The English proverb 'Ne'er cast a clout till May be out' warns against leaving off warm clothes too soon.",
+     "definitionFit": "A hard hit; and an old word for a piece of clothing, kept on in the proverb until May is over."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "casting"
+    }
+   }
   },
   {
    "number": 8,
@@ -173,7 +456,41 @@
     "text": "Go back to sappers' outing",
     "enumeration": "7"
    },
-   "solution": "RETREAT"
+   "solution": "RETREAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go back",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "sappers'",
+       "at": 11,
+       "gives": "RE",
+       "note": "sappers are soldiers of the Royal Engineers, RE"
+      },
+      {
+       "words": "outing",
+       "at": 20,
+       "gives": "TREAT",
+       "note": "a treat can be a special trip out, such as a school treat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is to rejoin an excursion by army engineers.",
+     "walkthrough": "Sappers are British army engineers, the Royal Engineers or RE.",
+     "definitionFit": "To withdraw, as an army does from the enemy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outing"
+    }
+   }
   },
   {
    "number": 9,
@@ -187,7 +504,48 @@
     "text": "Hard work putting King George at the back",
     "enumeration": "5"
    },
-   "solution": "GRAFT"
+   "solution": "GRAFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hard work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "putting",
+       "at": 10,
+       "note": "putting one thing next to another places the parts side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "King George",
+       "at": 18,
+       "gives": "GR",
+       "note": "GR is the royal cipher, from the Latin Georgius Rex"
+      },
+      {
+       "words": "at the back",
+       "at": 30,
+       "gives": "AFT",
+       "note": "aft is the sailor's word for towards the rear of a ship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is a struggle to move a monarch to the rear.",
+     "walkthrough": "'at the back' looks like an instruction about position, but it is a piece in its own right.",
+     "definitionFit": "In British informal speech this is sustained toil, as in 'years of hard graft'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 10,
@@ -207,7 +565,40 @@
      }
     ]
    },
-   "solution": "LARKABOUT"
+   "solution": "LARKABOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "play the fool",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bird",
+       "at": 0,
+       "gives": "LARK",
+       "note": "a lark is a songbird"
+      },
+      {
+       "words": "ready",
+       "at": 5,
+       "gives": "ABOUT",
+       "note": "ready to go is about to go"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird is preparing to act in a silly way.",
+     "definitionFit": "To behave in a silly, frolicsome way; a lark is a bit of mischievous fun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bird"
+    }
+   }
   },
   {
    "number": 11,
@@ -227,7 +618,48 @@
      }
     ]
    },
-   "solution": "CLEARSOUP"
+   "solution": "CLEARSOUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Starter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 24,
+       "note": "one part is to be placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "makes tidy",
+       "at": 8,
+       "gives": "CLEARSUP",
+       "note": "clears up is puts a room in order"
+      },
+      {
+       "words": "ring",
+       "at": 19,
+       "gives": "O",
+       "note": "a ring is drawn as the round letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The person who begins is cleaning up a circular arena.",
+     "walkthrough": "'Starter' suggests a person, but it is the first course of a meal.",
+     "definitionFit": "Consommé is an example: a thin broth served as the first course of a meal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Starter"
+    }
+   }
   },
   {
    "number": 12,
@@ -241,7 +673,31 @@
     "text": "Joint going to bishop's head",
     "enumeration": "5"
    },
-   "solution": "MITRE"
+   "solution": "MITRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Joint",
+      "at": 0,
+      "meaning": "two pieces of wood cut at an angle and fitted at a corner"
+     },
+     {
+      "text": "going to bishop's head",
+      "at": 6,
+      "meaning": "something a senior churchman wears on top"
+     }
+    ],
+    "explanation": {
+     "surface": "A cut of meat or a smoke is having its effect on a churchman.",
+     "walkthrough": "'going to ... head' hints at a drug making someone giddy; it is simply where the hat goes.",
+     "definitionFit": "Carpenters use this angled corner, as in picture frames; it is also the tall ceremonial hat of a senior cleric."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Joint"
+    }
+   }
   },
   {
    "number": 13,
@@ -255,7 +711,30 @@
     "text": "Celebrities playing rugby abroad",
     "enumeration": "5"
    },
-   "solution": "LIONS"
+   "solution": "LIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Celebrities",
+      "at": 0,
+      "meaning": "people who are fêted in society, as in 'literary ...'"
+     },
+     {
+      "text": "playing rugby abroad",
+      "at": 12,
+      "meaning": "the combined British and Irish touring side"
+     }
+    ],
+    "explanation": {
+     "surface": "Famous people are off having a game of rugby overseas.",
+     "walkthrough": "The rugby side combines the best players of England, Scotland, Wales and Ireland, and tours the southern hemisphere.",
+     "definitionFit": "To lionise is to treat as a star, so these are famous people; the name also belongs to Britain and Ireland's touring rugby team."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Celebrities"
+    }
+   }
   },
   {
    "number": 14,
@@ -268,7 +747,34 @@
    "clue": {
     "text": "Fairy-tale heroine dwarfed by her companions"
    },
-   "solution": "SNOWWHITE"
+   "solution": "SNOWWHITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fairy-tale heroine dwarfed by her companions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fairy-tale heroine dwarfed by her companions",
+       "at": 0,
+       "note": "'dwarfed' suggests she looks tiny beside them, but it really says what sort of people her seven friends are"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'dwarfed' would make her friends enormous; in fact they are the small ones.",
+     "definitionFit": "The Grimms' princess lives with seven dwarfs, so in a literal sense she is 'dwarfed' by the company she keeps."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dwarfed"
+    }
+   }
   },
   {
    "number": 15,
@@ -282,7 +788,48 @@
     "text": "Teller meets worker currently playing well",
     "enumeration": "9"
    },
-   "solution": "INFORMANT"
+   "solution": "INFORMANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Teller",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "meets",
+       "at": 7,
+       "note": "when two parts meet they come up against each other, side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "currently playing well",
+       "at": 20,
+       "gives": "INFORM",
+       "note": "a sportsperson doing well at the moment is in form"
+      },
+      {
+       "words": "worker",
+       "at": 13,
+       "gives": "ANT",
+       "note": "an ant is the standard worker insect"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bank clerk is introduced to an employee who is doing well at sport.",
+     "walkthrough": "'Teller' looks like a bank clerk but is one who tells; 'meets' joins the pieces, with the clue's later one coming first.",
+     "definitionFit": "Someone who tells secrets to the police, for instance, rather than a bank clerk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Teller"
+    }
+   }
   },
   {
    "number": 16,
@@ -306,7 +853,41 @@
      }
     ]
    },
-   "solution": "FITTODROP"
+   "solution": "FITTODROP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tired",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "being suitable for",
+       "at": 9,
+       "gives": "FITTO",
+       "note": "fit to, as in 'fit to eat'"
+      },
+      {
+       "words": "omission",
+       "at": 28,
+       "gives": "DROP",
+       "note": "a drop is a leaving out, as of a player from a team"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is weary of always being the one to leave out.",
+     "walkthrough": "'Tired of' reads as fed up with, but the definition is 'Tired' alone.",
+     "definitionFit": "An idiom for utterly exhausted, ready to fall down."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "omission"
+    }
+   }
   },
   {
    "number": 17,
@@ -319,6 +900,41 @@
    "clue": {
     "text": "Enterprise coming to Yorkshire flower.",
     "enumeration": "9"
+   },
+   "solution": "ADVENTURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Enterprise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "coming",
+       "at": 11,
+       "gives": "ADVENT",
+       "note": "an advent is a coming or arrival"
+      },
+      {
+       "words": "Yorkshire flower",
+       "at": 21,
+       "gives": "URE",
+       "note": "the Ure is a river in Yorkshire: it flows"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A business is on its way to a northern English bloom.",
+     "walkthrough": "'flower' is the old crossword trick: something that flows, here the River Ure in northern England.",
+     "definitionFit": "A bold or risky undertaking."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flower"
+    }
    }
   },
   {
@@ -333,7 +949,51 @@
     "text": "It seemed to me-and them maybe-nothing",
     "enumeration": "9"
    },
-   "solution": "METHOUGHT"
+   "solution": "METHOUGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It seemed to me",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "maybe",
+         "at": 25,
+         "note": "maybe suggests another possible arrangement of the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "them",
+         "at": 20
+        }
+       ]
+      },
+      {
+       "words": "nothing",
+       "at": 31,
+       "gives": "OUGHT",
+       "note": "ought is an old variant of nought, zero"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone, perhaps along with others, had an impression that came to nothing.",
+     "walkthrough": "'maybe' rearranges THEM into METH.",
+     "definitionFit": "An archaic single word, familiar from Shakespeare, for 'I believed' or 'it appeared to me'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "maybe"
+    }
+   }
   },
   {
    "number": 18,
@@ -346,6 +1006,40 @@
    "clue": {
     "text": "Parent's quarrel with dog",
     "enumeration": "7"
+   },
+   "solution": "MASTIFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dog",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Parent's",
+       "at": 0,
+       "gives": "MAS",
+       "note": "Ma's is belonging to mother"
+      },
+      {
+       "words": "quarrel",
+       "at": 9,
+       "gives": "TIFF",
+       "note": "a tiff is a petty argument"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mother or father is having an argument with the family pet.",
+     "definitionFit": "A large, powerful breed, often kept as a guard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
    }
   },
   {
@@ -357,8 +1051,53 @@
    },
    "length": 5,
    "clue": {
-    "text": "The well-off with own self.2 starter",
+    "text": "The well-off with own self-starter",
     "enumeration": "5"
+   },
+   "solution": "HAVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The well-off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "own",
+       "at": 18,
+       "gives": "HAVE",
+       "note": "to own something is to have it"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "starter",
+         "at": 27,
+         "note": "a starter comes at the beginning, so only an opening letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "self",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rich people own a car that gets itself going.",
+     "walkthrough": "'self-starter' must be split in two, its second half asking for the S that begins the first.",
+     "definitionFit": "Rich people are contrasted with the poor in the phrase 'the ... and the have-nots'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "starter"
+    }
    }
   },
   {
@@ -373,7 +1112,47 @@
     "text": "Female has two articles to cover",
     "enumeration": "7"
    },
-   "solution": "SHEATHE"
+   "solution": "SHEATHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to cover",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Female",
+       "at": 0,
+       "gives": "SHE",
+       "note": "she is the feminine pronoun"
+      },
+      {
+       "words": "two articles",
+       "at": 11,
+       "gives": "A",
+       "note": "the indefinite article is a"
+      },
+      {
+       "words": "two articles",
+       "at": 11,
+       "gives": "THE",
+       "note": "the definite article is the"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman journalist must write up two pieces.",
+     "walkthrough": "'articles' are not newspaper pieces but the grammatical kind.",
+     "definitionFit": "To put a blade in its case, or to encase something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "articles"
+    }
+   }
   },
   {
    "number": 21,
@@ -387,7 +1166,56 @@
     "text": "Scatter some tapioca round eastern Wales initially",
     "enumeration": "5"
    },
-   "solution": "STREW"
+   "solution": "STREW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scatter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "initially",
+       "at": 41,
+       "note": "initially points to the initials, the letters that begin the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "some",
+       "at": 8
+      },
+      {
+       "words": "tapioca",
+       "at": 13
+      },
+      {
+       "words": "round",
+       "at": 21
+      },
+      {
+       "words": "eastern",
+       "at": 27
+      },
+      {
+       "words": "Wales",
+       "at": 35
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to start by spreading pudding grains over part of Wales.",
+     "definitionFit": "To spread things untidily over a surface, as with flowers on a path."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "initially"
+    }
+   }
   },
   {
    "number": 22,
@@ -401,7 +1229,52 @@
     "text": "Artist is on point of salary increase",
     "enumeration": "5"
    },
-   "solution": "RAISE"
+   "solution": "RAISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "salary increase",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 10,
+       "note": "in a down answer, one part is on another when it stands above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Artist",
+       "at": 0,
+       "gives": "RA",
+       "note": "an RA is a member of the Royal Academy of Arts"
+      },
+      {
+       "words": "is",
+       "at": 7
+      },
+      {
+       "words": "point",
+       "at": 13,
+       "gives": "E",
+       "note": "E is east, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter is about to be paid more.",
+     "walkthrough": "RA is a Royal Academician, a member of London's leading body of artists.",
+     "definitionFit": "The American word for extra pay, which the British call a rise."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 23,
@@ -421,7 +1294,41 @@
      }
     ]
    },
-   "solution": "CLOGDANCE"
+   "solution": "CLOGDANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "measure not undertaken lightly",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "May possibly have",
+       "at": 0,
+       "note": "what something may possibly have made of it is another arrangement of the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dog cancel",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone might make their dog call off a serious step.",
+     "walkthrough": "A 'measure' is an old word for a set of steps to music, and these steps are heavy because of the wooden shoes.",
+     "definitionFit": "A measure can be a set of steps to music, and performing it in heavy wooden shoes is hardly light-footed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "measure"
+    }
+   }
   },
   {
    "number": 23,
@@ -435,7 +1342,51 @@
     "text": "Quotes from Channel Islands' set-up",
     "enumeration": "5"
    },
-   "solution": "CITES"
+   "solution": "CITES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quotes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Channel Islands'",
+       "at": 12,
+       "gives": "CI",
+       "note": "CI is the abbreviation for the Channel Islands, between England and France"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 33,
+         "note": "in a down answer, up means reading from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "set",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Prices come in from an offshore business.",
+     "walkthrough": "'set-up' must be split: 'up' turns SET into TES.",
+     "definitionFit": "Mentions as an authority or example, as a scholar does with a source."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set-up"
+    }
+   }
   },
   {
    "number": 24,
@@ -449,7 +1400,29 @@
     "text": "Ruse employed by city in Kansas",
     "enumeration": "5"
    },
-   "solution": "DODGE"
+   "solution": "DODGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ruse",
+      "at": 0,
+      "meaning": "a cunning trick, such as one for avoiding tax"
+     },
+     {
+      "text": "city in Kansas",
+      "at": 17,
+      "meaning": "the Wild West town where Wyatt Earp was a lawman"
+     }
+    ],
+    "explanation": {
+     "surface": "A Midwestern town's authorities pull a trick.",
+     "walkthrough": "The Kansas place is Dodge City, the frontier town of so many Westerns.",
+     "definitionFit": "A cunning trick; and the short name of the Wild West town people were told to 'get out of'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -464,7 +1437,39 @@
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "INITIATOR"
+   "solution": "INITIATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Starter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "adjusted",
+       "at": 24,
+       "note": "something adjusted has been altered, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ratio in it",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A car's starter motor has had its gearing altered.",
+     "definitionFit": "A person who sets something going, such as the founder of a scheme."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Starter"
+    }
+   }
   },
   {
    "number": 26,
@@ -478,7 +1483,60 @@
     "text": "Put off going to Land's End with relative",
     "enumeration": "5"
    },
-   "solution": "DAUNT"
+   "solution": "DAUNT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 28,
+       "note": "with sets one part alongside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "End",
+         "at": 24,
+         "note": "the end of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Land's",
+         "at": 17,
+         "gives": "LAND",
+         "note": "the word without its possessive ending"
+        }
+       ]
+      },
+      {
+       "words": "relative",
+       "at": 33,
+       "gives": "AUNT",
+       "note": "an aunt is a member of the family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone delays a family trip to the far tip of Cornwall.",
+     "walkthrough": "Land's End is the western tip of Cornwall in England; here 'End' just picks the D of 'Land'.",
+     "definitionFit": "To discourage or intimidate someone, as when a hard task deters them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "End"
+    }
+   }
   },
   {
    "number": 27,
@@ -492,7 +1550,30 @@
     "text": "Overtures made by sensitive people .",
     "enumeration": "7"
    },
-   "solution": "FEELERS"
+   "solution": "FEELERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Overtures",
+      "at": 0,
+      "meaning": "tentative approaches made to test someone's reaction"
+     },
+     {
+      "text": "sensitive people",
+      "at": 18,
+      "meaning": "those who experience emotions or sensations keenly"
+     }
+    ],
+    "explanation": {
+     "surface": "Delicate souls compose the opening music for operas.",
+     "walkthrough": "'Overtures' sounds musical, but these are first approaches in a negotiation.",
+     "definitionFit": "Tentative approaches are 'put out' under this name; and people who feel things deeply could be called it too."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Overtures"
+    }
+   }
   },
   {
    "number": 28,
@@ -505,6 +1586,48 @@
    "clue": {
     "text": "… before having to give up herald",
     "enumeration": "7"
+   },
+   "solution": "PRECEDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "herald",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "having",
+       "at": 9,
+       "note": "one part having another holds it next to itself"
+      }
+     ],
+     "parts": [
+      {
+       "words": "before",
+       "at": 2,
+       "gives": "PRE",
+       "note": "pre- is the prefix meaning before"
+      },
+      {
+       "words": "to give up",
+       "at": 16,
+       "gives": "CEDE",
+       "note": "to cede territory is to surrender it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An announcer is about to be lost.",
+     "walkthrough": "'herald' looks like a noun, a messenger, but it is a verb here.",
+     "definitionFit": "As a verb, to herald an event is to come ahead of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "herald"
+    }
    }
   }
  ]
