@@ -1453,7 +1453,8 @@ def vlm_reading(d, zones=None):
 
 def zone_images(aid, zones):
     """Article `aid`'s clue zone images (fetch_trove.py zones), in print order."""
-    return sorted((zones / str(aid)).glob("zone*.png"), key=lambda p: int(p.stem[4:]))
+    return sorted((p for p in (zones / str(aid)).glob("zone*.png") if media_manifest.zone_number(p.name) is not None),
+                  key=lambda p: media_manifest.zone_number(p.name))
 
 
 def readings_cached(aid, zones):

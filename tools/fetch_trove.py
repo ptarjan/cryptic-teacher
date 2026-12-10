@@ -8,6 +8,7 @@ Usage:
   python3 tools/fetch_trove.py fetch --year 1975 [--limit N]  # every hit in a listing
   python3 tools/fetch_trove.py fetch [--seconds N]          # every hit in every cached listing
   python3 tools/fetch_trove.py zones [ID ...] [--limit N]    # clue columns (below)
+  python3 tools/fetch_trove.py solutions [ID ... | --want TSV [--year Y]] [--limit N]  # solution grids, full scale
   --out DIR     where everything lands (default downloads.TROVE)
   --delay S     minimum seconds between requests (default 1.0)
   --title N     Trove newspaper title id (default 11, The Canberra Times)
@@ -34,7 +35,12 @@ Layout under --out:
 `zones` caches the page scan's text zones (every zone but the grid) in
 downloads.TROVE_CLUES/<id>/zone<N>.png, which tools/file_trove_puzzles.py
 reads with tools/ocr_clues.py's readers and the VLM.
-Given ids it fetches those; given none it fetches the articles whose filing
+`solutions` caches, for each article that prints "Yesterday's solution" as a grid of its own,
+that grid at the top pyramid level (~40+ px a cell) as downloads.TROVE_CLUES/<id>/zone<N>_full.png
+(N its place in meta.json's zones), fetching the article first when it is not cached; --limit
+counts grids made. An article with none is marked <id>/solution_grid.none. The nightly unit of a
+new article does the same. These are not clue zones: media_manifest.zone_number tells them apart.
+`zones`: given ids it fetches those; given none it fetches the articles whose filing
 ledger row (<out>/filed.jsonl) is pending and that have no zones yet, oldest
 first. Filers only read caches, so this is how a pending article gets its
 clue columns; the next filing run then reads them.
@@ -230,7 +236,12 @@ class Trove:
         self.save_jar()
         print(f"anubis: solved difficulty {c['difficulty']} in {ms} ms", file=sys.stderr)
 
-    def apikey(self):
+    def apikey(self, renew=False):
+        """The search apikey. `renew` drops the x-ctx cookie held and takes a new
+        one: Trove stops honouring an old x-ctx, so a jar kept for weeks answers
+        every search 401 "Unauthorized" while pages and tiles still load."""
+        for c in [c for c in self.jar if c.name == "x-ctx"] if renew else []:
+            self.jar.clear(c.domain, c.path, c.name)
         ctx = next((c.value for c in self.jar if c.name == "x-ctx"), None)
         if ctx is None:
             self.get("/search/category/newspapers")
@@ -240,13 +251,21 @@ class Trove:
 
     def search(self, query, title, year):
         hdr = {"apikey": self.apikey(), "Accept": "application/json"}
+        renewed = False
         limits = json.dumps({"title": [str(title)], "decade": [str(year)[:3]],
                              "year": [str(year)]})
         hits, start, total = [], 0, None
         while total is None or start < min(total, 5000):
             q = urllib.parse.urlencode({"terms": f"( {query} )", "limits": limits,
                                         "pageSize": 100, "startPos": start})
-            _, body = self.get(f"/api/search/137?{q}", hdr)
+            status, body = self.get(f"/api/search/137?{q}", hdr, ok=(200, 401))
+            if status == 401 and not renewed:
+                renewed = True
+                hdr["apikey"] = self.apikey(renew=True)
+                self.save_jar()
+                continue
+            if status == 401:
+                raise RuntimeError(f"HTTP 401 for the search even with a new x-ctx: {body[:200]!r}")
             j = json.loads(body)
             total = j["totalRecords"]
             works = j.get("works") or []
@@ -291,14 +310,15 @@ class Trove:
         media_manifest.record(media_manifest.TROVE_TITLES, d, article=str(aid), title=meta["title"])
         return meta
 
-    def crop(self, page_id, box, pad=10):
+    def crop(self, page_id, box, pad=10, min_width=None):
         from PIL import Image
+        min_width = self.min_width if min_width is None else min_width
         _, body = self.get(f"/newspaper/image/info/{page_id}")
         levels = ET.fromstring(body).find("levels")
         # The smallest level that still renders the box at least min_width px
         # wide; tiles are most of the requests, so this sets the pace.
         levels = sorted(levels, key=lambda e: float(e.findtext("scale")))
-        lv = next((e for e in levels if box["w"] * float(e.findtext("scale")) >= self.min_width),
+        lv = next((e for e in levels if box["w"] * float(e.findtext("scale")) >= min_width),
                   levels[-1])
         level, scale = int(lv.get("id")), float(lv.findtext("scale"))
         xo, yo = int(lv.findtext("xoffset")), int(lv.findtext("yoffset"))
@@ -330,7 +350,9 @@ ZONES_DIR = str(downloads.TROVE_CLUES)
 
 
 def zone_images(zones, aid):
-    return glob.glob(os.path.join(zones, str(aid), "zone*.png"))
+    import media_manifest
+    return [p for p in glob.glob(os.path.join(zones, str(aid), "zone*.png"))
+            if media_manifest.zone_number(os.path.basename(p)) is not None]
 
 
 def fetch_zones(tv, out, zones, aid):
@@ -350,6 +372,105 @@ def fetch_zones(tv, out, zones, aid):
     media_manifest.record(media_manifest.TROVE_INPUTS, d, article=str(aid), zones=media_manifest.trove_zone_names(d))
     media_manifest.record(media_manifest.TROVE_ZONES, d, article=str(aid), readings=bool(zone_images(zones, aid)),
                            complete=zones_complete(out, zones, aid))
+
+
+#: What marks an article that prints the day before's solution as a grid of its own.
+YESTERDAY_RE = re.compile(
+    r"yesterday\W{0,3}s?\s+(?:\w+\s+){0,2}(?:solution|cryptic|quick|crossword)|solution\s+to\s+yesterday",
+    re.IGNORECASE)
+#: Pyramid level for a solution grid: the top one (~40px a cell and more), whatever the zone's width.
+FULL_WIDTH = 10 ** 9
+#: Written beside the zones when an article has no solution zone to fetch, so a rerun skips it.
+NO_SOLUTION = "solution_grid.none"
+#: Written beside the zones when one is cached: {"images": [names], "levels", "sizes"}.
+SOLUTION_JSON = "solution_full.json"
+
+
+def solution_zones(meta, ocr):
+    """[(index in meta["zones"], zone)] that may be the solution grid article `meta` prints, largest first.
+    The article's OCR says "Yesterday's solution/cryptic/..." and a square zone at least 300px wide
+    other than the puzzle's own grid (meta["grid"], the largest square one) holds it. A "Solution"
+    article that is the grid alone (1968-81) has that grid as the solution."""
+    grid = meta.get("grid")
+    if YESTERDAY_RE.search(ocr):
+        sq = [(i, z) for i, z in enumerate(meta["zones"])
+              if z != grid and z["w"] >= 300 and 0.75 <= z["w"] / z["h"] <= 1.33]
+        return sorted(sq, key=lambda iz: -iz[1]["w"] * iz[1]["h"])
+    if grid and "solution" in (meta.get("title") or "").lower():
+        return [(meta["zones"].index(grid), grid)]
+    return []
+
+
+def looks_like_grid(img, rules=6):
+    """Whether grey image `img` is a ruled grid, not a column of text: at least `rules` separate
+    dark rows and columns lying across most of its width and height (a square zone of clue text
+    is as square as a grid and the OCR says "yesterday" for both)."""
+    import numpy
+    dark = numpy.asarray(img.convert("L")) < 110
+
+    def lines(frac):
+        # Runs of dark rows (or columns); a filled grid's rules merge into the letters at one
+        # threshold and stand out at the other, so the better of the two counts.
+        def runs(on):
+            return int(on[0]) + int((on[1:] & ~on[:-1]).sum())
+        return max(runs(frac > 0.5), runs(frac > 0.3))
+    return lines(dark.mean(axis=1)) >= rules and lines(dark.mean(axis=0)) >= rules
+
+
+def solution_images(zones, aid):
+    """The full-scale solution grids cached for `aid` (those fetch_solution accepted: it records them
+    in solution_full.json, so a rejected crop left on the disk does not count)."""
+    try:
+        with open(os.path.join(zones, str(aid), SOLUTION_JSON)) as f:
+            return [os.path.join(zones, str(aid), n) for n in json.load(f)["images"]]
+    except (OSError, ValueError, KeyError):
+        return []
+
+
+def fetch_solution(tv, out, zones, aid):
+    """Cache article `aid`'s printed solution grid at full scale as <zones>/<aid>/zone<N>_full.png
+    (fetching the article first when it is not cached). Returns a line for the log, None when the
+    article is already done; one with no such zone is marked (NO_SOLUTION) and not asked again."""
+    d = os.path.join(zones, str(aid))
+    if solution_images(zones, aid) or os.path.exists(os.path.join(d, NO_SOLUTION)):
+        return None
+    if not os.path.exists(os.path.join(out, str(aid), "meta.json")):
+        tv.fetch_article(aid)
+    with open(os.path.join(out, str(aid), "meta.json")) as f:
+        meta = json.load(f)
+    with open(os.path.join(out, str(aid), "ocr.txt")) as f:
+        ocr = f.read()
+    os.makedirs(d, exist_ok=True)
+    names, sizes, tried = [], [], 0
+    for i, z in solution_zones(meta, ocr):
+        img, level = tv.crop(z["page"], z, pad=6, min_width=FULL_WIDTH)
+        tried += 1
+        if looks_like_grid(img):
+            names.append(f"zone{i}_full.png")
+            sizes.append(list(img.size))
+            with atomic(os.path.join(d, names[-1]), "wb") as f:
+                img.save(f, format="PNG")
+            break   # the largest zone that is ruled is the solution; a smaller one is a puzzle in the page
+    if not names:
+        with atomic(os.path.join(d, NO_SOLUTION)) as f:
+            f.write(f"no solution grid: {tried} square zone(s) tried\n")
+        return f"{aid}: no solution zone ({tried} tried)"
+    with atomic(os.path.join(d, SOLUTION_JSON)) as f:
+        json.dump({"images": names, "sizes": sizes, "level": level}, f)
+    return f"{aid}: {names[0]} {sizes[0][0]}x{sizes[0][1]} (level {level}) {meta.get('title', '')}"
+
+
+def wanted_articles(want, year=None):
+    """[(article id, date)] of the Canberra rows of the want-list tsv (solutions_wanted.py --tsv) whose
+    edition is trove/<article>/<date>, oldest first, those of `year` only when given."""
+    rows = []
+    with open(want, encoding="utf-8") as f:
+        for line in f:
+            cols = line.rstrip("\n").split("\t")
+            m = re.fullmatch(r"trove/(\d+)/(\d{4}-\d\d-\d\d)", cols[1]) if len(cols) > 1 else None
+            if cols[0].startswith("canberra-") and m and (year is None or m.group(2).startswith(f"{year}-")):
+                rows.append((m.group(1), m.group(2)))
+    return sorted(dict.fromkeys(rows), key=lambda r: r[1])
 
 
 def zones_complete(out, zones, aid):
@@ -482,7 +603,8 @@ def fetch_unit(unit, out=str(downloads.TROVE), zones=ZONES_DIR, delay=POLICY.del
             def run():
                 m = tv.fetch_article(aid)
                 g = f"grid {m['grid_px'][0]}x{m['grid_px'][1]}" if m.get("grid") else "NO GRID ZONE"
-                return f"{aid} {m['title']}: {len(m['zones'])} zones, {g}"
+                sol = fetch_solution(tv, out, zones, aid)
+                return f"{aid} {m['title']}: {len(m['zones'])} zones, {g}" + (f"; {sol}" if sol else "")
         tv.deadline = time.time() + ITEM_SECONDS
         t = time.time()
         try:
@@ -498,7 +620,7 @@ def fetch_unit(unit, out=str(downloads.TROVE), zones=ZONES_DIR, delay=POLICY.del
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("cmd", choices=["search", "fetch", "zones"])
+    ap.add_argument("cmd", choices=["search", "fetch", "zones", "solutions"])
     ap.add_argument("args", nargs="*")
     ap.add_argument("--query", default='"cryptic crossword"')
     ap.add_argument("--title", default="11")
@@ -509,12 +631,29 @@ def main():
     ap.add_argument("--out", default=str(downloads.TROVE))
     ap.add_argument("--zones-out", default=ZONES_DIR, help="where `zones` writes")
     ap.add_argument("--seconds", type=float)
+    ap.add_argument("--want", help="solutions: the want-list tsv (solutions_wanted.py --tsv) to take articles from")
     a = ap.parse_args()
     stop_at = time.time() + a.seconds if a.seconds else float("inf")
     tv = Trove(a.out, a.delay, ZONE_WIDTH if a.cmd == "zones" else a.grid_width)
     t0 = time.time()
     failed, stopped = 0, False
-    if a.cmd == "zones":
+    if a.cmd == "solutions":
+        rows = wanted_articles(a.want, a.year) if a.want else []
+        ids = a.args or [aid for aid, _ in rows
+                         if not solution_images(a.zones_out, aid)
+                         and not os.path.exists(os.path.join(a.zones_out, aid, NO_SOLUTION))]
+        print(f"{len(ids)} article(s) to look for a solution grid in", flush=True)
+        made = []
+
+        def one(aid):
+            if a.limit and len(made) >= a.limit:
+                return None
+            said = fetch_solution(tv, a.out, a.zones_out, aid)
+            if said and "no solution zone" not in said:
+                made.append(aid)
+            return said
+        failed, stopped = each_article(tv, ids, one, "solution", stop_at)
+    elif a.cmd == "zones":
         ids = a.args or pending_zones(a.out, a.zones_out)
         print(f"{len(ids)} article(s) need clue zones", flush=True)
         failed, stopped = fetch_all_zones(tv, a.out, a.zones_out, ids, a.limit, stop_at)

@@ -108,6 +108,13 @@ def trove_files(d):
     return "".join(out)
 
 
+def zone_number(name):
+    """N of a clue zone image's name `zone<N>.png`, else None: the full-scale
+    solution zones (`zone<N>_full.png`, fetch_trove.py solutions) are not clue zones."""
+    stem = name[4:-4]
+    return int(stem) if name.startswith("zone") and name.endswith(".png") and stem.isdigit() else None
+
+
 def trove_zone_names(zdir):
     """The clue zone images in Trove zone dir `zdir` (downloads.TROVE_CLUES/<id>/)
     by name, in print order, space-joined; "" when it is no dir."""
@@ -115,8 +122,7 @@ def trove_zone_names(zdir):
         names = os.listdir(zdir)
     except (FileNotFoundError, NotADirectoryError):
         names = []
-    return " ".join(sorted((n for n in names if n.startswith("zone") and n.endswith(".png")),
-                           key=lambda n: int(n[4:-4])))
+    return " ".join(sorted((n for n in names if zone_number(n) is not None), key=zone_number))
 
 
 def trove_zones_missing(adir, zdir):
