@@ -19,19 +19,24 @@ import puzzle_paths
 
 #: series -> Gale product. A Sunday date of the Telegraph is the Sunday Telegraph's (gale_inbox.other_of).
 PRODUCT = {"telegraph": "TGRH", "ftcryptic": "FTHA", "independent": "INDA", "sundaytel": "TGRH",
-           "sundaytimes": "STHA", "times": "TTDA", "beelzebub": "INDA", "indysunday": "INDA"}
+           "sundaytimes": "STHA", "times": "TTDA", "beelzebub": "INDA", "indysunday": "INDA",
+           "iosconcise": "INDA"}
 #: The order the papers are fetched in: the biggest gaps first.
-ORDER = ["telegraph", "ftcryptic", "independent", "sundaytel", "sundaytimes", "times", "beelzebub", "indysunday"]
+ORDER = ["telegraph", "ftcryptic", "independent", "sundaytel", "sundaytimes", "times", "beelzebub", "indysunday",
+         "iosconcise"]
+#: The series printed in a Sunday paper whose solution runs the Sunday a week on (the Independent on Sunday's
+#: "Diversions" page prints the concise's key as text; the Sunday papers' cryptics likewise).
+SUNDAY_PAPERS = ("sundaytel", "sundaytimes", "beelzebub", "indysunday", "iosconcise")
 #: Measured from the solutions the readers took (2026-12-06 gap audit): days from a puzzle to its printed solution.
 FT_FORTNIGHT_FROM = 1995  # the year of the first FT Monday puzzle whose solution ran a fortnight on (1995-05-08)
-SATURDAY_LAGS = {"telegraph": (2, 9), "independent": (7,), "ftcryptic": (7, 14), "times": (2,)}
+SATURDAY_LAGS = {"telegraph": (2, 9, 7), "independent": (7,), "ftcryptic": (7, 14), "times": (2,)}
 
 
 def lags(series, day):
     """The day offsets at which `series`' puzzle of `day` may have its solution printed: the next day's
     issue; a Saturday's the week or fortnight after (the Monday for the dailies); the Sunday papers' a week
     after; the FT's Monday prize puzzle from 1995 a fortnight on (the first in the 2026-12-06 gap audit is 1995-05-08)."""
-    if series in ("sundaytel", "sundaytimes", "beelzebub", "indysunday"):
+    if series in SUNDAY_PAPERS:
         return (7,)
     if day.weekday() == 5:
         return SATURDAY_LAGS[series]
