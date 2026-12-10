@@ -1011,7 +1011,7 @@ def arrange_first_reads(planned, out=None):
     try:
         counts = FIRST_READS_TALLY.counts(plan_saved.identity())
         first_reads.warm_shapes([u["rel"] for u in reads if first_reads.is_first_read(u)], fetch_ao.downloads.ARCHIVE_ORG)
-        new, scouts, held = first_reads.arrange(reads, counts, newest_first_papers() | {"times"})
+        new, scouts, held = first_reads.arrange(reads, counts, newest_first_papers() | {"times"}, LAST_PAPERS)
         if scouts or held:
             line = first_reads.log_line(new, scouts, held)
             if out is not None and line:
@@ -2736,17 +2736,19 @@ def first_read_pages(reads):
 
 
 def scans_by_first_reads(scans, reads):
-    """`scans` with the stale rescans (not scouts, not fix scans) ordered by the reads they unblock: those a never-read
-    read of `reads` (in their order, best group first: first_reads.arrange) waits on come first, in that order, the
-    rest after in their old order. They take only the places stale rescans held, so the scan share and the
-    never-scanned scans keep theirs (12-04: stale rescans must stay bounded by scan_share). 12-10: 710 of 769 never-read
-    Telegraph 1960s pages (77% give a new puzzle) waited on stale scans sorted among all the others."""
+    """`scans` with those that feed a never-read read of `reads` (in their order, best group first: first_reads.arrange)
+    ordered by the read they unblock, stale rescans and never-scanned scans alike, ahead of every stale rescan no unread
+    page waits on. They take only the places stale rescans and such feeders held (not scouts, not fix scans), so the
+    other scans keep theirs. 12-10: 710 of 769 never-read Telegraph 1960s pages (77% give a new puzzle) waited on stale
+    scans sorted among ~830 stale scans of later decades that no never-read page waits on."""
     first = {}
     for i, u in enumerate(reads):
         if never_read_unit(u):
             for r in [u["rel"], *(u.get("needs") or ())]:
                 first.setdefault((u["paper"], r), i)
-    slots = [i for i, s in enumerate(scans) if stale_rescan(s) and not s.get("scout") and not s.get("fix")]
+    slots = [i for i, s in enumerate(scans)
+             if (stale_rescan(s) or (s.get("reason") == "never scanned" and (s["paper"], s["rel"]) in first))
+             and not s.get("scout") and not s.get("fix")]
     if len(slots) < 2 or not first:
         return scans
     mine = sorted((scans[i] for i in slots), key=lambda s: first.get((s["paper"], s["rel"]), len(reads)))
@@ -5888,7 +5890,13 @@ class _SlotBalancer:
                            sum(1 for us in self.scan_keys[2] for u in us if u.get("serves") and not stale_rescan(u)
                                and key_of(u) not in self.tried and key_of(u) not in self.busy
                                and (u["paper"], u["rel"]) not in self.scanned) if reads_due else 0)
-        if self.free.get("scan", 0) > 0 and share is not None:
+        self.feed_scans(share)
+        if self.feeder_cap is not None and self.ceiling_left > 0 and self.may_start():
+            # 12-10: scans held to 3 of 3 while ~14,000 never-read pages waited on scans (and scanned ones ran out): the
+            # scans a never-read read waits on count as never-read work, up to the never-read slots no ready read fills.
+            live = sum(1 for _, (v, _) in self.units_running() if v["kind"] == "scan")
+            self.free["scan"] = max(0, min(share + self.feeder_cap - live, self.ceiling_left))
+        elif self.free.get("scan", 0) > 0 and share is not None:
             live = sum(1 for _, (v, _) in self.units_running() if v["kind"] == "scan")
             if live + self.free["scan"] > share:
                 self.free["scan"] = max(0, share - live)
@@ -5909,6 +5917,47 @@ class _SlotBalancer:
         self.widen_scans(share, tf_pending)
         if self.free.get("scan", 0) > 0 or share is None:
             self.scan_held = False
+
+    def feed_scans(self, share):
+        """While fewer scanned never-read pages are ready than the never-read slots (never_read_floor, less the never-read
+        reads running) could start, the scans those pages' reads wait on (self.feeders) may fill the empty ones
+        (self.feeder_cap of them) instead of keeping to the scan share `share`; the other scans keep to the share. Run
+        before set_caps: no gate that needs its state is asked here."""
+        self.feeders, self.feeder_cap, self.feeders_live, self.plain_live, self.scan_base = frozenset(), None, 0, 0, share or 0
+        if share is None:
+            return
+        never_live = sum(1 for _, (v, _) in self.units_running() if never_read_unit(v))
+        ready = sum(1 for u, k in self.read_cands
+                    if never_read_unit(u) and k not in self.tried and k not in self.busy and not self.waits(u))
+        room = never_read_floor(mem_gate.unit_ceiling()) - never_live
+        if ready >= room:
+            return
+        self.feeders = frozenset(first_read_pages(u for u, k in self.read_cands if k not in self.tried and k not in self.busy))
+        self.feeder_cap = room - ready
+        for _, (v, _) in self.units_running():
+            if v["kind"] == "scan":
+                if (v["paper"], v["rel"]) in self.feeders:
+                    self.feeders_live += 1
+                else:
+                    self.plain_live += 1
+
+    def feeder_scan(self, v):
+        """Whether `v` is a scan feed_scans lets use the never-read slots (a never-read read waits on it)."""
+        return self.feeder_cap is not None and v["kind"] == "scan" and (v["paper"], v["rel"]) in self.feeders
+
+    def scan_share_held(self, v, key):
+        """Whether the split scan share refuses scan `v` (key_of): while feed_scans runs, the feeders keep to the never-read
+        slots left and the other scans to the scan share (a Times scan or a fill's scan has its own room)."""
+        if self.feeder_cap is None or v["kind"] != "scan" or key in self.fill_keys or newest_first(v):
+            return False
+        if self.feeder_scan(v):
+            return self.feeders_live >= self.feeder_cap
+        return self.plain_live >= self.scan_base
+
+    def scout_held(self, v):
+        """Whether `v` is a scout unit (first_reads.arrange's scouts and the scans they wait on) while another runs: one
+        scout unit at a time, read or scan (set_caps counts them)."""
+        return bool(v.get("scout")) and self.scout_live >= 1
 
     def widen_scans(self, share, tf_pending):
         # 11-06: the plan held only Telegraph (never scanned + never read); every read waits on its own scan, the
@@ -5961,6 +6010,7 @@ class _SlotBalancer:
         self.fix_live = sum(1 for _, (v, _at) in self.units_running() if reads_class(v) == "fix")
         self.never_floor = never_read_floor(mem_gate.unit_ceiling())
         self.never_live = sum(1 for _, (v, _at) in self.units_running() if never_read_unit(v))
+        self.scout_live = sum(1 for _, (v, _at) in self.units_running() if v.get("scout"))
         self.never_waits = None
         self.first_scans = None  # (paper, rel) of the pages queued never-read reads wait on (feeds_first_read), once a pass
         self.fix_exploring = sum(1 for _, (v, _at) in self.units_running()
@@ -6132,6 +6182,9 @@ class _RankPicker:
 
     #: Whether the last look found the VLM down (vlm_waits).
     vlm_off = False
+    #: feed_scans' state (a pass's): the pages never-read reads wait on, the never-read slots they may fill (None: the scan
+    #: share holds every scan), the feeder and other scans running, the scan share; set_caps' count of running scout units.
+    feeders, feeder_cap, feeders_live, plain_live, scan_base, scout_live = frozenset(), None, 0, 0, 0, 0
 
     def vlm_waits(self, u):
         """Whether read `u` waits for the VLM: it needs it (needs_vlm,
@@ -6275,6 +6328,8 @@ class _RankPicker:
             return False  # reads cannot start (vlm-bound), so no scan is held for their CPU
         if u.get("scout"):
             return False  # the sample page waiting on it decides which pages are read next (first_reads)
+        if self.feeder_scan(u):
+            return False  # never-read work while the never-read slots outnumber the ready reads (feed_scans)
         if u.get("fix"):
             # Paul 11-14: "Things you're fixing should be at the front of the queue". A fix scan (a kept fix
             # reread's "needs", only_evidence) is never held for the ready reads' CPU: rank 2, it was "fed" by
@@ -6378,12 +6433,14 @@ class _RankPicker:
         held them, and 4 slots stayed empty for an hour. A held-back class that cannot start holds nothing."""
         if self.non_times_gate(v):
             return True
+        if self.scout_held(v):
+            return True
         if self.fix_held(v):
             return True
         if self.reserve_held(v):
             return True
         if (self.cpu_cap is not None and self.cpu_live >= self.cpu_cap and cpu_only_unit(v) and key_of(v) not in self.fill_keys
-                and not (self.listener_wide and slot_of(v) == "listener")):
+                and not self.feeder_scan(v) and not (self.listener_wide and slot_of(v) == "listener")):
             return True
         if (self.reason_cap and v.get("reason") and not self.fill_bypass(v)
                 and self.reason_live.get(v["reason"], 0) >= low_yield_cap(v["reason"], self.reason_cap, self.vlm_busy())):
@@ -6471,6 +6528,12 @@ class _RankPicker:
                 self.non_times_capped = True
                 self.gate_hits["non-Times cap"] = self.gate_hits.get("non-Times cap", 0) + 1
                 continue
+            if self.scout_held(u):
+                self.gate_hits["scout cap"] = self.gate_hits.get("scout cap", 0) + 1
+                continue
+            if self.scan_share_held(u, ukey):
+                self.gate_hits["scan share"] = self.gate_hits.get("scan share", 0) + 1
+                continue
             if self.scan_unyielding(u) and ukey not in self.fill_keys and ukey not in self.firsts:
                 # Its paper-decade's scans bring fewer new files per unit-hour than the rereads waiting (12-04:
                 # long FT scans found no puzzle while reads waited); one scan keeps measuring it.
@@ -6486,7 +6549,7 @@ class _RankPicker:
                 self.gate_hits["slot reserve"] = self.gate_hits.get("slot reserve", 0) + 1
                 continue
             if (self.cpu_cap is not None and self.cpu_live >= self.cpu_cap and cpu_only_unit(u) and ukey not in self.fill_keys
-                    and not (self.listener_wide and uslot == "listener")):  # no VLM-asking read is due to keep slots for
+                    and not self.feeder_scan(u) and not (self.listener_wide and uslot == "listener")):  # no VLM-asking read is due to keep slots for
                 self.cpu_capped = True  # the GPU is underfed: the rest of the ceiling is for reads that ask the VLM
                 self.gate_hits["cpu-only cap"] = self.gate_hits.get("cpu-only cap", 0) + 1
                 continue
@@ -6580,6 +6643,12 @@ class _RankPicker:
             self.non_times_live += non_times_unit(u, self.times_papers)
             self.fix_live += reads_class(u) == "fix"
             self.never_live += never_read_unit(u)
+            self.scout_live += bool(u.get("scout"))
+            if u["kind"] == "scan":
+                if self.feeder_scan(u):
+                    self.feeders_live += 1
+                else:
+                    self.plain_live += 1
             # A fix reason's first (measuring) reads take one slot past the share together: count each one
             # begun in this walk, else every new reason in one walk got its own (12-02: four 1930s Gale
             # Times first reads started in one walk at 23:58 UTC while the share held 1 slot).

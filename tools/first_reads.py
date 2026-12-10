@@ -10,9 +10,8 @@ seeing it. The rule (no paper or year named):
           up to BATCH of its pages, spread evenly over its dates, ahead of every other never-read read (and the
           scans they wait on, scouts_scans), one page of each group in turn.
   order   the other never-read reads of a paper go by their group's measured share of first reads that filed
-          ((ok + 1) / (n + 2): an unmeasured group 0.5), best first, date order kept inside a group. The papers
-          keep their turns (each slot of the old order keeps its paper), so only the order inside a paper moves,
-          and every group stays reachable behind the others.
+          ((ok + 1) / (n + 2): an unmeasured group 0.5), best first across ALL papers, date order kept inside a
+          group; a page with held puzzles behind them, the pages of LAST_PAPERS behind all.
   age     a filed first read counts for OK_HOURS, a failed one only for FAIL_HOURS: a failing group gets fresh scouts
           every day. 12-10: failures stood 6 hours and only under one code identity, so 16 groups each owed 20 scouts
           (and their ~7 scans each) several times a day, every never-read slot and scan went to scouts, and new
@@ -149,46 +148,34 @@ def spread(pages, k):
     return [pages[int((i + 0.5) * len(pages) / k)] for i in range(k)]
 
 
-def arrange(reads, counts, exempt=()):
+def arrange(reads, counts, exempt=(), last=()):
     """(reads in the new order, scouts, held) for the plan's `reads` (units in dispatch order).
     Only the slots of never-read reads of papers not in `exempt` change hands; every other unit keeps its place.
-    `scouts` are the units leading, `held` [(group, filed, outcomes, pages)] the groups behind a better group of
-    their paper."""
+    `scouts` are the units leading (copies marked "scout": the queue runs at most one scout unit at a time), then
+    every other never-read read of every paper, best group first (12-10: equal turns by paper gave a group yielding
+    51% new puzzles the same share of slots as papers yielding none); a page whose puzzles are held already goes
+    behind the others, and the units of `last` (LAST_PAPERS) behind those. `held` [(group, filed, outcomes, pages)]
+    are the groups behind a better group of their paper."""
     slots = [i for i, u in enumerate(reads) if is_first_read(u) and u.get("paper") not in exempt]
     if not slots:
         return reads, [], []
     by_group = {}
     for i in slots:
         by_group.setdefault(group_of(reads[i]["rel"]), []).append(reads[i])
-    scouts = []
+    picked = []
     for g, us in by_group.items():
         n = counts.get(g, (0, 0))[1]
         if len(us) > TARGET and n < TARGET:
             pool = sorted(us, key=lambda u: u.get("date") or u["rel"])
             # a page whose puzzles are held already cannot show whether the group yields new ones
-            scouts += spread([u for u in pool if not u.get("heldPuzzles")] or pool, min(BATCH, TARGET - n))
-    lead = {id(u) for u in scouts}
-    # each paper's remaining units, best group first (stable: the old order inside a group and among equals)
-    queues = {}
-    for i in slots:
-        u = reads[i]
-        if id(u) not in lead:
-            queues.setdefault(u.get("paper"), []).append(u)
-    for q in queues.values():
-        q.sort(key=lambda u: (bool(u.get("heldPuzzles")), -share(counts, group_of(u["rel"]))))
-    skip = {}
-    for u in scouts:
-        skip[u.get("paper")] = skip.get(u.get("paper"), 0) + 1
-    pattern = []  # the papers of the old slots, less each paper's scouts' places
-    for i in slots:
-        p = reads[i].get("paper")
-        if skip.get(p):
-            skip[p] -= 1
-        else:
-            pattern.append(p)
-    new = scouts + [queues[p].pop(0) for p in pattern]
+            picked += spread([u for u in pool if not u.get("heldPuzzles")] or pool, min(BATCH, TARGET - n))
+    lead = {id(u) for u in picked}
+    scouts = [{**u, "scout": True} for u in picked]
+    # the remaining units of every paper, best group first (stable: the old order inside a group and among equals)
+    rest = [reads[i] for i in slots if id(reads[i]) not in lead]
+    rest.sort(key=lambda u: (u.get("paper") in last, bool(u.get("heldPuzzles")), -share(counts, group_of(u["rel"]))))
     out = list(reads)
-    for i, u in zip(slots, new):
+    for i, u in zip(slots, scouts + rest):
         out[i] = u
     best = {}
     for g, us in by_group.items():

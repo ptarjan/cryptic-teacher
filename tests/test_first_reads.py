@@ -50,7 +50,8 @@ check("a failure past FAIL_HOURS is dropped", F.valid_counts([[NOW - (F.FAIL_HOU
 check("a filed one past FAIL_HOURS stands", F.valid_counts([[NOW - (F.FAIL_HOURS + 1) * 3600, "g", 1, CODE]], NOW, CODE) == {"g": [1, 1]})
 
 out, scouts, held = F.arrange(reads, counts)
-check("same units", sorted(map(id, out)) == sorted(map(id, reads)) and len(out) == len(reads))
+check("same units", sorted(u["rel"] for u in out) == sorted(u["rel"] for u in reads) and len(out) == len(reads))
+check("scouts are marked, the plan's own units are not", all(u.get("scout") for u in scouts) and not any("scout" in u for u in reads))
 check("fix reread keeps its place", out.index(fix) == reads.index(fix))
 by = {}
 for u in scouts:
@@ -71,16 +72,25 @@ for u in rest:
 check("within telegraph the filing 1960s go before the failing 1950s",
       [g for g in order if g.startswith("GaleTelegraph")] == ["GaleTelegraph 1960s", "GaleTelegraph 1950s"], order)
 check("held names the failing group", [h[0] for h in held] == ["GaleTelegraph 1950s"] and held[0][1:3] == (0, 9), held)
-turns, ahead = [], {}  # the papers' turns in the old order, less one early turn for each of a paper's scouts
-for u in scouts:
-    ahead[u["paper"]] = ahead.get(u["paper"], 0) + 1
-for u in reads:
-    if F.is_first_read(u):
-        if ahead.get(u["paper"]):
-            ahead[u["paper"]] -= 1
-        else:
-            turns.append(u["paper"])
-check("behind the scouts the papers keep their turns", [u["paper"] for u in rest] == turns)
+shares = [F.share(counts, F.group_of(u["rel"])) for u in rest]
+check("behind the scouts the never-read reads of every paper go by their group's measured share, best first",
+      shares == sorted(shares, reverse=True), shares[:3])
+done2 = {"GaleTelegraph 1950s": [1, 20], "GaleTelegraph 1960s": [2, 20], "GaleIndependent 1980s": [15, 20]}
+out2 = [u for u in F.arrange(reads, done2)[0] if F.is_first_read(u)]
+firsts = []
+for u in out2:
+    if F.group_of(u["rel"]) not in firsts:
+        firsts.append(F.group_of(u["rel"]))
+check("papers have no turns: the best group of any paper goes first, its whole run",
+      firsts == ["GaleIndependent 1980s", "GaleTelegraph 1960s", "GaleTelegraph 1950s"]
+      and all(u["paper"] == "galeindependent" for u in out2[:50]), firsts)
+out3 = [u for u in F.arrange(reads, done2, (), ("galeindependent",))[0] if F.is_first_read(u)]
+check("the pages of a last paper stay behind every other paper's, whatever its share",
+      all(u["paper"] == "galeindependent" for u in out3[-50:]) and out3[0]["paper"] == "telegraph")
+_held = [{**u, "heldPuzzles": True} if i == 0 else u for i, u in enumerate(reads)]
+out4 = [u for u in F.arrange(_held, done2)[0] if F.is_first_read(u)]
+check("a page with held puzzles goes behind the other papers' pages of a lower share too",
+      out4[-1].get("heldPuzzles") and sum(1 for u in out4 if u.get("heldPuzzles")) == 1)
 check("exempt paper not moved", F.arrange(reads, counts, {"telegraph", "galeindependent"})[0] == reads)
 check("log line names both", "scouting" in F.log_line(out, scouts, held) and "0 of 9 filed, held behind others" in F.log_line(out, scouts, held),
       F.log_line(out, scouts, held))
@@ -116,9 +126,9 @@ F._SHAPES.clear()
 nation = [page("nationmag", "NationScans1946", f"1946-{1 + i // 28:02d}-{1 + i % 28:02d}") for i in range(30)]
 check("group_of names a Nation edition's decade", F.group_of(nation[0]["rel"]) == "NationScans194 1940s", F.group_of(nation[0]["rel"]))
 behind = [u for u in reads if u["paper"] != "nationmag"] + nation
-n_out, n_scouts, _ = F.arrange(behind, {})
+n_out, n_scouts, _ = F.arrange(behind, {}, (), ("nationmag",))
 nation_scouts = [u for u in n_scouts if u["paper"] == "nationmag"]
-nation_rest = [u for u in nation if u not in nation_scouts]
+nation_rest = [u for u in nation if u["rel"] not in {v["rel"] for v in nation_scouts}]
 check("the Nation's group is scouted like any other: 4 pages", len(nation_scouts) == 4, len(nation_scouts))
 check("the Nation's scouts stand among the other scouts, ahead of every unscouted never-read page",
       all(n_out.index(u) < n_out.index(next(v for v in n_out if v not in n_scouts and F.is_first_read(v))) for u in nation_scouts))

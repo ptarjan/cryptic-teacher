@@ -4657,7 +4657,7 @@ check("eq.jumbo_tls_alternate: TLS and Jumbo one for one, the Listener's last",
 
 import types as _types
 _rd = [{"rank": 1, "paper": "telegraph", "rel": f"R{i}", "needs": [f"R{i}"]} for i in range(3)]
-_pk = _types.SimpleNamespace(vlm_full=False, ready=[_rd], heads={}, pools={"read": 3})
+_pk = _types.SimpleNamespace(vlm_full=False, ready=[_rd], heads={}, pools={"read": 3}, feeder_scan=lambda v: False)
 _fed = lambda u: eq._RankPicker.fed(_pk, u)
 _plain = {"rank": 2, "paper": "telegraph", "rel": "S9", "kind": "scan", "reason": "scan stale"}
 check("fed: a full pool of ready reads holds a plain stale scan", True, _fed(_plain))
@@ -4740,13 +4740,33 @@ _rr = types.SimpleNamespace(read_cands=[(_nr("held"), "k1"), (_nr("go"), "k2"), 
                             waits=lambda v: False, vlm_waits=lambda v: False, gate_refuses=lambda v: v["rel"] == "held")
 check("ready_reads: a read a gate of the walk refuses (the fix share) is not ready", ["go"],
       [v["rel"] for v in eq._RankPicker.ready_reads(_rr)])
-_sc = [_ss("old1"), {**_ss("n"), "reason": "never scanned"}, _ss("old2"), _ss("scout", scout=True), _ss("w2"), _ss("w1"), _ss("fx", fix=True)]
+_nv = lambda rel, **kw: {**_ss(rel), "reason": "never scanned", **kw}
+_sc = [_ss("old1"), _nv("n"), _ss("old2"), _ss("scout", scout=True), _ss("w2"), _nv("w1"), _ss("fx", fix=True), _nv("lone")]
 _got = eq.scans_by_first_reads(_sc, [_nr("w1"), _nr("x"), _nr("w2", needs=["w2", "old2"])])
-check("scans_by_first_reads: stale rescans a never-read read waits on lead, in the reads' order, in stale places only",
-      ["w1", "n", "old2", "scout", "w2", "old1", "fx"], [u["rel"] for u in _got])
-check("scans_by_first_reads: never-scanned, scout and fix scans keep their places",
-      [(1, "n"), (3, "scout"), (6, "fx")], [(i, u["rel"]) for i, u in enumerate(_got) if i in (1, 3, 6)])
+check("scans_by_first_reads: scans (stale or never scanned) a never-read read waits on lead, in the reads' order, ahead of stale scans no read waits on",
+      ["w1", "n", "old2", "scout", "w2", "old1", "fx", "lone"], [u["rel"] for u in _got])
+check("scans_by_first_reads: a never-scanned scan no read waits on, scout and fix scans keep their places",
+      [(1, "n"), (3, "scout"), (6, "fx"), (7, "lone")], [(i, u["rel"]) for i, u in enumerate(_got) if i in (1, 3, 6, 7)])
 check("scans_by_first_reads: no waiting read leaves the order", _sc, eq.scans_by_first_reads(_sc, []))
+
+# 12-10: the scans never-read reads wait on use the never-read slots no ready read fills (feed_scans); one scout unit at a time.
+_fs = types.SimpleNamespace(feeder_cap=None, feeders=frozenset(), feeders_live=0, plain_live=0, scan_base=3, scout_live=0, fill_keys=set(),
+                            tried=set(), busy=set(), waits=lambda v: v["rel"] == "wait", units_running=lambda: [],
+                            read_cands=[(_nr("a"), "ka"), (_nr("wait"), "kw")])
+_fs.feeder_scan = lambda v: eq._RankPicker.feeder_scan(_fs, v)
+check("scan share: no feeder room, the plain share applies", False, eq._RankPicker.scan_share_held(_fs, _ss("z"), "kz"))
+_fs.feeder_cap, _fs.feeders = 2, frozenset({("telegraph", "w")})
+check("scan share: a feeder scan is held only at the never-read slots left", [False, True],
+      [eq._RankPicker.scan_share_held(_fs, _ss("w"), "kw"), (_fs.__setattr__("feeders_live", 2), eq._RankPicker.scan_share_held(_fs, _ss("w"), "kw"))[1]])
+_fs.plain_live = 3
+check("scan share: another scan keeps to the scan share while feeders run", True, eq._RankPicker.scan_share_held(_fs, _ss("z"), "kz"))
+check("scan share: a fill's scan has its own room", False, (_fs.fill_keys.add("kz"), eq._RankPicker.scan_share_held(_fs, _ss("z"), "kz"))[1])
+check("scout cap: a scout unit waits while one runs", [False, True, False],
+      [eq._RankPicker.scout_held(_fs, _ss("s", scout=True)), (_fs.__setattr__("scout_live", 1), eq._RankPicker.scout_held(_fs, _ss("s", scout=True)))[1],
+       eq._RankPicker.scout_held(_fs, _ss("z"))])
+_fs.feeder_scan = lambda v: eq._RankPicker.feeder_scan(_fs, v)
+check("fed: a feeder scan is never fed while feeders have the never-read slots", False,
+      eq._RankPicker.fed(types.SimpleNamespace(vlm_full=False, feeder_scan=_fs.feeder_scan), _ss("w")))
 
 # ci-part-end
 print("FAILS", fails)
