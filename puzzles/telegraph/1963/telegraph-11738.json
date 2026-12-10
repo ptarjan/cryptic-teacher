@@ -15,8 +15,58 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
+  "printed": {
+   "1-down": "LASHOUT",
+   "3-down": "ROEDEAN",
+   "4-down": "YOUNGER",
+   "5-down": "HOST",
+   "6-down": "PLATOON",
+   "7-down": "MILITARYCROSS",
+   "8-down": "PERSIANCARPET",
+   "9-across": "INSTORE",
+   "10-across": "UPSTAGE",
+   "11-across": "IRON",
+   "12-across": "PEGGY",
+   "13-across": "FOBS",
+   "14-down": "TERMS",
+   "15-down": "ABOUT",
+   "16-across": "ACTAEON",
+   "17-across": "ROBINIA",
+   "18-across": "YARDMAN",
+   "19-down": "REVIVER",
+   "20-down": "NOSTRUM",
+   "21-across": "CAUSTIC",
+   "21-down": "CARRYON",
+   "22-down": "TINWARE",
+   "23-across": "RAVE",
+   "24-across": "USURY",
+   "25-across": "KNAR",
+   "26-down": "GOBY",
+   "27-down": "WREN",
+   "28-across": "SAVIOUR",
+   "29-across": "YARDAGE",
+   "30-across": "GREYEMINENCE"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "LIBERTYSHIPS",
+    "sure": 99,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "BOOK",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -35,6 +85,29 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "LIBERTYSHIPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "American built cargo -vessels",
+      "at": 0,
+      "meaning": "the mass-produced freighters turned out by US yards in the Second World War"
+     },
+     {
+      "text": "that were evidently not designed for the slave-trade?",
+      "at": 30,
+      "meaning": "read literally, the name promises freedom to everyone aboard, the opposite of a slaver"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first part is plain history; the second takes the vessels' name literally, as if it announced freedom for those on board.",
+     "definitionFit": "Liberty ships were wartime American freighters, and vessels named for freedom could hardly carry slaves."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -55,7 +128,41 @@
      }
     ]
    },
-   "solution": "LASHOUT"
+   "solution": "LASHOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "strike without restraint, presumably",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Whip",
+       "at": 0,
+       "gives": "LASH",
+       "note": "a lash is a whip"
+      },
+      {
+       "words": "poised",
+       "at": 5,
+       "gives": "OUT",
+       "note": "a weapon that is out has been drawn and is held ready"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A raised whip is about to come down hard on someone.",
+     "walkthrough": "'Poised to strike' reads as one phrase, but the break comes after 'poised': a weapon that is out is drawn and ready.",
+     "definitionFit": "Someone who hits wildly, with no self-control, does this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "poised"
+    }
+   }
   },
   {
    "number": 2,
@@ -68,6 +175,30 @@
    "clue": {
     "text": "Secure a place for reading?",
     "enumeration": "4"
+   },
+   "solution": "BOOK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Secure a place",
+      "at": 0,
+      "meaning": "to reserve a seat or a table in advance"
+     },
+     {
+      "text": "for reading?",
+      "at": 15,
+      "meaning": "a thing with pages, made to be read"
+     }
+    ],
+    "explanation": {
+     "surface": "Find yourself a quiet spot where you can read.",
+     "walkthrough": "The clue reads as a search for a seat in a library; it splits after 'place'.",
+     "definitionFit": "To book is to reserve a seat, and a book is something to read."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Secure"
+    }
    }
   },
   {
@@ -82,7 +213,34 @@
     "text": "Establishment where all the form-filling is done by young ladies",
     "enumeration": "7"
    },
-   "solution": "ROEDEAN"
+   "solution": "ROEDEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Establishment where all the form-filling is done by young ladies",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Establishment where all the form-filling is done by young ladies",
+       "at": 0,
+       "note": "a form is a class of pupils, so the girls fill the forms by being in them"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The office paperwork is a decoy: a form is a British school class. This is a famous girls' boarding school near Brighton, on England's south coast.",
+     "definitionFit": "Roedean is an English boarding school for girls, so only girls fill its classes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "form-filling"
+    }
+   }
   },
   {
    "number": 4,
@@ -96,7 +254,31 @@
     "text": "With less experience nobody can get this!",
     "enumeration": "7"
    },
-   "solution": "YOUNGER"
+   "solution": "YOUNGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With less experience",
+      "at": 0,
+      "meaning": "not as old, and so not as practised"
+     },
+     {
+      "text": "nobody can get this!",
+      "at": 21,
+      "meaning": "everyone's age goes only one way, so no one can become this"
+     }
+    ],
+    "explanation": {
+     "surface": "A task is beyond anyone who lacks the experience.",
+     "walkthrough": "'Get' means become: the second half is the sad truth that people only age.",
+     "definitionFit": "A junior person has had fewer years to learn, and nobody's age ever goes down."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "get"
+    }
+   }
   },
   {
    "number": 5,
@@ -110,7 +292,30 @@
     "text": "He entertains many soldiers",
     "enumeration": "4"
    },
-   "solution": "HOST"
+   "solution": "HOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He entertains",
+      "at": 0,
+      "meaning": "the person who gives the party"
+     },
+     {
+      "text": "many soldiers",
+      "at": 14,
+      "meaning": "an old word for an army"
+     }
+    ],
+    "explanation": {
+     "surface": "A performer puts on shows for crowds of troops.",
+     "walkthrough": "The entertainer of troops is a decoy: the clue splits after 'entertains'.",
+     "definitionFit": "A host receives guests, and in older English a host is an army."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "entertains"
+    }
+   }
   },
   {
    "number": 6,
@@ -124,7 +329,48 @@
     "text": "Part of the company is also included in the scheme, apparently",
     "enumeration": "7"
    },
-   "solution": "PLATOON"
+   "solution": "PLATOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of the company",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "included in",
+       "at": 28,
+       "note": "something included is placed within something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the scheme, apparently",
+       "at": 40,
+       "gives": "PLAN",
+       "note": "a plan is a scheme"
+      },
+      {
+       "words": "also",
+       "at": 23,
+       "gives": "TOO",
+       "note": "too means also"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One branch of a business seems to be covered by the new scheme as well.",
+     "walkthrough": "The company looks like a business but is an army unit.",
+     "definitionFit": "An army company is divided into several of these smaller units."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "company"
+    }
+   }
   },
   {
    "number": 7,
@@ -144,7 +390,41 @@
      }
     ]
    },
-   "solution": "MILITARYCROSS"
+   "solution": "MILITARYCROSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The soldier with a distinguished service record should get it!",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Army",
+       "at": 0,
+       "gives": "MILITARY",
+       "note": "military describes anything belonging to the army"
+      },
+      {
+       "words": "vote",
+       "at": 5,
+       "gives": "CROSS",
+       "note": "a cross is the mark a British voter makes on the ballot paper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The troops hold a ballot, and the soldier with the best record ought to win it.",
+     "walkthrough": "British voters mark the ballot paper with a cross. 'Get it' seems to mean winning the vote, but it is a medal that is awarded.",
+     "definitionFit": "It is a British medal awarded to soldiers for gallantry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "vote"
+    }
+   }
   },
   {
    "number": 8,
@@ -164,7 +444,40 @@
      }
     ]
    },
-   "solution": "PERSIANCARPET"
+   "solution": "PERSIANCARPET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Costly spread",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "will have to be reordered",
+       "at": 39,
+       "note": "to reorder things is to put them in a new sequence, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "certain papers",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An expensive newspaper feature means ordering more copies of some titles.",
+     "walkthrough": "The spread sounds like a newspaper's double page, but it is spread on the floor.",
+     "definitionFit": "An expensive handmade rug from Iran is spread over a floor."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "spread"
+    }
+   }
   },
   {
    "number": 9,
@@ -184,7 +497,34 @@
      }
     ]
    },
-   "solution": "INSTORE"
+   "solution": "INSTORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Laid up, though not incapacitated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Laid up, though not incapacitated",
+       "at": 0,
+       "note": "someone laid up is usually ill in bed, but goods can be laid up too, kept for future use"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Laid up' suggests a patient in bed; 'though not incapacitated' rules that out and leaves the sense of goods put by for later.",
+     "definitionFit": "Goods laid up for later are being kept in reserve, with no illness involved."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Laid"
+    }
+   }
   },
   {
    "number": 10,
@@ -198,7 +538,40 @@
     "text": "Gets up a variety well behind the footlights",
     "enumeration": "7"
    },
-   "solution": "UPSTAGE"
+   "solution": "UPSTAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "well behind the footlights",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "variety",
+       "at": 10,
+       "note": "variety suggests a changed or varied form, so the letters are put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gets up a",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone puts on a music-hall show at a good distance behind the stage lights.",
+     "walkthrough": "'Variety' looks like a music-hall show but signals the anagram of GETS UP A. Footlights line the front of a stage, so well behind them is towards the back.",
+     "definitionFit": "Footlights mark the front edge of a theatre's stage, so this position is towards the rear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "variety"
+    }
+   }
   },
   {
    "number": 11,
@@ -212,7 +585,29 @@
     "text": "A metal press",
     "enumeration": "4"
    },
-   "solution": "IRON"
+   "solution": "IRON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A metal",
+      "at": 0,
+      "meaning": "the common element with the symbol Fe"
+     },
+     {
+      "text": "press",
+      "at": 8,
+      "meaning": "to smooth the creases out of clothes with heat"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'A metal press' reads as one machine; split it after 'metal', and 'press' becomes a verb.",
+     "definitionFit": "Iron is a metallic element, and to iron a shirt is to smooth it flat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "press"
+    }
+   }
   },
   {
    "number": 12,
@@ -226,7 +621,31 @@
     "text": "The girl on the roof?",
     "enumeration": "5"
    },
-   "solution": "PEGGY"
+   "solution": "PEGGY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The girl",
+      "at": 0,
+      "meaning": "a pet form of the name Margaret"
+     },
+     {
+      "text": "on the roof?",
+      "at": 9,
+      "meaning": "a slater's old name for a small size of roofing slate"
+     }
+    ],
+    "explanation": {
+     "surface": "A girl has somehow climbed on top of a house.",
+     "walkthrough": "Slaters gave their sizes of slate women's names and titles, such as duchess and countess; this is one of the small ones.",
+     "definitionFit": "Peggy is a familiar form of Margaret, and also a small slate used by roofers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "girl"
+    }
+   }
   },
   {
    "number": 13,
@@ -240,7 +659,30 @@
     "text": "Foists some chains with seals, perhaps",
     "enumeration": "4"
    },
-   "solution": "PODS"
+   "solution": "FOBS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foists",
+      "at": 0,
+      "meaning": "passes something worthless on to someone, usually followed by 'off'"
+     },
+     {
+      "text": "some chains with seals, perhaps",
+      "at": 7,
+      "meaning": "short watch chains, from which a gentleman often hung his seal"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone forces unwanted chains, and perhaps a few sea animals, on a buyer.",
+     "walkthrough": "The seals are the engraved stamps for sealing wax that gentlemen hung from a watch chain, not the animals.",
+     "definitionFit": "To fob something off is to palm it on someone, and a fob is a watch chain that may carry a seal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "seals"
+    }
+   }
   },
   {
    "number": 14,
@@ -254,7 +696,30 @@
     "text": "Expressions for those who can't pay cash down",
     "enumeration": "5"
    },
-   "solution": "TERMS"
+   "solution": "TERMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Expressions",
+      "at": 0,
+      "meaning": "words or phrases, as in technical vocabulary"
+     },
+     {
+      "text": "for those who can't pay cash down",
+      "at": 12,
+      "meaning": "the conditions under which a shop lets a customer pay by instalments"
+     }
+    ],
+    "explanation": {
+     "surface": "Shoppers without ready money pull sad faces.",
+     "walkthrough": "The expressions are words, not looks on faces. In British shops, 'easy' ones let a customer pay in instalments.",
+     "definitionFit": "Terms are words for things, and also the credit conditions offered to a buyer without ready money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Expressions"
+    }
+   }
   },
   {
    "number": 15,
@@ -268,7 +733,36 @@
     "text": "Roughly what the boxer issuing the challenge wants?",
     "enumeration": "5"
    },
-   "solution": "ABOUT"
+   "solution": "ABOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Roughly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "A BOUT",
+     "parts": [
+      {
+       "words": "what the boxer issuing the challenge wants?",
+       "at": 8,
+       "note": "a challenger in the ring is asking for a single match"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This is more or less what a fighter hopes for on throwing down a challenge.",
+     "walkthrough": "'Roughly' seems to suit a boxer's manners, but it is the definition, meaning approximately.",
+     "definitionFit": "Both mean approximately, as in 'roughly ten people'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Roughly"
+    }
+   }
   },
   {
    "number": 16,
@@ -282,7 +776,34 @@
     "text": "A Greek goddess was barely surprised when she saw him!",
     "enumeration": "7"
    },
-   "solution": "ACTAEON"
+   "solution": "ACTAEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A Greek goddess was barely surprised when she saw him!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A Greek goddess was barely surprised when she saw him!",
+       "at": 0,
+       "note": "'barely' means in the nude: the hunter of myth who came upon Artemis bathing"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Barely surprised' seems to mean hardly surprised, but she was surprised while bare. Artemis turned the hunter into a stag, and his own hounds killed him.",
+     "definitionFit": "In Greek myth the hunter Actaeon stumbled on Artemis bathing naked."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "barely"
+    }
+   }
   },
   {
    "number": 17,
@@ -296,7 +817,40 @@
     "text": "False acacia-from Nairobi",
     "enumeration": "7"
    },
-   "solution": "ROBINIA"
+   "solution": "ROBINIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "False acacia",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 13,
+       "note": "from says the result is made out of the given letters, put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nairobi",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fake acacia tree has come from the capital of Kenya.",
+     "walkthrough": "'False' looks like the anagram signal but belongs to the tree's common name; 'from' is what rearranges NAIROBI.",
+     "definitionFit": "The North American tree commonly called false acacia has this botanical genus name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "from"
+    }
+   }
   },
   {
    "number": 18,
@@ -310,7 +864,31 @@
     "text": "CID official employed by British Railways?",
     "enumeration": "7"
    },
-   "solution": "YARDMAN"
+   "solution": "YARDMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "CID official",
+      "at": 0,
+      "meaning": "a detective based at Scotland Yard, read as two words"
+     },
+     {
+      "text": "employed by British Railways?",
+      "at": 13,
+      "meaning": "a worker in the sidings where trains are sorted and stored"
+     }
+    ],
+    "explanation": {
+     "surface": "A police detective seems to be on the railway's payroll.",
+     "walkthrough": "The CID is Britain's plain-clothes detective branch, long run from Scotland Yard in London, 'the Yard' for short.",
+     "definitionFit": "A man from Scotland Yard is a detective, and a yardman works in a railway's goods sidings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "official"
+    }
+   }
   },
   {
    "number": 19,
@@ -324,7 +902,42 @@
     "text": "It's a stimulant, whichever way we look at it",
     "enumeration": "7"
    },
-   "solution": "REVIVER"
+   "solution": "REVIVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's a stimulant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "whichever way we look at it",
+       "at": 18,
+       "note": "looked at from either end, the word is the same"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It's a stimulant",
+       "at": 0,
+       "gives": "REVIVER",
+       "note": "these definition words give the whole answer, and the answer is itself the palindrome: it reads the same from either end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "However you consider the matter, the substance is a stimulant.",
+     "walkthrough": "The phrase sounds like 'from any point of view', but it means reading in either direction.",
+     "definitionFit": "A drink or tonic that brings back energy stimulates whoever takes it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "look"
+    }
+   }
   },
   {
    "number": 20,
@@ -338,7 +951,40 @@
     "text": "Favourite remedy among players of pianos, trumpets,&c.",
     "enumeration": "7"
    },
-   "solution": "NOSTRUM"
+   "solution": "NOSTRUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Favourite remedy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 17,
+       "note": "among means in the midst of, so the answer lies within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "players of pianos, trumpets,&c.",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Musicians of all kinds share a cure they swear by.",
+     "walkthrough": "The comma after 'pianos' helps to disguise the join that the run of letters crosses.",
+     "definitionFit": "A pet cure, especially a quack's patent medicine, goes by this Latin name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "players"
+    }
+   }
   },
   {
    "number": 21,
@@ -352,7 +998,40 @@
     "text": "Burning in a holocaust.I can't escape",
     "enumeration": "7"
    },
-   "solution": "CAUSTIC"
+   "solution": "CAUSTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Burning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "the answer lies inside the run of words that follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a holocaust.I can't escape",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is trapped in a great fire with no way out.",
+     "walkthrough": "The full stop and the new sentence disguise the run of letters that crosses them.",
+     "definitionFit": "A chemical such as lye that burns the skin is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Burning"
+    }
+   }
   },
   {
    "number": 21,
@@ -372,7 +1051,28 @@
      }
     ]
    },
-   "solution": "CARRYON"
+   "solution": "CARRYON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Continue",
+      "at": 0,
+      "meaning": "to keep going with what one is doing"
+     },
+     {
+      "text": "flirt?",
+      "at": 12,
+      "meaning": "to have a light-hearted romance, in British slang"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Continue to flirt' reads as one instruction; 'to' only joins two meanings.",
+     "definitionFit": "To carry on is to keep going, and in British slang to carry on with someone is to have a romance."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -386,7 +1086,40 @@
     "text": "A winter medley of silvery white cooking utensils?",
     "enumeration": "7"
    },
-   "solution": "TINWARE"
+   "solution": "TINWARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "silvery white cooking utensils?",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "medley",
+       "at": 9,
+       "note": "a medley is a jumbled mixture, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A winter",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seasonal assortment of pale, shining pans is laid out.",
+     "walkthrough": "'Winter' and 'white' suggest snow, but the colour is that of the metal.",
+     "definitionFit": "Tin is a silvery white metal, and pots and pans coated with it are known by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "winter"
+    }
+   }
   },
   {
    "number": 23,
@@ -400,7 +1133,34 @@
     "text": "Utter nonsense?",
     "enumeration": "4"
    },
-   "solution": "RAVE"
+   "solution": "RAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Utter nonsense?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Utter nonsense?",
+       "at": 0,
+       "note": "'utter' is a verb here: to speak words that make no sense"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Utter' looks like an adjective meaning complete; read it as an instruction to speak.",
+     "definitionFit": "To rave is to talk wildly, as someone delirious does."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Utter"
+    }
+   }
   },
   {
    "number": 24,
@@ -414,7 +1174,34 @@
     "text": "Activity in which far too much interest is taken",
     "enumeration": "5"
    },
-   "solution": "USURY"
+   "solution": "USURY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Activity in which far too much interest is taken",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Activity in which far too much interest is taken",
+       "at": 0,
+       "note": "the interest is the kind a lender charges, not curiosity"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Interest' suggests enthusiasm for a hobby, but it is the money charged on a loan.",
+     "definitionFit": "Lending money at extortionate rates means taking excessive interest from borrowers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "interest"
+    }
+   }
   },
   {
    "number": 25,
@@ -428,7 +1215,42 @@
     "text": "Knot bringing back order",
     "enumeration": "4"
    },
-   "solution": "KNAR"
+   "solution": "KNAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Knot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "bringing back",
+       "at": 5,
+       "note": "bringing something back returns it the way it came, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "order",
+       "at": 19,
+       "gives": "RANK",
+       "note": "a rank is an order or grade in society"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clever knot restores calm to the confusion.",
+     "walkthrough": "The knot is one in wood, not in rope: 'bringing back' turns RANK round.",
+     "definitionFit": "This old word is for a knob or gnarl on a tree trunk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 26,
@@ -442,7 +1264,30 @@
     "text": "Pass the fish!",
     "enumeration": "4"
    },
-   "solution": "GOBY"
+   "solution": "GOBY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pass",
+      "at": 0,
+      "meaning": "to move past, as time does"
+     },
+     {
+      "text": "fish!",
+      "at": 9,
+      "meaning": "a small sea creature with fins, when the two words are joined"
+     }
+    ],
+    "explanation": {
+     "surface": "A diner asks for the fish dish to be handed along the table.",
+     "walkthrough": "The table request splits into two meanings; the enumeration belongs to the first, and the fish is one word.",
+     "definitionFit": "To go by is to pass, and a goby is a small spiny-finned fish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pass"
+    }
+   }
   },
   {
    "number": 27,
@@ -456,7 +1301,31 @@
     "text": "Bird responsible for changing the face of Old London",
     "enumeration": "4"
    },
-   "solution": "WREN"
+   "solution": "WREN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0,
+      "meaning": "a tiny brown songster with a cocked tail"
+     },
+     {
+      "text": "responsible for changing the face of Old London",
+      "at": 5,
+      "meaning": "the architect who rebuilt St Paul's and many other churches after the Great Fire of 1666"
+     }
+    ],
+    "explanation": {
+     "surface": "Some bird has altered the whole look of the old capital.",
+     "walkthrough": "Sir Christopher, the architect, gave London its new St Paul's Cathedral after the Great Fire of 1666.",
+     "definitionFit": "A wren is a small songbird, and Sir Christopher Wren rebuilt much of London after the Great Fire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Bird"
+    }
+   }
   },
   {
    "number": 28,
@@ -470,7 +1339,48 @@
     "text": "He rescues one in taste",
     "enumeration": "7"
    },
-   "solution": "SAVIOUR"
+   "solution": "SAVIOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He rescues",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in places one part inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "taste",
+       "at": 18,
+       "gives": "SAVOUR",
+       "note": "to savour is to taste with enjoyment"
+      },
+      {
+       "words": "one",
+       "at": 11,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with good taste tastefully saves a person.",
+     "walkthrough": "'Rescues one' reads as a phrase, but 'one' is a numeral that goes in the word for taste.",
+     "definitionFit": "A person who saves others from danger is the one who rescues them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 29,
@@ -484,7 +1394,33 @@
     "text": "Charge for the use of a court, maybe",
     "enumeration": "7"
    },
-   "solution": "YARDAGE"
+   "solution": "YARDAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Charge for the use of a court, maybe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Charge for the use of a court, maybe",
+       "at": 0,
+       "note": "the court is an enclosed piece of ground beside buildings, and the charge is a fee for keeping things there"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The court suggests tennis or the law, but it is an enclosure such as one where cattle are kept, and the charge is the fee.",
+     "definitionFit": "It is the fee paid for use of a yard, and a court is a kind of yard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "court"
+    }
+   }
   },
   {
    "number": 30,
@@ -504,7 +1440,33 @@
      }
     ]
    },
-   "solution": "GREYEMINENCE"
+   "solution": "GREYEMINENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shadowy power in the background, such as Richelieu had",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shadowy power in the background, such as Richelieu had",
+       "at": 0,
+       "note": "the cardinal's own secret adviser was a friar, known by the colour of the habit he wore"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Cardinal Richelieu 'had' one in the sense of employing one: Père Joseph, the friar for whom the French phrase éminence grise was coined.",
+     "definitionFit": "Translated from éminence grise, the name of Richelieu's adviser, it means someone with unofficial influence behind the scenes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "had"
+    }
+   }
   }
  ]
 }
