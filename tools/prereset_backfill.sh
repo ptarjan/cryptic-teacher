@@ -1502,12 +1502,26 @@ pool_pressed() {
 pool_topup() {
   [ "$POOL_HOLD" = 1 ] && return
   case "${wide:-}" in ''|*[!0-9]*) return ;; esac
-  while [ ${#POOL_RUNS[@]} -lt "$wide" ] && [ "$at" -lt "${#queue[@]}" ] &&
+  # As run_pool fills: a finished run waiting for its commit holds no slot, up to twice the width in all.
+  while [ ${#POOL_RUNS[@]} -lt $((wide * 2)) ] && [ "$(pool_live)" -lt "$wide" ] && [ "$at" -lt "${#queue[@]}" ] &&
         pool_topup_room && ! past_deadline && ! pool_pressed; do
     pool_launch "${queue[$at]}"
     [ $? -ne 2 ] || break   # held for memory with a finished run waiting: it is reaped first
     at=$((at + 1))
   done
+}
+# Between two puzzles of a bag being committed (worker_finish_bag, WORKER_BETWEEN): the free slots are
+# filled. 12-10: 12 slots averaged 3.3 sessions while bags of 22-26 were committed, 2-3 s a puzzle,
+# nothing starting meanwhile. Not while memory stalls: pool_launch would wait it out in here. The
+# bag's own state is kept from a commit the launch makes (pool_fill_kept).
+pool_between() {
+  local WORKER_BATCH_ON="" WORKER_BAG_AGAIN="" WORKER_BAG_REQUEUE="" WORKER_RETURNED="" WORKER_ROWS_ONLY="" \
+        WORKER_BLOG_KEPT="" WORKER_TURN_LIMIT="" WORKER_BETWEEN=""
+  local -a WORKER_BATCH_IDS=()
+  [ "$DRY_RUN" != 1 ] && ! reload_due && ! past_deadline || return 0
+  awk -v max="${POOL_PSI_HOLD:-1}" '/^some/ { split($2, a, "="); exit !(a[2] > max) }' /proc/pressure/memory 2>/dev/null && return 0
+  pool_topup
+  return 0
 }
 # A run in flight that has ended, so pool_reap takes it without blocking.
 pool_finished() {
@@ -2386,7 +2400,7 @@ commit_puzzle() {
   if [ "$DRY_RUN" = 1 ]; then echo "  would commit $what $id"; return 0; fi
   local a
   WORKER_BAG_AGAIN="" WORKER_BAG_REQUEUE=""
-  WORKER_KEEP_CUTOFF_FIX=1 worker_finish "$id" "$what" "$RUNS/$id.sid" "/tmp/ct-prereset-$id.txt"
+  WORKER_KEEP_CUTOFF_FIX=1 WORKER_BETWEEN=pool_between worker_finish "$id" "$what" "$RUNS/$id.sid" "/tmp/ct-prereset-$id.txt"
   case $? in
     0) # A bag's puzzles whose unparsed answers were reopened are solved again next.
        for a in $WORKER_BAG_AGAIN; do

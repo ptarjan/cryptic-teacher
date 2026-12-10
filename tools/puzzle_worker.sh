@@ -1434,6 +1434,8 @@ worker_finish_bag() {   # leader what sidfile log
     esac
     worker_clean "$m"
     seen+=("$m")
+    # The caller's turn between two puzzles (the burn fills its free slots): a bag of 25 is a minute and more here.
+    [ -z "${WORKER_BETWEEN:-}" ] || "$WORKER_BETWEEN"
   done
   WORKER_BATCH_ON=""
   worker_commit_batch "$what"
