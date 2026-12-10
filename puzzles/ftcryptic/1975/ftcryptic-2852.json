@@ -15,8 +15,48 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "34 entries, 61 crossings, 0 conflicts, agrees with the 32 answers the paper printed",
+  "printed": {
+   "1-across": "CARTON",
+   "1-down": "CAPTAINS",
+   "2-down": "RETIRING",
+   "3-down": "OLEASTER",
+   "4-across": "DISCRETE",
+   "5-down": "IBIDEM",
+   "6-down": "CREDIT",
+   "7-down": "EATING",
+   "8-down": "ELDERS",
+   "9-across": "POTHER",
+   "10-across": "DIVESTED",
+   "11-across": "ATREST",
+   "12-across": "DESIGNER",
+   "12-down": "DOGSTAR",
+   "13-across": "TOM",
+   "14-across": "NANTES",
+   "15-down": "SAW",
+   "16-down": "COS",
+   "19-down": "INSTABLE",
+   "20-down": "SPAREROD",
+   "21-across": "SEWNUP",
+   "22-down": "SWEETS",
+   "23-down": "MINIUM",
+   "24-down": "STATER",
+   "25-across": "VAT",
+   "25-down": "VENEER",
+   "26-across": "WHITTIER",
+   "27-across": "SCOTER",
+   "28-across": "EPISTLES",
+   "29-across": "CAMBER",
+   "30-across": "SOMBRERO",
+   "31-across": "ATTEND"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +70,29 @@
     "text": "We have a packet from Sydney",
     "enumeration": "6"
    },
-   "solution": "CARTON"
+   "solution": "CARTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "We have a packet",
+      "at": 0,
+      "meaning": "a packet is a light cardboard container, such as milk or cigarettes are sold in"
+     },
+     {
+      "text": "Sydney",
+      "at": 22,
+      "meaning": "a forename: the Dickens hero who goes to the guillotine in A Tale of Two Cities"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Sydney looks like the Australian city, but it is a man: Sydney Carton, who dies in another's place in Dickens's A Tale of Two Cities.",
+     "definitionFit": "A carton is a cardboard box, and Sydney Carton is the self-sacrificing lawyer in Dickens's A Tale of Two Cities."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sydney"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +106,40 @@
     "text": "Pain acts differently officers",
     "enumeration": "8"
    },
-   "solution": "CAPTAINS"
+   "solution": "CAPTAINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "officers",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "differently",
+       "at": 10,
+       "note": "differently means in another way, so the letters are put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pain acts",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Suffering has a different effect on people of rank.",
+     "walkthrough": "'differently' rearranges the letters of PAIN ACTS; the plain last word is the definition.",
+     "definitionFit": "Captain is a commissioned rank in the army and navy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "acts"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +153,28 @@
     "text": "Shy at bedtime",
     "enumeration": "8"
    },
-   "solution": "RETIRING"
+   "solution": "RETIRING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shy",
+      "at": 0,
+      "meaning": "modest, keeping out of the limelight"
+     },
+     {
+      "text": "at bedtime",
+      "at": 4,
+      "meaning": "what people are doing when they turn in for the night"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A retiring person is bashful and withdrawn; someone going to bed is retiring for the night."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shy"
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +188,53 @@
     "text": "Look up religious festival for this tree",
     "enumeration": "8"
    },
-   "solution": "OLEASTER"
+   "solution": "OLEASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this tree",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 5,
+         "note": "in a down entry, up means written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Look",
+         "at": 0,
+         "gives": "LO",
+         "note": "LO is an old word telling someone to look"
+        }
+       ]
+      },
+      {
+       "words": "religious festival",
+       "at": 8,
+       "gives": "EASTER",
+       "note": "Easter is the chief Christian feast"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to check the date of a church feast to find out about a tree.",
+     "walkthrough": "'Look up' reads as 'consult', but 'up' turns LO into OL.",
+     "definitionFit": "The oleaster is a shrubby tree, the wild olive."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 4,
@@ -86,7 +248,41 @@
     "text": "Pluto makes the island separate",
     "enumeration": "8"
    },
-   "solution": "DISCRETE"
+   "solution": "DISCRETE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "separate",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Pluto",
+       "at": 0,
+       "gives": "DIS",
+       "note": "Dis is another Roman name for Pluto, god of the underworld"
+      },
+      {
+       "words": "the island",
+       "at": 12,
+       "gives": "CRETE",
+       "note": "Crete is the largest Greek island"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The god of the underworld cuts an island off from the rest.",
+     "walkthrough": "'separate' looks like a verb but is an adjective. Discrete is easily confused with its twin discreet, which means tactful.",
+     "definitionFit": "Discrete things are individually distinct, not joined together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "separate"
+    }
+   }
   },
   {
    "number": 5,
@@ -100,7 +296,48 @@
     "text": "I'm about to remain in the same place",
     "enumeration": "6"
    },
-   "solution": "IBIDEM"
+   "solution": "IBIDEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the same place",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 4,
+       "note": "about means around, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I'm",
+       "at": 0,
+       "gives": "IM",
+       "note": "I'm without its apostrophe"
+      },
+      {
+       "words": "to remain",
+       "at": 10,
+       "gives": "BIDE",
+       "note": "to bide is to stay or wait"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone announces that they are not going to move.",
+     "walkthrough": "'about to' reads as 'on the point of', but 'about' wraps IM round BIDE.",
+     "definitionFit": "Ibidem, shortened to ibid. in footnotes, is Latin for exactly that: the passage already cited."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 6,
@@ -114,7 +351,40 @@
     "text": "A direct change of belief",
     "enumeration": "6"
    },
-   "solution": "CREDIT"
+   "solution": "CREDIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "belief",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "change of",
+       "at": 9,
+       "note": "a change is an alteration, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "direct",
+       "at": 2
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone converts straight from one faith to another.",
+     "walkthrough": "'A direct change' reads as an adjective and noun, but 'change of' rearranges the letters of DIRECT.",
+     "definitionFit": "To give credit to a story is to trust it as true."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "direct"
+    }
+   }
   },
   {
    "number": 7,
@@ -128,7 +398,11 @@
     "text": "What is there in ingenuity to satisfy appetite?",
     "enumeration": "6"
    },
-   "solution": "EATING"
+   "solution": "EATING",
+   "annotationWithheld": {
+    "why": "'What is there in ingenuity to satisfy appetite?' = EATING: ING is seen in 'ingenuity' and EAT is 'to satisfy appetite', which would leave no word to define the answer; the clue may be misread or cut in the scan.",
+    "clue": "What is there in ingenuity to satisfy appetite?"
+   }
   },
   {
    "number": 8,
@@ -142,7 +416,30 @@
     "text": "Were our ancestors found in trees?",
     "enumeration": "6"
    },
-   "solution": "ELDERS"
+   "solution": "ELDERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Were our ancestors",
+      "at": 0,
+      "meaning": "the older people who came before us in the family or tribe"
+     },
+     {
+      "text": "trees",
+      "at": 28,
+      "meaning": "woody plants with white blossom and dark berries used for wine"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The surface teases us with ape forebears up in the branches; the trees are a species.",
+     "definitionFit": "Elders are the senior generation, and elders are also the trees that bear elderberries."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "found"
+    }
+   }
   },
   {
    "number": 9,
@@ -156,7 +453,42 @@
     "text": "There is commotion when the drug gets her",
     "enumeration": "6"
    },
-   "solution": "POTHER"
+   "solution": "POTHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There is commotion",
+      "at": 0,
+      "note": "only the noun matters: the words name a fuss that is going on"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the drug",
+       "at": 24,
+       "gives": "POT",
+       "note": "pot is slang for cannabis"
+      },
+      {
+       "words": "her",
+       "at": 38,
+       "gives": "HER",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Uproar breaks out as a woman is overcome by a narcotic.",
+     "walkthrough": "'gets' merely brings the two pieces together.",
+     "definitionFit": "A pother is an old word for a fuss or a to-do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gets"
+    }
+   }
   },
   {
    "number": 10,
@@ -170,7 +502,48 @@
     "text": "Spread after a rich man is deprived",
     "enumeration": "8"
    },
-   "solution": "DIVESTED"
+   "solution": "DIVESTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "deprived",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 7,
+       "note": "after means following, so one piece comes behind the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a rich man",
+       "at": 13,
+       "gives": "DIVES",
+       "note": "Dives is the traditional name of the rich man in the parable of Lazarus, from the Latin for rich"
+      },
+      {
+       "words": "Spread",
+       "at": 0,
+       "gives": "TED",
+       "note": "to ted is to spread out new-mown hay to dry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A feast is laid on once a wealthy person has lost everything.",
+     "walkthrough": "'after' sends TED behind DIVES, although 'Spread' comes first in the clue.",
+     "definitionFit": "Someone divested of power or property has had it stripped away."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spread"
+    }
+   }
   },
   {
    "number": 11,
@@ -190,7 +563,33 @@
      }
     ]
    },
-   "solution": "ATREST"
+   "solution": "ATREST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Now she's —, and so am I\" (Dryden)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Now she's —, and so am I",
+       "at": 1,
+       "note": "a line from a mock epitaph a poet wrote for a wife: the gap wants a phrase for the peace of the dead, which the living spouse shares too"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line before it is 'Here lies my wife: here let her lie!' The missing phrase means dead for one of them and left in peace for the other.",
+     "definitionFit": "The dead are said to be at rest, and Dryden's widower finally gets some peace as well."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 12,
@@ -204,7 +603,29 @@
     "text": "In the fashion but a scheming fellow",
     "enumeration": "8"
    },
-   "solution": "DESIGNER"
+   "solution": "DESIGNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In the fashion",
+      "at": 0,
+      "meaning": "someone working in the clothes trade, creating what others wear"
+     },
+     {
+      "text": "a scheming fellow",
+      "at": 19,
+      "meaning": "a plotter, one who has plans upon something"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'In the fashion' reads as 'stylish', but it points to someone employed in the fashion business.",
+     "definitionFit": "A fashion designer makes new clothes; a designer is also one who has designs, or plots."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fashion"
+    }
+   }
   },
   {
    "number": 12,
@@ -215,10 +636,33 @@
    },
    "length": 7,
    "clue": {
-    "text": "Constellation like Rin Tin Tir",
+    "text": "Constellation like Rin Tin Tin",
     "enumeration": "7"
    },
-   "solution": "DOGSTAR"
+   "solution": "DOGSTAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Constellation",
+      "at": 0,
+      "meaning": "something in the night sky, loosely: it is really one bright light, Sirius"
+     },
+     {
+      "text": "like Rin Tin Tin",
+      "at": 14,
+      "meaning": "what the German shepherd was in Hollywood films of the 1920s"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half is a pun: Rin Tin Tin was a canine film celebrity. 'Constellation' is loose, as Sirius is a single member of Canis Major.",
+     "definitionFit": "The Dog Star is Sirius, in the constellation Canis Major; Rin Tin Tin was a dog who was a film star."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Constellation"
+    }
+   }
   },
   {
    "number": 13,
@@ -232,7 +676,27 @@
     "text": "Cat man",
     "enumeration": "3"
    },
-   "solution": "TOM"
+   "solution": "TOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cat",
+      "at": 0,
+      "meaning": "a male feline"
+     },
+     {
+      "text": "man",
+      "at": 4,
+      "meaning": "a male forename, short for Thomas"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A tom is a male cat, and Tom is a man's name."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -246,7 +710,53 @@
     "text": "Girl has a setback in France",
     "enumeration": "6"
    },
-   "solution": "NANTES"
+   "solution": "NANTES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in France",
+      "at": 19,
+      "note": "a place to be found in that country, rather than a phrase of location"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Girl",
+       "at": 0,
+       "gives": "NAN",
+       "note": "Nan is a girl's name, a pet form of Anne"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 14,
+         "note": "back means going the other way, so letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "set",
+         "at": 11,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman suffers a reverse while across the Channel.",
+     "walkthrough": "Split 'setback' in two: 'back' turns SET into TES.",
+     "definitionFit": "Nantes is a French city on the Loire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "setback"
+    }
+   }
   },
   {
    "number": 15,
@@ -260,7 +770,40 @@
     "text": "Was up to the old saying",
     "enumeration": "3"
    },
-   "solution": "SAW"
+   "solution": "SAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the old saying",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 4,
+       "note": "in a down entry, up means written from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Was",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody proved equal to an ancient proverb.",
+     "walkthrough": "'up to' reads as 'equal to', but 'up' turns WAS round.",
+     "definitionFit": "A saw is a proverb or traditional maxim."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 16,
@@ -274,7 +817,27 @@
     "text": "Salad island",
     "enumeration": "3"
    },
-   "solution": "COS"
+   "solution": "COS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Salad",
+      "at": 0,
+      "meaning": "a long-leaved lettuce"
+     },
+     {
+      "text": "island",
+      "at": 6,
+      "meaning": "a Greek isle in the Dodecanese, birthplace of Hippocrates"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Cos is a crisp lettuce, also called romaine, named after the Greek island of Cos."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -293,6 +856,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "RAWSPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sensitive place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "difference",
+       "at": 28,
+       "note": "a difference is a change, so the letters are put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "post-war",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A location is still touchy because of a dispute after the fighting ended.",
+     "walkthrough": "'difference' reads as a quarrel, but it rearranges the letters of POST-WAR.",
+     "definitionFit": "A raw spot is a sore patch, or a subject someone is touchy about."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "difference"
+    }
    }
   },
   {
@@ -312,6 +909,36 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TEACHART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What they do in the Slade",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "TEA CHART",
+     "parts": [
+      {
+       "words": "guide to a cuppa",
+       "at": 26,
+       "note": "a cuppa is a British cup of tea, and a guide can be a chart"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Staff at a London college are supposed to show people how to make a hot drink.",
+     "walkthrough": "The Slade is London University's school of fine art. Move the break between the words to find the beverage diagram.",
+     "definitionFit": "The Slade is a London school of fine art, so its staff give lessons in painting and sculpture."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "guide"
+    }
    }
   },
   {
@@ -326,7 +953,35 @@
     "text": "Uncertain where to keep horse",
     "enumeration": "8"
    },
-   "solution": "INSTABLE"
+   "solution": "INSTABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Uncertain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN STABLE",
+     "parts": [
+      {
+       "words": "where to keep horse",
+       "at": 10,
+       "note": "a horse is housed inside a building with stalls"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An owner does not know where the animal should be housed.",
+     "walkthrough": "Split after the second letter to get the horse's lodging. The word is an older form of 'unstable'.",
+     "definitionFit": "Something instable is not firm or fixed, so it cannot be relied on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Uncertain"
+    }
+   }
   },
   {
    "number": 20,
@@ -346,7 +1001,42 @@
      }
     ]
    },
-   "solution": "SPARERED"
+   "solution": "SPAREROD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "results in an enfant gâté",
+      "at": 14,
+      "note": "what is done, according to the proverb, by parents who end up with a spoilt child"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Extra",
+       "at": 0,
+       "gives": "SPARE",
+       "note": "something extra is spare"
+      },
+      {
+       "words": "measure",
+       "at": 6,
+       "gives": "ROD",
+       "note": "a rod is an old measure of length, five and a half yards"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An additional step ends up producing a spoilt child.",
+     "walkthrough": "Enfant gâté is French for a spoilt child, which points to the proverb 'spare the rod and spoil the child'.",
+     "definitionFit": "The proverb warns that parents who never use the cane will spoil their child."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "measure"
+    }
+   }
   },
   {
    "number": 21,
@@ -366,7 +1056,42 @@
      }
     ]
    },
-   "solution": "SEWNUP"
+   "solution": "SEWNUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "satisfactory completion",
+      "at": 24,
+      "note": "the noun phrase stands for the state of a job successfully finished"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Four points",
+       "at": 0,
+       "gives": "SEWN",
+       "note": "the four compass points: south, east, west, north"
+      },
+      {
+       "words": "up",
+       "at": 12,
+       "gives": "UP",
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being four ahead in the score shows that the job is well done.",
+     "walkthrough": "The points are on a compass, not a scoreboard.",
+     "definitionFit": "A deal that is sewn up has been brought to a successful end."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "points"
+    }
+   }
   },
   {
    "number": 22,
@@ -377,10 +1102,51 @@
    },
    "length": 6,
    "clue": {
-    "text": "Among good men there little confectionery",
+    "text": "Among good men there's little confectionery",
     "enumeration": "6"
    },
-   "solution": "SWEETS"
+   "solution": "SWEETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "confectionery",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Among",
+       "at": 0,
+       "note": "among means in the midst of, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "good men",
+       "at": 6,
+       "gives": "STS",
+       "note": "good men are saints, and Sts is the abbreviation for Saints"
+      },
+      {
+       "words": "there's little",
+       "at": 15,
+       "gives": "WEE",
+       "note": "wee is a Scottish word for little"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Virtuous fellows do not go in much for candy.",
+     "walkthrough": "'Among' puts WEE inside STS.",
+     "definitionFit": "Confectionery is the trade word for candies, toffees and chocolates."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Among"
+    }
+   }
   },
   {
    "number": 23,
@@ -394,7 +1160,50 @@
     "text": "If you're a thousand short of the bare essential you're in the red",
     "enumeration": "6"
    },
-   "solution": "MINIUM"
+   "solution": "MINIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "you're in the red",
+      "at": 49,
+      "note": "only the colour counts here: a substance of that shade"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "short of",
+       "at": 21,
+       "note": "to be short of something is to lack it, so it is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the bare essential",
+       "at": 30,
+       "gives": "MINIMUM",
+       "note": "the minimum is the least one can do with"
+      },
+      {
+       "words": "If you're a thousand",
+       "at": 0,
+       "gives": "M",
+       "note": "M is the Roman numeral for a thousand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lacking the last thousand you need to live on leaves you overdrawn.",
+     "walkthrough": "'short of' takes one M (a thousand) out of MINIMUM. 'In the red' suggests debt, but it is a pigment.",
+     "definitionFit": "Minium is red lead, a vivid pigment, or the vermilion colour it gives."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "red"
+    }
+   }
   },
   {
    "number": 24,
@@ -408,7 +1217,29 @@
     "text": "One who utters a coin",
     "enumeration": "6"
    },
-   "solution": "STATER"
+   "solution": "STATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who utters",
+      "at": 0,
+      "meaning": "a person who says or declares something"
+     },
+     {
+      "text": "a coin",
+      "at": 15,
+      "meaning": "a piece of ancient Greek money"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "To 'utter' coin is also to pass false money, which makes the clue look like one crime; here it simply means to say.",
+     "definitionFit": "A stater declares something, and a stater was a gold or silver coin of ancient Greece."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "utters"
+    }
+   }
   },
   {
    "number": 25,
@@ -422,7 +1253,29 @@
     "text": "The initial duty of a vessel",
     "enumeration": "3"
    },
-   "solution": "VAT"
+   "solution": "VAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The initial duty",
+      "at": 0,
+      "meaning": "a tax on sales in Britain, known by its initials"
+     },
+     {
+      "text": "a vessel",
+      "at": 20,
+      "meaning": "a large tub or tank for liquids"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'initial' says the duty is known by its initials: value added tax, the British sales tax. The vessel is not a ship.",
+     "definitionFit": "Value added tax is a duty known by its initials, and a vat is a vessel for brewing or dyeing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "initial"
+    }
+   }
   },
   {
    "number": 25,
@@ -436,7 +1289,32 @@
     "text": "——ed with sanctimonious theory\" (Tennyson)",
     "enumeration": "6"
    },
-   "solution": "VENEER"
+   "solution": "VENEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "——ed with sanctimonious theory\" (Tennyson)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "ed with sanctimonious theory",
+       "at": 2,
+       "note": "a line from Tennyson's poem The Princess: the gap wants a verb for giving something a thin, showy covering"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line, from The Princess, speaks of prudes pretending to virtue: the verb is borrowed from furniture, where fine wood hides something cheaper.",
+     "definitionFit": "To veneer is to coat with a thin fine layer, as Tennyson's prudes are coated with pious talk."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -450,7 +1328,48 @@
     "text": "A small thing starts a row for the poet",
     "enumeration": "8"
    },
-   "solution": "WHITTIER"
+   "solution": "WHITTIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the poet",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "starts",
+       "at": 14,
+       "note": "what starts something comes at the front of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A small thing",
+       "at": 0,
+       "gives": "WHIT",
+       "note": "a whit is a tiny amount"
+      },
+      {
+       "words": "a row",
+       "at": 21,
+       "gives": "TIER",
+       "note": "a tier is a row, as of seats in a theatre"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trifle lands a writer in a quarrel.",
+     "walkthrough": "'row' looks like a quarrel but is a line of seats; 'starts' puts WHIT in front of TIER.",
+     "definitionFit": "John Greenleaf Whittier was a nineteenth-century American Quaker who wrote verse against slavery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "row"
+    }
+   }
   },
   {
    "number": 27,
@@ -464,7 +1383,41 @@
     "text": "Jock hesitates and makes a duck",
     "enumeration": "6"
    },
-   "solution": "SCOTER"
+   "solution": "SCOTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a duck",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Jock",
+       "at": 0,
+       "gives": "SCOT",
+       "note": "Jock is a nickname for a Scot"
+      },
+      {
+       "words": "hesitates",
+       "at": 5,
+       "gives": "ER",
+       "note": "ER is the sound a speaker makes when hesitating"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nervous batsman called Jock is out without scoring at cricket.",
+     "walkthrough": "'makes a duck' is cricket talk for being out for no runs, but the duck here is a bird.",
+     "definitionFit": "The scoter is a dark sea bird of the northern coasts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "duck"
+    }
+   }
   },
   {
    "number": 28,
@@ -478,7 +1431,33 @@
     "text": "Written by Horace and Paul",
     "enumeration": "8"
    },
-   "solution": "EPISTLES"
+   "solution": "EPISTLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Written by Horace and Paul",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Written by Horace and Paul",
+       "at": 0,
+       "note": "a Roman poet and a saint of the New Testament both left famous works of one kind, addressed to other people"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The two names sound like modern joint authors, but one is the Roman poet and the other the apostle, who wrote separately.",
+     "definitionFit": "Horace composed verse letters in Latin, and St Paul's letters form part of the New Testament."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Paul"
+    }
+   }
   },
   {
    "number": 29,
@@ -492,7 +1471,28 @@
     "text": "There is convexity of surface in a Sussex town",
     "enumeration": "6"
    },
-   "solution": "CAMBER"
+   "solution": "CAMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There is convexity of surface",
+      "at": 0,
+      "meaning": "a slight arch or upward curve, as on a road"
+     },
+     {
+      "text": "a Sussex town",
+      "at": 33,
+      "meaning": "a seaside place near Rye, known for its sands"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Sussex is a county on England's south coast, and the place near Rye is known for its sandy beach.",
+     "definitionFit": "Camber is the slight arch of a road's surface, and Camber is a seaside place in Sussex."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
@@ -506,7 +1506,59 @@
     "text": "So includes an order, brother, for a hat",
     "enumeration": "8"
    },
-   "solution": "SOMBRERO"
+   "solution": "SOMBRERO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a hat",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 3,
+       "note": "to include something is to hold it inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "So",
+       "at": 0,
+       "gives": "SO",
+       "note": "taken as written"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "an order",
+         "at": 12,
+         "gives": "OM",
+         "note": "OM is the Order of Merit, a British honour"
+        },
+        {
+         "words": "brother",
+         "at": 22,
+         "gives": "BRER",
+         "note": "Brer means brother, as in Brer Rabbit"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A purchase comes with a request to a brother for some headgear.",
+     "walkthrough": "'includes' puts OM and BRER inside SO. The order is a British honour, the Order of Merit.",
+     "definitionFit": "A sombrero is the wide-brimmed headgear of Mexico."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 31,
@@ -520,7 +1572,46 @@
     "text": "Wait on an abstainer with purpose",
     "enumeration": "6"
    },
-   "solution": "ATTEND"
+   "solution": "ATTEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wait on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "an",
+       "at": 8,
+       "gives": "A",
+       "note": "an is the same word as the article A"
+      },
+      {
+       "words": "abstainer",
+       "at": 11,
+       "gives": "TT",
+       "note": "TT is short for teetotaller, someone who drinks no alcohol"
+      },
+      {
+       "words": "purpose",
+       "at": 26,
+       "gives": "END",
+       "note": "an end is an aim or purpose"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A waiter serves a non-drinker with determination.",
+     "definitionFit": "To attend someone is to serve them or look after them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "purpose"
+    }
+   }
   }
  ]
 }
