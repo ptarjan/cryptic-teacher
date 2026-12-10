@@ -45,7 +45,7 @@ def make():
 
     def outer(x, **kw):
         ticks[0] += 1.0
-        return inner(x, **kw) * 2
+        return mod.inner(x, **kw) * 2
 
     def fact(n):
         ticks[0] += 1.0
