@@ -3458,7 +3458,7 @@ def zone_names(heading, title):
 
 def find_solution_zone(puzzle_dir, grid, day, cache=CACHE, articles=None):
     """((zone image path, host article dir), None, missing) for a puzzle article whose solution is a grid printed in
-    a later crossword article (solution_zones) that reaches PAIR_MIN of its blocks and beats every other puzzle
+    a later crossword article (solution_zones) that reaches SURE_BLOCKS of its blocks (the framed lattice reads 0.98-1.0 for the right grid, 0.6-0.85 for another 15x15) and beats every other puzzle
     printed in the host's window by PAIR_MARGIN (the pairing find_solution asks of a Solution article); else
     (None, why, how many zone images the hosts in the window lack)."""
     articles = articles if articles is not None else _articles(cache)
@@ -3482,7 +3482,7 @@ def find_solution_zone(puzzle_dir, grid, day, cache=CACHE, articles=None):
             if fit is None:
                 continue
             tried.append(fit[0])
-            if fit[0] < PAIR_MIN:
+            if fit[0] < SURE_BLOCKS:
                 continue
             window = [p / "grid.jpg" for pday, p, p_sol in articles
                       if not (p_sol or p == puzzle_dir or not 0 <= (sday - pday).days <= ZONE_WINDOW)]
