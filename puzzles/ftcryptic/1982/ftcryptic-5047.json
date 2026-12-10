@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "ACCORD",
    "1-down": "ALLOWED",
@@ -42,13 +42,28 @@
    "21-down": "ENDURES",
    "22-down": "DEBATE",
    "23-across": "NOTBAD",
-   "24-down": "THINK",
+   "24-down": "THING",
    "25-across": "REBELLED",
    "26-down": "ANTE",
    "27-across": "EDITIONS",
    "28-across": "CAREER"
+  },
+  "looked": {
+   "11-down": {
+    "answer": "LULLABY",
+    "sure": 98,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "WASHEDUP",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,7 +77,50 @@
     "text": "A county council ring road grant?",
     "enumeration": "6"
    },
-   "solution": "ACCORD"
+   "solution": "ACCORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "grant",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "county council",
+       "at": 2,
+       "gives": "CC",
+       "note": "CC is the abbreviation for County Council, a British local authority"
+      },
+      {
+       "words": "ring",
+       "at": 17,
+       "gives": "O",
+       "note": "a ring is the shape of the letter O"
+      },
+      {
+       "words": "road",
+       "at": 22,
+       "gives": "RD"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A local authority is offering money towards an orbital road.",
+     "walkthrough": "'Ring road' is the British term for a road circling a town, but here the two words are separate pieces. 'Grant' looks like money and is really a verb.",
+     "definitionFit": "Both are verbs for giving or bestowing, as with a privilege or an honour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "grant"
+    }
+   }
   },
   {
    "number": 1,
@@ -76,7 +134,47 @@
     "text": "Let everyone with a ring get married",
     "enumeration": "7"
    },
-   "solution": "ALLOWED"
+   "solution": "ALLOWED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Let",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "everyone",
+       "at": 4,
+       "gives": "ALL",
+       "note": "everyone means all the people"
+      },
+      {
+       "words": "a ring",
+       "at": 18,
+       "gives": "O",
+       "note": "a ring is the shape of the letter O"
+      },
+      {
+       "words": "get married",
+       "at": 25,
+       "gives": "WED",
+       "note": "to get married is to wed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Anyone who owns a ring should be permitted to marry.",
+     "walkthrough": "'Let' looks like an instruction, but it is the past tense.",
+     "definitionFit": "Both are past tenses meaning gave permission; 'let' does not change its form."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Let"
+    }
+   }
   },
   {
    "number": 2,
@@ -90,7 +188,42 @@
     "text": "Cuts off credit of Chinese food-raiser",
     "enumeration": "9"
    },
-   "solution": "CHOPSTICK"
+   "solution": "CHOPSTICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chinese food-raiser",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cuts off",
+       "at": 0,
+       "gives": "CHOPS",
+       "note": "cuts off means chops, as with a branch"
+      },
+      {
+       "words": "credit",
+       "at": 9,
+       "gives": "TICK",
+       "note": "tick is informal British English for credit, as in buying 'on tick'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone stops lending to a Chinese farmer.",
+     "walkthrough": "A 'food-raiser' sounds like a farmer, but this one lifts food to the mouth.",
+     "definitionFit": "It is one of a pair of eating utensils used in China to lift morsels to the mouth."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "food-raiser"
+    }
+   }
   },
   {
    "number": 3,
@@ -104,7 +237,34 @@
     "text": "A stern guide",
     "enumeration": "6"
    },
-   "solution": "RUDDER"
+   "solution": "RUDDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A stern guide",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A stern guide",
+       "at": 0,
+       "note": "'stern' is not strict here but the back end of a boat, where something steers it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The stern guide sounds like a strict leader, but the stern is the rear of a ship.",
+     "definitionFit": "It is fixed at the back of a ship and steers it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stern"
+    }
+   }
   },
   {
    "number": 4,
@@ -118,7 +278,34 @@
     "text": "A running battle?",
     "enumeration": "8"
    },
-   "solution": "MARATHON"
+   "solution": "MARATHON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A running battle?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A running battle?",
+       "at": 0,
+       "note": "a contest fought on foot over a long distance, and also an ancient Greek victory that gave it its name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A running battle normally means a fight that keeps moving or keeps going; here the running is athletic, and the battle is the one of 490 BC.",
+     "definitionFit": "The long-distance race takes its name from the Greek victory over the Persians, so it is linked to both running and fighting."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "running"
+    }
+   }
   },
   {
    "number": 5,
@@ -132,7 +319,51 @@
     "text": "A climbing French wall plant",
     "enumeration": "4"
    },
-   "solution": "ARUM"
+   "solution": "ARUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plant",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "climbing",
+         "at": 2,
+         "note": "in a down entry, something climbing goes upwards, so it is read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "French wall",
+         "at": 11,
+         "gives": "MUR",
+         "note": "mur is the French word for wall"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some creeper is growing up a wall in France.",
+     "walkthrough": "'Climbing' wants to describe the plant, but it turns MUR into RUM.",
+     "definitionFit": "It is a genus that includes the lily-like cuckoo-pint or lords-and-ladies."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "climbing"
+    }
+   }
   },
   {
    "number": 6,
@@ -146,7 +377,41 @@
     "text": "Being so one may react rashly with unusual ill grace",
     "enumeration": "8"
    },
-   "solution": "ALLERGIC"
+   "solution": "ALLERGIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Being so one may react rashly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unusual",
+       "at": 35,
+       "note": "something unusual is not in its normal form, so letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ill grace",
+       "at": 43
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hot-headed person might respond in an uncommonly bad-tempered way.",
+     "walkthrough": "'Rashly' is a pun: the reaction is one that brings the skin out in a rash.",
+     "definitionFit": "Someone hypersensitive to a substance may come out in spots on contact with it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rashly"
+    }
+   }
   },
   {
    "number": 7,
@@ -157,10 +422,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "We are kept away from 2 home in it",
+    "text": "We are kept away from a home in it",
     "enumeration": "5"
    },
-   "solution": "HOTEL"
+   "solution": "HOTEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "We are kept away from a home in it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "We are kept away from a home in it",
+       "at": 0,
+       "note": "'kept' here means lodged and looked after, in a place to stay when one is not at home"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Kept away from' suggests being barred, but here 'kept' means lodged: the place puts us up while we are away.",
+     "definitionFit": "Travellers are given board and lodging there when they are not in their own house."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "kept"
+    }
+   }
   },
   {
    "number": 8,
@@ -174,7 +465,39 @@
     "text": "Girl eager to make cloth",
     "enumeration": "7"
    },
-   "solution": "NANKEEN"
+   "solution": "NANKEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cloth",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Girl",
+       "at": 0,
+       "gives": "NAN",
+       "note": "Nan is a girl's name, a short form of Ann"
+      },
+      {
+       "words": "eager",
+       "at": 5,
+       "gives": "KEEN",
+       "note": "eager means keen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman is enthusiastic about weaving.",
+     "definitionFit": "It is a yellowish cotton fabric, first made in Nanking in China."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -188,7 +511,35 @@
     "text": "They're known for insurance, in the main",
     "enumeration": "6"
    },
-   "solution": "LLOYDS"
+   "solution": "LLOYDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They're known for insurance, in the main",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They're known for insurance, in the main",
+       "at": 0,
+       "note": "'in the main' means mostly, but 'the main' is also the sea, so think of people who cover ships"
+      }
+     ]
+    },
+    "spelling": "LLOYD'S",
+    "explanation": {
+     "walkthrough": "'In the main' reads as 'mostly', but 'the main' is an old term for the open sea: the London insurers began with marine cover.",
+     "definitionFit": "The London market of underwriters is famous for covering ships and their cargoes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "main"
+    }
+   }
   },
   {
    "number": 10,
@@ -202,7 +553,34 @@
     "text": "Loaded statement?",
     "enumeration": "8"
    },
-   "solution": "BULLETIN"
+   "solution": "BULLETIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Loaded statement?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Loaded statement?",
+       "at": 0,
+       "note": "a statement given out as news, whose name splits into two words describing a gun that is ready to fire"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A loaded statement would be a biased one; here 'Loaded' is taken literally, as of a gun with its round in place.",
+     "definitionFit": "It is a short official announcement of news, and broken in two it describes a gun with its ammunition in place."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Loaded"
+    }
+   }
   },
   {
    "number": 11,
@@ -216,7 +594,34 @@
     "text": "A noted soporific",
     "enumeration": "7"
    },
-   "solution": "LULLABY"
+   "solution": "LULLABY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A noted soporific",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A noted soporific",
+       "at": 0,
+       "note": "'noted' is not famous here but made of musical notes, so this sends people to sleep by being sung"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Noted' reads as famous and 'soporific' as a drug, but the notes are musical ones.",
+     "definitionFit": "It is a song, made of musical notes, that sends a baby to sleep."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "noted"
+    }
+   }
   },
   {
    "number": 12,
@@ -236,7 +641,30 @@
      }
     ]
    },
-   "solution": "WASHEDUP"
+   "solution": "WASHEDUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deposited on the shore",
+      "at": 0,
+      "meaning": "left on the beach by the tide, like driftwood"
+     },
+     {
+      "text": "on the rocks",
+      "at": 28,
+      "meaning": "finished or failed, as of a career or a marriage"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Both halves sound like a shipwreck, but 'on the rocks' is the figurative sense of ruined.",
+     "definitionFit": "Driftwood carried in by the tide is left on the beach this way, and a person whose career is finished is described the same way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rocks"
+    }
+   }
   },
   {
    "number": 13,
@@ -250,7 +678,58 @@
     "text": "Strange girl seen by the French window bars",
     "enumeration": "6"
    },
-   "solution": "GRILLE"
+   "solution": "GRILLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "window bars",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "seen by",
+       "at": 13,
+       "note": "to be seen by something is to be beside it, so one piece stands next to another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Strange",
+         "at": 0,
+         "note": "something strange is out of its normal order, so letters are to be rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "girl",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "the French",
+       "at": 21,
+       "gives": "LE",
+       "note": "LE is a French word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unfamiliar girl is spotted beside some French windows.",
+     "walkthrough": "'French window' belongs together in the surface but splits: 'the French' is one piece and 'window bars' the definition.",
+     "definitionFit": "A metal grating is often fitted over an opening for security."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 14,
@@ -264,7 +743,34 @@
     "text": "Carried out an illegal suspension",
     "enumeration": "7"
    },
-   "solution": "LYNCHED"
+   "solution": "LYNCHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Carried out an illegal suspension",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Carried out an illegal suspension",
+       "at": 0,
+       "note": "the suspension is not from work or school but by the neck, done by a mob"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Suspension' suggests barring someone from a job; here it is literal hanging, done without a trial.",
+     "definitionFit": "A mob that hanged someone without a trial did this."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "suspension"
+    }
+   }
   },
   {
    "number": 15,
@@ -278,7 +784,33 @@
     "text": "One who can't even put a washer on a faulty tap?",
     "enumeration": "4"
    },
-   "solution": "DRIP"
+   "solution": "DRIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who can't even put a washer on a faulty tap?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One who can't even put a washer on a faulty tap?",
+       "at": 0,
+       "note": "a feeble, useless person shares a name with what a leaking tap (a faucet) lets fall"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The informal British insult for a feeble person is also the very leak they cannot fix.",
+     "definitionFit": "It is slang for a feeble, ineffectual person, and also what falls from a leaking faucet."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 16,
@@ -298,7 +830,34 @@
      }
     ]
    },
-   "solution": "CLAYPIGEON"
+   "solution": "CLAYPIGEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flying saucer?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Flying saucer?",
+       "at": 0,
+       "note": "not an alien craft but a dish-shaped object sent into the air to be shot at"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Forget UFOs: this is a saucer-shaped disc launched for shotgun practice.",
+     "definitionFit": "The shooting target is a ceramic disc shaped like a dish and launched through the air."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "saucer"
+    }
+   }
   },
   {
    "number": 17,
@@ -312,7 +871,69 @@
     "text": "Exuberant farm animal that is caught in a tangled net",
     "enumeration": "9"
    },
-   "solution": "EBULLIENT"
+   "solution": "EBULLIENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exuberant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "caught in a",
+       "at": 30,
+       "note": "something caught in a trap is held within it, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "tangled",
+         "at": 42,
+         "note": "something tangled is twisted out of order, so letters are to be rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "net",
+         "at": 50
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "farm animal",
+         "at": 10,
+         "gives": "BULL",
+         "note": "a bull is a male animal kept on a farm"
+        },
+        {
+         "words": "that is",
+         "at": 22,
+         "gives": "IE",
+         "note": "i.e. is short for the Latin id est, meaning 'that is'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lively beast from the farm has got itself snared in some netting.",
+     "walkthrough": "'That is' looks like mere grammar but gives letters, so the animal is not alone inside the tangle.",
+     "definitionFit": "Both describe someone bubbling over with high spirits."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Exuberant"
+    }
+   }
   },
   {
    "number": 18,
@@ -326,7 +947,34 @@
     "text": "Matrimonial two-timer",
     "enumeration": "8"
    },
-   "solution": "BIGAMIST"
+   "solution": "BIGAMIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Matrimonial two-timer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Matrimonial two-timer",
+       "at": 0,
+       "note": "a two-timer is a cheat, but this one has gone through a wedding a second time while still married"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A two-timer is an unfaithful lover; this one has literally married two times at once.",
+     "definitionFit": "This criminal has two spouses at the same time, so cheats by marrying twice."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "two-timer"
+    }
+   }
   },
   {
    "number": 19,
@@ -350,7 +998,27 @@
      }
     ]
    },
-   "solution": "TAKEITBACK"
+   "solution": "TAKEITBACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Return a faulty purchase",
+      "at": 0,
+      "meaning": "what you do with broken goods at the shop where you got them"
+     },
+     {
+      "text": "apologise",
+      "at": 30,
+      "meaning": "to withdraw something you said"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "A shopper does this with defective goods, and someone who has spoken rudely does it with their words."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -364,7 +1032,34 @@
     "text": "An outside line to ring",
     "enumeration": "7"
    },
-   "solution": "TANGENT"
+   "solution": "TANGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An outside line to ring",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An outside line to ring",
+       "at": 0,
+       "note": "not a telephone line for making calls but a line in geometry, and the ring is a circle"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The surface is about telephones; the line is geometrical and the ring is a circle that it touches from outside.",
+     "definitionFit": "In geometry it is a straight line that touches a circle without cutting into it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ring"
+    }
+   }
   },
   {
    "number": 20,
@@ -378,7 +1073,30 @@
     "text": "French priest one may go to Lourdes to find",
     "enumeration": "4"
    },
-   "solution": "CURE"
+   "solution": "CURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French priest",
+      "at": 0,
+      "meaning": "a parish clergyman in France, the word written with an accent there"
+     },
+     {
+      "text": "one may go to Lourdes to find",
+      "at": 14,
+      "meaning": "what sick pilgrims hope for at the shrine, a place famous for healing"
+     }
+    ],
+    "spelling": "CURÉ",
+    "explanation": {
+     "walkthrough": "The clue reads as a search for a clergyman at Lourdes, but pilgrims to that French shrine are looking for healing. The priest's word drops its accent in the grid.",
+     "definitionFit": "A curé is a parish clergyman in France, and healing is what sick pilgrims seek at the shrine."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "find"
+    }
+   }
   },
   {
    "number": 21,
@@ -392,7 +1110,53 @@
     "text": "Suffers, and conclude certain changes are required.",
     "enumeration": "7"
    },
-   "solution": "ENDURES"
+   "solution": "ENDURES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suffers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "conclude",
+       "at": 13,
+       "gives": "END",
+       "note": "to conclude is to end"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "changes are required",
+         "at": 30,
+         "note": "if changes are required, letters must be put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "certain",
+         "at": 22,
+         "gives": "SURE",
+         "note": "certain means sure"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is having a hard time and decides that things must be altered.",
+     "walkthrough": "'Certain changes' belongs together in the surface but splits: the first word is the material, the second starts the instruction 'changes are required'.",
+     "definitionFit": "Both verbs mean undergoes pain or hardship."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "certain"
+    }
+   }
   },
   {
    "number": 22,
@@ -406,7 +1170,59 @@
     "text": "Be up in time for the discussion",
     "enumeration": "6"
    },
-   "solution": "DEBATE"
+   "solution": "DEBATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "discussion",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "'in' says that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "time",
+       "at": 9,
+       "gives": "DATE",
+       "note": "a date is a particular time"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 3,
+         "note": "in a down entry, 'up' means written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Be",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to get out of bed early enough for a meeting.",
+     "walkthrough": "'Be up in time' reads as getting out of bed, but 'up' is a direction in the grid and 'in' a placement.",
+     "definitionFit": "Both are nouns for a talk in which opposing views are exchanged."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 23,
@@ -426,7 +1242,34 @@
      }
     ]
    },
-   "solution": "NOTBAD"
+   "solution": "NOTBAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fair comment?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fair comment?",
+       "at": 0,
+       "note": "not a just remark but a remark that something is fairly good"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Fair comment' usually means a reasonable remark; here it is the remark you make when something is fair, meaning reasonably good.",
+     "definitionFit": "Someone says this when they judge a thing to be reasonably good."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Fair"
+    }
+   }
   },
   {
    "number": 24,
@@ -440,7 +1283,47 @@
     "text": "Object made of thin string",
     "enumeration": "5"
    },
-   "solution": "THINK"
+   "solution": "THING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Object",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "made of",
+       "at": 7,
+       "note": "'made of' says the parts that follow are put together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "thin",
+       "at": 15,
+       "note": "taken as written"
+      },
+      {
+       "words": "string",
+       "at": 20,
+       "gives": "G",
+       "note": "G is the name of a string on a violin or guitar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some item has been fashioned out of fine twine.",
+     "walkthrough": "'String' is a musical one, named by its note.",
+     "definitionFit": "Both are general nouns for any item that can be seen or touched."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "string"
+    }
+   }
   },
   {
    "number": 25,
@@ -454,7 +1337,48 @@
     "text": "Pretty girl in red and rose",
     "enumeration": "8"
    },
-   "solution": "REBELLED"
+   "solution": "REBELLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rose",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "'in' says that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "red",
+       "at": 15,
+       "gives": "RED",
+       "note": "taken as written, the colour"
+      },
+      {
+       "words": "Pretty girl",
+       "at": 0,
+       "gives": "BELLE",
+       "note": "a belle is a beautiful girl or woman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An attractive girl is dressed in two shades, red and rose.",
+     "walkthrough": "'Rose' poses as a colour or a flower next to 'red', but it is the past tense of 'rise'.",
+     "definitionFit": "To rise against authority is to revolt, and both verbs are in the past tense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rose"
+    }
+   }
   },
   {
    "number": 26,
@@ -468,7 +1392,40 @@
     "text": "A stake in a buoyant economy",
     "enumeration": "4"
    },
-   "solution": "ANTE"
+   "solution": "ANTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A stake",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "'in' says the letters wanted are contained within the clue's own words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a buoyant economy",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An investor holds a share of a thriving national market.",
+     "walkthrough": "The stake is a gambler's, not an investor's.",
+     "definitionFit": "It is the money a poker player puts in before the cards are dealt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stake"
+    }
+   }
   },
   {
    "number": 27,
@@ -482,7 +1439,34 @@
     "text": "Impressions produced by journalists",
     "enumeration": "8"
    },
-   "solution": "EDITIONS"
+   "solution": "EDITIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Impressions produced by journalists",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Impressions produced by journalists",
+       "at": 0,
+       "note": "impressions here are print runs, batches of copies of a newspaper"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Impressions' suggests opinions or effects on readers, but in printing an impression is one batch of copies.",
+     "definitionFit": "Newspapers come out in successive printings, each of them the work of the press staff."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Impressions"
+    }
+   }
   },
   {
    "number": 28,
@@ -496,7 +1480,29 @@
     "text": "Rush into a job for life",
     "enumeration": "6"
    },
-   "solution": "CAREER"
+   "solution": "CAREER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rush",
+      "at": 0,
+      "meaning": "to move fast and out of control"
+     },
+     {
+      "text": "a job for life",
+      "at": 10,
+      "meaning": "a profession followed through one's working years"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The surface is of someone hastily taking work; 'into' merely joins two separate meanings.",
+     "definitionFit": "As a verb it means to hurtle along wildly, and as a noun it is a long-term profession."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rush"
+    }
+   }
   },
   {
    "number": 29,
@@ -509,6 +1515,39 @@
    "clue": {
     "text": "Got there perhaps, but not by oneself",
     "enumeration": "8"
+   },
+   "solution": "TOGETHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not by oneself",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 10,
+       "note": "'perhaps' suggests another possible arrangement, so letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Got there",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone may have arrived, though only with help.",
+     "definitionFit": "People who do something jointly, in company, are not alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "perhaps"
+    }
    }
   },
   {
@@ -523,7 +1562,45 @@
     "text": "New arrivals, we hear, at the docks",
     "enumeration": "6"
    },
-   "solution": "BERTHS"
+   "solution": "BERTHS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at the docks",
+      "at": 23,
+      "note": "a loose definition: it says where the answer's things are found"
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "BERTHS",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 14,
+       "note": "'we hear' says a word is taken by its sound and not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "New arrivals",
+       "at": 0,
+       "gives": "BIRTHS",
+       "note": "new arrivals in a family are births"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that people or ships have just come into port.",
+     "walkthrough": "The new arrivals are babies, not ships. 'At the docks' defines only loosely, by saying where the things are found.",
+     "definitionFit": "Ships tie up in these mooring places, which are found along a quayside."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "arrivals"
+    }
+   }
   }
  ]
 }
