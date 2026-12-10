@@ -694,6 +694,7 @@ import plan_fast
 import plan_fork
 import plan_parallel
 import plan_saved
+import plan_stages
 import refetch_purge
 import scan_queue
 import solution_serving
@@ -1222,10 +1223,20 @@ def planned_paper(key, cache, reread, asked, stamps, out=None):
         taken = cache_stamps()
         drop_reads()
         loaded = process_stats()["rss"]
+        stages = plan_stages.start(fa)  # where the child's time goes, noted below (None: off)
+        began = time.monotonic()
         stamp = fa.plan_stamp(paper, cache, reread, asked)
         mine = {key: None if stamp is None else (stamp, ledger_held(fa.ledger_of(cache, paper)))}
         notes = []
         sc, rd = saved_paper_plan(key, cache, reread, asked, mine, notes)
+        if stages is not None:
+            try:
+                line = stages.line(key, time.monotonic() - began)
+                if line:
+                    notes.append(line)
+                stages.stop()
+            except Exception:
+                pass
         save_caches_merged(taken)
         drop_reads(str(fa.ledger_of(cache, paper)))
         return sc, rd, notes, fa._PLANNED_DIRS.get((str(cache), paper.key)), loaded
