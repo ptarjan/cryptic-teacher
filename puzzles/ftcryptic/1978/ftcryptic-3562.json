@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 22 answers the paper printed; printed-crossing fills: 15-down",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 22 answers the paper printed",
   "printed": {
    "1-across": "NOAHSARK",
    "1-down": "NAMELY",
@@ -42,8 +42,23 @@
    "23-across": "COINMONEY",
    "25-across": "BEECH",
    "28-across": "HIDING"
+  },
+  "looked": {
+   "17-down": {
+    "answer": "SERVETIME",
+    "sure": 96,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "SKINDEEP",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +78,36 @@
      }
     ]
    },
-   "solution": "NOAHSARK"
+   "solution": "NOAHSARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shelter whose assembly involved putting two and two together",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shelter whose assembly involved putting two and two together",
+       "at": 0,
+       "note": "the refuge is a Bible vessel, and the assembly is the gathering of passengers who came in pairs"
+      }
+     ]
+    },
+    "spelling": "NOAH'S ARK",
+    "explanation": {
+     "surface": "Building a shelter takes some simple deduction.",
+     "walkthrough": "'Assembly' looks like construction and 'putting two and two together' like reasoning; really it is the animals, assembled in pairs.",
+     "definitionFit": "The biblical boat sheltered the animals from the Flood, and they boarded two by two."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "assembly"
+    }
+   }
   },
   {
    "number": 1,
@@ -77,7 +121,60 @@
     "text": "Chap upset over cathedral, viz …",
     "enumeration": "6"
    },
-   "solution": "NAMELY"
+   "solution": "NAMELY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "viz",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 11,
+       "note": "in a down entry, one piece sits above another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 5,
+         "note": "in a down entry, set upwards: the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Chap",
+         "at": 0,
+         "gives": "MAN",
+         "note": "a chap is a man"
+        }
+       ]
+      },
+      {
+       "words": "cathedral",
+       "at": 16,
+       "gives": "ELY",
+       "note": "Ely is an English city famous for its cathedral"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fellow is distressed about a great church.",
+     "walkthrough": "'Upset' is not a mood: it turns MAN into NAM. 'Over' then sets that above the cathedral city in Cambridgeshire.",
+     "definitionFit": "Viz is short for the Latin videlicet, 'that is to say'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 2,
@@ -97,7 +194,51 @@
      }
     ]
    },
-   "solution": "ASKSAFTER"
+   "solution": "ASKSAFTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "seeks news of",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "words": "southern",
+       "at": 2,
+       "gives": "S"
+      },
+      {
+       "words": "king's",
+       "at": 11,
+       "gives": "KS",
+       "note": "K is the chess and cards abbreviation for king, with the printed s"
+      },
+      {
+       "words": "following",
+       "at": 18,
+       "gives": "AFTER",
+       "note": "following means after, later than"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Courtiers of a monarch in the south want word of someone.",
+     "walkthrough": "'Following' looks like a band of supporters, but it is the preposition.",
+     "definitionFit": "A person who enquires about someone's health wants to hear how they are."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "following"
+    }
+   }
   },
   {
    "number": 3,
@@ -111,7 +252,51 @@
     "text": "… slow starter reluctant to go in for laziness",
     "enumeration": "5"
    },
-   "solution": "SLOTH"
+   "solution": "SLOTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "laziness",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "starter",
+         "at": 7,
+         "note": "a starter comes at the beginning, so only an opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "slow",
+         "at": 2
+        }
+       ]
+      },
+      {
+       "words": "reluctant to go in for",
+       "at": 15,
+       "gives": "LOTH",
+       "note": "loth, also spelt loath, means unwilling to do a thing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who is sluggish off the mark is still unwilling to take up idling.",
+     "walkthrough": "The 'slow starter' is not a person: 'starter' picks out the S of 'slow'.",
+     "definitionFit": "Idleness, listed as one of the seven deadly sins."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "starter"
+    }
+   }
   },
   {
    "number": 4,
@@ -125,7 +310,41 @@
     "text": "School offering eggs to head of faculty",
     "enumeration": "7"
    },
-   "solution": "ROEDEAN"
+   "solution": "ROEDEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "School",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "eggs",
+       "at": 16,
+       "gives": "ROE",
+       "note": "roe is the eggs of a fish"
+      },
+      {
+       "words": "head of faculty",
+       "at": 24,
+       "gives": "DEAN",
+       "note": "a dean is in charge of a university faculty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An academy serves breakfast to its senior academic.",
+     "walkthrough": "'Head of faculty' looks like a call for the letter F, but it is the person in charge. The school is a famous English girls' boarding school near Brighton.",
+     "definitionFit": "A well-known girls' boarding school near Brighton in England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
+   }
   },
   {
    "number": 5,
@@ -139,7 +358,29 @@
     "text": "Pain involved in closing wound",
     "enumeration": "6"
    },
-   "solution": "STITCH"
+   "solution": "STITCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pain",
+      "at": 0,
+      "meaning": "a sharp pain in the side, the sort a runner gets"
+     },
+     {
+      "text": "involved in closing wound",
+      "at": 5,
+      "meaning": "a surgeon's loop of thread, used to hold a cut shut"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue reads as one medical event, but the pain belongs to a runner's side and the wound to a surgeon.",
+     "definitionFit": "A runner's sharp twinge in the side, and also a loop of surgical thread that holds a cut shut."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pain"
+    }
+   }
   },
   {
    "number": 6,
@@ -153,7 +394,42 @@
     "text": "Heavyweight with contract in Kent",
     "enumeration": "9"
    },
-   "solution": "TONBRIDGE"
+   "solution": "TONBRIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Kent",
+      "at": 26,
+      "note": "a place is named by where it lies, in the English county"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Heavyweight",
+       "at": 0,
+       "gives": "TON",
+       "note": "a ton is a heavy weight"
+      },
+      {
+       "words": "contract",
+       "at": 17,
+       "gives": "BRIDGE",
+       "note": "contract is the usual form of the card game bridge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boxer has signed up for a bout in south-east England.",
+     "walkthrough": "The boxer is a red herring: the heavyweight is a unit, and the contract is a card game.",
+     "definitionFit": "A market town found in Kent, a county in south-east England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "contract"
+    }
+   }
   },
   {
    "number": 7,
@@ -167,7 +443,30 @@
     "text": "American writer was only two",
     "enumeration": "5"
    },
-   "solution": "TWAIN"
+   "solution": "TWAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "American writer",
+      "at": 0,
+      "meaning": "the author of Huckleberry Finn, by his pen name"
+     },
+     {
+      "text": "only two",
+      "at": 20,
+      "meaning": "an old word for a pair, as in Kipling's line about East and West never meeting"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as though the author were a toddler; the number is an old word for a pair.",
+     "definitionFit": "Mark, the author of Tom Sawyer, and also an archaic word for a pair."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "two"
+    }
+   }
   },
   {
    "number": 8,
@@ -178,7 +477,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Transfer hydrogen to this own",
+    "text": "Transfer hydrogen to this town",
     "enumeration": "4,4",
     "separators": [
      {
@@ -187,7 +486,41 @@
      }
     ]
    },
-   "solution": "HANDOVER"
+   "solution": "HANDOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Transfer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "hydrogen",
+       "at": 9,
+       "gives": "H",
+       "note": "H is the chemical symbol for hydrogen"
+      },
+      {
+       "words": "this town",
+       "at": 21,
+       "gives": "ANDOVER",
+       "note": "Andover is a town in Hampshire, in southern England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gas is to be delivered to a certain place.",
+     "walkthrough": "The clue names no town; it is one in the English county of Hampshire.",
+     "definitionFit": "To pass something across to another person is to give it up to them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Transfer"
+    }
+   }
   },
   {
    "number": 9,
@@ -207,7 +540,40 @@
      }
     ]
    },
-   "solution": "MAKEOVER"
+   "solution": "MAKEOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Transfer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "brand of goods",
+       "at": 9,
+       "gives": "MAKE",
+       "note": "a make is a manufacturer's brand, as of a car"
+      },
+      {
+       "words": "remaining",
+       "at": 24,
+       "gives": "OVER",
+       "note": "what is left over is still remaining"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to move a brand of leftover stock.",
+     "definitionFit": "To sign property across to another owner by legal deed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "remaining"
+    }
+   }
   },
   {
    "number": 10,
@@ -227,7 +593,59 @@
      }
     ]
    },
-   "solution": "INVAIN"
+   "solution": "INVAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to no purpose",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 9,
+       "note": "to get something is to acquire it, so extra letters are attached"
+      },
+      {
+       "text": "before and after",
+       "at": 17,
+       "note": "says the same thing stands on both sides, at the front and again at the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in",
+       "at": 14,
+       "gives": "IN",
+       "note": "taken as written, the first of two copies"
+      },
+      {
+       "words": "Virginia",
+       "at": 0,
+       "gives": "VA",
+       "note": "VA is the postal abbreviation for the US state of Virginia"
+      },
+      {
+       "words": "in",
+       "at": 14,
+       "gives": "IN",
+       "note": "the same word used a second time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Virginia keeps turning up early and late, and it does no good.",
+     "walkthrough": "Virginia looks like a person, but it is the American state. 'Before and after' makes the single 'in' count twice.",
+     "definitionFit": "Something done without success or useful result is done fruitlessly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Virginia"
+    }
+   }
   },
   {
    "number": 11,
@@ -241,7 +659,29 @@
     "text": "Check line of ancestry",
     "enumeration": "4"
    },
-   "solution": "STEM"
+   "solution": "STEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Check",
+      "at": 0,
+      "meaning": "to stop or hold back a flow"
+     },
+     {
+      "text": "line of ancestry",
+      "at": 6,
+      "meaning": "the main trunk of a family tree"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Check' looks like an order to research a family tree; it means hold back.",
+     "definitionFit": "To hold back a flow, and also the main branch of a family's descent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Check"
+    }
+   }
   },
   {
    "number": 12,
@@ -255,7 +695,42 @@
     "text": "Beastly control of the French wood",
     "enumeration": "5"
    },
-   "solution": "LEASH"
+   "solution": "LEASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beastly control",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the French",
+       "at": 19,
+       "gives": "LE",
+       "note": "'the' in French is le"
+      },
+      {
+       "words": "wood",
+       "at": 30,
+       "gives": "ASH",
+       "note": "ash is a kind of timber"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The French are keeping a brutal grip on a forest.",
+     "walkthrough": "'Beastly' seems to mean cruel; it means 'of a beast'.",
+     "definitionFit": "A dog's lead is how its owner keeps a beast under control."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Beastly"
+    }
+   }
   },
   {
    "number": 13,
@@ -275,7 +750,28 @@
      }
     ]
    },
-   "solution": "ENTERINTO"
+   "solution": "ENTERINTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Start",
+      "at": 0,
+      "meaning": "to begin taking part, as with negotiations or a contract"
+     },
+     {
+      "text": "to penetrate",
+      "at": 6,
+      "meaning": "to pass through to the inside of something"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue reads as one phrase, 'begin to pierce', but each half defines the whole answer.",
+     "definitionFit": "One begins negotiations by joining them, and one penetrates a place by going inside it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -289,7 +785,47 @@
     "text": "Reach a non-drinker with own scotch",
     "enumeration": "6"
    },
-   "solution": "ATTAIN"
+   "solution": "ATTAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reach",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 6,
+       "gives": "A"
+      },
+      {
+       "words": "non-drinker",
+       "at": 8,
+       "gives": "TT",
+       "note": "TT is short for teetotal, never touching alcohol"
+      },
+      {
+       "words": "own scotch",
+       "at": 25,
+       "gives": "AIN",
+       "note": "ain is the Scots word for own"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You try to contact an abstainer who oddly keeps a private whisky.",
+     "walkthrough": "'Scotch' is not whisky: it says 'own' is to be put into Scots.",
+     "definitionFit": "To get as far as a goal or height is to achieve it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "scotch"
+    }
+   }
   },
   {
    "number": 15,
@@ -303,7 +839,60 @@
     "text": "Robot car taking mother over 100 mph.",
     "enumeration": "9"
    },
-   "solution": "AUTOMATON"
+   "solution": "AUTOMATON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Robot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 10,
+       "note": "to take something along is to have it next to you, so a piece is added"
+      },
+      {
+       "text": "over",
+       "at": 24,
+       "note": "in a down entry, one piece sits above another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "car",
+       "at": 6,
+       "gives": "AUTO",
+       "note": "auto is an American word for a car"
+      },
+      {
+       "words": "mother",
+       "at": 17,
+       "gives": "MA",
+       "note": "ma is a short word for mother"
+      },
+      {
+       "words": "100 mph.",
+       "at": 29,
+       "gives": "TON",
+       "note": "a ton is British slang for a speed of a hundred miles an hour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driverless vehicle hurtles along with Mum on board.",
+     "walkthrough": "'Over' does not mean faster than: it sets one piece above the next. In Britain 'doing a ton' is driving at 100 mph.",
+     "definitionFit": "A machine that moves by itself, often in human form."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 16,
@@ -317,7 +906,44 @@
     "text": "Times do change for a dressmaker",
     "enumeration": "7"
    },
-   "solution": "MODISTE"
+   "solution": "MODISTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dressmaker",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "change",
+       "at": 9,
+       "note": "to change is to become different, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Times",
+       "at": 0
+      },
+      {
+       "words": "do",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fashions move on for someone who sews.",
+     "walkthrough": "'Times do' is not a remark about the age but the letters that 'change' rearranges.",
+     "definitionFit": "A French-derived word for someone who makes or sells fashionable women's clothes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Times"
+    }
+   }
   },
   {
    "number": 17,
@@ -336,6 +962,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SERVETIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When tennis player has to start",
+      "at": 0,
+      "meaning": "the moment for the opening shot of a point"
+     },
+     {
+      "text": "go to prison",
+      "at": 35,
+      "meaning": "to spend a sentence behind bars"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It sounds like a sporting star beginning a jail sentence, but the tennis half refers to the first stroke of a point.",
+     "definitionFit": "The moment for a tennis player's opening shot, and also being locked up for a sentence."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "start"
+    }
    }
   },
   {
@@ -355,6 +1005,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TEACLOTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "material that could make them dry up",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Leaves",
+       "at": 0,
+       "gives": "TEA",
+       "note": "tea is made from dried leaves"
+      },
+      {
+       "words": "clergy",
+       "at": 7,
+       "gives": "CLOTH",
+       "note": "the cloth is a name for the clergy as a body"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone abandons sermon notes that could leave the priests lost for words.",
+     "walkthrough": "'Leaves' is a noun, and to 'dry up' is not to forget one's lines but, in Britain, to dry the washed dishes.",
+     "definitionFit": "A fabric towel used in the kitchen for wiping wet dishes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dry"
+    }
    }
   },
   {
@@ -369,7 +1055,40 @@
     "text": "Inconsistent to go wrong with facial disorder",
     "enumeration": "7"
    },
-   "solution": "ERRATIC"
+   "solution": "ERRATIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inconsistent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to go wrong",
+       "at": 13,
+       "gives": "ERR",
+       "note": "to err is to go astray or make a mistake"
+      },
+      {
+       "words": "facial disorder",
+       "at": 30,
+       "gives": "ATIC",
+       "note": "a twitch of the face is a tic, here with its article: a tic"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It makes no sense to misbehave when you have a face complaint.",
+     "walkthrough": "The disorder brings its own 'a' with it, though the clue does not print one.",
+     "definitionFit": "Irregular and unpredictable behaviour does not follow any steady pattern."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -383,7 +1102,28 @@
     "text": "Sugary source of punishment",
     "enumeration": "4"
    },
-   "solution": "CANE"
+   "solution": "CANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sugary source",
+      "at": 0,
+      "meaning": "the tall tropical grass that sweetener is extracted from"
+     },
+     {
+      "text": "punishment",
+      "at": 17,
+      "meaning": "the stick once used for beating pupils, and so the beating"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Sugary source of punishment' seems contradictory until you split it: a sweet plant, then the school beating.",
+     "definitionFit": "A tall plant yielding sugar, and also the rod formerly used to beat schoolchildren."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -397,7 +1137,48 @@
     "text": "Thirsty listener inside becomes gloomy",
     "enumeration": "6"
    },
-   "solution": "DREARY"
+   "solution": "DREARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gloomy",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 17,
+       "note": "says that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Thirsty",
+       "at": 0,
+       "gives": "DRY",
+       "note": "dry can mean wanting a drink"
+      },
+      {
+       "words": "listener",
+       "at": 8,
+       "gives": "EAR",
+       "note": "the ear is what one listens with"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in the audience who needs a drink grows miserable.",
+     "walkthrough": "The listener is not a person but the organ that does the listening.",
+     "definitionFit": "Dull, bleak and depressing, like a grey wet day."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "listener"
+    }
+   }
   },
   {
    "number": 21,
@@ -416,6 +1197,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DRYDOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "repairing basin",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Boring",
+       "at": 0,
+       "gives": "DRY",
+       "note": "something dry is dull and uninteresting"
+      },
+      {
+       "words": "to cut off",
+       "at": 7,
+       "gives": "DOCK",
+       "note": "to dock is to cut short, as with an animal's tail"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is tedious to turn off the water while mending a sink.",
+     "walkthrough": "The basin is not a sink but one large enough for ships.",
+     "definitionFit": "A harbour basin that is drained so that ships can be mended in it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "basin"
+    }
    }
   },
   {
@@ -435,6 +1251,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SHINUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "climb",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to vary",
+       "at": 8,
+       "note": "to vary is to make different, so the letters change their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Push in",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Jump the queue to make an ascent more interesting.",
+     "walkthrough": "'Push in' looks like an instruction, but it is simply the letters to be rearranged.",
+     "definitionFit": "To go up a pole or drainpipe by gripping with arms and legs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Push"
+    }
    }
   },
   {
@@ -455,7 +1305,30 @@
      }
     ]
    },
-   "solution": "COINMONEY"
+   "solution": "COINMONEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make a quick fortune",
+      "at": 0,
+      "meaning": "to get rich fast, an informal expression"
+     },
+     {
+      "text": "mint",
+      "at": 28,
+      "meaning": "as a verb, to strike metal currency"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Mint' seems to be a herb or sweet that someone got rich selling; it is the verb for striking currency.",
+     "definitionFit": "Getting rich fast in the idiom, and literally stamping out currency as the Royal Mint does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "mint"
+    }
+   }
   },
   {
    "number": 24,
@@ -468,6 +1341,47 @@
    "clue": {
     "text": "Epic individual fifty-one notice",
     "enumeration": "5"
+   },
+   "solution": "ILIAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Epic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "individual",
+       "at": 5,
+       "gives": "I",
+       "note": "an individual is one, which is I as a Roman numeral"
+      },
+      {
+       "words": "fifty-one",
+       "at": 16,
+       "gives": "LI",
+       "note": "51 in Roman numerals is LI"
+      },
+      {
+       "words": "notice",
+       "at": 26,
+       "gives": "AD",
+       "note": "an ad, or advertisement, is a public notice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A larger-than-life person is noticed by fifty-one people.",
+     "walkthrough": "'Epic' looks like an adjective describing the individual, but it is a noun.",
+     "definitionFit": "Homer's long poem about the Trojan War is a famous example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Epic"
+    }
    }
   },
   {
@@ -482,7 +1396,48 @@
     "text": "Buzzer on church is made of wood",
     "enumeration": "5"
    },
-   "solution": "BEECH"
+   "solution": "BEECH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "made of wood",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 7,
+       "note": "one thing on another is next to it, so the pieces are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Buzzer",
+       "at": 0,
+       "gives": "BEE",
+       "note": "a bee is an insect that buzzes"
+      },
+      {
+       "words": "church",
+       "at": 10,
+       "gives": "CH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The bell at the church door is wooden.",
+     "walkthrough": "The buzzer is not a doorbell but an insect.",
+     "definitionFit": "Used as an adjective, as of a table, it names the timber the thing is built from."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Buzzer"
+    }
+   }
   },
   {
    "number": 25,
@@ -495,6 +1450,48 @@
    "clue": {
     "text": "Child one found in the grain store",
     "enumeration": "5"
+   },
+   "solution": "BAIRN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Child",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 10,
+       "note": "says that one piece is located within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "grain store",
+       "at": 23,
+       "gives": "BARN",
+       "note": "a barn is where a farmer keeps grain"
+      },
+      {
+       "words": "one",
+       "at": 6,
+       "gives": "I",
+       "note": "one is I as a Roman numeral"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A missing youngster turns up among the farm's harvest.",
+     "walkthrough": "The answer is a Scots and northern English word.",
+     "definitionFit": "The Scots and northern English word for a youngster."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
    }
   },
   {
@@ -508,6 +1505,58 @@
    "clue": {
     "text": "Drug needed for brief surgery before a tie break",
     "enumeration": "6"
+   },
+   "solution": "OPIATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drug",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 30,
+       "note": "puts one piece ahead of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "brief surgery",
+       "at": 16,
+       "gives": "OP",
+       "note": "surgery is an operation, and 'brief' asks for its short form, op"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "break",
+         "at": 43,
+         "note": "to break something is to disturb its order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a tie",
+         "at": 37
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tennis player needs medication for a minor procedure before the deciding game.",
+     "walkthrough": "'Tie break' looks like tennis, but 'break' scrambles A TIE into IATE.",
+     "definitionFit": "A medicine derived from opium, such as morphine, taken to dull pain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "break"
+    }
    }
   },
   {
@@ -521,6 +1570,11 @@
    "clue": {
     "text": "Maturity of party over servant",
     "enumeration": "8"
+   },
+   "solution": "DOMINION",
+   "annotationWithheld": {
+    "why": "Held as 'Maturity of party over servant'. The wordplay is DO + MINION, but 'Maturity' does not define DOMINION; it looks like an OCR misreading of another word (Authority or Mastery?), and there is no scan to confirm it.",
+    "clue": "Maturity of party over servant"
    }
   },
   {
@@ -535,7 +1589,28 @@
     "text": "Concealment of severe defeat",
     "enumeration": "6"
    },
-   "solution": "HIDING"
+   "solution": "HIDING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Concealment",
+      "at": 0,
+      "meaning": "keeping something or someone out of sight"
+     },
+     {
+      "text": "severe defeat",
+      "at": 15,
+      "meaning": "a thrashing, as when a team is beaten heavily"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue sounds like a cover-up of a heavy loss, but the loss is the second meaning.",
+     "definitionFit": "Keeping out of sight is one sense; a thrashing is the other."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -554,6 +1629,29 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SKINDEEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Superficial",
+      "at": 0,
+      "meaning": "going no further than the surface"
+     },
+     {
+      "text": "nature of beauty",
+      "at": 12,
+      "meaning": "recalls the proverb about how far down good looks go"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Superficial' seems to describe 'nature', but the clue splits after it; the second half needs the proverb about beauty.",
+     "definitionFit": "Only on the surface, and all that beauty is according to the proverb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nature"
+    }
    }
   }
  ]
