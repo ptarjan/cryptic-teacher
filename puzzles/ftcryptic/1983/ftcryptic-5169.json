@@ -17,6 +17,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +33,29 @@
     "text": "Red-skinned American woman",
     "enumeration": "6"
    },
-   "solution": "TOMATO"
+   "solution": "TOMATO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Red-skinned",
+      "at": 0,
+      "meaning": "an adjective standing for a thing it describes: a salad fruit with a red skin"
+     },
+     {
+      "text": "American woman",
+      "at": 12,
+      "meaning": "dated American slang for an attractive woman, as in old gangster films"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two descriptions run together as if they were one person; the first is something from the greengrocer, the second is dated US slang.",
+     "definitionFit": "The salad fruit has a red skin, and in old American slang the same word meant an attractive woman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Red-skinned"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +69,29 @@
     "text": "The charm of Sir Walter Scott",
     "enumeration": "8"
    },
-   "solution": "TALISMAN"
+   "solution": "TALISMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The charm",
+      "at": 0,
+      "meaning": "an object carried to bring good luck"
+     },
+     {
+      "text": "of Sir Walter Scott",
+      "at": 10,
+      "meaning": "a novel of his from 1825, set during the Crusades"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'charm' looks like personal appeal; it is a lucky object, and Scott used the word as the title of a Crusades novel.",
+     "definitionFit": "A lucky object is a charm, and Scott's 1825 Crusades novel has the same name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "charm"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +105,46 @@
     "text": "In stomach disorder, one should keep subject dry",
     "enumeration": "9"
    },
-   "solution": "MACINTOSH"
+   "solution": "MACINTOSH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one should keep subject dry",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disorder",
+       "at": 11,
+       "note": "disorder means confusion, so the letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "In",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "stomach",
+       "at": 3,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doctor advises giving no drinks to a patient with a bad tummy.",
+     "walkthrough": "'disorder' signals an anagram of IN STOMACH; 'one' is a garment rather than a doctor, and the subject is its wearer.",
+     "definitionFit": "It is a waterproof coat, meant to protect its wearer from rain."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "subject"
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +158,31 @@
     "text": "Second person of five hundred ?",
     "enumeration": "4"
    },
-   "solution": "THOU"
+   "solution": "THOU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Second person",
+      "at": 0,
+      "meaning": "the grammatical second person, in an old-fashioned form"
+     },
+     {
+      "text": "five hundred",
+      "at": 17,
+      "meaning": "this is half of a thousand, so take half of that word's letters"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is next in line among a large crowd.",
+     "walkthrough": "'Second person' is grammar, as in the old word for 'you'. Five hundred is half of THOUSAND, so write half of it: THOU.",
+     "definitionFit": "It is the archaic singular 'you', the grammatical second person, and also the first half of the word 'thousand'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "person"
+    }
+   }
   },
   {
    "number": 4,
@@ -86,7 +196,48 @@
     "text": "Boy about at that point when he is ready to begin shaving",
     "enumeration": "8"
    },
-   "solution": "LATHERED"
+   "solution": "LATHERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "when he is ready to begin shaving",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 4,
+       "note": "about can mean around, so one piece goes round the outside of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Boy",
+       "at": 0,
+       "gives": "LAD",
+       "note": "a boy is a lad"
+      },
+      {
+       "words": "at that point",
+       "at": 10,
+       "gives": "THERE",
+       "note": "at that point means there, in that place"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lad has just reached the age at which he needs a razor.",
+     "walkthrough": "'about' looks like 'roughly', but it puts LAD round THERE.",
+     "definitionFit": "A man covers his face in soapy foam before using the razor, so in that state he can start."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 5,
@@ -100,7 +251,11 @@
     "text": "A cryptographer's ruse of simply taking initial characters",
     "enumeration": "8"
    },
-   "solution": "ACROSTIC"
+   "solution": "ACROSTIC",
+   "annotationWithheld": {
+    "why": "A cryptographer's ruse of simply taking initial characters: an &lit whose eight initials spell ACROSTIC, so 'taking initial characters' is both the indicator and the source of the letters T, I, C (two jobs)",
+    "clue": "A cryptographer's ruse of simply taking initial characters"
+   }
   },
   {
    "number": 6,
@@ -120,7 +275,34 @@
      }
     ]
    },
-   "solution": "HORSECLOTH"
+   "solution": "HORSECLOTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blanket cover-up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Blanket cover-up",
+       "at": 0,
+       "note": "a real blanket, one that covers an animal which carries a rider"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase suggests a total suppression of the truth; it is a literal blanket. 'Up' also means mounted, in riding talk.",
+     "definitionFit": "It is a blanket used for covering a riding animal."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Blanket"
+    }
+   }
   },
   {
    "number": 7,
@@ -134,7 +316,46 @@
     "text": "Teacher's pet detailed",
     "enumeration": "5"
    },
-   "solution": "RABBI"
+   "solution": "RABBI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Teacher",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "detailed",
+       "at": 14,
+       "note": "read it as 'de-tailed', having lost the tail, so the final letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pet",
+       "at": 10,
+       "gives": "RABBIT",
+       "note": "a rabbit is a common household pet"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The favourite pupil in the class is given a duty.",
+     "walkthrough": "'Teacher's pet' must be split. 'detailed' is 'de-tailed': RABBIT loses its final T.",
+     "definitionFit": "The title of a Jewish religious leader comes from Hebrew for 'my master', used for a teacher of the law."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "detailed"
+    }
+   }
   },
   {
    "number": 8,
@@ -148,7 +369,42 @@
     "text": "Making appointment for some concordat in Greece",
     "enumeration": "6"
    },
-   "solution": "DATING"
+   "solution": "DATING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Making appointment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some",
+       "at": 23,
+       "note": "some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "concordat in Greece",
+       "at": 28,
+       "gives": "DATING",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Diplomats arrange a meeting about a treaty in Athens.",
+     "walkthrough": "'some' marks a part of 'concordat in Greece' as the answer; the appointment is romantic.",
+     "definitionFit": "A romantic appointment is a date, so arranging one with somebody is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "appointment"
+    }
+   }
   },
   {
    "number": 9,
@@ -162,7 +418,30 @@
     "text": "Writer revealing his sources ?",
     "enumeration": "5"
    },
-   "solution": "WELLS"
+   "solution": "WELLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Writer",
+      "at": 0,
+      "meaning": "the English author of The War of the Worlds and The Time Machine"
+     },
+     {
+      "text": "revealing his sources",
+      "at": 7,
+      "meaning": "sources of water, dug or springing from the ground"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The sources are not a journalist's informants but places where water rises.",
+     "definitionFit": "H. G. is the novelist, and his surname also means springs or shafts from which water comes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sources"
+    }
+   }
   },
   {
    "number": 10,
@@ -176,7 +455,47 @@
     "text": "Newcastle O left behind in the Milk Cup ?",
     "enumeration": "7"
    },
-   "solution": "LACTOSE"
+   "solution": "LACTOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "left behind in the Milk Cup",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "New",
+       "at": 0,
+       "note": "new suggests a fresh arrangement of the letters that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "castle",
+       "at": 3,
+       "note": "taken as written"
+      },
+      {
+       "words": "O",
+       "at": 10,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Newcastle fail to score and are knocked out of a football competition.",
+     "walkthrough": "Split Newcastle: 'New' signals an anagram of CASTLE and O. The Milk Cup was the 1980s name of the English football League Cup; here it is a cup of milk.",
+     "definitionFit": "This sugar is found naturally in dairy drinks, so some would remain in a cup of milk."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Newcastle"
+    }
+   }
   },
   {
    "number": 11,
@@ -190,7 +509,42 @@
     "text": "Undercooked morsel from Wales?",
     "enumeration": "7"
    },
-   "solution": "RAREBIT"
+   "solution": "RAREBIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from Wales",
+      "at": 19,
+      "note": "a loose definition: it points to a dish whose full name begins with 'Welsh'"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Undercooked",
+       "at": 0,
+       "gives": "RARE",
+       "note": "meat that is only lightly cooked is rare"
+      },
+      {
+       "words": "morsel",
+       "at": 12,
+       "gives": "BIT",
+       "note": "a morsel is a small bit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mouthful of Welsh food has not been cooked for long enough.",
+     "walkthrough": "The Welsh dish is melted cheese on toast, so the whole clue nearly describes food as well.",
+     "definitionFit": "Welsh cheese on toast goes by this name, so it is a dish associated with that country."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "morsel"
+    }
+   }
   },
   {
    "number": 12,
@@ -204,7 +558,29 @@
     "text": "Celebrated pottery?",
     "enumeration": "4"
    },
-   "solution": "SUNG"
+   "solution": "SUNG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Celebrated",
+      "at": 0,
+      "meaning": "praised in music or verse, as heroes are"
+     },
+     {
+      "text": "pottery",
+      "at": 11,
+      "meaning": "Chinese ceramics named after the dynasty, 960 to 1279, that made them"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Celebrated' looks like an adjective for the pottery; it is a separate definition, a past participle.",
+     "definitionFit": "Heroes celebrated in verse have their praises voiced in music; the Chinese dynasty of the same spelling is famous for its ceramics."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Celebrated"
+    }
+   }
   },
   {
    "number": 13,
@@ -218,7 +594,34 @@
     "text": "He has the freedom of his city one night in seven",
     "enumeration": "10"
    },
-   "solution": "GLASWEGIAN"
+   "solution": "GLASWEGIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He has the freedom of his city one night in seven",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He has the freedom of his city one night in seven",
+       "at": 0,
+       "note": "a music-hall song has a drinker boast that on a Saturday night the whole town belongs to him"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The freedom of a city is a civic honour. Here it comes from Will Fyffe's song 'I Belong to Glasgow': after a couple of drinks on a Saturday, 'Glasgow belongs to me'.",
+     "definitionFit": "Will Fyffe's song about a merry native of Scotland's largest city says it belongs to him on Saturdays."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "freedom"
+    }
+   }
   },
   {
    "number": 14,
@@ -238,7 +641,29 @@
      }
     ]
    },
-   "solution": "MAINCOURSE"
+   "solution": "MAINCOURSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "eg beef and Yorkshire pudding",
+      "at": 0,
+      "meaning": "the largest dish of a meal, after the starter"
+     },
+     {
+      "text": "a long sail",
+      "at": 34,
+      "meaning": "the big lower square sail on a ship's principal mast"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Yorkshire pudding is a baked batter served with British roast beef. In the second definition the sense is nautical; 'main' is also the open sea.",
+     "definitionFit": "Roast beef is the chief part of a meal; on a square-rigger the large lowest sail of the principal mast has this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sail"
+    }
+   }
   },
   {
    "number": 15,
@@ -252,7 +677,59 @@
     "text": "Western Australia in Oval upset — declaration should follow",
     "enumeration": "6"
    },
-   "solution": "AVOWAL"
+   "solution": "AVOWAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "declaration",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in says that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 26,
+         "note": "upset means disturbed, so letters are put into a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Oval",
+         "at": 21,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "Western Australia",
+       "at": 0,
+       "gives": "WA",
+       "note": "WA is the standard abbreviation of the Australian state"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visiting Australian side does surprisingly well in a cricket match and should soon end its innings.",
+     "walkthrough": "'in' puts WA inside AVOL, the anagram of OVAL signalled by 'upset'. The Oval is a London cricket ground, where a declaration ends an innings.",
+     "definitionFit": "To avow something is to state it openly, so the noun means an open statement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "declaration"
+    }
+   }
   },
   {
    "number": 16,
@@ -266,7 +743,42 @@
     "text": "Most-booed player of football team at home",
     "enumeration": "7"
    },
-   "solution": "VILLAIN"
+   "solution": "VILLAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Most-booed player",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "football team",
+       "at": 21,
+       "gives": "VILLA",
+       "note": "Villa is short for Aston Villa, the Birmingham football club"
+      },
+      {
+       "words": "at home",
+       "at": 35,
+       "gives": "IN",
+       "note": "someone at home is in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The local crowd jeers one of its own footballers.",
+     "walkthrough": "The player is an actor on stage, not a footballer; Aston Villa is an English football club from Birmingham.",
+     "definitionFit": "Pantomime and melodrama audiences traditionally jeer the actor in the wicked role."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "player"
+    }
+   }
   },
   {
    "number": 17,
@@ -280,7 +792,30 @@
     "text": "Like Manchester Derby or Manchester-Derby?",
     "enumeration": "9"
    },
-   "solution": "INTERCITY"
+   "solution": "INTERCITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like Manchester Derby",
+      "at": 0,
+      "meaning": "a football match between local rivals, one of whom is called City"
+     },
+     {
+      "text": "Manchester-Derby",
+      "at": 25,
+      "meaning": "a railway journey from one large place to another"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "A derby is a match between local sides, here Manchester United and Manchester City; Derby is also an English city. British Rail used the answer as its express-train brand.",
+     "definitionFit": "It describes a fixture involving Manchester City, and a train between two urban centres."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Derby"
+    }
+   }
   },
   {
    "number": 18,
@@ -294,7 +829,59 @@
     "text": "Lustre goes off about teatime — they are only small flowers",
     "enumeration": "8"
    },
-   "solution": "RIVULETS"
+   "solution": "RIVULETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "they are only small flowers",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 16,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "goes off",
+         "at": 7,
+         "note": "to go off is to turn bad, so the letters lose their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Lustre",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "teatime",
+       "at": 22,
+       "gives": "IV",
+       "note": "tea is taken at four o'clock, IV in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Little blooms lose their sheen late in the afternoon.",
+     "walkthrough": "The 'flowers' flow: they are streams. 'about' puts RULETS, the anagram of LUSTRE signalled by 'goes off', round IV (four o'clock, British teatime).",
+     "definitionFit": "These are tiny streams, and a stream is a thing that flows."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "flowers"
+    }
+   }
   },
   {
    "number": 19,
@@ -308,7 +895,47 @@
     "text": "Third party neither wanted nor cheap, perhaps",
     "enumeration": "8"
    },
-   "solution": "CHAPERON"
+   "solution": "CHAPERON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Third party neither wanted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 38,
+       "note": "perhaps suggests one possibility among many, so the letters may be ordered otherwise"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nor",
+       "at": 27,
+       "note": "taken as written"
+      },
+      {
+       "words": "cheap",
+       "at": 31,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody considers insurance cover that is unwelcome and expensive.",
+     "walkthrough": "'Third party' suggests insurance, but it is the extra person with a couple. 'perhaps' signals the anagram of NOR CHEAP.",
+     "definitionFit": "This person accompanies a courting couple, neither of whom wants the company."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "party"
+    }
+   }
   },
   {
    "number": 20,
@@ -322,7 +949,36 @@
     "text": "Lively party in Nether Wallop?",
     "enumeration": "7"
    },
-   "solution": "SHINDIG"
+   "solution": "SHINDIG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lively party",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SHIN DIG",
+     "parts": [
+      {
+       "words": "Nether Wallop",
+       "at": 16,
+       "note": "nether means lower and a wallop is a blow, so this is a blow to the lower leg"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Villagers are having a noisy celebration in the Hampshire countryside.",
+     "walkthrough": "Nether Wallop is a real English village, but take it literally: a blow low down, a dig on the shin.",
+     "definitionFit": "It is an informal word for a noisy, energetic social gathering."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Wallop"
+    }
+   }
   },
   {
    "number": 21,
@@ -336,7 +992,47 @@
     "text": "Trouble affecting jogger irritation on street",
     "enumeration": "6"
    },
-   "solution": "STITCH"
+   "solution": "STITCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trouble affecting jogger",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 36,
+       "note": "on says one piece is attached to another, following it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "street",
+       "at": 39,
+       "gives": "ST"
+      },
+      {
+       "words": "irritation",
+       "at": 25,
+       "gives": "ITCH",
+       "note": "an irritation of the skin is an itch"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A runner is bothered by something annoying out on the road.",
+     "walkthrough": "'on' attaches ITCH after ST, so the pieces come in the opposite order to the clue.",
+     "definitionFit": "Runners often suffer this sharp pain in the side."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "irritation"
+    }
+   }
   },
   {
    "number": 22,
@@ -350,7 +1046,58 @@
     "text": "Damage to joint? I am out of aspirin, unfortunately",
     "enumeration": "6"
    },
-   "solution": "SPRAIN"
+   "solution": "SPRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Damage to joint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unfortunately",
+       "at": 38,
+       "note": "unfortunately suggests things have gone wrong, so the letters are disordered"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "am out of",
+         "at": 19,
+         "note": "something out of a word has been removed from it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "aspirin",
+         "at": 29,
+         "note": "taken as written"
+        },
+        {
+         "words": "I",
+         "at": 17,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with a hurt ankle has run short of painkillers.",
+     "walkthrough": "'am out of' removes I from ASPIRIN, leaving ASPRIN; 'unfortunately' signals its anagram.",
+     "definitionFit": "It is an injury in which the ligaments of an ankle or wrist are wrenched."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "I"
+    }
+   }
   },
   {
    "number": 23,
@@ -364,7 +1111,30 @@
     "text": "The very fish for the rod",
     "enumeration": "5"
    },
-   "solution": "PERCH"
+   "solution": "PERCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The very fish",
+      "at": 0,
+      "meaning": "a spiny freshwater fish that anglers catch"
+     },
+     {
+      "text": "the rod",
+      "at": 18,
+      "meaning": "an old measure of length, five and a half yards, with several names"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The rod is not for angling: it is an old British measure of length, also called a pole.",
+     "definitionFit": "It is a freshwater species, and also another name for the old five-and-a-half-yard unit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rod"
+    }
+   }
   },
   {
    "number": 24,
@@ -384,7 +1154,34 @@
      }
     ]
    },
-   "solution": "PIANOTUNER"
+   "solution": "PIANOTUNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grand pitch-setter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Grand pitch-setter",
+       "at": 0,
+       "note": "the grand is a musical instrument and the pitch is how high its notes sound"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Grand' looks like 'splendid' and 'pitch' like a sports field; both are musical.",
+     "definitionFit": "This worker adjusts the strings of a grand so that each note has the right pitch."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Grand"
+    }
+   }
   },
   {
    "number": 25,
@@ -398,7 +1195,41 @@
     "text": "Old England's banal order",
     "enumeration": "5"
    },
-   "solution": "ALBAN"
+   "solution": "ALBAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old England's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "order",
+       "at": 20,
+       "note": "order here is an instruction to arrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "banal",
+       "at": 14,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dull system prevailed in the England of long ago.",
+     "walkthrough": "'order' signals an anagram of BANAL. The definition plays on Albion, the ancient name for England.",
+     "definitionFit": "The saint of this name was the first British martyr, and it echoes Albion, the country's ancient name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 26,
@@ -412,7 +1243,30 @@
     "text": "Insipid fellow not generally liked in Bath",
     "enumeration": "4"
    },
-   "solution": "DRIP"
+   "solution": "DRIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Insipid fellow",
+      "at": 0,
+      "meaning": "slang for a feeble, dull person"
+     },
+     {
+      "text": "not generally liked in Bath",
+      "at": 15,
+      "meaning": "a leaking tap is an annoyance in the tub"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The capital on 'Bath' suggests the English city; it is the one with taps.",
+     "definitionFit": "A wet, feeble person is called this, and so is the maddening leak from a tap."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bath"
+    }
+   }
   },
   {
    "number": 27,
@@ -426,7 +1280,35 @@
     "text": "Issue of \" Rebecca \" in first book form",
     "enumeration": "4"
    },
-   "solution": "ESAU"
+   "solution": "ESAU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Issue of \" Rebecca \" in first book form",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Issue of \" Rebecca \" in first book form",
+       "at": 0,
+       "note": "issue means children, and the first book is Genesis, at the start of the Bible"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A collector seeks a first edition of Daphne du Maurier's novel.",
+     "walkthrough": "The quotation marks suggest du Maurier's novel. 'Issue' is offspring: in Genesis, the Bible's first book, Rebecca bears Jacob and his twin.",
+     "definitionFit": "He is Jacob's twin, born to Isaac's wife in Genesis."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Issue"
+    }
+   }
   },
   {
    "number": 28,
@@ -440,7 +1322,59 @@
     "text": "French local variety of grebe, gold-capped",
     "enumeration": "7"
    },
-   "solution": "AUBERGE"
+   "solution": "AUBERGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French local",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "capped",
+       "at": 36,
+       "note": "capped means topped, so one piece goes at the front of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gold",
+       "at": 31,
+       "gives": "AU",
+       "note": "Au is the chemical symbol for gold"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "variety of",
+         "at": 13,
+         "note": "a variety is a different form, so the letters take a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "grebe",
+         "at": 24,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A birdwatcher in France notes a native water bird with a golden crown.",
+     "walkthrough": "'local' is British for a nearby pub. 'variety of' makes BERGE, an anagram of GREBE, and 'capped' puts AU on top.",
+     "definitionFit": "It is the word for an inn in France, where 'local' means a pub."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "local"
+    }
+   }
   },
   {
    "number": 29,
@@ -454,7 +1388,52 @@
     "text": "Till-worker turning his acre over",
     "enumeration": "7"
    },
-   "solution": "CASHIER"
+   "solution": "CASHIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Till-worker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "turning",
+       "at": 12,
+       "note": "turning suggests moving things round, so letters are put in a new order"
+      },
+      {
+       "text": "over",
+       "at": 29,
+       "note": "over completes the idea of things being turned about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "his",
+       "at": 20,
+       "note": "taken as written"
+      },
+      {
+       "words": "acre",
+       "at": 24,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farm labourer ploughs a small field.",
+     "walkthrough": "'Till' suggests ploughing, but it is the cash register. 'turning' and 'over' signal the anagram of HIS ACRE.",
+     "definitionFit": "A shop's till is the cash register, and this person operates it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Till-worker"
+    }
+   }
   },
   {
    "number": 30,
@@ -468,7 +1447,35 @@
     "text": "Like Lear's lines, difficult to understand",
     "enumeration": "8"
    },
-   "solution": "NONSENSE"
+   "solution": "NONSENSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like Lear's lines, difficult to understand",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like Lear's lines, difficult to understand",
+       "at": 0,
+       "note": "this Lear is Edward, the Victorian writer of absurd verse such as The Owl and the Pussycat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finds the king's speeches in Shakespeare's tragedy hard going.",
+     "walkthrough": "Shakespeare's King Lear comes to mind first; Edward Lear is the one whose verse makes no sense by design.",
+     "definitionFit": "Edward Lear's verse is the classic example of this genre, and words without meaning are hard to follow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Lear's"
+    }
+   }
   },
   {
    "number": 31,
@@ -482,7 +1489,42 @@
     "text": "His Nathan Detroit to hold the stage over there",
     "enumeration": "6"
    },
-   "solution": "RUNYON"
+   "solution": "RUNYON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His Nathan Detroit",
+      "at": 0,
+      "note": "'His' points to the man who created this character"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to hold the stage",
+       "at": 19,
+       "gives": "RUN",
+       "note": "a play that stays on stage is said to run"
+      },
+      {
+       "words": "over there",
+       "at": 37,
+       "gives": "YON",
+       "note": "yon is an old or dialect word for over there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor's Nathan Detroit is expected to be a hit in America.",
+     "walkthrough": "The definition wants the creator of Nathan Detroit, not the actor: Damon of that surname, whose stories became the musical Guys and Dolls.",
+     "definitionFit": "Damon, the American short-story writer, created the gambler Nathan Detroit who appears in Guys and Dolls."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "His"
+    }
+   }
   }
  ]
 }
