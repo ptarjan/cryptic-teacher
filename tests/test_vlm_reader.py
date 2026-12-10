@@ -889,7 +889,9 @@ for _k in vlm.spooled():
     vlm.drain_one()
 vlm._MISSED[0] = False
 vlm._CAUSE[0] = ""
-# A deep spool (others' asks at feed_target): no wait at all.
+# A deep spool (others' asks at feed_target) the drainer's pace (drain_gap) won't answer within RERUN_SECONDS: no wait.
+_gap = vlm._GAP
+vlm._GAP = [float("inf"), float(vlm.RERUN_SECONDS)]
 os.environ[vlm.SPOOL_WAIT_ENV] = "10"
 for _i in range(vlm.feed_target()):
     _dk = f"deep{_i}".ljust(40, "z")  # not a key answered above
@@ -903,6 +905,7 @@ except vlm.Spooled as e:
     _draised = e.keys == [vlm.ask_key(b"deep-mine", "p")]
 check("a deep spool: the ask defers at once, as before", (True, True, True),
       (_draised, vlm.missed(), time.monotonic() - _t0 < 1))
+vlm._GAP = _gap
 for _k in vlm.spooled():
     vlm.drain_one()
 vlm.SPOOL_POLL = _real_poll
