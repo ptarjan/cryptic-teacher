@@ -2099,8 +2099,9 @@ PACE_DAYS = 7     # the days a pace, and so every date, is measured over
 READING_DAYS = 3
 # The stages that never get a date: their pace predicts nothing (most of "Still
 # to find" has no source to find; "Found, to retry" is fixed by code and
-# hand work, not at a steady rate).
-UNDATED = ("reread", "known")
+# hand work, not at a steady rate; "Need answers" waits for printed solutions,
+# cold solving being held: tools/solutions_wanted.py).
+UNDATED_STAGES = ("filed", "reread", "known")
 
 
 def short_day(iso):
@@ -2139,15 +2140,15 @@ def waits(days, today):
         fell = -(progress.steady_rate(points, PACE_DAYS) or 0)
         if STAGES[i][0] == "queued" and (progress.rate(read, READING_DAYS) or 0) < 1:
             fell = 0   # not being read now: last week's pace says nothing
-        if STAGES[i][0] in UNDATED:
+        if STAGES[i][0] in UNDATED_STAGES:
             fell = 0
         out.append(0 if n <= 0 else n / fell if fell >= 1 else None)
-    # Need hints is refilled as puzzles get answers, so it stays level while hints
-    # are written: it empties when both queues have been hinted.
-    _, solved, filed = at_stages(progress.nested_totals(days[today]))[:3]
+    # Need hints is refilled as puzzles get answers, so it may stay level while hints
+    # are written: its date is the hints' own pace over the puzzles that have answers.
+    solved = at_stages(progress.nested_totals(days[today]))[1]
     pace = progress.steady_rate([(d, c[0]) for d, c in hist], PACE_DAYS) or 0
     if solved > 0 and pace >= 1:
-        out[1] = max((solved + filed) / pace, out[2] or 0)
+        out[1] = solved / pace
     return out
 
 
@@ -2172,12 +2173,12 @@ def stage_bar(counts):
 
 def stage_table(counts, wait, today):
     """The bar's key: each stage, its puzzles and the day it is done. The
-    UNDATED stages ("Found, to retry", "Still to find") get no date: their
+    UNDATED_STAGES ("Need answers", "Found, to retry", "Still to find") get no date: their
     pace predicts nothing; they read "no date yet", or "done" at 0."""
     def when(i, cls, n):
         if i == 0:
             return ""
-        if cls in UNDATED:
+        if cls in UNDATED_STAGES:
             return "no date yet" if n > 0 else "done"
         return done_by(wait[i], today)
     rows = [f'<tr><td><span class="key-dot ph-{cls}"></span>{label}</td><td>{n:,}</td>'

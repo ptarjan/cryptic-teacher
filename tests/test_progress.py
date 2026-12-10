@@ -204,7 +204,10 @@ for n, shown in ((7, "no date yet"), (0, "done")):
     for last in rows6:
         assert last.endswith(f"<td>{shown}</td></tr></table>") or last.endswith(f"<td>{shown}</td></tr>"), last
 assert [c for c, _ in B.STAGES][-2:] == ["reread", "known"]
-assert B.UNDATED == ("reread", "known")
+# Nor does "Need answers": its puzzles wait for printed solutions, not for a pace.
+assert B.UNDATED_STAGES == ("filed", "reread", "known")
+assert B.UNDATED == "undated"   # the listing year of an undated puzzle, a different thing
+assert "<td>3</td><td>no date yet</td>" in B.stage_table([5, 4, 3, 2, 1, 1], [0, 1, 2, 3, 1, 1], "2026-12-08")
 
 P.HISTORY = path
 
@@ -241,18 +244,18 @@ assert [(c, l) for c, l, _ in trs] == list(B.STAGES), trs
 assert [int(n.replace(",", "")) for *_, n in trs] == want, (trs, want)
 assert f"<h2>All {sum(want):,} puzzles" in main and len({c for c, _ in B.STAGES}) == 6 == len(want)
 assert f"{want[1] + want[2]:,} of the {sum(want[:3]):,} puzzles on the site still need hints" in main, main[:600]
-# Dates: a queue that fell 10 a day from 50 is 5 days off, one that grew has none.
+# Dates: a queue that grew has none, and Need answers has none though it fell 10 a day.
 fall = {f"2026-10-0{i}": {"times": [200, None, 100, 50 + i * 10, 50, 150, 10 + i]} for i in (1, 2)}
-assert B.waits(fall, "2026-10-02") == [0, None, 3.0, None, 0, None], B.waits(fall, "2026-10-02")
+assert B.waits(fall, "2026-10-02") == [0, None, None, None, 0, None], B.waits(fall, "2026-10-02")
 # A stage with puzzles in it that is never dated stays None however fast it shrinks: the
 # retry stage fell 100 a day here, and no date comes of it.
 retry = {f"2026-10-0{i}": {"times": [400, None, 100, 50, 50, 150, 10, 410 - i * 100]} for i in (1, 2)}
 assert B.at_stages(P.nested_totals(retry["2026-10-02"])) == [50, 0, 50, 10, 200, 90], \
     B.at_stages(P.nested_totals(retry["2026-10-02"]))
 assert B.waits(retry, "2026-10-02")[4:] == [None, None], B.waits(retry, "2026-10-02")
-# Need hints stays level while answers feed it: it is done when both queues are hinted.
+# Need hints stays level while answers feed it: it is dated by the pace of the hints.
 level = {f"2026-10-0{i}": {"times": [200, None, 100, 60 + i * 10, 50 + i * 10, 150, 10]} for i in (1, 2)}
-assert B.waits(level, "2026-10-02")[:3] == [0, 3.0, 2.0], B.waits(level, "2026-10-02")
+assert B.waits(level, "2026-10-02")[:3] == [0, 1.0, None], B.waits(level, "2026-10-02")
 assert "{" not in html.split("<main", 1)[1].split("</main>")[0], "an unfilled placeholder"
 # Scans to read has a date only while the last READING_DAYS read some: a week's fall
 # followed by days that grew (the reader on other work) is "no date yet", while a
