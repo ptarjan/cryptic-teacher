@@ -34,4 +34,4 @@ def due(row):
     return any(v.get("id") in puzzles() for v in row.get("verdicts") or () if isinstance(v, dict))
 
 
-REASON = Reason(TEXT, rank=2, unfiled_first=True, newest_landed=True, blanket=True, kept=True, due=due)
+REASON = Reason(TEXT, rank=2, unfiled_first=True, newest_landed=True, blanket=True, kept=True, corrects=True, due=due)
