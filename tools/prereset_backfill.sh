@@ -437,6 +437,32 @@ fi
 # leftovers were worth having.
 LANDING_FILE=".prereset_landing"
 LANDING_OK="${LANDING_OK:-90}"
+# New puzzles or answers on origin/master since the backlog was last read: commits that touch puzzles/
+# other than the hinting's own. work_read marks where the reading stood ($RUNS/.work_seen: the sha; its
+# mtime is when), so it outlives a re-exec and the burn's end. 12-10 09:41-09:52: 200 puzzles filed at
+# 09:44 waited while the burn, with every slot free, sat in the blog re-check; and a burn that had
+# ended rested 30 minutes whatever arrived.
+WORK_SEEN="$RUNS/.work_seen"
+WORK_POLL_SECS=120       # how often origin is asked
+WORK_MIN_SECS=600        # the backlog (40 s of planning) is not read again within this long
+WORK_CHECK_US=0
+work_read() { [ "$DRY_RUN" = 1 ] || git rev-parse origin/master >"$WORK_SEEN" 2>/dev/null || true; }
+new_work() {
+  local since
+  since=$(cat "$WORK_SEEN" 2>/dev/null) && [ -n "$since" ] || return 1
+  git fetch -q origin master 2>/dev/null || return 1
+  [ -n "$(git log -n 500 --format=%s "$since..origin/master" -- puzzles 2>/dev/null |
+    grep -vE '^(Annotate|Backfill|Re-check against) ')" ]
+}
+pool_new_work_due() {
+  local now=${EPOCHREALTIME/[.,]/}
+  [ "$DRY_RUN" != 1 ] && [ -s "$WORK_SEEN" ] || return 1
+  [ $(( now - WORK_CHECK_US )) -ge $(( WORK_POLL_SECS * 1000000 )) ] || return 1
+  WORK_CHECK_US=$now
+  [ $(( now / 1000000 - $(stat -c %Y "$WORK_SEEN" 2>/dev/null || echo 0) )) -ge "$WORK_MIN_SECS" ] || return 1
+  past_deadline && return 1
+  new_work
+}
 # The one place the weekly meter is read: prints the percent and records it as
 # the landing, so the file holds the last reading taken before the reset by
 # whatever path took it (a pool checkpoint, the pacing loop, the deadline exit),
@@ -491,12 +517,13 @@ rm -f "$SPENT_SAID"
 # A burn whose round launched nothing (the queue held nothing to buy: cold solves are held, so the
 # queue can be a handful of puzzles) ended "done" and left this stamp; the plugin's fires then rest
 # for IDLE_REST_SECS instead of redoing the whole start (index, archive extend, backlog, republish)
-# every five minutes for nothing. Said once an hour in the human log, like a spent week.
+# every five minutes for nothing, unless puzzles or answers have landed since (new_work): then it
+# starts at once. Said once an hour in the human log, like a spent week.
 IDLE_UNTIL="$RUNS/.idle_until" IDLE_SAID="$RUNS/.idle_said" IDLE_REST_SECS="${IDLE_REST_SECS:-1800}"
-if [ -z "$REEXEC_STATE" ] && [ "$DRY_RUN" != 1 ] && [ "$(date +%s)" -lt "$(cat "$IDLE_UNTIL" 2>/dev/null || echo 0)" ]; then
+if [ -z "$REEXEC_STATE" ] && [ "$DRY_RUN" != 1 ] && [ "$(date +%s)" -lt "$(cat "$IDLE_UNTIL" 2>/dev/null || echo 0)" ] && ! new_work; then
   echo "the last round launched nothing (an empty queue): resting until $(date -d "@$(cat "$IDLE_UNTIL")" '+%H:%M')"
   if [ $(( $(date +%s) - $(cat "$IDLE_SAID" 2>/dev/null || echo 0) )) -ge 3600 ]; then
-    printf '%s ── resting: nothing in the queue to annotate (cold solves are held) · checking again every 30 minutes\n' \
+    printf '%s ── resting: nothing in the queue to annotate (cold solves are held) · starts within 5 minutes of new puzzles or answers\n' \
       "$(TZ=America/Edmonton date +%H:%M)" >&3
     date +%s >"$IDLE_SAID"
   fi
@@ -1752,7 +1779,7 @@ reflag_tick() {
 }
 
 run_pool() {
-  local stop=0
+  local stop=0 yield_why
   if [ "$POOL_RESUMING" = 1 ]; then
     # Re-execed mid-pool: the pool's state, its runs in flight among it, is the
     # shell's before the exec.
@@ -1772,8 +1799,15 @@ run_pool() {
     fi
     # Annotate ended on a spent week and a reset has since given room: the runs in flight
     # finish, nothing new starts, and the caller goes back to the main queue, read again.
+    # A tail pool gives way the same to puzzles or answers that landed since the backlog was read.
+    yield_why=""
     if [ "$stop" = 0 ] && [ "${annotate_stopped:-0}" = 1 ] && pool_yield_due; then
-      echo "weekly window has room again (${POOL_YIELD_PCT}%) — finishing the ${#POOL_RUNS[@]} runs in flight, then back to the main queue"
+      yield_why="weekly window has room again (${POOL_YIELD_PCT}%)"
+    elif [ "$stop" = 0 ] && [ "${POOL_PHASE:-annotate}" != annotate ] && pool_new_work_due; then
+      yield_why="new puzzles or answers landed"
+    fi
+    if [ -n "$yield_why" ]; then
+      echo "$yield_why — finishing the ${#POOL_RUNS[@]} runs in flight, then back to the main queue"
       POOL_YIELD=1
       stop=1
       POOL_HOLD=1
@@ -1787,6 +1821,16 @@ run_pool() {
     [ "$stop" = 0 ] && [ "$RELOAD_ASKED" = 1 ] && reload_burn
     # A sync that brought new shell code, here or in after_wave's drain.
     [ "$stop" = 0 ] && [ "$(shell_sum)" != "$SHELL_SUM" ] && reexec_self
+    # The Annotate queue is empty with runs still in flight, and puzzles or answers have landed: the
+    # free slots take them now, not once the last run ends and the tail phases have been through.
+    if [ "$stop" = 0 ] && [ "${POOL_PHASE:-}" = annotate ] && [ "$at" -ge "${#queue[@]}" ] &&
+       [ ${#POOL_RUNS[@]} -gt 0 ] && pool_new_work_due; then
+      sync_wave
+      POOL_SYNCED_US=${EPOCHREALTIME/[.,]/}
+      work_read
+      POOL_PLANNED=1 POOL_REPLANNED_US=$POOL_SYNCED_US
+      pool_replan
+    fi
     look_tick   # the second look's side lane: its batch committed, its jobs topped up
     reflag_tick   # the wit flags asked again
     [ "$stop" = 0 ] && pool_held_tick   # the held ids, off the queue in one go when the hold changes
@@ -2414,6 +2458,7 @@ PY
 # The Annotate queue, as at the start: tools/prereset_plan.py's backlog().
 read_annotate_backlog() {
   local annotate_blocked solve_blocked
+  work_read
   echo "un-annotated backlog, newest first: ($(date '+%H:%M'), planning; progress lines follow)"
   { read -r annotate_blocked; read -r solve_blocked; } < <(python3 tools/failed_inputs.py skipped annotate solve)
   queue=($(python3 tools/prereset_plan.py --backlog "$annotate_blocked" "$solve_blocked"))
@@ -2625,18 +2670,35 @@ unset CT_BACKFILL_FIELD
 # nobody has looked at. A disagreement is a prompt to check, not an overwrite:
 # the run fixes ours where the blog is right and files why ours stands where it
 # is not (tools/data/blog_disagree/), which takes the clue off the list.
-# Re-planned when the phase starts, so tonight's filed rows count.
-if [ "$burn_stopped" = 0 ] && [ "$POOL_YIELD" = 0 ] && ! past_deadline; then
+# Re-planned when the phase starts, so tonight's filed rows count. The comparison reads the whole
+# corpus (9 minutes on 12-10, every slot empty), so a round repeats it only BLOG_EVERY_SECS after the
+# last list was drained, and it is dropped when puzzles or answers land meanwhile.
+BLOG_SWEPT="$RUNS/.blog_swept" BLOG_EVERY_SECS="${BLOG_EVERY_SECS:-21600}"
+if [ "$POOL_PHASE" != blog-recheck ] &&
+   [ $(( $(date +%s) - $(stat -c %Y "$BLOG_SWEPT" 2>/dev/null || echo 0) )) -lt "$BLOG_EVERY_SECS" ]; then
+  echo "(blog re-check: its list was drained at $(date -r "$BLOG_SWEPT" '+%H:%M'); compared again every $(( BLOG_EVERY_SECS / 3600 )) h)"
+elif [ "$burn_stopped" = 0 ] && [ "$POOL_YIELD" = 0 ] && ! past_deadline; then
   if [ "$POOL_PHASE" != blog-recheck ]; then
     POOL_PHASE=blog-recheck
-    python3 tools/blog_compare.py || echo "tools/blog_compare.py failed; re-checking last report's list"
-    queue=($(python3 tools/blog_compare.py --due))
-    at=0
-    echo "blog re-check backlog: ${#queue[@]} puzzles"
+    queue=() at=0
+    python3 tools/blog_compare.py &
+    blog_pid=$!
+    while kill -0 "$blog_pid" 2>/dev/null; do
+      pool_new_work_due && { POOL_YIELD=1; pool_kill_tree "$blog_pid"; break; }
+      sleep 2
+    done
+    wait "$blog_pid" || [ "$POOL_YIELD" = 1 ] || echo "tools/blog_compare.py failed; re-checking last report's list"
+    if [ "$POOL_YIELD" = 1 ]; then
+      echo "new puzzles or answers landed — the blog comparison waits"
+    else
+      queue=($(python3 tools/blog_compare.py --due))
+      echo "blog re-check backlog: ${#queue[@]} puzzles"
+    fi
   fi
   export CT_BLOG_RECHECK=1   # tools/annotate_check.py blog_due: the blog's clues join a bag's view
   BLOG_PROMPT="In this repo, the annotated crossword @ (@PATH@) has clues whose definition, type or building blocks disagree with what its blog marked: run python3 tools/annotate_check.py @ and read the warnings naming the blog. For each such clue, solve it fresh from the clue and answer. If the blog is right, fix our annotation in @PATH@ (the definition, type or blocks, and every hint and walkthrough line that depends on them, in the same voice). If ours is right, run python3 tools/blog_compare.py --keep @ <entry id> <definition|type|blocks> \"<one sentence: why ours stands>\". The blog can be wrong; never copy its wording. Change nothing else. Run python3 tools/annotate_check.py @ until no blog warning is left and it reports clean. Do not commit — the calling script commits.$SHAPE_EXCEPTION"
   [ ${#queue[@]} -gt 0 ] && { run_pool "Re-check against its blog:" "$BLOG_PROMPT" || [ "$POOL_YIELD" = 1 ] || burn_stopped=1; }
+  [ "$POOL_YIELD" = 1 ] || [ "$burn_stopped" = 1 ] || [ "$DRY_RUN" = 1 ] || touch "$BLOG_SWEPT"
 fi
 
 # --- 4. the next round ---------------------------------------------------------
@@ -2645,10 +2707,10 @@ fi
 # read again would launch nothing either.
 [ "$DRY_RUN" = 1 ] && break
 if [ "$POOL_YIELD" = 1 ] && ! past_deadline; then
-  # A tail pool gave way to the main queue (pool_yield_due): Annotate runs again, and the round
+  # A tail pool gave way to the main queue (pool_yield_due, pool_new_work_due): Annotate runs again, and the round
   # counts as busy so the burn does not end on a pool that launched nothing.
   POOL_YIELD=0 annotate_stopped=0 ROUND_LAUNCHED=1
-  echo "=== weekly window has room again: back to the main queue ==="
+  echo "=== the tail gave way: back to the main queue ==="
 fi
 [ "$burn_stopped" = 0 ] && [ "$annotate_stopped" = 0 ] && ! past_deadline || break
 [ "$ROUND_LAUNCHED" -gt 0 ] || {

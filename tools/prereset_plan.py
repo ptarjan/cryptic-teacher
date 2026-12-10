@@ -1763,7 +1763,7 @@ def self_test():
     bad = (cover_self_test(covers) + width_self_test() + tag_self_test()
            + first_self_test() + backlog_self_test() + small_self_test() + fresh_self_test()
            + reannotate_self_test() + redo_pin_self_test() + best_effort_self_test()
-           + withheld_blank_self_test()
+           + withheld_blank_self_test() + clue_doubts_self_test()
            + anchor_self_test() + away_self_test())
     n = (len(covers) + len(WIDTH_CASES) + len(NEED_CASES) + len(MEM_CASES) + len(MEM_DETAIL_CASES)
          + len(CPU_CASES) + len(LOAD_CASES) + len(METER_CASES) + len(REPLAY_CASES) + 21 + len(TAG_CASES) + 2 + len(FIRST_CASES) + 3 + 4
@@ -3310,6 +3310,47 @@ def misread_lights(puzzle):
     return {k.partition("/")[2] for k in rows if k.partition("/")[0] == pid} | set(clue_cutoff.suspects(puzzle))
 
 
+#: More clues in doubt than this and the puzzle waits whole for its re-read: a page read wrong, not a clue.
+DOUBTS_MOST = 3
+
+
+def doubt_holds(why):
+    """Whether clue_cutoff.gate's finding on an answered puzzle keeps the whole puzzle waiting: no re-read can mend it
+    ("*"), or more than DOUBTS_MOST clues are in doubt. One or two are not: the run withholds a clue it cannot
+    annotate (annotate_prompt.md) and hints the rest, and a withheld clue is due again by itself once its text
+    changes. Until 12-10 one was enough: 1,250 answered puzzles waited since 12-01, most for a sound clue
+    ("e.g.", "Mr", "au revoir", a speck read as a closing dash)."""
+    return "*" in why or len(why) > DOUBTS_MOST
+
+
+def clue_doubts(requests, rows):
+    """The unhinted puzzles with every answer whose open re-reads are all about a clue's text: hinted now
+    (doubt_holds), not once the scan is read again."""
+    other = {r["id"] for r in requests if not set(r["why"]) <= {"printedClue", "clueCutShort"}}
+    asked = {r["id"] for r in requests} - other
+    return {r["id"] for r in rows if r["id"] in asked and r.get("hasSolutions") and not r["annotated"]}
+
+
+def clue_doubts_self_test():
+    bad = 0
+    row = {"annotated": False, "hasSolutions": True}
+    rows = [{**row, "id": "cut"}, {**row, "id": "mend"}, {**row, "id": "other"}, {**row, "id": "unasked"},
+            {**row, "id": "cold", "hasSolutions": False}, {**row, "id": "hinted", "annotated": True}]
+    asks = [{"id": "cut", "why": ["clueCutShort"]}, {"id": "mend", "why": ["printedClue"]},
+            {"id": "other", "why": ["clueCutShort"]}, {"id": "other", "why": ["lostClue"]},
+            {"id": "cold", "why": ["clueCutShort"]}, {"id": "hinted", "why": ["printedClue"]}]
+    got = clue_doubts(asks, rows)
+    if got != {"cut", "mend"}:
+        print(f"FAIL clue_doubts = {sorted(got)}, want cut and mend", file=sys.stderr)
+        bad += 1
+    for why, want in (({"1-across": "x"}, False), ({f"{n}-down": "x" for n in range(DOUBTS_MOST)}, False),
+                      ({f"{n}-down": "x" for n in range(DOUBTS_MOST + 1)}, True), ({"*": "unfixable"}, True)):
+        if doubt_holds(why) is not want:
+            print(f"FAIL doubt_holds({why}) is not {want}", file=sys.stderr)
+            bad += 1
+    return bad
+
+
 def redo_apart(requests=(), lights=misread_lights):
     """The redo and partly hinted puzzles that need not wait for a re-read of their scan: a redo writes only the clues
     it owes, so it waits when one of those (or a light linked to it) is in doubt, not when another
@@ -3814,7 +3855,8 @@ def print_backlog(annotate_blocked, solve_blocked):
     are to be solved first on stderr, which is the burn's log. A puzzle whose
     scan is queued for an OCR re-read (scan_queue.open_requests) is left out
     like an annotate-blocked one: its clue may be misread, and the re-read
-    decides. Not a redo of other clues (redo_apart). $CT_SERIES, a space-separated list of series keys, narrows it to
+    decides. Not a redo of other clues (redo_apart), nor an answered puzzle with only a clue or two in doubt
+    (clue_doubts, doubt_holds). $CT_SERIES, a space-separated list of series keys, narrows it to
     those papers. Clues-only puzzles join it as clues_only_rows()."""
     import clue_cutoff
     import scan_queue
@@ -3828,12 +3870,14 @@ def print_backlog(annotate_blocked, solve_blocked):
     _progress(f"index read, {len(index['puzzles'])} rows", began)
     requests = scan_queue.open_requests()
     apart = redo_apart(requests)
-    rereads = {r["id"] for r in requests} - apart
-    if rereads:
-        print(f"  {len(rereads)} OCR'd puzzles wait on a re-read of their scan, left out until it lands",
-              file=sys.stderr)
     rows = fresh_rows(index["puzzles"])
     del index  # ~130 MB of objects, not needed again
+    doubts = clue_doubts(requests, rows)
+    rereads = {r["id"] for r in requests} - apart - doubts
+    if requests:
+        print(f"  {len(rereads)} OCR'd puzzles wait on a re-read of their scan, left out until it lands; {len(doubts)} "
+              "answered ones with only a clue in doubt do not", file=sys.stderr)
+    whole = {r["id"] for r in rows if r.get("hasSolutions") and not r["annotated"]}
     _progress(f"{len(rows)} rows, those written since the index re-read", began)
     from fetch_puzzle import clue_index
     held_index = clue_index()
@@ -3871,7 +3915,8 @@ def print_backlog(annotate_blocked, solve_blocked):
     cut = best_effort("clue cut-short gate", lambda: memo_gate(clue_cutoff, ids),
                       clue_cutoff.held_only(ids), 0.5)
     # "*": no re-read can mend the puzzle, whichever clue is in doubt
-    cut = {pid: why for pid, why in cut.items() if pid not in apart or "*" in why}
+    # an answered puzzle waits only on doubt_holds
+    cut = {pid: why for pid, why in cut.items() if (doubt_holds(why) if pid in whole else pid not in apart or "*" in why)}
     if cut:
         todo = [p for p in todo if p["id"] not in cut]
         queued -= set(cut)
