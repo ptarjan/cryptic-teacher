@@ -488,6 +488,21 @@ if [ -n "$weekly_now" ] && awk -v n="$weekly_now" -v e="$EXHAUSTED" 'BEGIN{exit 
   exit 0
 fi
 rm -f "$SPENT_SAID"
+# A burn whose round launched nothing (the queue held nothing to buy: cold solves are held, so the
+# queue can be a handful of puzzles) ended "done" and left this stamp; the plugin's fires then rest
+# for IDLE_REST_SECS instead of redoing the whole start (index, archive extend, backlog, republish)
+# every five minutes for nothing. Said once an hour in the human log, like a spent week.
+IDLE_UNTIL="$RUNS/.idle_until" IDLE_SAID="$RUNS/.idle_said" IDLE_REST_SECS="${IDLE_REST_SECS:-1800}"
+if [ -z "$REEXEC_STATE" ] && [ "$DRY_RUN" != 1 ] && [ "$(date +%s)" -lt "$(cat "$IDLE_UNTIL" 2>/dev/null || echo 0)" ]; then
+  echo "the last round launched nothing (an empty queue): resting until $(date -d "@$(cat "$IDLE_UNTIL")" '+%H:%M')"
+  if [ $(( $(date +%s) - $(cat "$IDLE_SAID" 2>/dev/null || echo 0) )) -ge 3600 ]; then
+    printf '%s ── resting: nothing in the queue to annotate (cold solves are held) · checking again every 30 minutes\n' \
+      "$(TZ=America/Edmonton date +%H:%M)" >&3
+    date +%s >"$IDLE_SAID"
+  fi
+  exit 0
+fi
+rm -f "$IDLE_UNTIL"
 echo "weekly window at ${weekly_now:-?}%, resets in ${resets_in}h — spending until then"
 
 # The burn's lane in its room's status, for as long as this process lives. The
@@ -829,6 +844,13 @@ pool_launch() {
     python3 tools/prereset_plan.py --media-held "$id" 2>/dev/null &&
     { [ "$(worker_kind "$RUNS/$id.sid")" = solve ] || needs_solve "$id"; } &&
     { echo "  [$id] skipped: its filing compares the answers with blog posts on the media disk, which is away"; return 1; }
+  # Cold solves are held (owner 12-10, prereset_plan.cold_hold): no run STARTS a solve of a puzzle
+  # without all its answers unless it is a hand request. A conversation that began with a solve and
+  # a finished fill finish (and the plan drops the other held ids at its next re-plan, --waiting).
+  [ "$WAVE_WHAT" = Annotate ] && [ "$DRY_RUN" != 1 ] && [ ! -s "$RUNS/$id.fill" ] &&
+    [ "$(worker_kind "$RUNS/$id.sid")" != solve ] &&
+    python3 tools/prereset_plan.py --cold-held "$id" 2>/dev/null &&
+    { echo "  [$id] skipped: no answers yet, so its solution is awaited (cold solves are held)"; return 1; }
   # Memory pressure gate: while the machine is refaulting file cache (PSI some
   # avg10 above 1) a new run only deepens it, so hold the launch. Bounded, so
   # a stuck reading cannot stall the burn: worker count is untouched, launches
@@ -2427,7 +2449,12 @@ if [ "$POOL_YIELD" = 1 ] && ! past_deadline; then
   echo "=== weekly window has room again: back to the main queue ==="
 fi
 [ "$burn_stopped" = 0 ] && [ "$annotate_stopped" = 0 ] && ! past_deadline || break
-[ "$ROUND_LAUNCHED" -gt 0 ] || { echo "=== round $BURN_ROUND launched nothing: done ==="; break; }
+[ "$ROUND_LAUNCHED" -gt 0 ] || {
+  echo "=== round $BURN_ROUND launched nothing: done ==="
+  # the next fires rest (top of this script); named again here: a re-exec skipped that block
+  [ "$DRY_RUN" = 1 ] || echo $(( $(date +%s) + ${IDLE_REST_SECS:-1800} )) >"$RUNS/.idle_until"
+  break
+}
 BURN_ROUND=$((BURN_ROUND + 1))
 ROUND_LAUNCHED=0
 SHAPE_SWEPT=0

@@ -2483,6 +2483,28 @@ def reread_pending_self_test():
     return bad
 
 
+def cold_hold_self_test():
+    """While cold solves are held, an answered puzzle is no cold start, a puzzle without answers is (clues-only,
+    partly keyed or a model's partial solve), a hand request is not held, and a model's partial solve whose
+    retry the solve ledger holds out is hinted round its blanks, not solved again. The re-plan drops the held ids
+    but never a pin or a request."""
+    bad = 0
+    rows = [{"id": "a-1", "hasSolutions": True}, {"id": "a-2", "hasSolutions": False},
+            {"id": "a-3", "hasSolutions": False, "partial": 2}, {"id": "a-4", "hasSolutions": False, "modelPartial": True},
+            {"id": "a-5", "hasSolutions": False, "modelPartial": True}, {"id": "a-6", "hasSolutions": False}]
+    got = cold_hold(rows, ("a-6",), ("a-5",))
+    if got != {"a-2", "a-3", "a-4"}:
+        print(f"FAIL cold_hold {sorted(got)} (want a-2 a-3 a-4: a-1 answered, a-5 retry held out, a-6 asked)",
+              file=sys.stderr)
+        bad += 1
+    held = {}
+    got = waiting_ids(["a-1", "a-2", "a-3", "a-6"], ("a-3",), ("a-6",), held, cold=got | {"a-6"})
+    if got != ["a-2"]:
+        print(f"FAIL waiting_ids with cold {got} (want [a-2]: a-3 is a pin, a-6 a request, a-1 answered)", file=sys.stderr)
+        bad += 1
+    return bad
+
+
 def reread_waiting_self_test():
     """A puzzle listed for a solution reread is put off until its edition's ledger row is read after the fix, then
     back by itself; an unlisted one, a hand request and one with no ledger row are never put off."""
@@ -2529,7 +2551,8 @@ def recent_self_test():
 
 
 def head_self_test():
-    bad = requests_self_test() + reread_waiting_self_test() + reread_pending_self_test() + recent_self_test()
+    bad = (requests_self_test() + reread_waiting_self_test() + cold_hold_self_test() + reread_pending_self_test()
+           + recent_self_test())
     # the queue as a re-plan hands it over: ascending, newly eligible at the back
     queue = sorted((r["id"] for r in _HEAD_ROWS), key=lambda i: int(i.rsplit("-", 1)[1]))
     queue.remove("cryptic-30128")
@@ -3806,6 +3829,12 @@ def print_backlog(annotate_blocked, solve_blocked):
         print(f"  {sum(1 for r in rows if r['id'] in waiting and not r['annotated'])} unhinted puzzles wait on "
               f"their solution reread ({len(waiting)} listed in all), left out until it lands", file=sys.stderr)
     rereads |= waiting
+    # Cold solves are held (cold_hold): only the hand requests lack answers in this queue.
+    cold = cold_hold(rows + held, requested(rows + held), solve_blocked.split())
+    if cold:
+        print(f"  {len(cold)} puzzles lack answers and wait for their solution (cold solves are held), left out",
+              file=sys.stderr)
+    rereads |= cold
     todo = backlog(rows + held, annotate_blocked.split() + sorted(rereads), solve_blocked.split(),
                    os.environ.get("CT_SERIES", "").split(), index=held_index)
     _progress(f"queue of {len(todo)} ordered, {len(held)} held clues-only", began)
@@ -4019,6 +4048,47 @@ def requested(rows, path=None):
     by_id = {r["id"]: r for r in rows}
     return [i for i in dict.fromkeys(ids)
             if not (by_id.get(i, {}).get("annotated") and not by_id[i].get("unannotated"))]
+
+
+def cold_start_row(row, solve_blocked=()):
+    """Whether the burn's run for this index row would begin with a cold solve: the puzzle lacks answers.
+    A model's partial solve whose retry the solve ledger holds out is hinted round its blank lights, not
+    solved again (unsolved()), so it is no cold start."""
+    if row.get("hasSolutions"):
+        return False
+    return not (row.get("modelPartial") and row["id"] in set(solve_blocked))
+
+
+def cold_hold(rows, asked=(), solve_blocked=()):
+    """The ids of `rows` the burn does not start a cold solve for. Owner 12-10: "hold cold solving and help
+    prioritize getting the solutions we need and only cold solve when a solution isn't there". Every puzzle
+    without all its answers (a clues-only one, a partly keyed one, a model's partial solve) waits, except the hand
+    requests (`asked`); runs already in flight finish. One gate for the start-of-run queue (print_backlog),
+    the in-run re-plan (waiting_ids) and the launch (--cold-held)."""
+    asked = set(asked)
+    return {r["id"] for r in rows if r["id"] not in asked and cold_start_row(r, solve_blocked)}
+
+
+def cold_held_id(pid):
+    """Whether the burn must not start a cold solve of `pid` now (pool_launch's last look): it lacks answers
+    (unsolved(), the burn's own test) and is no hand request. A check that fails holds: a broken gate must
+    not begin a solve."""
+    try:
+        return pid not in set(requested([])) and unsolved(pid)
+    except Exception as err:
+        print(f"{pid}: cold-hold check failed ({err}); held", file=sys.stderr)
+        return True
+
+
+def cold_waiting(given):
+    """The ids of `given` that lack answers (cold_hold), read off the index and the files written since."""
+    import failed_inputs
+    from fetch_puzzle import clue_index
+    rows = fresh_rows(index_rows())
+    rows = rows + clues_only_rows({r["id"] for r in rows}, index=clue_index())
+    solve = failed_inputs.skipped_all(failed_inputs.load())["solve"]
+    wanted = set(given)
+    return cold_hold([r for r in rows if r["id"] in wanted], (), solve)
 
 
 def reread_waiting(rows, asked=(), sources=None):
@@ -4316,13 +4386,14 @@ def cover_first(pinned):
     return 0
 
 
-def waiting_ids(given, pinned=(), asked=None, sources=None):
+def waiting_ids(given, pinned=(), asked=None, sources=None, cold=()):
     """The ids of `given` (in order, once each) the burn's re-plan takes off its queue: still waiting on a solution
-    reread (reread_waiting). The lockout cut-offs and resumed runs (`pinned`) and the hand requests (`asked`, else
-    requested()) stay. They return through --backlog once their edition has been read."""
+    reread (reread_waiting), or `cold`: lacking answers while cold solves are held (cold_hold). The lockout
+    cut-offs and resumed runs (`pinned`) and the hand requests (`asked`, else requested()) stay. The rereads
+    return through --backlog once their edition has been read; a held cold solve when the hold lifts for it."""
     given = list(dict.fromkeys(given))
     asked = set(requested([]) if asked is None else asked) | set(pinned)
-    gone = reread_waiting([{"id": i} for i in given], asked, sources)
+    gone = reread_waiting([{"id": i} for i in given], asked, sources) | (set(cold) - asked)
     return [i for i in given if i in gone]
 
 
@@ -4455,15 +4526,18 @@ def main():
         print(" ".join(second_look_ids(int(sys.argv[at + 1]) if at + 1 < len(sys.argv) else 20,
                                        skip=sys.argv[at + 2:])))
         return 0
-    if "--cover-first" in sys.argv or "--backlog" in sys.argv:
+    if "--cover-first" in sys.argv or "--backlog" in sys.argv or "--waiting" in sys.argv:
         # one plan lists the corpus once: each row map asks the same listing
         import puzzle_paths
         puzzle_paths.hold_snapshot()
     if "--waiting" in sys.argv:  # ids on stdin -> those waiting on a reread; argv after it: ids that stay (pins)
         pins = sys.argv[sys.argv.index("--waiting") + 1:]
-        for pid in waiting_ids(sys.stdin.read().split(), " ".join(pins).split()):
+        given = sys.stdin.read().split()
+        for pid in waiting_ids(given, " ".join(pins).split(), cold=cold_waiting(given)):
             print(pid)
         return 0
+    if "--cold-held" in sys.argv:  # exit 0: the burn starts no cold solve of this id now
+        return 0 if cold_held_id(sys.argv[sys.argv.index("--cold-held") + 1]) else 1
     if "--cover-first" in sys.argv:
         at = sys.argv.index("--cover-first")
         return cover_first(" ".join(sys.argv[at + 1:]).split())
