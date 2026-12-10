@@ -15,8 +15,33 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "28 entries, 54 crossings, 0 conflicts, agrees with the 5 answers the paper printed",
+  "printed": {
+   "1-down": "HARDBACK",
+   "2-down": "CAMISOLE",
+   "9-across": "RAMS",
+   "19-down": "TAPPED",
+   "20-down": "SPARTA"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "HOCK",
+    "sure": 98,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "DEATHWATCH",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +54,28 @@
    "clue": {
     "text": "Wine and a piece of ham",
     "enumeration": "4"
+   },
+   "solution": "HOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wine",
+      "at": 0,
+      "meaning": "a British name for German white wine, from the town of Hochheim"
+     },
+     {
+      "text": "a piece of ham",
+      "at": 9,
+      "meaning": "a joint of pork cut from just above the foot"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two definitions are joined by 'and', as if this were one snack rather than one word twice.",
+     "definitionFit": "The drink is a white from the Rhine, while the butcher's cut is a pig's lower leg joint."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -43,7 +90,47 @@
     "text": "Poet and journalist, according to Spooner, together produce book",
     "enumeration": "8"
    },
-   "solution": "HARDBACK"
+   "solution": "HARDBACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "book",
+      "at": 60
+     }
+    ],
+    "wordplay": {
+     "op": "spoonerism",
+     "indicators": [
+      {
+       "text": "according to Spooner, together",
+       "at": 21,
+       "note": "Reverend Spooner was known for swapping the opening sounds of two words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Poet",
+       "at": 0,
+       "gives": "BARD",
+       "note": "a bard is a poet, as Shakespeare is the Bard"
+      },
+      {
+       "words": "journalist",
+       "at": 9,
+       "gives": "HACK",
+       "note": "a hack is a slang name for a journalist"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two writers collaborate on a volume, if Spooner is to be believed.",
+     "walkthrough": "'according to Spooner' swaps the opening letters of BARD and HACK.",
+     "definitionFit": "A volume sold with stiff covers, as opposed to a paperback."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -57,7 +144,59 @@
     "text": "Scotsman turned up with one single garment",
     "enumeration": "8"
    },
-   "solution": "CAMISOLE"
+   "solution": "CAMISOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "garment",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned up",
+         "at": 9,
+         "note": "in a down entry, turned up means written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Scotsman",
+         "at": 0,
+         "gives": "MAC",
+         "note": "Mac is a nickname for a Scotsman"
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 24,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "single",
+       "at": 28,
+       "gives": "SOLE",
+       "note": "sole means only or single"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man from Scotland arrived carrying just a solitary piece of clothing.",
+     "walkthrough": "'turned up' seems to mean arrived, but it makes MAC into CAM.",
+     "definitionFit": "It is a woman's light top or undergarment with thin straps."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turned"
+    }
+   }
   },
   {
    "number": 3,
@@ -70,6 +209,48 @@
    "clue": {
     "text": "Pleased about relative being steady",
     "enumeration": "10"
+   },
+   "solution": "CONSISTENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "steady",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 8,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pleased",
+       "at": 0,
+       "gives": "CONTENT",
+       "note": "someone pleased is content"
+      },
+      {
+       "words": "relative",
+       "at": 14,
+       "gives": "SIS",
+       "note": "sis is short for sister, a family member"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is happy that a family member has a settled life.",
+     "walkthrough": "'Pleased about' reads as one phrase, but 'about' is the container signal and 'Pleased' stands alone.",
+     "definitionFit": "Steady performance does not vary from one occasion to the next."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -83,6 +264,36 @@
    "clue": {
     "text": "Sign: Ladies Only?",
     "enumeration": "4"
+   },
+   "solution": "OMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sign",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "O MEN",
+     "parts": [
+      {
+       "words": "Ladies Only",
+       "at": 6,
+       "note": "if a place is for women alone, the number of males is zero, written as a round letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A notice on a door says that just women may enter.",
+     "walkthrough": "The sign is not a notice: ladies only means zero men, with O as the zero.",
+     "definitionFit": "It is an event thought to foretell the future, such as a black cat crossing your path."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Sign"
+    }
    }
   },
   {
@@ -96,6 +307,40 @@
    "clue": {
     "text": "Outstanding form of protection for the gaffer",
     "enumeration": "10"
+   },
+   "solution": "SUPERVISOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the gaffer",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Outstanding",
+       "at": 0,
+       "gives": "SUPER",
+       "note": "super means excellent or outstanding"
+      },
+      {
+       "words": "form of protection",
+       "at": 12,
+       "gives": "VISOR",
+       "note": "a visor shields the face or eyes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The boss has some superb safety gear.",
+     "walkthrough": "Gaffer is British slang for a boss or foreman.",
+     "definitionFit": "In British slang this is the boss who oversees the workers."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -115,6 +360,47 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SELFINTEREST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "my concern",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Destroying",
+       "at": 0,
+       "note": "destroying wrecks something, so letters are broken up and rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nettles",
+       "at": 11,
+       "note": "taken as written"
+      },
+      {
+       "words": "fire's",
+       "at": 24,
+       "gives": "FIRES",
+       "note": "taken as written, without the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener's business is burning off stinging weeds.",
+     "walkthrough": "The 's of 'fire's' reads as 'is', but its S is in the anagram of NETTLES and FIRES signalled by 'Destroying'.",
+     "definitionFit": "If all I care about is me, the thing I look after is my own advantage."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "concern"
+    }
    }
   },
   {
@@ -128,6 +414,40 @@
    "clue": {
     "text": "Involve in late revels",
     "enumeration": "6"
+   },
+   "solution": "ENTAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Involve",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "revels",
+       "at": 16,
+       "note": "revels are wild partying, so letters are thrown about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in late",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is to be included in festivities that go on into the night.",
+     "walkthrough": "'Involve in' reads as one phrase, but 'in' belongs to the fodder: 'revels' is the signal for an anagram of IN LATE.",
+     "definitionFit": "Both mean to have as a necessary part or consequence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "revels"
+    }
    }
   },
   {
@@ -141,6 +461,43 @@
    "clue": {
     "text": "Singers producing notes familiar to audience",
     "enumeration": "6"
+   },
+   "solution": "TENORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Singers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "TENORS",
+     "indicators": [
+      {
+       "text": "familiar to audience",
+       "at": 24,
+       "note": "an audience listens, so a word is taken as it sounds"
+      }
+     ],
+     "parts": [
+      {
+       "words": "notes",
+       "at": 18,
+       "gives": "TENNERS",
+       "note": "tenners are British ten-pound banknotes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Vocalists perform a tune the crowd already knows.",
+     "walkthrough": "The notes are money, not music: a tenner is a British ten-pound note. 'familiar to audience' gives the sound.",
+     "definitionFit": "They are men with high voices, such as Pavarotti and Domingo."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "notes"
+    }
    }
   },
   {
@@ -155,7 +512,45 @@
     "text": "Animals initially barred from public transport",
     "enumeration": "4"
    },
-   "solution": "RAMS"
+   "solution": "RAMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Animals",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "initially barred",
+       "at": 8,
+       "note": "the initial is shut out, so an opening letter is lost"
+      }
+     ],
+     "parts": [
+      {
+       "words": "public transport",
+       "at": 30,
+       "gives": "TRAMS",
+       "note": "trams carry passengers along rails in the street"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Creatures were at first not allowed on buses and trains.",
+     "walkthrough": "'initially barred' tells you to remove the initial T from TRAMS.",
+     "definitionFit": "Male sheep are one kind of beast, so the general word covers them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "initially"
+    }
+   }
   },
   {
    "number": 10,
@@ -168,6 +563,57 @@
    "clue": {
     "text": "English tucking into a plain, not fancy sort of ice cream",
     "enumeration": "10"
+   },
+   "solution": "NEAPOLITAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sort of ice cream",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "tucking into",
+       "at": 8,
+       "note": "to tuck one thing into another is to place it inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "fancy",
+         "at": 34,
+         "note": "fancy means elaborate or fanciful, so letters are worked into a new pattern"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a plain, not",
+         "at": 21
+        }
+       ]
+      },
+      {
+       "words": "English",
+       "at": 0,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "English people are enjoying a simple ice cream rather than an elaborate one.",
+     "walkthrough": "'tucking into' sounds like eating, but it puts E inside NAPOLITAN, the anagram of A PLAIN NOT made by 'fancy'.",
+     "definitionFit": "This dessert comes in layered stripes of different flavours, named after Naples."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fancy"
+    }
    }
   },
   {
@@ -187,6 +633,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "FRENCHPOLISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "languages",
+       "at": 9,
+       "gives": "FRENCH",
+       "note": "French is a language"
+      },
+      {
+       "words": "languages",
+       "at": 9,
+       "gives": "POLISH",
+       "note": "Polish is another language, spoken in Warsaw"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is a brilliant linguist.",
+     "walkthrough": "One plural word supplies two languages side by side. The second changes its sound once it is part of the answer.",
+     "definitionFit": "As a verb, it is to give wood a glossy finish with shellac varnish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shine"
+    }
    }
   },
   {
@@ -200,6 +681,47 @@
    "clue": {
     "text": "Writer drinks in street café",
     "enumeration": "6"
+   },
+   "solution": "BISTRO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "café",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "drinks in",
+       "at": 7,
+       "note": "to drink something in is to swallow it, so one piece takes in another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Writer",
+       "at": 0,
+       "gives": "BIRO",
+       "note": "a biro is a ballpoint pen, a thing that writes"
+      },
+      {
+       "words": "street",
+       "at": 17,
+       "gives": "ST"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author enjoys a beverage at a pavement café.",
+     "walkthrough": "The writer is a pen, not an author: biro is the everyday British word for a ballpoint. 'drinks in' makes it swallow ST.",
+     "definitionFit": "Both are small, informal places to eat and drink."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Writer"
+    }
    }
   },
   {
@@ -213,6 +735,41 @@
    "clue": {
     "text": "Black Prince, comparatively clever",
     "enumeration": "8"
+   },
+   "solution": "BRAINIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "comparatively clever",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Black",
+       "at": 0,
+       "gives": "B",
+       "note": "B is the pencil-grade abbreviation for black"
+      },
+      {
+       "words": "Prince",
+       "at": 6,
+       "gives": "RAINIER",
+       "note": "Rainier III was Prince of Monaco and husband of Grace Kelly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Edward the Black Prince, son of Edward III, was rather intelligent.",
+     "walkthrough": "The Black Prince of English history is split in two: an abbreviation, then a prince of Monaco. 'comparatively' signals a comparative adjective.",
+     "definitionFit": "A comparative adjective is wanted: more intelligent than another."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "comparatively"
+    }
    }
   },
   {
@@ -232,6 +789,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CASPIANSEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Water",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "that's been shaken about",
+       "at": 26,
+       "note": "shaking jumbles contents, so letters are thrown into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "spa, in a case",
+       "at": 11,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bottles of mineral water have been jolted around in their crate.",
+     "walkthrough": "'in a case' looks like a container, but it is all fodder: SPA IN A CASE is the anagram for 'shaken about'.",
+     "definitionFit": "It is a huge inland body, the world's largest lake, between Europe and Asia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "case"
+    }
    }
   },
   {
@@ -245,6 +837,70 @@
    "clue": {
     "text": "At length one's settled in exotic location?",
     "enumeration": "11"
+   },
+   "solution": "COLONIALIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "At length one's settled in exotic location?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "settled in",
+       "at": 16,
+       "note": "something settled in a place is lodged inside it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "exotic",
+         "at": 27,
+         "note": "exotic means strange or foreign, so letters take an unfamiliar form"
+        }
+       ],
+       "parts": [
+        {
+         "words": "location",
+         "at": 34
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "At length",
+         "at": 0,
+         "gives": "L",
+         "note": "L is the abbreviation for length"
+        },
+        {
+         "words": "one's",
+         "at": 10,
+         "gives": "IS",
+         "note": "one is the Roman numeral I, and the 's adds its S"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone has finally made a home somewhere far away and unfamiliar.",
+     "walkthrough": "The whole clue is both wordplay and definition: read straight, it describes a settler abroad. 'exotic' makes COLONIAT, and 'settled in' says what sits inside that.",
+     "definitionFit": "Such a person leaves home for good and lives in a distant overseas territory."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "length"
+    }
    }
   },
   {
@@ -258,6 +914,62 @@
    "clue": {
     "text": "Third-class accommodation expensive for the most part? Anger ensues",
     "enumeration": "8"
+   },
+   "solution": "STEERAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Third-class accommodation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "ensues",
+       "at": 61,
+       "note": "to ensue is to come next, so one piece follows another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "for the most part",
+         "at": 36,
+         "note": "only most of a word is used, so its last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "expensive",
+         "at": 26,
+         "gives": "STEEP",
+         "note": "steep is an informal word for expensive"
+        },
+        {
+         "gives": "P"
+        }
+       ]
+      },
+      {
+       "words": "Anger",
+       "at": 55,
+       "gives": "RAGE",
+       "note": "rage is anger"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are furious at paying a high price for poor lodgings.",
+     "walkthrough": "The question mark makes the price sound like a complaint. 'for the most part' shortens a word and 'ensues' fixes the order.",
+     "definitionFit": "It was the cheapest part of a passenger ship, where poor emigrants travelled."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -281,6 +993,66 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ASITWERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "so to speak",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 27,
+       "note": "in says that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a place",
+       "at": 30,
+       "gives": "ASITE",
+       "note": "a site is a place"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "encounter",
+         "at": 6,
+         "note": "to encounter is to meet, so two pieces come together"
+        }
+       ],
+       "parts": [
+        {
+         "words": "We'll",
+         "at": 0,
+         "gives": "WE",
+         "note": "only the pronoun counts here"
+        },
+        {
+         "words": "resistance",
+         "at": 16,
+         "gives": "R",
+         "note": "R is the physics symbol for electrical resistance"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Our group is going to meet opposition somewhere, in a manner of speaking.",
+     "walkthrough": "'encounter' joins WE to R, and 'in' puts them inside A SITE.",
+     "definitionFit": "Both phrases warn that a remark is not to be taken literally."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "resistance"
+    }
    }
   },
   {
@@ -294,6 +1066,66 @@
    "clue": {
     "text": "Old physician packs away after joint operation is over",
     "enumeration": "11"
+   },
+   "solution": "HIPPOCRATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old physician",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 25,
+       "note": "after says one piece follows what the clue names later"
+      }
+     ],
+     "parts": [
+      {
+       "words": "joint",
+       "at": 31,
+       "gives": "HIP",
+       "note": "the hip is a joint of the body"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "is over",
+         "at": 47,
+         "note": "something that is over has been flipped, so letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "operation",
+         "at": 37,
+         "gives": "OP",
+         "note": "op is short for a surgical operation"
+        }
+       ]
+      },
+      {
+       "words": "packs away",
+       "at": 14,
+       "gives": "CRATES",
+       "note": "crates, as a verb, means packs into boxes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly doctor tidies up his things once the hip or knee surgery is finished.",
+     "walkthrough": "'is over' seems to mean finished, but it turns letters round to give PO; 'after' fixes the order.",
+     "definitionFit": "The ancient Greek doctor is remembered for the oath that medics swear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -308,7 +1140,53 @@
     "text": "Hit recorded with extra piano input",
     "enumeration": "6"
    },
-   "solution": "TAPPED"
+   "solution": "TAPPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "with extra",
+       "at": 13,
+       "note": "extra means something more is added"
+      },
+      {
+       "text": "input",
+       "at": 30,
+       "note": "something input has been put inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "recorded",
+       "at": 4,
+       "gives": "TAPED",
+       "note": "taped means recorded on tape"
+      },
+      {
+       "words": "piano",
+       "at": 24,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, meaning soft"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chart success was made in the studio with more keyboard on it.",
+     "walkthrough": "'Hit' is not a song but a past-tense verb. 'with extra' and 'input' put P inside TAPED.",
+     "definitionFit": "The past tense of striking something lightly, as on a shoulder."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hit"
+    }
+   }
   },
   {
    "number": 20,
@@ -322,7 +1200,41 @@
     "text": "Fight soldiers in the old country",
     "enumeration": "6"
    },
-   "solution": "SPARTA"
+   "solution": "SPARTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the old country",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fight",
+       "at": 0,
+       "gives": "SPAR",
+       "note": "to spar is to fight, as boxers do in training"
+      },
+      {
+       "words": "soldiers",
+       "at": 6,
+       "gives": "TA",
+       "note": "the TA was the Territorial Army, Britain's part-time volunteer force"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a battle with troops back in the homeland.",
+     "walkthrough": "'The old country' usually means an emigrant's homeland; here it is literally an ancient state. TA is Britain's former Territorial Army.",
+     "definitionFit": "It was a Greek state of ancient times, the rival of Athens."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "country"
+    }
+   }
   },
   {
    "number": 21,
@@ -335,6 +1247,48 @@
    "clue": {
     "text": "Favourable opinion from a friend about OT book",
     "enumeration": "8"
+   },
+   "solution": "APPROVAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Favourable opinion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 33,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a friend",
+       "at": 24,
+       "gives": "APAL",
+       "note": "a pal is a friend"
+      },
+      {
+       "words": "OT book",
+       "at": 39,
+       "gives": "PROV",
+       "note": "Prov. is short for Proverbs, in the Old Testament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A friend has kind things to say about a part of the Bible.",
+     "walkthrough": "'about' looks like the topic of the opinion, but it wraps A PAL round PROV.",
+     "definitionFit": "To think well of something is to endorse it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -348,6 +1302,48 @@
    "clue": {
     "text": "Something valuable about royal state",
     "enumeration": "6"
+   },
+   "solution": "ASSERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "state",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 19,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Something valuable",
+       "at": 0,
+       "gives": "ASSET",
+       "note": "an asset is a valuable possession"
+      },
+      {
+       "words": "royal",
+       "at": 25,
+       "gives": "R",
+       "note": "R is the abbreviation for royal, as in RN"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A kingdom has some precious quality to it.",
+     "walkthrough": "'royal state' suggests a kingdom; the state is a verb. 'about' wraps ASSET round R.",
+     "definitionFit": "As a verb, it means to declare something firmly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "state"
+    }
    }
   },
   {
@@ -361,6 +1357,44 @@
    "clue": {
     "text": "Almost set fire to necklace",
     "enumeration": "4"
+   },
+   "solution": "TORC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "necklace",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Almost",
+       "at": 0,
+       "note": "almost means not quite all, so a final letter is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "set fire to",
+       "at": 7,
+       "gives": "TORCH",
+       "note": "to torch something is to set it alight"
+      },
+      {
+       "gives": "H"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody came close to burning a piece of jewellery.",
+     "walkthrough": "'Almost' trims the H from TORCH.",
+     "definitionFit": "The ancient Celts wore this twisted metal band round the neck."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -374,6 +1408,41 @@
    "clue": {
     "text": "21 giving false impression",
     "enumeration": "10"
+   },
+   "solution": "PERMISSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "21",
+      "at": 0,
+      "note": "the number points to the answer at 21 across"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "false",
+       "at": 10,
+       "note": "false means not true to the original, so letters are wrongly arranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "impression",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The number twenty-one conveys something misleading.",
+     "walkthrough": "The definition is the answer to 21 across, APPROVAL; 'false' signals the anagram of IMPRESSION.",
+     "definitionFit": "The other answer, approval, means consent to go ahead."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "impression"
+    }
    }
   },
   {
@@ -387,6 +1456,53 @@
    "clue": {
     "text": "Cook barbecues assorted kebabs, eaten for starters",
     "enumeration": "4"
+   },
+   "solution": "BAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cook",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "for starters",
+       "at": 38,
+       "note": "starters are what words begin with, so only opening letters are taken"
+      }
+     ],
+     "parts": [
+      {
+       "words": "barbecues",
+       "at": 5
+      },
+      {
+       "words": "assorted",
+       "at": 15
+      },
+      {
+       "words": "kebabs",
+       "at": 24
+      },
+      {
+       "words": "eaten",
+       "at": 32
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chef grills various skewers that are served as a first course.",
+     "walkthrough": "The starters are not a first course: they are opening letters.",
+     "definitionFit": "As a verb, it is to prepare food with the dry heat of an oven."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "starters"
+    }
    }
   },
   {
@@ -400,6 +1516,30 @@
    "clue": {
     "text": "Wake a sort of beetle",
     "enumeration": "10"
+   },
+   "solution": "DEATHWATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wake",
+      "at": 0,
+      "meaning": "a noun here: a vigil kept beside a body"
+     },
+     {
+      "text": "a sort of beetle",
+      "at": 5,
+      "meaning": "a wood-boring insect whose ticking was thought to foretell a funeral"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is rousing an insect from its sleep.",
+     "walkthrough": "'Wake' looks like a verb with the beetle as its object, but it is a noun and a definition by itself.",
+     "definitionFit": "A vigil beside the dying or dead shares its name with a timber-boring insect that taps in old houses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wake"
+    }
    }
   },
   {
@@ -413,6 +1553,41 @@
    "clue": {
     "text": "Brother eats sandwiches in this place",
     "enumeration": "4"
+   },
+   "solution": "HERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in this place",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "sandwiches",
+       "at": 13,
+       "note": "a verb: to sandwich something is to hold it in the middle"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Brother eats",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sibling is having a snack at this spot.",
+     "walkthrough": "'sandwiches' looks like the food being eaten; it is a verb, and the words before it hold the filling.",
+     "definitionFit": "The adverb points to where the speaker is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sandwiches"
+    }
    }
   }
  ]
