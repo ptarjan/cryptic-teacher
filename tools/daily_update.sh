@@ -464,6 +464,12 @@ unit_solutions() {
   if printf %s "$refreshed" | grep -E "^solutions step .*: rc=$DEFERRED_RC in " >/dev/null; then
     return $DEFERRED_RC
   fi
+  # A puzzle still holding blank answers whose write-up is among the cached fifteensquared
+  # posts is filled from it (only those puzzles are opened, and no request is made); the
+  # rest wait for a cold solve. A missing media disk makes a step fail: retried next tick.
+  for blog_series in ftcryptic independent cryptic genius; do
+    solutions_step apply_blog_answers.py --series "$blog_series" --partial || true
+  done
   graded=$(printf %s "$refreshed" | grep -E "^BLIND SOLVE GRADED|^  miss ")
   # A clean sweep and a bad night are not the same message. Both are worth
   # sending — the grade is the only measurement of derived answers and it

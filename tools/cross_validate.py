@@ -504,7 +504,8 @@ class FifteenSquared(Adapter):
     crossing lights differ from ours there and agree with each other."""
     name = "fifteensquared"
     authority = BLOG
-    series = ("independent", "indysunday", "cryptic", "quiptic", "everyman", "cyclops")
+    series = ("independent", "indysunday", "cryptic", "quiptic", "everyman", "cyclops",
+              "ftcryptic")
     votes = ("ANSWER",)
 
     def ids(self):
@@ -513,15 +514,31 @@ class FifteenSquared(Adapter):
     def fetch_one(self, path):
         return False
 
+    def ft_said(self, ours):
+        """{(number, direction): answer} the cached post gives a Financial Times puzzle
+        we solved ourselves (its titles are not corroborate.BLOG_SERIES'), only when
+        apply_blog_answers.fitting_fill takes it: one reading of the post fills every
+        light to its length and every crossing, and at least half the lights are ours."""
+        if not provenance.model_answers(ours):
+            return {}
+        import apply_blog_answers
+        outcome, fill, _link = apply_blog_answers.fitting_fill(ours)
+        if outcome not in ("confirmed", "changed"):
+            return {}
+        return {(e["number"], e["direction"]): fill[groups.entry_id(e)] for e in ours["entries"]}
+
     def puzzle(self, path):
         import copy
 
         import corroborate
         ours = read_puzzle_file(path)
-        said = {}
-        for rec in corroborate.fifteensquared(ours) + corroborate.georgeho(ours):
-            for light, answer in rec.answers.items():
-                said.setdefault(light, answer)
+        if ours["id"].startswith("ftcryptic-"):
+            said = self.ft_said(ours)
+        else:
+            said = {}
+            for rec in corroborate.fifteensquared(ours) + corroborate.georgeho(ours):
+                for light, answer in rec.answers.items():
+                    said.setdefault(light, answer)
         theirs = copy.deepcopy(ours)
         fits = 0
         for e in theirs["entries"]:

@@ -163,6 +163,27 @@ def main():
         a._index.update(held)
     print("ok   apply_blog_answers reads the cached fifteensquared posts by title, number and date")
 
+    # Grading a puzzle of ours against its post: all lights fit, then confirmed / changed
+    # (half or more ours, differing answers words) / conflicting (fewer ours).
+    def post(across, down, extra=""):
+        return {"content": {"rendered": f"<p>ACROSS<br />1 Spray (3)<br />{across} &#8211; x{extra}</p>"
+                                        f"<p>DOWN<br />1 Tree (3)<br />{down} &#8211; y</p>"}}
+    mine = {**puz, "entries": [{**puz["entries"][0], "solution": "COT"}, {**puz["entries"][1], "solution": "COW"}]}
+    held = dict(a._index)
+    try:
+        a._index.clear()
+        a._index["rows"] = {("ftcryptic", 77): [{"id": 1, "date": "2020-01-12T00:00:00", "link": "https://x/1"}]}
+        for body, want in [(post("COT", "COW"), "confirmed"), (post("CAT", "COW"), "changed"),
+                           (post("CAT", "CAR"), "conflicting"), (post("COT", "COW", " Update: see comment 3"), "confirmed")]:
+            outcome, fill, _link = a.fitting_fill(mine, read=lambda post_id, body=body: body)
+            assert outcome == want, (outcome, want)
+        assert a.fitting_fill(mine, read=lambda post_id: post("CAT", "COW", " Update: see comment 3"))[0] == "confirmed"
+        assert a.fitting_fill({**mine, "number": 78}, read=lambda post_id: body)[0] == "no post"
+    finally:
+        a._index.clear()
+        a._index.update(held)
+    print("ok   apply_blog_answers grades a puzzle of ours against its cached post")
+
 
 if __name__ == "__main__":
     main()

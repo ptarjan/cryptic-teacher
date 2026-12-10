@@ -376,17 +376,11 @@ def cache_records(puzzle, read=None):
     dated within blog_prefetch's window of the puzzle's date. Of each post's
     readings the first that judge() accepts (whole, else as a partial) stands for
     it; when none does, the first reading, so the refusal says why."""
-    import blog_prefetch
-    series = puzzle["id"].rsplit("-", 1)[0]
-    when = datetime.date.fromisoformat(puzzle["date"])
     found = []
-    for row in cache_index().get((series, int(puzzle["number"])), ()):
-        if not blog_prefetch.in_window(row, when):
-            continue
-        post = read(row["id"]) if read else read_cached_post(row["id"])
+    for row, body in post_posts(puzzle, read):
         recs = [{"number": puzzle["number"], "link": row["link"], "date": row["date"][:10],
                  "rows": rows, "blog": "fifteensquared"}
-                for rows in post_rows(post["content"]["rendered"])]
+                for rows in post_rows(body)]
         for partial in (False, True):
             good = [rec for rec in recs if not judge(puzzle, rec, partial)[1]]
             if good:
@@ -395,6 +389,65 @@ def cache_records(puzzle, read=None):
         else:
             found += recs[:1]
     return found
+
+
+def post_posts(puzzle, read=None):
+    """[(row, post body)] of the cached posts that write `puzzle` up (as cache_records)."""
+    import blog_prefetch
+    series = puzzle["id"].rsplit("-", 1)[0]
+    when = datetime.date.fromisoformat(puzzle["date"])
+    return [(row, (read(row["id"]) if read else read_cached_post(row["id"]))["content"]["rendered"])
+            for row in cache_index().get((series, int(puzzle["number"])), ())
+            if blog_prefetch.in_window(row, when)]
+
+
+REVISED = re.compile(r"\b(?:update[d]?|correction|corrected|amended)\b|\bcomment\s*#?\d|see\s+\S+['’]s\s+comment", re.I)
+
+
+def fitting_fill(puzzle, read=None):
+    """(outcome, fill, link): how a puzzle's own answers stand against its cached post.
+    A post is taken only when one reading of it gives every light an answer of the right
+    length that agrees at every crossing; it then answers the puzzle when at least half
+    the lights equal ours (outcome "confirmed" when all do, else "changed", the fill
+    then holding the post's answers), and is "conflicting" when fewer do: a post for
+    another puzzle, or a misread one, whose differences are not taken. "unreadable"
+    is a post no reading of which fits; "no post" the lack of one."""
+    import apply_solution
+    posts = post_posts(puzzle, read)
+    if not posts:
+        return "no post", None, None
+    size = len(puzzle["entries"])
+    seen = None
+    for row, body in posts:
+        for rows in post_rows(body):
+            fill, problems = blog_fill(puzzle, {"rows": rows, "blog": "fifteensquared"}, True)
+            if problems or len(fill) < size:
+                continue
+            # A line that also prints our answer as a word of its own ("CLOUD CROWD Not sure
+            # about this"), or that says its answer was revised in the comments ("Update: See
+            # Gaufrid's comment#3"), is a post unsure of its answer, not one that dissents.
+            text = {}
+            for direction, number, line, *_ in rows:
+                text.setdefault(entry_key(number, direction), []).append(line)
+            for e in puzzle["entries"]:
+                mine = (e.get("solution") or "").strip()
+                lines = text.get(entry_key(e["number"], e["direction"]), ())
+                if mine and (any(re.search(rf"\b{mine}\b", t) for t in lines)
+                             or any(REVISED.search(t) for t in lines)):
+                    fill[entry_id(e)] = mine
+            if apply_solution.check_fill(puzzle, fill)[2] or apply_solution.check_off_grid(puzzle, fill):
+                continue
+            same = sum(fill[entry_id(e)] == (e.get("solution") or "").strip() for e in puzzle["entries"])
+            # A blogger's typo in a cell no other light crosses cannot show at a crossing: a
+            # differing answer must also be a word (or the whole post is not taken).
+            typo = [entry_id(e) for e in puzzle["entries"]
+                    if (e.get("solution") or "").strip() != fill[entry_id(e)]
+                    and fill[entry_id(e)] not in lexicon()]
+            if same * 2 < size or typo:
+                seen = seen or ("conflicting", None, row["link"])
+                continue
+            return ("confirmed" if same == size else "changed"), fill, row["link"]
+    return seen or ("unreadable", None, posts[0][0]["link"])
 
 
 def read_cached_post(post_id):
@@ -699,8 +752,10 @@ def repair_fill(puzzle, fill, typed):
             return
 
 
-def blog_fill(puzzle, rec):
-    """(fill by entry id, reasons it cannot be) from one parsed post."""
+def blog_fill(puzzle, rec, prefer_held=False):
+    """(fill by entry id, reasons it cannot be) from one parsed post. A line that can
+    be read as several answers takes the file's own when `prefer_held` and the line
+    can be read as it (a post unsure between two answers does not dissent)."""
     by_key, prose = {}, {}
     length = {(e["number"], e["direction"]): e["length"] for e in puzzle["entries"]}
     for direction, number, text, *line in rec.get("rows", []):
@@ -729,7 +784,8 @@ def blog_fill(puzzle, rec):
         texts = by_key.get((entry["number"], entry["direction"]), [])
         options = list(dict.fromkeys(c for t in texts for c in candidates(t, entry["length"])))
         if options:
-            fill[entry_id(entry)] = options[0]
+            held = (entry.get("solution") or "").strip()
+            fill[entry_id(entry)] = held if prefer_held and held in options else options[0]
             alts[entry_id(entry)] = options
         elif texts:
             if rec.get("blog") in ("bigdave44", "fifteensquared"):    # the text is the printed answer
