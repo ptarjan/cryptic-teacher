@@ -15,8 +15,46 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "28 entries, 52 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "BLOOMERS",
+    "sure": 88,
+    "flag": false
+   },
+   "1-down": {
+    "answer": "BOWERY",
+    "sure": 97,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "MINISTRY",
+    "sure": 96,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "YOURHONOUR",
+    "sure": 97,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "TRAINS",
+    "sure": 97,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "SKINNERS",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +67,30 @@
    "clue": {
     "text": "Flora's old-fashioned garb",
     "enumeration": "8"
+   },
+   "solution": "BLOOMERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flora",
+      "at": 0,
+      "meaning": "plants seen as things that flower"
+     },
+     {
+      "text": "old-fashioned garb",
+      "at": 8,
+      "meaning": "baggy knee-length underwear or trousers women once wore"
+     }
+    ],
+    "explanation": {
+     "surface": "A woman called Flora is dressed in clothes long out of style.",
+     "walkthrough": "'Flora' looks like a woman's name, but it means plants; the 's is 'is', joining the two meanings.",
+     "definitionFit": "Flowering plants bloom, and the same word names the baggy drawers Victorian women wore."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Flora"
+    }
    }
   },
   {
@@ -42,6 +104,30 @@
    "clue": {
     "text": "Shady. part of New York",
     "enumeration": "6"
+   },
+   "solution": "BOWERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shady",
+      "at": 0,
+      "meaning": "sheltered by leaves, like an arbour"
+     },
+     {
+      "text": "part of New York",
+      "at": 7,
+      "meaning": "a street and district in Lower Manhattan"
+     }
+    ],
+    "explanation": {
+     "surface": "A disreputable district of New York City.",
+     "walkthrough": "'Shady' suggests crime, but here it is the shade of trees.",
+     "definitionFit": "A leafy arbour gives shelter from the sun, and the same spelling is a Manhattan district."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shady"
+    }
    }
   },
   {
@@ -55,6 +141,51 @@
    "clue": {
     "text": "Charge upset no career",
     "enumeration": "6"
+   },
+   "solution": "ONRUSH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Charge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 7,
+         "note": "in a down clue, set upwards: the letters climb the column"
+        }
+       ],
+       "parts": [
+        {
+         "words": "no",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "words": "career",
+       "at": 16,
+       "gives": "RUSH",
+       "note": "to career is to rush along wildly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A criminal charge did not damage anyone's working life.",
+     "walkthrough": "'career' looks like a working life, but is the verb. 'upset' turns NO into ON.",
+     "definitionFit": "Both words describe a surge forward, as of attacking troops."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "career"
+    }
    }
   },
   {
@@ -68,6 +199,46 @@
    "clue": {
     "text": "Maid is following wife",
     "enumeration": "6"
+   },
+   "solution": "MISSIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wife",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 8,
+       "note": "coming after, so this sets the order of the parts"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Maid",
+       "at": 0,
+       "gives": "MISS",
+       "note": "a maid is a young unmarried woman, a miss"
+      },
+      {
+       "words": "is",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A servant walks behind the lady of the house.",
+     "walkthrough": "It is natural to put W for 'wife' first, but 'wife' is the definition, and 'is' comes after the maid.",
+     "definitionFit": "It is a colloquial name for a married man's spouse, as in 'the missus'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Maid"
+    }
    }
   },
   {
@@ -87,6 +258,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ROUNDROBIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Petition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 9,
+       "gives": "ROUND",
+       "note": "about can mean round, as in walking about the garden"
+      },
+      {
+       "words": "bird",
+       "at": 15,
+       "gives": "ROBIN",
+       "note": "a robin is a small red-breasted bird"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People sign a protest concerning a bird.",
+     "definitionFit": "It was a protest letter signed in a circle so no one could tell who signed first."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -100,6 +305,41 @@
    "clue": {
     "text": "Boy twice given drum",
     "enumeration": "6"
+   },
+   "solution": "TOMTOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drum",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "repeat",
+     "indicators": [
+      {
+       "text": "twice",
+       "at": 4,
+       "note": "two times over, so what it points at is written out a second time"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Boy",
+       "at": 0,
+       "gives": "TOM",
+       "note": "Tom is a boy's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lad is presented with a percussion instrument on two occasions.",
+     "definitionFit": "It is a hand-beaten percussion instrument with a long narrow body."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "twice"
+    }
    }
   },
   {
@@ -113,6 +353,41 @@
    "clue": {
     "text": "Ought delegation to be a failure",
     "enumeration": "8"
+   },
+   "solution": "OMISSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a failure",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ought",
+       "at": 0,
+       "gives": "O",
+       "note": "ought is an old word for nought, written 0"
+      },
+      {
+       "words": "delegation",
+       "at": 6,
+       "gives": "MISSION",
+       "note": "a mission is a group sent to represent others"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody asks whether a group of envoys should come to nothing.",
+     "walkthrough": "'Ought' looks like 'should', but here it is a variant of 'nought'.",
+     "definitionFit": "Neglecting to do something you should have done counts as a lapse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ought"
+    }
    }
   },
   {
@@ -126,6 +401,54 @@
    "clue": {
     "text": "Herb joins sailor with scrap proceeding",
     "enumeration": "8"
+   },
+   "solution": "TARRAGON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Herb",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "joins",
+       "at": 5,
+       "note": "joining connects things, so the parts are set end to end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sailor",
+       "at": 11,
+       "gives": "TAR",
+       "note": "tar is an old word for a sailor"
+      },
+      {
+       "words": "scrap",
+       "at": 23,
+       "gives": "RAG",
+       "note": "a rag is a scrap of cloth"
+      },
+      {
+       "words": "proceeding",
+       "at": 29,
+       "gives": "ON",
+       "note": "on means proceeding, as in 'the show is on'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man named Herb steps in alongside a sailor while a fight is under way.",
+     "walkthrough": "'Herb' looks like a man's name, short for Herbert, but is simply a plant.",
+     "definitionFit": "It is an aromatic plant whose leaves flavour chicken and béarnaise sauce."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Herb"
+    }
    }
   },
   {
@@ -139,6 +462,29 @@
    "clue": {
     "text": "State department for service",
     "enumeration": "8"
+   },
+   "solution": "MINISTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "State department",
+      "at": 0,
+      "meaning": "a branch of government, such as the one for defence"
+     },
+     {
+      "text": "service",
+      "at": 21,
+      "meaning": "the work of a member of the clergy"
+     }
+    ],
+    "explanation": {
+     "surface": "A government body serves the public.",
+     "definitionFit": "A government office such as Defence, or a priest's work of serving a church."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "service"
+    }
    }
   },
   {
@@ -158,6 +504,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WORKSOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "produces satisfactory result",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Factory",
+       "at": 0,
+       "gives": "WORKS",
+       "note": "a works is a factory, as in a steelworks"
+      },
+      {
+       "words": "abroad",
+       "at": 9,
+       "gives": "OUT",
+       "note": "abroad can mean out, away from home"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An overseas plant is turning out good things.",
+     "definitionFit": "When a plan ends well, it turns out fine and everyone is happy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "abroad"
+    }
    }
   },
   {
@@ -171,6 +551,52 @@
    "clue": {
     "text": "Fruit caught it before small boy",
     "enumeration": "6"
+   },
+   "solution": "CITRON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 16,
+       "note": "what is ahead of this word stands in front of what comes after"
+      }
+     ],
+     "parts": [
+      {
+       "words": "caught",
+       "at": 6,
+       "gives": "C",
+       "note": "C is the cricket scorebook abbreviation for caught"
+      },
+      {
+       "words": "it",
+       "at": 13
+      },
+      {
+       "words": "small boy",
+       "at": 23,
+       "gives": "RON",
+       "note": "Ron is a short form of the boy's name Ronald"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of fruit is in the air and someone beats a little lad to the catch.",
+     "walkthrough": "'small' does not mean young here: it signals a shortened name.",
+     "definitionFit": "It is a large, thick-skinned relative of the lemon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "small"
+    }
    }
   },
   {
@@ -184,6 +610,42 @@
    "clue": {
     "text": "Cancels dice SRN's shaking",
     "enumeration": "8"
+   },
+   "solution": "RESCINDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cancels",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "shaking",
+       "at": 19,
+       "note": "things being shaken are jumbled about, so letters fall into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dice SRN's",
+       "at": 8,
+       "gives": "DICESRNS",
+       "note": "all eight letters are used, the S after the apostrophe included"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone calls off the game while a nurse is rattling the dice.",
+     "walkthrough": "SRN is State Registered Nurse, an old British nursing qualification; all of DICE SRNS is shaken up.",
+     "definitionFit": "To revoke a law or an offer is to call it off formally."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shaking"
+    }
    }
   },
   {
@@ -197,6 +659,48 @@
    "clue": {
     "text": "Like states to hold tests",
     "enumeration": "6"
+   },
+   "solution": "ASSAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tests",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to hold",
+       "at": 12,
+       "note": "one part holds on to the next, so they are joined together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Like",
+       "at": 0,
+       "gives": "AS",
+       "note": "as means like in a comparison"
+      },
+      {
+       "words": "states",
+       "at": 5,
+       "gives": "SAYS",
+       "note": "to state something is to say it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is keen on countries or governments holding examinations.",
+     "walkthrough": "'states' looks like countries but is a verb, and 'to hold' just keeps the two parts together.",
+     "definitionFit": "They are trials of a metal or ore to find its purity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "states"
+    }
    }
   },
   {
@@ -210,6 +714,42 @@
    "clue": {
     "text": "Place for putting staff during break",
     "enumeration": "10"
+   },
+   "solution": "GREENSTICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "break",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Place for putting",
+       "at": 0,
+       "gives": "GREEN",
+       "note": "in golf, the green is where players putt"
+      },
+      {
+       "words": "staff",
+       "at": 18,
+       "gives": "STICK",
+       "note": "a staff is a stick carried in the hand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somewhere to send the workers while they are having their tea.",
+     "walkthrough": "'putting' is the golf stroke, not placing, and 'staff' is a rod rather than workers.",
+     "definitionFit": "It is a type of fracture, mostly in children, where the bone bends and only partly snaps."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "putting"
+    }
    }
   },
   {
@@ -229,6 +769,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "YOURHONOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Invite opponent to drive first",
+      "at": 0,
+      "meaning": "in golf, the right to tee off first is called the honour, so these words give it to the other player"
+     },
+     {
+      "text": "judge's address",
+      "at": 34,
+      "meaning": "the polite title used when speaking to a judge in court"
+     }
+    ],
+    "explanation": {
+     "surface": "A driver lets a rival lead the way to where a judge lives.",
+     "walkthrough": "The driving is from a golf tee, and the 'address' is how you speak to a judge, not where the judge lives.",
+     "definitionFit": "A golfer says this to let the other tee off; a barrister says it to the bench."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "address"
+    }
    }
   },
   {
@@ -242,6 +807,53 @@
    "clue": {
     "text": "Take out sailor on Southern Region",
     "enumeration": "8"
+   },
+   "solution": "ABSTRACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 16,
+       "note": "in a down clue, one part sits on top of the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sailor",
+       "at": 9,
+       "gives": "AB",
+       "note": "AB is able-bodied, the rank of a trained seaman"
+      },
+      {
+       "words": "Southern",
+       "at": 19,
+       "gives": "S"
+      },
+      {
+       "words": "Region",
+       "at": 28,
+       "gives": "TRACT",
+       "note": "a tract is a stretch of land"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes a sailor on a date by train in the south of England.",
+     "walkthrough": "Southern Region was part of British Rail, so SR is tempting; here the two words are used separately.",
+     "definitionFit": "As a verb it means to remove or extract something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Region"
+    }
    }
   },
   {
@@ -255,6 +867,48 @@
    "clue": {
     "text": "Way part of London goes in for theft",
     "enumeration": "8"
+   },
+   "solution": "STEALING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "theft",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "goes in",
+       "at": 19,
+       "note": "this part goes into the grid next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Way",
+       "at": 0,
+       "gives": "ST",
+       "note": "ST is the abbreviation for street"
+      },
+      {
+       "words": "part of London",
+       "at": 4,
+       "gives": "EALING",
+       "note": "Ealing is a district of west London"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This is how a London district takes up larceny.",
+     "walkthrough": "'goes in' does not mean one part sits inside the other: they stand side by side.",
+     "definitionFit": "Both words mean taking property that belongs to someone else."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Way"
+    }
    }
   },
   {
@@ -268,6 +922,47 @@
    "clue": {
     "text": "Ruin Irish county by autumn",
     "enumeration": "8"
+   },
+   "solution": "DOWNFALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ruin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 18,
+       "note": "by means next to, so the parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Irish county",
+       "at": 5,
+       "gives": "DOWN",
+       "note": "Down is a county in Northern Ireland"
+      },
+      {
+       "words": "autumn",
+       "at": 21,
+       "gives": "FALL",
+       "note": "fall is the American word for autumn"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Part of Ireland is to be wrecked before winter.",
+     "definitionFit": "It is the collapse of a person's power or fortune."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "by"
+    }
    }
   },
   {
@@ -287,6 +982,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BATHOLIVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "biscuit",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Shower",
+       "at": 0,
+       "gives": "BATH",
+       "note": "a shower is a kind of bath, as in shower-bath"
+      },
+      {
+       "words": "the dickens of a hero",
+       "at": 7,
+       "gives": "OLIVER",
+       "note": "Oliver Twist is the hero of a novel by Charles Dickens"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is about to pelt a remarkable hero with a biscuit.",
+     "walkthrough": "'the dickens of a' sounds like a mild oath, but it points to the novelist Charles Dickens.",
+     "definitionFit": "It is a dry English cracker, usually eaten with cheese, named after a doctor and his city."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dickens"
+    }
    }
   },
   {
@@ -306,6 +1037,64 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FILLIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Complete",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 21,
+       "note": "by means next to, so the parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start",
+         "at": 15,
+         "note": "the start of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "false",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "invalid",
+       "at": 24,
+       "gives": "ILL",
+       "note": "an invalid person is ill"
+      },
+      {
+       "words": "at home",
+       "at": 32,
+       "gives": "IN",
+       "note": "in means at home"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sick person makes an utterly premature beginning in the house.",
+     "walkthrough": "'false start' suggests a race; the two words must be split.",
+     "definitionFit": "You do this to a form when you write all the details asked for."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "start"
+    }
    }
   },
   {
@@ -319,6 +1108,51 @@
    "clue": {
     "text": "Mix up West-end fish",
     "enumeration": "6"
+   },
+   "solution": "TANGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mix up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end",
+         "at": 12,
+         "note": "the end of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "West",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "words": "fish",
+       "at": 16,
+       "gives": "ANGLE",
+       "note": "to angle is to fish with a rod and line"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone muddles the fish served in London's theatre district.",
+     "walkthrough": "The West End is London's theatre district, but the phrase must be split: 'end' picks a letter from 'West'.",
+     "definitionFit": "As a verb it means to twist things together into a muddle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "end"
+    }
    }
   },
   {
@@ -332,6 +1166,54 @@
    "clue": {
     "text": "Presentable girl upset knight with litter",
     "enumeration": "6"
+   },
+   "solution": "DEBRIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "litter",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Presentable girl",
+       "at": 0,
+       "gives": "DEB",
+       "note": "a deb, or debutante, was a girl formally presented at the royal court"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 17,
+         "note": "in a down clue, set upwards: the letters climb the column"
+        }
+       ],
+       "parts": [
+        {
+         "words": "knight",
+         "at": 23,
+         "gives": "SIR",
+         "note": "a knight has the title Sir"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A respectable young woman annoyed a knight by dropping rubbish.",
+     "walkthrough": "'Presentable' is meant literally: a debutante was presented to the British monarch. 'upset' turns SIR into RIS.",
+     "definitionFit": "Both words mean scattered rubbish left lying around."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Presentable"
+    }
    }
   },
   {
@@ -345,6 +1227,30 @@
    "clue": {
     "text": "Coaches or some other form of transport",
     "enumeration": "6"
+   },
+   "solution": "TRAINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coaches",
+      "at": 0,
+      "meaning": "a verb: teaches or prepares, as with an athlete"
+     },
+     {
+      "text": "some other form of transport",
+      "at": 11,
+      "meaning": "vehicles that run on rails"
+     }
+    ],
+    "explanation": {
+     "surface": "Travellers may go by coach or find another way to get there.",
+     "walkthrough": "'Coaches' looks like buses, since 'some other form of transport' follows, but it is a verb.",
+     "definitionFit": "Someone who coaches a team prepares it; the other sense is railway vehicles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Coaches"
+    }
    }
   },
   {
@@ -358,6 +1264,40 @@
    "clue": {
     "text": "Breathing sound making snake cross",
     "enumeration": "8"
+   },
+   "solution": "ASPIRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Breathing sound",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "snake",
+       "at": 23,
+       "gives": "ASP",
+       "note": "an asp is a venomous snake"
+      },
+      {
+       "words": "cross",
+       "at": 29,
+       "gives": "IRATE",
+       "note": "cross here means angry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's noisy breath annoys a snake.",
+     "definitionFit": "In phonetics it is the puff of breath heard in the letter H."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cross"
+    }
    }
   },
   {
@@ -371,6 +1311,41 @@
    "clue": {
     "text": "Brute returning thin plate",
     "enumeration": "6"
+   },
+   "solution": "ANIMAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brute",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returning",
+       "at": 6,
+       "note": "coming back the other way, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "thin plate",
+       "at": 16,
+       "gives": "LAMINA",
+       "note": "a lamina is a thin plate or layer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lout brings back a piece of slender crockery.",
+     "definitionFit": "Both words name a beast, or a person who behaves like one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plate"
+    }
    }
   },
   {
@@ -384,6 +1359,59 @@
    "clue": {
     "text": "Robber of parking sign one will reach on time right?",
     "enumeration": "8"
+   },
+   "solution": "PILLAGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Robber",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "reach on",
+       "at": 32,
+       "note": "stretching on to something, so the next part is added to the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "parking sign",
+       "at": 10,
+       "gives": "P",
+       "note": "P is the letter on road signs for parking"
+      },
+      {
+       "words": "one will",
+       "at": 23,
+       "gives": "ILL",
+       "note": "one will is I'll, with I for one"
+      },
+      {
+       "words": "time",
+       "at": 41,
+       "gives": "AGE",
+       "note": "an age is a long period of time"
+      },
+      {
+       "words": "right",
+       "at": 46,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thief who steals parking signs is sure to get there punctually.",
+     "walkthrough": "'one will' is I'LL, taking the Roman numeral I as the pronoun.",
+     "definitionFit": "A plunderer takes goods by force, especially in war."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reach"
+    }
    }
   },
   {
@@ -395,8 +1423,42 @@
    },
    "length": 6,
    "clue": {
-    "text": "Got leg broken by rope fastening ing",
+    "text": "Got leg broken by rope fastening",
     "enumeration": "6"
+   },
+   "solution": "TOGGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rope fastening",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "broken",
+       "at": 8,
+       "note": "something broken is in pieces, so letters can be put together differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Got leg",
+       "at": 0,
+       "note": "the six letters used"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's limb was fractured by the tie on a rope.",
+     "definitionFit": "It is a short peg passed through a loop of cord to hold it, as on a duffel coat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "broken"
+    }
    }
   },
   {
@@ -410,6 +1472,30 @@
    "clue": {
     "text": "Hide dealers in city company",
     "enumeration": "8"
+   },
+   "solution": "SKINNERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hide dealers",
+      "at": 0,
+      "meaning": "people who prepare or sell animal pelts"
+     },
+     {
+      "text": "city company",
+      "at": 16,
+      "meaning": "one of the old trade guilds, or livery companies, of the City of London"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is told to conceal traders in an urban firm.",
+     "walkthrough": "'Hide' looks like a verb meaning conceal, but it is animal hide. 'city' is the City of London, home of the livery companies, its old trade guilds.",
+     "definitionFit": "Those who trade in animal pelts gave their name to a London livery company."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hide"
+    }
    }
   }
  ]
