@@ -47,6 +47,20 @@ def print_only(reading):
     return out
 
 
+def drop_second_looks(old, taken):
+    """Take the lights `taken` (now the print's) out of solutions.looked and solutions.reopened, as tools/nation_key.py
+    does for the lights a printed key answers: provenance.check refuses a second-solve (or a re-solve ticket) on a
+    light whose answer the paper printed, and the print settles what that record doubted."""
+    sol = old.get("solutions") or {}
+    for field in ("looked", "reopened"):
+        held = sol.get(field)
+        if isinstance(held, dict):
+            for lid in taken:
+                held.pop(lid, None)
+            if not held:
+                del sol[field]
+
+
 def mark(old, reading):
     """(agreed {light: answer}, why skipped or None), marking held file `old` in place from `reading`."""
     import file_archive_org_puzzles as fa
@@ -61,6 +75,7 @@ def mark(old, reading):
     agreed = fa.agreed_printed(old, only)
     if agreed:
         fa.sync_printed(old, agreed)
+        drop_second_looks(old, agreed)
     return agreed, None
 
 
@@ -111,6 +126,9 @@ def main(argv=None):
     ids = [i for a in args.ids for i in (sys.stdin.read().split() if a == "-" else [a])]
     for s in args.series:
         ids += ids_of(s)
+    if not Path(args.source).is_dir():
+        sys.exit(f"mark_printed_from_readings: the stored readings' folder {args.source} does not exist here "
+                 "(downloads.ROOT follows CT_DOWNLOADS or local.json's media_root); pass --source or set CT_DOWNLOADS")
     got = run(ids, args.source, write=args.apply)
     verb = "marked" if args.apply else "would mark"
     for pid, lights in got["marked"].items():
