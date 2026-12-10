@@ -90,8 +90,8 @@ import http_fetch
 #: The tools modules a queue unit's fetch_unit may load, loaded as the unit
 #: starts (under the queue's code lock, edition_queue.snapshot).
 #: test_edition_queue.py checks this is what code_reach finds it reaching.
-MODULES = ("downloads", "http_fetch", "local_config", "media_manifest", "scan_queue", "grid_ocr_cache",
-           "puzzle_paths", "trove_grid", "trove_solution_ocr")
+MODULES = ("downloads", "grid_ocr_cache", "http_fetch", "local_config", "media_manifest", "puzzle_paths", "scan_queue",
+           "trove_grid", "trove_pairs", "trove_solution_ocr")
 
 
 @contextlib.contextmanager
@@ -313,11 +313,19 @@ class Trove:
         media_manifest.record(media_manifest.TROVE_TITLES, d, article=str(aid), title=meta["title"])
         return meta
 
-    def crop(self, page_id, box, pad=10, min_width=None):
+    def crop(self, page_id, box, pad=10, min_width=None, margin=None):
         from PIL import Image
         min_width = self.min_width if min_width is None else min_width
         _, body = self.get(f"/newspaper/image/info/{page_id}")
-        levels = ET.fromstring(body).find("levels")
+        info = ET.fromstring(body)
+        levels = info.find("levels")
+        if margin is not None:
+            # a margin of `margin` of the zone's longer side on every side, clamped to the page
+            pad = round(margin * max(box["w"], box["h"]))
+            box = {"x": max(0, box["x"] - pad), "y": max(0, box["y"] - pad)} | {
+                "w": min(int(info.findtext("width")), box["x"] + box["w"] + pad) - max(0, box["x"] - pad),
+                "h": min(int(info.findtext("height")), box["y"] + box["h"] + pad) - max(0, box["y"] - pad)}
+            pad = 0
         # The smallest level that still renders the box at least min_width px
         # wide; tiles are most of the requests, so this sets the pace.
         levels = sorted(levels, key=lambda e: float(e.findtext("scale")))
@@ -387,8 +395,12 @@ YESTERDAY_RE = re.compile(
 FULL_WIDTH = 10 ** 9
 #: Written beside the zones when an article has no solution zone to fetch, so a rerun skips it.
 NO_SOLUTION = "solution_grid.none"
-#: Written beside the zones when one is cached: {"images": [names], "levels", "sizes"}.
+#: Written beside the zones when one is cached: {"version", "fetched" (UTC), "images": [names], "sizes", "level",
+#: "margin"}. A json of an older SOLUTION_VERSION is not trusted: the grid is fetched again (v1 crops cut the
+#: grid's frame off; v2 keeps SOLUTION_MARGIN of the zone's longer side on every side, clamped to the page).
 SOLUTION_JSON = "solution_full.json"
+SOLUTION_VERSION = 2
+SOLUTION_MARGIN = 0.05
 
 
 def solution_zones(meta, ocr):
@@ -455,7 +467,8 @@ def solution_images(zones, aid):
     in solution_full.json, so a rejected crop left on the disk does not count)."""
     try:
         with open(os.path.join(zones, str(aid), SOLUTION_JSON)) as f:
-            return [os.path.join(zones, str(aid), n) for n in json.load(f)["images"]]
+            j = json.load(f)
+        return [os.path.join(zones, str(aid), n) for n in j["images"]] if j.get("version") == SOLUTION_VERSION else []
     except (OSError, ValueError, KeyError):
         return []
 
@@ -482,7 +495,8 @@ def fetch_solution(tv, out, zones, aid):
             f.write(f"{NONE_VERSION}: no solution grid, {tried} zone(s) tried\n")
         return f"{aid}: no solution zone ({tried} tried)"
     with atomic(os.path.join(d, SOLUTION_JSON)) as f:
-        json.dump({"images": [got[0]], "sizes": [got[1]], "level": got[2]}, f)
+        json.dump({"version": SOLUTION_VERSION, "fetched": datetime.datetime.now(datetime.timezone.utc).isoformat(
+            timespec="seconds"), "images": [got[0]], "sizes": [got[1]], "level": got[2], "margin": SOLUTION_MARGIN}, f)
     return f"{aid}: {got[0]} {got[1][0]}x{got[1][1]} (level {got[2]})"
 
 
@@ -509,7 +523,7 @@ def grid_from(tv, out, zones, aid):
         ocr = f.read()
     tried = 0
     for i, z in solution_zones(meta, ocr):
-        img, level = tv.crop(z["page"], z, pad=6, min_width=FULL_WIDTH)
+        img, level = tv.crop(z["page"], z, min_width=FULL_WIDTH, margin=SOLUTION_MARGIN)
         tried += 1
         if looks_like_grid(img):
             name = f"zone{i}_full.png"
@@ -578,60 +592,22 @@ def rejudge(solutions):
     return bad
 
 
-def series_key(title):
-    """Which of the paper's crosswords a title is: "quick", "english cryptic", "australian cryptic",
-    "cryptic", "solution" (a solution-only article) or "crossword". From 1982 the paper prints an English
-    and an Australian cryptic a day (and a Quick one); each prints its own "Yesterday's solution", so a
-    cryptic's solution is in the next article of ITS series, not the next crossword article."""
-    t = (title or "").lower()
-    if "quick" in t:
-        return "quick"
-    for k in ("english", "australian"):
-        if k in t and "cryptic" in t:
-            return f"{k} cryptic"
-    if "cryptic" in t:
-        return "cryptic"
-    return "solution" if "solution" in t else "crossword"
-
-
-def same_series(own, other):
-    """Whether an article of series `other` may hold the solution of a puzzle of series `own` (None: unknown)."""
-    if other == "solution":
-        return own != "quick"
-    if own in (None, "crossword"):
-        return other != "quick"
-    if own == "cryptic":
-        return other in ("cryptic", "crossword")
-    return other == own
-
-
-def own_series(out, pid, day):
-    """series_key of puzzle `pid`'s own article (its source url's article, titled in the index), None when unknown."""
+def pair_candidates(out, pid, day):
+    """The article ids that may print puzzle `pid`'s solution, best first (trove_pairs.candidates: the next
+    day's articles of the puzzle's own series)."""
     import puzzle_paths
+    import trove_pairs
+    titles = {a: t for a, t, _ in index_by_date(out, day.year).get(day, ())}
     try:
         path = puzzle_paths.find(pid)
-        with open(path) as f:
-            m = re.search(r"/article/(\d+)", json.load(f)["source"]["url"])
-    except (OSError, TypeError, KeyError, ValueError, SystemExit):
-        return None
-    for a, t, _ in index_by_date(out, day.year).get(day, ()):
-        if m and a == m.group(1):
-            return series_key(t)
-    return None
+    except SystemExit:
+        path = None
+    own = trove_pairs.own_series(path, titles.get)
 
-
-def pair_candidates(out, pid, day):
-    """The article ids that may print puzzle `pid`'s solution, best first: of the next day ("Yesterday's
-    solution"; no other lag is measured), those of the puzzle's own series, then solution-only articles."""
-    own = own_series(out, pid, day)
-    cands = []
-    for k in (1,):
-        d = day + datetime.timedelta(days=k)
-        hits = [(a, series_key(t)) for a, t, _ in index_by_date(out, d.year).get(d, ())
+    def hits_of(d):
+        return [(a, t) for a, t, _ in index_by_date(out, d.year).get(d, ())
                 if CROSSWORDISH.search(t) and not re.search(r"quiz", t, re.IGNORECASE)]
-        hits = [(a, k2) for a, k2 in hits if same_series(own, k2)]
-        cands += [a for a, k2 in hits if k2 != "solution"] + [a for a, k2 in hits if k2 == "solution"]
-    return list(dict.fromkeys(cands))
+    return list(dict.fromkeys(a for a, _, _ in trove_pairs.candidates(hits_of, own, day)))
 
 
 def wanted_puzzles(want, year=None):
@@ -656,7 +632,8 @@ def paired(solutions):
     by the paper's own series and lag (the desktop reader pairs by block agreement and may refuse it)."""
     try:
         with open(os.path.join(solutions, PAIRS), encoding="utf-8") as f:
-            return dict(line.rstrip("\n").split("\t")[:2] for line in f if "\t" in line)
+            pairs = dict(line.rstrip("\n").split("\t")[:2] for line in f if "\t" in line)
+        return {pid: aid for pid, aid in pairs.items() if solution_images(solutions, aid)}
     except OSError:
         return {}
 

@@ -174,10 +174,19 @@ def classify(row, fx, trove=None):
         out.update(status="n", how=why_none)
     elif ser == "canberra" and day:
         sols, done = trove
-        found = [(d, a, t) for k in (1, 2) for d in [day + datetime.timedelta(days=k)] for a, t in sols.get(d, ())]
+        import puzzle_paths
+        import trove_pairs
+        try:
+            path = puzzle_paths.find(pid)
+        except SystemExit:
+            path = None
+        # The next day's article of the puzzle's own series (English / Australian / Quick differ) prints it.
+        own = trove_pairs.own_series(path, lambda a: next((t for x, t in sols.get(day, ()) if x == a), None))
+        found = [(d, a, t) for a, d, t in trove_pairs.candidates(lambda d: sols.get(d, ()), own, day)]
         if not found:
             out.update(status="a", edition=f"trove/{(day + datetime.timedelta(days=1)).isoformat()}",
-                       how="Canberra prints 'Yesterday's solution' on the next crossword page; Trove's index holds no crossword article for the next 2 days")
+                       how="Canberra prints 'Yesterday's solution' on the next day's page of the puzzle's own series; "
+                           "Trove's index holds no such article for the next day")
         else:
             # Any of the next days' pages read counts; else one cached and not read.
             d, a, t = next(((d, a, t) for d, a, t in found if a in done), found[0])

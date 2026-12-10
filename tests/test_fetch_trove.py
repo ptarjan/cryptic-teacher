@@ -126,6 +126,17 @@ for a in ("8", "9"):
     (tout / a).mkdir(); (tout / a / "meta.json").write_text("{}")
 rc, log = trove("fetch")
 check("fetch: nothing new costs no request", rc == 0 and "0 article(s) to fetch" in log and "0 requests" in log)
+# A cryptic's solution is in the next day's article of its own series, never the Quick's or the other cryptic's.
+import datetime, trove_pairs as tp
+day1 = {"1": "English cryptic 747C By CUSTOS ACROSS", "2": "Australian cryptic 33 ACROSS", "3": "QUICK CROSSWORD",
+        "4": "Crossword solution"}
+hits = lambda d: sorted(day1.items()) if d == datetime.date(1989, 2, 1) else []
+got = lambda own: [a for a, _, _ in tp.candidates(hits, own, datetime.date(1989, 1, 31))]
+check("pairing: each series takes its own next-day article",
+      got(tp.series_key("English cryptic 746C By HENDRA")) == ["1", "4"]
+      and got(tp.series_key("Australian cryptic 32")) == ["2", "4"] and got("quick") == ["3"]
+      and got(tp.series_key("CRYPTIC CROSSWORD ACROSS")) == ["4"] and got(None) == ["1", "2", "4"]
+      and tp.candidates(hits, "english cryptic", datetime.date(1989, 2, 5)) == [])
 if fails:
     sys.exit(1)
 
