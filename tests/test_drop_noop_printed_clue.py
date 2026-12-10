@@ -37,4 +37,26 @@ with tempfile.TemporaryDirectory() as d:
     check("its other keys stay", left[id0] == {"def": "d"})
     check("a real correction stays", "printedClue" in left[id1])
     check("a second pass changes nothing", AC.drop_noop_printed_clue(path, f, d) == [])
+
+    # The file already holds corrected words HEAD does not and no row is filed (the row was
+    # lost): the same printedClue is NOT a no-op, it is measured against HEAD's clue, so the
+    # check files the row the validator asks for (times-24375 10-across, 12-10).
+    import copy
+    old = copy.deepcopy(e0)
+    old["clue"]["text"] = "Old misread " + shown
+    committed = {id0: old, id1: copy.deepcopy(e1)}
+    check("no row, file same as HEAD: shown is the file's",
+          AC.clue_as_shown(None, e0, {id0: copy.deepcopy(e0)}) == shown)
+    check("no row, file differs from HEAD: shown is HEAD's",
+          AC.clue_as_shown(None, e0, committed) == old["clue"]["text"])
+    check("a filed row's served text wins", AC.clue_as_shown(["served", "p", "w"], e0, committed) == "served")
+    check("uncommitted puzzle: the file's", AC.clue_as_shown(None, e0, None) == shown)
+    f.write_text(json.dumps({id0: {"printedClue": [shown, "evidence that is long enough to be argued here"]}}))
+    was = AC.validate_annotations.committed_entries
+    AC.validate_annotations.committed_entries = lambda p: committed
+    try:
+        check("a printedClue the file shows but HEAD lacks is kept to be filed",
+              AC.drop_noop_printed_clue(path, f, d) == [] and "printedClue" in json.loads(f.read_text())[id0])
+    finally:
+        AC.validate_annotations.committed_entries = was
 raise SystemExit(1 if fails else 0)

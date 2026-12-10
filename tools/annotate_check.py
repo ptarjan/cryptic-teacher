@@ -748,6 +748,27 @@ FILED = {
 }
 
 
+def clue_as_shown(held, entry, committed):
+    """The clue a `printedClue` corrects, as file_rows and drop_noop_printed_clue measure it: the
+    filed row's served text when the key is filed, else the puzzle file's clue text. A file whose
+    clue already differs from HEAD's with no row filed for it (the row lost, e.g. a tree sync
+    over tools/data, while apply had written the corrected text: times-24375, 20993, 22276,
+    23246, 12-10) is measured against HEAD's clue, the source's reading, so the same
+    `printedClue` files the row the validator wants ("clue changed ... under an annotation")
+    instead of being dropped as correcting nothing. `committed` is validate_annotations.
+    committed_entries(path)."""
+    text = entry["clue"].get("text") or ""
+    if held:
+        return held[0]
+    was = (committed or {}).get(entry_id(entry))
+    if was is not None:
+        import enumeration
+        if (validate_annotations.clue_words(enumeration.printed(was["clue"]))
+                != validate_annotations.clue_words(enumeration.printed(entry["clue"]))):
+            return was["clue"].get("text") or text
+    return text
+
+
 def drop_noop_printed_clue(path, pending, data=DATA):
     """Drop each `printedClue` whose corrected clue is the clue as shown; the
     ids dropped. It corrects nothing, so removing it is unambiguous: the run
@@ -765,13 +786,13 @@ def drop_noop_printed_clue(path, pending, data=DATA):
     puzzle = read_puzzle_file(path)
     by_id = {entry_id(e): e for e in puzzle["entries"]}
     clue_rows = sharded_table.load("source_clue_wrong", data)
+    committed = validate_annotations.committed_entries(path)
     dropped = []
     for eid, a in ann.items():
         v = a.get("printedClue") if isinstance(a, dict) else None
         if not (isinstance(v, list) and v and isinstance(v[0], str) and eid in by_id):
             continue
-        held = clue_rows.get(f"{puzzle['id']}/{eid}")
-        shown = held[0] if held else (by_id[eid]["clue"].get("text") or "")
+        shown = clue_as_shown(clue_rows.get(f"{puzzle['id']}/{eid}"), by_id[eid], committed)
         if v[0].strip() == shown.strip():
             del a["printedClue"]
             dropped.append(eid)
@@ -919,7 +940,8 @@ def file_rows(path, pending, data=DATA):
     answer_rows = sharded_table.load("source_answer_wrong", data)
     clue_rows = sharded_table.load("source_clue_wrong", data)
     printed = provenance.printed_answers(puzzle)
-    fixes = {eid: letters(v[0]) for field, eid, v in wants if field == "answerTypo"}
+    committed = validate_annotations.committed_entries(path)
+    fixes ={eid: letters(v[0]) for field, eid, v in wants if field == "answerTypo"}
     served = {}
     wrong = []
     for field, eid, v in wants:
@@ -936,8 +958,7 @@ def file_rows(path, pending, data=DATA):
             problems = answer_typo.judge(puzzle, eid, v, served[eid], fixes)
         elif field == "printedClue":
             key = f"{puzzle['id']}/{eid}"
-            held = clue_rows.get(key)
-            shown = held[0] if held else (by_id[eid]["clue"].get("text") or "")
+            shown = clue_as_shown(clue_rows.get(key), by_id[eid], committed)
             problems = validate_annotations.clue_row_problems(
                 "" if validate_annotations.is_blank_clue(shown) else shown, v[0], v[1])
             # A fixed clue is the words the file holds: a stray digit still
@@ -975,8 +996,8 @@ def file_rows(path, pending, data=DATA):
         key = f"{puzzle['id']}/{eid}"
         row = [x.strip() for x in v]
         if field == "printedClue":
-            shown = rows[key][0] if key in rows else (by_id[eid]["clue"].get("text") or "")
-            row = ["" if validate_annotations.is_blank_clue(shown) else shown] + row
+            shown = clue_as_shown(rows.get(key), by_id[eid], committed)
+            row =["" if validate_annotations.is_blank_clue(shown) else shown] + row
             fetch_puzzle.SOURCE_CLUE_WRONG[(puzzle["id"], eid)] = tuple(row)
         elif field == "answerTypo":
             answer_typo.file_row(puzzle["id"], by_id[eid], served[eid], fixes[eid], row[1], rows)

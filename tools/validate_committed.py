@@ -488,7 +488,12 @@ def check_clue_unchanged(puzzle, path, errors):
             f"annotator's: put it back, or, when the source serves it wrong, "
             f"give its _ann entry \"printedClue\": [\"<clue as printed, no "
             f"count>\", \"<evidence>\"], which files the change so it and this "
-            f"annotation pass together")
+            f"annotation pass together. Nothing needs searching: write that "
+            f"printedClue (the clue as it should read, and the evidence) for "
+            f"{entry_id(e)} in a --patch file and run python3 "
+            f"tools/annotate_check.py {puzzle.get('id')} --patch <file>; "
+            f"the check files the row itself, even when the file already holds "
+            f"the corrected words")
 
 
 def check_clue_rows_held(puzzle, errors):
