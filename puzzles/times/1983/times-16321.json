@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 25 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "30 entries, 60 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
   "printed": {
    "1-across": "AVERSE",
    "1-down": "AMARANTH",
@@ -48,8 +48,28 @@
   },
   "hand": {
    "22-down": "2026-12-08"
+  },
+  "looked": {
+   "23-across": {
+    "answer": "MADEIRA",
+    "sure": 98,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "IMITATE",
+    "sure": 99,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "BEAGLE",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +83,41 @@
     "text": "Disinclined to confirm the directions",
     "enumeration": "6"
    },
-   "solution": "AVERSE"
+   "solution": "AVERSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disinclined",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "confirm",
+       "at": 15,
+       "gives": "AVER",
+       "note": "to aver is to affirm or confirm"
+      },
+      {
+       "words": "the directions",
+       "at": 23,
+       "gives": "SE",
+       "note": "S and E are south and east, two compass directions"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is reluctant to say whether the route they were given is right.",
+     "walkthrough": "The 'directions' are compass points, not instructions for a route.",
+     "definitionFit": "Someone who is unwilling or opposed to a thing can be described by either word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "directions"
+    }
+   }
   },
   {
    "number": 1,
@@ -77,7 +131,79 @@
     "text": "Tom falls off the raft on the unending flower",
     "enumeration": "8"
    },
-   "solution": "AMARANTH"
+   "solution": "AMARANTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flower",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 23,
+       "note": "one piece is set on to another, so they stand together"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "falls off",
+         "at": 4,
+         "note": "what falls off is lost, so it is dropped from something larger"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the raft",
+         "at": 14,
+         "gives": "CATAMARAN",
+         "note": "a catamaran was originally a raft of logs lashed together"
+        },
+        {
+         "words": "Tom",
+         "at": 0,
+         "gives": "CAT",
+         "note": "a tom is a male cat"
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "unending",
+         "at": 30,
+         "note": "something unending lacks its end, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 26
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boy tumbles from a boat into a river that goes on for ever.",
+     "walkthrough": "'Flower' suggests a river, but it is a bloom. 'Falls off' removes CAT from the raft, leaving AMARAN, and 'unending' cuts THE to TH.",
+     "definitionFit": "It is a plant, in poetry an imaginary bloom that never fades."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tom"
+    }
+   }
   },
   {
    "number": 2,
@@ -97,7 +223,34 @@
      }
     ]
    },
-   "solution": "ENDGAME"
+   "solution": "ENDGAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Most of the men have gone by this stage of the match",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Most of the men have gone by this stage of the match",
+       "at": 0,
+       "note": "the men are chess pieces, taken off the board as play goes on"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It suggests spectators leaving early or players sent off, but the 'men' are chess pieces that have been captured.",
+     "definitionFit": "It is the closing phase of chess, when few pieces are left on the board."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "men"
+    }
+   }
   },
   {
    "number": 3,
@@ -111,7 +264,34 @@
     "text": "Area where there should be no signs of inflammation",
     "enumeration": "9"
    },
-   "solution": "SMOKELESS"
+   "solution": "SMOKELESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Area where there should be no signs of inflammation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Area where there should be no signs of inflammation",
+       "at": 0,
+       "note": "inflammation suggests a medical swelling, but here it is literally burning, and its sign is what rises from a fire"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Inflammation here is setting alight, not soreness. British clean-air law creates zones where chimneys may not give off fumes, and the answer describes such a zone.",
+     "definitionFit": "It describes a zone where, under Britain's clean-air law, fires must give off no visible fumes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "inflammation"
+    }
+   }
   },
   {
    "number": 4,
@@ -125,7 +305,30 @@
     "text": "Ruby port in Holland",
     "enumeration": "8"
    },
-   "solution": "FLUSHING"
+   "solution": "FLUSHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ruby",
+      "at": 0,
+      "meaning": "used as a verb, to ruby is to redden, so a cheek turning ruby is going red"
+     },
+     {
+      "text": "port in Holland",
+      "at": 5,
+      "meaning": "the English name for Vlissingen, a seaport in the Dutch province of Zeeland"
+     }
+    ],
+    "explanation": {
+     "surface": "A glass of red fortified wine is enjoyed in the Netherlands.",
+     "walkthrough": "'Ruby port' looks like the wine; the port is a harbour, and the break falls after 'Ruby'.",
+     "definitionFit": "A face turning ruby is reddening or blushing, and the Dutch harbour of Vlissingen has long had this English name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "port"
+    }
+   }
   },
   {
    "number": 5,
@@ -144,6 +347,42 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "LEADINGSTRINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Are they used for conducting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "principal",
+       "at": 29,
+       "gives": "LEADING",
+       "note": "the principal one is the leading one"
+      },
+      {
+       "words": "violinists",
+       "at": 39,
+       "gives": "STRINGS",
+       "note": "violinists belong to the strings of an orchestra"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A conductor may be making use of the orchestra's top fiddlers.",
+     "walkthrough": "'Conducting' has nothing to do with an orchestra: it means guiding someone, here a small child.",
+     "definitionFit": "They are reins by which a toddler learning to walk was guided along."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "conducting"
+    }
    }
   },
   {
@@ -158,7 +397,30 @@
     "text": "Tangle with bared teeth",
     "enumeration": "5"
    },
-   "solution": "SNARL"
+   "solution": "SNARL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tangle",
+      "at": 0,
+      "meaning": "a knot or confused mass, as of thread or hair"
+     },
+     {
+      "text": "bared teeth",
+      "at": 12,
+      "meaning": "the threatening face of an angry dog"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone gets into a fight with a fierce animal.",
+     "walkthrough": "'Tangle with' sounds like picking a fight, but 'with' only joins the two meanings.",
+     "definitionFit": "The word means a knotted mess, and also the growling expression that shows an animal's fangs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tangle"
+    }
+   }
   },
   {
    "number": 7,
@@ -172,7 +434,34 @@
     "text": "Exponents of power",
     "enumeration": "7"
    },
-   "solution": "INDICES"
+   "solution": "INDICES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exponents of power",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Exponents of power",
+       "at": 0,
+       "note": "this suggests people who wield authority, but the powers are mathematical ones, such as squares and cubes"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It suggests politicians, but both nouns are mathematical: the small raised figure in a square or cube.",
+     "definitionFit": "In mathematics they are the raised numbers that show to what power something is taken."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "power"
+    }
+   }
   },
   {
    "number": 8,
@@ -186,7 +475,40 @@
     "text": "Cave! Grey motor cycle!",
     "enumeration": "6"
    },
-   "solution": "GROTTO"
+   "solution": "GROTTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cave",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Grey",
+       "at": 6,
+       "gives": "GR"
+      },
+      {
+       "words": "motor cycle",
+       "at": 11,
+       "gives": "OTTO",
+       "note": "the Otto cycle is the four-stroke cycle of a petrol engine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Look out, a grey motorbike is coming!",
+     "walkthrough": "'Cave!' looks like the Latin 'beware', once British schoolboys' warning cry, and the cycle is not a bike but what goes on inside an engine.",
+     "definitionFit": "It is a small, often picturesque, cavern."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cave"
+    }
+   }
   },
   {
    "number": 9,
@@ -200,7 +522,30 @@
     "text": "Exhibiting a likeness for a kind of government",
     "enumeration": "14"
    },
-   "solution": "REPRESENTATIVE"
+   "solution": "REPRESENTATIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exhibiting a likeness",
+      "at": 0,
+      "meaning": "portraying or standing for something, as a picture does"
+     },
+     {
+      "text": "a kind of government",
+      "at": 26,
+      "meaning": "the kind in which elected members speak for the people"
+     }
+    ],
+    "explanation": {
+     "surface": "A portrait goes on display on behalf of some regime.",
+     "walkthrough": "'For' only joins the two meanings; nobody is showing a portrait to a government.",
+     "definitionFit": "A thing that portrays another has this quality, and the word describes government by elected deputies."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Exhibiting"
+    }
+   }
   },
   {
    "number": 10,
@@ -214,7 +559,40 @@
     "text": "African dromedary carrying Ethiopian woman",
     "enumeration": "9"
    },
-   "solution": "ANDROMEDA"
+   "solution": "ANDROMEDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ethiopian woman",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "carrying",
+       "at": 18,
+       "note": "what carries something has it inside, so look within the neighbouring letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "African dromedary",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A camel in Africa bears a local woman on its back.",
+     "walkthrough": "In Greek myth she was the princess chained to a rock and rescued by Perseus.",
+     "definitionFit": "In Greek myth she is the daughter of Cepheus and Cassiopeia, king and queen of Ethiopia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "carrying"
+    }
+   }
   },
   {
    "number": 11,
@@ -228,7 +606,34 @@
     "text": "This typist has things taped",
     "enumeration": "5"
    },
-   "solution": "AUDIO"
+   "solution": "AUDIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This typist has things taped",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This typist has things taped",
+       "at": 0,
+       "note": "to have things taped is to be in full control, but here the dictation really is on magnetic tape"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Has things taped' is a British idiom for being fully on top of matters; taken literally, the typist works from recordings.",
+     "definitionFit": "The word goes before 'typist' to name one who types from recorded dictation."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "taped"
+    }
+   }
   },
   {
    "number": 12,
@@ -242,7 +647,34 @@
     "text": "He is always free for a game",
     "enumeration": "7"
    },
-   "solution": "AMATEUR"
+   "solution": "AMATEUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He is always free for a game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He is always free for a game",
+       "at": 0,
+       "note": "'free' suggests having time to spare, but here it means that no fee is charged"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Free' sounds like having an empty diary; it means costing nothing.",
+     "definitionFit": "A sportsperson who is not a professional plays without payment, so costs nothing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "free"
+    }
+   }
   },
   {
    "number": 13,
@@ -256,7 +688,48 @@
     "text": "It is forbidden to be sick here in French square",
     "enumeration": "7"
    },
-   "solution": "ILLICIT"
+   "solution": "ILLICIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is forbidden",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to be sick",
+       "at": 16,
+       "gives": "ILL",
+       "note": "to be sick is to be ill"
+      },
+      {
+       "words": "here in French",
+       "at": 27,
+       "gives": "ICI",
+       "note": "ici is the French word for here"
+      },
+      {
+       "words": "square",
+       "at": 42,
+       "gives": "T",
+       "note": "a T-square is a drawing instrument, so the letter stands for a square"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A notice warns people not to vomit in a public place in France.",
+     "walkthrough": "'French square' looks like a town plaza, but 'French' belongs with 'here' and the square is a draughtsman's.",
+     "definitionFit": "Something against the law or the rules is not allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "square"
+    }
+   }
   },
   {
    "number": 14,
@@ -270,7 +743,46 @@
     "text": "Subject to the outside measurement",
     "enumeration": "5"
    },
-   "solution": "THEME"
+   "solution": "THEME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Subject",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 15,
+       "note": "one piece stands on the outside, so it goes round the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the",
+       "at": 11
+      },
+      {
+       "words": "measurement",
+       "at": 23,
+       "gives": "EM",
+       "note": "an em is a printer's unit of measurement"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something depends on the size taken round its exterior.",
+     "walkthrough": "'Subject to' looks like one phrase, but 'to' only links. 'The outside' is an instruction: THE goes round the printer's unit.",
+     "definitionFit": "The subject of a talk or book is its topic."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Subject"
+    }
+   }
   },
   {
    "number": 15,
@@ -284,7 +796,46 @@
     "text": "This beats tossing penny to decide which way to go",
     "enumeration": "8"
    },
-   "solution": "SIGNPOST"
+   "solution": "SIGNPOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to decide which way to go",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "beats",
+       "at": 5,
+       "note": "to beat is to stir vigorously, as with eggs, so the letters get mixed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tossing",
+       "at": 11
+      },
+      {
+       "words": "penny",
+       "at": 19,
+       "gives": "P"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a better method than flipping a coin when you reach a crossroads.",
+     "walkthrough": "The whole clue describes the answer too: 'beats' reads as 'is better than', yet it stirs TOSSING and P (the British penny).",
+     "definitionFit": "It stands at a junction so that travellers can choose the right road."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "beats"
+    }
+   }
   },
   {
    "number": 16,
@@ -298,7 +849,44 @@
     "text": "Straw bed for brother donkey, we hear",
     "enumeration": "9"
    },
-   "solution": "PALLIASSE"
+   "solution": "PALLIASSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Straw bed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "PALLIASSE",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 30,
+       "note": "what we hear is taken by its sound and not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "brother donkey",
+       "at": 14,
+       "gives": "PALLYASS",
+       "note": "a friendly, brotherly donkey could be called a pally ass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fellow donkey is being given somewhere to sleep in the stable.",
+     "walkthrough": "'We hear' asks for the sound of the two words 'pally ass', brother being taken as friendly.",
+     "definitionFit": "It is a mattress stuffed with straw."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "brother"
+    }
+   }
   },
   {
    "number": 17,
@@ -312,7 +900,34 @@
     "text": "Feelers put out by the fly",
     "enumeration": "8"
    },
-   "solution": "ANTENNAE"
+   "solution": "ANTENNAE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feelers put out by the fly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Feelers put out by the fly",
+       "at": 0,
+       "note": "putting out feelers usually means making discreet enquiries, but an insect does it with its head"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Put out feelers' means to make careful enquiries, and 'fly' can mean cunning people; here it is simply an insect.",
+     "definitionFit": "They are the sensitive organs on an insect's head."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fly"
+    }
+   }
   },
   {
    "number": 18,
@@ -326,7 +941,47 @@
     "text": "Dog going around in a pram",
     "enumeration": "8"
    },
-   "solution": "BASSINET"
+   "solution": "BASSINET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pram",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "going around",
+       "at": 4,
+       "note": "one piece goes around another, so it surrounds it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dog",
+       "at": 0,
+       "gives": "BASSET",
+       "note": "a basset is a short-legged hound"
+      },
+      {
+       "words": "in",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pet dog is being wheeled about in a baby carriage.",
+     "walkthrough": "'Going around' looks like travelling, but it wraps the dog round IN. A pram is a British baby carriage.",
+     "definitionFit": "It is a hooded wicker cradle or baby carriage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "around"
+    }
+   }
   },
   {
    "number": 19,
@@ -339,6 +994,58 @@
    "clue": {
     "text": "Perhaps bad old boys have no stomach for this",
     "enumeration": "7"
+   },
+   "solution": "ABDOMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "have no stomach for this",
+      "at": 21,
+      "note": "the phrase points at a part of the body rather than at squeamishness"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Perhaps",
+         "at": 0,
+         "note": "perhaps suggests one possibility among others, here another order of the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bad",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "old",
+       "at": 12,
+       "gives": "O"
+      },
+      {
+       "words": "boys",
+       "at": 16,
+       "gives": "MEN",
+       "note": "boys here are chaps, or men"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wicked former pupils may be too squeamish for something.",
+     "walkthrough": "'Perhaps' turns BAD into ABD. 'Have no stomach for' reads as a lack of nerve, but 'this' is the belly itself.",
+     "definitionFit": "It is the belly, the part of the body where the stomach lies."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stomach"
+    }
    }
   },
   {
@@ -353,7 +1060,39 @@
     "text": "Sliced melon fruit",
     "enumeration": "5"
    },
-   "solution": "LEMON"
+   "solution": "LEMON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fruit",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Sliced",
+       "at": 0,
+       "note": "something sliced is cut up, so its parts can be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "melon",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Sliced' breaks up MELON, and one fruit turns into another.",
+     "definitionFit": "It is a sour yellow citrus, one kind of fruit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sliced"
+    }
+   }
   },
   {
    "number": 21,
@@ -367,7 +1106,51 @@
     "text": "Import poor sort of gin",
     "enumeration": "7"
    },
-   "solution": "MEANING"
+   "solution": "MEANING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Import",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "poor",
+       "at": 7,
+       "gives": "MEAN",
+       "note": "mean can mean poor or shabby, as in a mean dwelling"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "sort of",
+         "at": 12,
+         "note": "to sort is to put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gin",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is bringing cheap spirits into the country.",
+     "walkthrough": "'Import' is the noun, not a customs matter, and 'sort of' rearranges GIN to ING.",
+     "definitionFit": "The import of a remark is its sense or significance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Import"
+    }
+   }
   },
   {
    "number": 22,
@@ -381,7 +1164,60 @@
     "text": "Pass on the section after the first motorway roundabout",
     "enumeration": "6"
    },
-   "solution": "IMPART"
+   "solution": "IMPART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pass on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 20,
+       "note": "one piece follows the other in order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "roundabout",
+         "at": 45,
+         "note": "something turned round about is facing the other way, so it is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the first motorway",
+         "at": 26,
+         "gives": "MI",
+         "note": "the M1, its figure read as the letter I, is by number Britain's first motorway"
+        }
+       ]
+      },
+      {
+       "words": "the section",
+       "at": 8,
+       "gives": "PART",
+       "note": "a section is a part"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver is told where to overtake on a British motorway.",
+     "walkthrough": "'Roundabout' is a British traffic circle in the story; here it turns M1 to IM, and 'after' puts the section second.",
+     "definitionFit": "To pass on news or knowledge is to communicate it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "roundabout"
+    }
+   }
   },
   {
    "number": 23,
@@ -394,6 +1230,29 @@
    "clue": {
     "text": "Sponge Island",
     "enumeration": "7"
+   },
+   "solution": "MADEIRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sponge",
+      "at": 0,
+      "meaning": "a kind of cake, plain and lemon-flavoured, traditionally eaten with a glass of wine"
+     },
+     {
+      "text": "Island",
+      "at": 7,
+      "meaning": "a Portuguese island in the Atlantic, known for its wine"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The sponge is a cake, not a sea creature or a bath item.",
+     "definitionFit": "The name belongs to a firm British sponge cake and to a Portuguese island in the Atlantic."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sponge"
+    }
    }
   },
   {
@@ -408,7 +1267,30 @@
     "text": "River of the 'Arijans, for instance?",
     "enumeration": "5"
    },
-   "solution": "INDUS"
+   "solution": "INDUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "River",
+      "at": 0,
+      "meaning": "one of the great rivers of Asia, flowing through Pakistan"
+     },
+     {
+      "text": "'Arijans, for instance",
+      "at": 13,
+      "meaning": "Harijans, Gandhi's name for the lowest castes, belong to India's main religion; the apostrophe drops the H, Cockney fashion, from its followers' name too"
+     }
+    ],
+    "explanation": {
+     "surface": "A river belongs to a people of India.",
+     "walkthrough": "The apostrophe is the hint: 'Arijans lack their H as a Cockney would say it, so the Hindus they exemplify lose theirs too.",
+     "definitionFit": "It is a great river of Pakistan, and also how a Cockney would say 'Hindus', of whom Harijans are an example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 25,
@@ -422,7 +1304,32 @@
     "text": "\"Then — the action of the tiger\" (Hen. V)",
     "enumeration": "7"
    },
-   "solution": "IMITATE"
+   "solution": "IMITATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Then — the action of the tiger\" (Hen. V)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Then — the action of the tiger\" (Hen. V)",
+       "at": 1,
+       "note": "a quotation with its verb missing, from the king's 'Once more unto the breach' speech before Harfleur"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain quotation to complete, common in older Times puzzles: the dash is the missing verb.",
+     "definitionFit": "Shakespeare's Henry tells his soldiers to copy a tiger, and this is the verb he uses."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -436,7 +1343,42 @@
     "text": "Venus de Milo's dream, perhaps, to be this",
     "enumeration": "5"
    },
-   "solution": "ARMED"
+   "solution": "ARMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Venus de Milo's dream, perhaps, to be this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 23,
+       "note": "perhaps suggests one possibility among others, here another order of the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dream",
+       "at": 16
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "The famous ancient statue has a secret wish.",
+     "walkthrough": "The statue in the Louvre has lost both limbs, so the whole clue says what it might wish for, while 'perhaps' rearranges DREAM.",
+     "definitionFit": "The marble Venus has no limbs from the shoulder, so having them is what she might wish for."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dream"
+    }
+   }
   },
   {
    "number": 27,
@@ -450,7 +1392,48 @@
     "text": "Girl escapes from heartburn by the taking of nourishment",
     "enumeration": "9"
    },
-   "solution": "INGESTION"
+   "solution": "INGESTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the taking of nourishment",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "escapes from",
+       "at": 5,
+       "note": "something that escapes gets out, so it is taken away from what held it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "heartburn",
+       "at": 18,
+       "gives": "INDIGESTION",
+       "note": "heartburn is a burning form of indigestion"
+      },
+      {
+       "words": "Girl",
+       "at": 0,
+       "gives": "DI",
+       "note": "Di, short for Diana, is a stock girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman eases her stomach trouble by eating something.",
+     "walkthrough": "The 'girl' does not eat anything: 'escapes from' tells DI to leave the stomach complaint.",
+     "definitionFit": "It is the formal word for swallowing food into the body."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "escapes"
+    }
+   }
   },
   {
    "number": 28,
@@ -461,10 +1444,54 @@
    },
    "length": 8,
    "clue": {
-    "text": "The heavy clement make nuclear gun test",
+    "text": "The heavy element make nuclear gun test",
     "enumeration": "8"
    },
-   "solution": "TUNGSTEN"
+   "solution": "TUNGSTEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The heavy element",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "make",
+         "at": 18,
+         "note": "to make is to build something new out of the material given"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gun test",
+         "at": 31
+        }
+       ]
+      },
+      {
+       "words": "nuclear",
+       "at": 23,
+       "gives": "N",
+       "note": "N is the abbreviation for nuclear, as in N-test"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dense metal is used in trials of an atomic weapon.",
+     "walkthrough": "'Make' is the anagram signal, working on N and GUN TEST; nothing here is radioactive.",
+     "definitionFit": "This metal's name is Swedish for 'heavy stone', and it is about as dense as gold."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nuclear"
+    }
+   }
   },
   {
    "number": 29,
@@ -478,7 +1505,34 @@
     "text": "Charles's sea-dog",
     "enumeration": "6"
    },
-   "solution": "BEAGLE"
+   "solution": "BEAGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Charles's sea-dog",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Charles's sea-dog",
+       "at": 0,
+       "note": "a sea-dog is an old sailor, but here it is a ship with a hound's name, and Charles is Darwin"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Charles is Darwin, not the king or prince, and his 'dog' went to sea because it was a ship.",
+     "definitionFit": "Charles Darwin sailed round the world on HMS Beagle, a ship named after a breed of hound."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sea-dog"
+    }
+   }
   }
  ]
 }
