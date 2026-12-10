@@ -15,8 +15,131 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "32 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "2-down": {
+    "answer": "LEAD",
+    "sure": 93,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "NEEDLES",
+    "sure": 96,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "MOUNTEBANK",
+    "sure": 96,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "FOURINHAND",
+    "sure": 97,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "SOLO",
+    "sure": 92,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "CRAYONS",
+    "sure": 97,
+    "flag": false
+   },
+   "12-down": {
+    "answer": "CHIMPANZEE",
+    "sure": 98,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "ANTHROPOID",
+    "sure": 97,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "SABLE",
+    "sure": 98,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "BLIMP",
+    "sure": 97,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "TAILS",
+    "sure": 96,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "IOTA",
+    "sure": 98,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "LAVA",
+    "sure": 97,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "PLUME",
+    "sure": 98,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "PLANETS",
+    "sure": 98,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "ELEGIAC",
+    "sure": 98,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "PLUCKED",
+    "sure": 97,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "CORNEA",
+    "sure": 93,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "NAPKIN",
+    "sure": 98,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "VERY",
+    "sure": 95,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "EYEWITNESS",
+    "sure": 98,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "EXIT",
+    "sure": 97,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "SKYSCRAPER",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +152,11 @@
    "clue": {
     "text": "Citizen having for example an appropriate name to end",
     "enumeration": "10"
+   },
+   "solution": "GLASWEGIAN",
+   "annotationWithheld": {
+    "why": "Citizen having for example an appropriate name to end: EG (for example) and IAN (a Scottish name) end GLASWEGIAN, but no clue words give GLASW",
+    "clue": "Citizen having for example an appropriate name to end"
    }
   },
   {
@@ -42,6 +170,29 @@
    "clue": {
     "text": "A good runner in across might well take this metal",
     "enumeration": "4"
+   },
+   "solution": "LEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A good runner in across might well take this",
+      "at": 0,
+      "meaning": "the front position in a race"
+     },
+     {
+      "text": "metal",
+      "at": 45,
+      "meaning": "a heavy grey element once used for pipes"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'across' seems to be a cross-country race, perhaps misprinted from 'a cross'. The two senses are spelt alike but said differently.",
+     "definitionFit": "A strong runner may go in front of the field, and the same spelling names the heavy metal Pb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "take"
+    }
    }
   },
   {
@@ -55,6 +206,48 @@
    "clue": {
     "text": "Wine it is a mistake to throw around",
     "enumeration": "6"
+   },
+   "solution": "SHERRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 30,
+       "note": "being around something means standing on both sides of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "throw",
+       "at": 24,
+       "gives": "SHY",
+       "note": "to shy is to throw, as at a coconut shy at a fair"
+      },
+      {
+       "words": "it is a mistake",
+       "at": 5,
+       "gives": "ERR",
+       "note": "to err is to make a mistake"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hurling good wine about the place is a bad idea.",
+     "walkthrough": "'around' belongs with 'throw' in the surface, but it puts SHY outside ERR.",
+     "definitionFit": "It is a fortified drink made from grapes around Jerez in Spain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "throw"
+    }
    }
   },
   {
@@ -68,6 +261,11 @@
    "clue": {
     "text": "Cast a spell upon the worker at last",
     "enumeration": "7"
+   },
+   "solution": "ENCHANT",
+   "annotationWithheld": {
+    "why": "Cast a spell upon the worker at last: ANT (the worker) ends ENCHANT, but no clue words give ENCH",
+    "clue": "Cast a spell upon the worker at last"
    }
   },
   {
@@ -81,6 +279,40 @@
    "clue": {
     "text": "The one to the front is obviously Russian",
     "enumeration": "4"
+   },
+   "solution": "IVAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "obviously Russian",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The one",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "to the front",
+       "at": 8,
+       "gives": "VAN",
+       "note": "the van, short for vanguard, is the front of an advancing force"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The person leading the way is plainly from Russia.",
+     "definitionFit": "It is the typical man's name in Russia, so a stock label for one of its people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "front"
+    }
    }
   },
   {
@@ -94,6 +326,34 @@
    "clue": {
     "text": "They certainly get an eyeful at their tasks!",
     "enumeration": "7"
+   },
+   "solution": "NEEDLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They certainly get an eyeful at their tasks!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They certainly get an eyeful at their tasks!",
+       "at": 0,
+       "note": "the eye is a small hole, and it is filled with thread"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Getting an eyeful is taking a good long look; here the eye is the hole that thread goes through.",
+     "definitionFit": "Sewing tools have an eye, which is filled with thread when they work."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "eyeful"
+    }
    }
   },
   {
@@ -107,6 +367,32 @@
    "clue": {
     "text": "A buffoon",
     "enumeration": "10"
+   },
+   "solution": "MOUNTEBANK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A buffoon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A buffoon",
+       "at": 0,
+       "note": "a plain definition: a clownish performer, once a seller of quack cures"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight definition with no wordplay. The word first meant a quack who climbed on a bench to sell cures, often with a clown's patter.",
+     "definitionFit": "The travelling quack drew crowds with jokes and tricks, so the word came to cover a clown."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -130,6 +416,33 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "FOURINHAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coach two-by-two?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Coach two-by-two?",
+       "at": 0,
+       "note": "the vehicle's horses are harnessed in two pairs"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Two by two suggests Noah's animals; here it is a carriage team of two pairs, with one driver holding all the reins.",
+     "definitionFit": "It is a carriage drawn by two pairs of horses under a single driver."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Coach"
+    }
    }
   },
   {
@@ -143,6 +456,33 @@
    "clue": {
     "text": "It is played in the concert-hall and at table",
     "enumeration": "4"
+   },
+   "solution": "SOLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is played in the concert-hall and at table",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is played in the concert-hall and at table",
+       "at": 0,
+       "note": "one word names both a piece for a single musician and a card game"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The card game is a form of whist in which one player may take on the other three.",
+     "definitionFit": "A lone musician performs one in concert, and a variety of whist goes by the same name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "table"
+    }
    }
   },
   {
@@ -162,6 +502,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "PAPERCHASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A hunt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the bits that went to press",
+       "at": 11,
+       "gives": "PAPER",
+       "note": "sheets fed to a printing press"
+      },
+      {
+       "words": "Follow",
+       "at": 40,
+       "gives": "CHASE",
+       "note": "to go after something in pursuit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A search is on for scraps sent to the printers, and you are asked whether you understand.",
+     "walkthrough": "The bits fit the hunt too: in this cross-country game the 'hare' leaves a trail of torn scraps for the 'hounds'.",
+     "definitionFit": "It is a running game in which pursuers track a trail of scattered scraps."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Follow"
+    }
    }
   },
   {
@@ -175,6 +550,11 @@
    "clue": {
     "text": "A meal given by one who swallows but a quarter",
     "enumeration": "6"
+   },
+   "solution": "DINNER",
+   "annotationWithheld": {
+    "why": "A meal given by one who swallows but a quarter: 'swallows' does two jobs, as part of DINER (one who swallows) and as the container indicator taking in N",
+    "clue": "A meal given by one who swallows but a quarter"
    }
   },
   {
@@ -188,6 +568,34 @@
    "clue": {
     "text": "Both in French and English they are good for a draw",
     "enumeration": "7"
+   },
+   "solution": "CRAYONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Both in French and English they are good for a draw",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Both in French and English they are good for a draw",
+       "at": 0,
+       "note": "the draw is a sketch, made with sticks that share a spelling in both languages"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A draw sounds like a tied match between nations; it is making pictures. In French the word means pencils, in English sticks of coloured wax.",
+     "definitionFit": "You can make pictures with them, whether pencils in Paris or wax sticks in London."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "draw"
+    }
    }
   },
   {
@@ -201,6 +609,34 @@
    "clue": {
     "text": "The little devil inside this creature helps to make him what he is…",
     "enumeration": "10"
+   },
+   "solution": "CHIMPANZEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The little devil inside this creature helps to make him what he is",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The little devil inside this creature helps to make him what he is",
+       "at": 0,
+       "note": "a word for a small demon is found among the letters of the animal's name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The devil is not in the animal's character but in its name: IMP is inside it, and helps to spell it.",
+     "definitionFit": "This mischievous ape has an imp within the spelling of its name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "inside"
+    }
    }
   },
   {
@@ -214,6 +650,32 @@
    "clue": {
     "text": "… but the zoologist puts him under this classification",
     "enumeration": "10"
+   },
+   "solution": "ANTHROPOID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "but the zoologist puts him under this classification",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "but the zoologist puts him under this classification",
+       "at": 2,
+       "note": "the scientific group for man-like apes; 'him' is the creature in the clue before"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The dots carry on from the previous clue, whose creature is 'him'.",
+     "definitionFit": "Zoologists use this term, meaning human-like, for the higher primates and especially the tailless apes."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -227,6 +689,33 @@
    "clue": {
     "text": "The marten of the far North",
     "enumeration": "5"
+   },
+   "solution": "SABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The marten of the far North",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The marten of the far North",
+       "at": 0,
+       "note": "a plain definition: a marten is a weasel-like animal, and this one is prized for its fur"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight definition. A marten is a furry hunter, not the bird, which is spelt martin.",
+     "definitionFit": "This species of marten lives in the cold forests of Siberia and is hunted for its dark fur."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "marten"
+    }
    }
   },
   {
@@ -240,6 +729,54 @@
    "clue": {
     "text": "In space that separates a wager very small point is added",
     "enumeration": "7"
+   },
+   "solution": "BETWEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In space that separates",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is added",
+       "at": 49,
+       "note": "adding something on puts it next to what came before"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a wager",
+       "at": 24,
+       "gives": "BET",
+       "note": "a bet is a wager"
+      },
+      {
+       "words": "very small",
+       "at": 32,
+       "gives": "WEE",
+       "note": "wee means tiny, chiefly in Scotland"
+      },
+      {
+       "words": "point",
+       "at": 43,
+       "gives": "N",
+       "note": "N is north, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Across some dividing gap, a tiny point is added to a bet.",
+     "walkthrough": "'is added' puts the compass point at the end.",
+     "definitionFit": "Something lying in the gap dividing two others is placed there, with one on each side."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
    }
   },
   {
@@ -253,6 +790,33 @@
    "clue": {
     "text": "From which the scouts had a bird's-eye view",
     "enumeration": "5"
+   },
+   "solution": "BLIMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "From which the scouts had a bird's-eye view",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "From which the scouts had a bird's-eye view",
+       "at": 0,
+       "note": "the scouts are wartime lookouts, carried up in a small airship"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The scouts are not boys in uniform but military observers in the First World War.",
+     "definitionFit": "Small airships carried observers on patrol in the First World War, watching from high up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "scouts"
+    }
    }
   },
   {
@@ -266,6 +830,34 @@
    "clue": {
     "text": "A cry that may go with a spinner's action",
     "enumeration": "5"
+   },
+   "solution": "TAILS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A cry that may go with a spinner's action",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A cry that may go with a spinner's action",
+       "at": 0,
+       "note": "the spinner is someone tossing a coin, and the cry is a call"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Spinner' suggests a slow bowler in cricket, and the cry an appeal to the umpire; here it is a coin that spins.",
+     "definitionFit": "It is one of the two calls made while a coin is in the air."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spinner's"
+    }
    }
   },
   {
@@ -279,6 +871,33 @@
    "clue": {
     "text": "It was of little consequence to the Greek",
     "enumeration": "4"
+   },
+   "solution": "IOTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It was of little consequence to the Greek",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It was of little consequence to the Greek",
+       "at": 0,
+       "note": "a letter of the Greek alphabet whose name came to mean a tiny amount"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It is the smallest letter in the Greek alphabet, hence 'little'.",
+     "definitionFit": "The smallest Greek letter gave English a word for a scrap or jot."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "consequence"
+    }
    }
   },
   {
@@ -292,6 +911,34 @@
    "clue": {
     "text": "One of the outcomes of blowing a top, naturally",
     "enumeration": "4"
+   },
+   "solution": "LAVA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the outcomes of blowing a top, naturally",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of the outcomes of blowing a top, naturally",
+       "at": 0,
+       "note": "the top belongs to a mountain, and nature does the blowing"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Blowing your top is losing your temper; here it is a volcano erupting, and 'naturally' means by nature.",
+     "definitionFit": "Molten rock comes out when a volcano erupts."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "naturally"
+    }
    }
   },
   {
@@ -305,6 +952,33 @@
    "clue": {
     "text": "A feather maybe but not to the French writer",
     "enumeration": "5"
+   },
+   "solution": "PLUME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A feather maybe but not to the French writer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A feather maybe but not to the French writer",
+       "at": 0,
+       "note": "an English word for a feather that a French author would use for a writing tool"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The French word also means a pen, which is what a writer would take it for.",
+     "definitionFit": "In English it is a large showy feather; to an author in France it is a pen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "writer"
+    }
    }
   },
   {
@@ -318,6 +992,33 @@
    "clue": {
     "text": "Their revolutions are concentric to a heavenly body",
     "enumeration": "7"
+   },
+   "solution": "PLANETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Their revolutions are concentric to a heavenly body",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Their revolutions are concentric to a heavenly body",
+       "at": 0,
+       "note": "the revolutions are orbits, all with a star at the centre"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Revolutions' could be political uprisings; they are circuits round the sun.",
+     "definitionFit": "Mars, Venus and the rest all circle the sun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "revolutions"
+    }
    }
   },
   {
@@ -331,6 +1032,32 @@
    "clue": {
     "text": "Appertaining to mournful poetry",
     "enumeration": "7"
+   },
+   "solution": "ELEGIAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Appertaining to mournful poetry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Appertaining to mournful poetry",
+       "at": 0,
+       "note": "a plain definition: the adjective from the name for a poem of lament"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight definition with no wordplay.",
+     "definitionFit": "The adjective describes verse that laments the dead, such as Gray's in a country churchyard."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -344,6 +1071,58 @@
    "clue": {
     "text": "A meaningful tale, but lacking colour around the back bar",
     "enumeration": "7"
+   },
+   "solution": "PARABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A meaningful tale",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 38,
+       "note": "being around something means standing on both sides of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lacking colour",
+       "at": 23,
+       "gives": "PALE",
+       "note": "pale means without much colour"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 49,
+         "note": "going back means reading in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bar",
+         "at": 54
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A story with a message does the rounds at the rear bar of a pub, dully told.",
+     "walkthrough": "'back' turns BAR into RAB, and 'around' sets PALE outside it. The 'back bar' reads as a room in a pub.",
+     "definitionFit": "It is a short story told for its moral, like the Good Samaritan."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -357,6 +1136,34 @@
    "clue": {
     "text": "Plainly there is good fortune in having been picked",
     "enumeration": "7"
+   },
+   "solution": "PLUCKED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plainly there is good fortune in having been picked",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Plainly there is good fortune in having been picked",
+       "at": 0,
+       "note": "a word for good fortune is plain to see inside another word for picked"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The surface is about being chosen; the picking is of fruit or flowers, and LUCK can be seen in the middle of the answer.",
+     "definitionFit": "Flowers or fruit that were gathered have been picked, and the word has luck inside it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "picked"
+    }
    }
   },
   {
@@ -370,6 +1177,32 @@
    "clue": {
     "text": "Light must pass through it to enable 27 across to observe.",
     "enumeration": "6"
+   },
+   "solution": "CORNEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Light must pass through it to enable 27 across to observe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Light must pass through it to enable 27 across to observe",
+       "at": 0,
+       "note": "a clear part of the body that lets a person see"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Anyone at 27 across has to see what happened, so the clue points to the transparent front of the eyeball.",
+     "definitionFit": "It is the transparent covering at the front of the eyeball, which light enters first."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -383,6 +1216,34 @@
    "clue": {
     "text": "Those who tuck in may tuck it in",
     "enumeration": "6"
+   },
+   "solution": "NAPKIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Those who tuck in may tuck it in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Those who tuck in may tuck it in",
+       "at": 0,
+       "note": "to tuck in is to eat heartily; the second tucking is into a collar"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The same verb is used twice: first for eating with gusto, then for pushing cloth into a collar.",
+     "definitionFit": "Hearty eaters may push this cloth into a collar to keep their clothes clean."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tuck"
+    }
    }
   },
   {
@@ -396,6 +1257,29 @@
    "clue": {
     "text": "… but this light may mean distress at sea t'is true",
     "enumeration": "4"
+   },
+   "solution": "VERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "but this light may mean distress at sea",
+      "at": 2,
+      "meaning": "a coloured flare fired from a pistol as a signal, named after its inventor"
+     },
+     {
+      "text": "t'is true",
+      "at": 42,
+      "meaning": "an old adjective meaning real or genuine"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The signal flare is named after Edward Very, an American naval officer. The opening dots and 'but' carry on from the clue before.",
+     "definitionFit": "Edward Very's flare signals a ship in trouble, and the old adjective meant true, as in 'very God of very God'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "light"
+    }
    }
   },
   {
@@ -409,6 +1293,40 @@
    "clue": {
     "text": "His lease always includes a piece of land",
     "enumeration": "4"
+   },
+   "solution": "ISLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a piece of land",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "always includes",
+       "at": 10,
+       "note": "to include something is to hold it within"
+      }
+     ],
+     "parts": [
+      {
+       "words": "His lease",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tenant's contract never fails to come with a plot of ground.",
+     "walkthrough": "The piece of land looks like a tenant's plot; it is one with water all round.",
+     "definitionFit": "It is land surrounded by water, such as Wight or Man."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "includes"
+    }
    }
   },
   {
@@ -428,6 +1346,32 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "EYEWITNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the sort of person to give a hearsay account",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the sort of person to give a hearsay account",
+       "at": 0,
+       "note": "this person reports what was seen, not what was heard from others"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The contrast is between hearing and seeing.",
+     "definitionFit": "Someone who saw an event gives first-hand evidence, the opposite of hearsay."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -441,6 +1385,33 @@
    "clue": {
     "text": "Only one way out?",
     "enumeration": "4"
+   },
+   "solution": "EXIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Only one way out?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Only one way out?",
+       "at": 0,
+       "note": "a single door or route by which to leave"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a desperate last resort, but the way out is an ordinary door; the word is singular, so there is only one.",
+     "definitionFit": "A single door for leaving by is so labelled."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
    }
   },
   {
@@ -454,6 +1425,34 @@
    "clue": {
     "text": "A building with an elevation and then some!",
     "enumeration": "10"
+   },
+   "solution": "SKYSCRAPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A building with an elevation and then some!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A building with an elevation and then some!",
+       "at": 0,
+       "note": "elevation is an architect's front view, and also sheer height"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Every building has an elevation, an architect's drawing of one side; this one has far more of it, in the sense of height.",
+     "definitionFit": "It is an extremely tall tower block, so it has height to spare."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "elevation"
+    }
    }
   }
  ]
