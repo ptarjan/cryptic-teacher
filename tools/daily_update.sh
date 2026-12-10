@@ -338,8 +338,9 @@ unit_ft() {
   fi
   rm -f "$ft_out"
   # The FT's printable PDFs (2006-2018): fetch those the index lists and not yet held, then
-  # file every fetched one not yet filed. Both resume, and do nothing once all are done.
-  for pdf_step in fetch file; do
+  # file every fetched one not yet filed, then give the filed puzzles with no answers those
+  # a later PDF prints in its solution grids. Each resumes, and does nothing once all are done.
+  for pdf_step in fetch file solutions; do
     PYTHONUNBUFFERED=1 python3 tools/ft_pdf_puzzles.py "$pdf_step" 2>&1 | tail -20
     step_rc=${PIPESTATUS[0]}
     if deferred_rc $step_rc; then

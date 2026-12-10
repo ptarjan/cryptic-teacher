@@ -499,6 +499,66 @@ try:
 finally:
     F.TOOLS, F.pdf_path, F.read_pdf, F.write_puzzle_file, F.INDEX = _saved
 
+# A clue printed with no enumeration runs into the next clue's line unless read leniently.
+_noenum = ("ACROSS\n1 Fabric\n4 Show (5)\n5 Gear (5)\nDOWN\n1 Fire (5)\n2 Child (5)\n3 Gets closer (5)\n")
+check("no enumeration: strict reading glues the next clue on",
+      [c["lights"][0][0] for c in F.parse_clues(_noenum)["clues"]], [1, 5, 1, 2, 3])
+_lenient = F.parse_clues(_noenum, lenient=True)["clues"]
+check("no enumeration: lenient reading splits it and marks it",
+      [(c["lights"][0][0], c.get("missing_enum")) for c in _lenient][:3], [(1, True), (4, None), (5, None)])
+check("no enumeration: the grid's numbering then matches",
+      F.grid_matches(GRID, _lenient), None)
+# Two clues on one line; "(b)" after a pointer; "AROSS"; "1 0  " spaced digits; a second linked head on one light.
+_odd = F.parse_clues("AROSS\n1 Fabric (5)\n4 Show (5) 5 Gear (5)\nDOWN\n1 See 5 (b)\n2 Child (5)\n"
+                     "3 Gets closer (5)\n")["clues"]
+check("AROSS is the ACROSS heading, two clues share a line, a pointer's (b) is dropped",
+      [(c["lights"][0][0], c["lights"][0][1][0], c["clue"]) for c in _odd],
+      [(1, "a", "Fabric (5)"), (4, "a", "Show (5)"), (5, "a", "Gear (5)"), (1, "d", "See 5"),
+       (2, "d", "Child (5)"), (3, "d", "Gets closer (5)")])
+check("spaced digits", [c["lights"][0][0] for c in F.parse_clues("ACROSS\n1 Fabric (5)\n1 0  Show (5)\n")["clues"]], [1, 10])
+check("a linked head may start on the previous clue's light",
+      [c["lights"] for c in F.parse_clues("DOWN\n3, 4 Film (2,3)\n3, 5 Other (2,3)\n")["clues"]],
+      [[(3, "down"), (4, "down")], [(3, "down"), (5, "down")]])
+# A light the head omits: the clue whose enumeration counts it.
+_adopt = F.adopt_unlisted({"grid": GRID, "clues": [
+    {"lights": [(1, "across")], "clue": "A (5)", "enumeration": "5"},
+    {"lights": [(4, "across")], "clue": "B (5)", "enumeration": "5"},
+    {"lights": [(1, "down")], "clue": "C (10)", "enumeration": "5,5"},
+    {"lights": [(2, "down")], "clue": "D (5)", "enumeration": "5"},
+    {"lights": [(3, "down")], "clue": "E (5)", "enumeration": "5"}]})
+check("a clue's count that adds an unlisted light's cells adopts it",
+      _adopt and (_adopt[1], [c["lights"] for c in _adopt[0]["clues"]][2]),
+      ([(5, "across")], [(1, "down"), (5, "across")]))
+
+# A printed solution grid: glyph ids read back as capitals, rows matched to the grid's white cells.
+check("glyph ids are capitals", F.solution_letters(["%/$&.$1"]), "BLACKAN")
+check("capitals stand", F.solution_letters(["ABC"]), "ABC")
+check("neither is refused", F.solution_letters(["ab1"]), None)
+_pz = {"dimensions": {"cols": 3, "rows": 2}, "entries": [
+    {"number": 1, "direction": "across", "position": {"x": 0, "y": 0}, "length": 3},
+    {"number": 2, "direction": "down", "position": {"x": 2, "y": 0}, "length": 2}]}
+check("rows with the grid's letter counts give its cells",
+      F.read_off_rows(_pz, ["CAT", "E"]), {(0, 0): "C", (1, 0): "A", (2, 0): "T", (2, 1): "E"})
+check("a row with the wrong count is not the grid's", F.read_off_rows(_pz, ["CAT", "EE"]), None)
+check("a grid of the wrong height is not the grid's", F.read_off_rows(_pz, ["CAT"]), None)
+
+# fetch_failed.json: a rewrite's NUL tail is ignored, a save is whole.
+import tempfile
+import pathlib
+import ft_pdf_failed
+_ff = pathlib.Path(tempfile.mkdtemp()) / "fetch_failed.json"
+check("no file: no failures", ft_pdf_failed.load(_ff), {})
+_ff.write_text('{"1": {"cause": "transient", "how": "x"}}' + "\x00" * 40)
+check("NUL tail is dropped", ft_pdf_failed.load(_ff), {"1": {"cause": "transient", "how": "x"}})
+ft_pdf_failed.save({"2": {"cause": "transient", "how": "y"}}, _ff)
+check("save then load", ft_pdf_failed.load(_ff), {"2": {"cause": "transient", "how": "y"}})
+_ff.write_text("{broken")
+try:
+    ft_pdf_failed.load(_ff)
+    check("damage other than NULs raises", False, True)
+except ValueError:
+    check("damage other than NULs raises", True, True)
+
 if not fails:
     print("all passed")
 else:

@@ -54,6 +54,7 @@ from pathlib import Path
 import archive_coverage
 import downloads
 import file_trove_puzzles
+import ft_pdf_failed
 import media_manifest
 import mtime_cache
 import scan_queue
@@ -380,8 +381,8 @@ def ft_pdf_rows():
     except (OSError, ValueError, KeyError):
         return
     try:
-        failed = json.loads((FT_PDF / "fetch_failed.json").read_text())
-    except (OSError, ValueError):
+        failed = ft_pdf_failed.load(FT_PDF / "fetch_failed.json")
+    except OSError:
         failed = {}
     # The PDFs fetched, off the ft-pdf manifest (ft_pdf_puzzles.fetch_one
     # appends to it): no stat of each number's file on the media disk.
