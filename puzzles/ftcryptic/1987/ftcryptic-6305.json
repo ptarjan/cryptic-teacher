@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "OVERANDOVER",
    "1-down": "OVERCAST",
@@ -47,8 +47,18 @@
    "23-across": "USAGE",
    "26-across": "FILTERTIP",
    "28-across": "TOY"
+  },
+  "looked": {
+   "29-across": {
+    "answer": "ELECTRICEEL",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -72,7 +82,52 @@
      }
     ]
    },
-   "solution": "OVERANDOVER"
+   "solution": "OVERANDOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "repeatedly",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "round",
+         "at": 5,
+         "note": "round suggests going about, so letters are moved into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Rove",
+         "at": 0,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "a Hampshire town",
+       "at": 11,
+       "gives": "ANDOVER",
+       "note": "Andover is a town in Hampshire, a county in southern England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone keeps wandering about the streets of a town in southern England.",
+     "walkthrough": "'round' looks like a preposition leading to the town, but it is the anagram signal.",
+     "definitionFit": "Doing something many times in succession is the idea in both phrases."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 1,
@@ -86,7 +141,36 @@
     "text": "Gloomy description of director?",
     "enumeration": "8"
    },
-   "solution": "OVERCAST"
+   "solution": "OVERCAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gloomy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "OVER CAST",
+     "parts": [
+      {
+       "words": "description of director?",
+       "at": 7,
+       "note": "a director is in charge of, or set above, the actors in a production"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody paints a miserable picture of a film-maker.",
+     "walkthrough": "Split the word after its fourth letter: the director ranks above the actors.",
+     "definitionFit": "Both describe a dull sky covered with cloud."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Gloomy"
+    }
+   }
   },
   {
    "number": 2,
@@ -100,7 +184,69 @@
     "text": "Type of piano one uses in next round",
     "enumeration": "8"
    },
-   "solution": "EXPONENT"
+   "solution": "EXPONENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Type",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "uses in",
+       "at": 18,
+       "note": "being used in something means that one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "round",
+         "at": 31,
+         "note": "round suggests turning about, so letters are put into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "next",
+         "at": 26,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "piano",
+         "at": 8,
+         "gives": "P",
+         "note": "P is the musical abbreviation for piano, meaning softly"
+        },
+        {
+         "words": "one",
+         "at": 14,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A competitor picks the kind of keyboard to play in the following stage of a contest.",
+     "walkthrough": "'Type of piano' wants to be the definition, but only 'Type' is: 'round' makes EXNT, and 'uses in' opens it up.",
+     "definitionFit": "Each can be a person or thing that serves as a representative example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 3,
@@ -114,7 +260,43 @@
     "text": "Distribute a great deal to the audience",
     "enumeration": "5"
    },
-   "solution": "ALLOT"
+   "solution": "ALLOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Distribute",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ALLOT",
+     "indicators": [
+      {
+       "text": "to the audience",
+       "at": 24,
+       "note": "an audience listens, so it is the sound that counts and not the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a great deal",
+       "at": 11,
+       "gives": "ALOT",
+       "note": "a great deal is a lot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Plenty of things are handed out to people in the theatre seats.",
+     "walkthrough": "'to the audience' signals a homophone: A LOT, heard as one word.",
+     "definitionFit": "To share something out in portions is to do either."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "audience"
+    }
+   }
   },
   {
    "number": 4,
@@ -128,7 +310,52 @@
     "text": "Failing to fade out last",
     "enumeration": "7"
    },
-   "solution": "DEFAULT"
+   "solution": "DEFAULT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Failing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 16,
+         "note": "out suggests out of place, so letters are put into a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fade",
+         "at": 11,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "last",
+       "at": 20,
+       "gives": "ULT",
+       "note": "ult. is short for ultimate, meaning last, or ultimo, meaning last month"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something does not manage to be the final one to vanish.",
+     "walkthrough": "'fade out' is to be split: 'out' rearranges FADE into DEFA, and ULT is the abbreviation for 'last'.",
+     "definitionFit": "Not doing what is required, such as missing a payment, is called this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 5,
@@ -142,7 +369,41 @@
     "text": "Flesh with no veins showing",
     "enumeration": "7"
    },
-   "solution": "VENISON"
+   "solution": "VENISON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flesh",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "showing",
+       "at": 20,
+       "note": "showing suggests a display, so letters are put on view in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "no veins",
+       "at": 11,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patch of smooth skin has no blood vessels visible.",
+     "walkthrough": "The flesh is for eating; 'showing' rearranges NO VEINS.",
+     "definitionFit": "It is the meat of a deer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Flesh"
+    }
+   }
   },
   {
    "number": 6,
@@ -156,7 +417,68 @@
     "text": "Advise redhead to come about repair",
     "enumeration": "9"
    },
-   "solution": "RECOMMEND"
+   "solution": "RECOMMEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Advise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 10,
+         "note": "split as 'red head', it is the opening letter of red"
+        }
+       ],
+       "parts": [
+        {
+         "words": "red",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 23,
+         "note": "about suggests moving around, so letters change places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "come",
+         "at": 18,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "repair",
+       "at": 29,
+       "gives": "MEND",
+       "note": "to repair something is to mend it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody with ginger hair is told to call in regarding some maintenance.",
+     "walkthrough": "'redhead' is R, the head of 'red'; 'about' rearranges COME into ECOM.",
+     "definitionFit": "To suggest a course of action to someone is to do either."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "redhead"
+    }
+   }
   },
   {
    "number": 7,
@@ -170,7 +492,48 @@
     "text": "Crowd round doctor outside",
     "enumeration": "3"
    },
-   "solution": "MOB"
+   "solution": "MOB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crowd",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 19,
+       "note": "outside says that one piece stands on either side of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "doctor",
+       "at": 12,
+       "gives": "MB",
+       "note": "MB is a medical degree, Bachelor of Medicine, so it stands for a doctor"
+      },
+      {
+       "words": "round",
+       "at": 6,
+       "gives": "O",
+       "note": "the letter O is round in shape"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People gather about a medic who is standing out of doors.",
+     "walkthrough": "'Crowd round' reads as a verb phrase; split it, because 'round' is only a letter's shape. 'outside' puts the doctor around it.",
+     "definitionFit": "A large, often disorderly mass of people goes by either name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 7,
@@ -184,7 +547,47 @@
     "text": "Man in charge harbouring ill-will",
     "enumeration": "6"
    },
-   "solution": "MALICE"
+   "solution": "MALICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ill-will",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "harbouring",
+       "at": 14,
+       "note": "harbouring means sheltering, so one piece is kept within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Man",
+       "at": 0,
+       "gives": "MALE",
+       "note": "a man is a male"
+      },
+      {
+       "words": "in charge",
+       "at": 4,
+       "gives": "IC"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The boss is nursing a grudge.",
+     "walkthrough": "'Man in charge' looks like one person, but it splits; 'harbouring' looks ahead to the grudge, yet it tells the man to hold IC.",
+     "definitionFit": "Each is the wish to do somebody harm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "harbouring"
+    }
+   }
   },
   {
    "number": 8,
@@ -198,7 +601,35 @@
     "text": "One undertakes to arrange it",
     "enumeration": "6"
    },
-   "solution": "BURIAL"
+   "solution": "BURIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One undertakes to arrange it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One undertakes to arrange it",
+       "at": 0,
+       "note": "read the verb as doing the job of a funeral director"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone promises to organise something.",
+     "walkthrough": "'undertakes' normally means 'promises'; here the person is an undertaker, whose trade is funerals.",
+     "definitionFit": "An undertaker organises the laying of the dead in the ground."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "undertakes"
+    }
+   }
   },
   {
    "number": 9,
@@ -212,7 +643,59 @@
     "text": "Drive out of Peel round about ten",
     "enumeration": "5"
    },
-   "solution": "EXPEL"
+   "solution": "EXPEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drive out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 24,
+       "note": "about means surrounding, so one piece goes around another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "round",
+         "at": 18,
+         "note": "round suggests turning about, so letters are put into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Peel",
+         "at": 13,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "ten",
+       "at": 30,
+       "gives": "X",
+       "note": "X is the Roman numeral for ten"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A motorist leaves the town of Peel at roughly ten o'clock.",
+     "walkthrough": "'round about' looks like one phrase meaning 'approximately', but 'round' rearranges PEEL to EPEL and 'about' wraps it around X.",
+     "definitionFit": "To force someone to leave a place, as a school or country may do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Drive"
+    }
+   }
   },
   {
    "number": 10,
@@ -226,7 +709,35 @@
     "text": "Mountain climbers working in pairs",
     "enumeration": "9"
    },
-   "solution": "FUNICULAR"
+   "solution": "FUNICULAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mountain climbers working in pairs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mountain climbers working in pairs",
+       "at": 0,
+       "note": "not people on a rope but cable-hauled cars, one going up as its partner comes down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two-person teams of mountaineers tackle a peak.",
+     "walkthrough": "The climbers are machines: the two cars hang on one cable and balance each other, so they always work as a pair.",
+     "definitionFit": "A cable railway hauls its two counterbalanced cars up and down a steep slope."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "climbers"
+    }
+   }
   },
   {
    "number": 11,
@@ -240,7 +751,59 @@
     "text": "Infers cornets rust badly inside",
     "enumeration": "9"
    },
-   "solution": "CONSTRUES"
+   "solution": "CONSTRUES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Infers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 26,
+       "note": "inside says that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cornets",
+       "at": 7,
+       "gives": "CONES",
+       "note": "ice-cream cornets are cones"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "badly",
+         "at": 20,
+         "note": "badly suggests a thing done wrongly, so letters fall in the wrong order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rust",
+         "at": 15,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone deduces that brass instruments are corroding from within.",
+     "walkthrough": "The cornets are not brass: a cornet is also a British ice-cream cone. 'badly' gives STRU, and 'inside' says where it goes.",
+     "definitionFit": "To interpret something or draw a meaning from it is to do either."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cornets"
+    }
+   }
   },
   {
    "number": 12,
@@ -254,7 +817,48 @@
     "text": "Doctor takes tea and coffee",
     "enumeration": "5"
    },
-   "solution": "MOCHA"
+   "solution": "MOCHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "coffee",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 7,
+       "note": "takes means acquires, so one piece has another added to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Doctor",
+       "at": 0,
+       "gives": "MO",
+       "note": "MO is short for medical officer, a doctor"
+      },
+      {
+       "words": "tea",
+       "at": 13,
+       "gives": "CHA",
+       "note": "cha is an informal British word for tea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A medic drinks two hot beverages.",
+     "walkthrough": "The two drinks look like a pair, but one is a piece and the other is the definition.",
+     "definitionFit": "A fine variety named after a Yemeni port, or a drink flavoured with chocolate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Doctor"
+    }
+   }
   },
   {
    "number": 13,
@@ -268,7 +872,35 @@
     "text": "Patch on big heat and light unit",
     "enumeration": "7"
    },
-   "solution": "SUNSPOT"
+   "solution": "SUNSPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Patch on big heat and light unit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Patch on big heat and light unit",
+       "at": 0,
+       "note": "the unit is no household appliance but the one in the sky that warms and lights the whole Earth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A large domestic heater and lamp has been repaired with a patch.",
+     "walkthrough": "Think far bigger than anything with a plug: the thing supplying the heat and light is our star.",
+     "definitionFit": "It is a dark area seen on the face of our star."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "unit"
+    }
+   }
   },
   {
    "number": 14,
@@ -282,7 +914,53 @@
     "text": "Persist when salesman turns critical",
     "enumeration": "9"
    },
-   "solution": "PERSEVERE"
+   "solution": "PERSEVERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Persist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns",
+         "at": 22,
+         "note": "turns means goes the other way, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "salesman",
+         "at": 13,
+         "gives": "REP",
+         "note": "a rep, short for representative, is a salesman"
+        }
+       ]
+      },
+      {
+       "words": "critical",
+       "at": 28,
+       "gives": "SEVERE",
+       "note": "critical can mean severe, as of an illness or a judge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Keep going even after the sales rep starts finding fault.",
+     "walkthrough": "'turns critical' looks like 'becomes critical', but 'turns' makes REP into PER.",
+     "definitionFit": "To keep going in spite of difficulty is to do either."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
+   }
   },
   {
    "number": 15,
@@ -296,7 +974,42 @@
     "text": "Votes against one's organisation",
     "enumeration": "4"
    },
-   "solution": "NOES"
+   "solution": "NOES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Votes against",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "organisation",
+       "at": 20,
+       "note": "organisation means arranging, so letters are arranged afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one's",
+       "at": 14,
+       "gives": "ONES",
+       "note": "taken as written, without the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A member opposes the very body they belong to.",
+     "walkthrough": "'Votes' looks like a verb, but it is a plural noun; 'organisation' is the anagram signal.",
+     "definitionFit": "In Parliament the negative votes are counted under this name, opposed to the ayes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Votes"
+    }
+   }
   },
   {
    "number": 16,
@@ -310,7 +1023,41 @@
     "text": "\"Turn away\" a foreigner scoffed",
     "enumeration": "8"
    },
-   "solution": "ALIENATE"
+   "solution": "ALIENATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turn away",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a foreigner",
+       "at": 12,
+       "gives": "ALIEN",
+       "note": "an alien is a person from another country"
+      },
+      {
+       "words": "scoffed",
+       "at": 24,
+       "gives": "ATE",
+       "note": "scoffed is British slang for ate greedily"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "\"Go back!\" jeered a visitor from overseas.",
+     "walkthrough": "The scoffing is not mockery: in British slang, to scoff food is to wolf it down.",
+     "definitionFit": "To make someone unfriendly or estranged is to cause them to look elsewhere."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "scoffed"
+    }
+   }
   },
   {
    "number": 17,
@@ -324,7 +1071,57 @@
     "text": "Rural post a design artist left",
     "enumeration": "8"
    },
-   "solution": "PASTORAL"
+   "solution": "PASTORAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rural",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "design",
+         "at": 13,
+         "note": "design means to plan or lay out, so letters are laid out afresh"
+        }
+       ],
+       "parts": [
+        {
+         "words": "post a",
+         "at": 6,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "artist",
+       "at": 20,
+       "gives": "RA",
+       "note": "RA is a Royal Academician, a member of Britain's Royal Academy of Arts"
+      },
+      {
+       "words": "left",
+       "at": 27,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A graphic artist gave up their job in the countryside.",
+     "walkthrough": "'design' belongs with 'post a', not with 'artist': it rearranges POST A as PASTO. RA is a member of London's Royal Academy.",
+     "definitionFit": "Both describe the countryside, especially idealised scenes of shepherds and fields."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "design"
+    }
+   }
   },
   {
    "number": 18,
@@ -338,7 +1135,59 @@
     "text": "Gateshead supporter's first game",
     "enumeration": "4"
    },
-   "solution": "BRAG"
+   "solution": "BRAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "game",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "first",
+       "at": 22,
+       "note": "first says which of the pieces leads"
+      }
+     ],
+     "parts": [
+      {
+       "words": "supporter's",
+       "at": 10,
+       "gives": "BRA",
+       "note": "a bra is a supporting garment"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 5,
+         "note": "split as 'Gate's head', it is the opening letter of Gate"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Gates",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A football fan from a town in north-east England attends their opening match.",
+     "walkthrough": "Gateshead is a real English town, but read it as 'Gate's head', G. 'first' puts the supporter in front.",
+     "definitionFit": "It is an old British card pastime of betting and bluffing, related to poker."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "supporter's"
+    }
+   }
   },
   {
    "number": 19,
@@ -352,7 +1201,59 @@
     "text": "Right inside broken leg it's cartilage",
     "enumeration": "7"
    },
-   "solution": "GRISTLE"
+   "solution": "GRISTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cartilage",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 6,
+       "note": "inside says that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 13,
+         "note": "something broken is in pieces, so letters are put back in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "leg it's",
+         "at": 20,
+         "gives": "LEGITS",
+         "note": "taken as written, without the apostrophe"
+        }
+       ]
+      },
+      {
+       "words": "Right",
+       "at": 0,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doctor looks at a fracture and identifies the tissue in the middle of it.",
+     "walkthrough": "'broken' rearranges LEG ITS as GISTLE, and 'inside' puts R into it.",
+     "definitionFit": "It is the tough, rubbery tissue found in meat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Right"
+    }
+   }
   },
   {
    "number": 20,
@@ -366,7 +1267,42 @@
     "text": "It's at the bottom of the letter I called silly",
     "enumeration": "7"
    },
-   "solution": "CEDILLA"
+   "solution": "CEDILLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's at the bottom of the letter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "silly",
+       "at": 42,
+       "note": "silly suggests disorder or foolish behaviour, so letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I called",
+       "at": 33,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The foot of some correspondence has something the writer described as foolish.",
+     "walkthrough": "The letter is one of the alphabet, not one for the post; 'silly' rearranges I CALLED.",
+     "definitionFit": "The hooked accent hangs beneath a C, as in the French word façade."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "letter"
+    }
+   }
   },
   {
    "number": 20,
@@ -380,7 +1316,58 @@
     "text": "Tap it quietly when in the driver's seat",
     "enumeration": "7"
    },
-   "solution": "COCKPIT"
+   "solution": "COCKPIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the driver's seat",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "when in",
+       "at": 15,
+       "note": "being in something means that one part goes within the rest"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Tap",
+         "at": 0,
+         "gives": "COCK",
+         "note": "a cock is a tap or valve, as in stopcock"
+        },
+        {
+         "words": "it",
+         "at": 4,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "words": "quietly",
+       "at": 7,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, meaning quietly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone at the wheel is told to give a control a gentle touch.",
+     "walkthrough": "'Tap' is the plumbing kind, and 'when in' puts P (quietly, in music) inside.",
+     "definitionFit": "It is where the driver of a racing car sits."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tap"
+    }
+   }
   },
   {
    "number": 21,
@@ -394,7 +1381,41 @@
     "text": "Light yellow film of batter",
     "enumeration": "6"
    },
-   "solution": "BUFFET"
+   "solution": "BUFFET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "batter",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Light yellow",
+       "at": 0,
+       "gives": "BUFF",
+       "note": "buff is a pale yellowish colour"
+      },
+      {
+       "words": "film",
+       "at": 13,
+       "gives": "ET",
+       "note": "ET is Steven Spielberg's 1982 film about a stranded alien"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thin pale coating of pancake mixture covers something.",
+     "walkthrough": "The film is one for the cinema, and 'batter' is a verb rather than a pancake mix.",
+     "definitionFit": "To strike repeatedly, as strong winds do, is to do either."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "film"
+    }
+   }
   },
   {
    "number": 22,
@@ -407,6 +1428,41 @@
    "clue": {
     "text": "Glen is against a walk",
     "enumeration": "6"
+   },
+   "solution": "VALLEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Glen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "against",
+       "at": 8,
+       "gives": "V",
+       "note": "V is short for versus, meaning against"
+      },
+      {
+       "words": "a walk",
+       "at": 16,
+       "gives": "ALLEY",
+       "note": "an alley can be a walk in a garden, bordered by trees or hedges"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person called Glen does not fancy going for a stroll.",
+     "walkthrough": "Glen looks like somebody's name because it starts the clue, but it is the geographical word.",
+     "definitionFit": "It is the Scottish word for low land between hills."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Glen"
+    }
    }
   },
   {
@@ -421,7 +1477,41 @@
     "text": "American with years of practice",
     "enumeration": "5"
    },
-   "solution": "USAGE"
+   "solution": "USAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "practice",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "American",
+       "at": 0,
+       "gives": "US",
+       "note": "US is used as an adjective for things American"
+      },
+      {
+       "words": "years",
+       "at": 14,
+       "gives": "AGE",
+       "note": "a person's years are their age"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A veteran from the States has been doing something for decades.",
+     "walkthrough": "'years of practice' looks like a single phrase; it splits into a piece and the definition.",
+     "definitionFit": "Both mean a customary way of doing things, particularly with words."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "practice"
+    }
+   }
   },
   {
    "number": 24,
@@ -434,6 +1524,63 @@
    "clue": {
     "text": "50 per cent less income — but men may be resting",
     "enumeration": "9"
+   },
+   "solution": "INCUMBENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "resting",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "50 per cent less",
+         "at": 0,
+         "note": "losing half means that only one half of the letters is kept"
+        }
+       ],
+       "parts": [
+        {
+         "words": "income",
+         "at": 17,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "may be",
+         "at": 34,
+         "note": "may be suggests a possible arrangement, so letters are put in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "but men",
+         "at": 26,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wages have halved, but at least the fellows might be having a break.",
+     "walkthrough": "'50 per cent less' leaves INC; 'may be' rearranges BUT MEN as UMBENT. The definition is an old literal sense.",
+     "definitionFit": "From the Latin for lying upon, an adjective for something leaning or lying on something else."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "may"
+    }
    }
   },
   {
@@ -447,6 +1594,52 @@
    "clue": {
     "text": "Greek character has fit over plain clothes",
     "enumeration": "5"
+   },
+   "solution": "MUFTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plain clothes",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Greek character",
+       "at": 0,
+       "gives": "MU",
+       "note": "mu is a letter of the Greek alphabet"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "over",
+         "at": 24,
+         "note": "over suggests turned or tumbled over, so letters change places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fit",
+         "at": 20,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone from Athens throws a tantrum about having to wear dull outfits.",
+     "walkthrough": "The character is a letter, not a person; 'over' rearranges FIT into FTI.",
+     "definitionFit": "It is what a soldier or police officer wears when not in uniform."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "character"
+    }
    }
   },
   {
@@ -467,7 +1660,48 @@
      }
     ]
    },
-   "solution": "FILTERTIP"
+   "solution": "FILTERTIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a fag",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before it",
+       "at": 11,
+       "note": "before it tells us that one piece comes ahead of the one already mentioned"
+      }
+     ],
+     "parts": [
+      {
+       "words": "strain",
+       "at": 4,
+       "gives": "FILTER",
+       "note": "to strain a liquid is to filter it"
+      },
+      {
+       "words": "End",
+       "at": 0,
+       "gives": "TIP",
+       "note": "the end of something is its tip"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Relieve the pressure now or it will turn into a tiresome chore.",
+     "walkthrough": "'End' looks like a verb but is a noun; 'before it' puts the strain in front. A fag is British slang for a cigarette.",
+     "definitionFit": "A cigarette may be named after the smoke-cleaning plug at its mouth end."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "strain"
+    }
+   }
   },
   {
    "number": 27,
@@ -480,6 +1714,48 @@
    "clue": {
     "text": "Just grabbing a pound, dash",
     "enumeration": "5"
+   },
+   "solution": "FLAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dash",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "grabbing",
+       "at": 5,
+       "note": "grabbing means holding, so one piece is held within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Just",
+       "at": 0,
+       "gives": "FAIR",
+       "note": "just, as an adjective, means fair"
+      },
+      {
+       "words": "a pound",
+       "at": 14,
+       "gives": "L",
+       "note": "L, from the Latin libra, stands for a pound"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thief snatches some cash and runs for it.",
+     "walkthrough": "'Just' is the adjective, as in a just decision; 'grabbing' puts L for a pound inside its synonym.",
+     "definitionFit": "Both can mean style and spirited elegance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Just"
+    }
    }
   },
   {
@@ -494,7 +1770,55 @@
     "text": "Trifle to end party with",
     "enumeration": "3"
    },
-   "solution": "TOY"
+   "solution": "TOY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trifle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to",
+       "at": 7,
+       "note": "taken as written"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end",
+         "at": 10,
+         "note": "the end of a word is its final letter"
+        },
+        {
+         "text": "with",
+         "at": 20,
+         "note": "with belongs to the phrase about ending, which asks for a final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "party",
+         "at": 14
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A creamy pudding is the last thing served at a celebration.",
+     "walkthrough": "'end' and 'with' pick the last letter of 'party'. The pudding is a decoy: trifle is a thing of little value.",
+     "definitionFit": "Each is a plaything or something of no real importance, and as verbs both mean to play idly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Trifle"
+    }
+   }
   },
   {
    "number": 29,
@@ -514,7 +1838,34 @@
      }
     ]
    },
-   "solution": "ELECTRICEEL"
+   "solution": "ELECTRICEEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A shocking swimmer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A shocking swimmer",
+       "at": 0,
+       "note": "not somebody hopeless in the pool but a creature that delivers a jolt of current"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'shocking' is literal: the swimmer gives out hundreds of volts.",
+     "definitionFit": "This long South American fish stuns its prey with a high-voltage discharge."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shocking"
+    }
+   }
   }
  ]
 }
