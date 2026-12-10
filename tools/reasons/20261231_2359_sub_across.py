@@ -22,7 +22,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "page whose held clues hold a neighbouring print column's words (a box or row across a sub-column cut), read again with the number-cluster cuts of every window"
-REREAD = "2026-12-10T23:59:00+00:00"  # placeholder land_batch.sh stamps with the push time; old code keeps reading minutes after it: hand-stamp ~25 min past
+REREAD = "2026-12-10T17:12:00+00:00"  # placeholder land_batch.sh stamps with the push time; old code keeps reading minutes after it: hand-stamp ~25 min past
 DATA = Path(__file__).resolve().parent.parent / "data"
 NAMED = frozenset({"times-940", "times-2042"})
 
