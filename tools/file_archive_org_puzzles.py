@@ -18987,6 +18987,12 @@ def clue_solved_for(old, puzzle, verdict):
     return puzzle
 
 
+def clue_solved_lights(verdict):
+    """The light ids of `verdict`'s solution.clueSolved: words clue_solved_reads solved here, never the print's."""
+    sol = verdict.get("solution")
+    return set((sol.get("clueSolved") if isinstance(sol, dict) else None) or ())
+
+
 def mark_clue_solved(old, verdict, answered):
     """Record in held file `old` (merged in place by merge_answers, `answered` its changes) which of
     its answers are clue_solved_reads' (verdict solution.clueSolved), never the paper's: solutions
@@ -41080,7 +41086,8 @@ def decide(verdict, puzzle, series, puzzles, held, commit, path=filer_path, befo
     if mended is not None:
         verdict["mended"] = mended[1]
         clash = {}
-        answered = merge_answers(mended[0], clue_solved_for(mended[0], puzzle, verdict), reread=reread, drop=drop, conflicts=clash)
+        answered = merge_answers(mended[0], clue_solved_for(mended[0], puzzle, verdict), reread=reread, drop=drop, conflicts=clash,
+                                 mark_agreed=True, ours=clue_solved_lights(verdict))
         note_conflicts(verdict, clash)
         mark_clue_solved(mended[0], verdict, answered)
         if answered:
@@ -41097,7 +41104,8 @@ def decide(verdict, puzzle, series, puzzles, held, commit, path=filer_path, befo
         verdict["skip"] = "a clue is blank: only a puzzle with every clue goes to the corpus"
         old = json.loads(held_path.read_text()) if held_path.exists() else None
         clash = {}
-        answered = old is not None and merge_answers(old, clue_solved_for(old, puzzle, verdict), reread=reread, drop=drop, conflicts=clash)
+        answered = old is not None and merge_answers(old, clue_solved_for(old, puzzle, verdict), reread=reread, drop=drop, conflicts=clash,
+                                 mark_agreed=True, ours=clue_solved_lights(verdict))
         note_conflicts(verdict, clash)
         if answered:
             mark_clue_solved(old, verdict, answered)
@@ -41118,7 +41126,7 @@ def decide(verdict, puzzle, series, puzzles, held, commit, path=filer_path, befo
         outvoted = clear_outvoted(old, puzzle, verdict)
         if outvoted:
             verdict["outvoted"] = outvoted
-        answered = merge_answers(old, puzzle, keep=True)
+        answered = merge_answers(old, puzzle, keep=True, mark_agreed=True, ours=clue_solved_lights(verdict))
         if outvoted:
             answered = {**{k: None for k in outvoted}, **(answered or {})}
         if answered:
@@ -41153,7 +41161,8 @@ def decide(verdict, puzzle, series, puzzles, held, commit, path=filer_path, befo
     # An answers-only reading drops no held answer it did not read again (reread above; a stale short read
     # of times-16268 would have dropped 11), complete() or not.
     clash = {}
-    answered = old is not None and merge_answers(old, clue_solved_for(old, puzzle, verdict), reread=reread, drop=drop, conflicts=clash)
+    answered = old is not None and merge_answers(old, clue_solved_for(old, puzzle, verdict), reread=reread, drop=drop, conflicts=clash,
+                                 mark_agreed=True, ours=clue_solved_lights(verdict))
     note_conflicts(verdict, clash)
     if answered:
         mark_clue_solved(old, verdict, answered)
@@ -43350,7 +43359,7 @@ def clues_agree(old, puzzle):
     return alike >= CLUES_AGREE_SHARE * len(both)
 
 
-def merge_answers(old, puzzle, tool=TOOL, reread=False, keep=False, drop=(), conflicts=None):
+def merge_answers(old, puzzle, tool=TOOL, reread=False, keep=False, drop=(), conflicts=None, mark_agreed=False, ours=()):
     """{light: its answer now (None: dropped)} after taking `puzzle`'s
     answers into the held filing `old` (in place): each light this reading
     answers takes its answer, and a held answer a new one crosses on
@@ -43369,15 +43378,34 @@ def merge_answers(old, puzzle, tool=TOOL, reread=False, keep=False, drop=(), con
     "held"}} for the verdict's heldClash (sundaytimes-4040: one misread FATE for FOIL dropped the
     held SPIRITLEVEL and EMBRYO it crossed). {} when `old` is not
     `tool`'s or lies on another grid. A model-solved file's solutions.printed
-    follows the changes (sync_printed)."""
+    follows the changes (sync_printed). With `mark_agreed` (decide's readings of the paper's grid), a
+    held light of ours (no printed or graded entry) that the reading answers alike is the print's too: it
+    joins solutions.printed and the returned dict, its answer unchanged (agreed_printed); the lights in
+    `ours` (the verdict's clueSolved: words this tool solved, in the reading) never count as print."""
     if (old.get("source") or {}).get("acquiredBy") != tool \
             or trove_solution_ocr.puzzle_grid(old) != trove_solution_ocr.puzzle_grid(puzzle):
         return {}
     if not clues_agree(old, puzzle):
         return {}
     changed = _merge_answers(old, puzzle, reread, keep, drop, conflicts)
+    if mark_agreed:
+        changed = {**changed, **agreed_printed(old, puzzle, ours, changed)}
     sync_printed(old, changed)
     return changed
+
+
+def agreed_printed(old, puzzle, ours=(), changed=()):
+    """{light: answer} of the lights of model-solved held file `old` that `puzzle`, a reading of the paper's
+    grid, answers just as `old` holds them, and that solutions.printed or graded do not list yet: our guess
+    the print agrees with. Not a light in `ours` (words this tool solved from the clues, which the reading
+    carries) nor in `changed` (merge_answers took those already). {} for a file no model solved."""
+    sol = old.get("solutions") or {}
+    if "model" not in provenance.solution_detail(old):
+        return {}
+    done = set(sol.get("printed") or ()) | set(sol.get("graded") or ()) | set(ours) | set(changed)
+    read = {entry_id(e): e["solution"] for e in puzzle["entries"] if e.get("solution")}
+    return {lid: e["solution"] for e in old["entries"] for lid in [entry_id(e)]
+            if e.get("solution") and lid not in done and read.get(lid) == e["solution"]}
 
 
 def note_conflicts(verdict, conflicts):

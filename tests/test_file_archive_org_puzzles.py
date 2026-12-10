@@ -6450,6 +6450,25 @@ got = f.merge_answers(held, answered(["BAT", "BID", "TOE", "DOE"]))
 check("a later grid reading of our light is the print's: it moves into printed, the count follows",
       ({"1-down": "BID"}, "BID", "4"),
       (got, held["solutions"]["printed"].get("1-down"), f.provenance.PRINTED_COUNT.search(held["solutions"]["check"])[1]))
+# mark_agreed: a reading of the paper's grid that answers one of our lights as we hold it makes it the print's
+# (solutions.printed, the count its check states); a clue-solved light the reading carries (`ours`) never is.
+held = answered(["BAT", "BAD", "TOE", "DOE"])
+held["solutions"] = {"origin": "model", "model": "opus", "date": "2026-10-04", "printed": {"1-across": "BAT"},
+                     "check": "4 entries; agrees with the 1 answers the paper printed"}
+got = f.merge_answers(held, answered(["BAT", "BAD", "TOE", "DOE"]), mark_agreed=True, ours={"2-down"})
+check("a reading that agrees with a light of ours marks it printed, the count follows; a clue-solved light does not",
+      ({"1-down": "BAD", "4-across": "DOE"}, {"1-across": "BAT", "1-down": "BAD", "4-across": "DOE"}, "3"),
+      (got, held["solutions"]["printed"], f.provenance.PRINTED_COUNT.search(held["solutions"]["check"])[1]))
+held = answered(["BAT", "BAD", "TOE", "DOE"])
+held["solutions"] = {"origin": "model", "model": "opus", "date": "2026-10-04", "printed": {}}
+got = f.merge_answers(held, answered(["BAT", "BAD", "TOE", "DOE"]))
+check("without mark_agreed an agreeing reading marks nothing", ({}, {}), (got, held["solutions"]["printed"]))
+held = answered(["BAT", "BAD", "TOE", "DOE"])
+held["solutions"] = {"origin": "model", "model": "opus", "date": "2026-10-04"}
+got = f.merge_answers(held, answered(["BAT", None, None, None]), keep=True, mark_agreed=True)
+check("a held-whole merge (keep) marks the light the reading agrees on printed; the others stay ours",
+      ({"1-across": "BAT"}, {"1-across": "BAT"}), (got, held["solutions"]["printed"]))
+
 held = answered(["BAT", None, "TOE", "DOE"])
 held["solutions"] = {"origin": "writeup", "blog": "b", "partial": ["1-down"]}
 cs_verdict = {"solution": {"clueSolved": {"1-down": "BAD"}}}
