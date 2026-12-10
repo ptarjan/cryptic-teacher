@@ -7,6 +7,8 @@ tools/progress.py for the phases and the backfill's dating).
     python3 tools/progress_record.py backfill   # every day before the first one held
     python3 tools/progress_record.py backfill-queue   # downloaded/queued on days without them,
                                                       # dated off the media disk (edition_backlog.dated)
+    python3 tools/progress_record.py backfill-recoverable   # recoverable on days without it,
+                                                            # from the saved dated coverage ledgers
 """
 import collections
 import datetime
@@ -301,7 +303,7 @@ def record(today=None):
     return days[today]
 
 
-#: Numbers only: {"at": day, "series": {s: [known, acquired, downloaded, queued]}}.
+#: Numbers only: {"at": day, "series": {s: [known, acquired, downloaded, queued, recoverable]}}.
 COUNTS = progress.ROOT / "tools" / "data" / "progress_counts.json"
 
 
@@ -315,7 +317,9 @@ def write_counts(today):
     queue = guard_queue(backlog() or {}, progress.load(), today)
     led =ledger.get("series", {})
     series = {s: [*(progress.own(led[s]) if s in led else [None, None]),
-                  *queue.get(s, [None, None])] for s in sorted(led.keys() | queue.keys())}
+                  *queue.get(s, [None, None]),
+                  progress.recoverable(led[s]) if s in led else None]
+              for s in sorted(led.keys() | queue.keys())}
     COUNTS.write_text(json.dumps({"at": today, "series": series}, sort_keys=True, separators=(",", ":")) + "\n")
     print(f"{len(series)} series' counts for {today} saved")
     return 0
@@ -333,7 +337,8 @@ def held_counts(today, days):
     if held and age <= 1:
         print(f"counts from {COUNTS.name}, {held['at']}")
         sv = held["series"]
-        return ({"series": {s: {"exist": c[0], "filed": c[1]} for s, c in sv.items() if c[0] is not None}},
+        return ({"series": {s: {"exist": c[0], "filed": c[1], "recoverable": c[4] if len(c) > 4 else None}
+                            for s, c in sv.items() if c[0] is not None}},
                 {s: c[2:4] for s, c in sv.items() if c[2] is not None})
     prev = [d for d in days if d < today]
     print(f"::warning::{COUNTS.name} is {'missing' if age is None else f'{age} days old'}: "
@@ -341,7 +346,8 @@ def held_counts(today, days):
     if not prev:
         return None, None
     last = days[max(prev)]
-    return ({"series": {s: {"exist": c[0], "filed": c[1]} for s, c in last.items() if c[0] is not None}},
+    return ({"series": {s: {"exist": c[0], "filed": c[1], "recoverable": c[7]}
+                        for s, c in last.items() if c[0] is not None}},
             {s: c[5:7] for s, c in last.items() if len(c) > 6 and c[5] is not None})
 
 
@@ -423,11 +429,34 @@ def fill_queue(days, hist):
         for s, (got, queued) in counts.items():
             if not got or (counted and (s not in row or row[s][progress.DOWNLOADED] is None)):
                 continue
-            c = row.setdefault(s, [None, None, 0, 0, 0, None, None])
+            c = row.setdefault(s, [None, None, 0, 0, 0, None, None, None])
             if c[progress.DOWNLOADED] is None or c[progress.DOWNLOADED] == 0:
-                c[progress.DOWNLOADED:] = [got, queued]
+                c[progress.DOWNLOADED:progress.QUEUED + 1] = [got, queued]
                 filled.add(day)
     return sorted(filled)
+
+
+def fill_recoverable(days, ledgers):
+    """days with `recoverable` filled, from each day's saved ledger (`ledgers`:
+    {day: ledger}), for every series of a day that has a known and no
+    recoverable; a recorded count is kept. Returns the days it filled."""
+    filled = set()
+    for day, ledger in ledgers.items():
+        led = ledger.get("series", {})
+        for s, c in days.get(day, {}).items():
+            if s in led and c[progress.KNOWN] is not None and c[progress.RECOVERABLE] is None:
+                c[progress.RECOVERABLE] = progress.recoverable(led[s])
+                filled.add(day)
+    return sorted(filled)
+
+
+def backfill_recoverable():
+    """fill_recoverable() over the history from the saved dated ledgers."""
+    days = progress.load()
+    ledgers = {d: led for d in days if (led := ledger_on(d))}
+    filled = fill_recoverable(days, ledgers)
+    progress.save(days)
+    return filled
 
 
 def backfill_queue():
@@ -461,6 +490,9 @@ def main(argv):
     elif argv[1:] == ["backfill-queue"]:
         filled = backfill_queue()
         print(f"downloaded/queued filled on {len(filled)} day(s): {filled[:1]}..{filled[-1:]}")
+    elif argv[1:] == ["backfill-recoverable"]:
+        filled = backfill_recoverable()
+        print(f"recoverable filled on {len(filled)} day(s): {filled[:1]}..{filled[-1:]}")
     else:
         print(__doc__)
         return 2

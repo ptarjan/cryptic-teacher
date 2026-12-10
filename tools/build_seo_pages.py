@@ -2063,11 +2063,14 @@ def setter_pages():
 # -------------------------------------------------------------- progress page
 
 # Every known puzzle is at one stage: hinted, or at the next thing it needs.
-# The whole page is these five, with these colours, in this order. The last
-# holds puzzles never downloaded and scans that gave no puzzle: either way a
-# (better) copy has to be found.
+# The whole page is these six, with these colours, in this order. "Found, to
+# retry" is what the coverage ledger flags actionable that is not an unread
+# scan: a source is known and a reread, a fix or a fetch would file it (blank
+# clues, no grid, a book not split, ...). The last is the rest: puzzles with no
+# source found (most), and ones parked as not recoverable (answers only, by hand
+# only): a (better) copy has to be found.
 STAGES = (("hinted", "Hinted"), ("solved", "Need hints"), ("filed", "Need answers, then hints"),
-          ("queued", "Scans to read"), ("known", "Still to find"))
+          ("queued", "Scans to read"), ("reread", "Found, to retry"), ("known", "Still to find"))
 CHART_DAYS = 45   # days of history /progress/ charts
 PACE_DAYS = 7     # the days a pace, and so every date, is measured over
 # Scans to read is dated only while scans were read in the last READING_DAYS:
@@ -2075,6 +2078,10 @@ PACE_DAYS = 7     # the days a pace, and so every date, is measured over
 # burst dates nothing. Read is downloaded less unread, so a batch of new scans
 # that outgrew the reading for a day does not look like a stopped reader.
 READING_DAYS = 3
+# The stages that never get a date: their pace predicts nothing (most of "Still
+# to find" has no source to find; "Found, to retry" is fixed by code and
+# hand work, not at a steady rate).
+UNDATED = ("reread", "known")
 
 
 def short_day(iso):
@@ -2091,8 +2098,9 @@ def nice_step(top, ticks=4):
 def at_stages(chain):
     """A progress.nested() chain as the puzzles at each of STAGES; they add up
     to the known."""
-    known, downloaded, filed, solved, hinted = chain
-    return [hinted, solved - hinted, filed - solved, downloaded - filed, known - downloaded]
+    known, downloaded, filed, solved, hinted, reachable = chain
+    return [hinted, solved - hinted, filed - solved, downloaded - filed, reachable - downloaded,
+            known - reachable]
 
 
 def waits(days, today):
@@ -2112,6 +2120,8 @@ def waits(days, today):
         fell = -(progress.steady_rate(points, PACE_DAYS) or 0)
         if STAGES[i][0] == "queued" and (progress.rate(read, READING_DAYS) or 0) < 1:
             fell = 0   # not being read now: last week's pace says nothing
+        if STAGES[i][0] in UNDATED:
+            fell = 0
         out.append(0 if n <= 0 else n / fell if fell >= 1 else None)
     # Need hints is refilled as puzzles get answers, so it stays level while hints
     # are written: it empties when both queues have been hinted.
@@ -2142,13 +2152,13 @@ def stage_bar(counts):
 
 
 def stage_table(counts, wait, today):
-    """The bar's key: each stage, its puzzles and the day it is done. "Still to
-    find" (class "known") gets no date: most of those puzzles have no source,
-    so their pace predicts nothing; it reads "no date yet", or "done" at 0."""
+    """The bar's key: each stage, its puzzles and the day it is done. The
+    UNDATED stages ("Found, to retry", "Still to find") get no date: their
+    pace predicts nothing; they read "no date yet", or "done" at 0."""
     def when(i, cls, n):
         if i == 0:
             return ""
-        if cls == "known":
+        if cls in UNDATED:
             return "no date yet" if n > 0 else "done"
         return done_by(wait[i], today)
     rows = [f'<tr><td><span class="key-dot ph-{cls}"></span>{label}</td><td>{n:,}</td>'

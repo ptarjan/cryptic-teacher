@@ -39,10 +39,18 @@ rows = [("times-1", "times", "2026-10-01", "2026-10-01", True),
 ledgers = {"2026-10-03": {"series": {"times": {"exist": 10, "filed": 3}}}}
 days = R.backfill_days(rows, {"times-2": "2026-10-04"}, ledgers, "2026-10-04")
 assert list(days) == ["2026-10-01", "2026-10-02", "2026-10-03", "2026-10-04"], list(days)
-assert days["2026-10-01"] == {"times": [None, None, 2, 1, 1, None, None]}, days["2026-10-01"]
-assert days["2026-10-03"] == {"azed": [None, None, 1, 1, 1, None, None], "times": [10, 3, 3, 2, 1, None, None]}, days["2026-10-03"]
+assert days["2026-10-01"] == {"times": [None, None, 2, 1, 1, None, None, None]}, days["2026-10-01"]
+assert days["2026-10-03"] == {"azed": [None, None, 1, 1, 1, None, None, None],
+                              "times": [10, 3, 3, 2, 1, None, None, None]}, days["2026-10-03"]
 # times-2's hints date from its Annotate commit, not its filing.
-assert days["2026-10-04"]["times"] == [None, None, 3, 2, 2, None, None], days["2026-10-04"]
+assert days["2026-10-04"]["times"] == [None, None, 3, 2, 2, None, None, None], days["2026-10-04"]
+# A ledger with buckets gives the series' actionable puzzles; one saved without
+# buckets (progress_counts.json) its own `recoverable`; neither, None.
+bucketed = {"series": {"times": {"exist": 10, "filed": 3, "buckets": [
+    {"puzzles": 4, "actionable": True}, {"puzzles": 2, "actionable": True}, {"puzzles": 9, "actionable": False}]},
+    "azed": {"exist": 5, "filed": 1, "recoverable": 7}, "book": {"exist": 5, "filed": 1}}}
+assert P.day_row({}, bucketed) == {"times": [10, 3, 0, 0, 0, None, None, 6], "azed": [5, 1, 0, 0, 0, None, None, 7],
+                                   "book": [5, 1, 0, 0, 0, None, None, None]}, P.day_row({}, bucketed)
 
 path = Path(os.environ["TMP"]) / "progress.json"
 P.save(days, path)
@@ -53,7 +61,7 @@ assert '"times":[10,3,3,2,1]' in path.read_text(), path.read_text()
 # The read queue: downloaded and queued, recorded on two nights.
 days["2026-10-05"] = P.day_row({"times": [3, 2, 2], "azed": [1, 1, 1]}, None, {"times": [100, 40]})
 days["2026-10-07"] = P.day_row({"times": [3, 2, 2], "azed": [1, 1, 1]}, None, {"times": [110, 30]})
-assert days["2026-10-07"]["times"] == [None, None, 3, 2, 2, 110, 30]
+assert days["2026-10-07"]["times"] == [None, None, 3, 2, 2, 110, 30, None]
 P.save(days, path)
 assert P.load(path) == days
 
@@ -66,14 +74,16 @@ hist = E.history(scans, ["2026-10-01", "2026-10-02", "2026-10-03", "2026-10-05"]
 assert hist["2026-10-01"] == {} and hist["2026-10-02"] == {"times": [1, 1]}, hist
 assert hist["2026-10-03"] == {"times": [2, 1], "canberra": [1, 1]}, hist
 q = {d: {s: list(c) for s, c in r.items()} for d, r in days.items()}
-q["2026-10-04"]["times"][5:] = [0, 0]   # a bogus zero is replaced
+q["2026-10-04"]["times"][5:7] = [0, 0]   # a bogus zero is replaced
+q["2026-10-04"]["times"][7] = 9           # and the recoverable beside it is kept
 hist["2026-10-04"] = hist["2026-10-03"]
 assert R.fill_queue(q, hist) == ["2026-10-02", "2026-10-03", "2026-10-04"]
-assert q["2026-10-04"]["times"][5:] == [2, 1] and "canberra" not in q["2026-10-04"], q["2026-10-04"]
-assert q["2026-10-03"]["times"] == [10, 3, 3, 2, 1, 2, 1] and q["2026-10-03"]["canberra"] == [None, None, 0, 0, 0, 1, 1], q
-assert q["2026-10-05"]["times"][5:] == [100, 40], "a recorded night is kept"
+assert q["2026-10-04"]["times"][5:] == [2, 1, 9] and "canberra" not in q["2026-10-04"], q["2026-10-04"]
+assert q["2026-10-03"]["times"] == [10, 3, 3, 2, 1, 2, 1, None] \
+    and q["2026-10-03"]["canberra"] == [None, None, 0, 0, 0, 1, 1, None], q
+assert q["2026-10-05"]["times"][5:7] == [100, 40], "a recorded night is kept"
 assert "canberra" not in q["2026-10-05"], "a counted night's missing series stays missing"
-assert all(a >= b for r in q.values() for c in r.values() for a, b in zip(P.nested(c), P.nested(c)[1:]))
+assert all(a >= b for r in q.values() for c in r.values() for a, b in zip(P.nested(c)[:5], P.nested(c)[1:5]))
 
 # One puzzle a series and print date, however many copies are on disk: the
 # Gale Times and archive.org's NewsUK Times hold the same 1970-1999 dates, and
@@ -132,8 +142,21 @@ with tempfile.TemporaryDirectory() as t:
     assert E.listener_counts(inbox, store) == [8, 2, 6, 2], E.listener_counts(inbox, store)
 
 live = P.with_today(days, {"times": [5, 4, 3], "azed": [1, 1, 1]}, "2026-10-08")
-assert live["2026-10-08"] == {"azed": [None, None, 1, 1, 1, None, None], "times": [10, 3, 5, 4, 3, 110, 30]}, live["2026-10-08"]
-assert P.totals(live["2026-10-08"]) == [10, 3, 6, 5, 4, 110, 30]
+assert live["2026-10-08"] == {"azed": [None, None, 1, 1, 1, None, None, None],
+                              "times": [10, 3, 5, 4, 3, 110, 30, None]}, live["2026-10-08"]
+assert P.totals(live["2026-10-08"]) == [10, 3, 6, 5, 4, 110, 30, None]
+# The recoverable count carries forward like the queue: from the newest earlier
+# night that has it, and a day's own is kept.
+fixed = {"2026-10-05": {"times": [10, 3, 3, 2, 2, 100, 40, 12]}, "2026-10-06": {"times": [10, 3, 3, 2, 2, 100, 40, None]}}
+assert P.with_today(fixed, {"times": [4, 3, 2]}, "2026-10-07")["2026-10-07"]["times"] == [10, 3, 4, 3, 2, 100, 40, 12]
+assert P.with_today({**fixed, "2026-10-07": {"times": [None, None, 0, 0, 0, None, None, 5]}},
+                    {"times": [4, 3, 2]}, "2026-10-07")["2026-10-07"]["times"] == [10, 3, 4, 3, 2, 100, 40, 5]
+# Filling it from saved ledgers: only the days that have a known and no count.
+fd = {"2026-10-05": {"times": [10, 3, 3, 2, 2, 100, 40, None], "azed": [None, None, 1, 1, 1, None, None, None]},
+      "2026-10-06": {"times": [10, 3, 3, 2, 2, 100, 40, 99]}, "2026-10-07": {"times": [10, 3, 3, 2, 2, None, None, None]}}
+assert R.fill_recoverable(fd, {"2026-10-05": bucketed, "2026-10-06": bucketed}) == ["2026-10-05"]
+assert fd["2026-10-05"]["times"][7] == 6 and fd["2026-10-05"]["azed"][7] is None
+assert fd["2026-10-06"]["times"][7] == 99 and fd["2026-10-07"]["times"][7] is None
 pts = P.series_of(live, P.HINTED)
 assert P.daily(pts)[-1] == ("2026-10-08", 1), P.daily(pts)
 # Three puzzles hinted in the seven days since 10-01 (times-2, azed-9, the
@@ -151,20 +174,37 @@ cases = [[100, 90, 40, 30, 20, 500, 400],   # unread capped at known - filed = 6
          [50, 5, 30, 40, 45, None, None]]       # stale solved/hinted above filed
 for c in cases:
     n = P.nested(c)
-    assert all(a >= b for a, b in zip(n, n[1:])), (c, n)
-assert P.nested(cases[0]) == [100, 100, 40, 30, 20] and P.nested(cases[1]) == [100, 50, 40, 30, 20]
-assert P.nested(cases[2]) == [76, 76, 76, 76, 76]
+    assert all(a >= b for a, b in zip(n[:5], n[1:5])) and n[0] >= n[5] >= n[1], (c, n)
+assert P.nested(cases[0]) == [100, 100, 40, 30, 20, 100] and P.nested(cases[1]) == [100, 50, 40, 30, 20, 50]
+assert P.nested(cases[2]) == [76, 76, 76, 76, 76, 76]
 tot = P.nested_totals(dict(enumerate(cases)))
-assert all(a >= b for a, b in zip(tot, tot[1:])), tot
-assert tot == [sum(P.nested(c)[i] for c in cases) for i in range(5)]
+assert all(a >= b for a, b in zip(tot[:5], tot[1:5])) and tot[0] >= tot[5] >= tot[1], tot
+assert tot == [sum(P.nested(c)[i] for c in cases) for i in range(6)]
+# The recoverable puzzles that are not unread scans sit between downloaded and
+# known (the page's "Found, to retry"): the queue is taken off them, the rest
+# is capped at what is known and not yet downloaded, and it is never negative
+# or there for a series the ledger does not count. A row saved before the
+# field existed (seven long) reads as having none.
+assert P.nested([100, 90, 40, 30, 20, 50, 10, 25]) == [100, 50, 40, 30, 20, 65]
+assert P.nested([100, 90, 40, 30, 20, 50, 10, 500]) == [100, 50, 40, 30, 20, 100], "capped at known"
+assert P.nested([100, 90, 40, 30, 20, 50, 10, 4]) == [100, 50, 40, 30, 20, 50], "fewer than queued: none to retry"
+assert P.nested([None, None, 40, 30, 20, 50, 10, 25]) == [50, 50, 40, 30, 20, 50], "no ledger: no retry"
+assert P.nested([100, 90, 40, 30, 20, 50, 10]) == [100, 50, 40, 30, 20, 50]
+nest_tot = P.nested_totals({"a": [100, 90, 40, 30, 20, 50, 10, 25], "b": [10, 10, 12, 12, 12, 3, 3, 9]})
+assert nest_tot == [112, 62, 52, 42, 32, 77], nest_tot   # b: more filed than known, so nothing to retry
+stages = B.at_stages(nest_tot)
+assert stages == [32, 10, 10, 10, 15, 35] and sum(stages) == nest_tot[0] and min(stages) >= 0, stages
 
 assert [B.done_by(w, "2026-12-08") for w in (None, 0, .2, 5, 120)] == \
     ["no date yet", "done", "9 Dec", "13 Dec", "Apr 2027"]
 
-# "Still to find" never gets a date: its pace predicts nothing.
+# "Still to find" and "Found, to retry" never get a date: their pace predicts nothing.
 for n, shown in ((7, "no date yet"), (0, "done")):
-    last = B.stage_table([5, 4, 3, 2, n], [0, 1, 2, 3, 1], "2026-12-08").split("<tr>")[-1]
-    assert last.endswith(f"<td>{shown}</td></tr></table>"), last
+    rows6 = B.stage_table([5, 4, 3, 2, n, n], [0, 1, 2, 3, 1, 1], "2026-12-08").split("<tr>")[-2:]
+    for last in rows6:
+        assert last.endswith(f"<td>{shown}</td></tr></table>") or last.endswith(f"<td>{shown}</td></tr>"), last
+assert [c for c, _ in B.STAGES][-2:] == ["reread", "known"]
+assert B.UNDATED == ("reread", "known")
 
 P.HISTORY = path
 
@@ -199,11 +239,17 @@ want = B.at_stages(P.nested_totals(P.with_today(P.load(path), P.index_counts(idx
 trs = re.findall(r'<tr><td><span class="key-dot ph-([a-z]+)"></span>([^<]+)</td><td>([\d,]+)</td>', main)
 assert [(c, l) for c, l, _ in trs] == list(B.STAGES), trs
 assert [int(n.replace(",", "")) for *_, n in trs] == want, (trs, want)
-assert f"<h2>All {sum(want):,} puzzles" in main and len({c for c, _ in B.STAGES}) == 5
+assert f"<h2>All {sum(want):,} puzzles" in main and len({c for c, _ in B.STAGES}) == 6 == len(want)
 assert f"{want[1] + want[2]:,} of the {sum(want[:3]):,} puzzles on the site still need hints" in main, main[:600]
 # Dates: a queue that fell 10 a day from 50 is 5 days off, one that grew has none.
 fall = {f"2026-10-0{i}": {"times": [200, None, 100, 50 + i * 10, 50, 150, 10 + i]} for i in (1, 2)}
-assert B.waits(fall, "2026-10-02") == [0, None, 3.0, None, 88.0], B.waits(fall, "2026-10-02")
+assert B.waits(fall, "2026-10-02") == [0, None, 3.0, None, 0, None], B.waits(fall, "2026-10-02")
+# A stage with puzzles in it that is never dated stays None however fast it shrinks: the
+# retry stage fell 100 a day here, and no date comes of it.
+retry = {f"2026-10-0{i}": {"times": [400, None, 100, 50, 50, 150, 10, 410 - i * 100]} for i in (1, 2)}
+assert B.at_stages(P.nested_totals(retry["2026-10-02"])) == [50, 0, 50, 10, 200, 90], \
+    B.at_stages(P.nested_totals(retry["2026-10-02"]))
+assert B.waits(retry, "2026-10-02")[4:] == [None, None], B.waits(retry, "2026-10-02")
 # Need hints stays level while answers feed it: it is done when both queues are hinted.
 level = {f"2026-10-0{i}": {"times": [200, None, 100, 60 + i * 10, 50 + i * 10, 150, 10]} for i in (1, 2)}
 assert B.waits(level, "2026-10-02")[:3] == [0, 3.0, 2.0], B.waits(level, "2026-10-02")
@@ -239,14 +285,28 @@ idx2 = {"puzzles": [{"series": "times", "hasSolutions": True, "annotated": True}
                    + [{"series": "azed", "hasSolutions": True, "annotated": True}]}
 ided(idx2)
 live = P.with_today(P.load(path), P.index_counts(idx2["puzzles"]), "2026-10-09")["2026-10-09"]
-assert live == {"times": [10, 3, 10, 8, 6, 30, 4], "azed": [None, None, 1, 1, 1, None, None]}, live
+assert live == {"times": [10, 3, 10, 8, 6, 30, 4, None], "azed": [None, None, 1, 1, 1, None, None, None]}, live
 chain = P.nested_totals(live)
-assert chain == [11, 11, 11, 9, 7], chain   # times: known 10, downloaded 10 + min(4, 0)
-assert all(a >= b for a, b in zip(chain, chain[1:])), chain
+assert chain == [11, 11, 11, 9, 7, 11], chain   # times: known 10, downloaded 10 + min(4, 0)
+assert all(a >= b for a, b in zip(chain[:5], chain[1:5])) and chain[0] >= chain[5] >= chain[1], chain
 html = B.progress_page(idx2, now=datetime(2026, 10, 9, 14, 5))
 want = "As of 14:05 on 9 Oct."
 assert want in html, re.search(r"As of[^<]*", html).group(0)
 assert P.load(path)["2026-10-09"]["times"][2:5] == [4, 3, 2], "the build never writes the history"
+# The page shows the stage between the scans and what has no source: known 30,
+# 10 filed, 4 unread, 20 recoverable of which the 4 are the unread, so 16 are to
+# retry, leaving none with no source; the six rows add up to the known.
+night["2026-10-09"]["times"] = [30, 3, 4, 3, 2, 30, 4, 20]
+P.save(night, path)
+html = B.progress_page(idx2, now=datetime(2026, 10, 9, 14, 5))
+main = html.split("<main", 1)[1].split("</main>")[0]
+trs = re.findall(r'<tr><td><span class="key-dot ph-([a-z]+)"></span>([^<]+)</td><td>([\d,]+)</td><td>([^<]*)</td>', main)
+assert [(c, l) for c, l, *_ in trs] == list(B.STAGES), trs
+shown = [int(n.replace(",", "")) for _, _, n, _ in trs]
+assert shown == [7, 2, 2, 4, 16, 0] and sum(shown) == 31, shown   # times' 30 known + azed's 1
+assert [d for *_, d in trs][-2:] == ["no date yet", "done"], trs
+night["2026-10-09"]["times"] = [10, 3, 4, 3, 2, 30, 4]
+P.save(night, path)
 # One counting path: a night's row and the overlay apply the index's own tests.
 import inspect, fetch_puzzle
 assert "puzzle_is_solved(p)" in inspect.getsource(fetch_puzzle.index_row)

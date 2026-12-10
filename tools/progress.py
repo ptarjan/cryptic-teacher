@@ -18,12 +18,19 @@ The phases, each a count of one series' puzzles on one day:
             Gale editions (file_archive_org_puzzles' papers), Gale Listener
             pages, Trove articles
   queued    of those, the ones never read (no ledger row holding a read)
+  recoverable  the missing puzzles the ledger flags `actionable`: a source is
+            known and a fix or a retry would file them (never-read scans,
+            blank clues, no grid, a book not split, ...). It includes the
+            queued ones, so queued is taken off it (nested() `reread`).
 
 A file counts as hinted only when it is also solved, so hinted <= solved <=
 filed. nested() puts every series in one chain, known >= downloaded >= filed
 >= solved >= hinted, where downloaded is filed plus queued: the scans on disk
 include editions already read and filed, so the raw downloaded is not a layer
-above filed. The funnel and the by-series bars draw that chain.
+above filed. A sixth link, `reachable`, is downloaded plus the recoverable
+puzzles that are not unread scans (the page's "Found, to retry"); known less
+reachable is what has no source found. The funnel and the by-series bars
+draw that chain.
 
 downloaded and queued count puzzles: one per newspaper print date (each
 edition prints one cryptic; a date on disk from both Gale and archive.org, or
@@ -61,8 +68,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 HISTORY = ROOT / "tools" / "data" / "progress.json"
-PHASES = ("known", "acquired", "filed", "solved", "hinted", "downloaded", "queued")
-KNOWN, ACQUIRED, FILED, SOLVED, HINTED, DOWNLOADED, QUEUED = range(len(PHASES))
+PHASES = ("known", "acquired", "filed", "solved", "hinted", "downloaded", "queued", "recoverable")
+KNOWN, ACQUIRED, FILED, SOLVED, HINTED, DOWNLOADED, QUEUED, RECOVERABLE = range(len(PHASES))
 
 
 def load(path=None):
@@ -137,6 +144,15 @@ def own(row):
     return [row["exist"] - gone, row["filed"] - gone]
 
 
+def recoverable(row):
+    """The puzzles one series' saved ledger row flags `actionable` (its
+    buckets'), or the row's own `recoverable` when it was saved without
+    buckets (progress_counts.json); None when it holds neither."""
+    if "buckets" in row:
+        return sum(b["puzzles"] for b in row["buckets"] if b.get("actionable"))
+    return row.get("recoverable")
+
+
 def day_row(files, ledger, backlog=None):
     """One day's {series: [count per PHASES]}: files is file_counts(), ledger
     is a saved coverage ledger or None, backlog edition_backlog.counts()'s
@@ -145,7 +161,8 @@ def day_row(files, ledger, backlog=None):
     backlog = backlog or {}
     return {s: [*(own(led[s]) if s in led else [None, None]),
                 *files.get(s, [0, 0, 0]),
-                *backlog.get(s, [None, None])]
+                *backlog.get(s, [None, None]),
+                recoverable(led[s]) if s in led else None]
             for s in sorted(files.keys() | led.keys() | backlog.keys())}
 
 
@@ -166,20 +183,23 @@ def with_today(days, files, today):
     index being built), and known/acquired and downloaded/queued each carried
     from the newest day that has them, so the page shows the build's own corpus."""
     days = dict(days)
-    carried, queue = {}, {}
+    carried, queue, fixable = {}, {}, {}
     for d in sorted(days):
         if d < today:
             for s, c in days[d].items():
                 if c[KNOWN] is not None:
                     carried[s] = c[:2]
                 if c[QUEUED] is not None:
-                    queue[s] = c[DOWNLOADED:]
+                    queue[s] = c[DOWNLOADED:QUEUED + 1]
+                if c[RECOVERABLE] is not None:
+                    fixable[s] = c[RECOVERABLE]
     row = {s: list(c) for s, c in days.get(today, {}).items()}
-    for s in files.keys() | carried.keys() | queue.keys() | row.keys():
+    for s in files.keys() | carried.keys() | queue.keys() | fixable.keys() | row.keys():
         old = row.get(s, [None] * len(PHASES))
         head = old[:2] if old[KNOWN] is not None else carried.get(s, [None, None])
-        tail = old[DOWNLOADED:] if old[QUEUED] is not None else queue.get(s, [None, None])
-        row[s] = head + list(files.get(s, [0, 0, 0])) + tail
+        tail = old[DOWNLOADED:QUEUED + 1] if old[QUEUED] is not None else queue.get(s, [None, None])
+        fix = old[RECOVERABLE] if old[RECOVERABLE] is not None else fixable.get(s)
+        row[s] = head + list(files.get(s, [0, 0, 0])) + tail + [fix]
     days[today] = dict(sorted(row.items()))
     return dict(sorted(days.items()))
 
@@ -188,19 +208,26 @@ FUNNEL = ("known", "downloaded", "filed", "solved", "hinted")
 
 
 def nested(c):
-    """[known, downloaded, filed, solved, hinted] for one series' row c, each
-    at most the one before. Downloaded is filed plus the unread scans, the
-    unread capped at what is known and not yet filed (a scan may hold a puzzle
-    already filed from another source). A series the ledger does not count has
-    no known, so its whole is its downloaded; known is never below it."""
-    known, _, filed, solved, hinted, _, queued = c
+    """[known, downloaded, filed, solved, hinted, reachable] for one series'
+    row c; the first five each at most the one before, reachable between known
+    and downloaded. Downloaded is filed plus the unread scans, the unread
+    capped at what is known and not yet filed (a scan may hold a puzzle
+    already filed from another source). Reachable is downloaded plus the
+    recoverable puzzles that are not unread scans (`reread`), capped at what is
+    known and not yet downloaded, never below 0. A series the ledger does not
+    count has no known, so its whole is its downloaded and it has no reread;
+    known is never below it."""
+    known, _, filed, solved, hinted, _, queued, fixable = [*c, *[None] * (len(PHASES) - len(c))]
     solved = min(solved, filed)
     hinted = min(hinted, solved)
     unread = queued or 0
     if known is not None:
         unread = min(unread, max(known - filed, 0))
     downloaded = filed + unread
-    return [max(known or 0, downloaded), downloaded, filed, solved, hinted]
+    reread = 0
+    if known is not None:
+        reread = min(max((fixable or 0) - (queued or 0), 0), max(known - downloaded, 0))
+    return [max(known or 0, downloaded), downloaded, filed, solved, hinted, downloaded + reread]
 
 
 def nested_totals(row):
