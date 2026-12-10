@@ -34,6 +34,11 @@
     "answer": "STAY",
     "sure": 96,
     "flag": false
+   },
+   "14-down": {
+    "answer": "PINPRICK",
+    "sure": 96,
+    "flag": false
    }
   }
  },
@@ -922,7 +927,28 @@
     "text": "Irritation caused by slight puncture",
     "enumeration": "8"
    },
-   "solution": "PINPRICK"
+   "solution": "PINPRICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Irritation",
+      "at": 0,
+      "meaning": "figuratively, a minor annoyance"
+     },
+     {
+      "text": "slight puncture",
+      "at": 21,
+      "meaning": "literally, a tiny hole made by something sharp"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue reads as one description, but each end defines the answer, first figuratively and then literally.",
+     "definitionFit": "Figuratively it is a petty annoyance; literally it is a tiny hole made by a sharp point."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -1078,7 +1104,58 @@
     "text": "Genetically primed to be retired, perhaps, toll around end of year",
     "enumeration": "6"
    },
-   "solution": "INBRED"
+   "solution": "INBRED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Genetically primed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "toll around",
+       "at": 43,
+       "note": "around means on every side, so one part encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to be retired, perhaps",
+       "at": 19,
+       "gives": "INBED",
+       "note": "someone who has retired for the night is in bed"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end of",
+         "at": 55,
+         "note": "the end of a word is its closing letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "year",
+         "at": 62
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's body is programmed to stop working until December or so.",
+     "walkthrough": "'Retired' suggests giving up work, but it means gone to sleep for the night.",
+     "definitionFit": "A quality fixed in someone by their genes from birth is one they are primed with."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "retired"
+    }
+   }
   },
   {
    "number": 18,
