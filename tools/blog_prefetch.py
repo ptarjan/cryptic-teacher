@@ -62,7 +62,7 @@ TITLES = {
     "toughie": (r"toughie", r"sunday|\bst\b"),
     "sundaytel": (r"\bst\b|sunday telegraph|sunday cryptic", r"toughie"),
     "sundaytough": (r"sunday toughie|\bst toughie", None),
-    "cryptic": (r"guardian|cryptic", r"quiptic|genius|prize"),
+    "cryptic": (r"guardian|cryptic", r"quiptic|genius"),  # the Saturday prize shares the number sequence
     "quiptic": (r"quiptic", None),
     "everyman": (r"everyman", None),
     "independent": (r"independent", r"sunday"),

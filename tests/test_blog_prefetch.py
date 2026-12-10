@@ -87,5 +87,9 @@ n = len(asked)
 check("a miss recorded by the old lookup is asked again", "miss", bp.prefetch(old, fs, date(2026, 11, 4)))
 check("... with a request", True, len(asked) > n)
 check("the old miss file is kept", True, (bp.DIR / "misses.json").exists())
+check("Saturday prize is the Guardian cryptic of that number", True,
+      bp.titled(post(10, "Guardian Saturday Prize Crossword 28,691 by Paul (26 February 2022)"), "cryptic", "28691"))
+check("a prize title of another number is not", False,
+      bp.titled(post(11, "Guardian Saturday Prize Crossword 28,692 by Paul"), "cryptic", "28691"))
 check("series with no blog", None, bp.host_of({"id": "metro-1", "number": 1}))
 sys.exit(1 if fails else 0)
