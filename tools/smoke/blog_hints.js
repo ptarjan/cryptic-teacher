@@ -256,8 +256,8 @@ function blogFact(want) {
     const title = registry["puzzle-title"].innerHTML;
     assert(/unverified answers/.test(title),
       `No ${unofficial.number} badges its title as unverified: ` + title);
-    assert(/hasn't published|not published/.test(title),
-      "the badge says the paper hasn't published these answers: " + title);
+    assert(/title="[^"]*\b(ours|our own)\b/.test(title),
+      "the badge says these answers are ours, not the paper's: " + title);
     // Nor on a blog's published solve: every Times Quick answer is read off
     // timesforthetimes, which anyone can look up, so none of them is ours.
     const blogBadged = allPuzzles.filter((p) => p.series === "timesquick" && p.solutionsUnofficial);
