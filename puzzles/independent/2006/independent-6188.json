@@ -16,8 +16,43 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "27 entries, 56 crossings, 0 conflicts, agrees with the 10 answers the paper printed",
+  "printed": {
+   "1-across": "ASLEEP",
+   "2-down": "SALVAGE",
+   "3-down": "EXTRACTOR",
+   "4-down": "PITTA",
+   "10-across": "SARABAND",
+   "13-down": "AGAMEMNON",
+   "15-across": "EMIR",
+   "16-down": "MINERAL",
+   "19-across": "ONFIRE",
+   "20-down": "ISSUE"
+  },
+  "looked": {
+   "5-down": {
+    "answer": "BUILDINGSOCIETY",
+    "sure": 98,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "ATTAINDER",
+    "sure": 82,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "LETSTWISTAGAIN",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +66,51 @@
     "text": "A former PM's been turned out",
     "enumeration": "6"
    },
-   "solution": "ASLEEP"
+   "solution": "ASLEEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "out",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "been turned",
+         "at": 14,
+         "note": "something that has been turned faces the other way, so it is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "former PM's",
+         "at": 2,
+         "gives": "PEELS",
+         "note": "Sir Robert Peel was a 19th-century British prime minister, here with his possessive S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A past prime minister has been evicted from office.",
+     "walkthrough": "'Turned out' reads as one phrase, but it splits: 'been turned' makes PEELS into SLEEP, and 'out' is left alone as the definition.",
+     "definitionFit": "Someone who is 'out' or 'out cold' is unconscious, dead to the world in slumber."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 2,
@@ -45,7 +124,58 @@
     "text": "Rescue first of lads imprisoned by brute",
     "enumeration": "7"
    },
-   "solution": "SALVAGE"
+   "solution": "SALVAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rescue",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "imprisoned by",
+       "at": 21,
+       "note": "imprisoned means locked up, so one part is held inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "brute",
+       "at": 35,
+       "gives": "SAVAGE",
+       "note": "a savage is a cruel, violent person"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first of",
+         "at": 7,
+         "note": "the first of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lads",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone frees one of several boys held captive by a thug.",
+     "walkthrough": "'First of' lads gives L, and 'imprisoned by' locks it inside SAVAGE.",
+     "definitionFit": "To save a ship, its cargo or any property from loss or wreck is to do this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "first"
+    }
+   }
   },
   {
    "number": 3,
@@ -59,7 +189,31 @@
     "text": "Fan of the dentist?",
     "enumeration": "9"
    },
-   "solution": "EXTRACTOR"
+   "solution": "EXTRACTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fan",
+      "at": 0,
+      "meaning": "a kitchen or bathroom appliance that draws out steam and stale air"
+     },
+     {
+      "text": "the dentist?",
+      "at": 7,
+      "meaning": "one who pulls out teeth"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is an admirer of the person who fixes their teeth.",
+     "walkthrough": "'Fan' looks like an admirer but is a machine. The question mark admits that a dentist is not usually called by this name.",
+     "definitionFit": "The kitchen appliance takes out stale air; a dentist takes out teeth."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Fan"
+    }
+   }
   },
   {
    "number": 4,
@@ -73,7 +227,29 @@
     "text": "Brightly-coloured bird given bread",
     "enumeration": "5"
    },
-   "solution": "PITTA"
+   "solution": "PITTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brightly-coloured bird",
+      "at": 0,
+      "meaning": "a small, vivid, ground-living bird of Asian and Australasian forests"
+     },
+     {
+      "text": "bread",
+      "at": 29,
+      "meaning": "a flat loaf from the Middle East that opens into a pocket"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone feeds crumbs to a vivid visitor in the garden.",
+     "definitionFit": "One is a vivid, stub-tailed tropical forest dweller; the other is the flat Middle Eastern loaf."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "given"
+    }
+   }
   },
   {
    "number": 5,
@@ -86,6 +262,36 @@
    "clue": {
     "text": "Don't be long, girl",
     "enumeration": "8"
+   },
+   "solution": "BEATRICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "girl",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BE A TRICE",
+     "parts": [
+      {
+       "words": "Don't be long",
+       "at": 0,
+       "note": "an order to take only a moment, which is what a trice is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tells a young woman to hurry back.",
+     "walkthrough": "A trice is an instant, so the order to be quick is recut without its spaces into a name.",
+     "definitionFit": "It is a female first name, as in Dante's beloved or the heroine of Much Ado About Nothing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "long"
+    }
    }
   },
   {
@@ -105,6 +311,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BUILDINGSOCIETY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Masons' group",
+      "at": 0,
+      "meaning": "masons put up walls, so this would be a club for people in their trade"
+     },
+     {
+      "text": "established financial organisation",
+      "at": 14,
+      "meaning": "a long-standing British kind of mutual lender, offering savings accounts and mortgages"
+     }
+    ],
+    "explanation": {
+     "surface": "Some Freemasons have set up a bank.",
+     "walkthrough": "'Masons' suggests the secret brotherhood, but these work in stone. The financial body is a British institution owned by its members that lends money for homes.",
+     "definitionFit": "Masons work in construction, so their club might be called this; in Britain it is a mutual savings and mortgage lender."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Masons'"
+    }
    }
   },
   {
@@ -118,6 +349,34 @@
    "clue": {
     "text": "One had no right to be given this punishment",
     "enumeration": "9"
+   },
+   "solution": "ATTAINDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One had no right to be given this punishment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One had no right to be given this punishment",
+       "at": 0,
+       "note": "not that the penalty was undeserved: it left the sufferer with no civil rights at all"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone complains of being punished unfairly.",
+     "walkthrough": "'Had no right' sounds like a complaint of injustice, but it is literal: in old English law, a person condemned for treason lost all civil rights.",
+     "definitionFit": "In old English law a traitor sentenced to death forfeited property and all civil rights by this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -131,6 +390,45 @@
    "clue": {
     "text": "Rascal's accent not initially recognisable",
     "enumeration": "5"
+   },
+   "solution": "ROGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rascal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not initially recognisable",
+       "at": 16,
+       "note": "what cannot be made out initially has its opening letter missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "accent",
+       "at": 9,
+       "gives": "BROGUE",
+       "note": "a brogue is a strong regional accent, especially an Irish one"
+      },
+      {
+       "gives": "B"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At first nobody can place the way a scoundrel speaks.",
+     "walkthrough": "'Not initially recognisable' takes the B, the initial letter, from BROGUE.",
+     "definitionFit": "Both words name a scoundrel, often a likeable one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "initially"
+    }
    }
   },
   {
@@ -144,6 +442,43 @@
    "clue": {
     "text": "Talked of fixing upper limit on prices",
     "enumeration": "7"
+   },
+   "solution": "CEILING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "upper limit on prices",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CEILING",
+     "indicators": [
+      {
+       "text": "Talked of",
+       "at": 0,
+       "note": "what is talked of is spoken, so go by how the word sounds rather than how it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fixing",
+       "at": 10,
+       "gives": "SEALING",
+       "note": "to fix or settle a deal is to seal it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People discussed setting a cap on what shops can charge.",
+     "walkthrough": "'Fixing' seems to act on the prices, but it stands alone for SEALING; 'Talked of' asks you to say that word.",
+     "definitionFit": "A cap on what may be charged, the top level allowed, is named after the top of a room."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Talked"
+    }
    }
   },
   {
@@ -167,6 +502,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LETSTWISTAGAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chubby Checker's suggestion for a fiddle encore?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Chubby Checker's suggestion for a fiddle encore?",
+       "at": 0,
+       "note": "Chubby Checker's 1961 dance hit has a title that proposes a repeat; take 'fiddle' as a swindle, not an instrument"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The rock and roll singer calls for a violinist to play one more piece.",
+     "walkthrough": "'Fiddle' suggests a violin, but it is a swindle, for which 'twist' is another word; 'encore' is the repeat.",
+     "definitionFit": "The singer's 1961 hit proposes another go at the dance, and to twist someone is to swindle them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fiddle"
+    }
    }
   },
   {
@@ -181,7 +545,46 @@
     "text": "Appeal by artist and musicians for some slow music",
     "enumeration": "8"
    },
-   "solution": "SARABAND"
+   "solution": "SARABAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "some slow music",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Appeal",
+       "at": 0,
+       "gives": "SA",
+       "note": "SA is short for sex appeal"
+      },
+      {
+       "words": "artist",
+       "at": 10,
+       "gives": "RA",
+       "note": "RA is a Royal Academician, a member of Britain's Royal Academy of Arts"
+      },
+      {
+       "words": "musicians",
+       "at": 21,
+       "gives": "BAND",
+       "note": "a group of musicians is a band"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter and some players plead for the tempo to drop.",
+     "definitionFit": "It is a stately Spanish dance in triple time, and the piece written for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Appeal"
+    }
+   }
   },
   {
    "number": 11,
@@ -194,6 +597,64 @@
    "clue": {
     "text": "I live near warm, west-facing region",
     "enumeration": "6"
+   },
+   "solution": "IBERIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "region",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "near",
+       "at": 7,
+       "note": "near means close to, so the parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I",
+       "at": 0
+      },
+      {
+       "words": "live",
+       "at": 2,
+       "gives": "BE",
+       "note": "to live is to exist, to be"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "west-facing",
+         "at": 18,
+         "note": "west is to the left on a map, so in an across clue this is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "warm",
+         "at": 12,
+         "gives": "AIR",
+         "note": "to air laundry is to warm it until it is fully dry"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone describes their home close to a balmy area that catches the evening sun.",
+     "walkthrough": "'Warm' looks like an adjective but is a verb, as in airing clothes; 'west-facing' makes AIR into RIA, and 'near' sets it beside the rest.",
+     "definitionFit": "It is the peninsula in south-west Europe shared by Spain and Portugal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "warm"
+    }
    }
   },
   {
@@ -207,6 +668,48 @@
    "clue": {
     "text": "Son given further tuition about being self-controlled",
     "enumeration": "10"
+   },
+   "solution": "RESTRAINED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "self-controlled",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 26,
+       "note": "about means around, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "given further tuition",
+       "at": 4,
+       "gives": "RETRAINED",
+       "note": "someone taught again has been retrained"
+      },
+      {
+       "words": "Son",
+       "at": 0,
+       "gives": "S",
+       "note": "S is the genealogical abbreviation for son"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boy gets extra lessons in keeping his temper.",
+     "walkthrough": "'About' seems to give the subject of the lessons, but it means 'around': RETRAINED goes round S.",
+     "definitionFit": "A person who holds back their feelings and impulses is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -221,7 +724,40 @@
     "text": "Among men, a corrupt ruler",
     "enumeration": "9"
    },
-   "solution": "AGAMEMNON"
+   "solution": "AGAMEMNON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ruler",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "corrupt",
+       "at": 13,
+       "note": "corrupt means spoiled or debased, so the letters are disordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Among men, a",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One of the males is a crooked king.",
+     "walkthrough": "'Corrupt' looks like an adjective for the ruler, but it is the anagram signal for AMONG MEN A.",
+     "definitionFit": "He was the king of Mycenae who led the Greeks against Troy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "corrupt"
+    }
+   }
   },
   {
    "number": 14,
@@ -234,6 +770,40 @@
    "clue": {
     "text": "Servant having quiet time",
     "enumeration": "4"
+   },
+   "solution": "PAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Servant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "quiet",
+       "at": 15,
+       "gives": "P",
+       "note": "P stands for piano, the musical instruction to play softly"
+      },
+      {
+       "words": "time",
+       "at": 21,
+       "gives": "AGE",
+       "note": "a long stretch of time, an era"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A member of the household staff enjoys a peaceful break.",
+     "definitionFit": "It is a boy attendant, in a noble household or a hotel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quiet"
+    }
    }
   },
   {
@@ -247,6 +817,44 @@
    "clue": {
     "text": "By the sound of it, cheap accommodation for such sorry types",
     "enumeration": "9"
+   },
+   "solution": "PENITENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "such sorry types",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "PENITENTS",
+     "indicators": [
+      {
+       "text": "By the sound of it",
+       "at": 0,
+       "note": "this says to go by how the words are heard, not by how they are spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cheap accommodation",
+       "at": 20,
+       "gives": "PENNYTENTS",
+       "note": "canvas shelters costing one small coin each would be penny tents"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wretched people are apparently being put up somewhere inexpensive.",
+     "walkthrough": "'Sorry' suggests pitiful, but here it means remorseful. 'By the sound of it' asks you to say PENNY TENTS, an invented phrase for camping at a penny a night.",
+     "definitionFit": "These people are sorry in the sense of repenting of their sins."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sorry"
+    }
    }
   },
   {
@@ -261,7 +869,52 @@
     "text": "Commander repulsed in Crimea",
     "enumeration": "4"
    },
-   "solution": "EMIR"
+   "solution": "EMIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Commander",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "repulsed",
+       "at": 10,
+       "note": "repulsed means driven back, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 19,
+         "note": "in says the letters are found inside what follows"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Crimea",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A general is beaten back during the war with Russia in the 1850s.",
+     "walkthrough": "'In' points inside Crimea to the run RIME, and 'repulsed' drives it back to front.",
+     "definitionFit": "It is the title of a Muslim military leader or ruler, from the Arabic for one who gives orders."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "repulsed"
+    }
+   }
   },
   {
    "number": 16,
@@ -275,7 +928,45 @@
     "text": "Digger given a large drink",
     "enumeration": "7"
    },
-   "solution": "MINERAL"
+   "solution": "MINERAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drink",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Digger",
+       "at": 0,
+       "gives": "MINER",
+       "note": "a miner digs for coal or ore"
+      },
+      {
+       "words": "a",
+       "at": 13
+      },
+      {
+       "words": "large",
+       "at": 15,
+       "gives": "L",
+       "note": "L is the clothing-label abbreviation for large"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Australian is handed a generous glass of something.",
+     "walkthrough": "The adjective in 'a large drink' is cut loose: 'a large' gives A and L, leaving 'drink' alone as the definition.",
+     "definitionFit": "In Britain a fizzy soft beverage is called this, short for a kind of water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "large"
+    }
+   }
   },
   {
    "number": 17,
@@ -288,6 +979,59 @@
    "clue": {
     "text": "Donkey made to carry various burdens? That's ridiculous",
     "enumeration": "10"
+   },
+   "solution": "ABSURDNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That's ridiculous",
+      "at": 38,
+      "note": "'That' stands for a thing, so the phrase points to a quality that deserves ridicule: a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "made to carry",
+       "at": 7,
+       "note": "what carries something holds it within, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Donkey",
+       "at": 0,
+       "gives": "ASS",
+       "note": "an ass is a donkey"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "various",
+         "at": 21,
+         "note": "various means diverse or changed, so the letters are put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "burdens",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone protests at a poor beast being loaded with all sorts of baggage.",
+     "walkthrough": "'Made to carry' puts BSURDNE (the anagram of BURDENS, from 'various') inside ASS.",
+     "definitionFit": "The quality of being laughably senseless is what the exclamation complains of."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "various"
+    }
    }
   },
   {
@@ -301,6 +1045,48 @@
    "clue": {
     "text": "With extra amount enclosed, post salary",
     "enumeration": "7"
+   },
+   "solution": "STIPEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "salary",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "enclosed",
+       "at": 18,
+       "note": "something enclosed is shut inside, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "post",
+       "at": 28,
+       "gives": "SEND",
+       "note": "to post a letter is to send it, the British word for mailing"
+      },
+      {
+       "words": "extra amount",
+       "at": 5,
+       "gives": "TIP",
+       "note": "a tip is a little money added to the bill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wages go out in the mail with a bonus in the envelope.",
+     "walkthrough": "'Enclosed' suggests something in an envelope; here it puts TIP inside SEND.",
+     "definitionFit": "It is fixed regular pay, especially that of a member of the clergy or a magistrate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "enclosed"
+    }
    }
   },
   {
@@ -321,7 +1107,48 @@
      }
     ]
    },
-   "solution": "ONFIRE"
+   "solution": "ONFIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "burning",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "engulfed by",
+       "at": 5,
+       "note": "engulfed means swallowed up, so one part is surrounded by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 17,
+       "gives": "ONE",
+       "note": "the number written as a word"
+      },
+      {
+       "words": "Tree",
+       "at": 0,
+       "gives": "FIR",
+       "note": "a fir is an evergreen tree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Flames spread from one tree to swallow another.",
+     "walkthrough": "'Engulfed by' puts FIR inside ONE, though in the story it is the flames that do the engulfing.",
+     "definitionFit": "Something in flames, alight, is in this state."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "engulfed"
+    }
+   }
   },
   {
    "number": 20,
@@ -335,7 +1162,30 @@
     "text": "Publication for children",
     "enumeration": "5"
    },
-   "solution": "ISSUE"
+   "solution": "ISSUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Publication",
+      "at": 0,
+      "meaning": "one number of a magazine, or the act of bringing it out"
+     },
+     {
+      "text": "children",
+      "at": 16,
+      "meaning": "a lawyer's collective word for a person's offspring"
+     }
+    ],
+    "explanation": {
+     "surface": "It is a comic or book meant for the young.",
+     "walkthrough": "'For children' looks like the magazine's readership, but 'children' is a separate definition: in wills, a word for someone's offspring.",
+     "definitionFit": "It is an edition of a magazine, and also the legal term for offspring."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "for"
+    }
+   }
   },
   {
    "number": 21,
@@ -348,6 +1198,42 @@
    "clue": {
     "text": "The last you'll see of a bird in Manhattan?",
     "enumeration": "8"
+   },
+   "solution": "COCKTAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Manhattan?",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a bird",
+       "at": 23,
+       "gives": "COCK",
+       "note": "a cock is a male bird"
+      },
+      {
+       "words": "The last you'll see of",
+       "at": 0,
+       "gives": "TAIL",
+       "note": "as an animal goes past, the tail is the final part to disappear"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird vanishes for good somewhere among New York's skyscrapers.",
+     "walkthrough": "'Manhattan' wants to be the New York borough; it is the drink of whiskey and vermouth. The question mark shows it is only an example.",
+     "definitionFit": "A Manhattan is a mixed drink of whiskey, sweet vermouth and bitters, one example of the kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Manhattan"
+    }
    }
   },
   {
@@ -361,6 +1247,54 @@
    "clue": {
     "text": "Provide food, serving up some more tacos",
     "enumeration": "5"
+   },
+   "solution": "CATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Provide food",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "serving up",
+       "at": 14,
+       "note": "serving up says the hidden letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "some",
+         "at": 25,
+         "note": "some says the answer is a run of letters hidden inside the words that follow"
+        }
+       ],
+       "parts": [
+        {
+         "words": "more tacos",
+         "at": 30,
+         "gives": "RETAC",
+         "note": "the letters run across the end of one word into the next"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A host hands round another helping of Mexican snacks.",
+     "walkthrough": "'Some' picks RETAC from 'more tacos', and 'serving up' sends it upwards, which is backwards in a down clue.",
+     "definitionFit": "To supply meals for a party or other event is to do this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -380,6 +1314,68 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PRISONSENTENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "time",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "About",
+       "at": 0,
+       "note": "about means around, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wasting",
+         "at": 40,
+         "note": "wasting means ruining or wrecking, so the letters are broken up and rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tennis pro seen",
+         "at": 24
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start of",
+         "at": 6,
+         "note": "the start of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "contest",
+         "at": 15
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A professional dawdles on court as the match gets under way.",
+     "walkthrough": "'Wasting time' is one phrase in the story but splits: 'wasting' scrambles TENNIS PRO SEEN, 'About' wraps that round C ('start of' contest), and 'time' is the definition.",
+     "definitionFit": "A convict 'doing time' is serving a term in jail."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "time"
+    }
    }
   },
   {
@@ -393,6 +1389,40 @@
    "clue": {
     "text": "NY leader tours round island",
     "enumeration": "8"
+   },
+   "solution": "ALDERNEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "island",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "tours round",
+       "at": 10,
+       "note": "to tour round is to travel from place to place, so the letters move about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "NY leader",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "New York's mayor takes a trip around Manhattan or Staten Island.",
+     "walkthrough": "'Round' wants to go with 'island', but 'tours round' is the anagram signal, sending the letters of NY LEADER about.",
+     "definitionFit": "It is the third largest of the Channel Islands, which lie off the Normandy coast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tours"
+    }
    }
   },
   {
@@ -406,6 +1436,41 @@
    "clue": {
     "text": "Live on the edge",
     "enumeration": "6"
+   },
+   "solution": "RESIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Live",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "on",
+       "at": 5,
+       "gives": "RE",
+       "note": "re means on the subject of"
+      },
+      {
+       "words": "the edge",
+       "at": 8,
+       "gives": "SIDE",
+       "note": "the side of something is its edge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urged to lead a life of danger.",
+     "walkthrough": "The idiom 'live on the edge' falls into three pieces, with 'on' meaning 'on the subject of'.",
+     "definitionFit": "To have your home in a place is to dwell there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
    }
   }
  ]
