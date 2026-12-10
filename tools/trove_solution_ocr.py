@@ -3427,6 +3427,31 @@ def solution_pairs(cache=CACHE):
     return _PAIRS[path][1]
 
 
+def pair_seen(puzzle_id, cache=CACHE):
+    """What a zone read of puzzle `puzzle_id` sees of its pair: "<article id> <when its images were fetched>", so a crop
+    fetched again (replaced in place under its name) is a new one; "" with no pair, or one whose images are not fetched
+    (no readable solution_full.json naming a fetch time). Kept until pairs.tsv changes: the fetch rewrites its line."""
+    aid = solution_pairs(cache).get(puzzle_id)
+    if not aid:
+        return ""
+    path = Path(cache).parent / "trove-solutions" / "pairs.tsv"
+    key = (_PAIRS.get(path, (None,))[0], aid)
+    if key not in _FETCHED:
+        fetched = ""
+        try:
+            fetched = json.loads((zone_dirs(aid, cache)[0] / "solution_full.json").read_text()).get("fetched") or ""
+        except (OSError, ValueError, AttributeError):
+            pass
+        for old in [k for k in _FETCHED if k[0] != key[0]]:
+            del _FETCHED[old]
+        _FETCHED[key] = f"{aid} {fetched}" if fetched else ""
+    return _FETCHED[key]
+
+
+#: pair_seen's answers: {(pairs.tsv's stamp, article id): what is seen}.
+_FETCHED = {}
+
+
 def zone_index(path):
     """N of a zone image path zone<N>.png or zone<N>_full.png."""
     return int(Path(path).stem[4:].split("_")[0])
@@ -3612,7 +3637,7 @@ def answers_for(puzzle_dir, grid, day, cache=CACHE, articles=None, puzzle_id=Non
     if sol is None:
         # No Solution article: from 1982 the paper prints the solution as a grid in the next crossword article.
         zone, zwhy, missing = find_solution_zone(Path(puzzle_dir), grid, day, cache, articles, puzzle_id)
-        pair = {"zonePair": solution_pairs(cache).get(puzzle_id) or ""} if puzzle_id else {}
+        pair = {"zonePair": pair_seen(puzzle_id, cache)} if puzzle_id else {}
         if zone is None:
             return {}, {"ocr": why, "zone": zwhy, **pair, **({"zoneMissing": missing} if missing else {})}
         accepted, stats = read_zone_answers(zone[0], grid)

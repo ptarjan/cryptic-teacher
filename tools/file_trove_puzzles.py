@@ -1924,9 +1924,9 @@ def zone_marks(info):
 
 
 def pair_moved(row):
-    """Whether pairs.tsv now pairs the puzzle `row` filed with an article other than the one its last zone read saw
-    (trove_solution_ocr.solution_pairs): a new pair, or a changed one."""
-    pair = trove_solution_ocr.solution_pairs(CACHE).get(row.get("id"))
+    """Whether pairs.tsv now pairs the puzzle `row` filed with an article or a fetch of its
+    images other than its last zone read saw (trove_solution_ocr.pair_seen): a new pair, a changed one, or a new crop."""
+    pair = trove_solution_ocr.pair_seen(row.get("id"), CACHE)
     return bool(pair) and pair != row.get("zonePair")
 
 
