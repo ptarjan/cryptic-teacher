@@ -334,6 +334,12 @@ puzzle file. A "see" clue or a withheld one carries none. The page draws it besi
 of the walkthrough rung only, in one row when a clue has both. `tests/test_solver_pick.py` and
 `tests/test_nice_clue.js` hold it.
 
+An index row (`puzzles/index.json`) of an unrated Guardian cryptic or Toughie puzzle carries
+`setterFans: [loved or liked, rated]` when its named setter has at least 10 rated puzzles within 12
+years either side and 60% or more were loved or liked (`enjoyment.setter_fans`, set by
+`fetch_puzzle.mark_setter_fans`). It is a forecast from the setter, never a rating: the picker and the
+puzzle page draw a dashed "setter usually liked" pill, and a row with a `joy` never has it.
+
 **What the annotate run writes** (`tools/annotate_prompt.md`'s Schema) is a
 shape of its own, the model's, which is never stored: per clue `def` (the
 definition's clue words, or a list of two for a double definition), `wp` (the

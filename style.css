@@ -448,6 +448,11 @@ button:disabled:hover { border-color: var(--line); }
 .badge.joy-mixed     { color: var(--joy-mixed); }
 /* The heart says which rating this is: "mixed" alone could be anything. Only praise has one. */
 .badge.joy-loved::before, .badge.joy-liked::before { content: "\2665\FE0E\00A0"; }
+/* An unrated puzzle by a setter solvers mostly loved or liked: a forecast, so the outline is dashed. */
+.badge.setter-fans {
+  background: none; border: 1px dashed currentColor; opacity: .9; color: var(--joy-liked);
+  text-align: center; text-decoration: none; cursor: help;
+}
 /* In the picker a tap on one opens the page that explains it, not the puzzle. */
 #picker-list .badge.diff, #picker-list .badge.joy { cursor: help; }
 a.badge.diff, a.badge.joy { cursor: pointer; }

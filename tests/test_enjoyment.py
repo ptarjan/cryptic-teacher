@@ -227,5 +227,33 @@ with tempfile.TemporaryDirectory() as tmp:
     check("of two posts naming one puzzle the one with more comments is its own", got.get(12) == "times-3" and 13 not in got, got)
     check("two answers are not enough", G.title_joins({10: "times-1"}, held, {10: ["ALPHABET BRAVERY"]}) == {})
 
+# --- setters' fans: unrated puzzles whose setter's other puzzles were mostly loved or liked ---
+def fan_row(pid, year, setter="Paul", series="cryptic"):
+    return {"id": pid, "series": series, "date": f"{year}-06-01", "setter": setter}
+
+
+fan_rows = [fan_row(f"cryptic-{n}", 2000 + n) for n in range(1, 13)]   # 2001..2012, one setter
+fan_rows += [fan_row("cryptic-30", 2030), fan_row("cryptic-31", 2012)]  # 2030 is far outside the window
+joy = {f"cryptic-{n}": "loved" for n in range(1, 11)}                   # ten rated, all loved
+joy["cryptic-11"] = "mixed"
+got = E.setter_fans(fan_rows, joy)
+check("an unrated puzzle whose setter has ten rated puzzles in the window, all loved, is flagged",
+      got.get("cryptic-12") == [10, 11], got)
+check("a rated puzzle is not flagged", "cryptic-1" not in got and "cryptic-11" not in got, got)
+check("a puzzle more than twelve years past the rated ones is not flagged", "cryptic-30" not in got, got)
+check("the window runs either side: a puzzle before the rated ones is flagged too",
+      E.setter_fans([fan_row("cryptic-0", 1999)] + fan_rows, joy).get("cryptic-0") == [10, 11])
+few = {f"cryptic-{n}": "loved" for n in range(1, 10)}
+check("a setter with nine rated puzzles flags nothing", E.setter_fans(fan_rows, few) == {})
+split = {f"cryptic-{n}": "loved" if n <= 5 else "average" for n in range(1, 11)}
+check("a setter whose rated puzzles are half loved or liked flags nothing", E.setter_fans(fan_rows, split) == {})
+nameless = [fan_row(f"cryptic-{n}", 2000 + n, setter="") for n in range(1, 13)]
+check("a puzzle with no named setter is not flagged", E.setter_fans(nameless, joy) == {})
+quick = [fan_row(f"quick-{n}", 2000 + n, series="quick") for n in range(1, 13)]
+check("a Quick puzzle is not flagged", E.setter_fans(quick, {f"quick-{n}": "loved" for n in range(1, 11)}) == {})
+check("a Toughie is flagged",
+      E.setter_fans([fan_row(f"toughie-{n}", 2000 + n, series="toughie") for n in range(1, 13)],
+                    {f"toughie-{n}": "liked" for n in range(1, 11)}).get("toughie-12") == [10, 10])
+
 print(f"\n{fails} failure(s)")
 sys.exit(fails > 0)

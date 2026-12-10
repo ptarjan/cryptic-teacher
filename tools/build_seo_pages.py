@@ -704,6 +704,8 @@ def page_row(meta):
            "band": band, "percentile": diff.get("percentile") if band else None}
     if meta.get("joy"):
         row["joy"] = meta["joy"]
+    if meta.get("setterFans"):
+        row["setterFans"] = meta["setterFans"]
     return row
 
 
@@ -800,6 +802,9 @@ def puzzle_page(puz, meta, prev_p, next_p):
                      f'{diff_badge(row["band"])}{esc(extra)}')
     if row and row.get("joy"):
         facts.append(f'<a href="{BASE}/enjoyment/">Enjoyment</a>: {joy_badge(row["joy"])}')
+    elif row and row.get("setterFans"):
+        facts.append(f'<a href="{BASE}/enjoyment/#setter-fans">Enjoyment</a>: {setter_fans_badge(row["setterFans"])}'
+                     f' {esc(setter_fans_said(row["setterFans"]))}')
     facts.append(f'Grid: <strong>{puz["dimensions"]["cols"]}&times;'
                  f'{puz["dimensions"]["rows"]}</strong> squares')
 
@@ -976,6 +981,20 @@ def diff_badge(band, link=True):
 def joy_badge(word, link=True):
     """How much solvers enjoyed a puzzle (tools/enjoyment.py) as a rating_badge()."""
     return rating_badge("joy", word, link)
+
+
+def setter_fans_said(fans):
+    """What the dashed "setter usually liked" pill means, the one way every page says it
+    (the app's setterFansBadge() tooltip says it the same way)."""
+    liked, rated = fans
+    return (f"Nobody has rated this puzzle. Solvers loved or liked {liked} of the {rated} puzzles by this "
+            "setter that they rated. That is a forecast from who set it, not a rating.")
+
+
+def setter_fans_badge(fans):
+    """The dashed pill for an unrated puzzle whose setter's puzzles solvers mostly loved or liked
+    (tools/enjoyment.py setter_fans); its colour and dashes are style.css's."""
+    return f'<span class="badge setter-fans" title="{esc(setter_fans_said(fans))}">setter usually liked</span>'
 
 
 def harder_than(pct):
@@ -1807,6 +1826,10 @@ def enjoyment_page(idx, facts=()):
         "base": BASE,
         "joy_key": joy_key(),
         "joy_badges": " ".join(joy_badge(w) for w in enjoyment.BANDS),
+        "setter_fans_badge": setter_fans_badge(enjoyment.SETTER_FANS),
+        "fans_rated": enjoyment.SETTER_FANS[0],
+        "fans_share": f"{round(100 * enjoyment.SETTER_FANS[1])}%",
+        "fans_years": enjoyment.SETTER_YEARS,
         "rated": f"{sum(1 for p in puzzles if p.get('joy')):,}",
         "loved_top": f"{round(100 * (1 - enjoyment.CUTS[0]))}%",
         "liked_top": f"{round(100 * (1 - enjoyment.CUTS[1]))}%",

@@ -54,6 +54,14 @@ it has no hearts), and people commenting on two papers on fifteensquared
 have no hearts). Each blog's manners differ, so its raw share of praise says
 nothing between blogs.
 
+SETTERS' FANS. An unrated Guardian cryptic or Toughie puzzle is flagged (row key `setterFans`,
+setter_fans(); the site shows "setter usually liked") when its setter has SETTER_FANS rated
+puzzles within SETTER_YEARS either side and most were loved or liked. It is a forecast, never a
+rating, and no puzzle that has one is flagged. Held out, the flagged puzzles that were later
+rated were loved or liked 64.5% of the time against 34.9% for the Guardian before 2021 (n 307),
+67.4% against 33.9% from 2021 (n 298), and 83.0% against 45.1% for the Toughie from 2021 (n 411).
+Earlier puzzles alone left too few for old puzzles.
+
 DIFFICULTY is not adjusted for. Inside a paper harder puzzles please more on the
 Times (r 0.18) and the Toughie (0.12) and less on the Quick (-0.14): too little,
 and not one direction. /enjoyment/ charts it.
@@ -140,10 +148,10 @@ BLOCK = 150
 MIN_TRUST = 0.5
 #: Puzzles with comments a series needs before its noise can be measured.
 SERIES_MIN = 100
-#: The series whose setters are named, and whose setter's earlier ratings say something of the next puzzle.
+#: The series whose setters are named, and whose setter's other ratings, either side, say something of a puzzle.
 SETTER_SERIES = ("cryptic", "toughie")
-#: (rated puzzles, share of them loved or liked) a setter's earlier puzzles need for the next, unrated one to be
-#: forecast loved (SETTERS' FANS, above).
+#: (rated puzzles, share of them loved or liked) a setter's puzzles within SETTER_YEARS either side need for an
+#: unrated one to be flagged (SETTERS' FANS, above).
 SETTER_FANS = (10, 0.6)
 #: How far either side of a puzzle its setter's other puzzles count, in years: the farthest tested.
 SETTER_YEARS = 12
@@ -350,8 +358,8 @@ def day(row):
 
 
 def setter_fans(rows, joy):
-    """{puzzle id: [loved or liked, rated]} of the puzzles nobody rated whose setter's earlier
-    puzzles were mostly loved or liked (SETTER_FANS): a forecast from who set it, which says
+    """{puzzle id: [loved or liked, rated]} of the puzzles nobody rated whose setter's
+    puzzles, within SETTER_YEARS either side, were mostly loved or liked (SETTER_FANS): a forecast from who set it, which says
     nothing of how the puzzle itself went down."""
     need_rated, need_share = SETTER_FANS
     return {pid: [liked, rated] for pid, (liked, rated) in setter_records(rows, joy).items()

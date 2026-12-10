@@ -40,6 +40,15 @@
     return ratingBadge("joy", p.joy, `Solvers enjoyed this ${JOY[p.joy]} rated puzzles, going by what they said about it online. Tap the badge for the puzzles with this rating.`);
   }
 
+  // A puzzle nobody rated, whose setter's other puzzles solvers mostly loved or liked: the index's
+  // `setterFans` [loved or liked, rated] (tools/enjoyment.py setter_fans). A dashed pill, since it
+  // is a forecast from who set it. build_seo_pages.py setter_fans_said() says the same words.
+  function setterFansBadge(p) {
+    if (p.joy || !p.setterFans) return "";
+    const [liked, rated] = p.setterFans;
+    return `<span class="badge setter-fans" title="${esc(`Nobody has rated this puzzle. Solvers loved or liked ${liked} of the ${rated} puzzles by this setter that they rated. That is a forecast from who set it, not a rating.`)}">setter usually liked</span>`;
+  }
+
   // What is unusual about a puzzle (pangram, barred grid, special rules…), as
   // tools/puzzle_tags.py read it off the file. Labels and blurbs come from the
   // index, so a tag added there is named and explained here with no table to
@@ -687,7 +696,7 @@
     // enough to shove everything else off the line.
     btn.innerHTML = `<span class="p-num" data-number="${p.number}">${title}</span>
         <span class="p-meta">${d}</span>
-        <span class="p-tags">${seriesBadge(p)}${difficultyBadge(p)}${joyBadge(p)}${hintsBadge(p.annotated, p.blog)}${sourceBadge(p)}${tagBadges(p)}
+        <span class="p-tags">${seriesBadge(p)}${difficultyBadge(p)}${joyBadge(p)}${setterFansBadge(p)}${hintsBadge(p.annotated, p.blog)}${sourceBadge(p)}${tagBadges(p)}
           ${!st.filled ? ""
             : st.done ? `<span class="p-prog done" title="Every square filled in and correct">solved ✓</span>`
             : `<span class="p-prog">${st.filled}${st.total ? "/" + st.total : ""} letters filled</span>`}${held ? `<span class="p-prog">saved offline</span>` : ""}</span>`;
