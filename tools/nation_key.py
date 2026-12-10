@@ -584,9 +584,10 @@ def fetch_text(ident):
     """The djvu text of archive.org item `ident`, cached on disk, '' when absent."""
     import urllib.error
     import urllib.request
-    from pathlib import Path
+
+    import downloads
     global CACHE
-    CACHE = CACHE or Path.home() / ".cache" / "nation_key"
+    CACHE = CACHE or downloads.NATION_SCANS / "key-text"
     CACHE.mkdir(parents=True, exist_ok=True)
     path = CACHE / f"{ident}.txt"
     if not path.exists():
@@ -603,8 +604,9 @@ def issue_ids():
     """{date: item id} of archive.org's per-issue sim_nation items of 1948-49."""
     import json
     import urllib.request
-    from pathlib import Path
-    cache = Path.home() / ".cache" / "nation_key"
+
+    import downloads
+    cache = downloads.NATION_SCANS / "key-text"
     cache.mkdir(parents=True, exist_ok=True)
     path = cache / "issues.json"
     if not path.exists():
