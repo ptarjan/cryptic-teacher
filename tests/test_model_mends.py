@@ -124,6 +124,21 @@ for name, clue, ans, wp, want in [
     check(f"doubleIndicator ({name}): it still gives the answer", gives(a["wp"], clue, ans))
     check(f"doubleIndicator ({name}): a second mend changes nothing", not mend("doubleIndicator", a, clue, ans))
     check(f"doubleIndicator ({name}): no clue or answer, no change", not mend("doubleIndicator", {"wp": wp}, "", ""))
+# each word may have its own job: which to keep is the run's to say, and the check still refuses both
+for name, clue, ans, wp in [
+        ("cut letters no clue word names", "Bath, possibly, leaving petty quarrel unfinished", "SPA",
+         "del<leaving><unfinished>([petty quarrel]SPAT, T)"),
+        ("the same, another pair", "Duck wanting river no end", "NIL", "del<wanting><no end>([river]NILE, E)"),
+        ("two pieces cut", "Animals hospitalised? Nine sick \u2014 one lost, another one released", "SHETLANDPONIES",
+         "ana<sick>(del<lost><released>([hospitalised] + [Nine], [one]I, [another one]I))"),
+        ("two pieces reversed, a word between them", "He gives one a leg-up in turn.", "NIGEL",
+         "rev<up><turn>([leg] + [in])")]:
+    check(f"doubleIndicator ({name}): left alone", not mend("doubleIndicator", {"wp": wp}, clue, ans))
+    check(f"doubleIndicator ({name}): still a finding", V.double_indicators(wordplay.parse(wp, clue)))
+a = {"wp": "[a chap]MAN + rev<to turn><back>([it] + [all])"}
+check("doubleIndicator: two pieces reversed with no word between them are mended",
+      mend("doubleIndicator", a, "Headdress needs a chap to turn it all back", "MANTILLA")
+      and a["wp"] == "[a chap]MAN + rev<back>([it] + [all])")
 # two indicators that touch in the clue are one phrase, left alone
 check("doubleIndicator: a phrase cut in two is left alone",
       not mend("doubleIndicator", {"wp": "hid<in><part>([hotel merchandise]ELMER)"}, "Gantry displaying hotel merchandise, in part", "ELMER"))

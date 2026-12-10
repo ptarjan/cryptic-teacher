@@ -769,19 +769,35 @@ def r_split_shared_indicator(node, parent, ctx):
 DOUBLE_IND_MARGIN = 2
 
 
+def _two_word_jobs(node, inds):
+    """Whether the two indicators of `node` may each have a job, so use counts cannot say which to keep: a
+    deletion of letters no clue word names (del<leaving><unfinished>(SPAT, T): only "unfinished" says which
+    letter goes) or of two pieces (one lost, another released), or a reversal of several pieces with an
+    indicator standing between them in the clue (a leg-up in turn: each piece has its own). Of 54 picks
+    read (12-10), the four wrong ones were these; the other 50 were sound."""
+    kids = [p for p in node.get("parts") or [] if isinstance(p, dict)]
+    if node.get("op") == "deletion":
+        return len(kids) != 2 or ("op" not in kids[1] and not kids[1].get("words"))
+    if node.get("op") == "reversal" and kids and kids[0].get("op") == "charade":
+        ats = [x["at"] for x, _ in walk(kids[0]) if isinstance(x.get("at"), int)]
+        return any(min(ats) < i["at"] < max(ats) for i in inds if ats and isinstance(i.get("at"), int))
+    return False
+
+
 def r_double_indicator(node, parent, ctx):
     """doubleIndicator: a reversal, deletion, hidden word or selection files two indicators that do not touch
     (rev<Turn><back>([me]) for "Turn me back", del<leaving><out of> for "leaving ... out of", hid<displaying>
     <in part>). The op reads on one: the word the corpus files under the op's type most often stays, and
     only when it leads every other own word by DOUBLE_IND_MARGIN; the others are dropped and their words
-    are left to the clue's links. Kept only when the node still gives what it gave."""
+    are left to the clue's links. Where each word may have a job (_two_word_jobs) the choice is the
+    annotator's. Kept only when the node still gives what it gave."""
     kind = V._OP_LEXICON.get(node.get("op"))
     inds = [i for i in node.get("indicators") or [] if isinstance(i, dict)]
     if not kind or node.get("op") not in V._ONE_IND_OPS or node.get("unchecked") or len(inds) < 2 \
             or all(V._ind_adjacent(inds[k], inds[k + 1]) for k in range(len(inds) - 1)):
         return None
     own = [i for i in inds if V._own_word(node["op"], i.get("text"))]
-    if len(own) < 2:
+    if len(own) < 2 or _two_word_jobs(node, inds):
         return None
     uses = [V._role_counts(V.indicator_role_key(i.get("text"))).get(kind, 0) for i in own]
     best = max(range(len(own)), key=uses.__getitem__)
