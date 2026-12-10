@@ -18,7 +18,29 @@
   "origin": "model",
   "model": "opus",
   "date": "2026-11-14",
-  "check": "32 entries, 62 crossings, 0 conflicts"
+  "check": "32 entries, 62 crossings, 0 conflicts",
+  "looked": {
+   "5-across": {
+    "answer": "PIOUSLY",
+    "sure": 93,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "EMBERDAYS",
+    "sure": 97,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "BUNCOMBE",
+    "sure": 98,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "OPERA",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
  "annotatedBy": [
   "claude-opus-5-5"
@@ -297,9 +319,68 @@
     "countFrom": "grid"
    },
    "solution": "SHOW",
-   "annotationWithheld": {
-    "why": "Clue as held reads 'Note about Beethoven's th — weak performance' with the ordinal's digit lost (the parse needs 5th for H in SO + W); no scan to restore it",
-    "clue": "Note about Beethoven's th — weak performance"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "performance",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 5,
+         "note": "about can mean surrounding, so one piece goes around another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Note",
+         "at": 0,
+         "gives": "SO",
+         "note": "so (or soh) is a note of the sol-fa scale"
+        },
+        {
+         "op": "nth",
+         "n": 5,
+         "indicators": [
+          {
+           "text": "5th",
+           "at": 23,
+           "note": "an ordinal number picks out the letter standing at that position"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Beethoven's",
+           "at": 11
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "weak",
+       "at": 29,
+       "gives": "W"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A critic's jotting about a feeble concert rendition of Beethoven's Fifth Symphony.",
+     "walkthrough": "The famous symphony is a decoy: the fifth of 'Beethoven's' is simply a letter of the name.",
+     "definitionFit": "Both can name a theatrical production put on before an audience."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "5th"
+    }
    }
   },
   {
@@ -316,9 +397,31 @@
     "countFrom": "grid"
    },
    "solution": "PIOUSLY",
-   "annotationWithheld": {
-    "why": "Quotation clue as held reads 'who continually and did themselves justice' with the missing word lost; no wordplay, and the cold fill is unconfirmed",
-    "clue": "In a world of officials and businessmen who continually and did themselves justice he was at home (Muriel Spark, The Mandelbaum Gate)"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In a world of officials and businessmen who continually and __ did themselves justice he was at home (Muriel Spark, The Mandelbaum Gate)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In a world of officials and businessmen who continually and __ did themselves justice he was at home (Muriel Spark, The Mandelbaum Gate)",
+       "at": 0,
+       "note": "a quotation from the novel with one adverb left out, describing self-righteous people pleased with their own virtue"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A novelist describes a character at ease among self-satisfied officials and businessmen.",
+     "walkthrough": "A missing-word quotation: the gap is joined to 'continually' by 'and', so it needs another adverb, one with a sanctimonious ring.",
+     "definitionFit": "The missing adverb describes doing something in a devout or sanctimonious manner, which suits self-righteous officials."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {

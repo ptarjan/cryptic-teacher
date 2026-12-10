@@ -19,7 +19,14 @@
   "origin": "model",
   "model": "opus",
   "date": "2026-12-05",
-  "check": "30 entries, 58 crossings, 0 conflicts"
+  "check": "30 entries, 58 crossings, 0 conflicts",
+  "looked": {
+   "28-across": {
+    "answer": "DEFINITION",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
  "annotatedBy": [
   "claude-opus-5-5"
@@ -55,7 +62,48 @@
     "text": "Nothing in memory's capacity",
     "enumeration": "4"
    },
-   "solution": "ROOM"
+   "solution": "ROOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "capacity",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "memory's",
+       "at": 11,
+       "gives": "ROM",
+       "note": "ROM is read-only memory in a computer"
+      },
+      {
+       "words": "Nothing",
+       "at": 0,
+       "gives": "O",
+       "note": "O looks like zero, so it stands for nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A forgetful person's mind has no storage left.",
+     "walkthrough": "The memory belongs to a computer, not a person.",
+     "definitionFit": "Both can mean available space to hold something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "memory's"
+    }
+   }
   },
   {
    "number": 2,
@@ -69,7 +117,11 @@
     "text": "Policeman getting mention of achievement, not one in A A A A A office activity",
     "enumeration": "9"
    },
-   "solution": "DICTATION"
+   "solution": "DICTATION",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Policeman getting mention of achievement, not one in A A A A A office activity'. The stray 'A A A A A' is grid or page text run into the clue, and no scan is available to read the clue off.",
+    "clue": "Policeman getting mention of achievement, not one in A A A A A office activity"
+   }
   },
   {
    "number": 3,
@@ -1107,7 +1159,67 @@
     "text": "English left missing out on Government aid? A sad state",
     "enumeration": "5"
    },
-   "solution": "GRIEF"
+   "solution": "GRIEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sad state",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Government",
+       "at": 28,
+       "gives": "G"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "missing out on",
+         "at": 13,
+         "note": "what misses out is left out of something"
+        }
+       ],
+       "parts": [
+        {
+         "words": "aid",
+         "at": 39,
+         "gives": "RELIEF",
+         "note": "relief is aid given to people in need"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "English",
+           "at": 0,
+           "gives": "E"
+          },
+          {
+           "words": "left",
+           "at": 8,
+           "gives": "L"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "English left-wingers are deprived of state support, which is a sorry business.",
+     "walkthrough": "'Government aid' reads as one phrase, but the two words do separate jobs.",
+     "definitionFit": "It is deep sorrow, the condition of someone bereaved."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 24,
@@ -1196,7 +1308,43 @@
      }
     ]
    },
-   "solution": "ALIST"
+   "solution": "ALIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Celebrity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "last",
+     "indicators": [
+      {
+       "text": "Not half",
+       "at": 20,
+       "note": "half of the letters are not wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pressman",
+       "at": 10,
+       "gives": "JOURNALIST",
+       "note": "a pressman is a journalist"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Asked if a newspaper reporter is famous, someone emphatically agrees.",
+     "walkthrough": "'Not half!' is a British exclamation meaning 'very much so', but here it is literal: half the word goes.",
+     "definitionFit": "Used before a noun, it describes the most famous stars, as in a celebrity guest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "half"
+    }
+   }
   },
   {
    "number": 27,
