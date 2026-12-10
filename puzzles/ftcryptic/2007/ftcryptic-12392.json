@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-08",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 13 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 13 answers the paper printed",
   "printed": {
    "1-across": "OFFPISTE",
    "1-down": "OPTIMA",
@@ -34,8 +34,53 @@
    "19-across": "PUNSTER",
    "24-down": "GUEST",
    "28-across": "ESTATE"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "FRYINGPAN",
+    "sure": 97,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "THEBEAR",
+    "sure": 95,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "HEADCASE",
+    "sure": 97,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "TOYMAKER",
+    "sure": 88,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "OUTBIDS",
+    "sure": 93,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "BREACH",
+    "sure": 98,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "BUFFALO",
+    "sure": 98,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "SUGARLOAF",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -55,7 +100,47 @@
      }
     ]
    },
-   "solution": "OFFPISTE"
+   "solution": "OFFPISTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where some skiers go",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "explosion",
+       "at": 39,
+       "note": "a blast scatters things, so the letters beside it are thrown into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "spite of",
+       "at": 25,
+       "note": "taken as written"
+      },
+      {
+       "words": "loud",
+       "at": 34,
+       "gives": "F",
+       "note": "F is the musical abbreviation for forte, loud"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Skiers carry on to their favourite spot despite a loud bang.",
+     "walkthrough": "'In spite of' reads as one phrase meaning 'despite', but 'in' only joins; 'explosion' scatters SPITE OF and F.",
+     "definitionFit": "Some adventurous people on skis leave the prepared runs for untouched snow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spite"
+    }
+   }
   },
   {
    "number": 1,
@@ -69,7 +154,45 @@
     "text": "The best choose one with a degree",
     "enumeration": "6"
    },
-   "solution": "OPTIMA"
+   "solution": "OPTIMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The best",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "choose",
+       "at": 9,
+       "gives": "OPT",
+       "note": "to opt is to choose"
+      },
+      {
+       "words": "one",
+       "at": 16,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "a degree",
+       "at": 25,
+       "gives": "MA",
+       "note": "MA is a Master of Arts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Top employers pick a graduate.",
+     "definitionFit": "It is a Latin plural for the most favourable conditions or values."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -88,6 +211,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FRYINGPAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fire safety rule: don't jump from here!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fire safety rule: don't jump from here!",
+       "at": 0,
+       "note": "think of the proverb about leaping out of one trouble into the flames, a worse one"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The surface suggests a burning building's window, but the jump is the proverbial one that lands you in the fire.",
+     "definitionFit": "Proverbially, anyone leaping out of this kitchen vessel ends up in the flames."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "jump"
+    }
    }
   },
   {
@@ -102,7 +253,33 @@
     "text": "I can identify this country",
     "enumeration": "5"
    },
-   "solution": "ITALY"
+   "solution": "ITALY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I can identify this country",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "I can identify this country",
+       "at": 0,
+       "note": "'I' is not the speaker but a letter, the code shown on vehicles from a European land"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'I' looks like a person speaking, but it is the international vehicle registration letter.",
+     "definitionFit": "The letter I on a car's international plate marks it as coming from Rome, Milan or Turin."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "I"
+    }
+   }
   },
   {
    "number": 4,
@@ -121,6 +298,29 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "THEBEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stars",
+      "at": 0,
+      "meaning": "a constellation, Ursa Major or Minor"
+     },
+     {
+      "text": "representing Russia",
+      "at": 6,
+      "meaning": "the animal used as the symbol of that country, as in cartoons"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The stars are not celebrities or athletes picked for Russia but a constellation, Ursa Major or Minor.",
+     "definitionFit": "Ursa Major is a constellation named for this animal, which is also the traditional emblem of Russia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stars"
+    }
    }
   },
   {
@@ -135,7 +335,48 @@
     "text": "Shortage of curtains bearing royal cipher",
     "enumeration": "6"
    },
-   "solution": "DEARTH"
+   "solution": "DEARTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shortage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "bearing",
+       "at": 21,
+       "note": "to bear is to carry, so one piece carries another within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "curtains",
+       "at": 12,
+       "gives": "DEATH",
+       "note": "'it's curtains' is slang for the end of life"
+      },
+      {
+       "words": "royal cipher",
+       "at": 29,
+       "gives": "R",
+       "note": "R, for Rex or Regina, is the letter in a British monarch's monogram"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Not enough drapes embroidered with the monarch's monogram are to be had.",
+     "walkthrough": "The curtains are slang for the end, as in 'it's curtains for him'; 'bearing' has DEATH carry R inside it.",
+     "definitionFit": "Both mean a scarcity, too little of something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "curtains"
+    }
+   }
   },
   {
    "number": 6,
@@ -149,7 +390,41 @@
     "text": "Englishwoman may hold badge of rank",
     "enumeration": "9"
    },
-   "solution": "EPAULETTE"
+   "solution": "EPAULETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "may hold badge of rank",
+      "at": 13,
+      "note": "a verb phrase saying what the thing can do, for the thing itself"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "English",
+       "at": 0,
+       "gives": "E"
+      },
+      {
+       "words": "woman",
+       "at": 7,
+       "gives": "PAULETTE",
+       "note": "Paulette is a woman's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lady from England could be an officer.",
+     "walkthrough": "'Englishwoman' splits into English and woman. The definition says what the thing does: it may carry an officer's insignia.",
+     "definitionFit": "This ornamental shoulder piece on a uniform often carries the wearer's insignia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Englishwoman"
+    }
+   }
   },
   {
    "number": 7,
@@ -163,7 +438,48 @@
     "text": "George is kept in check as a rule",
     "enumeration": "5"
    },
-   "solution": "REIGN"
+   "solution": "REIGN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a rule",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is kept in",
+       "at": 7,
+       "note": "what is kept in something sits inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "check",
+       "at": 18,
+       "gives": "REIN",
+       "note": "a rein is a check or restraint, as on a horse"
+      },
+      {
+       "words": "George",
+       "at": 0,
+       "gives": "G",
+       "note": "G stands for George, as in the GR of King George"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody usually has to restrain George.",
+     "walkthrough": "'As a rule' reads as 'usually', but 'a rule' is the definition; 'is kept in' puts G inside REIN.",
+     "definitionFit": "A monarch's period of government is their time on the throne."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rule"
+    }
+   }
   },
   {
    "number": 8,
@@ -176,6 +492,29 @@
    "clue": {
     "text": "Crackpot's helmet?",
     "enumeration": "8"
+   },
+   "solution": "HEADCASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crackpot",
+      "at": 0,
+      "meaning": "a mad or eccentric person, in slang"
+     },
+     {
+      "text": "helmet?",
+      "at": 11,
+      "meaning": "taken literally, protective housing for the skull"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The question mark signals the fanciful second reading: a helmet is a container for the skull.",
+     "definitionFit": "In slang it is a mad person; read literally, a container for the skull describes protective headgear."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -189,6 +528,30 @@
    "clue": {
     "text": "Gepetto eg, a wanted man where Noddy lives",
     "enumeration": "8"
+   },
+   "solution": "TOYMAKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gepetto eg",
+      "at": 0,
+      "meaning": "the old woodcarver who made Pinocchio is an example"
+     },
+     {
+      "text": "a wanted man where Noddy lives",
+      "at": 12,
+      "meaning": "Noddy, Enid Blyton's nodding storybook figure, lives in Toyland, where such a craftsman would be in demand"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Noddy is the British children's character who lives in Toyland, so the man needed there is one who builds playthings; 'wanted' is not about the police.",
+     "definitionFit": "Geppetto carved the puppet Pinocchio, and a craftsman producing playthings is just who Noddy's Toyland would need."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wanted"
+    }
    }
   },
   {
@@ -213,7 +576,39 @@
      }
     ]
    },
-   "solution": "LADIDA"
+   "solution": "LADIDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Posh",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "boy",
+       "at": 5,
+       "gives": "LAD",
+       "note": "a lad is a young male"
+      },
+      {
+       "words": "girl",
+       "at": 13,
+       "gives": "IDA",
+       "note": "Ida is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two upper-class children.",
+     "definitionFit": "Both describe affectedly upper-class manners or speech."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -227,7 +622,40 @@
     "text": "Patriotic piece for three",
     "enumeration": "4"
    },
-   "solution": "TRIO"
+   "solution": "TRIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "three",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "piece",
+       "at": 10,
+       "note": "a piece is a part, so only some consecutive letters are wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Patriotic",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stirring national tune written for a small group of players.",
+     "walkthrough": "'Piece' suggests music, but it means a part of the word 'Patriotic'.",
+     "definitionFit": "A group with one more than a pair, such as musicians, is called this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "piece"
+    }
+   }
   },
   {
    "number": 12,
@@ -251,7 +679,41 @@
    "group": [
     "12-across",
     "14-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a promise of good fortune",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 14,
+       "note": "suggests one potential arrangement of the letters among many"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Deny promise",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Going back on your word might turn out to be lucky.",
+     "walkthrough": "'Promise' appears twice: the first is fodder for the anagram that 'possibly' signals, the second means an omen.",
+     "definitionFit": "In British folklore, this tiny arachnid landing on you is an omen that wealth is coming."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "possibly"
+    }
+   }
   },
   {
    "number": 13,
@@ -270,6 +732,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "EARCLINIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Medical unit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arranged",
+       "at": 13,
+       "note": "to arrange is to put things in a chosen order, here a new one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in a circle",
+       "at": 22,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hospital department is laid out as a ring.",
+     "walkthrough": "'Arranged in a circle' reads as one phrase about layout, but 'arranged' signals an anagram of IN A CIRCLE.",
+     "definitionFit": "A hospital department treating hearing problems is one example of such a place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "arranged"
+    }
    }
   },
   {
@@ -282,7 +779,8 @@
    "length": 6,
    "clue": {
     "text": "See 12"
-   }
+   },
+   "solution": "SPIDER"
   },
   {
    "number": 15,
@@ -296,7 +794,41 @@
     "text": "Prevent a chap becoming solvent",
     "enumeration": "9"
    },
-   "solution": "DETERGENT"
+   "solution": "DETERGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "solvent",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Prevent",
+       "at": 0,
+       "gives": "DETER",
+       "note": "to deter is to prevent or discourage"
+      },
+      {
+       "words": "a chap",
+       "at": 8,
+       "gives": "GENT",
+       "note": "a gent is a man, a chap"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is stopped from getting out of debt.",
+     "walkthrough": "'Solvent' looks like the financial adjective, but it is a noun, a substance that dissolves.",
+     "definitionFit": "A cleaning agent that loosens and dissolves grease does that chemical job."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "solvent"
+    }
+   }
   },
   {
    "number": 16,
@@ -309,6 +841,34 @@
    "clue": {
     "text": "One who does it gets the lot",
     "enumeration": "7"
+   },
+   "solution": "OUTBIDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who does it gets the lot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One who does it gets the lot",
+       "at": 0,
+       "note": "the lot is an item at an auction, so think what its winner does to the rivals"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'The lot' sounds like 'everything', but it is one numbered item under the hammer.",
+     "definitionFit": "Whoever offers more than everyone else at an auction takes the item home."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lot"
+    }
    }
   },
   {
@@ -328,6 +888,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "INCAHOOTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what conspirators are",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "South American",
+       "at": 0,
+       "gives": "INCA",
+       "note": "an Inca belonged to the old empire of Peru"
+      },
+      {
+       "words": "shows disdain",
+       "at": 15,
+       "gives": "HOOTS",
+       "note": "a crowd that hoots is jeering"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone from Brazil or Peru is contemptuous of plotters' character.",
+     "walkthrough": "The pieces divide the answer differently from the (2,7) count.",
+     "definitionFit": "Plotters secretly working together are described by this idiom."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -342,7 +936,58 @@
     "text": "Deserter wants a job making tea",
     "enumeration": "8"
    },
-   "solution": "APOSTATE"
+   "solution": "APOSTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deserter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 15,
+       "note": "taken as written"
+      },
+      {
+       "words": "job",
+       "at": 17,
+       "gives": "POST",
+       "note": "a post is a job or position"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "making",
+         "at": 21,
+         "note": "making means constructing something new from the letters given"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tea",
+         "at": 28,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A runaway soldier seeks work brewing cuppas.",
+     "walkthrough": "'Making' turns TEA into ATE; 'wants' only joins the definition to the wordplay.",
+     "definitionFit": "One who abandons a faith or a party has deserted it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "making"
+    }
+   }
   },
   {
    "number": 19,
@@ -356,7 +1001,38 @@
     "text": "Homespun stereotype, a tedious joker to some extent",
     "enumeration": "7"
    },
-   "solution": "PUNSTER"
+   "solution": "PUNSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a tedious joker",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "to some extent",
+       "at": 37,
+       "note": "only a portion of the words is wanted, a run of letters inside them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Homespun stereotype",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A folksy cliché of a man who tells slightly boring jokes.",
+     "definitionFit": "Someone forever playing on words can wear out listeners, hence the unkind 'tedious'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -369,6 +1045,42 @@
    "clue": {
     "text": "Serious disturbance at No 11, possibly",
     "enumeration": "4"
+   },
+   "solution": "RIOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Serious disturbance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 30,
+       "note": "suggests one potential arrangement of the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No 11",
+       "at": 23,
+       "gives": "TRIO",
+       "note": "the answer at 11 down in this puzzle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Trouble has broken out at the Chancellor's house in Downing Street.",
+     "walkthrough": "No 11 is the British finance minister's Downing Street address on the surface, but it points to the answer at 11 down, which 'possibly' rearranges.",
+     "definitionFit": "Violent public disorder by a crowd is a grave breach of the peace."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "No"
+    }
    }
   },
   {
@@ -382,6 +1094,34 @@
    "clue": {
     "text": "Opening to which Henry invited his dear friends",
     "enumeration": "6"
+   },
+   "solution": "BREACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opening to which Henry invited his dear friends",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Opening to which Henry invited his dear friends",
+       "at": 0,
+       "note": "Shakespeare's Henry V urges his 'dear friends' once more towards a gap in the walls of Harfleur"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The opening sounds like a gallery launch party; it is a hole in a city wall, from Henry V's rallying speech.",
+     "definitionFit": "In Shakespeare, King Henry V rallies his soldiers towards the gap in Harfleur's walls: 'Once more unto the...'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Opening"
+    }
    }
   },
   {
@@ -395,6 +1135,30 @@
    "clue": {
     "text": "One of the herd in New York City",
     "enumeration": "7"
+   },
+   "solution": "BUFFALO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the herd",
+      "at": 0,
+      "meaning": "a large horned animal that lives in groups"
+     },
+     {
+      "text": "New York City",
+      "at": 19,
+      "meaning": "a city in New York state, near Niagara Falls"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'New York City' wants to be the Big Apple, but it is a city elsewhere in New York state.",
+     "definitionFit": "It is a horned beast that roams in groups, and the second-largest city in New York state."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "City"
+    }
    }
   },
   {
@@ -408,6 +1172,52 @@
    "clue": {
     "text": "Mostly I appear in virile company",
     "enumeration": "6"
+   },
+   "solution": "MAINLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mostly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "appear in",
+       "at": 9,
+       "note": "to appear in something is to be found inside it"
+      },
+      {
+       "text": "company",
+       "at": 26,
+       "note": "those in company have others around them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "virile",
+       "at": 19,
+       "gives": "MANLY",
+       "note": "manly means virile"
+      },
+      {
+       "words": "I",
+       "at": 7,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone boasts of being generally seen among macho types.",
+     "walkthrough": "'Mostly' hints at a word cut short, but it is the definition; 'appear in' and 'company' put I inside MANLY.",
+     "definitionFit": "Both mean for the greater part, chiefly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mostly"
+    }
    }
   },
   {
@@ -421,6 +1231,34 @@
    "clue": {
     "text": "Mountain in Demerara?",
     "enumeration": "9"
+   },
+   "solution": "SUGARLOAF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mountain in Demerara?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mountain in Demerara?",
+       "at": 0,
+       "note": "Demerara is a region of Guyana but also a brown sweetener; a Rio peak is named after a moulded cone of such stuff"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Demerara looks like the place in Guyana, but it is the brown sugar; the peak it points to overlooks Rio de Janeiro.",
+     "definitionFit": "The Rio peak takes its name from the conical block in which sweetener such as Demerara was once sold."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Demerara"
+    }
    }
   },
   {
@@ -435,7 +1273,43 @@
     "text": "Visitor supposed to be heard",
     "enumeration": "5"
    },
-   "solution": "GUEST"
+   "solution": "GUEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Visitor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "GUEST",
+     "indicators": [
+      {
+       "text": "to be heard",
+       "at": 17,
+       "note": "a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "supposed",
+       "at": 8,
+       "gives": "GUESSED",
+       "note": "guessed means supposed or estimated"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A caller is meant to get a hearing.",
+     "walkthrough": "'Supposed to be' reads as one phrase, but 'supposed' is the word said and 'to be heard' says so.",
+     "definitionFit": "Somebody who comes to stay at your house is one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "supposed"
+    }
+   }
   },
   {
    "number": 25,
@@ -448,6 +1322,48 @@
    "clue": {
     "text": "He wears a fancy scarf for tea",
     "enumeration": "5"
+   },
+   "solution": "BOHEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tea",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "wears",
+       "at": 3,
+       "note": "whoever wears a thing is wrapped in it, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a fancy scarf",
+       "at": 9,
+       "gives": "BOA",
+       "note": "a boa is a showy scarf, often made of feathers"
+      },
+      {
+       "words": "He",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man dresses up with a flamboyant scarf for an afternoon meal.",
+     "walkthrough": "'Fancy' hints at an anagram but only describes the scarf; 'wears' is the container signal.",
+     "definitionFit": "It is a black variety from China's Wuyi hills, once a common drink in Britain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "fancy"
+    }
    }
   },
   {
@@ -461,6 +1377,45 @@
    "clue": {
     "text": "Financier needs to be nameless in this London street",
     "enumeration": "5"
+   },
+   "solution": "BAKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this London street",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "needs to be nameless",
+       "at": 10,
+       "note": "N is short for name, so being nameless means losing that letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Financier",
+       "at": 0,
+       "gives": "BANKER",
+       "note": "a banker is a financier"
+      },
+      {
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A money man must stay anonymous in a certain part of London.",
+     "walkthrough": "'Nameless' suggests anonymity, but it drops N, short for name, from BANKER.",
+     "definitionFit": "Sherlock Holmes lived at 221B on this London road."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nameless"
+    }
    }
   },
   {
@@ -480,6 +1435,47 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ALEVEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exam",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 9,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "all",
+       "at": 5,
+       "note": "taken as written"
+      },
+      {
+       "words": "the First Lady",
+       "at": 15,
+       "gives": "EVE",
+       "note": "in the Bible, Eve was the first woman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A test entirely on the subject of the president's wife.",
+     "walkthrough": "The First Lady is the Bible's first woman, not a president's wife; 'about' means surrounding, not concerning.",
+     "definitionFit": "It is the test English pupils sit at about 18, usually for university entry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lady"
+    }
    }
   },
   {
@@ -499,6 +1495,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BACKDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Retreat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Defensive position",
+       "at": 9,
+       "gives": "BACK",
+       "note": "a back is a defender in football"
+      },
+      {
+       "words": "out of action",
+       "at": 28,
+       "gives": "DOWN",
+       "note": "a computer system that is down is not working"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An order to pull out, as the fortification has been knocked out.",
+     "walkthrough": "The surface is military, but the defensive position is on a football pitch.",
+     "definitionFit": "Both mean to withdraw, to give way in a dispute."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "position"
+    }
    }
   },
   {
@@ -513,7 +1544,42 @@
     "text": "Lands in the east, say",
     "enumeration": "6"
    },
-   "solution": "ESTATE"
+   "solution": "ESTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lands",
+      "at": 0,
+      "note": "a plural noun here for a single property: one owner's lands"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "east",
+       "at": 13,
+       "gives": "E",
+       "note": "E is the compass abbreviation for east"
+      },
+      {
+       "words": "say",
+       "at": 19,
+       "gives": "STATE",
+       "note": "to state something is to say it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's plane touches down somewhere like Asia.",
+     "walkthrough": "'Lands' looks like a verb about arriving by plane, but it is a noun; 'say' is a word to be defined, not 'for example'.",
+     "definitionFit": "One owner's lands together form a single large property."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lands"
+    }
+   }
   },
   {
    "number": 29,
@@ -526,6 +1592,53 @@
    "clue": {
     "text": "Too commercialised? It's your time to change",
     "enumeration": "8"
+   },
+   "solution": "TOURISTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Too commercialised?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "time",
+       "at": 30,
+       "gives": "T",
+       "note": "T is the physics abbreviation for time"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to change",
+         "at": 35,
+         "note": "altering things means the letters are to be put in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "It's your",
+         "at": 20,
+         "gives": "ITSYOUR",
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A business that has become too money-minded is told to mend its ways.",
+     "walkthrough": "'To change' scrambles IT'S YOUR and T.",
+     "definitionFit": "A resort overrun by visitors and souvenir shops is spoiled by trade."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
    }
   }
  ]
