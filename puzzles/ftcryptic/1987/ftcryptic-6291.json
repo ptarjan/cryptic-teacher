@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 27 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
   "printed": {
    "1-across": "CONTEMPLATE",
    "1-down": "CASSETTE",
@@ -47,8 +47,28 @@
    "27-across": "ASHEN",
    "28-across": "POD",
    "29-across": "DINNERSUITS"
+  },
+  "looked": {
+   "7-across": {
+    "answer": "OWN",
+    "sure": 96,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "NUDIST",
+    "sure": 85,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "UNPRINTED",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -62,7 +82,41 @@
     "text": "Look at and study the working pattern",
     "enumeration": "11"
    },
-   "solution": "CONTEMPLATE"
+   "solution": "CONTEMPLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Look at",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "study",
+       "at": 12,
+       "gives": "CON",
+       "note": "to con is an old word for to learn or pore over"
+      },
+      {
+       "words": "the working pattern",
+       "at": 18,
+       "gives": "TEMPLATE",
+       "note": "a template is a pattern that work is copied from"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An apprentice is told to examine the design being used.",
+     "walkthrough": "'Look at and study' reads as one instruction, but only 'Look at' is the definition; 'study' gives letters.",
+     "definitionFit": "To gaze thoughtfully at a picture is to regard it at length."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "study"
+    }
+   }
   },
   {
    "number": 1,
@@ -76,7 +130,48 @@
     "text": "Class includes group providing music, perhaps",
     "enumeration": "8"
    },
-   "solution": "CASSETTE"
+   "solution": "CASSETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "music, perhaps",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 6,
+       "note": "to include something is to hold it within, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Class",
+       "at": 0,
+       "gives": "CASTE",
+       "note": "a caste is a social class, as in Hindu society"
+      },
+      {
+       "words": "group",
+       "at": 15,
+       "gives": "SET",
+       "note": "a set is a group of things or people"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A school lesson has a band along to play.",
+     "walkthrough": "'Class' and 'group' suggest pupils and a band; they are a social rank and a collection.",
+     "definitionFit": "Albums were once sold on small tape cartridges, so this may be how music comes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Class"
+    }
+   }
   },
   {
    "number": 2,
@@ -90,7 +185,76 @@
     "text": "Can count on union rising about tea-break",
     "enumeration": "8"
    },
-   "solution": "NUMERATE"
+   "solution": "NUMERATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Can count",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 10,
+       "note": "in a down answer, one piece sits on top of the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "union",
+       "at": 13,
+       "gives": "NUM",
+       "note": "the NUM is Britain's National Union of Mineworkers"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 19,
+         "note": "rising means going up, so in a down answer the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "about",
+         "at": 26,
+         "gives": "RE",
+         "note": "'re' means about or concerning"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "break",
+         "at": 36,
+         "note": "to break something is to disturb its order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tea",
+         "at": 32
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trade union will reliably revolt over its members' time off for tea.",
+     "walkthrough": "'Can count on' reads as 'can rely on', but the definition stops at 'count'. 'Rising' turns RE to ER; 'break' makes ATE from TEA. The NUM is Britain's miners' union.",
+     "definitionFit": "Someone who can handle numbers is described by this adjective, as a reader is literate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "count"
+    }
+   }
   },
   {
    "number": 3,
@@ -104,7 +268,34 @@
     "text": "Peg-legged supporter of the Arts",
     "enumeration": "5"
    },
-   "solution": "EASEL"
+   "solution": "EASEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Peg-legged supporter of the Arts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Peg-legged supporter of the Arts",
+       "at": 0,
+       "note": "the supporter physically holds up a picture, and stands on wooden legs"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The picture is a patron with a wooden leg; this supporter is a stand with pegs on its legs.",
+     "definitionFit": "A painter's wooden stand has legs with pegs that hold up the canvas."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "supporter"
+    }
+   }
   },
   {
    "number": 4,
@@ -118,7 +309,48 @@
     "text": "It's discourteous to snoop about with excessive priggishness",
     "enumeration": "7"
    },
-   "solution": "PRUDERY"
+   "solution": "PRUDERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "excessive priggishness",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 27,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "snoop",
+       "at": 21,
+       "gives": "PRY",
+       "note": "to pry is to snoop into other people's business"
+      },
+      {
+       "words": "It's discourteous",
+       "at": 0,
+       "gives": "RUDE",
+       "note": "behaviour that is discourteous is rude"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nosing around while acting morally superior is bad manners.",
+     "walkthrough": "'Snoop about' reads as one phrase, but 'about' is the container signal and 'snoop' only supplies the wrapping.",
+     "definitionFit": "Being too easily shocked by anything indecent is an over-prim attitude."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 5,
@@ -132,7 +364,58 @@
     "text": "Morning uprising has support from disjointed person",
     "enumeration": "7"
    },
-   "solution": "AMPUTEE"
+   "solution": "AMPUTEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "disjointed person",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Morning",
+       "at": 0,
+       "gives": "AM",
+       "note": "a.m. marks the hours before noon"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 10,
+         "note": "rising means going upwards, so in a down answer the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "up",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "support",
+       "at": 21,
+       "gives": "TEE",
+       "note": "a tee is the small peg that holds up a golf ball"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An early revolt is backed by somebody rather incoherent.",
+     "walkthrough": "'Uprising' must be split in two, with 'rising' acting on its first half. 'Disjointed' is literal: a joint has been lost.",
+     "definitionFit": "Someone who has had a limb cut off has lost a joint such as a knee."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "disjointed"
+    }
+   }
   },
   {
    "number": 6,
@@ -146,7 +429,34 @@
     "text": "A leader of opinion",
     "enumeration": "9"
    },
-   "solution": "EDITORIAL"
+   "solution": "EDITORIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A leader of opinion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A leader of opinion",
+       "at": 0,
+       "note": "in a newspaper a leader is an article rather than a person"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Leader' suggests a person of influence; in British newspapers it is the article giving the paper's own view.",
+     "definitionFit": "The article in which a newspaper states its own views is called a leader in Britain."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "leader"
+    }
+   }
   },
   {
    "number": 7,
@@ -159,6 +469,29 @@
    "clue": {
     "text": "Have to concede",
     "enumeration": "3"
+   },
+   "solution": "OWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Have",
+      "at": 0,
+      "meaning": "to possess something"
+     },
+     {
+      "text": "to concede",
+      "at": 5,
+      "meaning": "to admit or confess, as in admitting to a fault"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Have to' reads as 'must', but the clue splits after 'Have'.",
+     "definitionFit": "To possess a thing is to have it; the same verb, often followed by 'up', means to admit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Have"
+    }
    }
   },
   {
@@ -173,7 +506,40 @@
     "text": "Fancy us to be stupid",
     "enumeration": "6"
    },
-   "solution": "OBTUSE"
+   "solution": "OBTUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stupid",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Fancy",
+       "at": 0,
+       "note": "fancy means elaborate rather than plain, so the letters are dressed up in a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "us to be",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker is amazed that anyone could think them dim.",
+     "walkthrough": "'Fancy' reads as 'just imagine', but it is the anagram signal.",
+     "definitionFit": "Blunt-witted people are slow to understand, as a blunt angle is not sharp."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fancy"
+    }
+   }
   },
   {
    "number": 8,
@@ -186,6 +552,34 @@
    "clue": {
     "text": "It sounds bad-not so, he's in the pink",
     "enumeration": "6"
+   },
+   "solution": "NUDIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It sounds bad-not so, he's in the pink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It sounds bad-not so, he's in the pink",
+       "at": 0,
+       "note": "'in the pink' means in good health, but here it also hints at bare flesh"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'In the pink' normally means healthy; here the pink is bare skin. The opening words suggest something shocking, then deny it.",
+     "definitionFit": "Someone who goes without clothes shows only pink skin, however shocking that may sound."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pink"
+    }
    }
   },
   {
@@ -200,7 +594,40 @@
     "text": "A moss-strewn island of Greece",
     "enumeration": "5"
    },
-   "solution": "SAMOS"
+   "solution": "SAMOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "island of Greece",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "strewn",
+       "at": 7,
+       "note": "strewn means scattered about, so the letters are thrown into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A moss",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Greek isle is carpeted with moss.",
+     "walkthrough": "The hyphen disguises 'strewn' as part of a description of the place.",
+     "definitionFit": "It lies in the eastern Aegean and was the birthplace of Pythagoras."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "strewn"
+    }
+   }
   },
   {
    "number": 10,
@@ -213,6 +640,34 @@
    "clue": {
     "text": "Not impressed",
     "enumeration": "9"
+   },
+   "solution": "UNPRINTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not impressed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not impressed",
+       "at": 0,
+       "note": "to impress is to press a mark on to something, as type does on paper; here that has not been done"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The everyday sense is 'lacking admiration'; the literal sense is ink never pressed on to paper.",
+     "definitionFit": "Type is impressed on paper, so a page the press never touched is left blank."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "impressed"
+    }
    }
   },
   {
@@ -227,7 +682,34 @@
     "text": "Record-making start to the student year?",
     "enumeration": "9"
    },
-   "solution": "ENROLMENT"
+   "solution": "ENROLMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Record-making start to the student year?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Record-making start to the student year?",
+       "at": 0,
+       "note": "the record is an entry on a college list, not a best-ever achievement"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Record-making' suggests a sporting feat; here it is the making of a written record as term begins.",
+     "definitionFit": "Students begin the year by having their names written on the college register."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Record-making"
+    }
+   }
   },
   {
    "number": 12,
@@ -241,7 +723,34 @@
     "text": "It is well used by desert travellers",
     "enumeration": "5"
    },
-   "solution": "OASIS"
+   "solution": "OASIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is well used by desert travellers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is well used by desert travellers",
+       "at": 0,
+       "note": "'well' hints at a water source as well as meaning 'often'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Well' looks like an adverb, but it also points to the water travellers draw there.",
+     "definitionFit": "Caravans crossing the Sahara stop at such a fertile spot for its water."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "well"
+    }
+   }
   },
   {
    "number": 13,
@@ -255,7 +764,40 @@
     "text": "To agree completely",
     "enumeration": "7"
    },
-   "solution": "TOTALLY"
+   "solution": "TOTALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "completely",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "To",
+       "at": 0,
+       "gives": "TO"
+      },
+      {
+       "words": "agree",
+       "at": 3,
+       "gives": "TALLY",
+       "note": "figures that agree, or match up, are said to tally"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people are to be of exactly the same mind.",
+     "walkthrough": "'To agree' reads as one verb, but 'To' is used as written and 'agree' is replaced by a synonym.",
+     "definitionFit": "Both adverbs mean entirely, with nothing left out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "To"
+    }
+   }
   },
   {
    "number": 14,
@@ -279,7 +821,34 @@
      }
     ]
    },
-   "solution": "LANDOFNOD"
+   "solution": "LANDOFNOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Country you drop off to visit?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Country you drop off to visit?",
+       "at": 0,
+       "note": "to drop off is to fall asleep, so the place is reached only in bed"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Drop off' suggests a stop on a journey; here it means falling asleep.",
+     "definitionFit": "It is the imaginary realm of sleep, named with a pun on a place in Genesis."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drop"
+    }
+   }
   },
   {
    "number": 15,
@@ -293,7 +862,40 @@
     "text": "Improve on the ebb-tide",
     "enumeration": "4"
    },
-   "solution": "EDIT"
+   "solution": "EDIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Improve",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "on the ebb",
+       "at": 8,
+       "note": "to ebb is to flow back, so what it points at runs backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tide",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Things get better as the sea goes out.",
+     "walkthrough": "'Ebb-tide' is hyphenated as one term; split it, and 'on the ebb' turns TIDE back.",
+     "definitionFit": "Revising a piece of writing is meant to make it better."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ebb"
+    }
+   }
   },
   {
    "number": 16,
@@ -307,7 +909,30 @@
     "text": "Press men in China",
     "enumeration": "8"
    },
-   "solution": "SHANGHAI"
+   "solution": "SHANGHAI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Press men",
+      "at": 0,
+      "meaning": "to force people to join a ship's crew, as the press gangs did"
+     },
+     {
+      "text": "in China",
+      "at": 10,
+      "meaning": "a great port to be found in that country"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Press men' looks like journalists, but 'Press' is a verb: to force men into service at sea.",
+     "definitionFit": "The verb for kidnapping men as sailors comes from the name of the Chinese port."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Press"
+    }
+   }
   },
   {
    "number": 17,
@@ -321,7 +946,34 @@
     "text": "Highly attractive part of Belgium",
     "enumeration": "8"
    },
-   "solution": "ARDENNES"
+   "solution": "ARDENNES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Highly attractive part of Belgium",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Highly attractive part of Belgium",
+       "at": 0,
+       "note": "'Highly' hints at high ground: a scenic upland region"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Highly' reads as 'very', but it also points to high ground.",
+     "definitionFit": "This forested upland in the south-east of the country is known for its scenery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Highly"
+    }
+   }
   },
   {
    "number": 18,
@@ -335,7 +987,36 @@
     "text": "It appears we have the responsibility",
     "enumeration": "4"
    },
-   "solution": "ONUS"
+   "solution": "ONUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the responsibility",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "ON US",
+     "parts": [
+      {
+       "words": "It appears we have",
+       "at": 0,
+       "note": "if a duty is ours, it rests with the people speaking; say that in two short words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group realises the duty has fallen to it.",
+     "walkthrough": "The answer splits into two words: what is ON US is what it seems we have.",
+     "definitionFit": "It is the Latin word for a burden, used in English for a duty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "appears"
+    }
+   }
   },
   {
    "number": 19,
@@ -349,7 +1030,33 @@
     "text": "Struck by Cupid's dart?",
     "enumeration": "7"
    },
-   "solution": "SMITTEN"
+   "solution": "SMITTEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Struck by Cupid's dart?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Struck by Cupid's dart?",
+       "at": 0,
+       "note": "to be hit by the love god's arrow is to fall in love; the word wanted can also mean hit"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The answer is an old participle meaning 'hit', now mostly used of people in love.",
+     "definitionFit": "It is the past participle of 'smite', to hit, and now means very much in love."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Struck"
+    }
+   }
   },
   {
    "number": 20,
@@ -363,7 +1070,34 @@
     "text": "Match-maker?",
     "enumeration": "7"
    },
-   "solution": "SULPHUR"
+   "solution": "SULPHUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Match-maker?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Match-maker?",
+       "at": 0,
+       "note": "the match is the kind you strike, and the maker is something that goes into it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A match-maker usually pairs up couples; this one is an ingredient of the matches you strike.",
+     "definitionFit": "The yellow element is a traditional ingredient in the heads of matches."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Match-maker"
+    }
+   }
   },
   {
    "number": 20,
@@ -377,7 +1111,40 @@
     "text": "Screen I wrenched open",
     "enumeration": "7"
    },
-   "solution": "SINCERE"
+   "solution": "SINCERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "open",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wrenched",
+       "at": 9,
+       "note": "to wrench is to twist violently, so the letters are forced out of place"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Screen I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone describes a screen they forced apart.",
+     "walkthrough": "'Wrenched open' reads as one action, but 'open' is the definition, an adjective meaning frank.",
+     "definitionFit": "A person who is frank and honest hides nothing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "open"
+    }
+   }
   },
   {
    "number": 21,
@@ -391,7 +1158,43 @@
     "text": "Stimulus given to a sound man",
     "enumeration": "6"
    },
-   "solution": "FILLIP"
+   "solution": "FILLIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stimulus",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "FILLIP",
+     "indicators": [
+      {
+       "text": "sound",
+       "at": 20,
+       "note": "sound tells you to take a word by how it is heard, not how it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "man",
+       "at": 26,
+       "gives": "PHILIP",
+       "note": "a man's name, Philip"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reliable fellow is offered some encouragement.",
+     "walkthrough": "'Sound' looks like 'reliable', but it is the homophone signal.",
+     "definitionFit": "Something that gives a boost or spur, as a tax cut does to trade."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 22,
@@ -405,7 +1208,41 @@
     "text": "Gerald upset and looked it!",
     "enumeration": "6"
    },
-   "solution": "GLARED"
+   "solution": "GLARED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "looked it",
+      "at": 17,
+      "note": "'it' refers back to being annoyed, so this is how someone annoyed looked"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 7,
+       "note": "something upset has been knocked over and disordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gerald",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gerald was annoyed, and his face showed it.",
+     "walkthrough": "'Upset' rearranges GERALD, and 'it' in the definition refers back to being upset.",
+     "definitionFit": "Someone angry who stared fiercely had their annoyance written on their face."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 23,
@@ -419,7 +1256,61 @@
     "text": "I get gloomy losing my home",
     "enumeration": "5"
    },
-   "solution": "IGLOO"
+   "solution": "IGLOO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "home",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "get",
+       "at": 2,
+       "note": "to get something is to acquire it, so one piece takes on the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I",
+       "at": 0
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "losing",
+         "at": 13,
+         "note": "losing something means it is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gloomy",
+         "at": 6
+        },
+        {
+         "words": "my",
+         "at": 20,
+         "note": "taken as written: these are the letters that go"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is miserable about having their house taken from them.",
+     "walkthrough": "'My home' belongs together in the story, but MY is what GLOOMY loses and 'home' alone is the definition.",
+     "definitionFit": "A dome of snow blocks is a traditional Inuit dwelling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "my"
+    }
+   }
   },
   {
    "number": 24,
@@ -433,7 +1324,40 @@
     "text": "One caring, perhaps, but not knowing",
     "enumeration": "9"
    },
-   "solution": "IGNORANCE"
+   "solution": "IGNORANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not knowing",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 12,
+       "note": "perhaps suggests one possible arrangement among others, so the letters may be reordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One caring",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is kind but has no idea what is going on.",
+     "walkthrough": "'Perhaps' sounds like mere doubt, but it is the anagram signal for ONE CARING.",
+     "definitionFit": "Lack of knowledge is the state of being unaware."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "perhaps"
+    }
+   }
   },
   {
    "number": 25,
@@ -447,7 +1371,40 @@
     "text": "Gathers in spare jumble",
     "enumeration": "5"
    },
-   "solution": "REAPS"
+   "solution": "REAPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gathers in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "jumble",
+       "at": 17,
+       "note": "a jumble is a muddled heap, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "spare",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone collects unwanted odds and ends for a sale.",
+     "walkthrough": "'In' goes with 'Gathers', as in bringing in a harvest. 'Jumble' suggests the second-hand goods of a British jumble sale, but signals the anagram.",
+     "definitionFit": "A farmer cutting corn brings in the harvest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "jumble"
+    }
+   }
   },
   {
    "number": 26,
@@ -461,7 +1418,34 @@
     "text": "It is held to improve the eyesight",
     "enumeration": "9"
    },
-   "solution": "LORGNETTE"
+   "solution": "LORGNETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is held to improve the eyesight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is held to improve the eyesight",
+       "at": 0,
+       "note": "'held' sounds like 'believed', but this is something literally gripped in the hand"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'It is held to' suggests a popular belief, as about carrots; here it means gripped by a handle.",
+     "definitionFit": "These are spectacles on a long handle, once raised to the eyes at the opera."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "held"
+    }
+   }
   },
   {
    "number": 27,
@@ -475,7 +1459,45 @@
     "text": "A female Pole is pale",
     "enumeration": "5"
    },
-   "solution": "ASHEN"
+   "solution": "ASHEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pale",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "female",
+       "at": 2,
+       "gives": "SHE",
+       "note": "a female may be referred to by the pronoun 'she'"
+      },
+      {
+       "words": "Pole",
+       "at": 9,
+       "gives": "N",
+       "note": "N is the abbreviation for north, one of the Earth's two poles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman from Poland has lost her colour.",
+     "walkthrough": "'Pole' looks like a person from Poland, but it is the North Pole.",
+     "definitionFit": "A face drained of colour is as grey as the remains of a fire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pole"
+    }
+   }
   },
   {
    "number": 28,
@@ -489,7 +1511,34 @@
     "text": "It's evacuated during the shelling",
     "enumeration": "3"
    },
-   "solution": "POD"
+   "solution": "POD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's evacuated during the shelling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's evacuated during the shelling",
+       "at": 0,
+       "note": "the shelling is done in a kitchen rather than by guns, and 'evacuated' means emptied"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The picture is a town under bombardment; the shelling is really of peas.",
+     "definitionFit": "When peas are shelled, their long green case is emptied."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shelling"
+    }
+   }
   },
   {
    "number": 29,
@@ -509,7 +1558,34 @@
      }
     ]
    },
-   "solution": "DINNERSUITS"
+   "solution": "DINNERSUITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eating habits",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Eating habits",
+       "at": 0,
+       "note": "a habit can be an outfit as well as a custom, so these are clothes for a meal"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Habits' suggests customs, but a habit is also a garment, such as a nun's.",
+     "definitionFit": "These are the formal outfits, with black tie, put on for an evening meal."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "habits"
+    }
+   }
   }
  ]
 }
