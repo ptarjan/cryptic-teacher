@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-08",
-  "check": "34 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 11 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "34 entries, 61 crossings, 0 conflicts, agrees with the 11 answers the paper printed",
   "printed": {
    "1-down": "INTEREST",
    "4-across": "MISSPEND",
@@ -31,8 +31,28 @@
    "25-down": "HAMPER",
    "27-across": "DECAMP",
    "29-across": "CUPOLA"
+  },
+  "looked": {
+   "3-down": {
+    "answer": "SHORTLEG",
+    "sure": 96,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "CHEERS",
+    "sure": 96,
+    "flag": false
+   },
+   "31-across": {
+    "answer": "WHEEZE",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -45,6 +65,41 @@
    "clue": {
     "text": "Dogberry's derisive remark is mischievous",
     "enumeration": "6"
+   },
+   "solution": "IMPISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mischievous",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Dogberry's",
+       "at": 0,
+       "gives": "IM",
+       "note": "Dogberry is the setter's pen name, so Dogberry is speaking as 'I' and 'Dogberry is' becomes 'I'm'"
+      },
+      {
+       "words": "derisive remark",
+       "at": 11,
+       "gives": "PISH",
+       "note": "'pish!' is an old exclamation of contempt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shakespeare's bumbling constable makes a naughty, mocking comment.",
+     "walkthrough": "Dogberry looks like the constable in Much Ado About Nothing, but it is also the pen name of a Financial Times setter, who speaks in the first person.",
+     "definitionFit": "Someone full of playful naughtiness behaves like a little demon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dogberry's"
+    }
    }
   },
   {
@@ -59,7 +114,59 @@
     "text": "Popular match capturing soldiers attention",
     "enumeration": "8"
    },
-   "solution": "INTEREST"
+   "solution": "INTEREST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "attention",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Popular",
+       "at": 0,
+       "gives": "IN",
+       "note": "what is in is fashionable"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "capturing",
+         "at": 14,
+         "note": "capturing something means holding it inside"
+        }
+       ],
+       "parts": [
+        {
+         "words": "match",
+         "at": 8,
+         "gives": "TEST",
+         "note": "a Test is an international cricket match"
+        },
+        {
+         "words": "soldiers",
+         "at": 24,
+         "gives": "RE",
+         "note": "RE is the Royal Engineers, a corps of the British Army"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A well-liked game grips the watching troops.",
+     "walkthrough": "The match is an international at cricket, and 'capturing' is the container signal, nothing military.",
+     "definitionFit": "When something holds your curiosity, you are giving it your notice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "match"
+    }
+   }
   },
   {
    "number": 2,
@@ -72,6 +179,48 @@
    "clue": {
     "text": "Top student in boat",
     "enumeration": "8"
+   },
+   "solution": "PINNACLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Top",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in signals that one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "boat",
+       "at": 15,
+       "gives": "PINNACE",
+       "note": "a pinnace is a small boat carried by a larger ship"
+      },
+      {
+       "words": "student",
+       "at": 4,
+       "gives": "L",
+       "note": "L is a learner, as on a British learner driver's plates"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The best scholar in the class is out rowing.",
+     "walkthrough": "'Top student' reads as one person but splits: 'top' is the definition and 'student' is L, placed 'in' PINNACE.",
+     "definitionFit": "The highest point, or peak, of a mountain or career."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Top"
+    }
    }
   },
   {
@@ -91,6 +240,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SHORTLEG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cricketer",
+      "at": 0,
+      "meaning": "a fielder who stands close to the batter on one side of the pitch"
+     },
+     {
+      "text": "stump",
+      "at": 12,
+      "meaning": "what is left of a limb after amputation, read literally"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "A cricket stump is one of the wicket's three posts, but this one is what remains of a limb. The cricketer is a fielder standing close to the batter.",
+     "definitionFit": "It names a cricket fielder close to the batter, and an amputated limb is literally a reduced one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stump"
+    }
    }
   },
   {
@@ -105,7 +278,49 @@
     "text": "Hang on to young woman in blue",
     "enumeration": "8"
    },
-   "solution": "MISSPEND"
+   "solution": "MISSPEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "blue",
+      "at": 26,
+      "note": "a verb here: British slang for wasting money"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on to",
+       "at": 5,
+       "note": "one part is fastened on to the end of the other, so it comes second"
+      }
+     ],
+     "parts": [
+      {
+       "words": "young woman",
+       "at": 11,
+       "gives": "MISS",
+       "note": "a miss is a girl or unmarried woman"
+      },
+      {
+       "words": "Hang",
+       "at": 0,
+       "gives": "PEND",
+       "note": "to pend is to hang, as in pendant or pending"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone clings to a girl dressed in blue.",
+     "walkthrough": "'Blue' looks like a colour but is a verb, British slang for squandering money. 'On to' puts the hanging word second, after the woman.",
+     "definitionFit": "To blue your wages, in British slang, is to squander them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "blue"
+    }
+   }
   },
   {
    "number": 5,
@@ -119,7 +334,59 @@
     "text": "One about to stride over imperilled region",
     "enumeration": "6"
    },
-   "solution": "ICECAP"
+   "solution": "ICECAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "imperilled region",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "about",
+       "at": 4,
+       "gives": "C",
+       "note": "C is short for circa, meaning about"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "over",
+         "at": 20,
+         "note": "over means turned over, so letters in this down entry run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to stride",
+         "at": 10,
+         "gives": "PACE",
+         "note": "to pace is to walk with regular steps"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is getting ready to walk across an endangered area.",
+     "walkthrough": "'About to' must be split: 'about' is the Latin circa. 'Over' turns the walking word round, giving ECAP.",
+     "definitionFit": "Polar areas covered by frozen sheets are threatened by global warming."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 6,
@@ -133,7 +400,47 @@
     "text": "Soaker-up of ill odour in the Home Counties",
     "enumeration": "6"
    },
-   "solution": "SPONGE"
+   "solution": "SPONGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soaker-up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in signals that one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Home Counties",
+       "at": 26,
+       "gives": "SE",
+       "note": "the counties round London are in the south-east of England, SE"
+      },
+      {
+       "words": "ill odour",
+       "at": 13,
+       "gives": "PONG",
+       "note": "a pong is a bad smell in British slang"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something absorbs a nasty smell around London.",
+     "walkthrough": "The Home Counties are those surrounding London, in England's south-east; 'in' really does mean inside.",
+     "definitionFit": "It absorbs liquid in the bath or at the sink."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -147,7 +454,60 @@
     "text": "Conservationists cut up about snare",
     "enumeration": "6"
    },
-   "solution": "ENTRAP"
+   "solution": "ENTRAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "snare",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 24,
+       "note": "about means surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 21,
+         "note": "up in a down entry means letters are read from the bottom"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cut",
+         "at": 17,
+         "gives": "PARE",
+         "note": "to pare is to cut or trim"
+        }
+       ]
+      },
+      {
+       "words": "Conservationists",
+       "at": 0,
+       "gives": "NT",
+       "note": "NT is the National Trust, which looks after historic places in Britain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wildlife lovers are upset at an animal trap.",
+     "walkthrough": "'Cut up' looks like 'upset', but 'up' turns the trimming word into ERAP, and 'about' places that round Britain's National Trust.",
+     "definitionFit": "To catch something by means of a gin or a trick."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cut"
+    }
+   }
   },
   {
    "number": 8,
@@ -161,7 +521,48 @@
     "text": "Woman going to party with fish",
     "enumeration": "6"
    },
-   "solution": "DORADO"
+   "solution": "DORADO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fish",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "going to",
+       "at": 6,
+       "note": "one part goes up to the next, so they stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Woman",
+       "at": 0,
+       "gives": "DORA",
+       "note": "Dora is a woman's name"
+      },
+      {
+       "words": "party",
+       "at": 15,
+       "gives": "DO",
+       "note": "a do is a party, informally"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A guest takes seafood along to a celebration.",
+     "walkthrough": "'Going to' only joins the two pieces, DORA and DO.",
+     "definitionFit": "A large, brightly coloured sea creature, also called mahi-mahi."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "party"
+    }
+   }
   },
   {
    "number": 9,
@@ -175,7 +576,48 @@
     "text": "Girl infiltrates miniature PA system",
     "enumeration": "6"
    },
-   "solution": "TANNOY"
+   "solution": "TANNOY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "PA system",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "infiltrates",
+       "at": 5,
+       "note": "to infiltrate is to slip inside, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "miniature",
+       "at": 17,
+       "gives": "TOY",
+       "note": "a toy version of something, such as a toy dog, is a very small one"
+      },
+      {
+       "words": "Girl",
+       "at": 0,
+       "gives": "ANN",
+       "note": "Ann is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl sneaks into a tiny loudspeaker network.",
+     "walkthrough": "'Infiltrates' is the container signal. The answer is a British trade name for public-address loudspeakers, now used for any of them.",
+     "definitionFit": "This British brand name became the everyday word for public-address loudspeakers in stations and camps."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "miniature"
+    }
+   }
   },
   {
    "number": 10,
@@ -188,6 +630,53 @@
    "clue": {
     "text": "Journalist's material, fashionably unfashionable, making a comeback",
     "enumeration": "8"
+   },
+   "solution": "REPORTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Journalist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "material",
+       "at": 13,
+       "gives": "REP",
+       "note": "rep is a corded fabric used in upholstery"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "making a comeback",
+         "at": 50,
+         "note": "coming back means travelling in the opposite direction, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fashionably unfashionable",
+         "at": 23,
+         "gives": "RETRO",
+         "note": "retro style is trendy because it is dated"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer's copy is so out of date that it has become trendy again.",
+     "walkthrough": "'Making a comeback' turns RETRO into ORTER. The material is cloth, not a journalist's copy.",
+     "definitionFit": "A person who gathers and writes news stories for a paper or broadcaster."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "material"
+    }
    }
   },
   {
@@ -201,6 +690,48 @@
    "clue": {
     "text": "Type of TV lacking one property",
     "enumeration": "6"
+   },
+   "solution": "REALTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "property",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "lacking",
+       "at": 11,
+       "note": "to lack something is to be without it, so a letter is taken out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Type of TV",
+       "at": 0,
+       "gives": "REALITY",
+       "note": "reality TV is the unscripted kind, such as Big Brother"
+      },
+      {
+       "words": "one",
+       "at": 19,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A kind of television set is missing a feature.",
+     "walkthrough": "'One property' reads as a single feature, but it splits: 'lacking' removes 'one', and 'property' is land and buildings.",
+     "definitionFit": "An estate agent deals in this, the legal word for land and buildings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "property"
+    }
    }
   },
   {
@@ -215,7 +746,41 @@
     "text": "Railway carriage with its supervisor at the front",
     "enumeration": "8"
    },
-   "solution": "VANGUARD"
+   "solution": "VANGUARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the front",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Railway carriage",
+       "at": 0,
+       "gives": "VAN",
+       "note": "a van is a closed British railway vehicle for luggage or staff"
+      },
+      {
+       "words": "its supervisor",
+       "at": 22,
+       "gives": "GUARD",
+       "note": "a guard is the official in charge of a British train"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A train's coach has its official riding up at the head.",
+     "walkthrough": "Both pieces are British railway words: a van carries goods or luggage, and the guard is the conductor who runs the train.",
+     "definitionFit": "The leading part of an advancing army or movement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "front"
+    }
+   }
   },
   {
    "number": 12,
@@ -228,6 +793,48 @@
    "clue": {
     "text": "Deputy leader making point in Two Little Boys",
     "enumeration": "7"
+   },
+   "solution": "VICEROY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deputy leader",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 27,
+       "note": "in signals that one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Two Little Boys",
+       "at": 30,
+       "gives": "VICROY",
+       "note": "two short male names side by side, Vic and Roy"
+      },
+      {
+       "words": "point",
+       "at": 21,
+       "gives": "E",
+       "note": "E is east, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A party's second-in-command draws a moral from an old song.",
+     "walkthrough": "'Two Little Boys' is an old song, a 1969 British hit, but here it is simply two short names. 'In' places E between them.",
+     "definitionFit": "He governs a colony or province on behalf of a monarch."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
    }
   },
   {
@@ -248,10 +855,52 @@
      }
     ]
    },
+   "solution": "HIP",
    "group": [
     "13-across",
     "25-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "musical genre",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "involving",
+       "at": 32,
+       "note": "to involve something is to include it, so a letter is taken inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Filial salutation in the States",
+       "at": 0,
+       "gives": "HIPOP",
+       "note": "an American child might greet Dad with 'Hi, Pop'"
+      },
+      {
+       "words": "hot",
+       "at": 42,
+       "gives": "H",
+       "note": "H stands for hot, as on a tap"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An American son's greeting to his parent features some steamy music.",
+     "walkthrough": "'Filial' means from a son or daughter, so the greeting is 'Hi, Pop'. 'Involving' puts H inside it.",
+     "definitionFit": "The style of rap and beats that grew up in 1970s New York."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hot"
+    }
+   }
   },
   {
    "number": 14,
@@ -264,6 +913,48 @@
    "clue": {
     "text": "Spanish composer takes in five of you",
     "enumeration": "6"
+   },
+   "solution": "SOLVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "you",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "takes in",
+       "at": 17,
+       "note": "taking something in means it ends up inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Spanish composer",
+       "at": 0,
+       "gives": "SOLER",
+       "note": "Antonio Soler wrote keyboard sonatas in the 18th century"
+      },
+      {
+       "words": "five",
+       "at": 26,
+       "gives": "V",
+       "note": "V is the Roman numeral for five"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician from Spain gives lodging to five people from your group.",
+     "walkthrough": "'Takes in' puts V inside SOLER. 'You' is the setter addressing whoever is tackling the puzzle.",
+     "definitionFit": "The setter speaks directly to the person working out this crossword."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "you"
+    }
    }
   },
   {
@@ -278,10 +969,61 @@
     "text": "A nation included in tabloid miscellany",
     "enumeration": "6"
    },
+   "solution": "RAG",
    "group": [
     "15-down",
     "16-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "miscellany",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "included in",
+       "at": 9,
+       "note": "being included means sitting inside something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tabloid",
+       "at": 21,
+       "gives": "RAG",
+       "note": "a rag is a cheap, poor-quality newspaper"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "nation",
+         "at": 2,
+         "gives": "GB",
+         "note": "GB is Great Britain"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A popular newspaper's mixed column features a country.",
+     "walkthrough": "'Included in' is the container signal; the nation is abbreviated, as on a car sticker. The answer fills two lights but is one word.",
+     "definitionFit": "A jumbled collection of odds and ends, like a sack of scraps of cloth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tabloid"
+    }
+   }
   },
   {
    "number": 16,
@@ -293,7 +1035,8 @@
    "length": 3,
    "clue": {
     "text": "See 15"
-   }
+   },
+   "solution": "BAG"
   },
   {
    "number": 17,
@@ -306,6 +1049,52 @@
    "clue": {
     "text": "New periodical for boozer's ' backing instrument?",
     "enumeration": "7"
+   },
+   "solution": "GAMELAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "instrument",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "backing",
+       "at": 30,
+       "note": "backing means moving backwards, so everything it covers is read from the far end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "New",
+         "at": 0,
+         "gives": "N"
+        },
+        {
+         "words": "periodical for boozer's",
+         "at": 4,
+         "gives": "ALEMAG",
+         "note": "a magazine for beer drinkers could be called an ale mag"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A new magazine covers the music that accompanies a drinker.",
+     "walkthrough": "The magazine for boozers is an invented one, an 'ale mag'. 'Backing' reverses it together with N. Strictly the answer is an ensemble, hence the question mark.",
+     "definitionFit": "An Indonesian percussion orchestra of gongs and chimes, loosely treated as one musical device."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "backing"
+    }
    }
   },
   {
@@ -319,6 +1108,56 @@
    "clue": {
     "text": "One-off service at inauguration of Unitarian church",
     "enumeration": "8"
+   },
+   "solution": "NONESUCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One-off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "service",
+       "at": 8,
+       "gives": "NONES",
+       "note": "nones is one of the daily church services"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "at inauguration of",
+         "at": 16,
+         "note": "an inauguration is a beginning, so take the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Unitarian",
+         "at": 35
+        }
+       ]
+      },
+      {
+       "words": "church",
+       "at": 45,
+       "gives": "CH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single act of worship marks the opening of a chapel.",
+     "walkthrough": "'At inauguration of' takes the U of Unitarian. 'One-off service' splits, since nones is a daily service.",
+     "definitionFit": "A unique person or thing, without equal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "One-off"
+    }
    }
   },
   {
@@ -332,6 +1171,58 @@
    "clue": {
     "text": "Fish recipe omitted from comical barcarole",
     "enumeration": "8"
+   },
+   "solution": "ALBACORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "comical",
+       "at": 25,
+       "note": "comical can mean funny or odd, so letters take up a strange order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "omitted from",
+         "at": 12,
+         "note": "what is omitted is left out, so a letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "barcarole",
+         "at": 33
+        },
+        {
+         "words": "recipe",
+         "at": 5,
+         "gives": "R",
+         "note": "R stands for recipe, Latin for 'take', on prescriptions"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A funny gondolier's song leaves out how to cook seafood.",
+     "walkthrough": "'Omitted from' removes one R from BARCAROLE, and 'comical' rearranges what is left. A barcarole is a gondolier's song.",
+     "definitionFit": "A kind of tuna."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "recipe"
+    }
    }
   },
   {
@@ -346,7 +1237,47 @@
     "text": "Strike second-best attendant",
     "enumeration": "8"
    },
-   "solution": "STOPPAGE"
+   "solution": "STOPPAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strike",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "second",
+       "at": 7,
+       "gives": "S",
+       "note": "S is short for second, the unit of time"
+      },
+      {
+       "words": "best",
+       "at": 14,
+       "gives": "TOP",
+       "note": "top means best or highest"
+      },
+      {
+       "words": "attendant",
+       "at": 19,
+       "gives": "PAGE",
+       "note": "a page is a boy who waits on someone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to hit the runner-up's servant.",
+     "walkthrough": "'Second-best' has to be split at its hyphen into S and TOP.",
+     "definitionFit": "An interruption of work by employees in a dispute."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Strike"
+    }
+   }
   },
   {
    "number": 21,
@@ -359,6 +1290,49 @@
    "clue": {
     "text": "Drinking vessel proves hindrance to kisser",
     "enumeration": "6"
+   },
+   "solution": "GOBLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drinking vessel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 33,
+       "note": "one part is attached to the other, so it follows on behind"
+      }
+     ],
+     "parts": [
+      {
+       "words": "kisser",
+       "at": 36,
+       "gives": "GOB",
+       "note": "both words are slang for the mouth"
+      },
+      {
+       "words": "hindrance",
+       "at": 23,
+       "gives": "LET",
+       "note": "a let is an obstruction, as in 'without let or hindrance'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cup gets in the way of someone trying to kiss.",
+     "walkthrough": "The 'kisser' is not a person but the mouth, and gob is British slang for it. 'To' attaches LET after it.",
+     "definitionFit": "A wine cup with a stem and a base."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "kisser"
+    }
    }
   },
   {
@@ -372,6 +1346,30 @@
    "clue": {
     "text": "Health raises spirits",
     "enumeration": "6"
+   },
+   "solution": "CHEERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Health",
+      "at": 0,
+      "meaning": "a toast said before drinking, as in 'Your good health!'"
+     },
+     {
+      "text": "raises spirits",
+      "at": 7,
+      "meaning": "makes someone happier"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Health' is a toast, short for 'good health'. The spirits raised are moods, though a drinker also raises spirits in a glass.",
+     "definitionFit": "It is said as a toast, and it also means gladdens or encourages."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Health"
+    }
    }
   },
   {
@@ -385,6 +1383,55 @@
    "clue": {
     "text": "A precious little thing is sheltered from prejudice",
     "enumeration": "6"
+   },
+   "solution": "AGEISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "prejudice",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "sheltered",
+         "at": 27,
+         "note": "what is sheltered is covered on both sides, so it sits inside"
+        }
+       ],
+       "parts": [
+        {
+         "words": "precious little thing",
+         "at": 2,
+         "gives": "GEM",
+         "note": "a gem is a small stone of great value"
+        },
+        {
+         "words": "is",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dear little child is protected from bigotry.",
+     "walkthrough": "The precious little thing is a jewel rather than a child, and 'sheltered' means held within it.",
+     "definitionFit": "Discrimination against people for being too old or too young."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "thing"
+    }
    }
   },
   {
@@ -398,6 +1445,48 @@
    "clue": {
     "text": "Troops in outbuilding yielding nothing",
     "enumeration": "6"
+   },
+   "solution": "BARREN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "yielding nothing",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in signals that one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "outbuilding",
+       "at": 10,
+       "gives": "BARN",
+       "note": "a barn is a farm building apart from the house"
+      },
+      {
+       "words": "Troops",
+       "at": 0,
+       "gives": "RE",
+       "note": "RE is the Royal Engineers, a corps of the British Army"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Soldiers holed up in a shed refuse to surrender.",
+     "walkthrough": "'Yielding nothing' suggests refusing to surrender, but it is about producing no crop. 'In' is the container signal.",
+     "definitionFit": "Infertile land gives no crops."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "yielding"
+    }
    }
   },
   {
@@ -410,7 +1499,8 @@
    "length": 3,
    "clue": {
     "text": "See 13"
-   }
+   },
+   "solution": "HOP"
   },
   {
    "number": 25,
@@ -424,7 +1514,29 @@
     "text": "Get in the way of the basket",
     "enumeration": "6"
    },
-   "solution": "HAMPER"
+   "solution": "HAMPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get in the way of",
+      "at": 0,
+      "meaning": "to obstruct or hold back"
+     },
+     {
+      "text": "the basket",
+      "at": 18,
+      "meaning": "a large lidded wicker container, as used for picnics"
+     }
+    ],
+    "explanation": {
+     "surface": "A player blocks the hoop in a game of basketball.",
+     "definitionFit": "As a verb it means obstruct, and as a noun it is a large wicker container for a picnic."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "basket"
+    }
+   }
   },
   {
    "number": 26,
@@ -437,6 +1549,40 @@
    "clue": {
     "text": "Festival of mahogany-carving",
     "enumeration": "8"
+   },
+   "solution": "HOGMANAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Festival",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "carving",
+       "at": 21,
+       "note": "carving cuts something into a new shape, so letters are reshaped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mahogany",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An event celebrates sculpture in dark wood.",
+     "walkthrough": "'Carving' is not woodwork but the signal to rearrange MAHOGANY. The festival is the Scottish New Year's Eve.",
+     "definitionFit": "The Scots celebrate New Year's Eve under this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "carving"
+    }
    }
   },
   {
@@ -451,7 +1597,48 @@
     "text": "Desert is wet around Ecuador",
     "enumeration": "6"
    },
-   "solution": "DECAMP"
+   "solution": "DECAMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Desert",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 14,
+       "note": "something around another thing has it inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wet",
+       "at": 10,
+       "gives": "DAMP",
+       "note": "damp means slightly wet"
+      },
+      {
+       "words": "Ecuador",
+       "at": 21,
+       "gives": "EC",
+       "note": "EC is the international country code for Ecuador"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An arid region in South America is surprisingly rainy.",
+     "walkthrough": "'Desert' looks like sandy waste but is the verb, stressed on the second syllable. 'Around' is the container signal.",
+     "definitionFit": "To abscond or run away suddenly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Desert"
+    }
+   }
   },
   {
    "number": 28,
@@ -462,8 +1649,73 @@
    },
    "length": 8,
    "clue": {
-    "text": "Opening words: What about put ting blame on glutton?'",
+    "text": "Opening words: What about putting blame on glutton?",
     "enumeration": "8"
+   },
+   "solution": "EPIGRAPH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opening words",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 20,
+       "note": "about means surrounding, so one part goes round the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "What",
+       "at": 15,
+       "gives": "EH",
+       "note": "'eh?' asks 'what?'"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "putting",
+         "at": 26,
+         "note": "putting one thing on another means adding it"
+        },
+        {
+         "text": "on",
+         "at": 40,
+         "note": "what is put on something is added after it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "glutton",
+         "at": 43,
+         "gives": "PIG",
+         "note": "a greedy eater is called a pig"
+        },
+        {
+         "words": "blame",
+         "at": 34,
+         "gives": "RAP",
+         "note": "rap is blame, as in 'take the rap'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A conversation starts by suggesting that the greedy one be accused.",
+     "walkthrough": "'What about' must be split: 'what' is a query and 'about' the container signal. 'Putting ... on' adds the blame after the glutton.",
+     "definitionFit": "A quotation placed at the start of a book or chapter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -478,7 +1730,46 @@
     "text": "Pop up in dome",
     "enumeration": "6"
    },
-   "solution": "CUPOLA"
+   "solution": "CUPOLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dome",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in signals that one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pop",
+       "at": 0,
+       "gives": "COLA",
+       "note": "pop is a fizzy soft drink, such as cola"
+      },
+      {
+       "words": "up",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone appears suddenly inside a domed building.",
+     "walkthrough": "'Pop up' reads as one verb but splits into a fizzy drink and the letters UP, which 'in' places inside it.",
+     "definitionFit": "A small rounded structure crowning a roof."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pop"
+    }
+   }
   },
   {
    "number": 30,
@@ -492,7 +1783,46 @@
     "text": "Miner, say, redeployed by training school",
     "enumeration": "8"
    },
-   "solution": "SEMINARY"
+   "solution": "SEMINARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "training school",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "redeployed",
+       "at": 12,
+       "note": "redeployed troops are moved to new positions, and so are letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Miner",
+       "at": 0,
+       "note": "taken as written"
+      },
+      {
+       "words": "say",
+       "at": 7,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A college finds new work for a pit worker, for example.",
+     "walkthrough": "'Say' looks like 'for example', but it is part of the letters that 'redeployed' rearranges.",
+     "definitionFit": "A college that prepares students to be priests, ministers or rabbis."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
+   }
   },
   {
    "number": 31,
@@ -505,6 +1835,30 @@
    "clue": {
     "text": "Plan to breathe audibly",
     "enumeration": "6"
+   },
+   "solution": "WHEEZE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plan",
+      "at": 0,
+      "meaning": "in British slang, a clever scheme or dodge"
+     },
+     {
+      "text": "breathe audibly",
+      "at": 8,
+      "meaning": "to draw air with a whistling or rasping noise, as in asthma"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone intends to make noise as they inhale.",
+     "walkthrough": "'Audibly' suggests a soundalike, but it belongs to the second definition. The first is British slang for a clever scheme.",
+     "definitionFit": "A clever scheme, in British slang, and also to whistle in the chest like someone with asthma."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "audibly"
+    }
    }
   }
  ]
