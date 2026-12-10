@@ -15,8 +15,81 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "29 entries, 52 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "JUMPS",
+    "sure": 93,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "COLLECT",
+    "sure": 99,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "BATTERSEA",
+    "sure": 99,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "ROASTPORK",
+    "sure": 97,
+    "flag": false
+   },
+   "10-down": {
+    "answer": "BALACLAVA",
+    "sure": 99,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "BATHS",
+    "sure": 98,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "HUNTBALL",
+    "sure": 98,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "INITIAL",
+    "sure": 98,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "EDER",
+    "sure": 98,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "DIVERSIONS",
+    "sure": 98,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "DREAD",
+    "sure": 99,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "NINES",
+    "sure": 99,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "STALLS",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,10 +109,35 @@
      }
     ]
    },
+   "solution": "JACOBS",
    "group": [
     "1-across",
     "4-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A plant",
+      "at": 0,
+      "meaning": "a garden perennial with blue flowers and leaflets set in rungs up the stem"
+     },
+     {
+      "text": "dreamed up by Isaac's son",
+      "at": 8,
+      "meaning": "in Genesis, Isaac's son slept on a stone and saw in his dream a stairway to heaven with angels on it"
+     }
+    ],
+    "explanation": {
+     "surface": "Isaac's son has invented a new garden plant.",
+     "walkthrough": "'Dreamed up' suggests invented, but it is literal: the son saw it in a dream, and it led up.",
+     "definitionFit": "The garden flower Polemonium takes its name from the stairway to heaven that Isaac's son saw in his sleep in Genesis."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dreamed"
+    }
+   }
   },
   {
    "number": 1,
@@ -52,6 +150,30 @@
    "clue": {
     "text": "Nervousness following the end of flat racing",
     "enumeration": "5"
+   },
+   "solution": "JUMPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nervousness",
+      "at": 0,
+      "meaning": "a case of the jitters"
+     },
+     {
+      "text": "following the end of flat racing",
+      "at": 12,
+      "meaning": "in Britain, when the flat season finishes in autumn, racing over fences takes over"
+     }
+    ],
+    "explanation": {
+     "surface": "Punters are on edge once the flat season is over.",
+     "walkthrough": "British horse racing has a flat season, without obstacles, in summer; the National Hunt season over fences and hurdles comes next.",
+     "definitionFit": "The jitters have this name, and so do the fences of the racing that takes over after the flat season."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "following"
+    }
    }
   },
   {
@@ -65,6 +187,29 @@
    "clue": {
     "text": "Get together with a short prayer",
     "enumeration": "7"
+   },
+   "solution": "COLLECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get together",
+      "at": 0,
+      "meaning": "to gather in one place"
+     },
+     {
+      "text": "a short prayer",
+      "at": 18,
+      "meaning": "in the Church of England, the brief prayer set for a particular day"
+     }
+    ],
+    "explanation": {
+     "surface": "People meet and say a few words to God.",
+     "walkthrough": "The two senses are stressed differently: the prayer on its first syllable, the verb on its second.",
+     "definitionFit": "To gather things is the verb, and the Anglican prayer for the day is the noun."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -78,6 +223,34 @@
    "clue": {
     "text": "Where Fido finds a home",
     "enumeration": "9"
+   },
+   "solution": "BATTERSEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where Fido finds a home",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where Fido finds a home",
+       "at": 0,
+       "note": "think of the part of London famous for its refuge for stray dogs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pet dog has found somewhere to live.",
+     "walkthrough": "The London district is known for its Dogs' Home, a refuge for strays since Victorian times.",
+     "definitionFit": "This London district has the famous Dogs' Home, where strays are taken in."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "home"
+    }
    }
   },
   {
@@ -90,7 +263,8 @@
    "length": 6,
    "clue": {
     "text": "See 1"
-   }
+   },
+   "solution": "LADDER"
   },
   {
    "number": 5,
@@ -103,6 +277,53 @@
    "clue": {
     "text": "You need a long time to notice the proverb",
     "enumeration": "5"
+   },
+   "solution": "ADAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "proverb",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "You need",
+       "at": 0,
+       "note": "an instruction that the parts given are required"
+      },
+      {
+       "text": "to",
+       "at": 21,
+       "note": "one part is attached to another, as in adding one thing to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "notice",
+       "at": 24,
+       "gives": "AD",
+       "note": "a public notice is an ad, short for advertisement"
+      },
+      {
+       "words": "a long time",
+       "at": 9,
+       "gives": "AGE",
+       "note": "an age is a long time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It takes ages before you spot the wise saying.",
+     "walkthrough": "'Notice' reads as a verb, to spot, but it is a noun. 'You need' and 'to' say that the long time is added to it.",
+     "definitionFit": "Both are names for a traditional wise saying."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "notice"
+    }
    }
   },
   {
@@ -116,6 +337,48 @@
    "clue": {
     "text": "A sketch of something boring about victory",
     "enumeration": "7"
+   },
+   "solution": "DRAWING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sketch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 29,
+       "note": "one thing placed about another is around it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "something boring",
+       "at": 12,
+       "gives": "DRAG",
+       "note": "a tedious thing is a drag"
+      },
+      {
+       "words": "victory",
+       "at": 35,
+       "gives": "WIN",
+       "note": "a victory is a win"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has made a picture of a dull scene about winning a battle.",
+     "walkthrough": "'About' reads as 'on the subject of', but it is the container signal: the boring thing goes around the victory.",
+     "definitionFit": "A sketch is a picture made with pencil or pen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -135,6 +398,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ROASTPORK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A joint-not lamb-but he wrote about it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A joint-not lamb-but he wrote about it",
+       "at": 0,
+       "note": "lamb is also Charles Lamb, the essayist, who wrote a piece on how a pig came to be cooked"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has written about a joint of meat that is not lamb.",
+     "walkthrough": "'He' is Charles Lamb, whose comic essay 'A Dissertation upon Roast Pig' tells how cooking the animal was discovered.",
+     "definitionFit": "It is a Sunday joint, and Charles Lamb's essay on cooked pig made it literary."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lamb"
+    }
    }
   },
   {
@@ -148,6 +440,41 @@
    "clue": {
     "text": "Rival a bird that is unpunctual",
     "enumeration": "7"
+   },
+   "solution": "EMULATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rival",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a bird",
+       "at": 6,
+       "gives": "EMU",
+       "note": "the emu is a large flightless Australian bird"
+      },
+      {
+       "words": "that is unpunctual",
+       "at": 13,
+       "gives": "LATE",
+       "note": "someone unpunctual is late"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is competing with a bird that never turns up on time.",
+     "walkthrough": "'Rival' looks like a noun or adjective, but it is a verb here: to rival somebody.",
+     "definitionFit": "Both verbs mean to try to equal or outdo somebody."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rival"
+    }
    }
   },
   {
@@ -161,6 +488,49 @@
    "clue": {
     "text": "Moving house with an artist in the county",
     "enumeration": "7"
+   },
+   "solution": "CARAVAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Moving house",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 28,
+       "note": "the word places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the county",
+       "at": 31,
+       "gives": "CAVAN",
+       "note": "Cavan is a county in Ireland"
+      },
+      {
+       "words": "an artist",
+       "at": 18,
+       "gives": "RA",
+       "note": "RA is a Royal Academician, a member of London's art academy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is changing homes, helped by a painter who lives in the county.",
+     "walkthrough": "'Moving house' reads as changing address; it is a house that moves. 'In' is a container signal, and the county is Irish.",
+     "definitionFit": "It is a home on wheels, towed from place to place."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Moving"
+    }
    }
   },
   {
@@ -174,6 +544,29 @@
    "clue": {
     "text": "Fight for a cap",
     "enumeration": "9"
+   },
+   "solution": "BALACLAVA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fight",
+      "at": 0,
+      "meaning": "a battle of the Crimean War, fought in 1854"
+     },
+     {
+      "text": "a cap",
+      "at": 10,
+      "meaning": "a knitted woollen covering for the head and neck"
+     }
+    ],
+    "explanation": {
+     "surface": "People brawl over a hat, or over a place in the team.",
+     "walkthrough": "The headgear is named after the battle, where British troops in the Crimea were cold.",
+     "definitionFit": "The Crimean War battle of 1854 gave its name to the woollen headgear."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -187,6 +580,40 @@
    "clue": {
     "text": "Teases Vera possibly to make a declaration",
     "enumeration": "10"
+   },
+   "solution": "ASSEVERATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to make a declaration",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 12,
+       "note": "the word says the letters have another possible arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Teases Vera",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone teases Vera, perhaps to get her to declare her feelings.",
+     "walkthrough": "'Possibly' signals the anagram of TEASES VERA, which is all ten letters.",
+     "definitionFit": "It is a formal verb for stating something solemnly and firmly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Vera"
+    }
    }
   },
   {
@@ -200,6 +627,41 @@
    "clue": {
     "text": "Half a score expresses thanks by letter",
     "enumeration": "4"
+   },
+   "solution": "IOTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "letter",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Half a score",
+       "at": 0,
+       "gives": "IO",
+       "note": "a score is twenty, so half is ten, whose figures 10 look like I and O"
+      },
+      {
+       "words": "expresses thanks",
+       "at": 13,
+       "gives": "TA",
+       "note": "ta is informal British for thank you"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ten people send a thank-you note through the post.",
+     "walkthrough": "The letter is not one for the post but one of the Greek alphabet.",
+     "definitionFit": "It is the ninth character of the Greek alphabet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
    }
   },
   {
@@ -213,6 +675,33 @@
    "clue": {
     "text": "To sail beyond the sunset (Tennyson)",
     "enumeration": "5"
+   },
+   "solution": "BATHS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To sail beyond the sunset (Tennyson)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "To sail beyond the sunset (Tennyson)",
+       "at": 0,
+       "note": "a quotation from Tennyson's poem Ulysses to be continued: the line goes on to name what belongs to 'all the western stars'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tennyson describes a voyage past the western horizon.",
+     "walkthrough": "This is a quotation to complete. Ulysses says: 'To sail beyond the sunset, and the baths / Of all the western stars, until I die.'",
+     "definitionFit": "In Tennyson's Ulysses the quoted line runs on: 'and the baths of all the western stars'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -226,6 +715,36 @@
    "clue": {
     "text": "Don't jump so much-it's unlimited",
     "enumeration": "9"
+   },
+   "solution": "BOUNDLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unlimited",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BOUND LESS",
+     "parts": [
+      {
+       "words": "Don't jump so much",
+       "at": 0,
+       "note": "an order to leap not as often, put in two words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is told to stop leaping about without end.",
+     "walkthrough": "The order 'Don't jump so much' becomes BOUND LESS, two words run together.",
+     "definitionFit": "Something without limits has no end or edge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "jump"
+    }
    }
   },
   {
@@ -239,6 +758,45 @@
    "clue": {
     "text": "A crooner fellow with a place in Berks",
     "enumeration": "8"
+   },
+   "solution": "ABINGDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a place in Berks",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "crooner",
+       "at": 2,
+       "gives": "BING",
+       "note": "Bing Crosby was the famous American crooner"
+      },
+      {
+       "words": "fellow",
+       "at": 10,
+       "gives": "DON",
+       "note": "a fellow of an Oxford or Cambridge college is a don"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A singer chap owns a home in Berkshire.",
+     "walkthrough": "'Fellow' looks like a chap but is a university teacher. Berks is Berkshire, the English county that held the town until boundaries changed in 1974.",
+     "definitionFit": "The Thames-side town belonged to Berkshire when this puzzle appeared; it is now in Oxfordshire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fellow"
+    }
    }
   },
   {
@@ -252,6 +810,40 @@
    "clue": {
     "text": "One who drops a hint to a fit worker",
     "enumeration": "9"
+   },
+   "solution": "INFORMANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who drops a hint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a fit",
+       "at": 24,
+       "gives": "INFORM",
+       "note": "a fit athlete is in form"
+      },
+      {
+       "words": "worker",
+       "at": 30,
+       "gives": "ANT",
+       "note": "ants are the usual crossword workers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody gives a clue to a healthy employee.",
+     "definitionFit": "A person who tips off the police supplies this kind of hint."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fit"
+    }
    }
   },
   {
@@ -271,6 +863,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HUNTBALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The dance that keeps one in the pink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The dance that keeps one in the pink",
+       "at": 0,
+       "note": "pink is the name for the scarlet coat of a fox-hunter, worn to a formal evening of dancing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dancing is good exercise and keeps you healthy.",
+     "walkthrough": "'In the pink' suggests good health, but pink is what British fox-hunters call their scarlet coats, which they wear to this dance.",
+     "definitionFit": "At this formal dance fox-hunters stay in their scarlet coats, known as pink."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pink"
+    }
    }
   },
   {
@@ -284,6 +905,45 @@
    "clue": {
     "text": "To the Navy trouble means a hurricane",
     "enumeration": "7"
+   },
+   "solution": "TORNADO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a hurricane",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "To",
+       "at": 0
+      },
+      {
+       "words": "the Navy",
+       "at": 3,
+       "gives": "RN",
+       "note": "RN is the Royal Navy, Britain's fleet"
+      },
+      {
+       "words": "trouble",
+       "at": 12,
+       "gives": "ADO",
+       "note": "ado is fuss or trouble"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sailors think of trouble as a violent storm.",
+     "walkthrough": "'To' looks like mere grammar but supplies its own letters.",
+     "definitionFit": "Both are violent whirling storms, though a meteorologist would keep them apart."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "To"
+    }
    }
   },
   {
@@ -297,6 +957,48 @@
    "clue": {
     "text": "Search for a note involves danger",
     "enumeration": "5"
+   },
+   "solution": "FRISK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Search",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "involves",
+       "at": 18,
+       "note": "involving something means having it along too, so the parts are taken together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a note",
+       "at": 11,
+       "gives": "F",
+       "note": "F is one of the notes of the musical scale"
+      },
+      {
+       "words": "danger",
+       "at": 27,
+       "gives": "RISK",
+       "note": "danger is risk"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hunting for a missing message is a perilous business.",
+     "walkthrough": "The note is a musical one, not a written message, and 'involves' just brings the danger in next to it.",
+     "definitionFit": "Police do this when they pat down a suspect for hidden weapons."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
    }
   },
   {
@@ -310,6 +1012,30 @@
    "clue": {
     "text": "Original sign in short",
     "enumeration": "7"
+   },
+   "solution": "INITIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Original",
+      "at": 0,
+      "meaning": "coming at the very beginning"
+     },
+     {
+      "text": "sign in short",
+      "at": 9,
+      "meaning": "to approve a document with just the first letters of your name"
+     }
+    ],
+    "explanation": {
+     "surface": "It is the first version of an abbreviated symbol.",
+     "walkthrough": "'Sign' looks like a noun but is a verb: to put your name, shortened, to a document.",
+     "definitionFit": "What comes first is the adjective; to mark a page with the first letters of your name is the verb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sign"
+    }
    }
   },
   {
@@ -323,6 +1049,35 @@
    "clue": {
     "text": "It was dam well bust",
     "enumeration": "4"
+   },
+   "solution": "EDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It was dam well bust",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It was dam well bust",
+       "at": 0,
+       "note": "dam is meant literally as well as for 'damn': think of the RAF's bouncing-bomb raid on Germany in 1943"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone swears that the thing was thoroughly broken.",
+     "walkthrough": "'Dam well' puns on 'damn well'. The RAF's Dambusters breached this German dam with bouncing bombs in May 1943.",
+     "definitionFit": "The German dam on this river was breached by the RAF's Dambusters in 1943."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "well"
+    }
    }
   },
   {
@@ -334,8 +1089,37 @@
    },
    "length": 10,
    "clue": {
-    "text": "Out of the way amusemen's",
+    "text": "Out of the way amusements",
     "enumeration": "10"
+   },
+   "solution": "DIVERSIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Out of the way amusements",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Out of the way amusements",
+       "at": 0,
+       "note": "one word serves for pastimes and for routes that take traffic off its usual road"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "These entertainments are in some remote spot.",
+     "walkthrough": "'Out of the way' suggests remote, but these take you off your way: road detours as well as entertainments.",
+     "definitionFit": "They are pastimes, and also detours that send traffic off its normal route."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "way"
+    }
    }
   },
   {
@@ -347,8 +1131,35 @@
    },
    "length": 5,
    "clue": {
-    "text": "\"Wherein doth sit the and fear of kings\" (MOv)",
+    "text": "\"Wherein doth sit the … and fear of kings\" (M of V)",
     "enumeration": "5"
+   },
+   "solution": "DREAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wherein doth sit the … and fear of kings\" (M of V",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wherein doth sit the … and fear of kings\" (M of V",
+       "at": 1,
+       "note": "a quotation with a word left out, from Portia's 'quality of mercy' speech in The Merchant of Venice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shakespeare describes the terror that monarchs inspire.",
+     "walkthrough": "This is a quotation to complete, from Portia's 'quality of mercy' speech in The Merchant of Venice, about the king's sceptre.",
+     "definitionFit": "Portia says that the sceptre inspires awe, 'wherein doth sit the dread and fear of kings'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -362,6 +1173,31 @@
    "clue": {
     "text": "Numbers reached by those who are well turned out",
     "enumeration": "5"
+   },
+   "solution": "NINES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Numbers",
+      "at": 0,
+      "meaning": "several of the highest single figure"
+     },
+     {
+      "text": "reached by those who are well turned out",
+      "at": 8,
+      "meaning": "people in their smartest clothes are dressed up to these, in the idiom"
+     }
+    ],
+    "explanation": {
+     "surface": "A large turnout brings impressive attendance figures.",
+     "walkthrough": "'Well turned out' means smartly dressed: such people are 'dressed up to the nines'.",
+     "definitionFit": "They are figures, and the very smart are said to be dressed up to them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "turned"
+    }
    }
   },
   {
@@ -375,6 +1211,39 @@
    "clue": {
     "text": "Male experts can be pests",
     "enumeration": "7"
+   },
+   "solution": "MENACES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pests",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Male",
+       "at": 0,
+       "gives": "MEN",
+       "note": "male people are men"
+      },
+      {
+       "words": "experts",
+       "at": 5,
+       "gives": "ACES",
+       "note": "an ace is an expert, so several are aces"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Men who know it all can be very annoying.",
+     "definitionFit": "Both are nuisances, informally: an unruly child is either."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -388,6 +1257,40 @@
    "clue": {
     "text": "Entails a change that is striking",
     "enumeration": "7"
+   },
+   "solution": "SALIENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "striking",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "a change",
+       "at": 8,
+       "note": "a change means the letters must be put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Entails",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It involves a dramatic alteration.",
+     "walkthrough": "'A change' signals the anagram of ENTAILS; 'Entails' is only fodder, not a verb meaning involves.",
+     "definitionFit": "Both describe a feature that stands out and catches the attention."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Entails"
+    }
    }
   },
   {
@@ -401,6 +1304,35 @@
    "clue": {
     "text": "A short conversation aboard produces the weapons",
     "enumeration": "6"
+   },
+   "solution": "SWORDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the weapons",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "S WORD S",
+     "parts": [
+      {
+       "words": "A short conversation aboard",
+       "at": 0,
+       "note": "to have a word is to talk briefly, and being aboard means being inside SS, the abbreviation for a steamship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quick chat on a ship ends with arms being brought out.",
+     "walkthrough": "'Aboard' is the crossword's way of saying inside SS (steamship), so WORD, the short conversation, has an S on either side.",
+     "definitionFit": "They are bladed arms, carried by knights and fencers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "aboard"
+    }
    }
   },
   {
@@ -414,6 +1346,29 @@
    "clue": {
     "text": "Comes to a standstill where the horses start",
     "enumeration": "6"
+   },
+   "solution": "STALLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Comes to a standstill",
+      "at": 0,
+      "meaning": "what an engine does when it cuts out"
+     },
+     {
+      "text": "where the horses start",
+      "at": 22,
+      "meaning": "the compartments from which runners are released in a flat race"
+     }
+    ],
+    "explanation": {
+     "surface": "Something grinds to a halt just where the race begins.",
+     "walkthrough": "The two halves are opposites: one is about stopping, the other about starting.",
+     "definitionFit": "An engine that stops dead does this, and racehorses are released from these compartments."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   }
  ]
