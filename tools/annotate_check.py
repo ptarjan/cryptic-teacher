@@ -1829,11 +1829,22 @@ def preview(path, pending):
         continuations = groups.leader_of(puzzle["entries"])
         only = annotate_only(path)
         refused = set()
+        # A null keeps a hint exactly as apply keeps it (apply_annotations.keep_on_null): the
+        # preview must not report a blank apply would never write.
+        committed = apply_annotations.committed_for_run(path)
+        relisted = shape_queue.listed_for_run(puzzle)
+        withheld = {k: " ".join(str(v[apply_annotations.WITHHELD_KEY]).split()) for k, v in ann.items()
+                    if isinstance(v, dict) and apply_annotations.WITHHELD_KEY in v}
         for e in puzzle["entries"]:
             if entry_id(e) in continuations or (only is not None and entry_id(e) not in ann):
                 continue
-            if ann.get(entry_id(e)) is None:
+            if ann.get(entry_id(e)) is None or entry_id(e) in withheld:
+                if apply_annotations.keep_on_null(e, committed.get(entry_id(e)) or {}, relisted, withheld):
+                    continue
                 e.pop("annotation", None)
+                if entry_id(e) in withheld:
+                    e[apply_annotations.WITHHELD] = {"why": withheld[entry_id(e)],
+                                                     "clue": e["clue"].get("text", "")}
             else:
                 # A clue whose wordplay does not check is named by the refusal;
                 # the rest are still worth validating.

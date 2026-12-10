@@ -719,6 +719,36 @@ def take_withheld(path, annotations):
     return out
 
 
+def committed_for_run(path):
+    """{entry id: entry} as HEAD has the puzzle, in the form a write stores it (the flags a write
+    drops, annotation.RETIRED_FLAGS, are not in it), {} when it is not committed. A run's first
+    apply rewrites every hint it keeps without them; compared with HEAD's own copy those hints
+    would then look changed, and the next check would blank them (genius-211, 12-10)."""
+    import annotation
+    was = committed_entries(path) or {}
+    annotation.drop_retired_flags({"entries": list(was.values())})
+    return was
+
+
+def keep_on_null(entry, was, relisted, withheld):
+    """True when a null (or a key the run left out) for `entry` keeps the hint on file, putting the
+    committed hint back when the file's is the run's own from an earlier apply. `was` is HEAD's
+    entry. The one rule apply and annotate_check's preview share: a null never blanks a hint
+    HEAD has for the same answer and clue, nor one listed for a redo (shape_queue), unless the run
+    withholds the clue (`{"withheld": why}`, ids in `withheld`) or the file has no hint to keep.
+    A clue without a committed hint is the run's own, and it may still null it."""
+    eid = entry_id(entry)
+    if not entry.get("annotation") or eid in withheld:
+        return False
+    stands = (bool(was.get("annotation")) and was.get("solution") == entry.get("solution")
+              and (was.get("clue") or {}).get("text") == entry["clue"].get("text"))
+    if not (stands or eid in relisted):
+        return False
+    if stands:
+        entry["annotation"] = copy.deepcopy(was["annotation"])
+    return True
+
+
 def apply(path, annotations, by=None, only=None, partial=False):
     """Write `annotations` into the puzzle at `path`. `only` (entry ids) is the
     annotateOnly list a caller passes directly, in place of the run's view file
@@ -842,7 +872,7 @@ def apply(path, annotations, by=None, only=None, partial=False):
     # parse the clue again knows less than the run that did (nation-3405 22D,
     # 10-12: run 2 nulled what run 1 had hinted, and the puzzle was discarded
     # for it). Its own uncommitted hints a run may still null.
-    committed = committed_entries(path) or {}
+    committed = committed_for_run(path)
     held = []
     unchanged = []   # redone clues whose tree and letters did not change
     refused = []     # clues whose new annotation was refused: the old one stays
@@ -868,16 +898,7 @@ def apply(path, annotations, by=None, only=None, partial=False):
         # A withheld clue (`{"withheld": why}`) is the run's deliberate word that the clue as printed
         # cannot be annotated: it replaces a committed hint that is now stale (listed for a redo or
         # not), where a bare null keeps it.
-        if (ann is None and entry.get("annotation") and entry_id(entry) not in withheld
-                and (entry_id(entry) in relisted or (
-                was.get("annotation") == entry["annotation"]
-                and was.get("solution") == entry.get("solution")
-                and (was.get("clue") or {}).get("text") == entry["clue"].get("text")))):
-            # The hint on file may be this run's own from an earlier apply: the null takes that
-            # one back, and the hint to keep is the committed one.
-            if (was.get("annotation") and was.get("solution") == entry.get("solution")
-                    and (was.get("clue") or {}).get("text") == entry["clue"].get("text")):
-                entry["annotation"] = copy.deepcopy(was["annotation"])
+        if ann is None and keep_on_null(entry, was, relisted, withheld):
             held.append(entry_id(entry))
             continue
         if ann is None:

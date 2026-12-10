@@ -243,7 +243,10 @@ answers were not yet published. On 08-29 the annotation rules moved from
   write-up takes its key from the blog; a model is refused there.
 - **Never discard good work (10-08 to 10-12).** One clue failing validation
   used to throw away a run's other 28 hints. Since then every clue that
-  validated is kept, only the failing entry goes back, a run cannot blank a committed hint,
+  validated is kept, only the failing entry goes back, a run cannot blank a committed hint
+  (a null or an absent key keeps it on every check, however the first apply normalised the
+  file; only `{"withheld": why}` blanks one; `apply_annotations.keep_on_null`, shared with
+  annotate_check's preview),
   and before any discard the run's files are salvaged for two weeks
   (`tools/salvaged.sh`). Lost runs have even been rebuilt by replaying the
   writes in their session transcripts.
