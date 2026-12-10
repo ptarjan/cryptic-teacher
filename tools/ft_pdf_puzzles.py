@@ -734,6 +734,10 @@ def ruled_frame(rects):
     13,909 on): the bounding box of the long bars, if it is square."""
     bars = [r for r in rects if min(r[2] - r[0], r[3] - r[1]) < 2
             and max(r[2] - r[0], r[3] - r[1]) >= 100]
+    # The page can carry smaller ruled grids too (yesterday's solution): the puzzle's is the longest bars.
+    if bars:
+        longest = max(max(r[2] - r[0], r[3] - r[1]) for r in bars)
+        bars = [r for r in bars if max(r[2] - r[0], r[3] - r[1]) >= 0.9 * longest]
     across = [r for r in bars if r[2] - r[0] > r[3] - r[1]]
     down = [r for r in bars if r[3] - r[1] > r[2] - r[0]]
     if len(across) < 6 or len(down) < 6:
@@ -792,7 +796,7 @@ WAY = r"(?:across|down|ac|dn|a|d)"
 #: A linked clue's head can fill its line, its clue starting on the next
 #: ("13, 20, 27, 7, 23, 19, 4, 12"); a lone number never opens an empty clue.
 FULL_WAY = r"(?:across|down)"
-CLUE_HEAD = re.compile(rf"^(\d{{1,2}}(?:\s*{FULL_WAY}\b)?(?:\s*[,/&]\s*\d{{1,2}}(?:\s*{FULL_WAY}\b)?)*)(?:\s+(\S.*))?$", re.I)
+CLUE_HEAD = re.compile(rf"^(\d{{1,2}}(?:\s*{FULL_WAY}\b)?(?:\s*[,/&]\s*\d{{1,2}}(?:\s*{FULL_WAY}\b)?)*)(?:(?:\s+|(?=\*))(\S.*))?$", re.I)
 #: "(9’s 7)": an enumeration may own an unentered "'s" (BEETHOVEN'S SEVENTH
 #: written BEETHOVEN SEVENTH).
 #: One printed count list: "6,3,5", "4-5", "9’s 7", and the marks a trick
@@ -875,6 +879,9 @@ def parse_clues(text):
     first unfinished-free line that opens nothing ends the list (the footer).
     """
     lines = [ln.strip() for ln in text.splitlines()]
+    # A tab-spaced layout prints "1 0 <tab>Gong<tab>may": the number's digits spaced out, the words tabbed.
+    if any(re.match(r"^\d(?: \d)?\s*\t", ln) for ln in lines):
+        lines = [re.sub(r"\s*\t+\s*", " ", re.sub(r"^(\d) (\d)\s*\t", r"\1\2\t", ln)).strip() for ln in lines]
     m = next((HEADER.search(ln) for ln in lines if HEADER.search(ln)), None)
     if m is None and (c := CROSSWORD_NO.search(text)):
         number = int(c.group(1).replace(",", ""))
@@ -892,6 +899,12 @@ def parse_clues(text):
     for ln in lines:
         if not ln:
             continue
+        if re.fullmatch(r"(?:ACROSS|DOWN)s", ln):
+            ln = ln[:-1]        # "ACROSSs": a stray glyph after the heading
+        if direction is None and not clues and not headed and (m1 := re.match(r"1\s+(\S.*[a-z].*)", ln)) \
+                and not any(clue_text.exact_heading(x) == "ACROSS" for x in lines):
+            # The ACROSS heading is missing from the text layer: the list opening at 1 is across.
+            direction, last, current, headed = "across", 0, None, True
         if clues and HEADER.search(ln):
             break       # a second puzzle's header (a yesterday's-solution page): not this puzzle's clues
         if clue_text.exact_heading(ln):
