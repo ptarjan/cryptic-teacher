@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-09",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "CONSTANT",
    "1-down": "CURATE",
@@ -48,8 +48,18 @@
    "27-across": "POPINJAY",
    "28-across": "STARCH",
    "29-across": "CELLARER"
+  },
+  "looked": {
+   "20-down": {
+    "answer": "DATE",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -63,7 +73,42 @@
     "text": "Canst not alter?",
     "enumeration": "8"
    },
-   "solution": "CONSTANT"
+   "solution": "CONSTANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Canst not alter?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "alter",
+       "at": 10,
+       "note": "to alter is to change, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Canst not",
+       "at": 0,
+       "note": "these letters are the raw material"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "An old-fashioned voice asks whether someone is unable to change.",
+     "walkthrough": "The whole clue does both jobs: 'alter' rearranges the first two words, and read straight through it describes something that does not change.",
+     "definitionFit": "A thing that stays fixed is one you cannot change."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "alter"
+    }
+   }
   },
   {
    "number": 1,
@@ -77,7 +122,42 @@
     "text": "Copper charge can assist the priest",
     "enumeration": "6"
    },
-   "solution": "CURATE"
+   "solution": "CURATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "can assist the priest",
+      "at": 14,
+      "note": "the words describe what this person does, so they point to a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Copper",
+       "at": 0,
+       "gives": "CU",
+       "note": "Cu is the chemical symbol for copper"
+      },
+      {
+       "words": "charge",
+       "at": 7,
+       "gives": "RATE",
+       "note": "a rate is a price charged for something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fee paid in pennies helps the local clergyman.",
+     "walkthrough": "The clue reads as a collection of small coins, but 'Copper' is the metal's chemical symbol.",
+     "definitionFit": "In the Church of England this junior cleric helps the vicar of a parish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Copper"
+    }
+   }
   },
   {
    "number": 2,
@@ -97,7 +177,35 @@
      }
     ]
    },
-   "solution": "NETRESULT"
+   "solution": "NETRESULT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Low return is possibly described as this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Low return is possibly described as this",
+       "at": 0,
+       "note": "a return can be a tennis shot, and one struck too low fails to clear the barrier"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An investor is describing a disappointing profit.",
+     "walkthrough": "The phrase normally means a final outcome after deductions, like a poor profit; but a low 'return' in tennis results in the ball hitting the net.",
+     "definitionFit": "A final figure after deductions may be a poor profit, and a tennis shot hit too low finishes against the mesh."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "return"
+    }
+   }
   },
   {
    "number": 3,
@@ -111,7 +219,29 @@
     "text": "Follow Mark",
     "enumeration": "5"
    },
-   "solution": "TRACE"
+   "solution": "TRACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Follow",
+      "at": 0,
+      "meaning": "follow as in track someone or something down"
+     },
+     {
+      "text": "Mark",
+      "at": 7,
+      "meaning": "a mark left behind, a slight sign that something was there"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The capital letter suggests a man called Mark being tailed, but a mark is a sign left behind.",
+     "definitionFit": "To track someone down is to go after them; a vestige left behind is a faint sign."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mark"
+    }
+   }
   },
   {
    "number": 4,
@@ -125,7 +255,40 @@
     "text": "Lunatic head cover",
     "enumeration": "7"
    },
-   "solution": "NUTCASE"
+   "solution": "NUTCASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lunatic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "head",
+       "at": 8,
+       "gives": "NUT",
+       "note": "nut is slang for the head"
+      },
+      {
+       "words": "cover",
+       "at": 13,
+       "gives": "CASE",
+       "note": "a case is a protective cover"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hat for a mad person.",
+     "definitionFit": "Both are dated, informal words for a crazy person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
+   }
   },
   {
    "number": 5,
@@ -139,7 +302,41 @@
     "text": "Hint to spinner is excellent",
     "enumeration": "6"
    },
-   "solution": "TIPTOP"
+   "solution": "TIPTOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "excellent",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Hint",
+       "at": 0,
+       "gives": "TIP",
+       "note": "a hint is a tip, a piece of useful advice"
+      },
+      {
+       "words": "spinner",
+       "at": 8,
+       "gives": "TOP",
+       "note": "a top is a toy that spins"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A coach's advice to a slow bowler is first-rate.",
+     "walkthrough": "'Spinner' suggests a cricketer who bowls spin, but it is the child's toy.",
+     "definitionFit": "Something in first-rate condition is said to be this, from the idea of the very summit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spinner"
+    }
+   }
   },
   {
    "number": 6,
@@ -153,7 +350,29 @@
     "text": "Tense, making mistakes?",
     "enumeration": "9"
    },
-   "solution": "IMPERFECT"
+   "solution": "IMPERFECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tense",
+      "at": 0,
+      "meaning": "tense as in a verb form, here one for unfinished past action"
+     },
+     {
+      "text": "making mistakes?",
+      "at": 7,
+      "meaning": "someone who makes mistakes is flawed"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Tense' looks like an adjective meaning nervous, but it is a noun from grammar.",
+     "definitionFit": "In grammar it is the verb form for unfinished past action; anyone who slips up is flawed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tense"
+    }
+   }
   },
   {
    "number": 7,
@@ -167,7 +386,27 @@
     "text": "Place reliance on faith",
     "enumeration": "5"
    },
-   "solution": "TRUST"
+   "solution": "TRUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Place reliance on",
+      "at": 0,
+      "meaning": "to place reliance on someone is to count on them"
+     },
+     {
+      "text": "faith",
+      "at": 18,
+      "meaning": "faith as in confidence in someone"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "As a verb it is to count on someone; as a noun it is the confidence itself."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -181,7 +420,29 @@
     "text": "Engagement could be for weightlifting performance in 1953.",
     "enumeration": "8"
    },
-   "solution": "PRESSING"
+   "solution": "PRESSING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Engagement could be",
+      "at": 0,
+      "meaning": "an appointment may be urgent, and a stock phrase says so"
+     },
+     {
+      "text": "weightlifting performance in 1953",
+      "at": 24,
+      "meaning": "lifters of that time had to push the bar overhead with the arms alone"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The date matters: the press, pushing the bar overhead without using the legs, was a competition lift until it was dropped after the 1972 Olympics.",
+     "definitionFit": "An urgent appointment is the stock excuse for leaving; pushing the bar overhead was a competition lift until 1972."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Engagement"
+    }
+   }
   },
   {
    "number": 9,
@@ -195,7 +456,41 @@
     "text": "Goes back on extended areas",
     "enumeration": "8"
    },
-   "solution": "RETRACTS"
+   "solution": "RETRACTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Goes back",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "on",
+       "at": 10,
+       "gives": "RE",
+       "note": "on, in the sense of about, is re"
+      },
+      {
+       "words": "extended areas",
+       "at": 13,
+       "gives": "TRACTS",
+       "note": "tracts are large stretches of land"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone withdraws a promise about enlarged regions.",
+     "walkthrough": "'Goes back on' reads as one phrase about breaking a promise; split it, since 'on' supplies letters.",
+     "definitionFit": "A cat's claw that draws in again withdraws into the paw."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
+   }
   },
   {
    "number": 10,
@@ -209,7 +504,28 @@
     "text": "Neat tree",
     "enumeration": "6"
    },
-   "solution": "SPRUCE"
+   "solution": "SPRUCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Neat",
+      "at": 0,
+      "meaning": "neat as in smart and tidy in appearance"
+     },
+     {
+      "text": "tree",
+      "at": 5,
+      "meaning": "an evergreen conifer, a familiar Christmas one"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Someone smartly turned out is tidy; the same word names an evergreen conifer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Neat"
+    }
+   }
   },
   {
    "number": 11,
@@ -223,7 +539,47 @@
     "text": "Reading cut short? Could get it in the neck!",
     "enumeration": "4"
    },
-   "solution": "STUD"
+   "solution": "STUD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Could get it in the neck!",
+      "at": 19,
+      "note": "in the neck is taken literally, as a place where a small fastener goes"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "cut short",
+       "at": 8,
+       "note": "something cut short loses its end, so the final letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Reading",
+       "at": 0,
+       "gives": "STUDY",
+       "note": "reading, as in learning from books, is study"
+      },
+      {
+       "gives": "Y"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who ends a recital early may be in for a severe telling-off.",
+     "walkthrough": "'Get it in the neck' is British slang for being punished; here it is literal, the collar fastener of a formal shirt. 'Cut short' removes the Y.",
+     "definitionFit": "This small fastener holds a detachable collar at the front of the throat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "neck"
+    }
+   }
   },
   {
    "number": 12,
@@ -237,7 +593,46 @@
     "text": "Idea for article is coming to me",
     "enumeration": "5"
    },
-   "solution": "THEME"
+   "solution": "THEME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Idea",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is coming to",
+       "at": 17,
+       "note": "one thing arriving at another puts the two side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "article",
+       "at": 9,
+       "gives": "THE",
+       "note": "in grammar, the is the definite article"
+      },
+      {
+       "words": "me",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A journalist feels inspiration arriving for a piece of writing.",
+     "walkthrough": "'Article' is the grammatical kind, not the newspaper kind.",
+     "definitionFit": "The central subject running through a talk or a piece of writing is its main thought."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   },
   {
    "number": 13,
@@ -251,7 +646,35 @@
     "text": "There's a complaint about the joint",
     "enumeration": "9"
    },
-   "solution": "ARTHRITIS"
+   "solution": "ARTHRITIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There's a complaint about the joint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There's a complaint about the joint",
+       "at": 0,
+       "note": "a complaint can be an ailment, and a joint can be a knee or a knuckle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner is grumbling about the roast, or about the whole seedy establishment.",
+     "walkthrough": "It sounds like a grumble about Sunday's roast meat, but 'complaint' is a medical condition and 'joint' is part of the body.",
+     "definitionFit": "This illness inflames knees, hips and knuckles."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "complaint"
+    }
+   }
   },
   {
    "number": 14,
@@ -264,6 +687,45 @@
    "clue": {
     "text": "Acrobatic feat with a short glass",
     "enumeration": "6"
+   },
+   "solution": "TUMBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Acrobatic feat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "short",
+       "at": 22,
+       "note": "something short is lacking a bit, so the final letter is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "glass",
+       "at": 28,
+       "gives": "TUMBLER",
+       "note": "a tumbler is a drinking glass with no stem"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A performer does gymnastics while holding a small drink.",
+     "walkthrough": "'Short' looks like a description of the glass, but it removes the final R.",
+     "definitionFit": "A gymnast's somersault or roll is one of these."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
    }
   },
   {
@@ -278,7 +740,58 @@
     "text": "Bacilli moving about street like projectiles",
     "enumeration": "9"
    },
-   "solution": "BALLISTIC"
+   "solution": "BALLISTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like projectiles",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 15,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "moving",
+         "at": 8,
+         "note": "things that are moving change position, so letters change places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Bacilli",
+         "at": 0,
+         "note": "these letters are the raw material"
+        }
+       ]
+      },
+      {
+       "words": "street",
+       "at": 21,
+       "gives": "ST"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Germs are shooting along the road like missiles.",
+     "walkthrough": "'Moving about' reads as one phrase, but the words do separate jobs: 'moving' turns 'Bacilli' into BALLIIC, and 'about' wraps that round the street.",
+     "definitionFit": "The adjective describes missiles and bullets in flight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 16,
@@ -292,7 +805,30 @@
     "text": "China city?",
     "enumeration": "7"
    },
-   "solution": "DRESDEN"
+   "solution": "DRESDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "China",
+      "at": 0,
+      "meaning": "china as in fine porcelain ware, not the country"
+     },
+     {
+      "text": "city?",
+      "at": 6,
+      "meaning": "a place in Saxony, eastern Germany, on the Elbe"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue points at Beijing or Shanghai, but 'China' is crockery, its capital letter there only because it starts the clue.",
+     "definitionFit": "The fine porcelain is named after the German city on the Elbe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "China"
+    }
+   }
   },
   {
    "number": 17,
@@ -312,7 +848,35 @@
      }
     ]
    },
-   "solution": "DRUMMAJOR"
+   "solution": "DRUMMAJOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Band-leader in March?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Band-leader in March?",
+       "at": 0,
+       "note": "March is not the month here but a parade on foot to music"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dance orchestra's conductor has a booking in spring.",
+     "walkthrough": "The capital on 'March' makes it look like a month, but it is the marching of a military band.",
+     "definitionFit": "This person walks at the head of a military band on parade, twirling a mace."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "March"
+    }
+   }
   },
   {
    "number": 18,
@@ -326,7 +890,52 @@
     "text": "Mugs — smashing head. Such complacency!",
     "enumeration": "8"
    },
-   "solution": "SMUGNESS"
+   "solution": "SMUGNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such complacency!",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "smashing",
+         "at": 7,
+         "note": "smashing is breaking up, so the letters are left in pieces and reassembled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Mugs",
+         "at": 0,
+         "note": "these letters are the raw material"
+        }
+       ]
+      },
+      {
+       "words": "head",
+       "at": 16,
+       "gives": "NESS",
+       "note": "a ness is a headland"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Muggers break someone's skull and feel no remorse at all.",
+     "walkthrough": "'Smashing' rearranges 'Mugs' into SMUG; 'head' is a headland, as in Sheerness or Orford Ness on the English coast.",
+     "definitionFit": "Both words name excessive satisfaction with oneself."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
+   }
   },
   {
    "number": 19,
@@ -339,6 +948,59 @@
    "clue": {
     "text": "Spotted model in disarray around the races",
     "enumeration": "7"
+   },
+   "solution": "MOTTLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spotted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 26,
+       "note": "being around something means surrounding it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "in disarray",
+         "at": 14,
+         "note": "disarray is disorder, so letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "model",
+         "at": 8,
+         "note": "these letters are the raw material"
+        }
+       ]
+      },
+      {
+       "words": "the races",
+       "at": 33,
+       "gives": "TT",
+       "note": "the TT, or Tourist Trophy, is the set of motorcycle races on the Isle of Man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone noticed a dishevelled fashion model wandering about the racecourse.",
+     "walkthrough": "'Spotted' looks like a verb meaning noticed, but it means covered in spots. 'Around' puts the races inside MOLED, the jumble of 'model' made by 'in disarray'.",
+     "definitionFit": "A surface marked with patches or blotches of colour is dappled."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spotted"
+    }
    }
   },
   {
@@ -352,6 +1014,35 @@
    "clue": {
     "text": "Could be blind or stoned",
     "enumeration": "4"
+   },
+   "solution": "DATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Could be blind or stoned",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Could be blind or stoned",
+       "at": 0,
+       "note": "one word fits both: a meeting with a stranger may be blind, and a fruit may have its stone taken out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is hopelessly drunk or high on drugs.",
+     "walkthrough": "'Blind' and 'stoned' both suggest intoxication, but one goes with a romantic meeting and the other with a pitted fruit.",
+     "definitionFit": "A meeting arranged between strangers is called blind, and the sweet palm fruit is sold with its stone removed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stoned"
+    }
    }
   },
   {
@@ -372,7 +1063,29 @@
      }
     ]
    },
-   "solution": "PUTSUP"
+   "solution": "PUTSUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Erects",
+      "at": 0,
+      "meaning": "erects as in raises a tent or a shelf"
+     },
+     {
+      "text": "boards",
+      "at": 7,
+      "meaning": "boards as a verb, giving someone lodging"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Boards' looks like a noun, the planks being raised, but it is a verb about lodging guests.",
+     "definitionFit": "To raise a tent is to build it; to lodge a guest is to give a bed for the night."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "boards"
+    }
+   }
   },
   {
    "number": 21,
@@ -386,7 +1099,60 @@
     "text": "Bribe arises within genuine ambition",
     "enumeration": "7"
    },
-   "solution": "PURPOSE"
+   "solution": "PURPOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ambition",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "within",
+       "at": 13,
+       "note": "within means inside, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "genuine",
+       "at": 20,
+       "gives": "PURE",
+       "note": "something genuine is pure, unmixed with anything else"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "arises",
+         "at": 6,
+         "note": "in a down clue, something that arises is read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Bribe",
+         "at": 0,
+         "gives": "SOP",
+         "note": "a sop is something given to pacify or win someone over"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Corruption creeps into somebody's honest aspirations.",
+     "walkthrough": "'Arises' works as a turnaround only because this is a down clue, where letters can climb. A sop was once a bit of bread thrown to quieten a guard dog, hence the bribe.",
+     "definitionFit": "Both name an aim that someone is set on achieving."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "arises"
+    }
+   }
   },
   {
    "number": 22,
@@ -400,7 +1166,29 @@
     "text": "He's sportsman — a golfer, in fact",
     "enumeration": "6"
    },
-   "solution": "PLAYER"
+   "solution": "PLAYER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's sportsman",
+      "at": 0,
+      "meaning": "anyone who takes part in a game"
+     },
+     {
+      "text": "a golfer, in fact",
+      "at": 17,
+      "meaning": "the surname of Gary, the South African winner of nine major championships"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'In fact' says the golfer is a real one: Gary Player of South Africa, winner of nine majors.",
+     "definitionFit": "Anyone taking part in a game is one; Gary, the South African winner of nine majors, has it as a surname."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fact"
+    }
+   }
   },
   {
    "number": 23,
@@ -420,7 +1208,40 @@
      }
     ]
    },
-   "solution": "GASFITTER"
+   "solution": "GASFITTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fuel worker?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "firing",
+       "at": 26,
+       "note": "firing suggests shooting off in all directions, so letters are scattered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "First, get a",
+       "at": 13,
+       "note": "these letters are the raw material"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stoker is told that the first job is to light the furnace.",
+     "definitionFit": "This tradesperson installs pipes and cookers that burn a household energy supply."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "firing"
+    }
+   }
   },
   {
    "number": 24,
@@ -434,7 +1255,56 @@
     "text": "Dance with a doctor in South America",
     "enumeration": "5"
    },
-   "solution": "SAMBA"
+   "solution": "SAMBA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in means inside, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "South America",
+       "at": 23,
+       "gives": "SA"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 11
+        },
+        {
+         "words": "doctor",
+         "at": 13,
+         "gives": "MB",
+         "note": "MB is Bachelor of Medicine, a British doctor's degree"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Take the floor with a medic while in Brazil or Argentina.",
+     "walkthrough": "MB, short for the Latin for Bachelor of Medicine, is a British medical degree and so stands for a doctor.",
+     "definitionFit": "It is a lively Brazilian style associated with the Rio carnival."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "doctor"
+    }
+   }
   },
   {
    "number": 25,
@@ -448,7 +1318,41 @@
     "text": "Animal became linked in part",
     "enumeration": "5"
    },
-   "solution": "CAMEL"
+   "solution": "CAMEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Animal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in part",
+       "at": 21,
+       "note": "in part says only a portion of the neighbouring text is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "became linked",
+       "at": 7,
+       "gives": "CAMEL",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beast was partly joined to something else.",
+     "definitionFit": "It is a humped desert beast of burden."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "linked"
+    }
+   }
   },
   {
    "number": 25,
@@ -462,7 +1366,38 @@
     "text": "Child's not well a cold?",
     "enumeration": "5"
    },
-   "solution": "CHILL"
+   "solution": "CHILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a cold?",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Child",
+       "at": 0,
+       "gives": "CH"
+      },
+      {
+       "words": "not well",
+       "at": 8,
+       "gives": "ILL",
+       "note": "not well means ill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parent wonders whether the sick youngster has caught a cold.",
+     "definitionFit": "People say they have caught one when they come down with a feverish sniffle."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -476,7 +1411,46 @@
     "text": "New York item could be showing antagonism",
     "enumeration": "6"
    },
-   "solution": "ENMITY"
+   "solution": "ENMITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "antagonism",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could be",
+       "at": 14,
+       "note": "could be suggests another possible arrangement of the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "New York",
+       "at": 0,
+       "gives": "NY"
+      },
+      {
+       "words": "item",
+       "at": 9,
+       "note": "these letters go into the mix as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of news from New York may reveal hostility.",
+     "walkthrough": "'Could be' rearranges the city's abbreviation together with the next word.",
+     "definitionFit": "Both words name deep hostility between people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "item"
+    }
+   }
   },
   {
    "number": 27,
@@ -490,7 +1464,41 @@
     "text": "Conceited person to enter briefly with bird",
     "enumeration": "8"
    },
-   "solution": "POPINJAY"
+   "solution": "POPINJAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conceited person",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to enter briefly",
+       "at": 17,
+       "gives": "POPIN",
+       "note": "to pop in is to make a quick visit"
+      },
+      {
+       "words": "bird",
+       "at": 39,
+       "gives": "JAY",
+       "note": "a jay is a colourful member of the crow family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone vain is about to drop by, carrying a pet bird.",
+     "walkthrough": "'Briefly' looks like a signal to shorten a word, but it is part of the meaning of the phrase POP IN.",
+     "definitionFit": "It is an old word for a vain, strutting fop, originally a parrot."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "briefly"
+    }
+   }
   },
   {
    "number": 28,
@@ -504,7 +1512,40 @@
     "text": "Stiffness shown by specially-treated charts",
     "enumeration": "6"
    },
-   "solution": "STARCH"
+   "solution": "STARCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stiffness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "specially-treated",
+       "at": 19,
+       "note": "something treated has been processed or worked on, so letters are altered in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "charts",
+       "at": 37,
+       "note": "these letters are the raw material"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Maps given a special coating turn out rigid.",
+     "definitionFit": "The laundry stuff that makes collars rigid is also used for a rigid, formal manner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "charts"
+    }
+   }
   },
   {
    "number": 29,
@@ -518,7 +1559,48 @@
     "text": "One concerned includes measure -he looks after provisions",
     "enumeration": "8"
    },
-   "solution": "CELLARER"
+   "solution": "CELLARER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he looks after provisions",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 14,
+       "note": "to include something is to hold it inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One concerned",
+       "at": 0,
+       "gives": "CARER",
+       "note": "one who is concerned is one who cares, a carer"
+      },
+      {
+       "words": "measure",
+       "at": 23,
+       "gives": "ELL",
+       "note": "an ell is an old measure of length, used for cloth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A caretaker of supplies is involved, and takes a precaution.",
+     "walkthrough": "The ELL is an old cloth length, about 45 inches in England.",
+     "definitionFit": "In a monastery this officer had charge of the food and wine stores."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "measure"
+    }
+   }
   }
  ]
 }
