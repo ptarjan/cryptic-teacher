@@ -3,7 +3,7 @@
 
 Off the blog caches tools/fetch_wp_blog.py keeps and never off the network: the
 enjoyment stars in bigdave44.com's Toughie reviews, and the comments on Times for
-the Times and fifteensquared. And off this repo's own files: what Cracking the
+the Times, fifteensquared and bigdave44.com. And off this repo's own files: what Cracking the
 Cryptic said as they solved (tools/ctc_transcripts.py). tools/enjoyment.py says what the file holds
 and turns it into ratings. ratings.yml runs this daily, after blog-fetch.yml
 has topped the caches up. A source whose cache is not here keeps what the file
@@ -333,6 +333,98 @@ def gather_fifteensquared():
             ("picks", "fifteensquared"): tally.table(lambda pid: puzzle_answers(files[pid]))}
 
 
+# ------------------------------------------------- Big Dave's readers
+
+#: The series whose commenters on bigdave44.com say how much a puzzle was enjoyed
+#: (enjoyment.py READERS OF BIG DAVE: which passed, which did not).
+BIGDAVE_HEARTS = ("telegraph",)
+#: A rating as a reader types it: "2.5*", "3**", "***", "**½"; or, beside one that has its star, "2.5".
+NUMERAL = r"\d(?:\.\d{1,2}|\s?½)?"
+STARRED = rf"(?:{NUMERAL}\s?\*{{1,2}}|\*{{1,5}}\s?[½+]?)"
+UNSTARRED = rf"(?:{STARRED}|{NUMERAL})"
+#: "2*/4*", "**/****", "2/4*", "2*\4*": difficulty, then enjoyment. With no star it is a fraction or two clues.
+OWN_STARS = re.compile(rf"(?<![\w*/.\\-])({UNSTARRED})\s?[/\\]\s?({UNSTARRED})(?![\w*/\\])")
+#: "2* and 4*", "***, ****".
+OWN_STARS_LISTED = re.compile(r"(?<![\w*/.\\-])(\d(?:\.\d{1,2})?\s?\*|\*{1,5})\s?(?:&|,|and)\s?(\d(?:\.\d{1,2})?\s?\*|\*{1,5})(?![\w*/\\])")
+#: "4* for enjoyment", "enjoyment ****".
+OWN_ENJOYMENT = re.compile(
+    rf"(?<![\w*/.-])({NUMERAL}\s?\*|\*{{1,5}})\s?(?:for |of |in )?(?:the |my )?(?:enjoyment|enjoyability|pleasure|fun)\b|"
+    rf"\benjoyment\b[^\w*]{{0,4}}(?:of |was |at |is |a )?({NUMERAL}\s?\*|\*{{1,5}})(?![\w*])", re.I)
+
+
+def own_stars(said):
+    """"3.5*" is 3.5, "**½" and "**+" 2.5; None for what is not one to five."""
+    m = re.match(r"\d(?:\.\d{1,2})?", said.strip())
+    n = (float(m.group()) if m else said.count("*")) + (0.5 if "½" in said or "+" in said else 0)
+    return min(n, 5.0) if 0 < n <= 5.5 else None
+
+
+def reader_stars(text):
+    """The stars for enjoyment a comment gives the puzzle, or None."""
+    for m in OWN_STARS.finditer(text):
+        if "*" in m.group():
+            pair = own_stars(m.group(1)), own_stars(m.group(2))
+            if None not in pair:
+                return pair[1]
+    m = OWN_STARS_LISTED.search(text)
+    if m:
+        return own_stars(m.group(2))
+    m = OWN_ENJOYMENT.search(text)
+    return own_stars(m.group(1) or m.group(2)) if m else None
+
+
+def bigdave_threads():
+    """{puzzle id: {commenter: [what they wrote, ...]}} of every cached thread of BIGDAVE_HEARTS,
+    replies left out, a prize puzzle's hints and its review together; or None where this machine
+    holds no bigdave44 comments. The commenter is only to count a person once and to know their
+    usual stars; it is never written anywhere."""
+    cache = bigdave.BLOG.comments
+    if not cache.is_dir():
+        return None
+    posts = {}
+    for post, row in media_manifest.posts(bigdave.POSTS).items():
+        series, number = bigdave.series_and_number({"title": {"rendered": row["title"]}}, "")
+        if series in BIGDAVE_HEARTS:
+            posts[int(post)] = f"{series}-{number}", datetime.date.fromisoformat(row["date"][:10])
+    days = printed({pid for pid, _ in posts.values()})
+    posts = {post: pid for post, (pid, day) in posts.items() if pid in days and abs(day - days[pid]) <= LATE}
+    out = {}
+    for month in sorted(media_manifest.comment_keys(cache)):
+        for row in json.loads((cache / f"{month}.json").read_text(encoding="utf-8")):
+            pid = posts.get(row["post"])
+            if pid and not row.get("parent"):
+                who = row.get("author_name") or f"#{row['id']}"
+                out.setdefault(pid, {}).setdefault(who, []).append(fifteen_text(row["content"]["rendered"]))
+    return out
+
+
+def reader_table(threads):
+    """{series: {number: [people, praising, starrers, stars, squares]}} (tools/enjoyment.py) of bigdave_threads()."""
+    stars, out = {}, {}
+    for pid, people in threads.items():
+        series, _, number = pid.rpartition("-")
+        row = out.setdefault(series, {}).setdefault(number, [0, 0, 0, 0, 0])
+        for who, texts in people.items():
+            given = [n for n in map(reader_stars, texts) if n is not None]
+            said = [praises(t) for t in texts if len(t) >= MIN_LETTERS]
+            if given:
+                stars.setdefault(series, {}).setdefault(number, []).append([who, sum(given) / len(given)])
+            elif said:
+                row[0] += 1
+                row[1] += any(said)
+    usual = enjoyment.reviewer_means(stars)
+    for series, puzzles in stars.items():
+        for number, ratings in puzzles.items():
+            above = [n - usual[who] for who, n in ratings]
+            out[series][number][2:] = [len(above), round(sum(above), 2), round(sum(x * x for x in above), 2)]
+    return {s: {n: row for n, row in puzzles.items() if row[0] or row[2]} for s, puzzles in out.items()}
+
+
+def gather_bigdave():
+    threads = bigdave_threads()
+    return None if threads is None else {("enjoyment", "bigdave"): reader_table(threads)}
+
+
 # ------------------------------------------------- Cracking the Cryptic
 
 def ctc_tables(moments, reasons, verdicts):
@@ -377,7 +469,7 @@ def dump(data):
 
 #: Sources whose cache lives only where the comments were fetched (the CI runner has none): a
 #: run without it is not a failure, and the file keeps what it says.
-HOME_ONLY = ("fifteensquared",)
+HOME_ONLY = ("fifteensquared", "bigdave")
 
 
 def main(only=()):
@@ -387,7 +479,7 @@ def main(only=()):
     rc = 0
     for job, gather in (("stars", lambda: {("enjoyment", "stars"): gather_stars()}),
                         ("comments", gather_comments), ("fifteensquared", gather_fifteensquared),
-                        ("ctc", gather_ctc)):
+                        ("bigdave", gather_bigdave), ("ctc", gather_ctc)):
         if only and job not in only:
             continue
         try:

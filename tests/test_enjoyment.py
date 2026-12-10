@@ -165,6 +165,34 @@ got = E.ratings({"fifteensquared": guardian})
 check("a Guardian puzzle its commenters praised far above usual is loved", got.get("cryptic-900") == "loved", got.get("cryptic-900"))
 check("the committed file carries the Guardian daily", any(k.startswith("cryptic-") for k in E.ratings(data)))
 
+# --- the Telegraph daily, from Big Dave's readers: their own stars, or else whether they praised it ---
+for text, want in (("Great puzzle, 2*/4* for me", 4), ("**/****", 4), ("2/3.5* overall", 3.5), ("4* for enjoyment today", 4),
+                   ("I only finished 3/4 of it", None), ("Liked 12/18a best", None), ("Not a 2* puzzle, more a 3*", None)):
+    check(f"a reader's enjoyment stars in {text!r}", G.reader_stars(text) == want, G.reader_stars(text))
+got = G.reader_table({"telegraph-1": {"ann": ["Great fun, lots of laughs today."], "bob": ["2*/5*"], "cat": ["Thanks"]},
+                      "telegraph-2": {"bob": ["3*/1*"], "ann": ["Too hard for me, gave up on the SE."]}})
+check("a person who gives stars counts by them, above or below their usual, and not as praise as well; no name is kept",
+      got == {"telegraph": {"1": [1, 1, 1, 2, 4], "2": [1, 0, 1, -2, 4]}}, got)
+
+
+def starred(n, mean):
+    given = [rnd.gauss(mean, 0.8) for _ in range(n)]
+    return [n, sum(given), sum(x * x for x in given)]
+
+
+readers = {}
+for i in range(1, 301):
+    q = rnd.uniform(0.15, 0.65)
+    readers[str(i)] = said(30, q) + starred(8, 2 * (q - 0.4))
+readers.update({"900": [30, 29] + starred(8, 1.5), "901": [1, 1, 0, 0, 0], "902": [30, 1] + starred(8, -1.5)})
+got = E.ratings({"bigdave": {"telegraph": readers}})
+check("a daily its readers starred and praised far above usual is loved, one far below mixed, one comment rates nothing",
+      (got.get("telegraph-900"), got.get("telegraph-902"), got.get("telegraph-901")) == ("loved", "mixed", None), got.get("telegraph-900"))
+more, less = (E.reader_scores({"telegraph": {**readers, "900": v}})["telegraph-900"][1]
+              for v in (readers["900"], readers["900"][:2] + [0, 0, 0]))
+check("stars add to the trust of what was written", more > less, (more, less))
+check("only the series that passed is read", G.BIGDAVE_HEARTS == ("telegraph",) and set(data["bigdave"]) == {"telegraph"})
+
 # --- a Times post found by the number in its title ---
 for title, want in (("Times 28,123 – Some title", "times-28123"), ("Times 26369: Taking A Bath", "times-26369"),
                     ("Saturday Times 24119  (10th Jan)", "times-24119"), ("23,582 – Puzzle protocol?", "times-23582"),

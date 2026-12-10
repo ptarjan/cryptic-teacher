@@ -17,6 +17,13 @@ about it, in tools/data/enjoyment.json (tools/enjoyment_gather.py writes it):
             half of it replies). Measured 2026-12-07 on 2024-26: halves of a
             puzzle's commenters agree at r 0.41, the Times' at 0.28. The
             Independent, FT, Everyman and Quiptic threads are too small.
+  bigdave   {series: {number: [people, praising, starrers, stars, squares]}}   the
+            readers of bigdave44.com on the Telegraph daily, one say a person.
+            Some give a puzzle their own stars for enjoyment ("2*/4*", the second
+            is enjoyment): `starrers` of them, whose stars above or below what
+            that person usually gives add up to `stars`, and squared to
+            `squares`. The other `people` count by whether they praised it.
+            Replies are left out: there they are mostly chat (READERS, below).
   ctc       {series: {number: [verdict, clues praised]}}   what Cracking the
             Cryptic said on film: 2 raved about the whole puzzle, 1 praised
             it, 0 said nothing of it, -1 complained (tools/ctc_verdict_prompt.md),
@@ -77,6 +84,23 @@ other reviewers rate its setter says a good deal about this one's stars (r 0.46,
 3,429 puzzles). The daily's (0.35) and the Sunday's (0.33) hardly vary more than
 chance: on the Sunday two reviewers do not agree at all (r 0.13), and one daily
 reviewer gave three stars 447 times in 457. Measured 2026-12-07.
+
+READERS OF BIG DAVE. A paper's readers count only where they passed every check
+written down beforehand, on even-numbered puzzles the measure was not chosen on
+(2026-12-10, 511,030 comments of 2009-26). The Telegraph daily passed: random
+halves of a puzzle's commenters agree at r 0.51 (the Times' at 0.28), the other
+half was above the middle for 83/68/49/29% of loved, liked, average and mixed;
+the first eight people to comment, who had little to read, agree as much as the
+rest; it keeps 76% of its agreement with the reviewer and the reviewer's own stars
+taken out and 86% with the weekday out; the two threads on a prize puzzle, different
+people a week apart, agree a little (r 0.15, 0.06 to 0.24; the later one is short, so
+0.25 was the most to hope for); and it is not difficulty
+(r -0.15). Left out: the Sunday Telegraph (loved right 73% of the time, on 18
+puzzles, where 75% was asked, and its first commenters' stars agree too little),
+the Toughie's readers (71%; its reviewers' stars stand) and the Sunday Toughie (33
+puzzles with enough said). The same people praise the Toughie no more surely than
+the daily (0.18 more, -0.02 to 0.41, the two halves of them disagreeing), so both
+start level.
 
     python3 tools/enjoyment.py            # counts and repeatability per source
 """
@@ -155,9 +179,11 @@ def star_scores(stars):
 # ------------------------------------------------------------- comments
 
 def blocks(puzzles):
-    """The series' puzzles with comments as [[(number, comments, praising)]],
-    in runs of BLOCK by number; a short last run joins the one before it."""
-    rows = sorted((int(n), c, k) for n, (c, k) in puzzles.items() if c)
+    """The series' puzzles that somebody spoke of as [[(number, people, total, squares)]],
+    in runs of BLOCK by number; a short last run joins the one before it. `total` is what
+    they said added up and `squares` the same squared: of praise, 1 each for those who
+    did, both are how many did, and {number: [people, praising]} need not say it twice."""
+    rows = sorted((int(n), c, k, *(squares or (k,))) for n, (c, k, *squares) in puzzles.items() if c)
     runs = [rows[i:i + BLOCK] for i in range(0, len(rows), BLOCK)]
     if len(runs) > 1 and len(runs[-1]) < BLOCK / 2:
         runs[-2:] = [runs[-2] + runs[-1]]
@@ -166,17 +192,17 @@ def blocks(puzzles):
 
 def spread(puzzles):
     """(how much puzzles really differ, how much one comment varies), as
-    variances of "praised it", by an analysis of variance inside blocks()."""
+    variances of "praised it" or of stars, by an analysis of variance inside blocks()."""
     between = within = scale = 0.0
     df_between = df_within = 0
     for run in blocks(puzzles):
-        n = sum(c for _, c, _ in run)
-        usual = sum(k for _, _, k in run) / n
-        between += sum(c * (k / c - usual) ** 2 for _, c, k in run)
-        within += sum(k * (1 - k / c) for _, c, k in run)
+        n = sum(c for _, c, _, _ in run)
+        usual = sum(k for _, _, k, _ in run) / n
+        between += sum(c * (k / c - usual) ** 2 for _, c, k, _ in run)
+        within += sum(squares - k * k / c for _, c, k, squares in run)
         df_between += len(run) - 1
         df_within += n - len(run)
-        scale += n - sum(c * c for _, c, _ in run) / n
+        scale += n - sum(c * c for _, c, _, _ in run) / n
     if not df_between or not df_within or not scale:
         return 0.0, 0.0
     noise = within / df_within
@@ -207,11 +233,37 @@ def comment_scores(comments):
             continue
         share = icc(puzzles)
         for run in blocks(puzzles):
-            usual = sum(k for _, _, k in run) / sum(c for _, c, _ in run)
-            for number, c, k in run:
+            usual = sum(k for _, _, k, _ in run) / sum(c for _, c, _, _ in run)
+            for number, c, k, _ in run:
                 t = trust(c, share)
                 if t >= MIN_TRUST:
                     out[f"{series}-{number}"] = t * (k / c - usual) / unit, t
+    return out
+
+
+def reader_scores(readers):
+    """{puzzle id: (score, trust)} of bigdave44's readers: those who gave stars and those who
+    only wrote, each a measurement of how far above or below usual the puzzle is, in standard
+    deviations of how puzzles really differ, together by how sure each is, shrunk by their trust."""
+    out = {}
+    for series, puzzles in readers.items():
+        if len(puzzles) < SERIES_MIN:
+            continue
+        weight, total = Counter(), Counter()
+        for part in ({n: v[:2] for n, v in puzzles.items()}, {n: v[2:] for n, v in puzzles.items()}):
+            real, noise = spread(part)
+            if not real or not noise:
+                continue
+            for run in blocks(part):
+                usual = sum(k for _, _, k, _ in run) / sum(c for _, c, _, _ in run)
+                for number, c, k, _ in run:
+                    w = c * real / noise        # one over its chance variance, where puzzles' real one is 1
+                    weight[number] += w
+                    total[number] += w * (k / c - usual) / math.sqrt(real)
+        for number, w in weight.items():
+            t = w / (1 + w)
+            if t >= MIN_TRUST:
+                out[f"{series}-{number}"] = total[number] / (1 + w), t
     return out
 
 
@@ -229,7 +281,7 @@ def enjoyed(data):
     the one scale: 0 is usual, 1 a standard deviation of how puzzles really differ."""
     read = {}
     for table in (star_scores(data.get("stars") or {}), comment_scores(data.get("comments") or {}),
-                  comment_scores(data.get("fifteensquared") or {})):
+                  comment_scores(data.get("fifteensquared") or {}), reader_scores(data.get("bigdave") or {})):
         read.update(table)
     out = {pid: score for pid, (score, _) in read.items()}
     for series, puzzles in (data.get("ctc") or {}).items():
@@ -271,6 +323,9 @@ def main():
         share = icc(puzzles)
         need = f"{math.ceil((1 - share) / share)} comments" if share else "never"
         print(f"{series:12s} {len(puzzles):6,} with comments: {share:.1%} of a comment is the puzzle; trusted from {need}")
+    for series, puzzles in sorted((data.get("bigdave") or {}).items()):
+        said, stars = (icc({n: v[part] for n, v in puzzles.items()}) for part in (slice(2), slice(2, None)))
+        print(f"{series:12s} {len(puzzles):6,} with comments: {said:.1%} of a comment is the puzzle, {stars:.1%} of a reader's stars")
 
 
 if __name__ == "__main__":
