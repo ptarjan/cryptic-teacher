@@ -1,13 +1,14 @@
-"""TALL_INK_GRID (fa.squares / fa.SQUARE_TALL_FLOOR; read_solution reaches it: solution_key and solved()'s code pinned, scan keys
+"""TALL_INK_GRID (fa.squares; read_solution reaches it: solution_key and solved()'s code pinned, scan keys
 unchanged): a solution grid with a caption, photo or text column under it was refused "the ink under the heading is WxH" when its
 largest ink was taller than 1/0.6 of its width, though the grid is the top `width` of that ink.
 12-10 audit of the Telegraph's and Sunday Telegraph's puzzles that were read and still hold no answers (1,197): 268 solution grids
 refused this way, 142 of them 200-800 px wide and 0.4-0.6 wide over tall (3NNx5NN, 1963-76), the rest too small, wide or thin to
-be a grid. Rule (measured on the page, every paper, no year gate): squares() now cuts a tall ink box (width over height from
-SQUARE_TALL_FLOOR, 0.4) to its width off the top (the bottom, above a heading); the cut is read like every other square and
+be a grid. Rule (measured on the page, every paper, no year gate): squares() now cuts any ink box taller than wide (no floor on its
+width over height: the 0.4 first tried was a guess, the box's 200-800 px width and the blocks check decide) to its width off the top (the bottom, above a heading); the cut is read like every other square and
 stands only by its blocks against the puzzle's (SOLUTION_BLOCKS), and its answers by their lengths and crossings.
 Due: a row (the edition's last full read) read before the cutoff with a verdict, not written, whose solution was refused with an
-ink box 200-800 px wide and from SQUARE_TALL_FLOOR up to SQUARE_FAR's floor wide over tall; no older specific reason."""
+ink box 200-800 px wide (fa.REFRAME_SIDES) and taller than SQUARE_FAR's floor allowed before (any width over height under it); no older
+specific reason."""
 import re
 
 from fix_reasons import Reason
@@ -18,13 +19,13 @@ TALL_REFUSED = re.compile(r"the ink under the heading is (\d+)x(\d+)")
 
 
 def tall_refusal(verdict):
-    """Whether `verdict`'s solution was refused for an ink box squares() now cuts: 200-800 wide, tall by SQUARE_TALL_FLOOR..SQUARE_FAR[0]."""
+    """Whether `verdict`'s solution was refused for an ink box squares() now cuts: REFRAME_SIDES wide, taller than wide."""
     import file_archive_org_puzzles as fa
     got = TALL_REFUSED.search(str(((verdict or {}).get("solution") or {}).get("refused") or ""))
     if not got or (verdict or {}).get("wrote"):
         return False
     w, h = int(got.group(1)), int(got.group(2))
-    return 200 <= w <= 800 and fa.SQUARE_TALL_FLOOR <= w / max(h, 1) < fa.SQUARE_FAR[0]
+    return fa.REFRAME_SIDES[0] <= w <= fa.REFRAME_SIDES[1] and w < h and w / max(h, 1) < fa.SQUARE_FAR[0]
 
 
 def due(row):

@@ -25316,11 +25316,6 @@ SQUARE_MIN, SQUARE_MAX = 0.85, 1.18
 #: A box this far from square (wide over tall) either way holds the grid and something joined
 #: to it; the grid is the square part of it (squares()).
 SQUARE_FAR = (0.6, 1.7)
-#: How tall a box (width over height) may be for squares() to cut the grid's width off its top: a grid with
-#: a caption, a photo or a column of text under it is taller than 1.7x its width. The 12-10 audit of the
-#: Telegraph's unanswered puzzles: 142 solution grids refused "the ink under the heading is 3NNx5NN", every one
-#: 0.4-0.6 wide over tall; the cut is read like any other square, so it stands only by its blocks (SOLUTION_BLOCKS).
-SQUARE_TALL_FLOOR = 0.4
 #: How far from square, in pixels, a box must be for squares() to cut it.
 SQUARE_SLACK = 8
 
@@ -25331,11 +25326,14 @@ def squares(crop, box, above=False, at=None):
     or an ad under it (the box taller than wide: its top `width`, or with `above` its bottom),
     a neighbouring column's text beside it (wider than tall: the `height`-wide window of the
     most ink, a grid being the densest ink there, and the one centred on `at`, the heading's
-    middle). [] when the box is square already or beyond SQUARE_FAR of it."""
+    middle). [] when the box is square already or wider than SQUARE_FAR's 1.7 widths per height."""
     import numpy as np
     x0, y0, x1, y1 = box
     bw, bh = x1 - x0, y1 - y0
-    if abs(bw - bh) <= SQUARE_SLACK or not (SQUARE_TALL_FLOOR if bw < bh else SQUARE_FAR[0]) <= bw / max(bh, 1) <= SQUARE_FAR[1]:
+    # A box taller than wide is cut to its width off the top however tall (a caption, a photo or a text column under the grid):
+    # the cut is read like any other square and stands only by its blocks (SOLUTION_BLOCKS), and a box under 200 px wide is
+    # filtered by the caller's size bounds. A wider-than-tall box is cut only up to SQUARE_FAR's width over height.
+    if abs(bw - bh) <= SQUARE_SLACK or (bw > bh and bw / max(bh, 1) > SQUARE_FAR[1]):
         return []
     if bw < bh:
         return [(x0, y1 - bw, x1, y1) if above else (x0, y0, x1, y0 + bw)]
@@ -27046,7 +27044,7 @@ _SOLUTION_PINS = {# wordnet() inflects consonant + y by -ies, no possessive lemm
                 # letters of a light that is the run-together of its enumeration's words, ODD + DATES): a short grid reads otherwise,
                 # due once as SECOND_VOTE (second_vote_stale reads a kept short reading again); every other reading stands.
                 "d923c6c5a48968cd": "432a5818529a9b11",
-                # squares() cuts a tall ink box down to its width from SQUARE_TALL_FLOOR: only a grid every box was refused for is read, no kept reading moves (due once as the TALL_INK reason).
+                # squares() cuts a tall ink box down to its width however tall: only a grid every box was refused for is read, no kept reading moves (due once as the TALL_INK reason).
                 "61c1636713d983ab": "432a5818529a9b11",
                 # NATION joins FILERS (paper_of reaches it): a new Paper, no paper's reading moves.
                 "3bf9664e2bb31cf2": "432a5818529a9b11",
@@ -27259,8 +27257,8 @@ def solved(sol, grid, above=False, lean=False, enums=None):
         if (kept.get("key") == key and not ranked_stale(kept, d, sol["number"], grid)
                 and not blurred_stale(kept, d, sol["number"]) and not lettered_stale(kept, d, sol["number"])
                 and not printed_stale(kept, d) and not guessed_stale(kept) and not clash_stale(kept, d, sol["number"], grid)
-                and not reframe_stale(kept) and not raw_stale(kept, d, sol["number"]) and not softy_stale(kept)
-                and not second_vote_stale(kept)):
+                and not reframe_stale(kept) and not latticed_stale(kept) and not raw_stale(kept, d, sol["number"])
+                and not softy_stale(kept) and not second_vote_stale(kept)):
             return few_unsure(kept["answers"], kept["stats"], grid)
     img = page(d, leaf)
     answers, stats = read_solution(img, sol, grid, above=above, lean=lean, enums=enums)
@@ -27270,7 +27268,7 @@ def solved(sol, grid, above=False, lean=False, enums=None):
     tmp.write_text(json.dumps({"key": key, "answers": answers, "stats": stats, "ranked": True, "blurred": True,
                                "lettered": True, "printed": True, "telegraph": True, "faint": True, "joined": True, "trusted": True,
                                "clashed": True, "reframed": True, "raw": True, "softy": True,
-                               "voted": True}))
+                               "latticed": True, "voted": True}))
     tmp.replace(path)
     return few_unsure(answers, stats, grid)
 
@@ -27454,11 +27452,16 @@ def reframed(img, sol, grid, above, lean, enums, answers, stats):
     path = CROPS / "solutions" / f"{d.name}_{sol['number']}.png"
     path.parent.mkdir(parents=True, exist_ok=True)
     classify = paper_of(d).key in CELLS_CLASSIFIED
+    # The lattice partial_lattice found is read as one more framing, in the cut's pixels (CROP_SCALE times its picture): the
+    # reader's own framings() find a frame's rules and miss a lattice whose frame is broken or whose crop holds a neighbour's
+    # ink (12-10: 12 of 14 refused Telegraph grids whose puzzle lattice partial_lattice had found at 0.85-1.0 read 0.73-0.75
+    # on the cut by framings() alone). A refused grid holds no answer to lose, and the reading stands by its blocks as before.
+    framing = (CROP_SCALE * (bx0 - box[0]), CROP_SCALE * (by0 - box[1]), CROP_SCALE * pitch, CROP_SCALE * pitch)
     read, more = read_stretched_or_raw(
         window.crop(box), grid, path,
         lambda png: trove_solution_ocr.read_answers(png, grid, tight=True, bounded=True,
                                                     classify=classify or paper_of(d).key in PRINT_CLASSIFIED,
-                                                    lean=lean, enums=enums, framing=None))
+                                                    lean=lean, enums=enums, framing=framing))
     if more.get("blocks", 0) < SOLUTION_BLOCKS and not near_read(read, more, grid, classify):
         return answers, stats
     return {f"{n}-{k}": w for (n, k), w in read.items()}, {**more, "reframed": round(agreement, 3)}
@@ -27468,6 +27471,12 @@ def reframe_stale(kept):
     """Whether solved()'s kept reading `kept` was refused for its blocks before reframed (no "reframed" mark): read again
     once, the kept code key the same (_SOLVED_PINS not needed: reframed is outside read_solution's reach)."""
     return not kept.get("reframed") and (kept.get("stats") or {}).get("refused") == BLOCKS_REFUSED
+
+
+def latticed_stale(kept):
+    """Whether solved()'s kept reading `kept` was refused for its blocks before reframed read the lattice partial_lattice found as a framing
+    of its own (no "latticed" mark): read again once, the kept code key the same (reframed is outside read_solution's reach)."""
+    return not kept.get("latticed") and (kept.get("stats") or {}).get("refused") == BLOCKS_REFUSED
 
 
 def raw_scope(name, number):
@@ -27645,7 +27654,7 @@ _SOLVED_PINS = {# wordnet() inflects consonant + y by -ies (softy_stale reads a 
                 "e95aa964dcc39025": "a3a5f0012035b095",
                 # corroborated_reads, enum_split_word: only a short grid reads otherwise (second_vote_stale, SECOND_VOTE).
                 "5418ef30b2e78943": "7b8626d90cfd4f57",
-                # squares(): a tall ink box (SQUARE_TALL_FLOOR) is cut to its width: a refused grid only, no kept reading moves.
+                # squares(): a tall ink box is cut to its width: a refused grid only, no kept reading moves.
                 "c9d647748a757af1": "7b8626d90cfd4f57",
                 # NATION joins FILERS (paper_of reaches it): a new Paper, no paper's reading moves.
                 "6320a99751c063f0": "a3a5f0012035b095",
