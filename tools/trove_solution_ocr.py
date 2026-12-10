@@ -3370,25 +3370,37 @@ def zone_heading(ocr):
     return tuple(w for w in words if w not in HEADING_PLAIN)
 
 
-def full_zone(path):
-    """The bigger cut of zone image `path` (<stem>_full.png, fetch_trove's second pass) when there is one and
-    the dir's solution_full.json lists it (or cannot be read: the pairing's block check still stands), else None."""
-    path = Path(path)
-    full = path.with_name(path.stem + "_full.png")
-    if not full.exists():
-        return None
-    try:
-        listed = json.loads(path.with_name("solution_full.json").read_text()).get("images") or ()
-    except (OSError, ValueError):
-        return full
-    return full if full.name in listed else None
+def zone_dirs(aid, cache=CACHE):
+    """[where an article's solution grids at full scale are kept, where its clue zones are]: <cache's parent>/
+    trove-solutions/<id> (fetch_trove's `solutions` output) first, then <cache>-clues/<id>."""
+    cache = Path(cache)
+    return [cache.parent / "trove-solutions" / str(aid), cache.parent / f"{cache.name}-clues" / str(aid)]
+
+
+def full_zone(aid, index, cache=CACHE):
+    """The full-scale cut zone<index>_full.png of article `aid`'s zone `index`, in the first of zone_dirs that holds it:
+    only an image a readable solution_full.json there lists (any other zone*_full.png is a rejected crop), else None."""
+    name = f"zone{index}_full.png"
+    for where in zone_dirs(aid, cache):
+        try:
+            listed = json.loads((where / "solution_full.json").read_text()).get("images") or ()
+        except (OSError, ValueError, AttributeError):
+            continue
+        if name in listed and (where / name).exists():
+            return where / name
+    return None
+
+
+def zone_index(path):
+    """N of a zone image path zone<N>.png or zone<N>_full.png."""
+    return int(Path(path).stem[4:].split("_")[0])
 
 
 def solution_zones(d, cache=CACHE):
     """([(zone image path, the heading's naming words)], how many such zones' images are not cached) of article
     dir `d`: its square zones other than the puzzle's own grid (the solution grid a crossword article prints under
     "Yesterday's solution"), cut by fetch_trove.fetch_zones into <cache>-clues/<id>/zone<N>.png (N the zone's place
-    in meta.json), when the article prints such a heading; the bigger cut (full_zone) stands in for the zone's image
+    in meta.json), when the article prints such a heading; the full-scale cut (full_zone) stands in for the zone's image
     when it has one (and for a missing one). Square as fetch_trove.grid_zone takes a grid: 300 px wide, 3:4 to 4:3."""
     try:
         meta = json.loads((d / "meta.json").read_text())
@@ -3397,13 +3409,13 @@ def solution_zones(d, cache=CACHE):
         return [], 0
     if heading is None:
         return [], 0
-    where = Path(cache).parent / f"{Path(cache).name}-clues" / d.name
+    where = zone_dirs(d.name, cache)[1]
     found, missing = [], 0
     for i, z in enumerate(meta.get("zones") or ()):
         if z == meta.get("grid") or z["w"] < 300 or not 0.75 <= z["w"] / z["h"] <= 1.33:
             continue
         small = where / f"zone{i}.png"
-        got = full_zone(small) or (small if small.exists() else None)
+        got = full_zone(d.name, i, cache) or (small if small.exists() else None)
         if got:
             found.append((got, heading))
         else:

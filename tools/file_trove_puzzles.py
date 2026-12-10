@@ -1895,8 +1895,16 @@ REREAD_CAUSES = {"clues-dont-parse": "2026-10-06T13:33:44+00:00",
 #: separate Solution articles, never looked at: answers only (zone_unit), no clue vote and no VLM. A read that tried
 #: it (a full read's consider, or zone_unit) leaves `zoneAt` on its ledger row, so the reason is given once, except that
 #: a row read from the small zone image (`zoneFull` unset) is due again once the bigger cut (<zone>_full.png,
-#: trove_solution_ocr.full_zone) exists beside it: zone_marks.
+#: trove_solution_ocr.full_zone, kept in trove-solutions/<id> or trove-clues/<id>) exists: zone_marks.
 SOLUTION_ZONE_READ = "solution printed in the next crossword page's grid, read since"
+
+
+def bigger_cut(host, image):
+    """The full-scale cut (trove_solution_ocr.full_zone) of the zone image `image` of article `host`, or None."""
+    try:
+        return trove_solution_ocr.full_zone(host, trove_solution_ocr.zone_index(image), CACHE) if host else None
+    except ValueError:
+        return None
 
 
 def zone_marks(info):
@@ -1908,14 +1916,14 @@ def zone_marks(info):
             out[k] = info[k]
     image = info.get("zoneImage")
     if image:
-        out["zoneFull"] = Path(image).stem.endswith("_full") or trove_solution_ocr.full_zone(image) is not None
+        out["zoneFull"] = Path(image).stem.endswith("_full") or bigger_cut(info.get("zoneHost"), image) is not None
     return out
 
 
 def bigger_zone_arrived(row):
     """Whether the zone image `row` was read from is the small cut and its bigger cut (full_zone) exists now."""
     image = row.get("zoneImage")
-    return bool(image) and not row.get("zoneFull") and trove_solution_ocr.full_zone(image) is not None
+    return bool(image) and not row.get("zoneFull") and bigger_cut(row.get("zoneHost"), image) is not None
 
 
 def answers_short(puzzle):
