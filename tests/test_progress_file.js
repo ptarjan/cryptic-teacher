@@ -44,7 +44,8 @@ function browser(initial) {
     store, notes, downloads,
     P: null, syncFails: 0, pulls: 0,
     CODE_ALPHABET: "23456789ABCDEFGHJKMNPQRSTVWXYZ",
-    SYNC_RESERVED: { last: 1, sync: 1, seen: 1, nux: 1, notify: 1, "notify-after": 1, votes: 1, paper: 1, picker: 1 },
+    // The app's own list, so a setting it forgets fails here.
+    SYNC_RESERVED: JSON.parse(JSON.stringify(vm.runInNewContext("(" + APP.match(/const SYNC_RESERVED = (\{[^}]*\})/)[1] + ")"))),
     flushState: () => {}, canonicalId: (x) => x, restoreState: () => {}, refreshAll: () => {},
     renderSyncPanel: () => {},
     syncNote: (m) => notes.push(m),
@@ -86,6 +87,7 @@ function fileOf(b) {
   const src = browser({
     "ct:times-1": solved("A", 1000), "ct:guardian-2": solved("B", 2000),
     "ct:sync": "ABCD2345", "ct:last": "times-1", "ct:notify": ["times"],
+    "ct:offline-batch": ["times-1.js"], "ct:offline-at": 5,
   });
   const text = fileOf(src);
   assert(text !== null, "download produced a file");
@@ -103,6 +105,16 @@ function fileOf(b) {
   assert(fresh.data["ct:sync"] === "ABCD2345", "a browser with no code rejoins the file's code");
   assert(fresh.ctx.pulls === 1, "and pulls from it");
   assert(/Restored 2 puzzles/.test(fresh.notes[0]), "says how many puzzles were restored: " + fresh.notes[0]);
+}
+
+// --- a file or sync copy that carries a setting as if it were a save ---
+{
+  const f = JSON.parse(fileOf(browser({ "ct:times-1": solved("A", 1000) })));
+  f.progress.puzzles["offline-batch"] = ["times-1.js"];
+  const b = browser({ "ct:offline-batch": ["guardian-2.js"] });
+  b.api.restoreProgress(JSON.stringify(f));
+  assert(b.data["ct:times-1"], "a setting in the file does not stop the puzzles coming back");
+  assert(JSON.stringify(b.data["ct:offline-batch"]) === '["guardian-2.js"]', "and the setting here is left alone");
 }
 
 // --- merge, never overwrite ---

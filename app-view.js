@@ -176,6 +176,8 @@
       // A phone that has not reloaded is still uploading ct:30089. Map it on the
       // way in rather than writing back a key we would only migrate again.
       const id = canonicalId(raw);
+      // Older pages uploaded settings such as offline-batch as if they were saves.
+      if (SYNC_RESERVED[id]) return;
       const mine = store.get("ct:" + id, null);
       const merged = CTMerge.mergePuzzle(mine, env.puzzles[raw]);
       const before = JSON.stringify(mine);
@@ -581,13 +583,14 @@
     const ids = Object.keys(f.progress.puzzles);
     for (const raw of ids) {
       const v = f.progress.puzzles[raw];
-      if (!PROGRESS_ID.test(raw) || SYNC_RESERVED[raw] || !isObj(v)) return null;
+      if (SYNC_RESERVED[raw]) continue; // a setting, not a save: never restored
+      if (!PROGRESS_ID.test(raw) || !isObj(v)) return null;
       if (v.letters !== undefined && !isObj(v.letters)) return null;
       if (v.letterAt !== undefined && !isObj(v.letterAt)) return null;
       if (v.updated !== undefined && !isNum(v.updated)) return null;
       puzzles[raw] = v;
     }
-    if (!ids.length) return null;
+    if (!Object.keys(puzzles).length) return null;
     const env = { v: 1, puzzles };
     const last = f.progress.last;
     if (isObj(last) && typeof last.id === "string" && PROGRESS_ID.test(last.id) && !SYNC_RESERVED[last.id])
