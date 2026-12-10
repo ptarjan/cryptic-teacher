@@ -126,6 +126,43 @@ def main():
     assert any(w.startswith("1-across") for w in why), why
     print("ok   apply_blog_answers drops a wrong-length row")
 
+    # The cached fifteensquared posts: a title names the series and the exact number.
+    for title, want in [("Financial Times 15,218 by CRUX", ("ftcryptic", 15218)),
+                        ("Financial Times 12476/Highlander &#8211; Gentle start", ("ftcryptic", 12476)),
+                        ("Guardian Genius No 281", ("genius", 281)),
+                        ("Guardian 23,914 by Brummie &#8211; Pretty tough", ("cryptic", 23914)),
+                        ("Independent 6256 / Phi", ("independent", 6256)),
+                        ("Guardian Quiptic 1,234 by Pipeline", None),
+                        ("Independent on Sunday 123 by Cyclops", None),
+                        ("Starting today - the Financial Times crossword", None)]:
+        assert a.title_key(title) == want, (title, a.title_key(title), want)
+    # A line of clue then a line of answer (the FT's, the Independent's older posts).
+    post = ("<p>ACROSS<br />1 Spray it over again (3)<br />ABC &#8211; anagram</p>"
+            "<p>DOWN<br />2 Not a clue<br />x<br />1 Tree (3)<br />ADE &#8211; hmm</p>")
+    assert a.answer_lines(post) == [("across", 1, "ABC – anagram"), ("down", 1, "ADE – hmm")], a.answer_lines(post)
+    # Only a post inside the window of the puzzle's date answers it; the first reading
+    # that passes judge() stands for the post, and no request is made.
+    puz = {"id": "ftcryptic-77", "number": 77, "date": "2020-01-10", "dimensions": {"cols": 3, "rows": 3},
+           "entries": [
+               {"number": 1, "direction": "across", "length": 3, "position": {"x": 0, "y": 0}, "solution": None},
+               {"number": 1, "direction": "down", "length": 3, "position": {"x": 0, "y": 0}, "solution": None}]}
+    body = {"content": {"rendered": "<p>ACROSS<br />1 Spray it over again (3)<br />ABC &#8211; x</p>"
+                                    "<p>DOWN<br />1 Tree (3)<br />ADE &#8211; y</p>"}}
+    held = dict(a._index)
+    try:
+        a._index.clear()
+        a._index["rows"] = {("ftcryptic", 77): [
+            {"id": 1, "date": "2020-01-12T00:00:00", "link": "https://x/1"},
+            {"id": 2, "date": "2021-06-01T00:00:00", "link": "https://x/2"}]}
+        got = a.cache_records(puz, read=lambda post_id: body)
+        assert [r["link"] for r in got] == ["https://x/1"], got
+        assert not a.judge(puz, got[0])[1]
+        assert a.cache_records({**puz, "number": 78, "id": "ftcryptic-78"}, read=lambda post_id: body) == []
+    finally:
+        a._index.clear()
+        a._index.update(held)
+    print("ok   apply_blog_answers reads the cached fifteensquared posts by title, number and date")
+
 
 if __name__ == "__main__":
     main()

@@ -310,7 +310,101 @@ def genius_records(puzzle):
     return found
 
 
-#: series -> the function that finds a held puzzle's write-ups.
+#: The series whose write-ups are on fifteensquared and so in the post cache on the
+#: media disk (downloads.FIFTEENSQUARED), read here with no request.
+CACHE_SERIES = ("ftcryptic", "cryptic", "independent", "genius")
+_NUMBER = re.compile(r"(\d{1,2},\d{3}|\d+)")
+_TITLE_SERIES = (
+    ("ftcryptic", re.compile(r"\bfinancial\s+times\b", re.I)),
+    ("genius", re.compile(r"\bgenius\b", re.I)),
+)
+_index = {}
+
+
+def title_key(title):
+    """(series, number) a fifteensquared post title names, of CACHE_SERIES, else None.
+    The number is the first one after the series name ("Financial Times 15,218 by
+    CRUX", "Guardian Genius No 281"); Guardian and Independent titles are named
+    by corroborate.blog_puzzle_id, which keeps Genius, Quiptic and Sunday apart."""
+    import html
+
+    import corroborate
+    title = html.unescape(title or "").replace("\xa0", " ")
+    for series, pattern in _TITLE_SERIES:
+        m = pattern.search(title)
+        if m:
+            n = _NUMBER.search(title, m.end())
+            return (series, int(n.group(1).replace(",", ""))) if n else None
+    pid = corroborate.blog_puzzle_id(title)
+    if pid:
+        series, number = pid.rsplit("-", 1)
+        if series in CACHE_SERIES:
+            return series, int(number)
+    return None
+
+
+def cache_index():
+    """{(series, number): [post row]} over the fifteensquared post list (the media
+    manifest, local: no read of the post files on the share)."""
+    if not _index:
+        import downloads
+        import media_manifest
+        _index["rows"] = {}
+        for row in media_manifest.posts(downloads.FIFTEENSQUARED / "posts").values():
+            key = title_key(row.get("title"))
+            if key:
+                _index["rows"].setdefault(key, []).append(row)
+    return _index["rows"]
+
+
+def post_rows(body):
+    """The readings of one post's answers, each a list of (direction, number, text):
+    its tables, then corroborate.blog_rows' bold answers, then its <br> lines (the
+    FT's), whole and cut at the first dash, then clue lines each followed by an
+    answer line (answer_lines). Empty readings are left out."""
+    import corroborate
+    cut = [(d, n, text.split(" – ")[0] if text.count(" – ") else "")
+           for d, n, text in break_lines(body, linked=True)]
+    bold = [(d, n, a) for (n, d), found in corroborate.blog_rows(body) for a in found]
+    return [r for r in (table_lines(body), bold, break_lines(body, linked=True), cut,
+                        answer_lines(body)) if r]
+
+
+def cache_records(puzzle, read=None):
+    """The fifteensquared write-ups of `puzzle` (a series of CACHE_SERIES) from the
+    cached posts: a post whose title names the series and the exact number and is
+    dated within blog_prefetch's window of the puzzle's date. Of each post's
+    readings the first that judge() accepts (whole, else as a partial) stands for
+    it; when none does, the first reading, so the refusal says why."""
+    import blog_prefetch
+    series = puzzle["id"].rsplit("-", 1)[0]
+    when = datetime.date.fromisoformat(puzzle["date"])
+    found = []
+    for row in cache_index().get((series, int(puzzle["number"])), ()):
+        if not blog_prefetch.in_window(row, when):
+            continue
+        post = read(row["id"]) if read else read_cached_post(row["id"])
+        recs = [{"number": puzzle["number"], "link": row["link"], "date": row["date"][:10],
+                 "rows": rows, "blog": "fifteensquared"}
+                for rows in post_rows(post["content"]["rendered"])]
+        for partial in (False, True):
+            good = [rec for rec in recs if not judge(puzzle, rec, partial)[1]]
+            if good:
+                found.append(good[0])
+                break
+        else:
+            found += recs[:1]
+    return found
+
+
+def read_cached_post(post_id):
+    import downloads
+    posts = downloads.FIFTEENSQUARED / "posts"
+    downloads.require_disk(posts)
+    return json.loads((posts / f"{post_id}.json").read_text(encoding="utf-8"))
+
+
+#: series -> the function that finds a held puzzle's write-ups over the network.
 SOURCES = {
     "genius": genius_records,
     "telegraph": bigdave_records, "toughie": bigdave_records, "sundaytel": bigdave_records,
@@ -451,6 +545,28 @@ def break_lines(html_text, linked=False):
         rest = m.group(2).strip()
         rows.append((direction, int(m.group(1)),
                      others + (f"{answer} – {rest}" if answer and not answer[:1].isdigit() else rest)))
+    return rows
+
+
+def answer_lines(html_text):
+    """[(direction, number, text)] from a post that prints each numbered clue (ending
+    in its enumeration) on one line and the answer, then its parsing, on the next:
+    "1 Spray it over again (11)<br />VARIEGATION – anagram of IT OVER AGAIN"."""
+    direction, rows, pending = None, [], None
+    for piece in ptt.BREAKS.split(ptt.DELETED.sub("", html_text)):
+        plain = cell_text(piece)
+        if not plain:
+            continue
+        head = plain.lower().rstrip(":")
+        if head in ("across", "down"):
+            direction, pending = head, None
+            continue
+        m = NUMBERED_LINE.match(plain)
+        if m and direction and ENUMERATION.search(plain):
+            pending = (direction, int(m.group(1)))
+        elif pending:
+            rows.append((*pending, plain))
+            pending = None
     return rows
 
 
@@ -758,7 +874,13 @@ def write(path, puzzle, rec, fill):
     write_puzzle_file(path, puzzle)
 
 
-def process(series, year, only, check_only, log, partial=False):
+def source_for(series, live=False):
+    """The function that finds a held puzzle's write-ups: the cached fifteensquared
+    posts for CACHE_SERIES (no request), unless `live` asks the blog itself."""
+    return SOURCES[series] if live or series not in CACHE_SERIES else cache_records
+
+
+def process(series, year, only, check_only, log, partial=False, live=False):
     """Counts of outcomes for one year."""
     out = Counter()
     todo = {path: puzzle for path, puzzle in held(series, year)
@@ -778,7 +900,7 @@ def process(series, year, only, check_only, log, partial=False):
     for path, puzzle in todo.items():
         pid = puzzle["id"]
         options = (recs.get(puzzle["number"], []) if series in CATEGORIES
-                   else SOURCES[series](puzzle))
+                   else source_for(series, live)(puzzle))
         if not options:
             out["no post"] += 1
             log(f"{pid}: REFUSED no post")
@@ -818,9 +940,13 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("ids", nargs="*", help="only these puzzle ids")
-    ap.add_argument("--series", default="times", choices=sorted(set(CATEGORIES) | set(SOURCES)))
-    ap.add_argument("--from", dest="first", type=int, default=2006)  # the series have none earlier
-    ap.add_argument("--to", dest="last", type=int, default=2014)
+    ap.add_argument("--series", default="times",
+                    choices=sorted(set(CATEGORIES) | set(SOURCES) | set(CACHE_SERIES)))
+    ap.add_argument("--from", dest="first", type=int, default=None,
+                    help="first year (default 2006, the Times' earliest; every year for a cached series)")
+    ap.add_argument("--to", dest="last", type=int, default=None, help="last year (default 2014)")
+    ap.add_argument("--live", action="store_true",
+                    help="ask the blog's own API, not the cached posts, for a series that has both")
     ap.add_argument("--check-only", action="store_true")
     ap.add_argument("--partial", action="store_true",
                     help=f"also write a puzzle the post leaves up to {MAX_OMITTED} lights out of "
@@ -833,11 +959,15 @@ def main():
     def log(line):
         print(line, flush=True)
 
+    cached = args.series in CACHE_SERIES and not args.live
+    first = args.first if args.first is not None else 1900 if cached else 2006
+    last = args.last if args.last is not None else 2100 if cached else 2014
     total = Counter()
-    for year in range(args.first, args.last + 1):
-        counts = process(args.series, year, set(args.ids), args.check_only, log, args.partial)
+    for year in range(first, last + 1):
+        counts = process(args.series, year, set(args.ids), args.check_only, log, args.partial, args.live)
         total += counts
-        log(f"== {year}: {dict(counts)}")
+        if counts or not cached:
+            log(f"== {year}: {dict(counts)}")
     log(f"== total: {dict(total)}")
     if not args.check_only and not args.no_reindex and total["answered"]:
         reindex()
