@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-08",
-  "check": "27 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 8 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "27 entries, 56 crossings, 0 conflicts, agrees with the 8 answers the paper printed",
   "printed": {
    "2-down": "INFORMANT",
    "3-down": "ELIZA",
@@ -28,8 +28,33 @@
    "17-down": "TRANSOM",
    "20-down": "PRADO",
    "22-across": "FAMOUS"
+  },
+  "looked": {
+   "4-across": {
+    "answer": "BILLOFFARE",
+    "sure": 98,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "ROUND",
+    "sure": 96,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "BREAKFASTINBED",
+    "sure": 99,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "SLEEP",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -42,6 +67,47 @@
    "clue": {
     "text": "Hurry round very busy place",
     "enumeration": "4"
+   },
+   "solution": "HIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "busy place",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 6,
+       "note": "round means surrounding, so one piece goes outside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hurry",
+       "at": 0,
+       "gives": "HIE",
+       "note": "to hie is an old word for to hurry"
+      },
+      {
+       "words": "very",
+       "at": 12,
+       "gives": "V"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is being told to rush about a crowded spot.",
+     "walkthrough": "'very' looks as if it strengthens 'busy', but it supplies a letter of its own, with 'round' putting HIE outside it.",
+     "definitionFit": "Anywhere full of bustling people is compared to the home of bees, as in a place of industry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "very"
+    }
    }
   },
   {
@@ -56,7 +122,54 @@
     "text": "One who sneaks in class on hard worker",
     "enumeration": "9"
    },
-   "solution": "INFORMANT"
+   "solution": "INFORMANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who sneaks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 24,
+       "note": "in a down clue, on puts one piece above another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in",
+       "at": 15,
+       "gives": "IN",
+       "note": "taken as written"
+      },
+      {
+       "words": "class",
+       "at": 18,
+       "gives": "FORM",
+       "note": "a form is a year group or class in a British school"
+      },
+      {
+       "words": "hard worker",
+       "at": 27,
+       "gives": "ANT",
+       "note": "the ant is proverbially industrious"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A school sneak tells tales about a diligent pupil.",
+     "walkthrough": "A form is a British school class; 'on' stacks it above ANT. 'Sneaks' is British school slang for telling tales.",
+     "definitionFit": "To sneak is school slang for telling tales, which is what a police grass does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sneaks"
+    }
+   }
   },
   {
    "number": 3,
@@ -70,7 +183,54 @@
     "text": "Girl upset some in Anti-Nazi League",
     "enumeration": "5"
    },
-   "solution": "ELIZA"
+   "solution": "ELIZA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 5,
+       "note": "upset says the hidden letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "some in",
+         "at": 11,
+         "note": "some in says the answer is a run of letters hidden inside the words that follow"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Anti-Nazi League",
+         "at": 19,
+         "gives": "AZILE",
+         "note": "the letters run across the end of one word into the next"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman offended a few members of a political campaign group.",
+     "walkthrough": "'upset' seems to be what the girl did, but in a down clue it turns AZILE, the run found by 'some in', upwards.",
+     "definitionFit": "It is a female first name, as with Miss Doolittle in Pygmalion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 4,
@@ -93,6 +253,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BILLOFFARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Invoice for travel",
+      "at": 0,
+      "meaning": "an account to be paid for the price of a journey"
+     },
+     {
+      "text": "food as listed",
+      "at": 23,
+      "meaning": "the dishes on offer, set out on a menu"
+     }
+    ],
+    "explanation": {
+     "surface": "An expenses claim covers the journey and the itemised meals.",
+     "walkthrough": "The first half is whimsical: the cost of a ride is its fare, so an invoice for it is a bill of fare.",
+     "definitionFit": "It is a formal name for a menu; taken literally, it is also an account for the cost of a journey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "listed"
+    }
    }
   },
   {
@@ -107,7 +292,48 @@
     "text": "Lawyer confronting journalist is given the facts",
     "enumeration": "7"
    },
-   "solution": "BRIEFED"
+   "solution": "BRIEFED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "given the facts",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "confronting",
+       "at": 7,
+       "note": "confronting means coming face to face with, so two pieces meet"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lawyer",
+       "at": 0,
+       "gives": "BRIEF",
+       "note": "brief is British slang for a barrister or solicitor"
+      },
+      {
+       "words": "journalist",
+       "at": 19,
+       "gives": "ED",
+       "note": "ED is short for editor, a senior journalist"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A solicitor challenges a reporter and gets the truth.",
+     "walkthrough": "'Brief' is British slang for a lawyer; 'confronting' simply sets it against ED.",
+     "definitionFit": "Someone supplied with the necessary information before a task has been told what they must know."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "confronting"
+    }
+   }
   },
   {
    "number": 5,
@@ -130,6 +356,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LOSESONESTEMPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flies off the handle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disturbed by",
+       "at": 21,
+       "note": "to disturb things is to move them out of order, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Poles' remoteness",
+       "at": 34,
+       "note": "the fifteen letters as printed"
+      }
+     ]
+    },
+    "spelling": "LOSES ONE'S TEMPER",
+    "explanation": {
+     "surface": "Someone is furious that Polish people are so aloof.",
+     "walkthrough": "The Poles look like a hint for N and S, but all the letters of POLES REMOTENESS go into the anagram signalled by 'disturbed by'.",
+     "definitionFit": "Both are idioms for suddenly becoming very angry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Poles"
+    }
    }
   },
   {
@@ -143,6 +405,59 @@
    "clue": {
     "text": "Music maker about to appear in broadcast on air",
     "enumeration": "7"
+   },
+   "solution": "OCARINA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Music maker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to appear in",
+       "at": 18,
+       "note": "to appear in is to turn up inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broadcast",
+         "at": 31,
+         "note": "broadcast means scattered, as seed is, so letters are strewn about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "on air",
+         "at": 41,
+         "note": "the five letters as printed"
+        }
+       ]
+      },
+      {
+       "words": "about",
+       "at": 12,
+       "gives": "CA",
+       "note": "CA is short for circa, Latin for about"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician is soon going to perform on the radio.",
+     "walkthrough": "'about to' is split: 'about' gives CA, and 'to appear in' puts it inside ORINA, the anagram of ON AIR from 'broadcast'.",
+     "definitionFit": "It is a small egg-shaped wind instrument."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "broadcast"
+    }
    }
   },
   {
@@ -162,6 +477,50 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FLATBROKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "penniless",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "spoonerism",
+     "spelt": "FLATBROKE",
+     "indicators": [
+      {
+       "text": "as Spooner said",
+       "at": 19,
+       "note": "the Reverend Spooner was famous for swapping sounds between words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "US college",
+       "at": 0,
+       "gives": "FRAT",
+       "note": "a frat is a fraternity, a social club at an American college"
+      },
+      {
+       "words": "fellow",
+       "at": 11,
+       "gives": "BLOKE",
+       "note": "bloke is British slang for a man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Spooner remarks that an American academic has no money.",
+     "walkthrough": "'US college fellow' suggests an American academic, but the phrase splits in two. 'As Spooner said' exchanges the L and R sounds, not the opening consonants.",
+     "definitionFit": "It is an informal phrase for having no money whatsoever."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fellow"
+    }
    }
   },
   {
@@ -175,6 +534,30 @@
    "clue": {
     "text": "Song that might be traditional, but not square",
     "enumeration": "5"
+   },
+   "solution": "ROUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Song that might be traditional",
+      "at": 0,
+      "meaning": "a piece such as 'Frère Jacques', where singers come in one after another"
+     },
+     {
+      "text": "not square",
+      "at": 36,
+      "meaning": "having the shape of a circle instead"
+     }
+    ],
+    "explanation": {
+     "surface": "An old folk tune can still be cool.",
+     "walkthrough": "'square' suggests old-fashioned people, but it is simply the shape.",
+     "definitionFit": "'London's Burning' is a traditional song for voices entering in turn; and a circular shape is no square."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "square"
+    }
    }
   },
   {
@@ -189,7 +572,41 @@
     "text": "Gee! Fifi's made new models",
     "enumeration": "8"
    },
-   "solution": "EFFIGIES"
+   "solution": "EFFIGIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "models",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "made new",
+       "at": 12,
+       "note": "something made new is refashioned, so its letters take a fresh order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gee! Fifi's",
+       "at": 0,
+       "note": "the eight letters as printed, including the S after the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is impressed that Fifi has produced fresh models.",
+     "walkthrough": "'new' seems to describe the models, but it belongs with 'made' to signal the anagram of GEE FIFIS.",
+     "definitionFit": "Likenesses of people sculpted or stuffed, such as guys burnt on bonfires, are figures modelled on someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "new"
+    }
+   }
   },
   {
    "number": 10,
@@ -202,6 +619,68 @@
    "clue": {
     "text": "Old-fashioned calculator a conductor initially used in a Routemaster?",
     "enumeration": "6"
+   },
+   "solution": "ABACUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old-fashioned calculator",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "used in",
+       "at": 47,
+       "note": "used in means employed inside, so one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a Routemaster",
+       "at": 55,
+       "gives": "ABUS",
+       "note": "a Routemaster is a classic red London double-decker, so this gives 'a bus'"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 25,
+         "gives": "A"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "initially",
+           "at": 37,
+           "note": "initially means at the start, so only an opening letter is wanted"
+          }
+         ],
+         "parts": [
+          {
+           "words": "conductor",
+           "at": 27
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bus conductor once worked out fares on an antiquated adding machine.",
+     "walkthrough": "The Routemaster is London's classic double-decker bus; 'used in' puts A and C (from 'initially') inside A BUS.",
+     "definitionFit": "The frame of sliding beads was used for sums long before electronic machines."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "conductor"
+    }
    }
   },
   {
@@ -225,6 +704,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BREAKFASTINBED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Culinary treat? One's not up for it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Culinary treat? One's not up for it",
+       "at": 0,
+       "note": "'not up' is literal: the person enjoying this indulgence has not yet risen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone does not feel like a special meal.",
+     "walkthrough": "'not up for it' normally means unwilling; here it means the diner is still lying down.",
+     "definitionFit": "It is a pampering meal brought to somebody who has yet to get up in the morning."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -244,6 +752,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PASSEDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "departed for good",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Old-fashioned",
+       "at": 0,
+       "gives": "PASSE",
+       "note": "passé means out of date"
+      },
+      {
+       "words": "teacher",
+       "at": 14,
+       "gives": "DON",
+       "note": "a don is a university tutor, especially at Oxford or Cambridge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traditional schoolteacher left the job permanently.",
+     "walkthrough": "'departed for good' sounds like leaving a job, but the departure is from life.",
+     "definitionFit": "Both are gentle ways of saying someone died, leaving and never coming back."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "departed"
+    }
    }
   },
   {
@@ -268,7 +811,30 @@
      }
     ]
    },
-   "solution": "SPITITOUT"
+   "solution": "SPITITOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Say what you have to say",
+      "at": 0,
+      "meaning": "a command to somebody hesitating to speak"
+     },
+     {
+      "text": "show dislike for food?",
+      "at": 29,
+      "meaning": "what a child may do with a mouthful that tastes nasty"
+     }
+    ],
+    "explanation": {
+     "surface": "Diners are urged to speak up and complain about the meal.",
+     "walkthrough": "The first is the idiom, the second the same words taken literally.",
+     "definitionFit": "The idiom urges a hesitant speaker to come out with it; literally, it is ejecting a nasty mouthful."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 14,
@@ -281,6 +847,37 @@
    "clue": {
     "text": "A group of directors on a cruise?",
     "enumeration": "6"
+   },
+   "solution": "ABOARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on a cruise",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "group of directors",
+       "at": 2,
+       "gives": "BOARD",
+       "note": "a company's directors together form its board"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Company bosses are off on a luxury sea trip.",
+     "definitionFit": "Someone taking a cruise is on the ship."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -294,6 +891,42 @@
    "clue": {
     "text": "A relation's perverse set of reasons",
     "enumeration": "9"
+   },
+   "solution": "RATIONALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "set of reasons",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perverse",
+       "at": 13,
+       "note": "perverse means turned the wrong way, so letters are out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A relation's",
+       "at": 0,
+       "gives": "ARELATION",
+       "note": "the letters of 'a relation', leaving the possessive ending aside"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A family member has some twisted motives.",
+     "walkthrough": "'perverse' seems to describe the reasons, but it signals the anagram of A RELATION.",
+     "definitionFit": "It is the logical basis or justification for a decision."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "perverse"
+    }
    }
   },
   {
@@ -308,7 +941,48 @@
     "text": "Demanding police inspector abandons patch",
     "enumeration": "6"
    },
-   "solution": "STRICT"
+   "solution": "STRICT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Demanding",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "abandons",
+       "at": 27,
+       "note": "to abandon is to leave, so some letters depart from a longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "patch",
+       "at": 36,
+       "gives": "DISTRICT",
+       "note": "a patch is an area someone works, a district"
+      },
+      {
+       "words": "police inspector",
+       "at": 10,
+       "gives": "DI",
+       "note": "DI is short for Detective Inspector, a British police rank"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hard-to-please police officer walks away from the local beat.",
+     "walkthrough": "'abandons' takes DI (Detective Inspector, a British police rank) away from the front of DISTRICT.",
+     "definitionFit": "A teacher or boss who demands that rules be followed exactly is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Demanding"
+    }
+   }
   },
   {
    "number": 17,
@@ -322,7 +996,41 @@
     "text": "Broken arm's not given strong support",
     "enumeration": "7"
    },
-   "solution": "TRANSOM"
+   "solution": "TRANSOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "strong support",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Broken",
+       "at": 0,
+       "note": "something broken is in pieces, so letters are in disarray"
+      }
+     ],
+     "parts": [
+      {
+       "words": "arm's not",
+       "at": 7,
+       "note": "the seven letters as printed, including the S after the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An injured limb has not been put in a proper sling.",
+     "walkthrough": "'not' reads with 'given', but it is part of the anagram: 'Broken' rearranges ARMS NOT.",
+     "definitionFit": "It is a sturdy crossbeam, as over a door or window."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "support"
+    }
+   }
   },
   {
    "number": 18,
@@ -335,6 +1043,69 @@
    "clue": {
     "text": "Undergraduates first to shout words of disapproval about private work area",
     "enumeration": "8"
+   },
+   "solution": "STUDENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Undergraduates",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first to",
+         "at": 15,
+         "note": "first to points at the opening letter of what follows"
+        }
+       ],
+       "parts": [
+        {
+         "words": "shout",
+         "at": 24
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 51,
+         "note": "about means around, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "words of disapproval",
+         "at": 30,
+         "gives": "TUTS",
+         "note": "'tut' is what a disapproving person says, here in the plural"
+        },
+        {
+         "words": "private work area",
+         "at": 57,
+         "gives": "DEN",
+         "note": "a den is a room kept for one's own work or hobbies"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Young people at university lead a noisy protest against somebody's study.",
+     "walkthrough": "'about' looks like the subject of the complaint, but it is the container signal; 'first to' is no leader of a protest, only an initial letter.",
+     "definitionFit": "Those at university who have yet to take a degree are the typical example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -348,6 +1119,69 @@
    "clue": {
     "text": "Dig up first of artefacts buried by wild hunter",
     "enumeration": "7"
+   },
+   "solution": "UNEARTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dig up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "buried by",
+       "at": 26,
+       "note": "something buried is covered over, so one piece lies inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wild",
+         "at": 36,
+         "note": "wild means out of control, so letters run about in any order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hunter",
+         "at": 41,
+         "note": "the six letters as printed"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first of",
+         "at": 7,
+         "note": "first of points at the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "artefacts",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Archaeologists excavate the earliest relics interred by a savage huntsman.",
+     "walkthrough": "'buried by' puts A, the 'first of' ARTEFACTS, inside UNERTH, the anagram of HUNTER from 'wild'.",
+     "definitionFit": "Archaeologists bring things out of the soil by excavating."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "buried"
+    }
    }
   },
   {
@@ -367,6 +1201,70 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PRIVATEPENSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "form of financial provision",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Tommy",
+       "at": 0,
+       "gives": "PRIVATE",
+       "note": "Tommy is a nickname for an ordinary British soldier, whose rank is private"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "securing",
+         "at": 19,
+         "note": "securing means holding fast, so one part grips another inside it"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "writes",
+           "at": 6,
+           "gives": "PENS",
+           "note": "to pen is to write, so writes gives pens"
+          },
+          {
+           "words": "about",
+           "at": 13,
+           "gives": "ON",
+           "note": "about means on, as in a book on history"
+          }
+         ]
+        },
+        {
+         "words": "one",
+         "at": 28,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Tommy sends letters about getting a financial arrangement.",
+     "walkthrough": "Tommy is not a first name but the British nickname for an ordinary soldier; 'securing' is holding inside, not obtaining.",
+     "definitionFit": "It is money an individual saves for retirement, separate from what the state pays."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tommy"
+    }
    }
   },
   {
@@ -381,7 +1279,38 @@
     "text": "Public relations commotion in arty Spanish venue",
     "enumeration": "5"
    },
-   "solution": "PRADO"
+   "solution": "PRADO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "arty Spanish venue",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Public relations",
+       "at": 0,
+       "gives": "PR"
+      },
+      {
+       "words": "commotion",
+       "at": 17,
+       "gives": "ADO",
+       "note": "ado means fuss, as in Much Ado About Nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a publicity row at a bohemian club in Spain.",
+     "definitionFit": "It is the national art museum in Madrid."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -394,6 +1323,30 @@
    "clue": {
     "text": "Rest for a dancer",
     "enumeration": "5"
+   },
+   "solution": "SLEEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rest",
+      "at": 0,
+      "meaning": "slumber, as at night"
+     },
+     {
+      "text": "dancer",
+      "at": 11,
+      "meaning": "Wayne, a British ballet star who was long at the Royal Ballet"
+     }
+    ],
+    "explanation": {
+     "surface": "A tired performer gets a break.",
+     "walkthrough": "The dancer is a particular person, Wayne Sleep of Britain's Royal Ballet.",
+     "definitionFit": "Slumber is the body's nightly repose; Wayne of that surname is a well-known British ballet performer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dancer"
+    }
    }
   },
   {
@@ -408,7 +1361,56 @@
     "text": "Well-known sports administrators, mostly ineffectual",
     "enumeration": "6"
    },
-   "solution": "FAMOUS"
+   "solution": "FAMOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Well-known",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "sports administrators",
+       "at": 11,
+       "gives": "FA",
+       "note": "the FA is the Football Association, which runs English soccer"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 34,
+         "note": "mostly means not entirely, so a word loses its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ineffectual",
+         "at": 41,
+         "gives": "MOUSY",
+         "note": "a mousy person is timid and ineffectual"
+        },
+        {
+         "gives": "Y"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Celebrated people who run sport are largely useless.",
+     "walkthrough": "The FA, or Football Association, governs English soccer; 'mostly' drops the Y from MOUSY.",
+     "definitionFit": "A celebrity is somebody recognised by a great many people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mostly"
+    }
+   }
   },
   {
    "number": 23,
@@ -421,6 +1423,75 @@
    "clue": {
     "text": "Cheese could be a right mess when cut and put in pan",
     "enumeration": "8"
+   },
+   "solution": "PARMESAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cheese",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put in",
+       "at": 42,
+       "note": "put in means placed inside, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pan",
+       "at": 49,
+       "gives": "PAN",
+       "note": "taken as written"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 16
+        },
+        {
+         "words": "right",
+         "at": 18,
+         "gives": "R"
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "when cut",
+           "at": 29,
+           "note": "when cut means trimmed, so a word loses its last letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "mess",
+           "at": 24
+          },
+          {
+           "gives": "S"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sliced cheese makes a horrible sticky disaster in the saucepan.",
+     "walkthrough": "'right' looks like emphasis for the mess but is an abbreviation; 'when cut' is a trimming signal, nothing to do with slicing cheese, and 'put in' is the container.",
+     "definitionFit": "It is a hard Italian variety, often grated over pasta."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -432,7 +1503,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Trekabroadwithin remote borders taking a whole month",
+    "text": "Trek abroad within remote borders taking a whole month",
     "enumeration": "5,5",
     "separators": [
      {
@@ -440,6 +1511,76 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ROUTEMARCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trek",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 34,
+       "note": "taking means picking up, so a further piece is added on"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "within",
+         "at": 12,
+         "note": "within means inside, so one piece is placed in another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "outer",
+         "indicators": [
+          {
+           "text": "borders",
+           "at": 26,
+           "note": "borders are edges, so the first and last letters are wanted"
+          }
+         ],
+         "parts": [
+          {
+           "words": "remote",
+           "at": 19
+          }
+         ]
+        },
+        {
+         "words": "abroad",
+         "at": 5,
+         "gives": "OUT",
+         "note": "abroad can mean out, away from home"
+        }
+       ]
+      },
+      {
+       "words": "a whole month",
+       "at": 41,
+       "gives": "MARCH",
+       "note": "a month written in full, the third of the year"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hike in a foreign land, near distant frontiers, lasts four weeks.",
+     "walkthrough": "'remote borders' are not frontiers but the letters R and E, with 'within' placing OUT inside; 'taking' adds the month.",
+     "definitionFit": "It is a long, tiring walk, originally a training exercise for soldiers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "borders"
+    }
    }
   },
   {
@@ -453,6 +1594,41 @@
    "clue": {
     "text": "US writer given mark for literary piece",
     "enumeration": "4"
+   },
+   "solution": "POEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "literary piece",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "US writer",
+       "at": 0,
+       "gives": "POE",
+       "note": "Edgar Allan Poe, the American author of 'The Raven'"
+      },
+      {
+       "words": "mark",
+       "at": 16,
+       "gives": "M",
+       "note": "M is the abbreviation for mark, the old German currency"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An American author has some work graded.",
+     "walkthrough": "The mark is not a grade but the old German currency.",
+     "definitionFit": "Verse is one kind of literature, and a sonnet or ode is a single work of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mark"
+    }
    }
   }
  ]
