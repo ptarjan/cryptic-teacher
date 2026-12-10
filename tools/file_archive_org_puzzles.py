@@ -27043,7 +27043,7 @@ _SOLUTION_PINS = {# wordnet() inflects consonant + y by -ies, no possessive lemm
                 # cell classifier's top letter as the second vote on each open cell, trusted() or not) and enum_split_word (the sure
                 # letters of a light that is the run-together of its enumeration's words, ODD + DATES): a short grid reads otherwise,
                 # due once as SECOND_VOTE (second_vote_stale reads a kept short reading again); every other reading stands.
-                "d923c6c5a48968cd": "432a5818529a9b11",
+                "88ef2bdbda17b7ee": "432a5818529a9b11",
                 # squares() cuts a tall ink box down to its width however tall: only a grid every box was refused for is read, no kept reading moves (due once as the TALL_INK reason).
                 "fabc2d3eb53e98d7": "432a5818529a9b11",
                 # NATION joins FILERS (paper_of reaches it): a new Paper, no paper's reading moves.
@@ -27653,7 +27653,7 @@ _SOLVED_CODE = []
 _SOLVED_PINS = {# wordnet() inflects consonant + y by -ies (softy_stale reads a kept reading with OLIGOPOLYS, LADYS again).
                 "e95aa964dcc39025": "a3a5f0012035b095",
                 # corroborated_reads, enum_split_word: only a short grid reads otherwise (second_vote_stale, SECOND_VOTE).
-                "5418ef30b2e78943": "7b8626d90cfd4f57",
+                "cdea1784ff5f5a8f": "7b8626d90cfd4f57",
                 # squares(): a tall ink box is cut to its width: a refused grid only, no kept reading moves.
                 "d2ac7adc8f66d2d3": "7b8626d90cfd4f57",
                 # NATION joins FILERS (paper_of reaches it): a new Paper, no paper's reading moves.
