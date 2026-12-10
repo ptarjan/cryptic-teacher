@@ -36,7 +36,7 @@ BUCKET_DEFAULT = 5000
 #: Shards near check_file_sizes' 512 KB limit, cut into this many equal parts. Part 0
 #: keeps the shard's name, so a commit made before the cut still merges per key; the
 #: others add "-1", "-2"... Add a shard here (and load+save each table) before it fills.
-PARTS = {"ftcryptic-01": 5, "ftcryptic-02": 5, "times-07": 2, "times-13": 4, "times-14": 4,
+PARTS = {"ftcryptic-00": 10, "ftcryptic-01": 5, "ftcryptic-02": 5, "times-07": 2, "times-13": 4, "times-14": 4,
          "times-15": 4, "times-16": 2, "telegraph-03": 5, "sundaytimes-00": 5, "cryptic-04": 5}
 _ID = re.compile(r"([a-z][a-z0-9]*)-(\d+)")
 

@@ -774,9 +774,10 @@ def key_corrected(pid, printed):
     after the fill recorded `printed` must still win over it."""
     from fetch_puzzle import SOURCE_ANSWER_WRONG
     out = dict(printed)
-    for (table_pid, eid), (served, corrected, _why) in SOURCE_ANSWER_WRONG.items():
-        if table_pid == pid and out.get(eid) == served:
-            out[eid] = corrected
+    for eid, answer in printed.items():
+        row = SOURCE_ANSWER_WRONG.get((pid, eid))
+        if row and row[0] == answer:
+            out[eid] = row[1]
     return out
 
 

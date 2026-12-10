@@ -873,7 +873,11 @@ worker_commit() {   # subject paths...
     echo "worker: not committing ${#stray[@]} staged puzzle file(s) outside $subject: ${stray[*]:0:5}" >&2
     git reset -q -- "${stray[@]}" >&2
   fi
-  python3 tools/check_file_sizes.py --staged --unstage >&2
+  # Said to the room too: 12-10 464 commits went out without their ftcryptic-00 correction rows, unnoticed.
+  local big=0
+  python3 tools/check_file_sizes.py --staged --unstage >&2 || big=$?
+  [ "$big" != 1 ] ||
+    alert "$WORKER_JOB: a data file is over the size limit, so puzzle commits go out without their rows of it (check_file_sizes in the log names it). Cut its shard finer in tools/sharded_table.py PARTS and commit the rows the job's tree still holds."
   for try in 1 2 3 4 5; do
     out=$(git commit -q -m "$(printf '%s\n\n%s%s' "$subject" "${body:+$body$'\n\n'}" "$(python3 tools/provenance.py trailer)")" 2>&1) && { ok=1; break; }
     rc=$?

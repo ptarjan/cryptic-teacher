@@ -3606,12 +3606,31 @@ def index_row_deps(path, row):
 
     For a puzzle the queue lists, also the key of the code and data that decide whether
     a listed clue is still flagged (row_cache.verdict_code): that code is not in the row's
-    code key (row_cache.VERDICTS), so a rule edit re-makes these rows and no others."""
+    code key (row_cache.VERDICTS), so a rule edit re-makes these rows and no others.
+
+    And the puzzle's rows of SOURCE_ANSWER_WRONG (provenance.key_corrected reads them), a
+    folder of shards too."""
     import row_cache
     import shape_queue
     listed = shape_queue.listed_ids(row["id"])
     return (sidecar_blob(path), row["id"] in puzzle_tags.blogged_ninas(), shim_record.md5(shim_path(path)),
-            listed, row_cache.verdict_code() if listed else None)
+            listed, row_cache.verdict_code() if listed else None, answer_rows(row["id"]))
+
+
+def answer_rows(pid):
+    """SOURCE_ANSWER_WRONG's rows of puzzle `pid`, sorted: [(entry id, row)]. The table is grouped by puzzle
+    once per size of it, since index_row_deps asks for every puzzle of the corpus."""
+    rows = SOURCE_ANSWER_WRONG
+    n = len(rows)
+    if _ANSWER_ROWS.get("n") != n:
+        by = {}
+        for (p, eid), row in sorted(rows.items()):
+            by.setdefault(p, []).append((eid, row))
+        _ANSWER_ROWS.update(n=n, by=by)
+    return _ANSWER_ROWS["by"].get(pid, [])
+
+
+_ANSWER_ROWS = {}
 
 
 #: A map over more puzzle files than this lists the sidecars' blob ids off

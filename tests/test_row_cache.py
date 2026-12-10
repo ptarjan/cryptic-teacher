@@ -249,8 +249,17 @@ check("sidecars in another series' folder", sorted(strays)[:3], [])
 # blog facts and ninas (folders) through deps(); every file (books, lexicon,
 # wordnet...) is hashed into the key by row_cache.data_files() itself. The repair
 # queue is a folder of shards read through shape_queue.hidden: the row's deps
-# carry the puzzle's own rows (shape_queue.listed_ids).
-KEYED = {("puzzle_tags", "NINAS"), ("shape_queue", "PATH"), ("shape_queue", "DATA"), ("shape_queue", "FOLDER")}
+# carry the puzzle's own rows (shape_queue.listed_ids). So is source_answer_wrong
+# (sharded_table.DATA, read through provenance.key_corrected): the deps carry the
+# puzzle's own rows of it (fetch_puzzle.answer_rows), checked below.
+KEYED = {("puzzle_tags", "NINAS"), ("shape_queue", "PATH"), ("shape_queue", "DATA"), ("shape_queue", "FOLDER"),
+         ("sharded_table", "DATA")}
+import fetch_puzzle
+fetch_puzzle.SOURCE_ANSWER_WRONG[("zz-1", "3-across")] = ("BYE", "BEE", "a misprint")
+check("a puzzle's rows of source_answer_wrong are in its index row's deps",
+      fetch_puzzle.answer_rows("zz-1"), [("3-across", ("BYE", "BEE", "a misprint"))])
+del fetch_puzzle.SOURCE_ANSWER_WRONG[("zz-1", "3-across")]
+check("and another puzzle has none", fetch_puzzle.answer_rows("zz-1"), [])
 for module, roots in [("fetch_puzzle", {"index_row", "index_row_deps"}),
                       ("view_digest", {"digest_row"}),
                       ("difficulty", {"difficulty_row", "difficulty_row_deps", "_load_clue_inputs"}),
