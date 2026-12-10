@@ -56,7 +56,7 @@ end with the confidence line: no summary, no further pass.
 The check misses two wrong answers sharing a crossing letter, and an answer
 fitting letters without wordplay: an unparsed answer is suspect. A half-parse is unparsed: each half of a double
 definition must define the answer alone; a homophone needs a second, differently spelled word.
-Before settling for a cryptic or double definition, try other fitting words for letter wordplay.
+Before settling for a half-parse, cryptic or double definition, try other fitting words and spellings for letter wordplay.
 ## Confidence
 
 Your final message is one line naming each non-CONFIDENT entry with its grade (e.g. `LIKELY: 20D CHEAT; GUESS: 11D TOFFEES`), or `all CONFIDENT`:
@@ -69,4 +69,4 @@ Never invent wordplay to promote a GUESS: your annotation states it as authorita
 the entries that beat you, and withdraw:
 `python3 tools/annotate_check.py <ID> --withdraw "<why>"`: the file is restored
 and nothing ships. No git.
-Waiting for the paper's key is a fine outcome.
+Waiting for the key is fine.
