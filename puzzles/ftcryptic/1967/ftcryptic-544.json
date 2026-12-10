@@ -15,8 +15,71 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "28 entries, 52 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "TELLER",
+    "sure": 95,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "TEACUP",
+    "sure": 96,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "SUCKER",
+    "sure": 96,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "CHASED",
+    "sure": 97,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "STARTPOINT",
+    "sure": 97,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "CETACEAN",
+    "sure": 93,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "ANDBEMERRY",
+    "sure": 98,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "GREATS",
+    "sure": 95,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "GRETNA",
+    "sure": 95,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "SPARERIB",
+    "sure": 98,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "GIGANTIC",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +92,11 @@
    "clue": {
     "text": "Got there simultaneously",
     "enumeration": "8"
+   },
+   "solution": "TOGETHER",
+   "annotationWithheld": {
+    "why": "'Got there simultaneously': TOGETHER is an anagram of 'Got there' defined by 'simultaneously', but the clue prints no anagram indicator",
+    "clue": "Got there simultaneously"
    }
   },
   {
@@ -42,6 +110,29 @@
    "clue": {
     "text": "Sneak in the bank",
     "enumeration": "6"
+   },
+   "solution": "TELLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sneak",
+      "at": 0,
+      "meaning": "a sneak is an informer, someone who reports others' misdeeds to authority"
+     },
+     {
+      "text": "in the bank",
+      "at": 6,
+      "meaning": "the cashier who serves customers is found in the bank"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Sneak' looks like a verb, creeping into a bank; it is a noun, British school slang for a pupil who informs on others.",
+     "definitionFit": "A sneak tells tales to those in charge, and the person at a bank counter handling cash is also a teller."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sneak"
+    }
    }
   },
   {
@@ -55,6 +146,48 @@
    "clue": {
     "text": "Word of approval about a French composer",
     "enumeration": "6"
+   },
+   "solution": "GOUNOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "composer",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 17,
+       "note": "about means around, so one piece is placed round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Word of approval",
+       "at": 0,
+       "gives": "GOOD",
+       "note": "good! is said to approve of something"
+      },
+      {
+       "words": "a French",
+       "at": 23,
+       "gives": "UN",
+       "note": "un is the French word for a"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A remark praising a musician from France.",
+     "walkthrough": "'French' seems to describe the composer, but it belongs with 'a'.",
+     "definitionFit": "Charles Gounod wrote the opera Faust."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   },
   {
@@ -68,6 +201,34 @@
    "clue": {
     "text": "Centre of disturbance in China",
     "enumeration": "6"
+   },
+   "solution": "TEACUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Centre of disturbance in China",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Centre of disturbance in China",
+       "at": 0,
+       "note": "china is crockery, and the disturbance is the storm that people make out of a trivial matter"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The capital C of 'China' points to the country; the clue wants the crockery in which a proverbial British storm takes place.",
+     "definitionFit": "A fuss over nothing is called a storm in a teacup, and the cup is made of china."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "China"
+    }
    }
   },
   {
@@ -79,8 +240,42 @@
    },
    "length": 10,
    "clue": {
-    "text": "ct Agnes in to rearrange the flowers",
+    "text": "Let Agnes in to rearrange the flowers",
     "enumeration": "10"
+   },
+   "solution": "EGLANTINES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the flowers",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to rearrange",
+       "at": 13,
+       "note": "rearranging is putting things in a new order, here letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Let Agnes in",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Agnes should be admitted so that they can redo the floral display.",
+     "walkthrough": "'Rearrange the flowers' reads as one phrase, but 'to rearrange' looks back at the words before it.",
+     "definitionFit": "Eglantine is sweet briar, a wild rose with pink blooms."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rearrange"
+    }
    }
   },
   {
@@ -94,6 +289,41 @@
    "clue": {
     "text": "Felt his way with the horse tethered",
     "enumeration": "6"
+   },
+   "solution": "GROPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Felt his way",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the horse",
+       "at": 18,
+       "gives": "G",
+       "note": "a gee is a child's word for a horse, and it is also the name of the letter G"
+      },
+      {
+       "words": "tethered",
+       "at": 28,
+       "gives": "ROPED",
+       "note": "an animal tethered is tied up with a rope"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone moved carefully in the dark, leading a tied-up horse.",
+     "walkthrough": "The horse is a 'gee', the spoken name of a single letter; more often crosswords use GG.",
+     "definitionFit": "Someone who cannot see searches a path by touch with their hands."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Felt"
+    }
    }
   },
   {
@@ -113,6 +343,11 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "ROUGHHEW",
+   "annotationWithheld": {
+    "why": "'There's a divinity that shapes Name Address our ends them as we will (Hamlet)': the stray words 'Name Address' from the entry form ran into the clue, and the blank in the quotation is lost",
+    "clue": "There's a divinity that shapes Name Address our ends them as we will (Hamlet)"
    }
   },
   {
@@ -126,6 +361,67 @@
    "clue": {
     "text": "Piper includes a skit about the country",
     "enumeration": "8"
+   },
+   "solution": "PAKISTAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the country",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 6,
+       "note": "to include is to hold within, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Piper",
+       "at": 0,
+       "gives": "PAN",
+       "note": "Pan is the Greek god who plays the pipes"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 15
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "about",
+           "at": 22,
+           "note": "about can mean turned this way and that, so letters are moved around"
+          }
+         ],
+         "parts": [
+          {
+           "words": "skit",
+           "at": 17
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician performs a comic sketch mocking the nation.",
+     "walkthrough": "'About' seems to mean 'concerning', but it is the anagram signal, turning SKIT into KIST; 'includes' puts A and KIST inside PAN.",
+     "definitionFit": "Pakistan is a nation in South Asia, an example of a country."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -145,6 +441,47 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DARKDAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Periods of depression",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 34,
+       "note": "in means within, so one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "invasion dates",
+       "at": 37,
+       "gives": "DDAYS",
+       "note": "D-Day was the Normandy invasion of 6 June 1944, so several would be D-Days"
+      },
+      {
+       "words": "shelter",
+       "at": 26,
+       "gives": "ARK",
+       "note": "an ark, like Noah's, is a place of refuge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In gloomy stretches of wartime, people take cover when the enemy lands.",
+     "definitionFit": "Gloomy times, when everything seems bleak, are described with the idea of lost light."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dates"
+    }
    }
   },
   {
@@ -158,6 +495,53 @@
    "clue": {
     "text": "Bishop finds the return of the island to be commended",
     "enumeration": "8"
+   },
+   "solution": "LAUDABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to be commended",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bishop",
+       "at": 0,
+       "gives": "LAUD",
+       "note": "William Laud was Bishop of London, later Archbishop of Canterbury under Charles I"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "the return of",
+         "at": 13,
+         "note": "a return is a journey back, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the island",
+         "at": 27,
+         "gives": "ELBA",
+         "note": "Elba is the Italian island where Napoleon was exiled"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A churchman approves of an island being handed back.",
+     "walkthrough": "'The return of' turns ELBA into ABLE.",
+     "definitionFit": "An action that deserves to be praised is one that ought to be commended."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
    }
   },
   {
@@ -171,6 +555,29 @@
    "clue": {
     "text": "Shoot the poor dupe",
     "enumeration": "6"
+   },
+   "solution": "SUCKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shoot",
+      "at": 0,
+      "meaning": "a noun: a new growth springing from a plant's root"
+     },
+     {
+      "text": "the poor dupe",
+      "at": 6,
+      "meaning": "a gullible person who is easily cheated"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Shoot' looks like an order to fire, but it is a gardener's noun.",
+     "definitionFit": "Gardeners cut off a growth rising from the root, and a con artist looks for a gullible victim: each is a sucker."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shoot"
+    }
    }
   },
   {
@@ -184,6 +591,40 @@
    "clue": {
     "text": "Persuasive enough to make Len quote",
     "enumeration": "8"
+   },
+   "solution": "ELOQUENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Persuasive enough",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to make",
+       "at": 18,
+       "note": "to make is to build something new, here out of the same letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Len quote",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is convincing enough to get Len to cite a passage.",
+     "walkthrough": "'Make' seems to mean 'force'; it means 'construct', so LEN QUOTE is the material of an anagram.",
+     "definitionFit": "A speaker with fluent, moving language can win people over."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "make"
+    }
    }
   },
   {
@@ -197,6 +638,30 @@
    "clue": {
     "text": "Hunted by an engraver?",
     "enumeration": "6"
+   },
+   "solution": "CHASED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hunted",
+      "at": 0,
+      "meaning": "pursued, as hounds do with a fox"
+     },
+     {
+      "text": "by an engraver?",
+      "at": 7,
+      "meaning": "what is done to metal by an engraver decorating it"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue reads as one picture of an engraver hunting something, but the engraver's work is a separate sense.",
+     "definitionFit": "Quarry that is hunted is pursued, and decorated silverware is worked by an engraver: both are chased."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Hunted"
+    }
    }
   },
   {
@@ -216,6 +681,29 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "STARTPOINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Back to square one",
+      "at": 0,
+      "meaning": "square one is where a board game begins, so going back there is going to the place of beginning"
+     },
+     {
+      "text": "in Devon",
+      "at": 19,
+      "meaning": "a headland on the coast of Devon, a county in south-west England"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'In Devon' looks like mere scenery, but it is a second definition: a headland in that English county.",
+     "definitionFit": "Going back to square one takes you to the place you began, and Start Point is a Devon headland with a lighthouse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Devon"
+    }
    }
   },
   {
@@ -235,6 +723,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LITTLEMARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a corporation",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A small",
+       "at": 0,
+       "gives": "LITTLE",
+       "note": "small means little"
+      },
+      {
+       "words": "girl",
+       "at": 8,
+       "gives": "MARY",
+       "note": "Mary is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A business is looking to recruit a young girl.",
+     "walkthrough": "'Corporation' looks like a company, but it is an old joking word for a paunch; the answer is dated British slang for the stomach.",
+     "definitionFit": "Corporation is an old word for a belly, and this was a nursery name for the stomach."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "corporation"
+    }
    }
   },
   {
@@ -248,6 +771,41 @@
    "clue": {
     "text": "A poisonous plant from that fellow Francis",
     "enumeration": "8"
+   },
+   "solution": "MANDRAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A poisonous plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "that fellow",
+       "at": 23,
+       "gives": "MAN",
+       "note": "a fellow is a man"
+      },
+      {
+       "words": "Francis",
+       "at": 35,
+       "gives": "DRAKE",
+       "note": "Sir Francis Drake was the Elizabethan sea captain who fought the Spanish Armada"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Francis, of whom the speaker is suspicious, has sent a deadly shrub.",
+     "walkthrough": "'Fellow Francis' reads as one person, but it splits into two pieces.",
+     "definitionFit": "Mandrake is a toxic member of the nightshade family, with a forked root said to shriek."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Francis"
+    }
    }
   },
   {
@@ -261,6 +819,36 @@
    "clue": {
     "text": "Procrastination announced by an infidel",
     "enumeration": "8"
+   },
+   "solution": "IDOLATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an infidel",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "I DO LATER",
+     "parts": [
+      {
+       "words": "Procrastination announced",
+       "at": 0,
+       "note": "someone declaring that they put every task off until another time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unbeliever declares that there will be a delay.",
+     "walkthrough": "'Announced' hints at a homophone, but it means 'declared': a procrastinator's statement, run together.",
+     "definitionFit": "A worshipper of images is, to a believer in one God, a heathen outside the faith."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "announced"
+    }
    }
   },
   {
@@ -274,6 +862,34 @@
    "clue": {
     "text": "The whale of an order — or vice versa",
     "enumeration": "8"
+   },
+   "solution": "CETACEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The whale of an order — or vice versa",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The whale of an order — or vice versa",
+       "at": 0,
+       "note": "an order is a group in zoology: the creature belongs to it, and the word also describes the order that whales belong to"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'A whale of an order' sounds like a huge command or purchase; 'order' is the biologist's classification.",
+     "definitionFit": "It is a noun for any whale and an adjective for the order of whales, so it works both ways round."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "order"
+    }
    }
   },
   {
@@ -297,6 +913,32 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ANDBEMERRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Final directive for enjoyment after solid and liquid refreshment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Final directive for enjoyment after solid and liquid refreshment",
+       "at": 0,
+       "note": "a proverbial three-part instruction begins with food and then drink; this asks for its closing part"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Solid and liquid refreshment are the first two commands of a well-known saying, 'eat, drink...'; the clue wants what follows.",
+     "definitionFit": "The saying 'eat, drink and be merry' orders food, then liquid, and ends with an instruction to have fun."
+    },
+    "features": {
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -310,6 +952,29 @@
    "clue": {
     "text": "You get the best people in the Finals",
     "enumeration": "6"
+   },
+   "solution": "GREATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You get the best people",
+      "at": 0,
+      "meaning": "the outstanding figures in any field, the all-time best"
+     },
+     {
+      "text": "in the Finals",
+      "at": 24,
+      "meaning": "the nickname of the last examinations in Classics at Oxford University"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Finals' suggests a sporting contest; it is the British term for a degree's last exams, here Oxford's in Classics.",
+     "definitionFit": "The best people in a field are its greats, and Greats is Oxford's name for its final Classics exams."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Finals"
+    }
    }
   },
   {
@@ -323,6 +988,34 @@
    "clue": {
     "text": "Was this the scene of Keats's green altar?",
     "enumeration": "6"
+   },
+   "solution": "GRETNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Was this the scene of Keats's green altar?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Was this the scene of Keats's green altar?",
+       "at": 0,
+       "note": "the altar is where couples marry, and 'green' is the second half of a village's name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Keats's 'Ode on a Grecian Urn' has a 'green altar', but think of weddings: Gretna Green is the Scottish village where eloping English couples married.",
+     "definitionFit": "Gretna Green is famous for runaway marriages, so an altar that is 'Green' might well stand there."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "green"
+    }
    }
   },
   {
@@ -336,6 +1029,49 @@
    "clue": {
     "text": "Current in a vehicle is something you can count on",
     "enumeration": "6"
+   },
+   "solution": "ABACUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "something you can count on",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in means within, so one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a vehicle",
+       "at": 11,
+       "gives": "ABUS",
+       "note": "a bus is a vehicle"
+      },
+      {
+       "words": "Current",
+       "at": 0,
+       "gives": "AC",
+       "note": "AC is the abbreviation for alternating current"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The electricity supply in a car can be relied on.",
+     "walkthrough": "'Count on' seems to mean 'rely on', but it is literal.",
+     "definitionFit": "It is a frame of beads used for doing sums, so you count on it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "count"
+    }
    }
   },
   {
@@ -349,6 +1085,48 @@
    "clue": {
     "text": "The German takes in everything as state capital",
     "enumeration": "6"
+   },
+   "solution": "DALLAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "state capital",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "takes in",
+       "at": 11,
+       "note": "to take in is to absorb, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The German",
+       "at": 0,
+       "gives": "DAS",
+       "note": "das is a German word for the"
+      },
+      {
+       "words": "everything",
+       "at": 20,
+       "gives": "ALL",
+       "note": "everything means all"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A German seizes the lot and makes it the seat of government.",
+     "walkthrough": "'The German' looks like a person, but it is a German word for 'the'. The definition is the setter's slip: the capital of Texas is Austin.",
+     "definitionFit": "Dallas is a leading city of Texas, though the Texan seat of government is really Austin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "German"
+    }
    }
   },
   {
@@ -368,6 +1146,30 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SPARERIB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What Adam did for Eve",
+      "at": 0,
+      "meaning": "in Genesis, Eve was made from a bone that Adam gave up"
+     },
+     {
+      "text": "will do for lunch",
+      "at": 22,
+      "meaning": "a cut of pork that makes a meal"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first half reads the answer as a verb and its object: Adam could do without one of his bones.",
+     "definitionFit": "Adam could spare a rib so that Eve could be made, and a spare rib is meat to eat at midday."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "did"
+    }
    }
   },
   {
@@ -381,6 +1183,53 @@
    "clue": {
     "text": "A song to put the worker on edge",
     "enumeration": "6"
+   },
+   "solution": "ANTHEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A song",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to put",
+       "at": 7,
+       "note": "putting means placing, so the pieces are set next to each other"
+      },
+      {
+       "text": "on",
+       "at": 25,
+       "note": "on means attached to, so one piece adjoins the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the worker",
+       "at": 14,
+       "gives": "ANT",
+       "note": "a worker is an ant, as in an ant colony"
+      },
+      {
+       "words": "edge",
+       "at": 28,
+       "gives": "HEM",
+       "note": "a hem is the edge of a garment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tune is chosen to make an employee nervous.",
+     "walkthrough": "'On edge' seems to mean nervous, but the edge is the border of a piece of clothing.",
+     "definitionFit": "It is a piece of vocal music, such as a nation's official one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "edge"
+    }
    }
   },
   {
@@ -394,6 +1243,32 @@
    "clue": {
     "text": "\"They were the footprints of a hound\" (Conan Doyle)",
     "enumeration": "8"
+   },
+   "solution": "GIGANTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"They were the footprints of a hound\" (Conan Doyle)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"They were the footprints of a hound\" (Conan Doyle)",
+       "at": 0,
+       "note": "a quotation from The Hound of the Baskervilles with one adjective left out before the last word"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Dr Mortimer says this to Sherlock Holmes in The Hound of the Baskervilles; the missing word comes before 'hound'.",
+     "definitionFit": "Dr Mortimer's line to Holmes is 'they were the footprints of a gigantic hound', describing a huge beast."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -407,6 +1282,39 @@
    "clue": {
     "text": "Make a mistake and have a short trip",
     "enumeration": "6"
+   },
+   "solution": "ERRAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a short trip",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Make a mistake",
+       "at": 0,
+       "gives": "ERR",
+       "note": "to err is to make a mistake"
+      },
+      {
+       "words": "and",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone slips up and goes away for a little while.",
+     "walkthrough": "'And' looks like a joining word, but its letters are part of the answer.",
+     "definitionFit": "Popping out to fetch or deliver something is a quick journey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "and"
+    }
    }
   },
   {
@@ -420,6 +1328,40 @@
    "clue": {
     "text": "The senate is upset in the trades",
     "enumeration": "8"
+   },
+   "solution": "ETESIANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the trades",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 14,
+       "note": "something upset is knocked over and disordered, so letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "senate is",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Politicians are unhappy about what is happening in industry.",
+     "walkthrough": "'Trades' suggests commerce, but it means winds, as in trade winds.",
+     "definitionFit": "These are seasonal northerly winds of the Aegean, blowing as steadily as trade winds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trades"
+    }
    }
   }
  ]
