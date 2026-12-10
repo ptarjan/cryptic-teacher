@@ -15,8 +15,56 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "28 entries, 64 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
+  "printed": {
+   "1-down": "THEATRE",
+   "3-down": "AGENT",
+   "4-down": "HARVESTER",
+   "5-down": "NICHE",
+   "6-down": "OPERATION",
+   "7-down": "THEGIFTOFTHEGAB",
+   "8-down": "OUTINGS",
+   "9-across": "ERASE",
+   "10-across": "RECREMENT",
+   "11-across": "TROUT",
+   "12-across": "ELEVATION",
+   "13-across": "EXECRATES",
+   "14-down": "RAINMAKER",
+   "15-down": "SAMARITAN",
+   "16-across": "ICTUS",
+   "17-across": "DHOTI",
+   "17-down": "DATABLE",
+   "18-across": "REMINDFUL",
+   "19-down": "LARGESS",
+   "20-across": "TAXIMETER",
+   "21-down": "TIARA",
+   "22-across": "ETHER",
+   "22-down": "ERATO",
+   "23-across": "BREAKFAST",
+   "24-across": "ARGUE"
+  },
+  "reopened": {
+   "1-across": "TELLATHINGORTWO"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "TELLATHINGORTWO",
+    "sure": 66,
+    "flag": true
+   },
+   "2-down": {
+    "answer": "LEADONETOEXPECT",
+    "sure": 93,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,7 +109,30 @@
     "text": "The scene of drama or of 6",
     "enumeration": "7"
    },
-   "solution": "THEATRE"
+   "solution": "THEATRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The scene of drama",
+      "at": 0,
+      "meaning": "the building where plays are put on"
+     },
+     {
+      "text": "of 6",
+      "at": 22,
+      "meaning": "the scene of what 6 Down names: the hospital room where a surgeon works"
+     }
+    ],
+    "explanation": {
+     "surface": "A place where dramatic events happen, with a pointer to another clue.",
+     "walkthrough": "'The scene of' carries over to the second half, where 6 is the answer at 6 Down. In British hospitals the surgeon's room shares its name with the playhouse.",
+     "definitionFit": "Plays are staged in one kind, and British surgeons work in the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "scene"
+    }
+   }
   },
   {
    "number": 2,
@@ -88,6 +159,29 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LEADONETOEXPECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Promise to give hope",
+      "at": 0,
+      "meaning": "to hold out the prospect of something good, so that people look forward to it"
+     },
+     {
+      "text": "seem likely",
+      "at": 25,
+      "meaning": "to look as though it will happen, so that people count on it"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two halves are close in sense: 'Promise' is used as in 'the sky promises rain', not of giving one's word.",
+     "definitionFit": "Something that promises or looks probable makes people anticipate it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Promise"
+    }
    }
   },
   {
@@ -102,7 +196,48 @@
     "text": "Spy has time with book",
     "enumeration": "5"
    },
-   "solution": "AGENT"
+   "solution": "AGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 13,
+       "note": "with puts one piece alongside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "time",
+       "at": 8,
+       "gives": "AGE",
+       "note": "an age is a long period of time"
+      },
+      {
+       "words": "book",
+       "at": 18,
+       "gives": "NT",
+       "note": "NT is the New Testament, part of the Bible"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A secret operative has a spell of leisure to read.",
+     "walkthrough": "'With' joins the pieces. 'Book' is the NT, the New Testament, a collection of books treated as one.",
+     "definitionFit": "A secret operative such as James Bond is called this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "book"
+    }
+   }
   },
   {
    "number": 4,
@@ -116,7 +251,58 @@
     "text": "One who gathers unusual thraves going to East Riding",
     "enumeration": "9"
    },
-   "solution": "HARVESTER"
+   "solution": "HARVESTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who gathers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "going to",
+       "at": 32,
+       "note": "going to something means arriving next to it, so one piece is set before another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unusual",
+         "at": 16,
+         "note": "unusual means out of the ordinary, so letters appear in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "thraves",
+         "at": 24
+        }
+       ]
+      },
+      {
+       "words": "East Riding",
+       "at": 41,
+       "gives": "ER",
+       "note": "ER is the initials of the East Riding, a part of Yorkshire in England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A collector of odd sheaves sets off for Yorkshire.",
+     "walkthrough": "A thrave is an old measure of straw, so the odd word fits the farming picture. 'Unusual' signals the rearrangement and 'going to' the join; the East Riding is part of Yorkshire, England.",
+     "definitionFit": "A person who brings in the crops at the end of summer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "going"
+    }
+   }
   },
   {
    "number": 5,
@@ -130,7 +316,51 @@
     "text": "It's nice having gas installed in a recess",
     "enumeration": "5"
    },
-   "solution": "NICHE"
+   "solution": "NICHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a recess",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "having",
+       "at": 10,
+       "note": "having means possessing, so one piece holds another"
+      },
+      {
+       "text": "installed",
+       "at": 21,
+       "note": "installed means fitted inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nice",
+       "at": 5
+      },
+      {
+       "words": "gas",
+       "at": 17,
+       "gives": "H",
+       "note": "H is the chemical symbol for the gas hydrogen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is pleased to have gas heating put into an alcove.",
+     "walkthrough": "'Having' and 'installed' together put H inside NICE, which is taken as written.",
+     "definitionFit": "An alcove in a wall, the sort that holds a statue."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gas"
+    }
+   }
   },
   {
    "number": 6,
@@ -144,7 +374,52 @@
     "text": "Musical drama changing into an act in 1 Down",
     "enumeration": "9"
    },
-   "solution": "OPERATION"
+   "solution": "OPERATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an act in 1 Down",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Musical drama",
+       "at": 0,
+       "gives": "OPERA",
+       "note": "a drama set to music is an opera"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "changing",
+         "at": 14,
+         "note": "changing means altering, so letters take a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "into",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musical play turns into one act on the stage.",
+     "walkthrough": "'Changing into' reads as one phrase, but 'changing' rearranges INTO to make TION. 1 Down is the theatre: here the surgeon's, not the actor's.",
+     "definitionFit": "Surgery is what is carried out in a hospital theatre."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "act"
+    }
+   }
   },
   {
    "number": 7,
@@ -176,7 +451,31 @@
      }
     ]
    },
-   "solution": "THEGIFTOFTHEGAB"
+   "solution": "THEGIFTOFTHEGAB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eloquence",
+      "at": 0,
+      "meaning": "a talent for fluent, persuasive talk"
+     },
+     {
+      "text": "a present not always appreciated",
+      "at": 14,
+      "meaning": "a present is something given, and not everyone enjoys listening to a great talker"
+     }
+    ],
+    "explanation": {
+     "surface": "Fine speaking, or an unwanted birthday parcel.",
+     "walkthrough": "The second half hints at the same thing with a smile: this present is a talent, and its owner's listeners may wish it had not been given.",
+     "definitionFit": "Fluent talk is the talent meant, and the listeners may not always be grateful for it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "present"
+    }
+   }
   },
   {
    "number": 8,
@@ -190,7 +489,49 @@
     "text": "Trips out to sing badly",
     "enumeration": "7"
    },
-   "solution": "OUTINGS"
+   "solution": "OUTINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trips",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "out",
+       "at": 6
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "badly",
+         "at": 18,
+         "note": "badly means not done in the proper way, so letters are put in the wrong order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sing",
+         "at": 13
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Excursions are made to give a tuneless vocal performance.",
+     "walkthrough": "'Badly' seems to describe a poor singer, but it is the signal to rearrange just the one word before it.",
+     "definitionFit": "Excursions for pleasure, such as days at the seaside."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "badly"
+    }
+   }
   },
   {
    "number": 9,
@@ -204,7 +545,48 @@
     "text": "Destroy dates going to the Orient",
     "enumeration": "5"
    },
-   "solution": "ERASE"
+   "solution": "ERASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Destroy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "going to",
+       "at": 14,
+       "note": "going to something means arriving next to it, so one piece is set before another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dates",
+       "at": 8,
+       "gives": "ERAS",
+       "note": "dates here are periods of history, or eras"
+      },
+      {
+       "words": "the Orient",
+       "at": 23,
+       "gives": "E",
+       "note": "the Orient is the East, shortened to E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone orders a shipment of fruit bound for Asia to be wrecked.",
+     "walkthrough": "'Going to' sets ERAS before E. The 'dates' are neither fruit nor appointments.",
+     "definitionFit": "To wipe something out completely, leaving no trace."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dates"
+    }
+   }
   },
   {
    "number": 10,
@@ -218,7 +600,65 @@
     "text": "Waste created by engineers taking mortar right inside",
     "enumeration": "9"
    },
-   "solution": "RECREMENT"
+   "solution": "RECREMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Waste",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 27,
+       "note": "taking means picking up, so one piece has another added to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "engineers",
+       "at": 17,
+       "gives": "RE",
+       "note": "RE is the Royal Engineers, a corps of the British Army"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "inside",
+         "at": 47,
+         "note": "inside means one piece goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mortar",
+         "at": 34,
+         "gives": "CEMENT",
+         "note": "mortar is a building mix, loosely cement"
+        },
+        {
+         "words": "right",
+         "at": 41,
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Army engineers leave rubbish behind by carrying building materials indoors.",
+     "walkthrough": "'Engineers' are the British Army's Royal Engineers. 'Right' seems to strengthen 'inside', but only 'inside' is the container signal, and 'taking' makes the join.",
+     "definitionFit": "A rare word for useless matter such as dross or refuse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 11,
@@ -232,7 +672,40 @@
     "text": "Fish within current route",
     "enumeration": "5"
    },
-   "solution": "TROUT"
+   "solution": "TROUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "within",
+       "at": 5,
+       "note": "within means inside, so look among the letters of neighbouring words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "current route",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fish are swimming along the path of a stream.",
+     "walkthrough": "'Within' points at the letters running across the join of 'current route'.",
+     "definitionFit": "A freshwater species popular with anglers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "current"
+    }
+   }
   },
   {
    "number": 12,
@@ -246,7 +719,30 @@
     "text": "Plan of a building-on rising ground?",
     "enumeration": "9"
    },
-   "solution": "ELEVATION"
+   "solution": "ELEVATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plan of a building",
+      "at": 0,
+      "meaning": "an architect's drawing of one side of a house, seen from the front"
+     },
+     {
+      "text": "rising ground",
+      "at": 22,
+      "meaning": "land that is higher than its surroundings"
+     }
+    ],
+    "explanation": {
+     "surface": "An architect's design for a house on a hillside.",
+     "walkthrough": "The printed hyphen is a dash: the two senses simply sit either side of 'on'.",
+     "definitionFit": "Architects use it for a drawing of one face of a house; geographers for a hill or height."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Plan"
+    }
+   }
   },
   {
    "number": 13,
@@ -260,7 +756,41 @@
     "text": "Curses river and packs up",
     "enumeration": "9"
    },
-   "solution": "EXECRATES"
+   "solution": "EXECRATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Curses",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "river",
+       "at": 7,
+       "gives": "EXE",
+       "note": "the Exe is a river in Devon, in south-west England"
+      },
+      {
+       "words": "packs up",
+       "at": 17,
+       "gives": "CRATES",
+       "note": "someone who packs goods into boxes crates them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A frustrated angler swears at the water and goes home.",
+     "walkthrough": "The Exe, in south-west England, is a favourite crossword river.",
+     "definitionFit": "A formal verb for calling down evil on someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "packs"
+    }
+   }
   },
   {
    "number": 14,
@@ -280,7 +810,33 @@
      }
     ]
    },
-   "solution": "RAINMAKER"
+   "solution": "RAINMAKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who professes to have cloud-like properties",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One who professes to have cloud-like properties",
+       "at": 0,
+       "note": "think what a cloud can do, and who claims the power to do the same in a drought"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Cloud-like' suggests something soft or drifting, but the property that counts is producing a shower.",
+     "definitionFit": "A tribal magician or a showman who claims he can bring on a downpour, as clouds do."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "properties"
+    }
+   }
   },
   {
    "number": 15,
@@ -294,7 +850,41 @@
     "text": "Charitable helper disguised as Martian",
     "enumeration": "9"
    },
-   "solution": "SAMARITAN"
+   "solution": "SAMARITAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Charitable helper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disguised",
+       "at": 18,
+       "note": "disguised means made to look different, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "as Martian",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A kind volunteer is dressed up like a visitor from Mars.",
+     "walkthrough": "'Disguised as' reads as one phrase, but 'disguised' alone is the signal and AS joins MARTIAN as the letters to rearrange.",
+     "definitionFit": "From the Bible parable of the good traveller who aided a stranger; also a British helpline volunteer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "as"
+    }
+   }
   },
   {
    "number": 16,
@@ -308,7 +898,45 @@
     "text": "Depict us in a stroke? No, vice-versa!-",
     "enumeration": "5"
    },
-   "solution": "ICTUS"
+   "solution": "ICTUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a stroke",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in says that one thing is to be found inside another"
+      },
+      {
+       "text": "No, vice-versa",
+       "at": 23,
+       "note": "vice versa means the other way round, so the container and the contained change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Depict us",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks to be drawn with a single brush line, then changes their mind.",
+     "walkthrough": "The clue says 'Depict us' is 'in' a stroke, then 'No, vice-versa' corrects it: the stroke is in those two words.",
+     "definitionFit": "A medical term for a seizure or fit, and in verse for a stressed beat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stroke"
+    }
+   }
   },
   {
    "number": 17,
@@ -322,7 +950,40 @@
     "text": "Garment to be seen in red-hot India",
     "enumeration": "5"
    },
-   "solution": "DHOTI"
+   "solution": "DHOTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Garment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "to be seen in",
+       "at": 8,
+       "note": "what is seen in something is visible inside it, so look among the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "red-hot India",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Clothing suitable for wearing in the scorching heat of Delhi.",
+     "walkthrough": "'To be seen in' points to the letters running through 'red-hot India', and the garment really is worn there.",
+     "definitionFit": "A loincloth worn by Hindu men."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "seen"
+    }
+   }
   },
   {
    "number": 17,
@@ -336,7 +997,31 @@
     "text": "Of known age but willing to be taken out",
     "enumeration": "7"
    },
-   "solution": "DATABLE"
+   "solution": "DATABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Of known age",
+      "at": 0,
+      "meaning": "able to be assigned to a particular year or period"
+     },
+     {
+      "text": "willing to be taken out",
+      "at": 17,
+      "meaning": "happy to accept an invitation to dinner or the cinema with an admirer"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone no longer young, yet still glad to be invited out.",
+     "walkthrough": "The first sense is an archaeologist's, the second a suitor's.",
+     "definitionFit": "A relic whose year can be fixed is this, and so is a person open to romantic evenings."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "age"
+    }
+   }
   },
   {
    "number": 18,
@@ -350,7 +1035,40 @@
     "text": "Find lemur creating exciting memories",
     "enumeration": "9"
    },
-   "solution": "REMINDFUL"
+   "solution": "REMINDFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "exciting memories",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "creating",
+       "at": 11,
+       "note": "creating means making something new, so letters are built into another word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Find lemur",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Spotting a rare Madagascan animal leaves thrilling recollections.",
+     "walkthrough": "'Creating' is the signal to rearrange FIND LEMUR. 'Exciting' describes stirring up recollections, rather than thrilling ones.",
+     "definitionFit": "Something that stirs up recollections, or brings the past back, is this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "exciting"
+    }
+   }
   },
   {
    "number": 19,
@@ -364,7 +1082,42 @@
     "text": "A big ship — The Bounty?",
     "enumeration": "7"
    },
-   "solution": "LARGESS"
+   "solution": "LARGESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Bounty",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A big",
+       "at": 0,
+       "gives": "LARGE",
+       "note": "big means large"
+      },
+      {
+       "words": "ship",
+       "at": 6,
+       "gives": "SS",
+       "note": "SS, for steamship, stands before a ship's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Captain Bligh's vessel, scene of the famous mutiny, was a sizeable one.",
+     "walkthrough": "The capital on 'Bounty' suggests the ship of the famous mutiny, but it is ordinary bounty.",
+     "definitionFit": "Generous giving, with an alternative spelling that ends in E."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bounty"
+    }
+   }
   },
   {
    "number": 20,
@@ -378,7 +1131,34 @@
     "text": "It gives a fare indication of a journey",
     "enumeration": "9"
    },
-   "solution": "TAXIMETER"
+   "solution": "TAXIMETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It gives a fare indication of a journey",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It gives a fare indication of a journey",
+       "at": 0,
+       "note": "'fare indication' sounds like a fair one, but fare is the money a passenger pays"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Fare indication' puns on 'fair indication', a reasonable idea of something. Here it is the charge, shown as the ride goes on.",
+     "definitionFit": "The device in a cab that shows the passenger what the ride costs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fare"
+    }
+   }
   },
   {
    "number": 21,
@@ -392,7 +1172,40 @@
     "text": "Head-dress made out of Montebretia racemes",
     "enumeration": "5"
    },
-   "solution": "TIARA"
+   "solution": "TIARA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Head-dress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "made out of",
+       "at": 11,
+       "note": "made out of means taken from some material, here from a stretch of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Montebretia racemes",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crown woven from the flower clusters of a garden plant.",
+     "walkthrough": "'Made out of' points to the letters running across 'Montebretia racemes', a garden plant and its flower clusters.",
+     "definitionFit": "A jewelled band worn by a bride or princess."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "made"
+    }
+   }
   },
   {
    "number": 22,
@@ -406,7 +1219,40 @@
     "text": "Chemically it could be there in the upper air",
     "enumeration": "5"
    },
-   "solution": "ETHER"
+   "solution": "ETHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the upper air",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Chemically it could be",
+       "at": 0,
+       "note": "a chemical reaction rearranges what it starts with, and 'could be' says the result is one possibility"
+      }
+     ],
+     "parts": [
+      {
+       "words": "there",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scientist suspects that some substance is present high in the atmosphere.",
+     "walkthrough": "'Chemically it could be' signals that THERE is rearranged. 'Chemically' also nods to the anaesthetic of the same name.",
+     "definitionFit": "The ancients' name for the clear sky beyond the clouds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "there"
+    }
+   }
   },
   {
    "number": 22,
@@ -420,7 +1266,39 @@
     "text": "Time to produce a Muse",
     "enumeration": "5"
    },
-   "solution": "ERATO"
+   "solution": "ERATO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a Muse",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Time",
+       "at": 0,
+       "gives": "ERA",
+       "note": "an era is a period of time"
+      },
+      {
+       "words": "to",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The moment has come for an artist to find some inspiration.",
+     "walkthrough": "'To' looks like part of 'to produce', but it supplies its own letters, leaving 'produce' as the link.",
+     "definitionFit": "The Greek goddess of lyric and love poetry, one of nine sisters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "to"
+    }
+   }
   },
   {
    "number": 23,
@@ -434,7 +1312,42 @@
     "text": "Start quickly-in the morning?",
     "enumeration": "9"
    },
-   "solution": "BREAKFAST"
+   "solution": "BREAKFAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the morning",
+      "at": 14,
+      "note": "a loose pointer: the answer is what happens in the morning, a noun rather than a time"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Start",
+       "at": 0,
+       "gives": "BREAK",
+       "note": "to start is to break, as day or a storm does"
+      },
+      {
+       "words": "quickly",
+       "at": 6,
+       "gives": "FAST",
+       "note": "quickly means fast"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice to get going without delay when the day begins.",
+     "walkthrough": "The printed hyphen is a dash, dividing the pieces from the definition. That definition only says when the thing takes place.",
+     "definitionFit": "The first meal of the day is eaten then, as the question mark loosely suggests."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Start"
+    }
+   }
   },
   {
    "number": 24,
@@ -448,7 +1361,47 @@
     "text": "Give reason to believe that the fit's about right",
     "enumeration": "5"
    },
-   "solution": "ARGUE"
+   "solution": "ARGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give reason to believe that",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 38,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the fit's",
+       "at": 28,
+       "gives": "AGUE",
+       "note": "an ague is a fit of shivering, as in malaria"
+      },
+      {
+       "words": "right",
+       "at": 44,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Persuade a customer that the clothes are very nearly the correct size.",
+     "walkthrough": "'About' puts AGUE around R. The 'fit' is a feverish one, nothing to do with clothes.",
+     "definitionFit": "To put forward a case in favour of a claim."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fit's"
+    }
+   }
   },
   {
    "number": 25,
@@ -467,6 +1420,48 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ENTERTAINDOUBTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Harbour suspicions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 28,
+       "note": "with puts one piece alongside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "amuse",
+       "at": 22,
+       "gives": "ENTERTAIN",
+       "note": "to amuse people is to entertain them"
+      },
+      {
+       "words": "scepticism",
+       "at": 33,
+       "gives": "DOUBTS",
+       "note": "scepticism is disbelief, a matter of having doubts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Either be distrustful, or make people laugh with your distrust.",
+     "walkthrough": "'With' joins the pieces. The first has two senses: to amuse an audience, and to hold a thought in the mind.",
+     "definitionFit": "To hold misgivings in the mind about something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "amuse"
+    }
    }
   }
  ]
