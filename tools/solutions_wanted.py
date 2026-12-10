@@ -11,9 +11,9 @@ the Canberra Times' "Solution" article from Trove's index) and a status:
   a  the solution page is not downloaded (Gale: not laid out; Trove: no solution article in the index)
   b  downloaded, never read (no ledger row for that edition)
   c  read, and the puzzle still has no answers (the reader took none: #cryptic-desktop diagnoses)
-  n  no source exists: a series no key is printed for, a date Gale holds no issue or crossword for, or
-     a year outside the archive, or a series we have no fetch for (books, TLS, Times Club and Quick).
-  u  a blog- or setter-keyed series (genius, toughie, ...) whose lack of a source is unproven: held like an "a".
+  n  no source exists, each puzzle checked and listed with its reason in NO_SOURCE (a tsv). Never inferred: a
+     missing fetch, an untitled Gale page or a year Gale lacks says nothing about blogs, books or other archives.
+  u  no source found yet and none ruled out (blog-keyed series, books, TLS, a Gale gap): held like an "a".
 
 Release rule (released):
   * a recent puzzle (fetch_puzzle.still_worth_refreshing: inside the 90-day refresh window) is always
@@ -47,12 +47,12 @@ def state_path():
 HOLD_SINCE = datetime.date(2026, 12, 10)
 C_DAYS, B_DAYS, A_DAYS = 7, 21, 45
 C_NOT_BEFORE = HOLD_SINCE + datetime.timedelta(days=7)
-#: Series no solution is printed for anywhere we could read (blog-keyed, book reprints, clues-only copies).
-#: (Books, and series whose solution has no host rule and no fetch behind it: tls, the Times Club and Quick.)
-SOURCELESS = {"book", "tls", "timesclub", "timesquick"}
-#: Blog-keyed or setter-keyed series whose "no source" is NOT proven (12-10: the blog may hold the key and the parser
-#: have missed it, or an archive hold it): status u, held for A_DAYS like an unfetched page, then cold-solvable.
-UNVERIFIED = {"genius", "toughie", "iosconcise", "nation", "cyclops", "azed"}
+#: id, tab, why: puzzles whose printed solution was looked for and is nowhere we can reach. The only road to status n.
+NO_SOURCE = Path(__file__).resolve().parent / "data" / "no_solution_source.tsv"
+#: Series with no edition rule (blog-, setter-, book- or PDF-keyed): status u until a key lands or NO_SOURCE rules it out.
+UNVERIFIED = {"genius", "toughie", "iosconcise", "nation", "cyclops", "azed", "book", "tls", "timesclub", "timesquick"}
+#: A host date the paper did not print (a holiday) hands its solution to the next issue, at most this many days on.
+NO_ISSUE, ROLL_DAYS = "no issue that day", 7
 #: The old Guardian cryptic (series "cryptic", 1971-98): the next issue's archive.org scan prints the solution.
 GUARDIAN = {"cryptic": (1, 2)}
 #: series -> Gale product whose later issue prints its solution (solution_serving.host_dates gives the dates).
@@ -60,6 +60,14 @@ GALE = {"times": "TTDA", "telegraph": "TGRH", "ftcryptic": "FTHA", "independent"
         "sundaytel": "TGRH", "sundaytimes": "STHA", "beelzebub": "INDA", "indysunday": "INDA"}
 #: The ledger family of a series' editions (family()).
 FAMILY = {"beelzebub": "indysunday"}
+
+
+def no_source():
+    """{puzzle id: why} of NO_SOURCE."""
+    if not NO_SOURCE.exists():
+        return {}
+    rows = (line.split("\t", 1) for line in NO_SOURCE.read_text(encoding="utf-8").splitlines() if "\t" in line)
+    return {pid: why for pid, why in rows}
 
 
 def family(item):
@@ -133,7 +141,7 @@ def gale_status(series, host, fx):
         item, years = other.item.format(host.year), other.years
     edition = f"{item}/{host.isoformat()}"
     if host.year not in years:
-        return "n", edition, f"Gale {prod} holds no {host.year}"
+        return "u", edition, f"Gale {prod} holds no {host.year}: a blog or another archive may"
     fam = FAMILY.get(series, series)
     if (fam, host.isoformat()) in fx["read"]:
         return "c", edition, "edition read"
@@ -141,8 +149,17 @@ def gale_status(series, host, fx):
         return "b", edition, "page downloaded, no ledger row"
     why = fx["docs"].get(f"{prod}/{host.isoformat()}")
     if why:
-        return "n", edition, f"Gale: {why}"
+        return "u", edition, f"Gale: {why}"
     return "a", edition, "page not downloaded"
+
+
+def rolled(series, host, fx):
+    """gale_status of `host`, or of the next printed issue when Gale says none came out that day."""
+    for k in range(ROLL_DAYS + 1):
+        got = gale_status(series, host + datetime.timedelta(days=k), fx)
+        if NO_ISSUE not in got[2]:
+            return got
+    return gale_status(series, host, fx)
 
 
 def classify(row, fx, trove=None):
@@ -150,10 +167,11 @@ def classify(row, fx, trove=None):
     import series as series_meta
     pid = row["id"]
     ser = series_meta.parse_id(pid)[0]
-    out = {"id": pid, "series": ser, "edition": "-", "how": "", "status": "n"}
+    out = {"id": pid, "series": ser, "edition": "-", "how": "", "status": "u"}
     day = series_meta.puzzle_day(row)
-    if ser in SOURCELESS:
-        out["how"] = "no solution is printed for this series (blog-keyed, a book or a copy of the clues)"
+    why_none = no_source().get(pid)
+    if why_none:
+        out.update(status="n", how=why_none)
     elif ser == "canberra" and day:
         sols, done = trove
         found = [(d, a, t) for k in (1, 2) for d in [day + datetime.timedelta(days=k)] for a, t in sols.get(d, ())]
@@ -176,14 +194,14 @@ def classify(row, fx, trove=None):
     elif ser in ("listener", "mephisto", "timesjumbo"):
         out.update(status="a", how="Gale solution report/page via gale_fetch kinds (LISTENER/MEPHISTO/JUMBO solution kinds)")
     elif ser in GALE and day:
-        hosts = [gale_status(ser, h, fx) for h in host_dates(ser, day)]
-        live = [h for h in hosts if h[0] != "n"]
+        hosts = [rolled(ser, h, fx) for h in host_dates(ser, day)]
+        live = [h for h in hosts if h[0] != "u"]
         st, ed, why = (live or hosts)[0]
         out.update(status=st, edition=ed, how=f"{why}; solution due {', '.join(h.isoformat() for h in host_dates(ser, day))}")
     elif ser in GALE:
         out["how"] = "no date: no host edition can be named"
     else:
-        out["how"] = "no host rule and no fetch for this series: no source we can reach"
+        out["how"] = "no host rule and no fetch for this series"
     return out
 
 
@@ -281,6 +299,11 @@ def self_test():
             bad.append("a recent prize puzzle stays cold-solvable")
     if family("GaleFT1972UKEnglish") != "ftcryptic" or family("GaleSundayTimes1990UKEnglish") != "sundaytimes":
         bad.append("family")
+    fx = {"laid": set(), "read": {("times", "1975-01-02")}, "docs": {"TTDA/1975-01-01": "Gale has no issue that day",
+                                                                     "TTDA/1976-03-03": "no crossword in the issue's contents"}}
+    for day, want in (("1974-12-31", "c"), ("1976-03-02", "u"), ("2019-06-06", "u")):
+        if classify({"id": "times-0", "date": day}, fx)["status"] != want:
+            bad.append(("classify", day, want))
     for b in bad:
         print("FAIL solutions_wanted", b, file=sys.stderr)
     return len(bad)
