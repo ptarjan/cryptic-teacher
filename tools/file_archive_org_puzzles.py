@@ -27036,6 +27036,11 @@ _SOLUTION_KEY = []
 _SOLUTION_PINS = {# wordnet() inflects consonant + y by -ies, no possessive lemma: fewer words only (softy_stale reads a kept
                 # reading with one again once).
                 "b5ac30c470fb9645": "432a5818529a9b11",
+                # corroborated_reads (a light the recogniser read whole as exactly its word, not surely in every cell, takes the
+                # cell classifier's top letter as the second vote on each open cell, trusted() or not) and enum_split_word (the sure
+                # letters of a light that is the run-together of its enumeration's words, ODD + DATES): a short grid reads otherwise,
+                # due once as SECOND_VOTE (second_vote_stale reads a kept short reading again); every other reading stands.
+                "d923c6c5a48968cd": "432a5818529a9b11",
                 # NATION joins FILERS (paper_of reaches it): a new Paper, no paper's reading moves.
                 "3bf9664e2bb31cf2": "432a5818529a9b11",
                 # NATION_ANCHORS moved to nation_anchors.py and run to 1969-12: a Nation title's expected number, no paper's reading.
@@ -27247,7 +27252,8 @@ def solved(sol, grid, above=False, lean=False, enums=None):
         if (kept.get("key") == key and not ranked_stale(kept, d, sol["number"], grid)
                 and not blurred_stale(kept, d, sol["number"]) and not lettered_stale(kept, d, sol["number"])
                 and not printed_stale(kept, d) and not guessed_stale(kept) and not clash_stale(kept, d, sol["number"], grid)
-                and not reframe_stale(kept) and not raw_stale(kept, d, sol["number"]) and not softy_stale(kept)):
+                and not reframe_stale(kept) and not raw_stale(kept, d, sol["number"]) and not softy_stale(kept)
+                and not second_vote_stale(kept)):
             return few_unsure(kept["answers"], kept["stats"], grid)
     img = page(d, leaf)
     answers, stats = read_solution(img, sol, grid, above=above, lean=lean, enums=enums)
@@ -27256,7 +27262,8 @@ def solved(sol, grid, above=False, lean=False, enums=None):
     tmp = path.with_suffix(f".{os.getpid()}.part")
     tmp.write_text(json.dumps({"key": key, "answers": answers, "stats": stats, "ranked": True, "blurred": True,
                                "lettered": True, "printed": True, "telegraph": True, "faint": True, "joined": True, "trusted": True,
-                               "clashed": True, "reframed": True, "raw": True, "softy": True}))
+                               "clashed": True, "reframed": True, "raw": True, "softy": True,
+                               "voted": True}))
     tmp.replace(path)
     return few_unsure(answers, stats, grid)
 
@@ -27491,6 +27498,31 @@ def softy_stale(kept):
         for a in (kept.get("answers") or {}).values())
 
 
+def second_vote_short(stats):
+    """Whether a solution reading's `stats` are a grid whose blocks are the puzzle's (SURE_BLOCKS) with a light unaccepted that
+    the recogniser read whole (more lights read whole than accepted), before corroborated_reads ran on it (no "corroborated"
+    count): the readings the cell classifier's second vote and enum_split_word may complete."""
+    stats = stats or {}
+    return (not stats.get("refused") and "corroborated" not in stats
+            and stats.get("blocks", 0) >= trove_solution_ocr.SURE_BLOCKS
+            and stats.get("fullReads", 0) > stats.get("accepted", 0))
+
+
+def second_vote_scope(name, number):
+    """Whether solution `number` of edition dir `name` has no kept reading made with corroborated_reads (solved()'s file
+    name_number.json without its "voted" mark, or none): the reading the SECOND_VOTE reason reads again once."""
+    try:
+        return not json.loads((CROPS / "solution_reads" / f"{name}_{number}.json").read_text()).get("voted")
+    except (OSError, ValueError, AttributeError):
+        return True
+
+
+def second_vote_stale(kept):
+    """Whether solved()'s kept reading `kept` was read before corroborated_reads (no "voted" mark) and is second_vote_short: read
+    again once, the kept code key the same (_SOLVED_PINS). Every paper alike."""
+    return not kept.get("voted") and second_vote_short(kept.get("stats"))
+
+
 def guessed_stale(kept):
     """Whether solved()'s kept reading `kept` took an answer guessed_keys lists as a misread's word (BULLBATER) before
     wordnet() inflected by part of speech and known() ran only listed words together (no "joined" mark): read again
@@ -27604,6 +27636,8 @@ _SOLVED_CODE = []
 #: disk by their input; outputs compared alike on cached crops, 10-26).
 _SOLVED_PINS = {# wordnet() inflects consonant + y by -ies (softy_stale reads a kept reading with OLIGOPOLYS, LADYS again).
                 "e95aa964dcc39025": "a3a5f0012035b095",
+                # corroborated_reads, enum_split_word: only a short grid reads otherwise (second_vote_stale, SECOND_VOTE).
+                "5418ef30b2e78943": "7b8626d90cfd4f57",
                 # NATION joins FILERS (paper_of reaches it): a new Paper, no paper's reading moves.
                 "6320a99751c063f0": "a3a5f0012035b095",
                 # NATION_ANCHORS moved to nation_anchors.py and run to 1969-12: a Nation title's expected number, no paper's reading.

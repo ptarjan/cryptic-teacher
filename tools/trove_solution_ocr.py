@@ -1182,18 +1182,20 @@ def read_framed(image, grid, bounded=False, classify=False, lean=False, enums=No
             named = unlisted_reads(lts, accepted, probs, enums)
             accepted.update(named)
             stats["unlisted"] = len(named)
-    left = [key for key in lts if key not in accepted and key not in refused]
-    if sure and left:
+    if sure and len(accepted) < len(lts):
         # The cell classifier is a second vote wherever the recogniser's reading of a light leaves a cell open,
         # trusted() or not (corroborated_reads): where the print is not one it was trained on only these cells'
-        # letters are asked of it.
-        if probs is None:
-            g, ys, xs = clat
-            vote = classified({rc: glyph(g, ys, xs, *rc) for key in left for rc in lts[key]})
-        else:
-            vote = probs
-        found = corroborated_reads(lts, accepted, every, printeds, vote, enums, refused)
-        accepted.update(found)
+        # letters are asked of it. The count is kept (0 too): the grid has been looked at.
+        left = [key for key in lts if key not in accepted and key not in refused]
+        found = {}
+        if left:
+            if probs is None:
+                g, ys, xs = clat
+                vote = classified({rc: glyph(g, ys, xs, *rc) for key in left for rc in lts[key]})
+            else:
+                vote = probs
+            found = corroborated_reads(lts, accepted, every, printeds, vote, enums, refused)
+            accepted.update(found)
         stats = {**stats, "corroborated": len(found)}
     stats = {**stats, "blocks": blocks, "accepted": len(accepted), "lattices": len(reads)}
     short = [key for key in lts if key not in accepted]

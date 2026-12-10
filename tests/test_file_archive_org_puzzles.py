@@ -137,6 +137,8 @@ _fp.clue_index = lambda: _idx
 f.held_dates = lambda series: set()
 # The raw_first reason (tests/test_raw_first.py) is due for any short reading with no kept file: off here, where older reasons are tested.
 f.raw_scope = lambda name, number: False
+# Likewise the SECOND_VOTE reason: due for any short reading with no "voted" kept file.
+f.second_vote_scope = lambda name, number: False
 try:
     _d = _P("GaleTimes2013UKEnglish/2013-11-23")
     check("a list that is a held book's: a copy", "book-1", f.held_copy(_d, {"number": 25640}, {"id": "times-25640", "entries": _ent(_clues)}))
