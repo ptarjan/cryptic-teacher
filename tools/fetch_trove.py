@@ -404,35 +404,36 @@ SOLUTION_MARGIN = 0.05
 
 
 def solution_zones(meta, ocr):
-    """[(index in meta["zones"], zone)] that may be the solution grid article `meta` prints, smallest first (the solution is a thumbnail beside the puzzle).
-    The article's OCR says "Yesterday's solution/cryptic/..." and a square zone at least 300px wide
-    other than the puzzle's own grid (meta["grid"], the largest square one) holds it. A "Solution"
-    article that is the grid alone (1968-81) has that grid as the solution."""
+    """[(index in meta["zones"], zone)] that may be the solution grid article `meta` prints, smallest first (the
+    solution is a thumbnail beside the puzzle): every zone at least 300px wide and not much taller than wide
+    (a grid with its caption under it is up to ~1.8 tall; clue columns are 3) other than the puzzle's own grid
+    (meta["grid"], the largest square one). A "Solution" article (1968-81) is the grid alone, so its own grid
+    zone counts too. filled_lattice() judges each; the OCR's "Yesterday's" is no longer asked for (the scan's
+    text is often cut or misread: 1985)."""
     grid = meta.get("grid")
-    if not YESTERDAY_RE.search(ocr) and grid and "solution" in (meta.get("title") or "").lower():
-        return [(meta["zones"].index(grid), grid)]
-    # Without "Yesterday's" in the OCR (the scan's text is often cut or misread: 1985) the geometry
-    # alone nominates the zones and looks_like_grid() tests each one.
-    sq = [(i, z) for i, z in enumerate(meta["zones"])
-          if z != grid and z["w"] >= 300 and 0.75 <= z["w"] / z["h"] <= 1.33]
-    return sorted(sq, key=lambda iz: iz[1]["w"] * iz[1]["h"])
+    solution_only = not YESTERDAY_RE.search(ocr) and "solution" in (meta.get("title") or "").lower()
+    boxes = [(i, z) for i, z in enumerate(meta["zones"])
+             if (z != grid or solution_only) and z["w"] >= 300 and 0.55 <= z["w"] / z["h"] <= 1.33]
+    return sorted(boxes, key=lambda iz: iz[1]["w"] * iz[1]["h"])
 
 
-def looks_like_grid(img, rules=9):
-    """Whether grey image `img` is a ruled grid, not a column of text: at least `rules` separate
-    dark rows and columns lying across most of its width and height (a square zone of clue text
-    is as square as a grid and the OCR says "yesterday" for both)."""
-    import numpy
-    dark = numpy.asarray(img.convert("L")) < 110
-
-    def runs(frac, t):
-        on = numpy.concatenate(([False], frac > t, [False]))
-        return int((on[1:] & ~on[:-1]).sum())
-    # A filled grid's rules merge into its letters at one threshold and stand out at another, so the
-    # best of three counts, the lesser axis (measured on 14 grids, 9+ on every one; 4 text zones, 7 at most).
-    if max(min(runs(dark.mean(axis=0), t), runs(dark.mean(axis=1), t)) for t in (0.5, 0.4, 0.3)) < rules:
-        return False
-    return filled_lattice(img)
+def looks_like_grid(img):
+    """Whether grey image `img` holds a filled solution grid: filled_lattice() in the image or, for one with a
+    caption or a neighbour under the grid, in a square window of it (the lattice fit takes the image's largest
+    patch of ink, which then spans the caption)."""
+    if filled_lattice(img):
+        return True
+    # A caption or a neighbouring column joins the grid's ink: look at square windows, with and without
+    # the image's sides trimmed (the page's column rules and the next column's text lie there).
+    for trim in (0,):
+        w0, h = img.size
+        t = round(w0 * trim)
+        w = w0 - 2 * t
+        if h > 1.15 * w:
+            step = max(10, (h - w) // 6)
+            if any(filled_lattice(img.crop((t, y, t + w, y + w))) for y in range(0, max(1, h - w + 1), step)):
+                return True
+    return False
 
 
 #: A solution grid is 13 or 15 cells square.
@@ -447,6 +448,7 @@ def filled_lattice(img):
     import numpy
     import trove_solution_ocr as so
     gray = numpy.asarray(img.convert("L"))
+    fits = []
     for n in GRID_CELLS:
         try:
             lat = so.lattice(gray, n)
@@ -457,9 +459,16 @@ def filled_lattice(img):
             continue
         v = numpy.array(list(paper.values()))
         lit = v[v >= so.BLOCK_PAPER]
-        if (0.85 <= lat[2] / lat[3] <= 1.18 and len(lit) < len(v) * 0.9 and len(lit) and (lit < 0.95).mean() >= 0.8):
-            return True
-    return False
+        if not len(lit) or len(lit) == len(v) or len(lit) >= len(v) * 0.97:
+            continue
+        blocks = v[v < so.BLOCK_PAPER]
+        fits.append((float(lit.min() - blocks.max()), lat[2] / lat[3], float((lit < 0.95).mean())))
+    # The cell count whose blocks and lights are cleanest apart is the grid's (an empty 13x13 read as 15x15
+    # straddles its rules and looks inked); that fit must be square and its lights inked.
+    if not fits:
+        return False
+    _, sq, inked = max(fits)
+    return 0.85 <= sq <= 1.18 and inked >= 0.8
 
 
 def solution_images(zones, aid):
@@ -501,7 +510,7 @@ def fetch_solution(tv, out, zones, aid):
 
 
 #: A marker written by an older rule (NONE_VERSION differs) is asked again and rewritten.
-NONE_VERSION = "v3"
+NONE_VERSION = "v4"
 
 
 def none_marked(d):
