@@ -43,7 +43,7 @@ os.environ["HOME"] = os.path.join(_tmp, "home")
 os.chdir(REPO / "tools")
 import _path  # puts tools/ on sys.path
 
-import contextlib, io, json, os, signal, sys, time
+import contextlib, io, json, os, signal, sys, time, types
 from pathlib import Path
 import scan_queue as q
 import vlm_reader
@@ -2823,7 +2823,6 @@ check("a slice's first image re-execs on a change to itself while its first plan
                              time.monotonic() - t0 < 200))
 
 # New code waits for a plan being made only once the plan in force is old (12-03: pushes faster than a plan, none for 6 h).
-import types
 def owed(age, alive=True, starts=True):
     run = types.SimpleNamespace(planner=(types.SimpleNamespace(is_alive=lambda: alive), {}), may_start=lambda: starts,
                                 plan_at=None if age is None else time.time() - age)
@@ -3950,7 +3949,6 @@ os.environ["CT_PSI_PATH"] = str(T / "no-psi")
 os.environ.pop("CT_MEMINFO")
 
 # unit_queue.tick shares the gate: short of memory it starts nothing, with room it starts all
-import types
 import unit_queue as uq
 uq.LOAD_READER = lambda: 0.0
 class _Ledger:

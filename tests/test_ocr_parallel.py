@@ -21,6 +21,7 @@ import numpy as np
 import ocr_parallel as P
 
 P.CORES_DIR = Path(tempfile.mkdtemp()) / "ocr_cores"
+_real_cores = P._cores  # the token checks below stub it
 
 fails = 0
 
@@ -204,8 +205,10 @@ if sys.platform.startswith("linux") and hasattr(os, "sched_getaffinity"):
     mine = os.sched_getaffinity(0)
     if len(mine) >= 3:
         keep = sorted(mine)
+        P._cores = _real_cores
         P.set_cpus(keep)
         check("cores counted as set", len(keep), P._cores())
+        P._cores = lambda: P.RESERVE + 1 + 5  # 5 idle again, however few cores the test box has
         tmpdir = tempfile.mkdtemp()
         import tempfile as _tf
         was_tmp = _tf.tempdir
