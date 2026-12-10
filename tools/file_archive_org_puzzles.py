@@ -3852,6 +3852,41 @@ def _cut_rows(rows, cuts, height=None):
     return out if len(out) > 1 else [rows]
 
 
+#: SUB_BANDS (columns(), any paper; times-940, 1933-02-10, and times-2042, 1936-08-31, measured on the cached words): a window's print
+#: sub-columns were laid one after the other, the first's lines top to bottom and then the second's, whatever stood between them. A
+#: heading set across the gutter between two sub-columns ("DOWN" centred over the first two of four, its x 2190-2250 over a gutter at
+#: 2220) heads the print under it in both: ACROSS goes on in the second sub-column (16-28) over the heading, and DOWN starts in the
+#: first under it (1-6) and goes on in the second (7-17). Laid one after the other the ACROSS list's second half stood after DOWN's first:
+#: 16-28 read as DOWN clues, ACROSS 16-28 and DOWN 7-17 left no reading's own (the VLM's alone, whose crop it reads as printed), and one
+#: reader's lists ("no ACROSS and DOWN lists under the grid", en5) parsed none. The print is read band by band, a band being the print
+#: between two such headings, the sub-columns left to right in each (band_order).
+SUB_BANDS = True
+
+
+def band_order(subs, height=None):
+    """The lines of `subs` (each print sub-column of one window, left to right, its (y0, y1, x0, x1, text) lines top down) in print order:
+    the sub-columns one after the other, except that a heading (ACROSS, DOWN) overhanging the next sub-column's print (its right edge
+    more than a quarter line past that column's left edge: centred over the gutter between them) starts a band, and each band is read
+    sub-column by sub-column. With no such heading the lines are as they were (SUB_BANDS)."""
+    flat = [line for sub in subs for line in sub]
+    if not SUB_BANDS or len(subs) < 2:
+        return flat
+    slack = 0.25 * (height or 0)
+    heads = []
+    for k, sub in enumerate(subs[:-1]):
+        if not subs[k + 1]:
+            continue
+        edge = min(line[2] for line in subs[k + 1])
+        heads.extend((line[0] + line[1]) / 2 for line in sub if clue_text.heading_of(line[4]) and line[3] - edge > slack)
+    if not heads:
+        return flat
+    heads.sort()
+    heads = [h for i, h in enumerate(heads) if not i or h - heads[i - 1] > (height or 0)]
+    ranked = [(sum(1 for h in heads if h <= (line[0] + line[1]) / 2), k, i, line)
+              for k, sub in enumerate(subs) for i, line in enumerate(sub)]
+    return [line for *_, line in sorted(ranked, key=lambda r: r[:3])]
+
+
 def columns(lines, grid, third=None, margin=40, above=None, left=None, split=None, lead=None, right=None, strip=None):
     """The clue columns under the grid (and with `third`, right of it; with
     `above`, over it; with `left`, left of it; with `lead`, first one left of
@@ -3937,7 +3972,7 @@ def columns(lines, grid, third=None, margin=40, above=None, left=None, split=Non
     cols = [[merge_rows(col) for col in subs] for subs in cols]
     # The one DOWN heading the window's columns hold, read alone on its line.
     downs = [line for subs in cols for col in subs for line in col if clue_text.heading_of(line[4]) == "DOWN"]
-    window_kept = []
+    window_kept, window_subs = [], []
     for side, sub, col, last_sub in [(i, k, c, k + 1 == len(subs)) for i, subs in enumerate(cols) for k, c in enumerate(subs)]:
         kept, last = [], None
         closed = getattr(left, "closed", None)
@@ -4012,9 +4047,10 @@ def columns(lines, grid, third=None, margin=40, above=None, left=None, split=Non
             kept.append(line)
             last = line[1]
         window_kept.extend(kept)
+        window_subs.append(kept)
         if last_sub:
-            out.append(window_kept)
-            window_kept = []
+            out.append(band_order(window_subs, height))
+            window_kept, window_subs = [], []
     return tail_spliced(out, left) if getattr(left, "full", None) else out
 
 
@@ -7095,9 +7131,36 @@ def bridged_split(row):
     return sorted(parts.values(), key=lambda r: sum(p[0] + p[1] for p in r) / len(r)) if len(parts) > 1 else [row]
 
 
+#: NUMBER_LEVEL (merge_rows, any paper; times-940, 1933-02-10, "23" at y 3163-3181 between "but not eggs." (3148-3172) and "As if in a
+#: word." (3161-3187)): a clue number the recogniser boxed apart stands level with the line it opens, and its middle (3172) fell on the
+#: edge of the line above's band, so merge_rows joined it to that row: 20 down read "Broadcasts may 23 but not eggs." and 23 down lost its
+#: number and ran into 24's. A bare number's rows are the nearest-by-middle line's that starts right of it within a line's height.
+NUMBER_LEVEL = True
+LEVEL_NUMBER = re.compile(r"\W*\d{1,2}\W*")
+
+
+def number_levelled(col):
+    """`col` (lines (y0, y1, x0, x1, text)) with each bare clue number's top and foot (NUMBER_LEVEL) taken from the line right of it whose
+    middle is nearest its own: the number then falls in that line's row. A number with no such line is as it was."""
+    if not NUMBER_LEVEL:
+        return col
+    out = []
+    for piece in col:
+        if LEVEL_NUMBER.fullmatch(str(piece[4])):
+            mid, high = (piece[0] + piece[1]) / 2, piece[1] - piece[0]
+            beside = [q for q in col if q is not piece and 0 <= q[2] - piece[3] + high <= 2 * high and q[0] < piece[1] and q[1] > piece[0]
+                      and not LEVEL_NUMBER.fullmatch(str(q[4]))]
+            if beside:
+                q = min(beside, key=lambda q: abs((q[0] + q[1]) / 2 - mid))
+                piece = (q[0], q[1], piece[2], piece[3], piece[4])
+        out.append(piece)
+    return out
+
+
 def merge_rows(col):
     """One line per printed row: pieces whose middles fall inside each other's
     height (a clue number read apart from its words) joined left to right."""
+    col = number_levelled(col)
     rows = []
     for piece in sorted(col, key=lambda l: (l[0] + l[1]) / 2):
         mid = (piece[0] + piece[1]) / 2
@@ -7213,7 +7276,17 @@ def quarter_headless_order(cols):
 RULE_MARK = re.compile(r"^\s*\[\s*(?=\d{1,2}\s+[A-Z])")
 
 
+#: PROSE_WINDOWS (column_text, any paper; times-940, 1933-02-10, en5's lead window left of the grid, the racing report: its first line
+#: "down Park IRish TEMiPlE ..." opened the DOWN list, and the reader parsed no ACROSS and DOWN lists at all): a window the readers'
+#: lines make the page's prose and no clue column (vlm_reader.prose: the test boxes() takes to ask the model nothing of it) is no part of
+#: a reader's clue text. Never the only window.
+PROSE_WINDOWS = True
+
+
 def column_text(cols):
+    if PROSE_WINDOWS and len(cols) > 1:
+        clue = [c for c in cols if not vlm.prose([c])]
+        cols = clue or cols
     if len(cols) == 4:
         # The four columns under a 1936-40 Times grid: a rule between two reads as "[" before a number, glueing that clue
         # to the one over it in the list (1939-12-28's 16 across).
@@ -42319,6 +42392,9 @@ def reread_clean(text, enum, cells, others, printed=(), paired=True):
         and not re.search(r"[-\u2010-\u2014,;:(\[]\s*$", text)
 
 
+CLAIMED_RUN = True
+
+
 def glued_run(was, now, others):
     """0, or the strength (2 strong, 1 weak: see `strength`) of the run when the held clue `was` holds a run of words the reread `now` lacks (a deletion in the word diff, or a replace
     whose held side is longer) whose letters, spaces removed, are part of another clue's letters in `others` ({light: text}):
@@ -42346,7 +42422,10 @@ def glued_run(was, now, others):
                 continue  # the same letters spaced another way ("two words", "twowords"): no run is gone
             # Function words alone ("in", "the", "of") sit in every clue's letters: the run holds a word that is not one.
             if run and any(plain(w) for w in ws) and any(run in p for p in pool):
-                return 1
+                # CLAIMED_RUN (any paper; times-2042, 1936-08-31, whose held 7 down "What to do with gests conviction mistletoe at Christ (mas
+                # three words)" has 1 down's "suggests conviction" in it): a run of two words or more that stands whole in another clue's
+                # letters is that clue's printed line, not chance: strong, so a file with fewer than COLUMN_GLUE_FILE glued clues is mended too.
+                return 2 if CLAIMED_RUN and len(ws) > 1 else 1
             if len(ws) > 2 and covered_by_pieces(ws, pool, letters, plain):
                 return 1
             if op == "replace" and inside_replaced(ws, new[j0:j1], pool, letters, plain):
