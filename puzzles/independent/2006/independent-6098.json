@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-08",
-  "check": "27 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 10 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "27 entries, 56 crossings, 0 conflicts, agrees with the 10 answers the paper printed",
   "printed": {
    "1-across": "WARPLANE",
    "2-down": "AMOUR",
@@ -30,8 +30,23 @@
    "17-down": "SCHOOLS",
    "21-down": "ALLIN",
    "25-across": "RENNES"
+  },
+  "looked": {
+   "5-down": {
+    "answer": "EARLYONEMORNING",
+    "sure": 96,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "ORDINARYSEAMEN",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -45,7 +60,53 @@
     "text": "With air-raid precautions on the way, this may be expected",
     "enumeration": "8"
    },
-   "solution": "WARPLANE"
+   "solution": "WARPLANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this may be expected",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 26,
+       "note": "on here means right next to, so one piece sits against another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "With",
+       "at": 0,
+       "gives": "W"
+      },
+      {
+       "words": "air-raid precautions",
+       "at": 5,
+       "gives": "ARP",
+       "note": "ARP was the British civil defence organisation of the Second World War"
+      },
+      {
+       "words": "the way",
+       "at": 29,
+       "gives": "LANE",
+       "note": "a way is a road or lane"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Civil defence measures are about to be introduced, so a certain thing is likely to turn up.",
+     "walkthrough": "'This' points back at the whole sentence: if air-raid precautions are coming, so is an enemy bomber. ARP was the name of Britain's wartime civil defence scheme; 'on' joins it to the road.",
+     "definitionFit": "When a country prepares for air raids, a bomber is the thing it is waiting for."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 2,
@@ -59,7 +120,58 @@
     "text": "Mother is upset by our secret affair",
     "enumeration": "5"
    },
-   "solution": "AMOUR"
+   "solution": "AMOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "secret affair",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 16,
+       "note": "by means beside, so one piece sits next to another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 10,
+         "note": "in a down clue, upset means turned the other way up, so something is read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Mother",
+         "at": 0,
+         "gives": "MA",
+         "note": "Ma is an informal word for mother"
+        }
+       ]
+      },
+      {
+       "words": "our",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mum is distressed to learn of a clandestine romance.",
+     "walkthrough": "'Upset' is not distress: in a down clue it turns MA upwards into AM, which stands 'by' OUR.",
+     "definitionFit": "It is a love affair, especially one carried on in secret."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 3,
@@ -73,7 +185,41 @@
     "text": "Free to rip off and make excessive gains",
     "enumeration": "9"
    },
-   "solution": "PROFITEER"
+   "solution": "PROFITEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "make excessive gains",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "off",
+       "at": 12,
+       "note": "off can mean gone wrong, like bad milk, so letters are disordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Free to rip",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is at liberty to swindle customers and earn far too much.",
+     "walkthrough": "'Rip off' splits in two: 'off' is the signal for an anagram of FREE TO RIP, which makes PROFITEER.",
+     "definitionFit": "As a verb it means to exploit a shortage by charging unfairly high prices."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "off"
+    }
+   }
   },
   {
    "number": 4,
@@ -87,7 +233,43 @@
     "text": "Seems a nobleman's given a hearing",
     "enumeration": "7"
    },
-   "solution": "APPEARS"
+   "solution": "APPEARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seems",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "APPEARS",
+     "indicators": [
+      {
+       "text": "given a hearing",
+       "at": 19,
+       "note": "a hearing is a chance to be listened to, so a phrase is taken by ear"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a nobleman's",
+       "at": 6,
+       "gives": "APEERS",
+       "note": "a nobleman is a peer, so this is 'a peer's'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It looks as though an aristocrat has been allowed to put his case.",
+     "walkthrough": "'Given a hearing' suggests a court, but it means to listen: 'a peer's', said out loud, is the answer.",
+     "definitionFit": "Both verbs mean gives the impression, as in 'he ... to be ill'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hearing"
+    }
+   }
   },
   {
    "number": 5,
@@ -110,6 +292,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "EARLYONEMORNING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dawn chorus?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dawn chorus?",
+       "at": 0,
+       "note": "not birds this time: a traditional song that people sing, whose title names a time near sunrise"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The dawn chorus is the birds' singing at sunrise. Here it is an English folk song, 'just as the sun was rising' being the second half of its opening line.",
+     "definitionFit": "It is the title of an English folk song about a maiden heard singing at sunrise."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "chorus"
+    }
    }
   },
   {
@@ -123,6 +333,72 @@
    "clue": {
     "text": "Small French poodle, perhaps, that is biting cat's tail",
     "enumeration": "6"
+   },
+   "solution": "PETITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Small",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "French poodle, perhaps",
+       "at": 6,
+       "gives": "PET",
+       "note": "a poodle is an example of an animal kept at home, as 'perhaps' signals"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "biting",
+         "at": 38,
+         "note": "biting means closing the jaws round something, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "that is",
+         "at": 30,
+         "gives": "IE",
+         "note": "i.e. is short for the Latin id est, meaning that is"
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "tail",
+           "at": 51,
+           "note": "the tail is the rear end, so only a final letter is taken"
+          }
+         ],
+         "parts": [
+          {
+           "words": "cat's",
+           "at": 45,
+           "gives": "CAT",
+           "note": "the 's only shows possession or stands for 'is', so it adds no letters: the word before it gives these letters as it is written"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A little dog sinks its teeth into the end of a cat.",
+     "walkthrough": "'Small' seems to describe the poodle but stands alone as the definition. 'Biting' makes IE close round T, the 'tail' of cat.",
+     "definitionFit": "Both words describe someone of slight build, especially a woman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "that"
+    }
    }
   },
   {
@@ -136,6 +412,40 @@
    "clue": {
     "text": "Put a stop to public relations occasion",
     "enumeration": "7"
+   },
+   "solution": "PREVENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put a stop to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "public relations",
+       "at": 14,
+       "gives": "PR"
+      },
+      {
+       "words": "occasion",
+       "at": 31,
+       "gives": "EVENT",
+       "note": "a special occasion is an event"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone cancelled a publicity function.",
+     "walkthrough": "'Put' reads as past tense in the story, but the definition is the present: to put a stop to.",
+     "definitionFit": "Both mean to keep something from happening."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Put"
+    }
    }
   },
   {
@@ -149,6 +459,41 @@
    "clue": {
     "text": "Object of spiritual significance in Shinto temples",
     "enumeration": "5"
+   },
+   "solution": "TOTEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Object of spiritual significance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 33,
+       "note": "in shows that the letters are found within the words given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Shinto temples",
+       "at": 36,
+       "note": "the run of letters crosses from one word to the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sacred item is kept in Japanese places of worship.",
+     "walkthrough": "The sacred object really is in the temples: 'in' points to letters running across 'Shinto temples'.",
+     "definitionFit": "It is a natural object or animal revered as a clan's sacred emblem."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -162,6 +507,60 @@
    "clue": {
     "text": "Became nauseated, eating egg with big steak",
     "enumeration": "9"
+   },
+   "solution": "TOURNEDOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "steak",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "eating",
+         "at": 18,
+         "note": "eating means taking in, so one piece swallows another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Became nauseated",
+         "at": 0,
+         "gives": "TURNED",
+         "note": "a stomach that became nauseated turned"
+        },
+        {
+         "words": "egg",
+         "at": 25,
+         "gives": "O",
+         "note": "an egg is round like the letter O"
+        }
+       ]
+      },
+      {
+       "words": "big",
+       "at": 34,
+       "gives": "OS",
+       "note": "OS is the clothing abbreviation for outsize, meaning very big"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner felt sick after a huge plate of steak and egg.",
+     "walkthrough": "'Big' is not the size of the steak: it gives OS, for outsize. 'Eating' puts the egg-shaped O inside the first word.",
+     "definitionFit": "It is a thick round cut of beef fillet, as in the dish with Rossini's name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "big"
+    }
    }
   },
   {
@@ -176,7 +575,55 @@
     "text": "Irish singer starts to belt out little number",
     "enumeration": "4"
    },
-   "solution": "BONO"
+   "solution": "BONO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Irish singer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "starts to",
+         "at": 13,
+         "note": "the start of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "belt",
+         "at": 23
+        },
+        {
+         "words": "out",
+         "at": 28
+        }
+       ]
+      },
+      {
+       "words": "little number",
+       "at": 32,
+       "gives": "NO",
+       "note": "little signals a shortened form, and No. is short for number"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vocalist from Ireland begins to sing a short song at full volume.",
+     "walkthrough": "'Little number' suggests a song, but it is the written abbreviation for number. 'Starts to' takes the first letters of 'belt out'.",
+     "definitionFit": "He is the Dublin-born frontman of the rock band U2."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
+   }
   },
   {
    "number": 10,
@@ -189,6 +636,48 @@
    "clue": {
     "text": "Canvas shelter not waterproof on the outside? That's ominous",
     "enumeration": "10"
+   },
+   "solution": "PORTENTOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ominous",
+      "at": 53
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "on the outside",
+       "at": 30,
+       "note": "one piece is on the outside, so it surrounds the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "not waterproof",
+       "at": 15,
+       "gives": "POROUS",
+       "note": "a material that lets water through is porous"
+      },
+      {
+       "words": "Canvas shelter",
+       "at": 0,
+       "gives": "TENT",
+       "note": "a camper's shelter made of canvas is a tent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Campers find that the outer layer of their shelter lets in rain, which bodes ill.",
+     "walkthrough": "'On the outside' does not describe the tent's fabric: it tells you that the word for 'not waterproof' goes round the shelter.",
+     "definitionFit": "Both describe a sign warning that something bad is coming; a portent is an omen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outside"
+    }
    }
   },
   {
@@ -208,6 +697,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ORDINARYSEAMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Average ratings",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Average ratings",
+       "at": 0,
+       "note": "in the navy, ratings are sailors who are not officers, and average means run-of-the-mill"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It looks like a middling review score. In Britain's Royal Navy 'ratings' are sailors below officer rank, and the lower grade among them is named with a word meaning average.",
+     "definitionFit": "It is a real naval rank, a sailor below able seaman, whose name taken literally means run-of-the-mill sailors."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ratings"
+    }
    }
   },
   {
@@ -222,7 +739,46 @@
     "text": "Story teller with Irish name",
     "enumeration": "8"
    },
-   "solution": "ANDERSEN"
+   "solution": "ANDERSEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Story teller",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "with",
+       "at": 13,
+       "gives": "AND",
+       "note": "with can mean and, as in bread with butter"
+      },
+      {
+       "words": "Irish",
+       "at": 18,
+       "gives": "ERSE",
+       "note": "Erse is an old name for the Irish Gaelic language"
+      },
+      {
+       "words": "name",
+       "at": 24,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A teller of tales has a name from Ireland.",
+     "walkthrough": "'Irish name' suggests an O'Brien or a Murphy, but the author is Danish: 'Irish' is only the language.",
+     "definitionFit": "Hans Christian, the Danish author, wrote fairy tales such as The Ugly Duckling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Irish"
+    }
+   }
   },
   {
    "number": 13,
@@ -242,7 +798,41 @@
      }
     ]
    },
-   "solution": "NOSEFLUTE"
+   "solution": "NOSEFLUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Musical instrument",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to rot",
+       "at": 32,
+       "note": "to rot is to break down and decay, so letters fall out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "no use, left",
+       "at": 19,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worthless old piano or fiddle has been abandoned to decay.",
+     "walkthrough": "'Left' often gives L, but here the whole word is fodder: 'to rot' breaks up NO USE LEFT into NOSE FLUTE.",
+     "definitionFit": "It is a wind instrument of Polynesia and elsewhere, blown through a nostril."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 14,
@@ -255,6 +845,41 @@
    "clue": {
     "text": "Long speech: read it in translation",
     "enumeration": "6"
+   },
+   "solution": "TIRADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Long speech",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in translation",
+       "at": 21,
+       "note": "translation turns something into another form, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "read it",
+       "at": 13,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lengthy foreign address is best read in a version in your own language.",
+     "walkthrough": "'In translation' suggests another language, but it signals an anagram: READ IT becomes TIRADE.",
+     "definitionFit": "It is a lengthy, angry outburst of criticism."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "translation"
+    }
    }
   },
   {
@@ -274,6 +899,69 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "RAINGAUGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "water meter",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "installed",
+       "at": 30,
+       "note": "installed means fitted into place, so a piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Working",
+         "at": 0,
+         "note": "working means in motion, so letters are moved about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "in garage",
+         "at": 8,
+         "note": "taken as written"
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finally",
+         "at": 22,
+         "note": "finally means at the end, so only a closing letter is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "you",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "After toiling among the cars, you at last got the plumbing measured.",
+     "walkthrough": "'Working' makes RAINGAGE, the anagram of IN GARAGE, and 'installed' fits U, the last letter of 'you', inside it. The meter measures rainfall, not a household supply.",
+     "definitionFit": "It measures the water that falls from the sky."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Working"
+    }
    }
   },
   {
@@ -288,7 +976,51 @@
     "text": "Old knight is following Egyptian deity",
     "enumeration": "6"
    },
-   "solution": "OSIRIS"
+   "solution": "OSIRIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Egyptian deity",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 14,
+       "note": "following means coming after, so one piece is placed behind another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Old",
+       "at": 0,
+       "gives": "O"
+      },
+      {
+       "words": "knight",
+       "at": 4,
+       "gives": "SIR",
+       "note": "a knight has the title Sir"
+      },
+      {
+       "words": "is",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly knight has become a devotee of a god of the Nile.",
+     "walkthrough": "The knight seems to worship the god, but 'following' only puts IS after his title.",
+     "definitionFit": "He was the ancient Egyptians' god of the dead, husband of Isis."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "following"
+    }
+   }
   },
   {
    "number": 17,
@@ -302,7 +1034,60 @@
     "text": "Namely nothing taking place during holidays, here?",
     "enumeration": "7"
    },
-   "solution": "SCHOOLS"
+   "solution": "SCHOOLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "here?",
+      "at": 45,
+      "note": "a place that the rest of the sentence describes"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Namely",
+       "at": 0,
+       "gives": "SC",
+       "note": "sc. is short for scilicet, Latin for namely"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "taking place during",
+         "at": 15,
+         "note": "this puts one thing in the middle of another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "holidays",
+         "at": 35,
+         "gives": "HOLS",
+         "note": "hols is British informal for holidays"
+        },
+        {
+         "words": "nothing",
+         "at": 7,
+         "gives": "O",
+         "note": "nothing is zero, written O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somewhere has no activity at all in vacation time.",
+     "walkthrough": "'Here' relies on the rest of the clue: places where nothing happens in the holidays. 'Taking place during' puts O inside HOLS, British slang for the vacation.",
+     "definitionFit": "Nothing happens in these places of education in the holidays, as the whole clue says."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Namely"
+    }
+   }
   },
   {
    "number": 18,
@@ -315,6 +1100,41 @@
    "clue": {
     "text": "Seems it's jumbled and most untidy",
     "enumeration": "8"
+   },
+   "solution": "MESSIEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "most untidy",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "jumbled",
+       "at": 11,
+       "note": "jumbled means mixed up, so letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Seems it's",
+       "at": 0,
+       "note": "taken as written, without the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something looks muddled and extremely disorderly.",
+     "walkthrough": "'Jumbled' reads as part of the description of the mess, but it signals the anagram of SEEMS IT'S, which makes MESSIEST.",
+     "definitionFit": "Both are superlatives for the greatest disorder."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "jumbled"
+    }
    }
   },
   {
@@ -328,6 +1148,53 @@
    "clue": {
     "text": "Female worker employed at new liquor store",
     "enumeration": "7"
+   },
+   "solution": "SHEBEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "liquor store",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "employed at",
+       "at": 14,
+       "note": "someone employed at a place is found beside it, so pieces are set together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Female",
+       "at": 0,
+       "gives": "SHE",
+       "note": "a female is a she"
+      },
+      {
+       "words": "worker",
+       "at": 7,
+       "gives": "BEE",
+       "note": "a worker can be an insect from a hive, a bee"
+      },
+      {
+       "words": "new",
+       "at": 26,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman has got a job at an off-licence that has just opened.",
+     "walkthrough": "'Female worker' could be an ant or a bee, but the female is a separate piece. 'Employed at' just sets the pieces together.",
+     "definitionFit": "In Ireland, Scotland and South Africa it is an illicit place selling alcohol."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "worker"
+    }
    }
   },
   {
@@ -341,6 +1208,88 @@
    "clue": {
     "text": "Boxers were disconcerted by terrible heat during bouts",
     "enumeration": "14"
+   },
+   "solution": "FEATHERWEIGHTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Boxers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "during",
+       "at": 42,
+       "note": "during means in the course of, so something goes inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bouts",
+       "at": 49,
+       "gives": "FIGHTS",
+       "note": "bouts are contests in a ring, or fights"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "by",
+         "at": 25,
+         "note": "by means beside, so one piece sits next to another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "terrible",
+           "at": 28,
+           "note": "terrible can mean badly made, so letters go into a new order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "heat",
+           "at": 37,
+           "note": "taken as written"
+          }
+         ]
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "disconcerted",
+           "at": 12,
+           "note": "disconcerted means thrown into confusion, so letters are disturbed"
+          }
+         ],
+         "parts": [
+          {
+           "words": "were",
+           "at": 7,
+           "note": "taken as written"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fighters were put off by the awful temperature in their matches.",
+     "walkthrough": "Two separate anagrams: 'terrible' turns HEAT into EATH and 'disconcerted' turns WERE into ERWE. 'During' puts both inside the bouts.",
+     "definitionFit": "They are fighters in a weight class between bantam and lightweight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disconcerted"
+    }
    }
   },
   {
@@ -361,7 +1310,29 @@
      }
     ]
    },
-   "solution": "ALLIN"
+   "solution": "ALLIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such wrestling",
+      "at": 0,
+      "meaning": "a style of the sport with hardly any rules or holds barred"
+     },
+     {
+      "text": "tired",
+      "at": 25,
+      "meaning": "exhausted, as at the end of a long day"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The wrestling that wears you out is also a word for being worn out. This freestyle form, with few rules, was once a British television favourite.",
+     "definitionFit": "It names a wrestling style with almost no restrictions, and is informal British English for exhausted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 22,
@@ -374,6 +1345,45 @@
    "clue": {
     "text": "Band without leader is rubbish",
     "enumeration": "5"
+   },
+   "solution": "TRIPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rubbish",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without leader",
+       "at": 5,
+       "note": "the leader is the one in front, so an opening letter is lost"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Band",
+       "at": 0,
+       "gives": "STRIPE",
+       "note": "a band of colour is a stripe"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pop group is hopeless when its frontman is missing.",
+     "walkthrough": "The band is not musical but a strip of colour, and 'without leader' takes off its first letter.",
+     "definitionFit": "Cow's stomach as food is also slang for nonsense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Band"
+    }
    }
   },
   {
@@ -387,6 +1397,57 @@
    "clue": {
     "text": "Type of cutter, craft for carrying great number in",
     "enumeration": "10"
+   },
+   "solution": "GUILLOTINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Type of cutter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "for carrying",
+       "at": 22,
+       "note": "carrying means holding within, so one piece contains others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "craft",
+       "at": 16,
+       "gives": "GUILE",
+       "note": "craft in the sense of slyness or cunning is guile"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "great number",
+         "at": 35,
+         "gives": "LOT",
+         "note": "a great number of things is a lot"
+        },
+        {
+         "words": "in",
+         "at": 48
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A kind of small ship is a vessel for taking many people in.",
+     "walkthrough": "'Cutter' and 'craft' both look like boats, and neither is: the first slices and the second is cunning. 'For carrying' puts LOT and IN inside.",
+     "definitionFit": "It is a device for slicing paper, or for beheading people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "craft"
+    }
    }
   },
   {
@@ -400,6 +1461,47 @@
    "clue": {
     "text": "Military group it is assigned to peace-keeping organisation",
     "enumeration": "4"
+   },
+   "solution": "UNIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Military group",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is assigned to",
+       "at": 18,
+       "note": "being assigned to something means being attached to it, so one piece joins on to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "peace-keeping organisation",
+       "at": 33,
+       "gives": "UN",
+       "note": "the ... Nations, or UN, sends peace-keeping forces"
+      },
+      {
+       "words": "it",
+       "at": 15,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some soldiers are posted to serve with the United Nations.",
+     "walkthrough": "'Is assigned to' attaches IT to the end of the organisation's initials.",
+     "definitionFit": "Any body of soldiers, such as a platoon or regiment, can be called this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "assigned"
+    }
    }
   },
   {
@@ -414,7 +1516,43 @@
     "text": "Sound of bird in Breton town",
     "enumeration": "6"
    },
-   "solution": "RENNES"
+   "solution": "RENNES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Breton town",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "RENNES",
+     "indicators": [
+      {
+       "text": "Sound of",
+       "at": 0,
+       "note": "this asks for how a word is heard rather than how it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bird",
+       "at": 9,
+       "gives": "WREN",
+       "note": "a wren is a tiny brown songbird"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Birdsong is heard in a place in Brittany.",
+     "walkthrough": "'Sound of bird' suggests a tweet or a coo, but it is the bird's name you say. The final ES of the French name is silent.",
+     "definitionFit": "It is the capital of Brittany, in north-west France."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sound"
+    }
+   }
   },
   {
    "number": 26,
@@ -427,6 +1565,59 @@
    "clue": {
     "text": "Spiced drink, for example, brought round with claret",
     "enumeration": "8"
+   },
+   "solution": "GINGERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spiced",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "drink",
+       "at": 7,
+       "gives": "GIN",
+       "note": "gin is a strong alcoholic drink"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "brought round",
+         "at": 27,
+         "note": "bringing something round means turning it about, so it is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "for example",
+         "at": 14,
+         "gives": "EG",
+         "note": "e.g. is short for the Latin for 'for example'"
+        }
+       ]
+      },
+      {
+       "words": "claret",
+       "at": 46,
+       "gives": "RED",
+       "note": "claret is a wine from Bordeaux of this colour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something like mulled wine is being served to guests together with Bordeaux.",
+     "walkthrough": "'Spiced drink' wants to be the definition, but only 'Spiced' is. 'Brought round' sounds like serving guests; it turns EG into GE.",
+     "definitionFit": "Flavoured with a particular hot root is one way to be flavoured with spice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   }
  ]
