@@ -1,29 +1,27 @@
 {
  "_why": "Our annotations against the blogs' marked facts (tools/blog_compare.py). Rates are disagreements per clue where both sides mark that fact; `due` is each puzzle's clues still disagreeing, unfiled in blog_disagree, which tools/prereset_backfill.sh re-checks. A disagreement is a prompt to check, not an overwrite.",
  "coverage": {
-  "blog_hinted_clues": 3132,
-  "blog_hinted_partial_puzzles": 301,
-  "blog_hinted_puzzles": 112,
-  "blog_marked_clues": 3030,
-  "clues": 3049533,
-  "puzzles": 101258,
-  "unhinted_clues": 397396,
-  "unhinted_puzzles": 11128
+  "blog_hinted_clues": 1992,
+  "blog_hinted_partial_puzzles": 300,
+  "blog_hinted_puzzles": 60,
+  "blog_marked_clues": 1948,
+  "clues": 3106940,
+  "puzzles": 103142,
+  "unhinted_clues": 236979,
+  "unhinted_puzzles": 5668
  },
  "summary": {
   "azed": {
    "blocks_compared": 10344,
-   "blocks_disagree": 28,
-   "blocks_kept": 40,
+   "blocks_kept": 68,
    "clues": 18414,
    "definition_compared": 16583,
-   "definition_kept": 108,
+   "definition_kept": 109,
    "type_compared": 10774,
-   "type_disagree": 3,
-   "type_kept": 62,
+   "type_kept": 63,
    "definition_rate": 0.0,
-   "blocks_rate": 0.27,
-   "type_rate": 0.03
+   "blocks_rate": 0.0,
+   "type_rate": 0.0
   },
   "cryptic": {
    "blocks_compared": 80611,
@@ -62,55 +60,50 @@
    "type_rate": 0.0
   },
   "ftcryptic": {
-   "blocks_compared": 85100,
+   "blocks_compared": 85119,
    "blocks_kept": 112,
-   "clues": 118903,
-   "definition_compared": 110599,
+   "clues": 118919,
+   "definition_compared": 110618,
    "definition_kept": 170,
-   "type_compared": 79351,
-   "type_disagree": 2,
-   "type_kept": 685,
+   "type_compared": 79335,
+   "type_kept": 687,
    "definition_rate": 0.0,
    "blocks_rate": 0.0,
    "type_rate": 0.0
   },
   "genius": {
    "blocks_compared": 2550,
-   "blocks_disagree": 3,
-   "blocks_kept": 11,
-   "clues": 3836,
-   "definition_compared": 3072,
-   "definition_disagree": 1,
-   "definition_kept": 6,
-   "type_compared": 1731,
-   "type_disagree": 2,
-   "type_kept": 28,
-   "definition_rate": 0.03,
-   "blocks_rate": 0.12,
-   "type_rate": 0.12
-  },
-  "independent": {
-   "blocks_compared": 75796,
-   "blocks_disagree": 2,
-   "blocks_kept": 88,
-   "clues": 121597,
-   "definition_compared": 97292,
-   "definition_disagree": 2,
-   "definition_kept": 188,
-   "type_compared": 67206,
-   "type_disagree": 14,
-   "type_kept": 462,
+   "blocks_kept": 14,
+   "clues": 3859,
+   "definition_compared": 3095,
+   "definition_kept": 7,
+   "type_compared": 1734,
+   "type_kept": 30,
    "definition_rate": 0.0,
    "blocks_rate": 0.0,
-   "type_rate": 0.02
+   "type_rate": 0.0
+  },
+  "independent": {
+   "blocks_compared": 75880,
+   "blocks_kept": 90,
+   "clues": 121725,
+   "definition_compared": 97375,
+   "definition_disagree": 1,
+   "definition_kept": 190,
+   "type_compared": 67275,
+   "type_disagree": 1,
+   "type_kept": 471,
+   "definition_rate": 0.0,
+   "blocks_rate": 0.0,
+   "type_rate": 0.0
   },
   "indysunday": {
-   "blocks_compared": 9509,
+   "blocks_compared": 9537,
    "blocks_kept": 4,
-   "clues": 20882,
-   "definition_compared": 19775,
+   "clues": 20951,
+   "definition_compared": 19825,
    "definition_kept": 15,
-   "type_compared": 12069,
+   "type_compared": 12110,
    "type_kept": 62,
    "definition_rate": 0.0,
    "blocks_rate": 0.0,
@@ -118,15 +111,14 @@
   },
   "mephisto": {
    "blocks_compared": 8367,
-   "blocks_disagree": 1,
-   "blocks_kept": 2,
+   "blocks_kept": 3,
    "clues": 15566,
    "definition_compared": 15179,
    "definition_kept": 21,
    "type_compared": 9098,
    "type_kept": 31,
    "definition_rate": 0.0,
-   "blocks_rate": 0.01,
+   "blocks_rate": 0.0,
    "type_rate": 0.0
   },
   "quiptic": {
@@ -142,16 +134,17 @@
    "type_rate": 0.0
   },
   "sundaytel": {
-   "blocks_compared": 14822,
+   "blocks_compared": 14879,
    "blocks_kept": 4,
-   "clues": 23573,
-   "definition_compared": 19378,
+   "clues": 23664,
+   "definition_compared": 19405,
    "definition_kept": 23,
-   "type_compared": 10408,
+   "type_compared": 10454,
+   "type_disagree": 8,
    "type_kept": 73,
    "definition_rate": 0.0,
    "blocks_rate": 0.0,
-   "type_rate": 0.0
+   "type_rate": 0.08
   },
   "sundaytimes": {
    "blocks_compared": 5631,
@@ -175,35 +168,37 @@
    "type_rate": 0.0
   },
   "telegraph": {
-   "blocks_compared": 52428,
+   "blocks_compared": 52635,
+   "blocks_disagree": 1,
    "blocks_kept": 30,
-   "clues": 137026,
-   "definition_compared": 104043,
+   "clues": 137386,
+   "definition_compared": 104094,
    "definition_kept": 89,
-   "type_compared": 39073,
-   "type_disagree": 1,
-   "type_kept": 355,
+   "type_compared": 39245,
+   "type_disagree": 6,
+   "type_kept": 356,
    "definition_rate": 0.0,
    "blocks_rate": 0.0,
-   "type_rate": 0.0
+   "type_rate": 0.02
   },
   "times": {
-   "blocks_compared": 57401,
+   "blocks_compared": 57525,
    "blocks_kept": 48,
-   "clues": 93960,
-   "definition_compared": 91920,
+   "clues": 94244,
+   "definition_compared": 92197,
    "definition_kept": 112,
-   "type_compared": 54782,
+   "type_compared": 54890,
+   "type_disagree": 4,
    "type_kept": 253,
    "definition_rate": 0.0,
    "blocks_rate": 0.0,
-   "type_rate": 0.0
+   "type_rate": 0.01
   },
   "timesclub": {
-   "blocks_compared": 2807,
+   "blocks_compared": 2809,
    "blocks_kept": 2,
-   "clues": 3925,
-   "definition_compared": 3815,
+   "clues": 3928,
+   "definition_compared": 3818,
    "definition_kept": 2,
    "type_compared": 1539,
    "type_kept": 11,
@@ -218,21 +213,19 @@
    "definition_compared": 31831,
    "definition_kept": 22,
    "type_compared": 20482,
-   "type_disagree": 1,
-   "type_kept": 75,
+   "type_kept": 76,
    "definition_rate": 0.0,
    "blocks_rate": 0.0,
    "type_rate": 0.0
   },
   "timesquick": {
-   "blocks_compared": 49332,
+   "blocks_compared": 49375,
    "blocks_kept": 25,
-   "clues": 73904,
-   "definition_compared": 72927,
+   "clues": 73967,
+   "definition_compared": 72974,
    "definition_kept": 49,
-   "type_compared": 48868,
-   "type_disagree": 1,
-   "type_kept": 233,
+   "type_compared": 48884,
+   "type_kept": 234,
    "definition_rate": 0.0,
    "blocks_rate": 0.0,
    "type_rate": 0.0
@@ -250,156 +243,35 @@
    "type_rate": 0.0
   },
   "toughie": {
-   "blocks_compared": 28610,
+   "blocks_compared": 28632,
    "blocks_kept": 45,
-   "clues": 93963,
-   "definition_compared": 79321,
+   "clues": 94003,
+   "definition_compared": 79347,
    "definition_kept": 118,
-   "type_compared": 16752,
+   "type_compared": 16760,
    "type_kept": 305,
    "definition_rate": 0.0,
    "blocks_rate": 0.0,
    "type_rate": 0.0
   },
   "ALL": {
-   "blocks_compared": 537010,
-   "blocks_disagree": 34,
-   "blocks_kept": 532,
-   "clues": 955053,
-   "definition_compared": 843602,
-   "definition_disagree": 3,
-   "definition_kept": 1131,
-   "type_compared": 489440,
-   "type_disagree": 24,
-   "type_kept": 3476,
+   "blocks_compared": 537596,
+   "blocks_disagree": 1,
+   "blocks_kept": 566,
+   "clues": 956130,
+   "definition_compared": 844208,
+   "definition_disagree": 1,
+   "definition_kept": 1135,
+   "type_compared": 489887,
+   "type_disagree": 19,
+   "type_kept": 3493,
    "definition_rate": 0.0,
-   "blocks_rate": 0.01,
+   "blocks_rate": 0.0,
    "type_rate": 0.0
   }
  },
  "examples": {
-  "blocks": [
-   {
-    "puzzle": "azed-2053",
-    "entry": "3-down",
-    "clue": "Value items unusually used as fodder",
-    "answer": "SAINFOIN",
-    "warning": "Fifteensquared reads 'used as fodder' as ATE, and no block of ours spells it or takes those words (https://fifteensquared.net/2011/10/09/azed-2053-wrong-number/). Check whether our parse misses a piece. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"blocks\", \"<one sentence: why ours is right>\"] to the entry"
-   },
-   {
-    "puzzle": "azed-2053",
-    "entry": "32-across",
-    "clue": "Drink constricting summer vac for one conforming to social norms",
-    "answer": "STENOSIS",
-    "warning": "Fifteensquared reads 'vac' as LONG, and no block of ours spells it or takes those words (https://fifteensquared.net/2011/10/09/azed-2053-wrong-number/). Check whether our parse misses a piece. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"blocks\", \"<one sentence: why ours is right>\"] to the entry"
-   },
-   {
-    "puzzle": "azed-2382",
-    "entry": "1-down",
-    "clue": "Plant artist among tangled root and I love composition",
-    "answer": "CAPSICUM",
-    "warning": "Fifteensquared reads 'artist' as RA, and no block of ours spells it or takes those words (https://fifteensquared.net/2018/02/13/azed-2382-3/). Check whether our parse misses a piece. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"blocks\", \"<one sentence: why ours is right>\"] to the entry"
-   },
-   {
-    "puzzle": "azed-2382",
-    "entry": "8-down",
-    "clue": "Come about in calm, reverse of tense end to voyage",
-    "answer": "ANGERLESS",
-    "warning": "Fifteensquared reads 'calm' as EVEN, and no block of ours spells it or takes those words (https://fifteensquared.net/2018/02/13/azed-2382-3/). Check whether our parse misses a piece. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"blocks\", \"<one sentence: why ours is right>\"] to the entry"
-   },
-   {
-    "puzzle": "azed-2382",
-    "entry": "11-across",
-    "clue": "Low round valley featuring tree in early stage of artist's work",
-    "answer": "ARAROBA",
-    "warning": "Fifteensquared reads 'valley' as DELL, and no block of ours spells it or takes those words (https://fifteensquared.net/2018/02/13/azed-2382-3/). Check whether our parse misses a piece. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"blocks\", \"<one sentence: why ours is right>\"] to the entry"
-   },
-   {
-    "puzzle": "azed-2382",
-    "entry": "13-across",
-    "clue": "Suitable head of state installed, showing punch",
-    "answer": "PARA",
-    "warning": "Fifteensquared reads 'Suitable' as FIT, and no block of ours spells it or takes those words (https://fifteensquared.net/2018/02/13/azed-2382-3/). Check whether our parse misses a piece. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"blocks\", \"<one sentence: why ours is right>\"] to the entry"
-   },
-   {
-    "puzzle": "azed-2382",
-    "entry": "21-across",
-    "clue": "The French in Loire town, anything but crusty",
-    "answer": "CRUSTATED",
-    "warning": "Fifteensquared reads 'Loire town' as ANGERS, and no block of ours spells it or takes those words (https://fifteensquared.net/2018/02/13/azed-2382-3/). Check whether our parse misses a piece. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"blocks\", \"<one sentence: why ours is right>\"] to the entry"
-   },
-   {
-    "puzzle": "azed-2382",
-    "entry": "22-down",
-    "clue": "Sign of omission with litre bottled? Many welcome top-up thereof",
-    "answer": "REFILL",
-    "warning": "Fifteensquared reads 'Sign of omission' as CARET, and no block of ours spells it or takes those words (https://fifteensquared.net/2018/02/13/azed-2382-3/). Check whether our parse misses a piece. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"blocks\", \"<one sentence: why ours is right>\"] to the entry"
-   },
-   {
-    "puzzle": "azed-2382",
-    "entry": "26-down",
-    "clue": "Not a vessel for spirits? Near, near",
-    "answer": "IMPS",
-    "warning": "Fifteensquared reads 'Near' as BY, and no block of ours spells it or takes those words (https://fifteensquared.net/2018/02/13/azed-2382-3/). Check whether our parse misses a piece. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"blocks\", \"<one sentence: why ours is right>\"] to the entry"
-   },
-   {
-    "puzzle": "azed-2382",
-    "entry": "30-across",
-    "clue": "Kids into robbery perhaps, lives looked into by the Met?",
-    "answer": "TOBY",
-    "warning": "Fifteensquared reads 'lives' as IS, and no block of ours spells it or takes those words (https://fifteensquared.net/2018/02/13/azed-2382-3/). Check whether our parse misses a piece. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"blocks\", \"<one sentence: why ours is right>\"] to the entry"
-   },
-   {
-    "puzzle": "azed-2382",
-    "entry": "33-across",
-    "clue": "Powder sandarach on fashioned boa",
-    "answer": "STYLATE",
-    "warning": "Fifteensquared reads 'sandarach' as ARAR, and no block of ours spells it or takes those words (https://fifteensquared.net/2018/02/13/azed-2382-3/). Check whether our parse misses a piece. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"blocks\", \"<one sentence: why ours is right>\"] to the entry"
-   },
-   {
-    "puzzle": "azed-2603",
-    "entry": "8-down",
-    "clue": "Left beds in eager broadcast documentary",
-    "answer": "TRICLINIA",
-    "warning": "Fifteensquared reads 'Left' as PORT, and no block of ours spells it or takes those words (https://fifteensquared.net/2022/05/10/azed-2603-wrong-number/). Check whether our parse misses a piece. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"blocks\", \"<one sentence: why ours is right>\"] to the entry"
-   }
-  ],
   "type": [
-   {
-    "puzzle": "azed-2335",
-    "entry": "2-down",
-    "clue": "Something to dispel gloom like some Richmond voters formerly?",
-    "answer": "PROZAC",
-    "warning": "typed 'double definition', but Fifteensquared parses it as 'charade' (https://fifteensquared.net/2017/03/19/azed-2335opsithamy/). One of the two reads the clue another way. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
-   },
-   {
-    "puzzle": "azed-2490",
-    "entry": "12-across",
-    "clue": "Mysterious, or fish-y?",
-    "answer": "SHADY",
-    "warning": "typed 'double definition', but Fifteensquared parses it as 'charade' (https://fifteensquared.net/2020/03/08/azed-no-2490/). One of the two reads the clue another way. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
-   },
-   {
-    "puzzle": "ftcryptic-14614",
-    "entry": "25-across",
-    "clue": "Eventually or from time to time",
-    "answer": "ONEDAY",
-    "warning": "typed 'charade', but Fifteensquared parses it as 'double definition' (https://fifteensquared.net/2014/05/06/financial-times-14614-gaff-2/). One of the two reads the clue another way. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
-   },
-   {
-    "puzzle": "genius-244",
-    "entry": "23-down",
-    "clue": "Stir drink noisily",
-    "answer": "AROUSE",
-    "warning": "typed 'deletion', but Fifteensquared parses it as 'double definition' (https://fifteensquared.net/2023/11/05/guardian-genius-244-by-claw/). One of the two reads the clue another way. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
-   },
-   {
-    "puzzle": "independent-7969",
-    "entry": "18-down",
-    "clue": "Like special crossword in which you'll find holiday islands",
-    "answer": "THEMED",
-    "warning": "typed 'charade', but Fifteensquared parses it as 'double definition' (https://fifteensquared.net/2012/04/30/independent-7969i-381-quixote/). One of the two reads the clue another way. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
-   },
    {
     "puzzle": "independent-8148",
     "entry": "9-across",
@@ -408,380 +280,208 @@
     "warning": "typed 'charade', but Fifteensquared parses it as 'double definition' (https://fifteensquared.net/2012/12/01/independent-8148-sat-24-november-2012-tees/). One of the two reads the clue another way. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
    },
    {
-    "puzzle": "independent-8353",
-    "entry": "27-across",
-    "clue": "Timbers taken from studios in 21",
-    "answer": "PINEWOOD",
-    "warning": "typed 'double definition', but Fifteensquared parses it as 'charade' (https://fifteensquared.net/2013/07/23/independent-8353-scorpion/). One of the two reads the clue another way. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
+    "puzzle": "sundaytel-2540",
+    "entry": "17-across",
+    "clue": "Pass over insects in lower gear, not top",
+    "answer": "SKIPANTS",
+    "warning": "typed 'charade', but Big Dave's Crossword Blog parses it as 'double definition' (https://bigdave44.com/2010/06/18/st-2540/). One of the two reads the clue another way. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
    },
    {
-    "puzzle": "independent-8422",
-    "entry": "30-across",
-    "clue": "Maybe do whatever halts an argument?",
-    "answer": "HAVETHELASTWORD",
-    "warning": "typed cryptic definition, but Fifteensquared parses it as 'anagram' (https://fifteensquared.net/2013/10/11/independent-8422-tees/). If the anagram is there, annotate it. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
+    "puzzle": "sundaytel-2540",
+    "entry": "26-across",
+    "clue": "Leader of movement who delivers evening paper?",
+    "answer": "STANDARDBEARER",
+    "warning": "typed 'charade', but Big Dave's Crossword Blog parses it as 'double definition' (https://bigdave44.com/2010/06/18/st-2540/). One of the two reads the clue another way. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
    },
    {
-    "puzzle": "independent-8665",
+    "puzzle": "sundaytel-2619",
+    "entry": "4-down",
+    "clue": "Christmas verse taken from A Christmas Carol, say",
+    "answer": "NOEL",
+    "warning": "typed 'deletion', but Big Dave's Crossword Blog parses it as 'anagram' (https://bigdave44.com/2011/12/29/st-2619/). One of the two reads the clue another way. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
+   },
+   {
+    "puzzle": "sundaytel-2619",
+    "entry": "8-down",
+    "clue": "Top performer, leading light at Christmas",
+    "answer": "STAR",
+    "warning": "typed 'double definition', but Big Dave's Crossword Blog parses it as 'anagram' (https://bigdave44.com/2011/12/29/st-2619/). One of the two reads the clue another way. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
+   },
+   {
+    "puzzle": "sundaytel-2619",
+    "entry": "14-down",
+    "clue": "Like angels one left out of Christmas decoration",
+    "answer": "HOLY",
+    "warning": "typed 'deletion', but Big Dave's Crossword Blog parses it as 'anagram' (https://bigdave44.com/2011/12/29/st-2619/). One of the two reads the clue another way. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
+   },
+   {
+    "puzzle": "sundaytel-2619",
+    "entry": "16-down",
+    "clue": "HQ for 15 across providing quarterstaff?",
+    "answer": "NORTHPOLE",
+    "warning": "typed 'charade', but Big Dave's Crossword Blog parses it as 'anagram' (https://bigdave44.com/2011/12/29/st-2619/). One of the two reads the clue another way. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
+   },
+   {
+    "puzzle": "sundaytel-2619",
+    "entry": "25-down",
+    "clue": "Connection with typical gift for man at home",
+    "answer": "TIEIN",
+    "warning": "typed 'charade', but Big Dave's Crossword Blog parses it as 'anagram' (https://bigdave44.com/2011/12/29/st-2619/). One of the two reads the clue another way. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
+   },
+   {
+    "puzzle": "sundaytel-2619",
+    "entry": "27-down",
+    "clue": "Second present many would like for Christmas",
+    "answer": "SNOW",
+    "warning": "typed 'charade', but Big Dave's Crossword Blog parses it as 'anagram' (https://bigdave44.com/2011/12/29/st-2619/). One of the two reads the clue another way. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
+   },
+   {
+    "puzzle": "telegraph-25882",
+    "entry": "4-down",
+    "clue": "Tearaway's financial exploitation",
+    "answer": "RIPOFF",
+    "warning": "typed 'double definition', but Big Dave's Crossword Blog parses it as 'charade' (https://bigdave44.com/2009/03/26/dt-cryptic-no-25882-review/). One of the two reads the clue another way. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
+   },
+   {
+    "puzzle": "telegraph-25882",
+    "entry": "12-across",
+    "clue": "Outstanding plan",
+    "answer": "RELIEFMAP",
+    "warning": "typed 'cryptic definition', but Big Dave's Crossword Blog parses it as 'charade' (https://bigdave44.com/2009/03/26/dt-cryptic-no-25882-review/). One of the two reads the clue another way. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
+   },
+   {
+    "puzzle": "telegraph-25895",
     "entry": "1-down",
-    "clue": "Unwanted development in Chaucer's time and earlier?",
-    "answer": "MIDDLEAGESPREAD",
-    "warning": "typed 'cryptic definition', but Fifteensquared parses it as 'charade' (https://fifteensquared.net/2014/07/23/independent-8665-dac/). One of the two reads the clue another way. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
-   },
-   {
-    "puzzle": "independent-8855",
-    "entry": "6-down",
-    "clue": "In clear translation?",
-    "answer": "ENCLAIR",
-    "warning": "typed cryptic definition, but Fifteensquared parses it as 'anagram' (https://fifteensquared.net/2015/03/03/independent-8855-hieroglyph/). If the anagram is there, annotate it. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
-   },
-   {
-    "puzzle": "independent-10110",
-    "entry": "25-across",
-    "clue": "Tyres said to be essential items for cars?",
-    "answer": "EXHAUSTS",
-    "warning": "typed 'double definition', but Fifteensquared parses it as 'homophone' (https://fifteensquared.net/2019/03/09/independent-10110-by-serpent-saturday-puzzle-9-march-2019/). One of the two reads the clue another way. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
-   },
-   {
-    "puzzle": "timesjumbo-784",
-    "entry": "28-down",
-    "clue": "Couple initially leaving one state for another",
-    "answer": "KANSAS",
-    "warning": "typed 'deletion', but Times for the Times parses it as 'homophone' (https://timesforthetimes.co.uk/jumbo-784-08-11-08). One of the two reads the clue another way. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
+    "clue": "Stop abruptly when school holiday is cancelled",
+    "answer": "BREAKOFF",
+    "warning": "typed 'charade', but Big Dave's Crossword Blog parses it as 'double definition' (https://bigdave44.com/2009/04/06/dt-cryptic-no-25895/). One of the two reads the clue another way. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
    }
   ],
   "definition": [
    {
-    "puzzle": "genius-208",
-    "entry": "1-across",
-    "clue": "Channel swimmer at first accompanying vessel",
-    "answer": "SKEWER",
-    "warning": "definition 'Channel' shares no word with the definition Fifteensquared underlined ('vessel', https://fifteensquared.net/2020/11/01/guardian-genius-208-by-kite/). Bloggers slip too (theirs may be wordplay). Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"definition\", \"<one sentence: why ours is right>\"] to the entry"
-   },
+    "puzzle": "independent-8587",
+    "entry": "5-down",
+    "clue": "Need law changed for reforming economic policy",
+    "answer": "NEWDEAL",
+    "warning": "definition 'reforming economic policy' shares no word with the definition Fifteensquared underlined ('Need law', https://fifteensquared.net/2014/04/23/independent-8587-dac/). Bloggers slip too (theirs may be wordplay). Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"definition\", \"<one sentence: why ours is right>\"] to the entry"
+   }
+  ],
+  "blocks": [
    {
-    "puzzle": "independent-8237",
-    "entry": "10-across",
-    "clue": "Drink mainly after port wine",
-    "answer": "RIOJA",
-    "warning": "definition 'wine' shares no word with the definition Fifteensquared underlined ('Drink', https://fifteensquared.net/2013/03/16/independent-8237-sat-9-march-2013-monk/). Bloggers slip too (theirs may be wordplay). Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"definition\", \"<one sentence: why ours is right>\"] to the entry"
-   },
-   {
-    "puzzle": "independent-8733",
-    "entry": "10-across",
-    "clue": "Fictional heroine dismissing book's gynaecological feature",
-    "answer": "OVARY",
-    "warning": "definition 'gynaecological feature' shares no word with the definition Fifteensquared underlined ('Fictional heroine', https://fifteensquared.net/2014/10/10/independent-8733-phi/). Bloggers slip too (theirs may be wordplay). Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"definition\", \"<one sentence: why ours is right>\"] to the entry"
+    "puzzle": "telegraph-25882",
+    "entry": "3-down",
+    "clue": "Cheap American duo took part",
+    "answer": "TWOBIT",
+    "warning": "Big Dave's Crossword Blog reads 'Cheap' as US, and no block of ours spells it or takes those words (https://bigdave44.com/2009/03/26/dt-cryptic-no-25882-review/). Check whether our parse misses a piece. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"blocks\", \"<one sentence: why ours is right>\"] to the entry"
    }
   ]
  },
  "due": {
-  "azed-2053": [
-   [
-    "3-down",
-    "blocks"
-   ],
-   [
-    "24-across",
-    "blocks"
-   ],
-   [
-    "32-across",
-    "blocks"
-   ],
-   [
-    "33-across",
-    "blocks"
-   ]
-  ],
-  "azed-2335": [
-   [
-    "2-down",
-    "type"
-   ]
-  ],
-  "azed-2366": [
-   [
-    "9-down",
-    "type"
-   ]
-  ],
-  "azed-2382": [
-   [
-    "1-down",
-    "blocks"
-   ],
-   [
-    "4-down",
-    "blocks"
-   ],
-   [
-    "8-down",
-    "blocks"
-   ],
-   [
-    "10-down",
-    "blocks"
-   ],
-   [
-    "11-across",
-    "blocks"
-   ],
-   [
-    "12-across",
-    "blocks"
-   ],
-   [
-    "13-across",
-    "blocks"
-   ],
-   [
-    "17-down",
-    "blocks"
-   ],
-   [
-    "21-across",
-    "blocks"
-   ],
-   [
-    "22-across",
-    "blocks"
-   ],
-   [
-    "22-down",
-    "blocks"
-   ],
-   [
-    "24-across",
-    "blocks"
-   ],
-   [
-    "26-down",
-    "blocks"
-   ],
-   [
-    "29-across",
-    "blocks"
-   ],
-   [
-    "30-across",
-    "blocks"
-   ],
-   [
-    "32-across",
-    "blocks"
-   ],
-   [
-    "33-across",
-    "blocks"
-   ]
-  ],
-  "azed-2490": [
-   [
-    "12-across",
-    "type"
-   ]
-  ],
-  "azed-2603": [
-   [
-    "5-across",
-    "blocks"
-   ],
-   [
-    "8-down",
-    "blocks"
-   ],
-   [
-    "21-across",
-    "blocks"
-   ],
-   [
-    "22-across",
-    "blocks"
-   ],
-   [
-    "22-down",
-    "blocks"
-   ],
-   [
-    "23-down",
-    "blocks"
-   ],
-   [
-    "30-across",
-    "blocks"
-   ]
-  ],
-  "ftcryptic-13761": [
-   [
-    "14-down",
-    "type"
-   ]
-  ],
-  "ftcryptic-14614": [
-   [
-    "25-across",
-    "type"
-   ]
-  ],
-  "genius-129": [
-   [
-    "2-down",
-    "type"
-   ]
-  ],
-  "genius-208": [
-   [
-    "1-across",
-    "definition"
-   ]
-  ],
-  "genius-231": [
-   [
-    "18-across",
-    "blocks"
-   ],
-   [
-    "23-across",
-    "blocks"
-   ],
-   [
-    "25-across",
-    "blocks"
-   ]
-  ],
-  "genius-244": [
-   [
-    "23-down",
-    "type"
-   ]
-  ],
-  "independent-10110": [
-   [
-    "25-across",
-    "type"
-   ]
-  ],
-  "independent-7955": [
-   [
-    "10-across",
-    "type"
-   ]
-  ],
-  "independent-7969": [
-   [
-    "18-down",
-    "type"
-   ]
-  ],
-  "independent-8109": [
-   [
-    "7-down",
-    "blocks"
-   ],
-   [
-    "20-down",
-    "type"
-   ]
-  ],
   "independent-8148": [
    [
     "9-across",
     "type"
    ]
   ],
-  "independent-8237": [
+  "independent-8587": [
    [
-    "10-across",
+    "5-down",
     "definition"
    ]
   ],
-  "independent-8309": [
+  "sundaytel-2540": [
    [
-    "22-across",
+    "17-across",
+    "type"
+   ],
+   [
+    "26-across",
     "type"
    ]
   ],
-  "independent-8353": [
+  "sundaytel-2619": [
    [
-    "27-across",
+    "4-down",
     "type"
-   ]
-  ],
-  "independent-8415": [
+   ],
    [
-    "9-down",
+    "8-down",
     "type"
-   ]
-  ],
-  "independent-8422": [
+   ],
    [
-    "30-across",
+    "14-down",
     "type"
-   ]
-  ],
-  "independent-8544": [
+   ],
+   [
+    "16-down",
+    "type"
+   ],
    [
     "25-down",
-    "blocks"
+    "type"
+   ],
+   [
+    "27-down",
+    "type"
    ]
   ],
-  "independent-8636": [
+  "telegraph-25882": [
+   [
+    "3-down",
+    "blocks"
+   ],
+   [
+    "4-down",
+    "type"
+   ],
    [
     "12-across",
     "type"
    ]
   ],
-  "independent-8665": [
+  "telegraph-25895": [
    [
     "1-down",
     "type"
    ]
   ],
-  "independent-8733": [
+  "telegraph-25918": [
    [
-    "10-across",
-    "definition"
+    "18-across",
+    "type"
    ]
   ],
-  "independent-8830": [
+  "telegraph-25930": [
+   [
+    "26-across",
+    "type"
+   ]
+  ],
+  "telegraph-26921": [
+   [
+    "28-across",
+    "type"
+   ]
+  ],
+  "times-26998": [
+   [
+    "3-across",
+    "type"
+   ]
+  ],
+  "times-27023": [
+   [
+    "4-across",
+    "type"
+   ],
    [
     "4-down",
     "type"
    ]
   ],
-  "independent-8855": [
+  "times-27289": [
    [
-    "6-down",
-    "type"
-   ]
-  ],
-  "independent-8917": [
-   [
-    "22-across",
-    "type"
-   ]
-  ],
-  "mephisto-3345": [
-   [
-    "28-down",
-    "blocks"
-   ]
-  ],
-  "telegraph-28367": [
-   [
-    "28-down",
-    "type"
-   ]
-  ],
-  "timesjumbo-784": [
-   [
-    "28-down",
-    "type"
-   ]
-  ],
-  "timesquick-3478": [
-   [
-    "20-across",
+    "12-down",
     "type"
    ]
   ]
