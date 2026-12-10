@@ -15,8 +15,61 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-10",
+  "check": "32 entries, 58 crossings, 0 conflicts",
+  "looked": {
+   "2-down": {
+    "answer": "NUMBERONE",
+    "sure": 96,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "SEDAN",
+    "sure": 96,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "ONTHEBILL",
+    "sure": 95,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "STRICT",
+    "sure": 99,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "LINGERING",
+    "sure": 99,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "EXTRATIME",
+    "sure": 97,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "SPLITS",
+    "sure": 97,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "OFTEN",
+    "sure": 96,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "DRACO",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-5"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +82,11 @@
    "clue": {
     "text": "Good looking the house",
     "enumeration": "8"
+   },
+   "solution": "HANDSOME",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Good looking the house'. 'Good looking' defines HANDSOME, but 'the house' (HOME) leaves ANDS unclued; words such as 'and small in' appear to be missing.",
+    "clue": "Good looking the house"
    }
   },
   {
@@ -42,6 +100,48 @@
    "clue": {
     "text": "Everyone in some way means to show reverence",
     "enumeration": "6"
+   },
+   "solution": "HALLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to show reverence",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "something in another thing is enclosed by it on both sides"
+      }
+     ],
+     "parts": [
+      {
+       "words": "some way",
+       "at": 12,
+       "gives": "HOW",
+       "note": "how means in some way or manner"
+      },
+      {
+       "words": "Everyone",
+       "at": 0,
+       "gives": "ALL",
+       "note": "everyone is all"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One way or another, all people intend to be respectful.",
+     "walkthrough": "'in some way' looks like an anagram signal, but 'in' puts one word inside another and 'means' is the equals sign.",
+     "definitionFit": "To treat a thing as holy is to revere it, as in the Lord's Prayer's 'hallowed be thy name'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "means"
+    }
    }
   },
   {
@@ -61,6 +161,29 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NUMBERONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unity",
+      "at": 0,
+      "meaning": "in mathematics, the first whole quantity in counting"
+     },
+     {
+      "text": "in the Senior Service",
+      "at": 6,
+      "meaning": "a nickname used in Britain's Royal Navy for a ship's first lieutenant"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The Senior Service is Britain's Royal Navy, where the first lieutenant goes by this nickname; unity is the mathematician's word for a single unit.",
+     "definitionFit": "Mathematicians call 1 unity, and Royal Navy sailors give this nickname to a ship's first lieutenant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Unity"
+    }
    }
   },
   {
@@ -74,6 +197,29 @@
    "clue": {
     "text": "Litter in a foreign city",
     "enumeration": "5"
+   },
+   "solution": "SEDAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Litter",
+      "at": 0,
+      "meaning": "an enclosed chair carried on poles by bearers"
+     },
+     {
+      "text": "a foreign city",
+      "at": 10,
+      "meaning": "a French town, scene of a battle in 1870"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Litter' suggests rubbish in the streets, but it is a carried seat; the city is the French one where Napoleon III surrendered in 1870.",
+     "definitionFit": "A sedan chair was carried on poles like a litter, and the French town saw Napoleon III's defeat in 1870."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Litter"
+    }
    }
   },
   {
@@ -87,6 +233,47 @@
    "clue": {
     "text": "American state includes church as an organised system",
     "enumeration": "7"
+   },
+   "solution": "MACHINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an organised system",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 15,
+       "note": "to include something is to hold it within"
+      }
+     ],
+     "parts": [
+      {
+       "words": "American state",
+       "at": 0,
+       "gives": "MAINE",
+       "note": "Maine is a state in New England"
+      },
+      {
+       "words": "church",
+       "at": 24,
+       "gives": "CH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Part of the USA makes religion a piece of its government.",
+     "walkthrough": "The state is Maine, and 'includes' makes it the container.",
+     "definitionFit": "A political party's organization is called its apparatus, working like a set of engineered parts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "state"
+    }
    }
   },
   {
@@ -100,6 +287,48 @@
    "clue": {
     "text": "Doctor at the lake finds the old deity",
     "enumeration": "6"
+   },
+   "solution": "MOLOCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the old deity",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 7,
+       "note": "being at a place means standing beside it, so one piece is set next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Doctor",
+       "at": 0,
+       "gives": "MO",
+       "note": "MO is short for medical officer, an army doctor"
+      },
+      {
+       "words": "the lake",
+       "at": 10,
+       "gives": "LOCH",
+       "note": "loch is the Scottish word for a lake"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A physician by the water comes across an ancient god.",
+     "walkthrough": "The lake is a Scottish one, and 'at' simply joins the two pieces.",
+     "definitionFit": "This was a Canaanite god named in the Bible, to whom children were sacrificed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Doctor"
+    }
    }
   },
   {
@@ -123,6 +352,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ONTHEBILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What you owe is found at Portland",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What you owe is found at Portland",
+       "at": 0,
+       "note": "one word is both a demand for payment and the headland at Portland in Dorset, so being there is also where a debt is listed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Your debts have turned up in a town on the south coast of England.",
+     "walkthrough": "Portland Bill is the headland at the tip of the Isle of Portland in Dorset, southern England; a bill is also the restaurant's reckoning.",
+     "definitionFit": "The amount you owe is printed on an invoice, and a visitor to Portland's headland stands on the Bill."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Portland"
+    }
    }
   },
   {
@@ -136,6 +394,42 @@
    "clue": {
     "text": "I rose in confusion from the bed of Salix",
     "enumeration": "5"
+   },
+   "solution": "OSIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the bed of Salix",
+      "at": 25,
+      "note": "Salix is the botanical name for willows, which are grown in beds for basket-making"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in confusion",
+       "at": 7,
+       "note": "things in confusion are muddled, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I rose",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bewildered sleeper gets up from Salix's bed.",
+     "walkthrough": "Salix sounds like a person, but it is the Latin name of the willow genus, and the bed is a planted one.",
+     "definitionFit": "Salix viminalis is a basket-maker's willow, grown in plantations called beds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bed"
+    }
    }
   },
   {
@@ -149,6 +443,36 @@
    "clue": {
     "text": "Anne is a self-styled charmer",
     "enumeration": "8"
+   },
+   "solution": "HATHAWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anne",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "HATH A WAY",
+     "parts": [
+      {
+       "words": "is a self-styled charmer",
+       "at": 5,
+       "note": "a charmer has a way with people, said here in old-fashioned English"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman named Anne boasts of her power to please.",
+     "walkthrough": "Anne was Shakespeare's wife, and the old pun on her surname, splitting it into three words, says she has a way with her.",
+     "definitionFit": "Shakespeare's wife is the most famous bearer of that first name with this surname."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Anne"
+    }
    }
   },
   {
@@ -168,6 +492,59 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LAMEDUCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Defaulter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in the midst of",
+       "at": 21,
+       "note": "being in the middle of something means sitting inside it, with it on both sides"
+      }
+     ],
+     "parts": [
+      {
+       "words": "good fortune",
+       "at": 37,
+       "gives": "LUCK",
+       "note": "good fortune is luck"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "oddly",
+         "at": 15,
+         "note": "oddly means in a strange way, so the letters fall in an unusual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "made",
+         "at": 10,
+         "note": "taken as written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who failed to pay has strangely turned up surrounded by riches.",
+     "walkthrough": "'in the midst of' puts AMED (the anagram of MADE, from 'oddly') inside LUCK. The definition is stock-exchange slang, at home in the Financial Times.",
+     "definitionFit": "On the stock exchange, this is the slang name for a person who cannot meet their debts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "made"
+    }
    }
   },
   {
@@ -181,6 +558,33 @@
    "clue": {
     "text": "\"This fell sergeant, death, is in his arrest\" (Hamlet)",
     "enumeration": "6"
+   },
+   "solution": "STRICT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"This fell sergeant, death, is in his arrest\" (Hamlet)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This fell sergeant, death, is in his arrest\" (Hamlet)",
+       "at": 1,
+       "note": "a line from Shakespeare with one word left out after 'is': supply the missing adjective"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dying Hamlet pictures death as a cruel officer come to seize him.",
+     "walkthrough": "Pure quotation: the dying Hamlet's line in Act 5 has an adjective between 'is' and 'in', which the clue leaves out.",
+     "definitionFit": "Shakespeare's line runs 'this fell sergeant, Death, is strict in his arrest', so the omitted adjective fills the gap."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -194,6 +598,41 @@
    "clue": {
     "text": "This is no twitching of the ear",
     "enumeration": "4"
+   },
+   "solution": "OTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of the ear",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "no",
+       "at": 8,
+       "gives": "O",
+       "note": "no means nought, the figure O"
+      },
+      {
+       "words": "twitching",
+       "at": 11,
+       "gives": "TIC",
+       "note": "a tic is an involuntary twitch"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody insists that their ear is not merely jumping.",
+     "walkthrough": "'no' is the figure nought, and 'of the ear' is an adjective's meaning rather than part of the twitch.",
+     "definitionFit": "This medical adjective comes from the Greek for ear and describes anything to do with hearing organs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "no"
+    }
    }
   },
   {
@@ -207,6 +646,41 @@
    "clue": {
     "text": "Canoe upset in a large expanse of water",
     "enumeration": "5"
+   },
+   "solution": "OCEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a large expanse of water",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 6,
+       "note": "upset means overturned or disturbed, so the letters are thrown out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Canoe",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small boat has capsized far out at sea.",
+     "walkthrough": "'upset' is the anagram signal, not a capsizing.",
+     "definitionFit": "The Atlantic and the Pacific are each a huge body of sea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -230,6 +704,11 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "INTHEAREA",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Locally to understand in drink'. IN + T(HEAR)EA: the single 'in' must supply the letters IN and also be the container indicator putting HEAR inside TEA, so it does two jobs.",
+    "clue": "Locally to understand in drink"
    }
   },
   {
@@ -243,6 +722,41 @@
    "clue": {
     "text": "Offhand, that is for a native labourer",
     "enumeration": "6"
+   },
+   "solution": "COOLIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a native labourer",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Offhand",
+       "at": 0,
+       "gives": "COOL",
+       "note": "someone offhand is distant or cool in manner"
+      },
+      {
+       "words": "that is",
+       "at": 9,
+       "gives": "IE",
+       "note": "ie is the abbreviation of the Latin id est, that is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A curt manner is thought good enough for a local worker.",
+     "walkthrough": "'that is' reads as a passing remark but supplies IE. The answer is a colonial-era term, now offensive.",
+     "definitionFit": "Colonial Europeans used this word, now offensive, for an unskilled worker hired in India or China."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Offhand"
+    }
    }
   },
   {
@@ -256,6 +770,33 @@
    "clue": {
     "text": "\"Protects the dewdrop from the sun\" (Wordsworth)",
     "enumeration": "9"
+   },
+   "solution": "LINGERING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Protects the dewdrop from the sun\" (Wordsworth)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Protects the dewdrop from the sun\" (Wordsworth)",
+       "at": 1,
+       "note": "a line of poetry with one word left out before 'dewdrop': supply the missing adjective"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The poet describes something small shading a bead of dew.",
+     "walkthrough": "Pure quotation: in Wordsworth's lines to a child, a daisy's shadow shields the dew, and the clue leaves out the adjective before 'dewdrop'.",
+     "definitionFit": "Wordsworth wrote that the daisy's shadow 'protects the lingering dewdrop from the sun', so the omitted adjective fills the gap."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -269,6 +810,41 @@
    "clue": {
     "text": "Just fancy ringing an artist",
     "enumeration": "7"
+   },
+   "solution": "CHIMERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just fancy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "ringing",
+       "at": 11,
+       "gives": "CHIME",
+       "note": "the ringing of a bell is a chime"
+      },
+      {
+       "words": "an artist",
+       "at": 19,
+       "gives": "RA",
+       "note": "RA is a Royal Academician, a member of Britain's Royal Academy of Arts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Imagine telephoning a painter!",
+     "walkthrough": "'ringing' wants to put something around the artist, but it is the sound of a bell. 'Just fancy' is an exclamation on the surface; here 'fancy' is a noun.",
+     "definitionFit": "A wild idea with no reality behind it is a mere fantasy, named after the mythical composite monster."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ringing"
+    }
    }
   },
   {
@@ -288,6 +864,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "EXTRATIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A longer sentence",
+      "at": 0,
+      "meaning": "more months or years behind bars than before"
+     },
+     {
+      "text": "to get a result",
+      "at": 18,
+      "meaning": "added play intended to find a winner when a match is level"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The sentence is a prison one: doing time is being in jail. In football, a drawn cup match is prolonged to find a winner.",
+     "definitionFit": "A prisoner given a longer term serves additional time, and a drawn football match is prolonged to produce a winner."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sentence"
+    }
    }
   },
   {
@@ -307,6 +907,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PASSEDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Transmitted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "an out-of-date",
+       "at": 15,
+       "gives": "PASSE",
+       "note": "passé means out of date"
+      },
+      {
+       "words": "fellow",
+       "at": 30,
+       "gives": "DON",
+       "note": "a don is a fellow of an Oxford or Cambridge college"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something was broadcast by an old-fashioned chap.",
+     "walkthrough": "'fellow' looks like any chap but is a university teacher, a senior member of a college.",
+     "definitionFit": "A message or disease handed from one person to another has been relayed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fellow"
+    }
    }
   },
   {
@@ -320,6 +955,46 @@
    "clue": {
     "text": "Hell! Hail the Fleet with us",
     "enumeration": "7"
+   },
+   "solution": "AVERNUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hell",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Hail",
+       "at": 6,
+       "gives": "AVE",
+       "note": "ave is the Latin greeting, as in Ave Maria, Hail Mary"
+      },
+      {
+       "words": "the Fleet",
+       "at": 11,
+       "gives": "RN",
+       "note": "RN is the Royal Navy, Britain's fleet"
+      },
+      {
+       "words": "us",
+       "at": 26,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "With an oath, the speaker urges everyone to cheer the ships.",
+     "walkthrough": "'Hell!' is a curse on the surface but the place in the definition, and 'with' only joins the last two pieces.",
+     "definitionFit": "The Romans took this Italian crater lake for the entrance to the underworld, and poets used its name for the underworld itself."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hell"
+    }
    }
   },
   {
@@ -333,6 +1008,42 @@
    "clue": {
     "text": "Springs up with the foolish",
     "enumeration": "4"
+   },
+   "solution": "SPAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Springs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 8,
+       "note": "in a down entry, going up means reading from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the foolish",
+       "at": 16,
+       "gives": "SAPS",
+       "note": "saps are foolish people"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone leaps to their feet along with the idiots.",
+     "walkthrough": "'Springs up' is one verb on the surface; split it, and 'Springs' is a noun while 'up' turns SAPS over.",
+     "definitionFit": "Health resorts are named for the mineral waters that rise there, as at Bath."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Springs"
+    }
    }
   },
   {
@@ -346,6 +1057,28 @@
    "clue": {
     "text": "Gives away secrets in an acrobatic dance",
     "enumeration": "6"
+   },
+   "solution": "SPLITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gives away secrets",
+      "at": 0,
+      "meaning": "in British slang, tells tales or informs on someone"
+     },
+     {
+      "text": "an acrobatic dance",
+      "at": 22,
+      "meaning": "a feat in which the dancer sinks to the floor with legs stretched in opposite directions"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "To inform on someone is British slang for the first sense; the second is the gymnast's and cancan dancer's leg-stretching move.",
+     "definitionFit": "To split on someone is to inform against them; doing the splits is the floor move that ends a cancan."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -359,6 +1092,57 @@
    "clue": {
     "text": "A lieutenant in a scarf found in Cornwall",
     "enumeration": "7"
+   },
+   "solution": "SALTASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "found in Cornwall",
+      "at": 24,
+      "note": "the clue says only where this place is: a town in England's far south-west"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "something in another thing is enclosed by it on both sides"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a scarf",
+       "at": 16,
+       "gives": "SASH",
+       "note": "a sash is a scarf worn round the waist or over the shoulder"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "lieutenant",
+         "at": 2,
+         "gives": "LT"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A junior officer wearing neckwear is discovered in the far south-west of England.",
+     "walkthrough": "Cornwall is England's south-western tip; the town wanted stands by the River Tamar, opposite Plymouth.",
+     "definitionFit": "This town on the River Tamar stands at the county's border with Devon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "found"
+    }
    }
   },
   {
@@ -372,6 +1156,47 @@
    "clue": {
     "text": "Proposals of health as found among young children",
     "enumeration": "6"
+   },
+   "solution": "TOASTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Proposals of health",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found among",
+       "at": 23,
+       "note": "found among others means placed in the middle of them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "young children",
+       "at": 35,
+       "gives": "TOTS",
+       "note": "tots are small children"
+      },
+      {
+       "words": "as",
+       "at": 20,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Schemes for well-being, like those at a nursery.",
+     "walkthrough": "'as' looks like a joining word but supplies its own letters. The health is what people drink to.",
+     "definitionFit": "A guest who raises a glass and says 'good health' is proposing a drink in someone's honour."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "health"
+    }
    }
   },
   {
@@ -385,6 +1210,11 @@
    "clue": {
     "text": "Get the President to be on the defensive",
     "enumeration": "9"
+   },
+   "solution": "STONEWALL",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Get the President to be on the defensive'. 'to be on the defensive' defines STONEWALL, but 'Get the President' gives no sound wordplay (Stonewall Jackson was a general, not the President).",
+    "clue": "Get the President to be on the defensive"
    }
   },
   {
@@ -398,6 +1228,34 @@
    "clue": {
     "text": "Decimal frequency",
     "enumeration": "5"
+   },
+   "solution": "OFTEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Decimal frequency",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Decimal frequency",
+       "at": 0,
+       "note": "a word for how frequently something happens also splits into two that describe what decimal means, belonging to a certain number"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Split the answer after its second letter: 'decimal' means based on the number in its second part.",
+     "definitionFit": "Something frequent happens many times, and the decimal system is one of ten."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Decimal"
+    }
    }
   },
   {
@@ -411,6 +1269,28 @@
    "clue": {
     "text": "Star law giver",
     "enumeration": "5"
+   },
+   "solution": "DRACO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Star",
+      "at": 0,
+      "meaning": "a pattern of stars in the northern sky, pictured as a dragon"
+     },
+     {
+      "text": "law giver",
+      "at": 5,
+      "meaning": "the Athenian whose legal code was famously harsh"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The northern constellation of the Dragon shares its name with the Athenian whose severe code gave English an adjective for harsh rules.",
+     "definitionFit": "The Dragon constellation stands loosely for a star, and the Athenian of that name wrote his city's first legal code."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -424,6 +1304,48 @@
    "clue": {
     "text": "Tense situation when the Public Prosecutor is about to strike",
     "enumeration": "5"
+   },
+   "solution": "DRAMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tense situation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 46,
+       "note": "about can mean around, so one piece surrounds the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Public Prosecutor",
+       "at": 21,
+       "gives": "DA",
+       "note": "DA is the District Attorney, the American public prosecutor"
+      },
+      {
+       "words": "to strike",
+       "at": 52,
+       "gives": "RAM",
+       "note": "to ram is to strike with force"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nerves fray in court as the state's lawyer prepares to pounce.",
+     "walkthrough": "'is about to strike' reads as 'on the point of striking', but 'about' means around.",
+     "definitionFit": "An exciting, emotional turn of events is like something from a play."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -437,6 +1359,41 @@
    "clue": {
     "text": "I dealt in another way with the particular fact",
     "enumeration": "6"
+   },
+   "solution": "DETAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the particular fact",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in another way",
+       "at": 8,
+       "note": "arranging something in another way means putting its letters in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I dealt",
+       "at": 0,
+       "note": "taken as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone recalls handling a certain matter differently.",
+     "walkthrough": "'dealt with' belongs together on the surface, but 'with' is only a link after the anagram signal 'in another way'.",
+     "definitionFit": "A particular is a single item of information, as in giving full particulars."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dealt"
+    }
    }
   },
   {
@@ -450,6 +1407,48 @@
    "clue": {
     "text": "Ailments for the fair sex to master",
     "enumeration": "8"
+   },
+   "solution": "MALADIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ailments",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 26,
+       "note": "adding one thing to another joins them together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "master",
+       "at": 29,
+       "gives": "MA",
+       "note": "MA is the degree of Master of Arts"
+      },
+      {
+       "words": "the fair sex",
+       "at": 13,
+       "gives": "LADIES",
+       "note": "the fair sex is an old-fashioned phrase for ladies"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Women have illnesses that they must overcome.",
+     "walkthrough": "'master' is a verb on the surface but a degree holder here; 'to' joins the women onto it.",
+     "definitionFit": "Both words mean illnesses or complaints of the body."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "master"
+    }
    }
   },
   {
@@ -463,6 +1462,11 @@
    "clue": {
     "text": "Nobody's about a horse in infancy",
     "enumeration": "6"
+   },
+   "solution": "NONAGE",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Nobody's about a horse in infancy'. 'infancy' defines NONAGE (legal minority), but NONE about NAG gives an N too many and 'a horse' does not give AG, so the wordplay does not build the answer.",
+    "clue": "Nobody's about a horse in infancy"
    }
   },
   {
@@ -476,6 +1480,48 @@
    "clue": {
     "text": "What makes things warm in the Civil Service for those who don't play fair",
     "enumeration": "8"
+   },
+   "solution": "CHEATERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "those who don't play fair",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "something in another thing is enclosed by it on both sides"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Civil Service",
+       "at": 26,
+       "gives": "CS",
+       "note": "CS is the abbreviation for the Civil Service, Britain's government staff"
+      },
+      {
+       "words": "What makes things warm",
+       "at": 0,
+       "gives": "HEATER",
+       "note": "a heater is a device that warms things"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Government offices have a cosy arrangement for their dishonest staff.",
+     "walkthrough": "The long opening phrase hides only a household appliance, which 'in' puts between two initials.",
+     "definitionFit": "People who break the rules of a game to win are not being honest players."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "warm"
+    }
    }
   }
  ]
