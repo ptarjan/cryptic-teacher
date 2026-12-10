@@ -3614,7 +3614,7 @@ def index_row_deps(path, row):
     import shape_queue
     listed = shape_queue.listed_ids(row["id"])
     return (sidecar_blob(path), row["id"] in puzzle_tags.blogged_ninas(), shim_record.md5(shim_path(path)),
-            listed, row_cache.verdict_code() if listed else None, answer_rows(row["id"]))
+            answer_rows(row["id"]), listed, row_cache.verdict_code() if listed else None)
 
 
 def answer_rows(pid):

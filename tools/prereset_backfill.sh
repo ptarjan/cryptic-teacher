@@ -2400,7 +2400,7 @@ commit_puzzle() {
   if [ "$DRY_RUN" = 1 ]; then echo "  would commit $what $id"; return 0; fi
   local a
   WORKER_BAG_AGAIN="" WORKER_BAG_REQUEUE=""
-  WORKER_KEEP_CUTOFF_FIX=1 WORKER_BETWEEN=pool_between worker_finish "$id" "$what" "$RUNS/$id.sid" "/tmp/ct-prereset-$id.txt"
+  WORKER_BETWEEN=pool_between WORKER_KEEP_CUTOFF_FIX=1 worker_finish "$id" "$what" "$RUNS/$id.sid" "/tmp/ct-prereset-$id.txt"
   case $? in
     0) # A bag's puzzles whose unparsed answers were reopened are solved again next.
        for a in $WORKER_BAG_AGAIN; do
