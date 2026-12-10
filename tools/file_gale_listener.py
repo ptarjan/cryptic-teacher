@@ -815,7 +815,7 @@ def placed(rows, grid, dy, dx):
                 if side == "r" and (c + 1 >= width or rows[r][c + 1] == "#") \
                         or side == "b" and (r + 1 >= height or rows[r + 1][c] == "#"):
                     continue
-                ink = grid["sides"].get((r + dy, c + dx, side))
+                ink = (grid.get("sides") or {}).get((r + dy, c + dx, side))
                 if ink is not None:
                     (bars if drawn else plain).append(ink)
     return same / (height * width) * side_order(bars, plain)
