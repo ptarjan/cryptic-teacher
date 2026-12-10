@@ -15,7 +15,7 @@ import re
 from fix_reasons import Reason
 
 TEXT = "page with a run of clue lights no reading laid, its window's print cut at an edge, read since with the window grown there"
-REREAD = "2026-12-31T23:59:00+00:00"  # placeholder land_batch.sh stamps with the push time
+REREAD = "2026-12-10T14:17:00+00:00"  # placeholder land_batch.sh stamps with the push time
 LIGHT = re.compile(r"^(\d+)-(across|down)$")
 
 
